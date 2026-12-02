@@ -1,3 +1,7 @@
+---
+title: Règles de confidentialité d'Everary
+---
+
 # Règles de confidentialité d'Everary
 
 *Dernière mise à jour : 2 décembre 2026*
