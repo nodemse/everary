@@ -14,6 +14,26 @@
 
   --mesure: 68ch;
   --large: 1160px;
+
+  /* Surfaces qui changent avec le thème */
+  --fond: var(--papier);
+  --fond-alt: #e9ebf1;
+  --carte: #fff;
+  --code: #e7e9f0;
+  --lien: var(--texte);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --fond: #11162a;
+  --fond-alt: #181f36;
+  --carte: #1a2139;
+  --code: #232b47;
+  --texte: #e3e6ef;
+  --gris: #9ea5bc;
+  --filet: #2b3452;
+  --lien: #e3e6ef;
+  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -30,7 +50,8 @@ body {
   font-size: 1.0625rem;
   line-height: 1.7;
   color: var(--texte);
-  background: var(--papier);
+  background: var(--fond);
+  transition: background-color .3s, color .3s;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -89,10 +110,33 @@ h3 { font-size: 1.3rem; font-weight: 500; }
 .bouton-ligne { border-color: rgba(231, 207, 146, .5); color: var(--or-clair); }
 .bouton-ligne:hover { border-color: var(--or-clair); }
 .entete .bouton { padding: .5rem 1.1rem; }
+.outils { display: flex; align-items: center; gap: .8rem; }
+.nav + .outils { margin-left: 0; }
+.langues-choix { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .06); }
+.langues-choix a {
+  font-family: var(--display); font-size: .85rem; color: #aeb4c8; text-decoration: none;
+  padding: .25rem .6rem; border-radius: 999px;
+}
+.langues-choix a:hover { color: var(--or-clair); }
+.langues-choix a[aria-current="true"] { background: rgba(200, 164, 90, .22); color: var(--or-clair); }
+.theme-bouton {
+  width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center;
+  background: transparent; border: 1px solid rgba(231, 207, 146, .35); color: var(--or-clair);
+}
+.theme-bouton:hover { border-color: var(--or-clair); }
+.theme-bouton svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.theme-bouton .icone-lune { fill: currentColor; stroke: none; }
+/* Le bouton montre le thème vers lequel on bascule */
+:root[data-theme="light"] .icone-soleil, :root[data-theme="dark"] .icone-lune { display: none; }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .nav { display: none; }
-  .entete .bouton { margin-left: auto; }
+  .outils { margin-left: auto; }
+}
+@media (max-width: 480px) {
+  .entete .conteneur { gap: .8rem; }
+  .entete .bouton { display: none; }
 }
 
 /* ── Héros ───────────────────────────────────────────── */
@@ -103,6 +147,9 @@ h3 { font-size: 1.3rem; font-weight: 500; }
   color: #dfe2ec;
   overflow: hidden;
 }
+:root[data-theme="dark"] .heros {
+  background: radial-gradient(ellipse 70% 60% at 30% 40%, #1f2843 0%, transparent 70%), #0d1222;
+}
 .heros .conteneur {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
@@ -112,6 +159,7 @@ h3 { font-size: 1.3rem; font-weight: 500; }
 }
 .heros-logo {
   width: min(340px, 75%);
+  height: auto;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .45));
   margin-bottom: 2.2rem;
 }
@@ -201,23 +249,7 @@ h3 { font-size: 1.3rem; font-weight: 500; }
 }
 
 /* Galerie avec bascule clair / sombre */
-.galerie-section { background: #e9ebf1; transition: background-color .35s; }
-.galerie-section[data-theme="sombre"] { background: var(--nuit); color: #dfe2ec; }
-.galerie-section[data-theme="sombre"] .section-intro p { color: #9aa1b8; }
-.galerie-tete { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem; margin-bottom: 2.5rem; }
-.galerie-tete .section-intro { margin-bottom: 0; }
-
-.bascule {
-  display: inline-flex; padding: 4px; border-radius: 999px;
-  background: rgba(0, 0, 0, .08);
-}
-.galerie-section[data-theme="sombre"] .bascule { background: rgba(255, 255, 255, .08); }
-.bascule button {
-  font-family: var(--display); font-size: .98rem;
-  border: 0; background: transparent; color: inherit; cursor: pointer;
-  padding: .5rem 1.2rem; border-radius: 999px;
-}
-.bascule button[aria-pressed="true"] { background: var(--or); color: var(--nuit); }
+.galerie-section { background: var(--fond-alt); }
 
 .galerie {
   display: grid;
@@ -230,7 +262,7 @@ h3 { font-size: 1.3rem; font-weight: 500; }
 }
 .galerie figure { margin: 0; scroll-snap-align: start; }
 .galerie img {
-  width: 100%; aspect-ratio: 1220 / 2712; object-fit: cover;
+  width: 100%; height: auto; aspect-ratio: 1220 / 2712; object-fit: cover;
   border-radius: 20px;
   border: 5px solid #0d1120;
   background: #0d1120;
@@ -262,7 +294,7 @@ h3 { font-size: 1.3rem; font-weight: 500; }
 /* Téléchargement */
 .telechargements { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
 .carte-os {
-  background: #fff; border: 1px solid var(--filet); border-radius: 14px;
+  background: var(--carte); border: 1px solid var(--filet); border-radius: 14px;
   padding: 1.6rem; display: flex; flex-direction: column;
 }
 .carte-os.recommande { border: 2px solid var(--or); box-shadow: 0 10px 30px rgba(200, 164, 90, .18); }
@@ -277,8 +309,10 @@ h3 { font-size: 1.3rem; font-weight: 500; }
 .carte-os .bouton { justify-content: center; }
 .carte-os .bouton-sombre { background: var(--nuit); color: #fff; }
 .carte-os .bouton-sombre:hover { background: var(--encre); }
+:root[data-theme="dark"] .carte-os .bouton-sombre { background: var(--or); color: var(--nuit); }
+:root[data-theme="dark"] .carte-os .bouton-sombre:hover { background: var(--or-clair); }
 .carte-os .autres { margin-top: .8rem; font-size: .9rem; color: var(--gris); }
-.carte-os .autres a { color: var(--texte); }
+.carte-os .autres a, .version-info a { color: var(--lien); }
 .version-info { margin-top: 1.6rem; color: var(--gris); }
 @media (max-width: 960px) { .telechargements { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .telechargements { grid-template-columns: 1fr; } }
@@ -291,7 +325,7 @@ h3 { font-size: 1.3rem; font-weight: 500; }
 .installation li::marker { font-family: var(--display); color: var(--or); font-weight: 500; }
 .installation code, .bloc-code {
   font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .9em;
-  background: #e7e9f0; border-radius: 5px; padding: .1em .35em;
+  background: var(--code); border-radius: 5px; padding: .1em .35em;
 }
 .bloc-code { display: block; padding: .8rem 1rem; margin-top: .4rem; white-space: pre; overflow-x: auto; }
 @media (max-width: 760px) { .installation { grid-template-columns: 1fr; } }
@@ -303,7 +337,7 @@ h3 { font-size: 1.3rem; font-weight: 500; }
 /* Confidentialité et contact */
 .duo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem; }
 .duo p { color: var(--gris); }
-.duo a { color: var(--texte); text-decoration-color: var(--or); text-underline-offset: 3px; }
+.duo a { color: var(--lien); text-decoration-color: var(--or); text-underline-offset: 3px; }
 @media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
 
 /* Pied de page */
@@ -321,4 +355,10 @@ h3 { font-size: 1.3rem; font-weight: 500; }
 .page-texte h2 { font-size: 1.6rem; margin: 2.8rem 0 .8rem; font-weight: 500; }
 .page-texte hr { border: 0; border-top: 1px solid var(--filet); margin: 2.5rem 0; }
 .page-texte a { text-decoration-color: var(--or); text-underline-offset: 3px; }
-.page-texte code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; background: #e7e9f0; padding: .1em .35em; border-radius: 4px; }
+.page-texte code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; background: var(--code); padding: .1em .35em; border-radius: 4px; }
+
+/* Sections qui suivent directement la précédente (même fond) */
+.section-suite { padding-top: 0; }
+
+/* Ancres : ne pas passer sous l'en-tête fixe */
+section[id] { scroll-margin-top: 70px; }
