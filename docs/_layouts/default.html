@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | default: site.title }} · Everary</title>
+  <meta name="theme-color" content="#161c30">
+  <link rel="icon" href="{{ '/assets/icon.png' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+</head>
+<body>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="{{ '/' | relative_url }}"><img src="{{ '/assets/logo-gold.png' | relative_url }}" alt="">Everary</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="{{ '/#fonctionnalites' | relative_url }}">Fonctionnalités</a>
+      <a href="{{ '/#captures' | relative_url }}">Captures</a>
+      <a href="{{ '/#nouveautes' | relative_url }}">Nouveautés</a>
+    </nav>
+    <a class="bouton bouton-or" href="{{ '/#telecharger' | relative_url }}">Télécharger</a>
+  </div>
+</header>
+<main class="page-texte">
+  <article class="conteneur">
+{{ content }}
+  </article>
+</main>
+<footer class="pied">
+  <div class="conteneur">
+    <div>
+      <p>© 2026 Everary. Tous droits réservés.</p>
+      <p>Everary est un projet indépendant et non officiel. Les contenus affichés proviennent de jw.org et restent la propriété de leurs détenteurs.</p>
+    </div>
+    <nav aria-label="Liens">
+      <a href="{{ '/' | relative_url }}">Accueil</a>
+      <a href="https://github.com/nodemse/everary">GitHub</a>
+      <a href="https://github.com/nodemse/everary/issues">Signaler un problème</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

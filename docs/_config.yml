@@ -1,0 +1,9 @@
+title: Everary
+lang: fr
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+exclude:
+  - screenshots
