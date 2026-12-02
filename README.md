@@ -1,0 +1,350 @@
+<p align="center">
+  <img src="https://github.com/nodemse/everary/blob/main/assets/icons/everary.jpg?raw=true" alt="Everary Logo" width="150">
+</p>
+
+<h1 align="center">Everary</h1>
+
+<p align="center">
+  <b>🇫🇷 Français</b> &nbsp;|&nbsp; <a href="README.en.md">🇬🇧 English</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white" alt="Flutter">
+  <img src="https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white" alt="Dart">
+  <img src="https://img.shields.io/badge/Plateformes-Android%20%7C%20Windows%20%7C%20macOS%20%7C%20Linux-3DDC84" alt="Plateformes">
+  <img src="https://img.shields.io/github/v/release/nodemse/everary?label=version" alt="Dernière version">
+  <img src="https://img.shields.io/badge/Langues-24-blue" alt="24 langues">
+  <img src="https://img.shields.io/badge/Th%C3%A8me-clair%20%2F%20sombre-444" alt="Thème clair / sombre">
+</p>
+
+Everary est une application développée avec Flutter pour enrichir la vie spirituelle d'un Témoin de Jéhovah.
+Elle propose une expérience moderne avec une interface fluide, une navigation intuitive et des outils pratiques conçus pour accompagner l'étude personnelle, les réunions, la prédication et l'organisation du quotidien théocratique.
+
+> ⚠️ **Application non officielle.** Everary est un projet indépendant, sans affiliation ni approbation de Watch Tower Bible and Tract Society of Pennsylvania ou de jw.org.
+>
+> Les publications, vidéos, enregistrements audio, images et autres contenus utilisés demeurent la propriété de leurs détenteurs respectifs et proviennent de jw.org.
+>
+> Everary ne produit, ne modifie et ne remplace aucun contenu spirituel. L'application a pour seul objectif de faciliter l'accès et l'organisation des ressources déjà mises à disposition sur jw.org.
+
+---
+
+## 📑 Sommaire
+
+- [Présentation](#-présentation)
+- [Captures d'écran](#-captures-décran)
+- [Fonctionnalités](#-fonctionnalités)
+- [Plateformes : téléphone, tablette et PC](#-plateformes--téléphone-tablette-et-pc)
+- [Installation](#-installation)
+- [Lancer le projet (développeurs)](#-lancer-le-projet-développeurs)
+- [Architecture du projet](#-architecture-du-projet)
+- [Technologies](#-technologies)
+- [Langues](#-langues)
+- [Contribuer](#-contribuer)
+- [Signaler un bug / proposer une idée](#-signaler-un-bug--proposer-une-idée)
+- [Licence](#-licence)
+
+---
+
+## ✨ Présentation
+
+**Everary** est une application conçue pour accompagner les Témoins de Jéhovah dans leur vie spirituelle au quotidien.
+
+Elle vise à :
+
+- Simplifier l'accès aux ressources et outils utiles,
+- Enrichir l'expérience d'étude grâce à des fonctionnalités complémentaires,
+- Offrir une interface moderne, rapide et agréable à utiliser,
+- Réunir dans une seule application tout le nécessaire pour l'organisation théocratique,
+- Proposer une expérience personnalisable adaptée aux besoins de chaque utilisateur.
+
+---
+
+## 📸 Captures d'écran
+
+## ☀️ Captures d'écran - Thème Clair
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/F/light/home.jpg" width="180"><br><sub>Accueil</sub></td>
+    <td align="center"><img src="docs/screenshots/F/light/bible.jpg" width="180"><br><sub>Bible</sub></td>
+    <td align="center"><img src="docs/screenshots/F/light/publications.jpg" width="180"><br><sub>Publications</sub></td>
+    <td align="center"><img src="docs/screenshots/F/light/videos.jpg" width="180"><br><sub>Vidéos</sub></td>
+    <td align="center"><img src="docs/screenshots/F/light/audios.jpg" width="180"><br><sub>Audios</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/F/light/meetings.jpg" width="180"><br><sub>Réunions</sub></td>
+    <td align="center"><img src="docs/screenshots/F/light/conventions.jpg" width="180"><br><sub>Conventions</sub></td>
+    <td align="center"><img src="docs/screenshots/F/light/predication.jpg" width="180"><br><sub>Prédication</sub></td>
+    <td align="center"><img src="docs/screenshots/F/light/personal.jpg" width="180"><br><sub>Personnel</sub></td>
+    <td align="center"><img src="docs/screenshots/F/light/search.jpg" width="180"><br><sub>Recherche</sub></td>
+  </tr>
+</table>
+
+<br>
+
+## 🌙 Captures d'écran - Thème Sombre
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/F/dark/home.jpg" width="180"><br><sub>Accueil</sub></td>
+    <td align="center"><img src="docs/screenshots/F/dark/bible.jpg" width="180"><br><sub>Bible</sub></td>
+    <td align="center"><img src="docs/screenshots/F/dark/publications.jpg" width="180"><br><sub>Publications</sub></td>
+    <td align="center"><img src="docs/screenshots/F/dark/videos.jpg" width="180"><br><sub>Vidéos</sub></td>
+    <td align="center"><img src="docs/screenshots/F/dark/audios.jpg" width="180"><br><sub>Audios</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/F/dark/meetings.jpg" width="180"><br><sub>Réunions</sub></td>
+    <td align="center"><img src="docs/screenshots/F/dark/conventions.jpg" width="180"><br><sub>Conventions</sub></td>
+    <td align="center"><img src="docs/screenshots/F/dark/predication.jpg" width="180"><br><sub>Prédication</sub></td>
+    <td align="center"><img src="docs/screenshots/F/dark/personal.jpg" width="180"><br><sub>Personnel</sub></td>
+    <td align="center"><img src="docs/screenshots/F/dark/search.jpg" width="180"><br><sub>Recherche</sub></td>
+  </tr>
+</table>
+
+### Tablette et PC
+
+<p align="center">
+  <img src="docs/screenshots/F/tablet.jpg" width="420" alt="Version tablette">
+  &nbsp;
+  <img src="docs/screenshots/F/desktop.jpg" width="520" alt="Version PC">
+</p>
+
+---
+
+## 🚀 Fonctionnalités
+
+### 📖 Lecture et étude
+- **Bible** (traductions disponibles dans beaucoup de langues) : lecture par chapitre, notes de bas de page, références, commentaires, guide de recherche, comparateur de versions d'un verset.
+- **Publications** (fichiers JWPUB) : téléchargement, import manuel, navigation par menus, recherche dans la publication.
+- **Texte du jour** et sélection d'**articles**, avec les nouveautés de jw.org.
+- **Boîte à outils d'enseignement**, éléments **Favoris**, **Fréquemment utilisés** et **Nouveautés** sur la page d'accueil.
+- Taille du texte, thème clair / sombre, surlignage et recherche dans la page.
+
+### 📚 Bibliothèque
+- Publications, vidéos et audios classés par catégories.
+- **Téléchargements** et **Mises à jour**.
+- Choix de la langue d'une publication ou d'un média.
+- Recherche dans toute la bibliothèque.
+
+### 🔎 Recherche
+Une recherche unifiée avec des onglets dédiés : Tout, Bible, Publications, Versets, Vidéos, Audios, Images, Notes, Champs de saisie, Dictionnaire, Wikipédia, Dictionnaire et Watchtower Online Library.
+
+### 📝 Notes et étude personnelle
+- **Notes** avec **Catégories** et champs de saisie dans les documents.
+- **Playlists** audio/vidéo avec découpage et lecteur dédié.
+- **Sauvegarde / transfert** de tes données personnelles (export, import, synchronisation avec Google Drive).
+
+### 🎬 Audio, Vidéo et Image
+- Lecteur **audio** avec paroles, lecture en arrière-plan et contrôles sur l'écran de verrouillage.
+- Lecteur **vidéo** avec **sous-titres**, plein écran et téléchargement hors ligne.
+- Mode **écran secondaire** pour afficher du contenu sur un second écran pour pc, les images, les vidéos et les versets de la Bible.
+
+### 🏠 Prédication et vie de l'asselblée locale
+- **Statut** personnel (proclamateur, pionnier…), objectifs d'heures et **rapport mensuel**.
+- **Études bibliques**, **Nouvelles visites**, séances de lecture liées aux documents.
+- **Territoire**, **Lettres et codes QR**.
+- **Personnes et contacts**, fiches des assemblées locales, **assistants** / attributions pour les réunions.
+- Import de contacts depuis l'appareil.
+
+### ⚙️ Divers
+- Interface en **24 langues**.
+- Liens profonds (ouverture directe de liens jw.org dans l'application), notifications pour le texte du jour, la lecture de la bible et le rapport de prédication.
+- Page de **retours / suggestions** intégrée à l'application.
+- Notes de version et page de **débogage** pour les testeurs.
+
+> Cette liste évolue avec l'application : n'hésite pas à consulter les notes de version dans **Paramètres → Notes de version**.
+
+---
+
+## 💻 Plateformes : téléphone, tablette et PC
+
+Everary est **adaptatif** : l'interface s'ajuste automatiquement à la taille de l'écran.
+
+| Appareil | Systèmes | Particularités |
+|---|---|---|
+| 📱 **Téléphone** | Android | Navigation par barre du bas, lecture une main, contrôles flottants audio. |
+| 📲 **Tablette** | Android | Mise en page élargie, plus d'éléments à l'écran, orientation portrait et paysage. |
+| 🖥️ **PC** | Windows, macOS, Linux | Mise en page large, barre latérale de navigation, glisser-déposer de fichiers, raccourcis souris/clavier, écran secondaire. |
+
+> ℹ️ iOS (iPhone / iPad) n'est pas proposé pour le moment.
+
+---
+
+## 📥 Installation
+
+Dernière version : **2.0.0** — toutes les versions sont sur la page [**Releases**](https://github.com/nodemse/everary/releases).
+
+| Plateforme | Fichier | Téléchargement |
+|---|---|---|
+| 🤖 Android (téléphone / tablette) | `everary-2-0-0.apk` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.0.0/everary-2-0-0.apk) |
+| 🪟 Windows | `everary-2-0-0.exe` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.0.0/everary-2-0-0.exe) |
+| 🍎 macOS | `everary-2-0-0.dmg` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.0.0/everary-2-0-0.dmg) |
+| 🐧 Linux | `everary-2-0-0.AppImage` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.0.0/everary-2-0-0.AppImage) |
+
+### Android
+1. Télécharge le fichier `.apk` sur ton téléphone ou ta tablette.
+2. Ouvre-le. Si Android le demande, autorise l'**installation d'applications de sources inconnues** pour ton navigateur ou ton gestionnaire de fichiers.
+3. Installe-le, puis lance Everary.
+
+### Windows
+
+1. Télécharge le fichier `.msix`.
+2. Double-clique sur le fichier téléchargé.
+3. Clique sur **Installer** pour lancer l'installation d'Everary.
+4. Une fois l'installation terminée, ouvre l'application depuis le menu Démarrer.
+
+
+### macOS
+1. Ouvre le fichier `.dmg` et glisse **Everary** dans le dossier **Applications**.
+2. Au premier lancement, si macOS bloque l'application (développeur non identifié), fais un **clic droit → Ouvrir**.
+
+### Linux
+```bash
+chmod +x everary-2-0-0.AppImage
+./everary-2-0-0.AppImage
+```
+
+---
+
+## 🛠️ Lancer le projet (développeurs)
+
+### Prérequis
+- [Flutter](https://docs.flutter.dev/get-started/install) (canal stable, avec une version de Dart récente)
+- Android Studio ou VS Code avec les extensions Flutter / Dart
+- Pour le PC : activer la plateforme souhaitée
+  ```bash
+  flutter config --enable-windows-desktop
+  flutter config --enable-macos-desktop
+  flutter config --enable-linux-desktop
+  ```
+
+### Étapes
+
+```bash
+# 1. Cloner le dépôt
+git clone https://github.com/nodemse/everary.git
+cd everary
+
+# 2. Installer les dépendances
+flutter pub get
+
+# 3. Lancer l'application
+flutter run                 # appareil / émulateur Android connecté
+flutter run -d windows      # ou : macos / linux
+```
+
+### Générer une version
+
+```bash
+flutter build apk --release        # Android  (.apk)
+flutter build windows --release    # Windows
+flutter build macos --release      # macOS
+flutter build linux --release      # Linux
+```
+
+---
+
+## 🧱 Architecture du projet
+
+Le code est organisé **par fonctionnalité** :
+
+```
+lib/
+├─ main.dart
+├─ app/        démarrage, navigation (shell), services applicatifs
+├─ core/       API, constantes, thème (app_colors, app_dimens), utilitaires, WebView
+├─ data/       bases de données, modèles, dépôts, contrôleurs, requêtes JWPUB (jwpub/)
+├─ features/   audio, bible, daily_text, document, feedback, home, library, notes,
+│              personal, playlists, predication, publication, search, settings,
+│              video, workship…
+├─ shared/     widgets, dialogues et actions communs
+├─ i18n/       traductions (générées)
+└─ generated/  fichiers générés
+```
+
+Conventions : couleurs dans `AppColors`, espacements et rayons dans `AppSpacing` / `AppRadius`, logique d'écran dans des `*Controller`.
+
+---
+
+## 🧰 Technologies
+
+- **Flutter / Dart** — interface multiplateforme (mobile, tablette, PC)
+- **SQLite** (`sqflite`) — bases de publications JWPUB et données personnelles
+- **media_kit**, **audio_service** — lecture audio / vidéo, lecture en arrière-plan
+- **WebView** — affichage des document des publications
+- **dio** — requêtes réseau, téléchargements
+- **share_plus**, **permission_handler**, **file_picker**, **desktop_drop** — partage, permissions, fichiers, glisser-déposer
+
+---
+
+## 🌍 Langues
+
+L'application est disponible en **24 langues** :
+
+- Afrikaans
+- Amharique
+- Arabe
+- Assamais
+- Aymara
+- Azéri
+- Allemand
+- Anglais
+- Espagnol
+- Persan (Farsi)
+- Français
+- Galicien
+- Hongrois
+- Italien
+- Japonais
+- Coréen
+- Népalais
+- Néerlandais
+- Portugais
+- Russe
+- Turc
+- Chinois simplifié
+- Chinois traditionnel (Hong Kong)
+- Chinois traditionnel (Taïwan)
+
+La langue est automatiquement définie en fonction de celle de l'appareil, mais peut être modifiée à tout moment dans **Paramètres**.
+
+Ce README existe en : [🇫🇷 Français](README.md) · [🇬🇧 English](README.en.md)
+
+---
+
+## 🤝 Contribuer
+
+Les retours et suggestions sont les bienvenus.
+
+Si vous avez une idée d'amélioration ou si vous rencontrez un problème, n'hésitez pas à ouvrir une issue ou à utiliser la page **Retours** intégrée à l'application.
+
+Les contributions au code peuvent être proposées via une Pull Request et seront étudiées au cas par cas.
+
+---
+
+## 🐞 Signaler un bug / proposer une idée
+
+- Ouvre une **issue** : https://github.com/nodemse/everary/issues
+- Indique si possible :
+  - Ton appareil (téléphone, tablette ou PC)
+  - Le système d'exploitation
+  - La version d'Everary
+  - Les étapes permettant de reproduire le problème
+  - Une capture d'écran si nécessaire
+- Tu peux également utiliser la page **Retours** intégrée à l'application.
+
+---
+
+## 📄 Licence
+
+© 2026 Everary. Tous droits réservés.
+
+Le code source, les ressources graphiques, le nom, le logo et l'identité visuelle d'Everary ne peuvent être copiés, modifiés, redistribués ou réutilisés sans autorisation écrite préalable.
+
+Les publications, vidéos, enregistrements audio, images et autres contenus affichés dans l'application proviennent de jw.org et demeurent la propriété de leurs détenteurs respectifs.
+
+Everary est un projet indépendant et non officiel.
+
+---
+
+<p align="center">Fait par Noam avec ❤️ et Flutter</p>

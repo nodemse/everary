@@ -1,0 +1,1789 @@
+# Changelog
+
+Tous les changements notables de **Everary** (anciennement JW Life), de la version la plus récente à la plus ancienne.
+Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02/09/2025 au 16/10/2025) précèdent la version 1.0.1 et proviennent du journal de développement.
+
+<details>
+<summary><b>Sommaire</b></summary>
+
+- [v2.0.0 (22/11/2026)](#v200-22112026)
+- [v1.4.11 (14/02/2026)](#v1411-14022026)
+- [v1.4.10 (05/02/2026)](#v1410-05022026)
+- [v1.4.9 (01/02/2026)](#v149-01022026)
+- [v1.4.8 (31/01/2026)](#v148-31012026)
+- [v1.4.7 (15/01/2026)](#v147-15012026)
+- [v1.4.6 (13/01/2026)](#v146-13012026)
+- [v1.4.5 (11/01/2026)](#v145-11012026)
+- [v1.4.4 (07/01/2026)](#v144-07012026)
+- [v1.4.3 (06/01/2026)](#v143-06012026)
+- [v1.4.2 (05/01/2026)](#v142-05012026)
+- [v1.4.1 (04/01/2026)](#v141-04012026)
+- [v1.4.0 (04/01/2026)](#v140-04012026)
+- [v1.3.4 (31/12/2025)](#v134-31122025)
+- [v1.3.3 (31/12/2025)](#v133-31122025)
+- [v1.3.2 (30/12/2025)](#v132-30122025)
+- [v1.3.1 (29/12/2025)](#v131-29122025)
+- [v1.3.0 (27/12/2025)](#v130-27122025)
+- [v1.2.5 (14/12/2025)](#v125-14122025)
+- [v1.2.4 (11/12/2025)](#v124-11122025)
+- [v1.2.3 (09/12/2025)](#v123-09122025)
+- [v1.2.2 (07/12/2025)](#v122-07122025)
+- [v1.2.1 (26/11/2025)](#v121-26112025)
+- [v1.2.0 (25/11/2025)](#v120-25112025)
+- [v1.1.0 (17/11/2025)](#v110-17112025)
+- [v1.0.7 (04/11/2025)](#v107-04112025)
+- [v1.0.6 (31/10/2025)](#v106-31102025)
+- [v1.0.5 (23/10/2025)](#v105-23102025)
+- [v1.0.4 (22/10/2025)](#v104-22102025)
+- [v1.0.3 (21/10/2025)](#v103-21102025)
+- [v1.0.2 (20/10/2025)](#v102-20102025)
+- [v1.0.1 (19/10/2025)](#v101-19102025)
+- [16/10/2025](#16102025)
+- [14/10/2025](#14102025)
+- [06/10/2025](#06102025)
+- [04/10/2025](#04102025)
+- [03/10/2025](#03102025)
+- [25/09/2025](#25092025)
+- [20/09/2025](#20092025)
+- [16/09/2025](#16092025)
+- [11/09/2025](#11092025)
+- [10/09/2025](#10092025)
+- [08/09/2025](#08092025)
+- [05/09/2025](#05092025)
+- [02/09/2025](#02092025)
+
+</details>
+
+---
+
+## v2.0.0 (22/11/2026)
+
+### 🚀 Nouvelles Fonctionnalités
+
+- **Nouveau nom** – JW Life devient **Everary** : l’application porte ce nom sur toutes les plateformes (Android, Windows, macOS et Linux).
+- **Version PC** – Ajout de la version PC (Windows, macOS et Linux), avec une mise en page large, une fenêtre redimensionnable et une barre latérale de navigation extensible comme dans JW Library PC. Toutes les pages de l’application sont adaptées au PC et à la tablette en paysage.
+- **Version PC** – La recherche s’intègre directement dans la barre d’application sur PC.
+- **Version PC** – Le raccourci clavier « Retour arrière » permet de revenir en arrière et le défilement à la souris / au pavé tactile est adapté.
+- **Version PC** – Il est possible de glisser-déposer des fichiers (.jwpub, .jwlibrary, .jwlplaylist) sur la fenêtre d’Everary pour les importer.
+- **Version PC** – Les vidéos ont leur propre fenêtre plein écran sur PC.
+- **Version PC** – La version Windows est distribuée en MSIX (nom Everary) et se met à jour automatiquement.
+- **Deuxième écran (PC)** – Il est possible d’afficher une vue sur un deuxième écran avec le texte de l’année en fond. Les images, les vidéos et les versets s’y affichent avec un fondu ; un verset est affiché avec le fond dédié et sa taille de texte s’ajuste automatiquement pour tenir à l’écran.
+- **Deuxième écran (PC)** – Les images affichées en plein écran dans l’application (avec leurs flèches et leur liste de miniatures) sont aussi envoyées sur le second écran, et la lecture d’une vidéo peut y être envoyée avec ses commandes (lecture, pause, avance).
+- **Deuxième écran (PC)** – Nouveaux réglages dans les Paramètres : activer l’affichage, choisir l’écran, choisir la langue du texte de l’année, ouverture automatique au démarrage ; la fenêtre peut être déplacée vers un autre écran ou passée en plein écran.
+- **Fenêtres d’information** – Nouveau système de fenêtres : on peut ouvrir plusieurs fenêtres, chacune avec ses onglets, et leur donner quatre états (normale, personnalisée, réduite, plein écran). Les fenêtres réduites se placent au-dessus de la barre du bas. Position et taille sont mémorisées séparément en portrait et en paysage. Avant, il n’y avait qu’une seule fenêtre déplaçable avec un historique de retour.
+- **Fenêtres d’information** – Une fenêtre s’ouvre immédiatement avec un rond de chargement (à la couleur principale), puis son contenu la remplace ; si le lien mène directement à un document, l’onglet se referme tout seul.
+- **Fenêtres d’information** – Le titre d’un onglet s’adapte à la largeur disponible (taille ou variante plus courte) et des chevrons permettent d’aller d’un onglet à l’autre.
+- **Fenêtres d’information** – Sur PC et tablette, la fenêtre principale s’ancre dans un panneau latéral dès que l’écran fait 600 px de large ou plus, et repasse en fenêtre flottante en dessous (rotation, redimensionnement de la fenêtre, ouverture de la barre latérale). Le contenu reste au même endroit pendant ce changement, alors qu’avant la fenêtre « sautait » en haut.
+- **Fenêtres d’information** – Le bouton flottant qui ouvre la fenêtre principale se replace correctement après une rotation et ne clignote plus en portrait ; un second bouton permet de revenir à l’affichage d’origine du document.
+- **Fenêtres d’information** – Un lien dont la fenêtre est ouverte reste grisé tant que cette fenêtre existe, puis retrouve son aspect normal.
+- **Fenêtres d’information** – Les fenêtres se ferment automatiquement en portrait quand un lien mène à un document de la même publication, pour afficher directement la page.
+- **Fenêtre principale** – Ajout d’une fenêtre principale permanente regroupant, pour la page affichée : mes notes, l’aperçu du chapitre, les versets avec leur contenu (commentaires, médias, notes de bas de page, guide de recherche) ou les notes de bas de page d’un article. Les données sont préchargées dès l’affichage de la page, la fenêtre s’ouvre donc d’un coup et retrouve sa position de défilement après un retour de lien ou une modification de note. Elle affiche aussi un lien "Renvois" qui ouvre toutes les Références dans un onglet séparé trié par catégorie de note.
+- **Fenêtre principale** – Dans la Bible, toucher un verset mène la fenêtre au bon verset (ou au premier verset suivant qui a du contenu) ; le titre du chapitre a son propre bloc avec ses commentaires et ses notes.
+- **Fenêtre principale** – Ajout de l’aperçu du chapitre (titre du document d’aperçu, arbre complet pour la classe 115, ou liens bleus qui ouvrent leurs enfants dans une fenêtre).
+- **Notes de bas de page** – Un appui court sur un appel de note dans la Bible la met en évidence dans la fenêtre principale et y défile ; toucher une note dans la fenêtre met son appel en évidence dans la page. La note choisie garde un fond gris jusqu’à ce qu’une autre soit choisie. L’appui long ouvre toujours une fenêtre dédiée.
+- **Guide de recherche** – Le lien du guide de recherche (et les vidéos du guide « Bonne nouvelle selon Jésus ») s’affichent dans la fenêtre principale ; la fenêtre du guide s’ouvre tout de suite et ne cherche les publications qu’au clic. Le guide est relu à chaque changement de notes, alors qu’avant une note supprimée restait affichée.
+- **Infos d’un paragraphe** – Le bouton diamant d’un article ouvre maintenant tout d’un coup : mes notes, les notes de bas de page, les versets cités (avec leur texte et le nom de la Bible), les notes d’étude et les extraits de publications avec leur texte ; les vidéos et autres liens sont des lignes cliquables. Les questions qui visent le paragraphe sont affichées tout en haut, et le titre est le numéro du paragraphe.
+- **Infos d’un verset** – Ajout d’un onglet qui contient tout sur le verset, en plus des onglets Commentaires, Médias, Guide de recherche, Notes en bas de page, Versions et Dictionnaire. L’onglet actif et les blocs dépliés sont conservés quand la fenêtre est redessinée.
+- **Infos d’un verset** – Ajout d’un bouton « Personnaliser » pour choisir les Bibles affichées. Si aucune Bible n’est téléchargée, un bloc propose d’en télécharger une, et les fenêtres se mettent à jour automatiquement quand on ajoute ou retire une Bible. Un message indique quand un verset est absent d’une traduction.
+- **Infos d’un verset** – Les notes personnelles sont désormais présentes dans les informations d’un verset.
+- **Extraits** – Ajout d’un bouton « Traduire » sous un extrait : un rond de chargement s’affiche puis la traduction apparaît en dessous de l’original, qui n’est jamais retardé.
+- **Surlignage sur les fenêtres** – Il est désormais possible de surligner, souligner ou mettre en couleur le texte dans les fenêtres sur une webview comme sur la page principale. Il est également possible de surligner les notes d'études sur la fenêtre principal de la bible.
+- **Synchronisation** – Les surlignages et les notes sont relus dans toutes les fenêtres ouvertes (versets, extraits, commentaires, notes de bas de page, références) dès qu’ils changent ; avant seules les pages principales étaient actualisées.
+- **Notes** – Ajout d’un tableau de bord des notes de la page : la note choisie est mise en évidence et son champ prend le focus avec le curseur en fin de texte. Si la note existe déjà dans le tableau de bord, on y va directement au lieu d’ouvrir une fenêtre en double.
+- **Notes** – Les notes sont rangées dans l’ordre des surlignages, les notes sans surlignage étant placées à la fin.
+- **Notes** – L’icône « plusieurs notes » ouvre dans une seule fenêtre la liste de toutes les notes du paragraphe (appui long sur l’icône) ; la note supprimée disparaît de la liste et la fenêtre se ferme quand elle est vide.
+- **Notes** – Une note modifiée dans une fenêtre est synchronisée en direct dans toutes les autres fenêtres où elle apparaît, sans déplacer le curseur de saisie. La hauteur des zones de texte est recalculée en continu (avant, elle n’était calculée qu’une fois).
+- **Notes** – Une note créée, modifiée ou supprimée ailleurs dans l’application est maintenant répercutée dans la page ouverte (icônes, tableau de bord, onglets, guide de recherche) ; avant ce lien n’existait pas.
+- **Notes** – L’icône de note est un glyphe dessiné qui prend la couleur de la note, et son emplacement et celui des signets sont recalculés quand la mise en page change.
+- **Catégories de notes** – Pendant la saisie d’une catégorie, une liste de suggestions s’affiche (navigation au clavier et à la molette, sélection par clic).
+- **Sélection** – Les mots peuvent être sélectionnés avec de petites flèches pour passer de mot en mot, ou en restant appuyé dessus. Deux poignées permettent ensuite d’étendre ou de réduire la sélection, et de petites icônes apparaissent sous le mot sans gêner le surlignage.
+- **Sélection** – Le stylet (S Pen, Xiaomi Focus Pen…) surligne comme sur du papier : on pose la pointe et on glisse sur le texte, sans appui long ; le doigt continue de faire défiler et un simple appui du stylet reste un clic. Le bouton latéral garde le rôle de clic droit.
+- **Sélection** – Sur PC, la sélection et le surlignage se font à la souris (glisser) et le clic droit ouvre le menu contextuel.
+- **Affichage Image / Texte** – Le choix d’affichage est mémorisé par publication et un second bouton permet de revenir à l’affichage d’origine du document. Ajout du mode image pour le livre « Courage ».
+- **Paroles et sous-titres** – Les pages de paroles et de sous-titres utilisent maintenant le même moteur que les articles : chaque paragraphe a sa barre d’outils (paroles : copier, partager, audio ; sous-titres : copier, partager, vidéo).
+- **Signets** – Les couleurs des signets sont dessinées (plus d’images) et leur position est recalculée quand la page change de taille.
+- **Lecteur vidéo flottant** – Il est possible de mettre une vidéo en petit : elle devient une fenêtre flottante, déplaçable, et on continue à utiliser l’application. La jaquette de l’audio et le chronomètre peuvent aussi flotter par-dessus l’application.
+- **Google Cast** – Ajout de la prise en charge de Google Cast pour les vidéos : choix de l’appareil, lecture, pause, avance et retour, file de lecture.
+- **Lecteur audio et vidéo** – Nouveau moteur de lecture (media_kit) : vitesse de lecture, volume, mode boucle, lecture aléatoire, et pour l’audio réglage de la hauteur du son par demi-tons. Les réglages de vitesse, volume, boucle, résolution et sous-titres sont mémorisés, ainsi que le choix de la résolution préférée.
+- **Lecteur vidéo** – Sélection automatique de la meilleure résolution grâce à une mesure rapide du débit réseau (mise en cache quelques minutes), choix manuel de la résolution, de la vitesse et de la boucle, action de fin au choix avec affichage de l’élément suivant, et possibilité de réduire la vidéo.
+- **Lecteur audio** – Le lecteur audio et son affichage plein écran utilisent le même moteur que la vidéo ; la lecture reprend correctement quand une vidéo ou un autre média prend la main.
+- **Paroles** – Les paroles sont synchronisées avec l’audio (le passage lu est mis en évidence), avec recherche et flèches de résultat, partage du lien, code QR et affichage des contrôles qui se masque au défilement.
+- **Sous-titres** – La page des sous-titres permet de rechercher, de copier le texte et d’ouvrir la vidéo en fenêtre flottante.
+- **Playlists** – Ajout d’une page pour rogner un élément de playlist (début et fin) avec une bande d’aperçu en images, des poignées et un bouton de lecture ; la barre de rognage s’affiche dans la liste.
+- **Playlists** – Il est possible de dupliquer un élément, de les réordonner par glisser-déposer (sauvegarde de l’ordre en base) et de choisir l’action de fin de chaque élément. Un message indique quand aucun élément de la liste n’est téléchargé, et l’application demande si on veut diffuser en ligne quand un élément n’est pas disponible hors ligne.
+- **Chronomètre** – Ajout d’un chronomètre avec tours qui flotte par-dessus les pages de lecture et l’application, déplaçable, et d’une page dédiée dans l’onglet Réunions.
+- **Recherche** – Ajout des pages de résultats pour les recherches jw.org avec le type de recherche, d’un onglet Dictionnaire (Wiktionnaire) et des tris « Pertinence », « Les + récents » et « Les - récents ».
+- **Recherche** – Les résultats sont présentés par sections (versets, index, vidéos, audios, publications, articles) avec pagination, et chaque onglet (Tout, Bible, Publications, Vidéos, Audios, Images, Notes, Champs de saisie, Versets, Dictionnaire, Wikipédia, WOL) conserve son état.
+- **Bibliothèque** – Les vidéos se chargent progressivement et la recherche dans une catégorie utilise un délai de saisie ; les publications peuvent être toutes téléchargées en une fois.
+- **Accueil** – Ajout du tirer-pour-actualiser et de pages « Voir tout » pour les articles, les favoris, les éléments fréquemment utilisés, la boîte à outils d’enseignement, les nouveautés et les dernières publications, vidéos et audios.
+- **Accueil** – Les articles reprennent les styles des bannières de jw.org (sans image, dégradés, position du texte, clair ou sombre) et s’adaptent à la taille de l’écran. Les favoris dont la publication n’est pas téléchargée sont maintenant affichés.
+- **Accueil** – Ajout d’une bannière d’information, pilotée à distance, et d’un message d’identification demandé avant d’utiliser la page Retours.
+- **Prédication** – Refonte de la page : nombre de cours bibliques et de nouvelles visites, statut du proclamateur et heures du mois directement visibles.
+- **Prédication – statuts** – Ajout des statuts de proclamateur (proclamateur baptisé ou non, pionnier auxiliaire, permanent ou spécial) avec objectif d’heures, calcul au prorata, mois de début, option « conserver le statut les mois suivants », statuts futurs et année de service.
+- **Prédication – temps** – Ajout de l’enregistrement du temps dans le ministère : calendrier mensuel, activités avec heures, minutes et crédit, compagnons de prédication, cours biblique associé, notes, et rapport mensuel à partager.
+- **Prédication – cours bibliques** – Ajout de la liste des cours bibliques et de leur détail : dernier et prochain cours, séances ajoutées manuellement ou enregistrées automatiquement depuis la lecture d’un document, modification et suppression.
+- **Prédication – visites** – Ajout de la liste des nouvelles visites et de leur détail, avec séances manuelles ou issues d’une lecture, modification et suppression.
+- **Prédication – territoires et courriers** – Ajout des pages Territoires et Courriers & QR : création, liste et suppression (avec confirmation).
+- **Personnes et contacts** – On peut maintenant enregistrer des personnes dans l’application (saisie manuelle ou import depuis les contacts de l’appareil, avec lien vers le contact) avec un statut (étudiant biblique, proclamateur baptisé ou non) et un rôle (ancien, assistant ministériel), pour gérer les cours bibliques et les visites. La liste permet la recherche, la sélection multiple, la suppression et la modification.
+- **Profil** – Ajout d’une page « Mon profil » (nom, naissance, baptême, e-mail, adresse, notes) et d’un en-tête de statut dans l’onglet Personnel, qui regroupe maintenant la lecture de la Bible, les notes et catégories, et les playlists.
+- **Réunions** – La page est séparée en onglets Réunions et Assemblées, avec le téléchargement du contenu affiché pour chacune.
+- **Réunions** – Ajout de la page des assistants (compteur au clavier ou aux boutons), du choix des attributions (une personne de l’annuaire, un contact ou une nouvelle personne) et de la sélection multiple de contacts.
+- **Réunions** – La recherche de congrégation affiche des suggestions au fil de la saisie et la fiche d’une congrégation (groupes, informations) est refaite.
+- **Google Drive** – Ajout d’une option pour mettre sa sauvegarde JW Library sur Google Drive : il suffit de se connecter pour envoyer ou récupérer la sauvegarde des données utilisateur. Un avertissement s’affiche si le cloud est moins récent que l’appareil, et la synchronisation indique sa progression.
+- **Transfert rapide** – Ajout du transfert local de la sauvegarde d’un appareil à l’autre, sans Internet : un appareil reçoit, l’autre envoie, avec recherche des appareils à proximité, progression et installation de la sauvegarde.
+- **Retours utilisateurs** – Ajout d’une page pour partager des bugs et des suggestions. Tout le monde avec l’application et un nom d’utilisateur peut publier des suggestions, des bugs et des commentaires (avec images) et les liker.
+- **Retours utilisateurs** – On peut chercher, filtrer par type et par statut, n’afficher que « mes retours » et trier la liste ; la page de détail affiche l’historique, les réponses (avec réponse à un commentaire, modification, suppression et likes) et les informations de l’appareil sont jointes automatiquement.
+- **Retours utilisateurs** – Les administrateurs peuvent changer le statut et la priorité, épingler, verrouiller et répondre de façon officielle.
+- **Configuration à distance** – Ajout d’une configuration (app_config.json) récupérée au démarrage et conservée en cache pour fonctionner hors ligne : bannière d’information, message d’accueil affiché une seule fois, mise à jour obligatoire, désactivation de l’application ou d’un appareil (écran de blocage), dates des Mémoriaux, ordre de la boîte à outils d’enseignement et version des polices.
+- **Mises à jour** – La mise à jour automatique propose la nouvelle version avec ses notes de version, peut être rendue obligatoire, et télécharge puis installe le fichier adapté à l’appareil : l’APK correspondant à l’architecture du téléphone sur Android (arm64-v8a, armeabi-v7a ou x86_64), le paquet MSIX sur Windows, le DMG sur macOS et l’AppImage sur Linux.
+- **Mises à jour (Windows)** – Le paquet MSIX est installé automatiquement puis l’application redémarre ; si l’installation silencieuse échoue, l’installateur d’applications de Windows s’ouvre à la place.
+- **Mises à jour (macOS)** – L’application est remplacée automatiquement à partir du DMG téléchargé, puis relancée.
+- **Mises à jour (Linux)** – L’AppImage en cours est remplacée par la nouvelle version, puis l’application redémarre.
+- **Conditions d’utilisation** – Ajout des conditions générales d’utilisation, à lire jusqu’au bout et à accepter au premier lancement. Les fenêtres de démarrage (conditions, mise à jour, message) s’affichent dans l’ordre.
+- **Paramètres** – Ajout des sections Cloud (récupérer / sauvegarder), Affichage vidéo (deuxième écran) et Légal (conditions d’utilisation), et d’un accès au fichier de log et aux licences open source.
+- **Débogage** – Ajout d’une page de débogage : copier ou envoyer le fichier de logs, détacher toutes les bases de données, supprimer le catalogue et le médiateur, exporter la sauvegarde et la synchroniser ou l’envoyer directement sur le Cloud.
+- **Notes de version** – La page des mises à jour de l’application est filtrable par version et masque ses contrôles au défilement.
+- **Widget** – Ajout d’un widget d’écran d’accueil pour épingler une publication.
+- **Performance** – Ajout d’une option pour rendre la lecture (WebView) moins fluide mais l’application plus fluide lors des transitions.
+- **Langue des Signes** – La langue des signes est maintenant prise en compte dans l'application. Les publications sont gérés comme sur JW Library. On peut afficher la vidéo ou le texte. Et les versets sont bien données en référence dans la fenêtre avec tous les versets.
+- **Ouvrir les fichiers** – On peut maintenant ouvrir des fichiers vidéos et audios depuis l'app dans un Explorateur de fichier. Il vont être importé.
+- **Fenêtre Importer Médias** – Cette fenêtre permet d'importer une vidéo ou un audio et qui vérifie qu'il est bien du catalog pour importer. Il suffit de Drag&Drop un fichier dans la fenêtre principale.
+- **AudioMarker** – La table AudioMarker permet d'enregitrer les marker des paragraphes pour les auddios quand on en télécharge un.
+- **Fenêtre Télécharger les médias** – Il y a maintenant un bouton télécharger les médias sur la page des chapitres de la bible. La fenêtre a été corrigé et amélioré sur toutes les fois où on l'ouvre.
+- **Notification** – Ajout d'une notification pour le rapport de prédication le premier du mois.
+
+### 🧩 Améliorations de l’Expérience
+
+- **Interface** – Grosse amélioration du corps de l’application : nouvelle navigation, nouvelle interface et toutes les pages adaptées aux grands écrans.
+- **Interface** – Les fonds de toute l’application ne sont plus en noir en mode sombre mais en un peu plus gris, et les couleurs, espacements et rayons sont centralisés pour une interface cohérente.
+- **Interface** – Sur la page de chargement, l’icône d’Everary est en bleu comme celle de l’application, avec la couleur principale de l’utilisateur.
+- **Interface** – Les petites images des fenêtres ne sont plus des images mais des icônes dessinées (nouvelle police d’icônes complète), et les images de types de publications et de signets ont été remplacées par des icônes.
+- **Interface** – Le sélecteur de date a été amélioré.
+- **Interface** – Les pages d’article qui ont une image en haut sont mieux agencées.
+- **Interface** – Le design des recherches a été repensé pour que ce soit plus joli, et les barres de recherche sont optimisées sur PC et mobile (flèches pour passer d’un résultat à l’autre).
+- **Interface** – Les playlists et les catégories pour les notes ont été améliorées : plus de bugs.
+- **Interface** – Les noms des attributs de publication (gros caractères, langue des signes, formulaires…) sont traduits.
+- **Démarrage** – Le démarrage est plus rapide : seul l’indispensable est chargé avant la première image, le reste est lancé ensuite par ordre de priorité et les WebViews sont préchauffées. Les données se chargent plus rapidement au début de l’application, et si une donnée ne se charge pas elle n’empêche plus le bon fonctionnement de l’application.
+- **Démarrage** – Les accès aux bases de données sont sécurisés : nouvelle tentative automatique quand une base est occupée, chargement des catégories de médias à la demande et verrou sur le catalogue.
+- **WebView** – Les WebViews ont maintenant chacune un fichier .html, .js et .css chargés en local (la page n’est plus construite à chaque ouverture), ce qui accélère l’ouverture ; les fichiers de la WebView sont stockés en local et plus sur GitHub.
+- **WebView** – Les pages voisines sont préparées pendant les moments d’inactivité, sans ralentir la page affichée ; le spinner n’est retiré que lorsque la première page est réellement affichée.
+- **WebView** – Le défilement vers un verset ou un paragraphe attend que la mise en page soit stable et s’arrête si l’utilisateur touche l’écran ; le carrousel de pages se recale après un changement de largeur.
+- **WebView** – Les marges des fenêtres dans une page de lecture sont mieux gérées, les barres d’outils sont bien placées quelle que soit la taille de l’écran et la position des notes est mieux gérée.
+- **WebView** – Le surlignage est plus rapide et mieux géré.
+- **WebView** – Le clavier et les barres système sont mieux gérés sur Android : les hauteurs des barres sont renvoyées à la WebView à chaque rotation (avant elles restaient figées en portrait), la zone de saisie reste visible au-dessus du clavier et le curseur est restauré si les barres se masquent.
+- **WebView** – Quand on change la langue ou la taille du texte, les textes des fenêtres déjà affichées sont mis à jour sans recharger la page.
+- **Publications** – Les menus des publications se chargent plus vite grâce à un cache, et la recherche dans le menu des publications est plus rapide (multi-mots).
+- **Langues** – Les fenêtres de choix de langue ont été optimisées : cache, langues recommandées, médias déjà téléchargés, barre de progression.
+- **Liens et fichiers partagés** – Les liens jw.org / wol et les fichiers .jwpub, .jwlibrary et .jwlplaylist partagés vers l’application sont gérés par un nouveau service qui évite les doublons et attend que l’application soit prête.
+- **Réseau** – Les requêtes réseau sont plus optimisées grâce à un fichier d’API amélioré qui centralise tous les serveurs utilisés.
+- **Stockage** – Les dossiers de l’application sont mieux gérés.
+- **Notifications** – Les textes des notifications ont été traduits et les téléchargements disposent de deux canaux (progression et fin de téléchargement).
+- **Traductions** – Des textes qui étaient en dur ont été traduits pour les langues qui n’avaient pas le texte (258 nouveaux textes).
+- **Sécurité des données** – Le fichier mepsunit.db n’est plus stocké décodé sur GitHub : il est chiffré dans mepsunit.jwdat, embarqué dans l’application, puis décodé au lancement.
+- **Journalisation** – Des logs sont maintenant enregistrés dans un fichier qu’il est possible d’envoyer au développeur quand il y a une erreur, et les erreurs sont remontées pour qu’il y ait moins de bugs.
+- **Paramètres** – Les envois de bugs et de suggestions ne sont plus dans les Paramètres : ils passent par la page Retours.
+- **Paramètres** – Une option mise en évidence dans les Paramètres (streaming, téléchargement en données mobiles, mode hors ligne) est atteinte directement par défilement.
+- **Vue Image en plein écran** – Ajout du widget NoteWidget sur la page des Images en plein écran si la note était ouverte. Elle s'enlève en même temps que les controls quand on clique dessus. Les images qui sont dans la bible d'étude ont maintenant la description dans un webview à côté avec les versets associés à l'image. Les images en bas sont triées par chapitre de la Bible.
+- **RTL** – Le RTL est mieux gérer pour le Webview. Fenêtre, barre de scroll etc.
+- **Texte du jour** - Le texte du jour utilise maintenant la même police que sur le webview.
+
+### 🐞 Corrections & Stabilité
+
+- Correction de liens dans les publications qui ne marchaient pas comme prévu ou qui allaient sur le site au lieu de s’ouvrir dans l’application.
+- Correction de la recherche des réunions.
+- Correction de plusieurs bugs dans les playlists et dans les catégories de notes, et message clair quand une catégorie du même nom existe déjà.
+- Quand on change le thème de l’application, les pages avec un WebView se mettent bien à jour.
+- Les playlists s’exportent correctement sur la version PC, avec un message en cas d’échec.
+- Un message explicite s’affiche quand le format d’un fichier importé n’est pas le bon (extension reçue et formats attendus), y compris pour plusieurs fichiers.
+- Les notes créées, modifiées ou supprimées en dehors de la page ouverte ne restaient jamais répercutées dans la page : c’est corrigé.
+- Le guide de recherche n’était jamais rafraîchi : une note supprimée restait affichée. Il est maintenant relu à chaque changement.
+- Le tableau de bord des notes empilait des doublons à cause d’une comparaison d’identifiants qui ne trouvait jamais la note : corrigé.
+- Une fenêtre d’information ne saute plus en haut lors d’un changement de mise en page (plein écran, rotation, panneau latéral).
+- Le bouton flottant des fenêtres apparaissait une seconde puis disparaissait en portrait sur petit écran : corrigé.
+- Le curseur et le clavier ne sont plus perdus quand les barres se masquent ou s’affichent pendant la saisie d’une note.
+- Plusieurs ouvertures simultanées des bases de la Bible pouvaient échouer à la première ouverture d’une fenêtre : les requêtes sont maintenant faites une à une.
+- La suppression d’une personne est atomique : plus de données résiduelles en cas d’interruption.
+- Un lien ou un fichier partagé n’est plus traité deux fois.
+- Meilleure gestion du clavier et des barres système sur Android.
+- Quand on surlignait par dessus un soulignage il se mélangeait. Maintenant il est impossible de mettre un surlignage et soulignage sur le même mot il le remplace instantanément
+- Le surlignage entre les extraits et la page principal sur un webview était parfois différent. Particulièrement sur les publications plus anciennes.
+- Quand on a une note d'étude sur une publication, il va chercher la note d'étude dans la bible d'étude de la lanague de la publciation en priorité et plus sur celle qui est affiché dans l'onglet "Bible".
+- Quand on faisait "Envoyer un lien" "Générer un QR Code" sur un document de la réunion dans l'onglet "Culte" des fois le partage n'était pas possible.
+- Dans une playlist, il considérait les audio comme des vidéos, donc on ne pouvait pas faire "Autre langues", etc.
+- Les articles en page d'accueil regarde maintenant si l'image ets différentes d'un article, si elle est différente il va considérer que c'est un nouvel article.
+
+### 📦 Mises à Jour Techniques
+
+- Remplacement de Realm par SQLite pour le catalogue des médias (nouvelle base Mediator) : suppression de realm.
+- Lecture audio et vidéo migrée vers media_kit (remplace just_audio, video_player, audio_info et flutter_video_info), WebView migré vers webview_plus (remplace flutter_inappwebview), fenêtre vidéo flottante interne (remplace pip_view), navigation par go_router.
+- DocumentView.js (déplacé de assets/html vers assets/webapp) a été entièrement réécrit : nouveau gestionnaire de fenêtres (DialogWindows / DialogTab), fenêtre principale, panneau latéral, ancrage du défilement, synchronisation des notes, gestion du stylet et des poignées de sélection.
+- Ajout de DocumentStyle.css et JwDocumentStyle.css (feuilles de style dédiées), de ContentView.html (vue de contenu), de YearTextView.html (second écran) et de polices Noto Sans en local ; DocumentView.html est réduit à une coquille qui charge le script.
+- Ajout de dependency_overrides pour media_kit et media_kit_video (dépôt GitHub officiel).
+- Ajout de workflows GitHub Actions : à chaque nouvelle version, construction et publication automatiques (APK Android par architecture, MSIX Windows, AppImage Linux, DMG macOS), mise à jour de api/app_config.json (version, liens, notes de version) et incrément de la version des polices quand le dossier fonts change.
+- Ajout de la configuration msix (Everary, app.nodemse.everary) et de flutter_launcher_icons ; la police d’icônes devient jw-icons-all.
+- Le projet est réorganisé par fonctionnalité (app, core, data, features, shared) avec AppColors, AppSpacing et AppRadius centralisés, et les requêtes SQL JWPUB sont regroupées dans data/jwpub.
+- Ajout de android_intent_plus : 6.1.0
+- Ajout de app_links : 7.2.2
+- Ajout de async
+- Ajout de audio_service_win : 0.0.3
+- Ajout de background_downloader : 9.6.6
+- Ajout de cupertino_ui : 1.1.7
+- Ajout de desktop_drop : 0.8.4
+- Ajout de dio_http2_adapter : 2.9.0
+- Ajout de extension_google_sign_in_as_googleapis_auth : 3.0.0
+- Ajout de flutter_chrome_cast : 2.0.0
+- Ajout de flutter_launcher_icons : 0.14.4
+- Ajout de flutter_secure_storage : 11.2.0
+- Ajout de flutter_staggered_grid_view : 0.7.0
+- Ajout de go_router : 18.1.4
+- Ajout de google_sign_in_all_platforms : 2.0.3
+- Ajout de googleapis : 14.0.0
+- Ajout de home_widget : 0.10.0
+- Ajout de http
+- Ajout de image : 4.13.1
+- Ajout de logger : 2.8.0
+- Ajout de material_ui : 1.11.1
+- Ajout de media_kit : 1.2.6
+- Ajout de media_kit_libs_video : 1.0.7
+- Ajout de media_kit_libs_windows_video : 1.0.11
+- Ajout de media_kit_video : 2.0.1
+- Ajout de media_metadata : 2.2.2
+- Ajout de msix : 3.18.0
+- Ajout de native_dio_adapter : 1.8.0
+- Ajout de nativeapi_flutter : 0.6.1
+- Ajout de nearby_connections : 4.3.0
+- Ajout de open_device_settings : 1.0.1
+- Ajout de path
+- Ajout de sqflite_common
+- Ajout de sqflite_common_ffi : 2.4.7
+- Ajout de supabase_flutter : 2.18.3
+- Ajout de timezone
+- Ajout de webview_plus : 0.9.6
+- Mise à jour de archive : 4.0.7 → 4.7.1
+- Mise à jour de audio_service : 0.18.18 → 0.18.19
+- Mise à jour de audio_session : 0.2.2 → 0.2.4
+- Mise à jour de connectivity_plus : 7.0.0 → 7.3.1
+- Mise à jour de crypto : 3.0.7 → 3.0.8
+- Mise à jour de device_info_plus : 12.3.0 → 13.3.0
+- Mise à jour de dio : 5.9.1 → 5.11.1
+- Mise à jour de file_picker : 10.3.10 → 13.4.0
+- Mise à jour de flutter_contacts : 1.1.9+2 → 2.6.0
+- Mise à jour de flutter_local_notifications : 20.1.0 → 23.0.2
+- Mise à jour de gal : 2.3.2 → 3.0.1
+- Mise à jour de gpt_markdown : 1.1.5 → 1.4.1
+- Mise à jour de html : 0.15.6 → 0.15.7
+- Mise à jour de image_picker : 1.2.1 → 1.2.4
+- Mise à jour de intl : 0.20.2 → 0.20.3
+- Mise à jour de mime : 2.0.0 → 2.1.0
+- Mise à jour de mobile_scanner : 7.1.4 → 7.5.0
+- Mise à jour de open_file : 3.5.11 → 4.0.0
+- Mise à jour de package_info_plus : 9.0.0 → 10.2.2
+- Mise à jour de path_provider : 2.1.5 → 2.1.6
+- Mise à jour de permission_handler : 12.0.1 → 13.0.2
+- Mise à jour de share_plus : 12.0.1 → 13.3.1
+- Mise à jour de shared_preferences : 2.5.4 → 2.5.6
+- Mise à jour de sqflite : 2.4.2 → 2.4.6
+- Mise à jour de string_similarity : 2.1.1 → 2.2.0
+- Mise à jour de url_launcher : 6.3.2 → 6.3.3
+- Mise à jour de uuid : 4.5.2 → 4.6.0
+- Suppression de app_settings : 7.0.0
+- Suppression de audio_info : 0.0.4
+- Suppression de flutter_inappwebview : 6.1.5
+- Suppression de flutter_svg : 2.2.3
+- Suppression de flutter_video_info : 1.3.3
+- Suppression de just_audio : 0.10.5
+- Suppression de just_audio_platform_interface : 4.6.0
+- Suppression de pip_view : 0.9.7
+- Suppression de printing : 5.14.2
+- Suppression de realm : 20.2.0
+- Suppression de table_calendar : 3.2.0
+- Suppression de video_player : 2.10.1
+- Mise à jour de Dart : 3.11.0 → 3.14.0
+- Mise à jour de Flutter : 3.41.1 → 3.50.0
+
+---
+
+## v1.4.11 (14/02/2026)
+
+### 🚀 Nouvelles Fonctionnalités
+
+- Les surlignages et les notes réalisés sur les notes d’étude de la Bible sont désormais affichés également dans les notes d’étude données en référence (dans une fenêtre ou dans le diamant).
+- Ajout d’un nouvel outil sur la page « Prédication » : Forebears, permettant de rechercher un prénom ou un nom de famille pour afficher la répartition mondiale (connexion Internet requise).
+- Il est désormais possible de rechercher les articles présents dans la Bible (notes d’étude et autres contenus) en plus des chapitres, avec ouverture directe vers la bonne note d’étude.
+- Ajout d’un bouton « Notes d’étude » dans le menu des chapitres contenant des notes d’étude.
+- Intégration des notes d’étude dans le défilement des pages.
+
+### 🧩 Améliorations de l’Expérience
+
+- Ouverture directe du document lors d’un clic sur un paragraphe de note d’étude afin de permettre le surlignage.
+- Amélioration majeure du système de surlignage : plus fluide et plus rapide (sélection temporairement désactivée).
+- Lors d’un surlignage sur une phrase déjà surlignée, celui-ci s’ajoute désormais à la suite au lieu de remplacer.
+- Optimisation importante de la recherche dans le menu des publications avec prise en charge multi-mots et filtres « Même article », « Même paragraphe » ou « Même phrase ».
+- Amélioration du comportement du bouton Retour Android avec confirmation sur la page principale.
+- Correction des suggestions WOL lors d’un changement de langue ou au démarrage.
+
+### 🐞 Corrections & Stabilité
+
+- Correction d’un bug où la loupe restait affichée.
+- Correction d’un problème de mise à jour de l’assemblée locale lors d’une réinitialisation ou importation de sauvegarde.
+- Désactivation du zoom infini sur les vidéos affichées en plein écran.
+
+### 📦 Mises à Jour Techniques
+
+- Ajout de countries_world_map : 1.3.0
+- Mise à jour de audio_info : 0.0.3 → 0.0.4
+- Mise à jour de flutter_local_notifications : 20.0.0 → 20.1.0
+- Mise à jour de Flutter : 3.38.9 → 3.41.1
+- Mise à jour de Dart : 3.10.8 → 3.11.0
+
+---
+
+## v1.4.10 (05/02/2026)
+
+### 🚀 Nouvelles Fonctionnalités
+
+- Ajout d’un bouton dans les paramètres permettant d’afficher ou non les publications « Souvent utilisées ». Cette option est désactivée par défaut.
+- Ajout d’un bouton en forme de nuage à côté des sous-catégories des publications permettant de télécharger plusieurs publications en une seule fois.
+- Ajout d’un nouveau menu « Tout télécharger » accessible via les trois points dans une catégorie de publications, permettant de télécharger toutes les publications de la catégorie.
+- Ajout d’un nouveau menu « Importer JWPUB » accessible via les trois points dans une catégorie de publications, permettant d’importer un fichier .jwpub depuis n’importe quelle catégorie.
+- Ajout d’une nouvelle barre d’outils dans le WebView lors de la sélection de texte, permettant :
+  - d’ouvrir un lien directement dans JW Life (pratique pour insérer des liens de publications ou de vidéos dans une note),
+  - de traduire un mot dans une autre langue (ex. hébreu ou anglais) pour les utilisateurs disposant des dictionnaires « Strong’s Hebrew and Greek Dictionaries »,
+  - de rechercher le mot dans la recherche globale,
+  - de partager le texte sélectionné.
+- BETA : ajout d’un bouton « Traduction automatique » dans le menu d’un document WebView, permettant de traduire en direct un document lorsqu’il n’est disponible que dans une seule langue.
+
+### 🧩 Améliorations de l’Expérience
+
+- Lors de la première installation d’une publication, la langue sélectionnée est désormais celle de l’application, alignée sur la langue du téléphone.
+- Gestion correcte des publications ayant plusieurs sous-catégories, avec affichage dans une catégorie combinée.
+- Affichage automatique de la publication traduite sous un extrait affiché dans une autre langue.
+- Affichage d’un message lorsqu’aucune publication ou aucun média n’est disponible dans les sections « Nouveautés » ou « Panoplie d’enseignement ».
+- Affichage du nombre réel de langues disponibles en fonction du contexte (publications, médias, etc.).
+- Suppression de l’animation lors du changement de semaine sur la page Culte.
+- Gestion des images en plein écran avec proposition d’importation manuelle des vidéos non encore disponibles.
+
+### ⚙️ Optimisation
+
+- Conservation immédiate des sous-catégories après le téléchargement des publications, sans nécessiter de redémarrage.
+- Amélioration de la gestion des dates grâce à l’utilisation d’un « safe locale ».
+- Correction du comportement des barres de notifications du lecteur vidéo lors du passage en plein écran.
+
+### 🐞 Corrections & Stabilité
+
+- Correction du comportement du bouton retour lors d’une recherche dans un document.
+- Mise à jour immédiate des notes après modification, y compris dans la vue réduite.
+- Correction de l’affichage des catégories ouvertes depuis une note dans un WebView.
+- Suppression d’un espace inutile entre les widgets « Texte du jour » et « Articles ».
+- Correction du dépassement du texte sur les boutons « Voir plus ».
+- Vérification de la connexion Internet avant l’ouverture d’un lien externe.
+- Correction d’un bug d’affichage des contenus de réunion après le téléchargement depuis la page Culte.
+
+---
+
+## v1.4.9 (01/02/2026)
+
+### 🚀 Nouvelles Fonctionnalités
+
+- Ajout des paramètres « Lecture en utilisant les données cellulaires », « Télécharger en utilisant les données cellulaires » et « Mode hors ligne ». Ces paramètres sont désactivés par défaut et fonctionnent exactement comme dans JW Library, afin d’éviter toute consommation involontaire de données mobiles.
+- Ajout des paramètres « Action à l’ouverture » et « Action de fin de lecture par défaut » pour définir le comportement des playlists. Par défaut, l’action à l’ouverture est définie sur « Lire » et l’action de fin de lecture sur « Continuer ». Le fonctionnement est identique à celui de JW Library.
+- Ajout de l’affichage de la barre de notifications lorsque l’on ouvre une note en plein écran dans l’application.
+- Ajout du texte « Copyright © 2026 JW Life • Noam » en bas de la page des paramètres.
+
+### 🐞 Corrections & Stabilité
+
+- Correction du bouton de téléchargement des audios, qui ne fonctionnait plus.
+- Correction d’un problème avec les liens vers les vidéos devant démarrer à un moment précis : la vidéo démarre désormais au bon timestamp (ex. Guide des extraits de « La bonne nouvelle selon Jésus »).
+- Correction d’un bug d’affichage des souscriptions : un verset du chapitre précédent était affiché au-dessus au lieu du bon verset associé.
+
+### 📦 Mises à Jour Techniques
+
+- Mise à jour de Dart : 3.10.4 → 3.10.8
+
+---
+
+## v1.4.8 (31/01/2026)
+
+### 🚀 Nouvelles Fonctionnalités
+
+- Ajout d’un bouton permettant de changer directement la langue d’un article depuis la page d’accueil, affiché à côté du titre de l’article.
+- Possibilité d’ajouter une note sur une vidéo : via le menu à trois points, il est désormais possible de cliquer sur « Ajouter une note ». La note s’affiche en bas de l’écran, à gauche du bouton de téléchargement. Un appui long permet de supprimer la note.
+- Ajout des nouvelles publications parues pour les assemblées dans la section Nouveautés, avec une prise en compte correcte de la date de publication.
+- Les vidéos qui ne sont pas présentes dans le catalogue (ex. vidéos des semaines spéciales) peuvent désormais être ouvertes depuis un document ou depuis la vue « Voir les médias » d’un document.
+
+### 🧩 Améliorations de l’Expérience
+
+- Lors de l’ajout d’une vidéo dans une autre langue aux favoris, celle-ci est désormais enregistrée dans la bonne langue. Le même comportement est appliqué à l’historique, avec un enregistrement correct dans la base de données.
+- Le menu « Télécharger » n’est désormais plus affiché dans le menu déroulant des vidéos et des audios : seul le bouton nuage permet le téléchargement. Une fois le média téléchargé, il est toujours possible de supprimer le fichier comme auparavant.
+- Correction de la note persistante affichée en bas de l’écran : les couleurs correspondent désormais correctement au thème clair de l’application.
+- Affichage correct des descriptions situées sous les carrousels d’images (galeries) dans certains contenus, notamment dans la leçon 21 du livre « Vivez pour toujours ».
+- Les notes et les surlignages associés sont désormais affichés correctement dans la note persistante en bas de page lorsqu’ils existent.
+- Pour les alertes (points d’actualité), quel que soit la langue sélectionnée, le lien ouvre désormais toujours la page correcte.
+- Lors d’un clic sur une publication depuis une recherche effectuée dans un champ de texte, l’application ouvre désormais correctement le bon passage du document.
+
+### ⚙️ Optimisation
+
+- Amélioration du chargement des pages WebView lorsque les documents sont affichés en mode image.
+- Suppression automatique des fichiers de sous-titres et de leur enregistrement en base de données lors de la suppression d’une vidéo, afin de libérer de l’espace de stockage.
+
+### 🐞 Corrections & Stabilité
+
+- Correction définitive du problème d’affichage des barres supérieure et inférieure lors du changement de page dans le Texte du jour : celles-ci ne disparaissent plus à l’ouverture d’une fenêtre.
+- Correction d’un bug où la suppression d’une note persistante en bas de l’écran ne la retirait pas visuellement.
+- La catégorie « Nouveautés (assemblées régionales) » n’est désormais plus affichée lorsqu’elle ne contient aucune publication.
+- Correction d’un problème empêchant l’affichage des suggestions de mots lorsqu’un document était ouvert depuis un menu.
+- Correction des marques-pages dans la Bible : lorsqu’un marque-page est remplacé, il est désormais mis à jour sur la bonne page.
+- Correction d’un problème où les sous-titres des vidéos téléchargées ne fonctionnaient plus.
+- Correction d’un bug empêchant l’affichage des versets lors de l’utilisation de l’option « Autres versions ».
+- Correction d’un problème dans la page d’aperçu de la Bible : il est désormais possible d’ouvrir correctement les versets lorsqu’un seul verset est présent.
+- Correction de certains menus déroulants qui s’affichaient derrière la barre de navigation.
+
+### 📦 Mises à Jour Techniques
+
+- Mise à jour de flutter_local_notifications : 19.5.0 → 20.0.0
+- Mise à jour de file_picker : 10.3.8 → 10.3.10
+- Mise à jour de dio : 5.9.0 → 5.9.1
+- Mise à jour de Flutter : 3.38.7 → 3.38.9
+
+---
+
+## v1.4.7 (15/01/2026)
+
+### 🚀 Nouvelles Fonctionnalités
+
+- Ajout de l’ouverture persistante des notes depuis l’onglet Personnel : lorsqu’on clique sur une note, celle-ci s’affiche désormais au-dessus de la barre de navigation sous forme réduite, ce qui permet de la rouvrir depuis n’importe quel onglet. Un simple clic permet de l’ouvrir en plein écran. Le comportement est identique à celui de JW Library.
+
+### 🧩 Améliorations de l’Expérience
+
+- Réduction légère de la hauteur du lecteur audio afin qu’il prenne moins de place à l’écran, notamment lorsqu’une note est affichée au-dessus, pour une meilleure lisibilité globale.
+
+### 🐞 Corrections & Stabilité
+
+- Correction d’un problème lors du changement de page dans un WebView contenant un document : lorsque les barres supérieure et inférieure n’étaient pas affichées, elles réapparaissaient correctement, mais étaient ensuite supprimées à l’ouverture d’une fenêtre. Ce comportement est désormais corrigé.
+- Correction d’un bug où, lors du changement de page dans un WebView, le bouton flottant n’apparaissait pas automatiquement s’il n’était pas visible avant le changement de page, obligeant l’utilisateur à scroller pour le faire apparaître.
+
+### 📦 Mises à Jour Techniques
+
+- Mise à jour de Flutter : 3.38.6 → 3.38.7
+
+---
+
+## v1.4.6 (13/01/2026)
+
+### 🐞 Corrections & Stabilité
+
+- Correction d’un bug lors du clic sur un lien présent dans un document menant vers un paragraphe : la navigation ne se faisait pas correctement.
+- Correction d’un problème avec la langue des vidéos : la langue utilisée est désormais celle de la publication depuis laquelle la vidéo est ouverte, et non plus celle de la bibliothèque.
+- Lors du clic sur une image référencée dans un article, ouverture correcte de la fenêtre affichant l’extrait de l’article au lieu de ne rien faire.
+- Lors du clic sur une image associée à un document PDF, l’image s’affiche désormais en grand sans afficher le lien de téléchargement du PDF.
+- Correction d’un bug dans les Psaumes et les Proverbes : les notes associées à un surlignage ne s’affichaient pas à côté de celui-ci alors qu’elles existaient bien.
+- Lorsque qu’une barre d’outils est ouverte et que l’on appuie sur le bouton situé en bas à droite dans un WebView, la barre d’outils est désormais correctement fermée avant l’ouverture de la fenêtre.
+- Correction du positionnement initial des notes dans les extraits de publications, qui étaient mal placées lors du premier affichage.
+
+---
+
+## v1.4.5 (11/01/2026)
+
+### 🧩 Améliorations de l’Expérience
+
+- Correction et amélioration de la page des assemblées locales :
+  - Le bouton d’actualisation, qui ne s’affichait pas correctement, est désormais visible.
+  - Le bouton d’actualisation fonctionne désormais correctement.
+  - Ajout d’un bouton dans la barre supérieure permettant d’actualiser toutes les heures des assemblées locales en une seule action.
+  - (Dans une future mise à jour, cette actualisation sera effectuée automatiquement chaque 1er janvier.)
+- Amélioration de l’interaction avec les liens : lors d’un appui long sur un lien pour ouvrir un dialogue, le surlignage n’est plus appliqué automatiquement.
+- Les liens présents dans les extraits de publications des notes d’étude sont désormais cliquables et s’ouvrent dans l’historique au lieu d’ouvrir un nouveau document.
+- Lors d’un changement de page, l’ouverture d’un dialogue ne masque plus les barres supérieure et inférieure si le dialogue n’est pas en plein écran.
+- Amélioration des performances lors du changement de page des cantiques, avec prise en charge de l’écoute des anciens cantiques issus des publications portant le symbole « sn ».
+- Le défilement est désormais fluide lors du changement de page des cantiques.
+
+### 🐞 Corrections & Stabilité
+
+- Correction de l’affichage des marques-pages non associés à un paragraphe, avec rattachement automatique au premier paragraphe après chargement ou création.
+- Les marques-pages sont désormais stockés au niveau de la publication afin d’éviter les doublons lors de leur remplacement.
+- Correction de la navigation depuis la fenêtre des marques-pages vers le paragraphe correct.
+- Amélioration de la gestion de la navigation vers un paragraphe après un changement de page.
+- Optimisation du moteur de recherche dans la page des sous-titres, avec mise en évidence directe du terme recherché en orange.
+- Correction de certains problèmes de marges (padding) dans les barres de recherche de l’application.
+- Lorsqu’un résultat est ouvert depuis la page de recherche, le mot recherché est désormais directement mis en évidence en orange.
+
+### 📦 Mises à Jour Techniques
+
+- Mise à jour de open_file : 3.5.10 → 3.5.11
+- Mise à jour de Flutter : 3.38.5 → 3.38.6
+
+---
+
+## v1.4.4 (07/01/2026)
+
+### 🐞 Corrections & Stabilité
+
+- Correction d’un bug introduit lors de la dernière mise à jour : lors du changement de page, les articles et les surlignages ne se mettaient plus correctement à jour.
+- Correction d’un problème lors de la mise à jour d’une publication : celle-ci était supprimée au lieu d’être correctement mise à jour.
+- Correction de l’affichage des notes non associées à un paragraphe : lorsqu’on utilise « Ajouter une note » dans un document, ces notes s’affichent désormais correctement après le chargement du document ou immédiatement après leur création, et sont automatiquement rattachées au premier paragraphe.
+
+---
+
+## v1.4.3 (06/01/2026)
+
+### 🧩 Améliorations de l’Expérience
+
+- Amélioration du défilement et de la gestion de la barre supérieure sur le texte du jour, y compris lorsqu’un texte du jour est ouvert avec un audio.
+- Il est désormais possible de cliquer sur les versets présents dans les liens de l’aperçu du contenu de la Bible, que ce soit depuis un livre biblique ou directement depuis les documents bibliques.
+
+### 🎨 Interface & Design
+
+- Ajout d’une barre de téléchargement pour les audios sur la page du culte, affichée sous forme de menu.
+- Ajout d’une barre de téléchargement pour les audios sur la page des documents, affichée en dessous de la barre supérieure.
+
+### ⚙️ Optimisation
+
+- Amélioration des performances lors du défilement des cantiques après l’ajout de l’option permettant d’écouter toutes les versions des cantiques.
+
+### 🐞 Corrections & Stabilité
+
+- Correction d’un bug lors du clic sur une référence contenant un seul verset : la sélection s’étendait incorrectement jusqu’à la fin du chapitre.
+- Correction d’un problème d’affichage des images associées aux audios téléchargés : certaines images ne s’affichaient pas correctement (si le problème persiste, un nouveau téléchargement de l’audio permet de le corriger).
+- Correction d’un bug de navigation : lors du renvoi vers un autre document du même livre, l’application n’ouvrait pas le bon paragraphe.
+
+---
+
+## v1.4.2 (05/01/2026)
+
+### 🎨 Interface & Design
+
+- Amélioration du rendu des couleurs de la barre d’outils de surlignage : les couleurs sont désormais plus foncées et les bordures légèrement plus foncées que la couleur sélectionnée pour une meilleure lisibilité.
+- Chargement des images présentes dans les extraits de publications affichés dans la section « Voir les médias » uniquement si les publications référencées sont téléchargées.
+
+### 🧩 Améliorations de l’Expérience
+
+- Ajout d’une barre de recherche permettant de rechercher un verset directement lorsqu’on se trouve sur la page d’un livre de la Bible.
+- Affichage de l’ensemble des versions d’un cantique lorsqu’on clique sur l’icône casque dans un document contenant un cantique de la publication « sjj ».
+
+### ⚙️ Optimisation
+
+- Amélioration globale du chargement des documents.
+- Récupération et affichage uniquement des images correctes et de celles qui manquaient précédemment dans la page « Voir les médias ».
+
+### 🐞 Corrections & Stabilité
+
+- Correction d’un bug empêchant le verrouillage horizontal de fonctionner correctement.
+- Correction d’un problème lors de la recherche dans la Bible : les versets s’affichaient avec une police incorrecte.
+- Correction d’un bug où l’option « expression exacte » faisait disparaître le bouton, empêchant de revenir en arrière.
+- Correction de l’affichage du message « Aucun résultat », qui n’occupe désormais plus toute la place de l’écran.
+- Correction d’un bug où, lors du clic sur les informations d’un verset, la barre d’outils ne disparaissait pas après l’ouverture de la fenêtre.
+
+---
+
+## v1.4.1 (04/01/2026)
+
+### 🐞 Corrections & Stabilité
+
+- Correction d’un bug au démarrage de l’application dû à une mauvaise version de la base de données de l’historique.
+- Correction d’un problème lors du changement de page avec les cantiques : l’image du cantique ne s’affichait parfois plus.
+- Correction d’un bug lors de la suppression d’un surlignage : la confirmation de suppression de la note associée n’était plus affichée.
+- Correction d’un problème empêchant les publications marquées comme « IsSingleDocument » de fonctionner correctement au démarrage, ce qui obligeait à les retélécharger.
+
+---
+
+## v1.4.0 (04/01/2026)
+
+### 🧩 Améliorations de l’Expérience
+
+- Lors d’un surlignage, la barre d’outils disparaît automatiquement après 3 secondes.
+- Lorsqu’on clique sur un verset dans un document et qu’un autre verset est adjacent, celui-ci est automatiquement affiché en dessous sans action supplémentaire.
+- La détection des dernières publications prend désormais en compte les deux années précédentes afin de gérer correctement le changement d’année.
+- Ajout d’un bouton « verset en parallèle » dans la fenêtre « Personnaliser » d’un verset biblique, préparant une future comparaison côte à côte.
+- Ajout des informations de langue pour les livres bibliques et documents datés dans la base de téléchargement, nécessitant un retéléchargement des Bibles et des Textes du jour.
+- L’aperçu des chapitres utilise désormais le même fond que l’application et est mieux géré.
+- Amélioration majeure de la gestion des téléchargements et des mises à jour afin d’éviter les blocages et les annulations tardives.
+- Amélioration de l’historique avec icônes selon le type de contenu et ajout du Texte du jour avec icône calendrier.
+- Mise en place du RTL pour les éléments du Texte du jour en hébreu et en arabe.
+- L’option « Autre langue » affiche désormais le nombre exact de langues disponibles pour chaque document.
+- Les tableaux dans les documents peuvent désormais être déplacés librement sans changer de page.
+- Amélioration de l’animation et de la conservation du scroll lors des changements de page dans le WebView.
+- Amélioration de la page Culte avec animation et sélection temporaire de l’assemblée.
+- Priorité donnée aux boutons interactifs dans les paragraphes (ex. objectifs de « Vivez pour toujours »).
+
+### 🎨 Interface & Design
+
+- Augmentation légère de la taille de la police des titres vidéo sur les pages « Vidéos » et « Nouveautés ».
+- Affichage de l’icône de la Bible lorsqu’aucune image n’est disponible.
+- Affichage des livres et chapitres bibliques manquants en mode désactivé, comme sur JW Library.
+- Amélioration de la lisibilité des aperçus de chapitres en mode paysage.
+- Correction de l’affichage des médias dans « Voir les médias ».
+- Adaptation des vidéos carrées avec fond basé sur la couleur dominante.
+- Amélioration de la visionneuse d’images plein écran.
+- Amélioration de la fenêtre des notes (polices et espacements).
+- Correction du libellé « Langues » dans les paramètres.
+
+### ⚙️ Optimisation
+
+- Accélération de l’ouverture des menus de publications, en particulier pour la Bible.
+- Optimisation de l’affichage des livres et chapitres bibliques.
+- Correction de l’affichage des médias lors du swipe entre documents.
+- Amélioration de la fluidité du menu audio.
+- Amélioration partielle du zoom des cantiques en image.
+
+### 🐞 Corrections & Stabilité
+
+- Suppression du menu « Voir les médias » dans les chapitres bibliques.
+- Correction du bouton de téléchargement de l’invitation du Mémorial.
+- Ajout d’un indicateur de chargement lors de l’ouverture d’un article depuis l’accueil.
+- Mise à jour correcte du titre et de la date du Texte du jour lors du changement de page.
+- Correction du bug lors de l’ouverture de « Examinons les Écritures 2025/2026 ».
+- Tri correct des Tours de Garde de janvier à décembre.
+- Suppression de la recherche sur les nouveautés des assemblées régionales.
+- Ajout des descriptions dans les menus à partir des nouveaux .jwpub.
+- Mise en conformité RTL des menus d’assemblées.
+- Correction de la langue lors du partage depuis la page Culte.
+- Amélioration de la gestion de l’ordre des traductions bibliques.
+- Ajout de paramètres liés aux descriptions et à l’ouverture directe des documents.
+- Désactivation du surlignage des boutons « Télécharger ».
+
+---
+
+## v1.3.4 (31/12/2025)
+
+### 🎨 Interface & Design
+
+- Correction de l’affichage et du fonctionnement de la barre d’outils des couleurs dans le WebView suite aux changements introduits dans la version précédente.
+
+### ⚙️ Optimisation
+
+- L’actualisation par glissement vers le bas sur la page d’accueil n’entraîne plus de ralentissements de l’interface ni du WebView.
+- Le rond de chargement lors de l’ouverture d’un WebView est désormais fluide et ne provoque plus de saccades.
+- Mise en cache des images des chapitres de la Bible en taille réduite afin d’améliorer la rapidité d’affichage.
+- Mise en cache optimisée des images des documents utilisés lors des réunions pour accélérer leur chargement.
+
+### 🐞 Corrections & Stabilité
+
+- Correction des ralentissements liés au chargement des WebView.
+- Amélioration de la stabilité générale de l’application lors du rafraîchissement du contenu.
+
+---
+
+## v1.3.3 (31/12/2025)
+
+### 🚀 Nouvelles Fonctionnalités
+
+- Ajout de la gestion multilingue indépendante par section : chaque élément de l’application (Texte du jour, Panoplie d’enseignement, Nouveautés, Culte, Bibliothèque) peut désormais utiliser une langue différente.
+- Possibilité d’afficher par exemple l’onglet Culte en anglais tout en conservant le Texte du jour en chinois.
+- Le bouton de sélection de langue situé sur la page d’accueil permet désormais de synchroniser toutes les sections de l’application vers une langue unique en une seule action.
+- Les notes d’étude dans la Bible affichent maintenant uniquement les notes correspondant au verset sélectionné, avec le verset concerné affiché clairement au-dessus.
+
+### 🧩 Améliorations de l’Expérience Utilisateur
+
+- Les notes affichées dans la WebView principale se mettent automatiquement à jour lors d’un changement de document ou de page, puis la fenêtre se ferme correctement afin d’éviter toute incohérence.
+- Sur la page du Texte du jour, seules les notes correspondant au jour actuellement affiché sont désormais visibles, et non plus l’ensemble des notes du mois.
+- Lorsqu’un lien est cliqué dans une fenêtre de contenu, si la publication est déjà téléchargée et qu’un extrait d’article peut être identifié, celui-ci est automatiquement affiché.
+- Les publications extraites ne permettent plus l’ouverture des notes, car celles-ci ne peuvent pas être affichées correctement, évitant ainsi l’ouverture incorrecte de la fenêtre du lecteur vidéo.
+- Lors d’un changement de langue sur la page du Texte du jour, celui-ci est immédiatement actualisé dans la bonne langue, y compris sur la page d’accueil.
+
+### 🎨 Interface & Design
+
+- Ajout d’un effet de fondu fluide de la barre d’outils située au-dessus des paragraphes lorsqu’elle est masquée, reproduisant fidèlement le comportement visuel de JW Library.
+- Suppression des marges inutiles en haut et en bas de la fenêtre affichant l’ensemble des notes dans la WebView, pour un affichage plus compact et plus lisible.
+- La bannière d’actualité située en haut de l’application utilise désormais la langue globale de l’application et non plus celle de la bibliothèque.
+- Amélioration de l’affichage des versets (ex. « Genèse 3:15 ») en utilisant systématiquement la langue de l’application.
+
+### ⚙️ Optimisation
+
+- Amélioration de la gestion globale des langues de l’application, notamment pour le format des dates et des nombres lorsque la langue sélectionnée n’existe pas ou n’est pas entièrement prise en charge.
+- Optimisation de l’actualisation des assemblées lors d’un changement de langue afin d’éviter toute incohérence d’affichage.
+- Optimisation générale des processus internes pour améliorer la fluidité, la stabilité et la réactivité globale de l’application.
+
+### 🐞 Corrections & Stabilité
+
+- Correction d’un bug lié à la gestion et à l’affichage de la langue chinoise.
+- Correction du comportement des balises HTML « rt » : elles ne sont plus incluses dans le wrapping des mots, ce qui permet :
+  - de surligner correctement les caractères japonais et chinois sans inclure les aides à la prononciation,
+  - de surligner uniquement le texte des versets dans la Bible interlinéaire, sans inclure les liens ou annotations situés au-dessus.
+- Correction de l’ouverture incorrecte de certaines fenêtres de contenu qui pouvaient être interprétées comme un lecteur vidéo.
+- Correction et amélioration de l’actualisation des notes lors des changements de document ou de page dans les WebView.
+
+### 📦 Mises à Jour Techniques
+
+- Refactorisation de la gestion interne des fenêtres de contenu pour garantir un affichage cohérent selon le type de publication.
+- Amélioration de la logique de sélection et de priorité des langues entre la bibliothèque, l’application et les éléments spécifiques.
+- Nettoyage et optimisation du code afin de renforcer la stabilité, la maintenabilité et les performances générales de l’application.
+
+---
+
+## v1.3.2 (30/12/2025)
+
+### 🚀 Nouvelles Fonctionnalités
+
+- Ajout d’un menu dédié aux médias permettant d’envoyer et d’intégrer des fichiers audio (mp3) et vidéo (mp4), avec un fonctionnement similaire à JW Library.
+- Ajout de nouvelles options de tri dans l’onglet « Publications téléchargées et mises à jour » : Titre, Symbol, Année, Souvent utilisé, Rarement utilisé et Taille décroissante.
+- Harmonisation de l’ordre des catégories dans l’onglet « Publications téléchargées et mises à jour » afin qu’il corresponde exactement à l’ordre de l’onglet « Publication ».
+- Ajout de la recherche intelligente de versets dans la recherche globale, proposant deux choix distincts :
+  - Accès direct au verset dans l’onglet « Bible ».
+  - Lancement d’une recherche textuelle classique sur le verset sélectionné.
+- Préparation de l’affichage permettant de positionner les deux premiers versets d’une fenêtre côte à côte (fonctionnalité prête pour une future activation).
+
+### 🧩 Améliorations de l’Expérience Utilisateur
+
+- Vérification automatique de la connexion Internet avant tout téléchargement d’un audio afin d’éviter les erreurs et téléchargements incomplets.
+- Amélioration de l’affichage des références bibliques pour les livres ne contenant qu’un seul chapitre (ex. Philémon), avec un rendu conforme à JW Library (ex. « Philémon 22 » au lieu de « Philémon 1:22 »).
+- Lors du clic sur une note affichée en bas de page, l’application effectue désormais un défilement automatique et fluide jusqu’à la note d’origine dans le document.
+- Amélioration du comportement de la recherche globale pour une navigation plus rapide et plus intuitive entre la Bible et la recherche textuelle.
+
+### 🎨 Interface & Design
+
+- Réduction du niveau de zoom de la loupe afin d’offrir une meilleure visibilité du contexte autour du texte sélectionné.
+- Centrage vertical du sous-titre dans l’AppBar lorsque le titre principal n’est pas encore chargé.
+- Agrandissement et accélération de l’animation de l’icône de rafraîchissement pour se rapprocher visuellement et fonctionnellement de JW Library.
+- Correction d’un problème d’affichage dans la liste des versets utilisant la King James Version, qui empêchait l’affichage correct des autres versets dans la WebView.
+
+### ⚙️ Optimisation
+
+- Optimisation du wrapping des mots dans la WebView, permettant un chargement plus rapide des documents.
+- Optimisation générale de la WebView afin de réduire les temps de chargement et améliorer la fluidité lors de l’ouverture des documents.
+- Amélioration globale du système de gestion des téléchargements et des mises à jour des publications et des médias.
+
+### 🐞 Corrections & Stabilité
+
+- Correction d’un bug lors de la recherche d’audios associés à une publication lorsque certains audios n’avaient pas de paragraphe associé.
+- Correction de nombreux bugs liés aux téléchargements et aux mises à jour des publications et des médias, désormais entièrement stabilisés.
+- Correction du rafraîchissement de l’interface lorsqu’une publication est retirée d’une catégorie alors qu’elle n’est pas présente dans le catalogue.
+- Correction de multiples problèmes liés aux bases de données, améliorant la stabilité et la fiabilité globale de l’application.
+
+### 📦 Mises à Jour Techniques
+
+- Réorganisation complète des noms de fichiers et de l’arborescence du projet pour une meilleure lisibilité et maintenabilité.
+- Nettoyage et restructuration interne du projet afin de faciliter les évolutions futures et la maintenance du code.
+
+---
+
+## v1.3.1 (29/12/2025)
+
+### 🚀 Nouvelles Fonctionnalités
+
+- Possibilité d’ouvrir et de consulter des bibles en anglais qui ne sont pas issues de la Traduction du monde nouveau, comme la King James Version.
+- Ajout d’une loupe fonctionnelle dans les WebView permettant de visualiser en temps réel le contenu en cours de surlignage.
+- Ajout des éléments de recherche issus du Guide de recherche afin d’enrichir les suggestions dans la recherche globale ainsi que dans la recherche de la bibliothèque.
+- Ajout d’une barre de progression lors du téléchargement des audios, affichée directement dans le menu de téléchargement.
+
+### 🧩 Améliorations de l’Expérience Utilisateur
+
+- Les accents ne sont désormais plus pris en compte dans la recherche : il est possible de taper « jesus » et d’obtenir des résultats pour « Jésus », aussi bien dans la recherche globale que dans celle de la bibliothèque.
+- Amélioration de la gestion des références bibliques consécutives : lorsque deux versets consécutifs sont sélectionnés (ex. Genèse 3:15 et 16), l’affichage est désormais correctement formaté en « Genèse 3:15-16 ».
+- Amélioration de la rapidité d’ouverture du menu d’une publication, avec un emplacement entièrement dédié à l’image rectangulaire afin d’éviter les recalculs de layout.
+
+### 🎨 Interface & Design
+
+- Harmonisation du rond de rafraîchissement avec celui utilisé dans toute l’application, avec adaptation automatique à la couleur du thème actif.
+- Amélioration de la couleur des livres de la Bible en fonction du thème sélectionné.
+- Actualisation instantanée de la couleur des livres de la Bible lors d’un changement de thème depuis le menu, sans nécessiter de rechargement de la page.
+- Le bouton flottant (Floating Action Button) s’adapte désormais automatiquement à la couleur du thème lors d’un changement dans les paramètres.
+
+### ⚙️ Optimisation
+
+- Optimisation de la décompression du catalogue lors d’une mise à jour afin de réduire le temps de traitement.
+- Optimisation de la conversion des fichiers JSON vers la base de données Realm.
+- Amélioration significative de la vitesse de chargement au démarrage de l’application : plusieurs actions sont désormais exécutées en simultané pour afficher l’interface et le contenu le plus rapidement possible.
+
+### 🐞 Corrections & Stabilité
+
+- Correction d’un bug affectant certaines langues lors du clic sur un verset depuis les résultats de recherche globale dans la section « TOUT ».
+- Correction de bugs liés au surlignage introduits dans les versions précédentes : lorsque le surlignage était effectué rapidement, il pouvait parfois disparaître, ce problème est désormais résolu.
+- Correction de plusieurs bugs liés aux bases de données afin d’éviter des plantages de l’application.
+- Correction d’un bug lors du remplacement d’un marque-page dans la Bible : la référence s’affichait deux fois (ex. Genèse 3:15:15), elle est désormais correctement affichée une seule fois (Genèse 3:15).
+
+### 📦 Mises à Jour Techniques
+
+- Amélioration globale de la gestion interne des bases de données pour plus de stabilité.
+- Optimisation des processus liés aux recherches, au chargement des contenus et à l’actualisation dynamique des éléments dépendants du thème.
+
+---
+
+## v1.3.0 (27/12/2025)
+
+### 🚀 Nouvelles Fonctionnalités
+
+- Ajout de la gestion de la prédication (préparation) sur la page Prédication, préparant l’architecture pour les futures mises à jour liées à la prédication.
+- Possibilité de changer la langue partout dans l’application, y compris à l’intérieur des sous-catégories (ex. nouveautés d’assemblée, catégories audio, vidéo, etc.).
+- Ajout de boutons flottants ronds sur les pages nécessitant des actions rapides.
+- Ajout d’un bouton ▶︎ pour les vidéos présentes dans les articles, placé avant le texte « Regarder la vidéo », afin de reproduire le comportement du site officiel.
+- Ajout des boutons « Nouvelle visite » et « Cours bibliques » dans la barre d’outils lors du clic sur un paragraphe dans le WebView.
+- Ajout de la recherche avancée dans l’onglet Bibliothèque, identique à la dernière version de JW Library, permettant de rechercher par symbol, année ou catégorie dans les publications, vidéos et audios.
+- Ajout d’un bouton permettant de supprimer une note directement depuis l’aperçu de la note.
+- Ajout de la génération de QR Code dans le dialogue des langues pour les publications.
+- Possibilité d’ajouter une assemblée locale depuis la page dédiée via le bouton flottant « + ».
+- Possibilité de changer la Bible affichée avec mise à jour immédiate dans l’onglet Bible.
+- Amélioration de l’historique : lors de l’ouverture d’un chapitre biblique, le nom du livre et le numéro du chapitre sont désormais enregistrés ensemble.
+
+### 🧩 Améliorations de l’Expérience Utilisateur
+
+- Animation venant du haut de l’écran lors de l’apparition d’un nouveau point d’actualité, comme sur le site officiel.
+- Suppression des barres de défilement sur la page des alertes d’actualités, avec ouverture directe des liens vers le site.
+- Vérification systématique de la connexion Internet avant l’ouverture d’un article, d’un audio, d’un PDF ou d’une page WebView afin d’éviter les erreurs.
+- Affichage d’une fenêtre d’information en cas d’absence de connexion Internet pour éviter l’ouverture de lecteurs vides ou de pages en erreur.
+- Pour les langues RTL (arabe, hébreu, etc.), inversion des boutons précédent et suivant dans les articles.
+- Adaptation complète du lecteur audio pour les langues RTL.
+- Inversion des icônes précédent/suivant pour les audios et vidéos dans les langues RTL.
+- Respect de la direction LTR/RTL dans tous les dialogues, y compris le dialogue des langues.
+- Amélioration du mode image/texte (ex. cantiques) avec affichage plein écran et défilement fluide.
+- Les menus à trois points s’ouvrent désormais au-dessus de la barre de navigation afin d’éviter des boutons inaccessibles.
+- Les publications et médias ajoutés aux favoris n’affichent plus l’icône étoile dans la section Favoris, le statut étant implicite.
+- Lors du clic sur un verset, seul le numéro du verset est affiché dans le titre de l’AppBar, et non plus lors du clic sur un paragraphe de document.
+- Les liens vers les versets, le lexique et d’autres notes d’étude sont désormais cliquables dans les notes d’étude.
+- Rétablissement et correction de la page Frères et sœurs (importation des contacts non disponible pour le moment).
+- Amélioration de la page Culte pour se rapprocher davantage du design de JW Library, avec les titres de documents affichés en bleu.
+
+### 🎨 Interface & Design
+
+- Correction et adaptation de tous les éléments utilisant un positionnement précis afin de respecter correctement les directions LTR et RTL.
+- Réparation des icônes des marque-pages avec adaptation automatique à la couleur du thème actif.
+- La visionneuse d’images en plein écran respecte désormais la direction LTR/RTL selon la langue de la publication.
+- Suppression du fond lors du chargement des images de vidéos dans la visionneuse plein écran.
+- Affichage des numéros bibliques et de tous les chiffres selon la langue de l’utilisateur (ex. chiffres arabes).
+- Adaptation des années (Tour de Garde, Réveillez-vous, Cahier Vie et Ministère) à la langue de l’utilisateur.
+- Traduction complète des onglets de recherche (TOUT, WOL, VIDÉOS, AUDIOS, etc.) dans toutes les langues.
+- Suppression du texte en gras pour les numéros dans les grilles (ex. cantiques) afin d’obtenir un rendu plus épuré.
+- Adaptation du logo de chargement à la couleur du thème.
+- Réduction légère de la taille du logo au démarrage de l’application.
+- Adaptation de la couleur du texte pour la recherche dans les notes et catégories en fonction du thème.
+- Amélioration du design des dialogues WebView avec des icônes carrées et plus compactes.
+- Amélioration du dialogue des notes pour une prise de note plus agréable, avec recalcul automatique des tailles lors du passage en plein écran ou du redimensionnement.
+
+### ⚙️ Optimisation
+
+- Optimisation des requêtes SQL afin de charger la langue une seule fois et de l’appliquer à l’ensemble des publications de la requête.
+- Amélioration significative des performances du surlignage sur les documents volumineux.
+- Suppression du bug provoquant un décalage de page lors du premier surlignage.
+- Accélération du clic sur les paragraphes et les versets.
+- Synchronisation du lecteur des playlists avec le lecteur vidéo principal.
+- Augmentation du nombre maximal de caractères pour la recherche dans une publication afin d’éviter l’apparition inutile de « Voir plus ».
+- Suppression des espaces inutiles avant le texte dans la page de recherche des publications.
+- Amélioration de la recherche par index de mots dans les WebView.
+- Optimisation des suggestions de recherche en fonction de la langue actuelle, de la bibliothèque installée et de la connexion Internet.
+
+### 🐞 Corrections & Stabilité
+
+- Correction de nombreux bugs dans l’affichage et la navigation des chapitres de la Bible.
+- Le bouton « Galerie Multimédia » s’affiche désormais dans la langue de la Bible sélectionnée.
+- Vérification de la bonne traduction de la Bible avant ouverture afin d’éviter l’affichage d’une version incorrecte.
+- Vérification de l’ouverture correcte de la base de données du texte du jour avant toute requête SQL.
+- Correction de l’ouverture de la Bible depuis la recherche globale en sélectionnant automatiquement la version la plus récente installée.
+- Repositionnement correct des notes lors du passage en plein écran ou lors du redimensionnement de la fenêtre.
+- Ajustement du positionnement du bouton flottant du WebView pour une meilleure cohérence avec le reste de l’application.
+- Ajout des notes et du surlignage dans les dialogues qui ne les chargeaient pas encore (sauf pour le guide de recherche concernant les notes utilisateur).
+- Correction de la suppression des audios et vidéos des favoris.
+- Vérification de la connexion Internet avant l’affichage ou la copie des paroles d’un audio.
+- Correction d’un problème d’écran noir après l’export d’une sauvegarde depuis l’onglet Personnel.
+- Amélioration de l’affichage des paroles pour les audios.
+- Harmonisation de l’affichage des menus des playlists avec l’utilisation des trois points horizontaux.
+
+### 📦 Mises à Jour Techniques
+
+- Mise à jour de la base de langues mepsunit.db depuis la dernière version de JW Library.
+- Adaptation du format des dates à la langue de l’utilisateur (ex. 27/12/2025).
+- Mise à jour de file_picker de la version 10.3.7 vers 10.3.8.
+- Mise à jour de gpt_markdown de la version 1.1.4 vers 1.1.5.
+
+---
+
+## v1.2.5 (14/12/2025)
+
+### 🧩 Améliorations de l’Expérience
+
+- Les notes de versets ouvertes via une référence se positionnent désormais automatiquement du côté correspondant à la langue :
+- à gauche pour les langues LTR,
+- à droite pour les langues RTL.
+- Lorsqu’un surlignage est associé à une note, son orientation s’adapte correctement (droite → gauche ou gauche → droite selon la langue).
+- Les notes affichées dans des extraits de documents sont maintenant correctement positionnées, sans décalage.
+
+### 🎨 Interface & Design
+
+- Amélioration de la cohérence visuelle des notes et surlignages dans les contenus multilingues (LTR / RTL).
+
+### 🐞 Corrections & Stabilité
+
+- Correction d’un bug critique empêchant le chargement des favoris au démarrage de l’application.
+
+### 📦 Mises à Jour Techniques
+
+- Mise à jour de mobile_scanner : 7.1.3 → 7.1.4
+- Mise à jour de Flutter : 3.38.4 → 3.38.5
+
+---
+
+## v1.2.4 (11/12/2025)
+
+### 🧩 Améliorations et Corrections
+
+- 🌐 Quand on change de langue on ne vérifie plus si y'a une mis à jour de l'app seulement au début
+- 📖 Pour les chapitres de la bible et les webview la barre en haut est affiché dès le début. Si le titre n'est pas encore chargé il viendra 1 sec plus tard mais c'est pour éviter d'avoir une rupture de barre au moment de changer de page.
+- 📜 Quand je clique sur un verset de la bible il m'affiche dans le titre le verset selectionné également quand on ouvre un verset depuis un autre document.
+- 👤 Ajout du bouton Import/Export/Reset sur la page Personnel comme sur JW Library et ajout du bouton historique
+- ✏️ Pour les versets biblique, pour le surlignage on récupère que celui de la langue mais pour les notes peut importe la langue peut importe la traduction on récupère les notes
+- 📰 Quand on téléchargeait une tour de garde qu'on avait pas dans la page du culte il ne cherchait pas automatiquement la réunion de la semaine où on est après le téléchargement
+
+---
+
+## v1.2.3 (09/12/2025)
+
+### 🚀 Nouvelles Fonctionnalités
+
+- Ajout de la possibilité d’ajouter les aides à la prononciation pour les langues chinoise et japonaise (furigana pour le japonais et pinyin pour le chinois).
+- Ajout des langues supplémentaires : **amharique, assamais, Aymara, chinois simplifié, chinois traditionnel (Hong Kong), chinois traditionnel (Taïwan)**.
+- Ajout d’un paramètre **“Transition des pages”** dans les paramètres pour choisir la transition : par le bas, par la droite ou aucune.
+
+### 🧩 Améliorations de l'Expérience
+
+- Si aucun texte du jour n’est disponible dans la langue sélectionnée, l’application affiche le message de bienvenue.
+- Les publications affichées ne sont plus limitées aux 12 dernières ; seules les publications de moins de 50 jours sont prises en compte.
+- Si un article apparaît déjà dans la base de données mais pas en dernier, son **timeStamp** est mis à jour pour qu’il apparaisse en premier.
+- Quand on sélectionne **“Autres langues”** sur une publication importée, les langues disponibles de la publication importée sont affichées pour éviter un affichage à zéro.
+- La date du texte du jour est affichée uniquement dans les langues existantes dans vos langues sélectionnées.
+
+### 🎨 Interface & Design
+
+- Suppression de l’espace supplémentaire sur l’aperçu du chapitre.
+- Changement du dialogue pour la sélection des langues de l’application : il s’affiche maintenant comme les autres dialogues, avec une barre de recherche.
+
+### ⚙️ Optimisation
+
+- Optimisation de l’affichage et du tri des publications sur la page d’accueil plutôt que de prendre les 12 dernières publications il prend les publication sorties au cours des 50 derniers jours.
+
+### 🐞 Corrections & Stabilité
+
+- Ajustements mineurs pour améliorer la stabilité lors de l’affichage des textes et publications.
+
+### 📦 Mises à Jour Techniques
+
+- Mise à jour de **Gradle** de 8.14.3 à 9.2.1.
+- Mise à jour de **shared_preferences** de 2.5.3 à 2.5.4.
+
+---
+
+## v1.2.2 (07/12/2025)
+
+### 🚀 Nouvelles Fonctionnalités
+
+#### 📖 Bible
+
+- Possibilité d’ouvrir trois versions de la Bible :
+  - Traduction du monde nouveau
+  - Bible avec notes et références
+  - Bible Interlinear
+
+#### 📝 Notes
+
+- Ajout de la création de notes depuis le WebView via le bouton Ajouter une note.
+- Ajout de la création de notes depuis :
+  - la page des notes
+  - la page des catégories
+
+#### 🌐 Langues & Téléchargements
+
+- Ajout du nuage de téléchargement dans Autres langues pour télécharger une vidéo en un clic.
+
+#### 🔥 Développement
+
+- Activation du Hot Reload en mode debug sur le WebView (HTML/JS rechargés instantanément).
+
+#### 🌍 Affichage multilingue
+
+- Ajout de l’affichage du texte en langue pour imiter JW Library dans :
+  - Panoplie d’enseignement
+  - Nouveautés
+  - (changement de langue pas encore disponible)
+
+### 🧩 Améliorations de l’expérience
+
+#### 📚 Navigation & Recherche
+
+- Les catégories et sous-catégories s’adaptent automatiquement à la taille de l’écran.
+- Les mots recherchés dans une publication s’affichent désormais à la suite.
+- Système de langue de secours automatique si la langue demandée est trop rare.
+- Correction de la recherche des versets.
+- Ajout d’un onglet WOL pour rechercher dans la bibliothèque en ligne.
+- Les extraits de publication en arabe recherchent désormais les bons symboles.
+
+#### 🎧 Médias
+
+- Images des vidéos et audios plus petites.
+- Meilleure gestion des audios dans les menus des publications : mise à jour ciblée sans recharger toute la page.
+- Correction : les vidéos/audio en autre langue se lancent correctement.
+
+#### 🔗 Liens & QR Code
+
+- Ajout d’un QR Code sous Envoyer le lien pour faciliter le partage en prédication.
+- Ajout d’un lecteur de QR Code intégré dans l’app :
+  - permet d’ouvrir un contenu précis
+  - fonctionne entre deux appareils JW Life
+  - fonctionne aussi avec les QR du site ou publications papier
+  - Les liens avant 1990 fonctionnent correctement avec QR ou liens.
+  - Si l’app est ouverte avec un lien JW non reconnu, il s’ouvre dans une page Internet.
+
+### 🎨 Interface & Design
+
+#### 📁 Catégories & Accueil
+
+- Hauteur des catégories/items réduite pour correspondre au style JW Library.
+- Plus grand espacement entre les sections de la page d’accueil.
+
+#### 📝 Notes
+
+- Vue des notes entièrement revue :
+- design proche de JW Library
+- plus de texte visible
+- navigation plus naturelle
+
+#### 📜 Textes et Police
+
+- Correction de l’alignement des versets de l’ancienne traduction.
+- Police ajustée pour les textes Flutter incluant du HTML (plus de stretch).
+- Police des labels des tabs harmonisée avec le reste de l’app.
+
+#### 🗓️ Divers
+
+- Dans la page du Culte, la semaine actuelle affiche : Cette semaine.
+
+### ⚙️ Optimisation
+
+#### 📂 Base de données & Fichiers
+
+- Base des médias entièrement revue → mediator.realm (structure JW Library récente).
+- Externalisation complète du HTML/CSS/JS dans des fichiers séparés.
+- Ces fichiers sont désormais chargés en cache au démarrage → meilleures performances.
+- Meilleure lecture des données WOL lors de la récupération des infos de langue.
+
+#### 🧠 Performance générale
+
+- Aucune double mise à jour au démarrage (bug corrigé).
+- Lancement plus rapide même avec peu de réseau.
+- Quand les audios sont trouvés, seule la section concernée est actualisée.
+
+### 🐞 Corrections & Stabilité
+
+#### 📝 Notes
+
+- Correction d’un bug lors de la suppression d’une note en pleine page.
+
+#### 📖 Bible
+
+- Correction du décalage des versets dans l’ancienne traduction lors du clic.
+
+#### 🌐 WebView
+
+- Correction d’un bug lorsqu’on redimensionne un dialog (taille réinitialisée correctement).
+- Augmentation de la zone du bouton pour redimensionner le dialog.
+
+### 📦 Mises à Jour Techniques
+
+- mise à jour device_info_plus : 12.2.0 → 12.3.0
+- mise à jour Flutter : 3.38.3 → 3.38.4
+
+---
+
+## v1.2.1 (26/11/2025)
+
+### 🚀 Nouvelles Fonctionnalités
+
+- Ajout de deux nouvelles langues : **Persan** et **Turc**.
+- Les versets s'affichent désormais dans la **langue choisie**, avec les **bons chiffres pour chaque système d’écriture** (ex. chiffres arabes).
+- Les **notes** s'affichent correctement dans un document **même si elles ont été créées dans une autre langue**.
+- Ajout d’une **page d’historique des mises à jour** accessible via *Paramètres > À propos > Version*. Possibilité de choisir une version via un **combobox** pour afficher ses modifications.
+
+### 🧩 Améliorations de l'Expérience
+
+- Les **audios des réunions de la semaine** sont visibles **dès le premier chargement** de l’application.
+- Amélioration du surlignage : l’application vérifie désormais **la langue du document** avant d’appliquer un surlignage.
+- La **recherche ignore les diacritiques** (ex. "francais" trouve "français").
+- Les **discours publics** ne s’affichent que dans la **langue réellement disponible** pour la publication (ex. un S-34 en français n'apparaît pas en anglais).
+- Dans les publications par catégories, les **attributs** sont désormais affichés dans la **langue de la bibliothèque**, et non plus celle de l'application.
+
+### 🎨 Interface & Design
+
+- Les publications organisées **par année** (Tour de Garde, Réveillez-vous, Cahier Vie et Ministère, etc.) utilisent automatiquement le **format RTL** pour les langues nécessitant ce sens de lecture (arabe, hébreu...).
+- Les **notes affichées dans les WebViews** sont maintenant correctement positionnées en **format RTL**.
+
+### ⚙️ Optimisation
+
+- Les **années des publications**, les **durées des vidéos** et la **taille des fichiers** s'affichent dans le **format numérique de la langue de la publication**, incluant la gestion des chiffres locaux (ex. chiffres arabes).
+
+### 🐞 Corrections & Stabilité
+
+- Correction du placement incorrect des **notes en RTL**.
+- Amélioration de la cohérence entre la langue de la bibliothèque, la langue des publications et l’affichage général.
+
+### 📦 Mises à Jour Techniques
+
+- Amélioration de la logique interne multilingue : gestion du RTL, numérotation par langue, attributs localisés, surlignage par langue.
+- Ajustements internes pour une meilleure gestion des audio, publications et langues disponibles.
+
+---
+
+## v1.2.0 (25/11/2025)
+
+### 🚀 Nouvelles Fonctionnalités
+
+- Page avec les 6 onglets actifs pour accès direct et rapide.
+- Menus ajoutés pour le bouton 'Plus' sur la page audio en plein écran.
+- Ouverture des cantiques dans la page Médias avec logo médias à côté de l'historique.
+- Publication des Discours Publics 'S-34' ajoutée dans 'Autres publications pour les réunions' après importation.
+- Tri des notes par verset dans la Bible avec affichage du verset au-dessus. Possibilité de choisir le verset en haut.
+- Bibliothèque WOL ajoutée directement pour la langue de base, sans recherche en ligne.
+- Sélection de toutes les traductions de la Bible depuis le logo langue.
+- Classe commune pour tous les textes de l'application.
+
+### 🧩 Améliorations de l'Expérience
+
+- Préférences chargées une fois au démarrage, affichage rapide.
+- Classe centralisée pour gérer toutes les données de l'application avec mise à jour automatique des widgets.
+- Chargement optimisé au démarrage, progression des données.
+- Optimisation clavier lors de l'ouverture/fermeture.
+- Pages de recherche audio et vidéo améliorées et plus esthétiques.
+- Langue mise à jour automatiquement sur AppBar et menu Paramètres.
+- Page Culte améliorée : affichage des réunions comme un menu, texte non gras.
+- Section Favorites : publications non importées affichées comme les importées.
+- Notes et catégories chargées au démarrage pour fluidité.
+- Icône active de la barre de navigation légèrement brillant pour visualiser l'onglet actif.
+- Dialogues de sélection de langue adaptés au clavier et taille corrigée sur Xiaomi.
+- Menu déroulant 'Nouveautés assemblée' affiché sous le bouton nuage.
+- Mode 'Préparation' renommé en 'Blocage Horizontal', compatible avec mode Lecture.
+- Library Provider pour actualisation automatique des widgets.
+
+### 🎨 Interface & Design
+
+- Nouvelle AppBar avec flèche retour en icône JW et boutons d'action serrés.
+- Correction couleur icônes menu 'Plus' sur chapitres Bible.
+- Correction widgets qui s'éclaircissaient au clic et ajout sur boutons catégories Publications, Audios et Vidéos.
+- Optimisation affichage images.
+- Mise à jour thème général pour correction bugs couleurs.
+- Amélioration design Switch.
+- Barre de chargement principale transparente, style JW Library.
+- Changement logo play pour médias vidéo.
+
+### 🔧 Optimisation
+
+- Chargement progressif des données.
+- Suppression de setState sur pages principales pour éviter rebuilds complets.
+- Base de données Catalog ouverte en permanence pour accélérer les requêtes.
+- Déplacement de updateLibraryCategories() dans section Médias.
+- Optimisation globale et refactoring des classes.
+
+### 🐞 Corrections & Stabilité
+
+- Icons double sens fonctionnels pour langues RTL.
+- Correction sélection versets sur plages dépassant le nombre de versets du chapitre.
+- Correction bugs page recherche de mot dans la Bible.
+- Correction ajout document dans marque-page depuis recherche.
+- Correction bug sur Android où liste chevauchait barre navigation onglets.
+
+### 📦 Mises à Jour Techniques
+
+- Passage Dart de 3.10.0 à 3.10.1.
+- Mise à jour file_picker de 13.3.6 à 10.3.7.
+- Mise à jour flutter_svg de 2.2.2 à 2.2.3.
+
+---
+
+## v1.1.0 (17/11/2025)
+
+### 🚀 Nouvelles Fonctionnalités
+
+- Gestion Avancée des Mots de la Bible : Ajout des tables DB pour gérer les cours bibliques, les nouvelles visites et les personnes (l'enregistrement et l'affichage sont en cours).
+- Modes de Lecture et de Préparation dans la Vue Web : Ajout d'un 'Mode Lecture' et d'un 'Mode Préparation'. Le Mode Préparation empêche de changer de page; le Mode Lecture empêche de surligner.
+- Activation/Désactivation rapide (switch) : Les boutons de menu comme 'Plein Écran', 'Mode Lecture' et 'Mode Préparation' utilisent désormais un switch direct pour éviter un clic.
+- Gestion Complète des Playlists : Ajout des boutons 'Créer une liste de lecture' et 'Importer une liste de lecture'. Le menu permet de renommer, supprimer ou partager une playlist.
+- Accès Direct aux Assemblées Locales : Lien ajouté depuis le menu de l'onglet Culte.
+- Téléchargement/Partage d'Images (Vue Web) : Possibilité de télécharger ou de partager une image via appui long.
+- Gestion des Média d'une Publication : Clic sur le casque dans une WebView propose Télécharger/Supprimer/Écouter l'audio.
+- Affichage d'Images Associées aux Versets : Possibilité de voir l'image associée au verset en cliquant sur le diamant (renvoi/note).
+
+### 🧩 Améliorations de l'Expérience
+
+- Internationalisation Étendue (i18n) : 90 % des textes traduits dans plus de 14 langues : Afrikaans, Allemand, Anglais, Arabe, Coréen, Espagnol, Galicien, Hongrois, Italien, Japonais, Néerlandais, Népalais, Portugais, et Russe.
+- Prise en Charge Complète des Langues RTL : Support total du RTL (Arabe, Hébreu, etc.), y compris pour la lecture des documents dans le sens opposé et pour le Webview.
+- Comportement de la Langue Amélioré : La langue de l'application est utilisée pour la date (texte du jour, vue Culte) et les dialogues de langue. Les attributs et catégories restent dans la langue de la Bibliothèque.
+- Adaptations Linguistiques : Le formatage des heures, des tailles de fichiers (Mo/Mb), et la formule 'Il y a …' s'adaptent à la langue.
+- Améliorations de la Vue Web et des Notes : Le guide de recherche s'affiche comme sur JW Library et peut être étendu. Les versets de renvoi sont affichés sous les notes de bas de page dans le dialogue diamant.
+- Optimisation de l'Audio : Les publications dans le lecteur audio affichent le titre avec les numéros d'issue. Amélioration de la vue 'Voir les paroles'.
+- Le RTL d’une publication, d’une vidéo ou d’un audio est appliqué dans la Bibliothèque, même si la langue de l’application est en LTR.
+- Les audios s’affichent dans les menus d’une publication dès la première ouverture.
+
+### 🎨 Interface & Design
+
+- Refonte de la Page Culte : Page entièrement revue pour se rapprocher de l'interface JW Library (moins de couleur).
+- Amélioration des Dialogues : Design des dialogues pour les versets, publications et notes revu pour être plus moderne et propre. Les dialogues de sélection de langue/date sont améliorés.
+- Mise en Page des Icônes : Les icônes de menu sont passées en horizontal pour optimiser l'espace.
+- Affichage des Images : Les images s'affichent instantanément (effet fade supprimé).
+- Menu de Téléchargement de Vidéo : S'affiche sous l'icône de nuage (non plus dans un dialogue).
+
+### 🐞 Corrections & Stabilité
+
+- Réparation des bannières pour les points d'actualité.
+- Correction du bug de téléchargement des publications (mise à jour des headers de requête).
+- Amélioration des requêtes réseau, fonctionnant sur la même instance. Un dialogue 'Aucune connexion' s'affiche si nécessaire.
+- Bug Clavier HyperOs (Xiaomi) : Problème de latence du clavier partiellement corrigé.
+- Performances de Démarrage : Démarrage de l'application optimisé. Affichage plus rapide des Webviews.
+- Gestion des Notes/Surlignage : Le surlignage fonctionne pour toutes les langues sur les WebViews. Le surlignage/notes dans les dialogues correspond bien aux bons éléments. Le dialogue d'une note se ferme si elle est supprimée.
+- Les images sur les menus s'ouvrent dans le bon visionneur d'image.
+
+### 📦 Mises à Jour Techniques
+
+- Mise à Jour Flutter : De 3.35.1 à 3.38.1.
+- Mises à Jour des Dépendances : filePicker, video_player, image_picker.
+- Gestion des Attributs : Les publications avec plusieurs attributs sont maintenant gérées.
+- Retrait Temporaire : La lecture de la bible a été retirée de l'onglet 'Personnel' en attendant qu'elle soit fonctionnelle.
+- Mise à jour de filePicker : 10.3.3 → 10.3.6.
+- Mise à jour de video_player : 2.10.0 → 2.10.1.
+- Mise à jour de image_picker : 1.2.0 → 1.2.1.
+- Les icônes GitHub ont été réduites en taille pour diminuer la consommation de mémoire.
+
+---
+
+## v1.0.7 (04/11/2025)
+
+### 🚀 Nouvelles fonctionnalités
+
+- Galerie multimédia : Ajout de la page Galerie multimédia pour les livres de la Bible ayant des images (notes d'études).
+- Tri des publications : Possibilité de trier les publications (Titre, Année, Symbole).
+- Lecture audio : On peut maintenant écouter la lecture audio directement depuis un paragraphe.
+- Accès aux notes du document : On peut maintenant regarder toutes les notes d'un document ou d'un chapitre en appuyant sur le diamant.
+- Déplacement des notes : Les notes peuvent être déplacées dans une catégorie comme on veut sans aucun problème.
+
+### 🧩 Améliorations
+
+- Performance (Notes) : Optimisations des notes (recherche par paquet de 2000).
+- Performance (Recherche SQL) : Requêtes SQL pour surlignage/notes ciblées sur le paragraphe pour plus de rapidité.
+- Expérience de recherche : Scroll plus fluide lors de la recherche de mot sur une publication.
+- Navigation (Documents) : Repassage à 1 doigt pour changer la page des documents.
+
+### 🐞 Corrections
+
+- Thèmes (Webview) : Correction du bug de changement de thème ('Clair' forcé, 'Par défaut' et Webview).
+- Sélection de traduction : L'application va maintenant sur la bonne traduction lors du clic sur un verset.
+- Surlignage/Notes/Marques-pages : Données d'étude bien récupérées sur la bonne traduction de la Bible.
+- Partage : Correction du bug qui rajoutait par=null lors du partage sans paragraphe sélectionné.
+- Lien document : Correction du bug quand le paragraphe était à null en ouvrant un lien document.
+- Surlignage involontaire : Correction du bug qui ajoutait le surlignage sur le document principal après clic sur un verset.
+- Affichage de la recherche : Correction du bug où le mot n'était plus en orange sur le webview lors d'une recherche.
+- Notes de versets : Correction du bug qui empêchait de cliquer sur les notes de versets avec plusieurs traductions.
+
+### 🎨 Interface
+
+- Démarrage/Performance : Démarrage de l'application optimisé (recherche de la clé après le démarrage).
+- Dialogue de note : Dialogue pour écrire une note totalement repensé (alignement à gauche, adaptation à la taille du texte).
+- Transitions : Transition vers le bas pour les notes et le lecteur Audio en plein écran.
+- Logo : Le logo au démarrage est de la même couleur que la Couleur Principale.
+- Toolbar : Repositionnement de la toolbar pour les actions sur un paragraphe ou un verset.
+
+### 📦 Mises à jour techniques
+
+- Décompression/Fichiers : manifest.json n'est plus dans le zip (évite une décompression).
+- Base de donnée : La base de donnée Userdata est maintenant créée directement par code.
+- Mise à jour des librairies : Mise à jour de crypto, uuid et flutter_svg.
+- Mise à jour des librairies : crypto 3.0.6 → 3.0.7, uuid 4.5.1 → 4.5.2 et flutter_svg 2.2.1 → 2.2.2.
+
+---
+
+## v1.0.6 (31/10/2025)
+
+### 🚀 Nouvelles fonctionnalités
+
+- Téléchargement de médias par publication : Ajout du dialogue 'Télécharger les médias' dans les menus des publications pour permettre le téléchargement de toutes les vidéos et de tous les audios associés. (Note : Actuellement, le téléchargement des audios est fonctionnel, les vidéos seront disponibles prochainement.)
+- Téléchargement de séries de vidéos : Ajout d'un bouton de téléchargement rapide permettant de télécharger une série complète de vidéos d'une catégorie en une seule fois. Un dialogue demande la résolution souhaitée pour l'ensemble des vidéos.
+- Navigation vidéo facilitée : Lors de l'ouverture d'une vidéo dans une catégorie, il est désormais possible de passer d'une vidéo à l'autre en utilisant les flèches de navigation situées en bas de l'écran dans le player audio.
+- Réorganisation des éléments : Il est maintenant possible de repositionner les notes dans une catégorie ou de réorganiser les éléments dans les listes de lecture (playlists), de manière similaire à JW Library.
+
+### 🧩 Améliorations
+
+- Option de couleur de la Bible : Ajout d'une option dans la section 'Apparence' des paramètres pour choisir une couleur de fond spécifique pour la Bible, indépendamment des autres réglages.
+- Sélection de texte précise : La fonctionnalité de sélection s'applique désormais uniquement aux mots ou à la ponctuation, améliorant la précision de la sélection.
+- Navigation Webview (temporaire) : Pour passer d'un document à l'autre sur la vue web (webview), il est nécessaire de faire glisser avec deux doigts. (Note : Une option pour personnaliser ce comportement sera ajoutée dans les paramètres prochainement.)
+
+### 🐞 Corrections
+
+- Vidéo et Image : Correction du bug de clignotement de l'écran après la fermeture d'une vidéo ou d'une image.
+- Lecture de vidéos externes : Réparation d'un bug qui empêchait l'ouverture de certaines vidéos provenant de publications externes (par exemple, celles utilisées pour les semaines spéciales). Elles peuvent maintenant être lues sans problème.
+- Changement de langue (Bibliothèque) : Correction du bug qui empêchait la bibliothèque de s'ouvrir après un changement de langue.
+- Langue affichée : Lorsque l'on change la langue sur la page des éléments audio ou vidéo et que l'on retourne au dialogue de sélection de langue, la bonne langue est maintenant correctement indiquée.
+
+### 🎨 Interface
+
+- Player Audio : Le bouton central du lecteur audio a été réduit et les sous-titres en mode paysage sont mieux positionnés.
+- Barre de navigation Android : La barre de navigation est désormais positionnée correctement sur les appareils disposant des boutons Android physiques.
+- Padding des en-têtes : Le padding (marge intérieure) des en-têtes des catégories de publications a été revu pour une meilleure présentation.
+
+### 📦 Mises à jour techniques
+
+- Mise à jour Flutter : Mise à jour vers la dernière version de Flutter (passage de la 3.35.6 à la 3.35.7).
+
+#### Bonne Assemblée à vous tous 🤗
+
+
+---
+
+## v1.0.5 (23/10/2025)
+
+### 🧩 Changements
+
+#### 📱 Adaptation à l'écran et Affichage (Responsive Design)
+
+- Ajout de dimensions fixes dans l'application pour des tailles homogènes et la gestion de plusieurs tailles d'écrans.
+- Nouvelles pages disponibles pour tablette ou téléphone en mode paysage : Bibliothèque : Publications, Vidéos, Audios, Téléchargé. Les menus des publications, notamment la Bible, s'adaptent correctement à chaque écran. Les chapitres de la Bible.
+- Amélioration de la barre d'outils (toolbar) avec des icônes qui s'adaptent en fonction de l'écran.
+
+#### 📚 Bibliothèque et Contenu Téléchargé
+
+- Pour la vue des publications téléchargées, les éléments prennent le même affichage que ceux des publications (donc ont les mêmes menus).
+- Amélioration du dialogue pour télécharger une publication en y ajoutant la taille de la publication à télécharger.
+- Correction du bug où il fallait parfois appuyer 2 fois pour annuler un téléchargement.
+
+#### 🔎 Recherche
+
+- Dans la recherche globale, les notes ont été réduites et utilisent le même widget que celui des notes dans 'Notes et Catégories' pour un affichage plus esthétique, permettant de les modifier directement ou d'accéder à la publication.
+- Les articles Wikipedia ont également été améliorés, et un clic mène directement à Wikipedia.
+- Les suggestions lors de la recherche d'un mot dans une publication ont été améliorées : il n'est plus obligatoire d'avoir le mot exact (ex: chercher 'reunion' propose 'réunion'). Ceci s'applique également pour la recherche dans une catégorie d'audios, de vidéos ou de publications.
+- Pour la recherche globale, le libellé (label) a été ajouté, comme sur wol (par exemple : 'Ouvrage de Références').
+- Correction du bug lors d'une recherche d'images (cela ne fonctionnait pas).
+- Changement de la couleur du texte d'une note lors d'une recherche.
+
+#### ✏️ Notes et Saisie
+
+- Ajout d'un widget pour les champs de texte dans un document, afin qu'ils apparaissent de la même manière que les notes dans la recherche globale.
+
+---
+
+## v1.0.4 (22/10/2025)
+
+### 🐞 Corrections
+
+- Bug pour suggérer des suggestions et signaler des bugs a été réparé.
+- Amélioration de la vue note sur le Webview pour que tout le contenu soit scrollable et pas chaque élément individuellement.
+
+### 🧩 Améliorations
+
+- Amélioration de la vue note application pour ressembler à celle de JW Library (pas de menu de navigation en bas).
+- Amélioration de la vue des notes pour ressembler à celle de JW Library. L'affichage a été revu pour que ça rame le moins possible.
+- Option recherche améliorée : maintenant le texte cherché est sélectionné dans la note en jaune.
+- Changement de couleur des petits *handles* (poignées) pour la section de texte pour les mettre en bleu au lieu de vert.
+
+### 🚀 Nouvelles fonctionnalités
+
+- On peut maintenant voir toutes nos catégories sur la page des notes et des catégories.
+- Possibilité de sélectionner du texte dans un webview avec une loupe. Le texte peut être sélectionné caractère par caractère (le surlignage est géré par mot, donc si on met un surlignage à la place, il mettra tout le mot même si que 2 lettres sont sélectionnées) (**VERSION BETA peut contenir des bugs**).
+
+---
+
+## v1.0.3 (21/10/2025)
+
+### 🐞 Corrections
+
+- Correction du bug quand on ajoutait une note dans une catégorie : la catégorie sur laquelle on a créé la note n'apparaissait pas correctement.
+- La majorité des bugs liés aux playlist sont corrigés.
+- Correction du bug sur les playlist avec le nom original et les images.
+- Correction du bug avec le clavier sur les Images en plein écran.
+- Optimisation des transitions entre les pages et entre les boutons de navigation (c'est plus fluide).
+
+### 🧩 Améliorations
+
+- Ajout d'une recherche mieux élaborée quand on cherche une catégorie dans une note. Par exemple: je cherche reunion au lieu de réunion ou je cherche paie au lieu de paix.
+- Optimisation et amélioration des dialogues lors d'import de .jwpub, .jwplaylist. Si ce n'est pas le bon format, etc.
+- Sur la page Audio en fullscreen un padding plus grand a été ajouté pour pas qu'il se chevauche avec les boutons en bas de navigation.
+- Mise à jour des boutons avec un bord pour qu'ils soient tous de la même couleur (couleur principale du thème) avec des bords carrés.
+- Changement de l'icône quand on importe un .jwpub par une icône de document.
+- Changement de l'icône pour les sous-titres pour qu'il y ait un mode activé et désactivé.
+- Amélioration de la page Note dans l'application.
+
+### 🚀 Nouvelles fonctionnalités
+
+- Changement de fichier autorisé par Android de '.jwplaylist' en **'.jwlplaylist'**.
+- Ajout de l'import et de l'export pour les playlist au format **'.jwlplaylist'**.
+- La majorité des bugs liées aux playlist sont corrigés : on peut désormais importer un fichier de type ('png', 'jpg', 'jpeg', 'mp4', 'm4v', '3gp', 'mov', 'mp3', 'aac', 'heic', 'webp') dans la playlist.
+- La suppression totale d'une playlist fonctionne.
+- On peut ajouter des vidéos, des audios du catalogue et des images sans problèmes.
+- On peut renommer les playlist et changer l'action de fin.
+- On peut aussi ouvrir les images, les audios et les vidéos dans un lecteur qui permet de changer de média en bas avec < > et respecte l'action de fin.
+- Ajout d'un menu **« Ajouter à la liste de lecture »** pour les éléments dans une playlist.
+- Possibilité de créer une playlist dans le menu **« Ajouter à la liste de lecture »** et le média s'ajoute directement dedans.
+- Ajout du bouton **Lecture aléatoire** tout en haut d'une catégorie vidéos comme sur JW Library.
+- Ajout des petits boutons à côté du titre de la sous-catégorie (icônes tout lire et aléatoire).
+
+### 📦 Mises à jour techniques
+
+- Pour importer des audios et des vidéos (la durée et l'image du fichier) : installation des bibliothèques `mime: 2.0.0`, `flutter_video_info: 1.3.3`, `audio_info: 0.0.3`.
+
+---
+
+## v1.0.2 (20/10/2025)
+
+### 🧩 Changements
+
+- ---
+
+### 🐞 Corrections
+
+- Correction d'un bug dans le positionnement du **menu** (audios de publication).
+- Résolution d'un problème lors de l'**importation d'une publication** non-catalogue.
+- La vue des **pages** est désormais correctement positionnée (plus masquée par le lecteur audio).
+- Mise à jour du jeton (token) pour l'envoi des rapports de bugs et suggestions.
+- ---
+
+### 🧩 Améliorations
+
+- Les **versets** ne sont rechargés que si l'ordre des Bibles est modifié (amélioration des performances).
+- **Gestion des publications non-catalogue** dans les favoris revue (statut 'non disponible' à la suppression, mise à jour automatique à l'ajout).
+- Amélioration de la **vue des images** : double tap pour zoomer et fluidité accrue.
+- Affichage d'une bannière pour proposer la **mise à jour** de la publication en cours de consultation.
+- **Dialogue d'ajout à une playlist** revu : ajout du bouton **'Créer une playlist'** et images affichées au format carré.
+- **Gestion des publications non disponibles** : possibilité d'importer ou de chercher dans les fichiers, avec avertissement en cas de non-correspondance.
+- ---
+
+### 🚀 Nouvelles fonctionnalités
+
+- **Améliorations majeures du VideoPlayer** : contrôles revus, barre de progression bien positionnée, bouton sous-titres déplacé, menus de configuration fonctionnels (résolution, vitesse, boucle), ajout de **raccourcis gestuels** (swipe, double-clic, double tap deux doigts). Lecteur plus fluide.
+- ---
+
+### 🎨 Interface
+
+- Les couleurs du **soulignage** et du **texte** ont été révisées pour une meilleure lisibilité sur le document.
+- ---
+
+### 📦 Mises à jour techniques
+
+- Mise à jour des bibliothèques : `share_plus` (`12.0.0` → `12.0.1`) et `device_info_plus` (`12.1.0` → `12.2.0`).
+- Ajout de la bibliothèque `photo_view` en version `0.15.0`.
+
+---
+
+## v1.0.1 (19/10/2025)
+
+### 🐞 Corrections
+
+- Bug sur certains appareils Samsung où l'application restait active en arrière-plan après extinction du téléphone
+- Affichage des langues pour le téléchargement d'une Bible corrigé
+- Interface simplifiée lorsque aucune Bible n'est encore téléchargée
+
+### 🧩 Améliorations
+
+- Tous les fichiers centralisés dans un seul dossier cache
+- Optimisation de la barre de navigation inférieure pour éviter les rechargements lors de la création d'une WebView
+- La version affichée dans les paramètres correspond désormais à celle du paquet installé
+
+### 🚀 Nouvelles fonctionnalités
+
+- Vérification automatique des mises à jour via API avec fenêtre de dialogue présentant les nouveautés
+- Options “Plus tard” ou “Mettre à jour” dans le dialogue
+- Possibilité de mettre à jour depuis les paramètres en appuyant sur la version de l'application
+
+### 🎨 Interface
+
+- Fusion des onglets “Réunions et Assemblées” et “Assemblée Locale” en un seul nommé **Culte**
+- Nouvelle interface avec deux onglets : Réunions & Assemblées, couleurs plus douces inspirées de JW Library
+- Pour afficher les assemblées, appuyer sur **PROCHAINE RÉUNION** dans le menu Culte
+
+### 📦 Technique
+
+- Mise à jour de la bibliothèque **flutter_local_notifications** de la version 19.4.2 à 19.5.0
+
+---
+
+## 16/10/2025
+
+### 🎨 Améliorations
+
+- Icônes de publication repensées : L'icône de catégorie des publications a été repensée. Elle affiche désormais un effet de fondu et est positionnée devant l'image de la publication avant que l'image soit chargée (au lieu d'être absente).
+- Historique multilingue : Il est désormais possible d'afficher dans l'historique un document dont la langue est différente de la langue de l'application.
+- Icône de tract mise à jour : L'icône de tract a été changée pour correspondre à celle utilisée dans JW Library.
+- Affichage du titre des publications carrées : Le titre court de la publication est désormais affiché à la place du titre long pour les publications de format carré.
+- Descriptions ajoutées : Une description est maintenant affichée sous le titre pour les publications de type Réveillez-vous ! et La Tour de Garde.
+
+### ✅ Correctifs
+
+- Correction des vidéos : Résolution d'un bug qui empêchait l'affichage correct de certaines vidéos sur la page des Médias dans une publication.
+- Suppression de l'image en double : La première image carrée qui s'affichait lors du clic sur Document multimédia a été retirée.
+- Gestion des marges (Padding) : Ajout d'une marge intérieure (padding) pour les écrans de réunions lorsqu'il n'y a pas de contenu ou lorsqu'il est nécessaire de télécharger le document.
+
+#### ⚠️ Problème Connu (Sauvegarde des données non importée dans JW Library)
+
+- Bug de sauvegarde des notes et surlignages : Un bug affectant la sauvegarde des notes et des surlignages sur les publications avec une date (MWB, W, etc.) a été identifié. Il est dû à une mauvaise keySymbol utilisée.
+- Solution : Ce problème sera réglé en retéléchargeant les documents concernés (Réveillez-vous !, La Tour de Garde, Cahier Vie et Ministère, Ministère du Royaume) après les avoir tous supprimés. Alternativement, la désinstallation et la réinstallation de l'application est une solution certaine.
+
+---
+
+## 14/10/2025
+
+### 🧩 Changements
+
+- Déploiement d'une mise à jour majeure intégrant de nouvelles fonctionnalités, des améliorations d'interface et des correctifs pour optimiser l'expérience utilisateur et la fluidité de notre étude individuelle.
+
+### 📂 Nouveautés
+
+- Personnalisation de la Bible : Il est désormais possible de choisir la version de la Bible affichée par défaut dans l'onglet "Bible". La version préférée, sélectionnée dans les réglages "Langues", est enregistrée et s'affiche automatiquement au démarrage.
+- Ordre des Bibles personnalisé : Ajout de la possibilité de personnaliser l'ordre d'affichage des Bibles dans la fenêtre de comparaison qui s'ouvre lors du clic sur un verset (similaire à JW Library).
+- Menu déroulant "Réunions et Assemblées" : L'ajout de menus déroulants pour les "Autres Publications" et les sections d'assemblées permet d'optimiser et de réduire l'espace occupé dans le menu "Réunions et Assemblées".
+- Téléchargement en arrière-plan : Lors du téléchargement d'une publication via une boîte de dialogue, un bouton "MASQUER" a été ajouté. Cela permet de cacher la boîte de dialogue pour continuer la navigation dans l'application pendant le téléchargement. Un bandeau informe de la fin du téléchargement.
+- Visibilité des langues : Les cinq langues les plus utilisées dans l'application sont maintenant affichées en tant que Recommandé lors de l'accès à "Autres Langues".
+
+### 🎨 Améliorations
+
+- Visibilité du titre des articles : Le titre des articles sur la page d'accueil affiche désormais jusqu'à 4 lignes pour une lecture complète.
+- Animation des pages : Ajout de l'animation latérale (provenant du côté) sur l'ensemble des pages pour une transition unifiée.
+- Gestion de la recherche en ligne : Sur la page de recherche dans les publications, si un lien n'est pas trouvé localement, la publication est automatiquement ouverte en ligne.
+- Fenêtres de Langues : Mise en conformité de l'apparence et du comportement de toutes les fenêtres de sélection de langues.
+- Téléchargement de PDF : Le dialogue de téléchargement de PDF a été révisé pour s'harmoniser avec le style des autres dialogues de l'application.
+- Barre de progression : La barre de progression de téléchargement des publications a été mieux positionnée, notamment pour les images de petite taille.
+- Sauvegarde des styles : Le dernier style et la dernière couleur choisis sont désormais enregistrés et conservés, quel que soit le document ouvert et après la fermeture de l'application.
+- Toolbox des tracts : Réduction de la hauteur de la boîte à outils (toolbox) des tracts pour optimiser l'affichage.
+- Améliorations du Dialog (Webview) :
+- Le dialogue est maintenant redimensionnable sur la vue web.
+- Une ombre plus prononcée a été ajoutée pour un meilleur contraste entre le document et la fenêtre.
+- Le bouton rond (d'action) reste visible lors de l'ouverture d'un dialogue, mais une flèche de retour apparaît (similaire à JW Library).
+- L'ouverture du même dialogue deux fois consécutivement est bloquée (par exemple, cliquer deux fois sur le même verset n'ouvrira le dialogue qu'une seule fois).
+
+### ✅ Correctifs
+
+- Catégorie "Nouveautés (assemblée régionale)" : Correction du bug qui empêchait l'affichage du contenu lors du clic sur cette catégorie.
+- Marque-page dans la Bible : Correction d'un bug lors de l'ajout direct d'un marque-page sur un chapitre ou un verset de la Bible.
+- Fermeture de la description d'image : La description de l'image dans une vue détaillée s'enlève correctement lors du clic sur le fond.
+- Ouverture des réunions : Correction d'un bug où le programme de la semaine ou du weekend ne s'ouvrait pas toujours lors du clic.
+- Suppression de la sauvegarde : Correction du bug qui provoquait un écran noir après la suppression de la sauvegarde.
+- Mise à jour interne : Mise à jour du fichier mepsunit.db.
+
+---
+
+## 06/10/2025
+
+### 📂 Nouveautés
+
+- Gestion de la Description d'Image : Ajout d'un nouveau bouton rond avec l'icône de diamant qui permet d'afficher ou de masquer la description d'une image. Ce bouton n'apparaît que si une description d'image est disponible.
+- Téléchargement Direct des Publications : Tant que les fonctionnalités des menus et des documents en ligne sur wol sont en cours de développement, le fait de cliquer sur une publication déclenche désormais un téléchargement direct de la publication.
+- Carrousel d'Images : Implémentation du carrousel d'images pour gérer les publications contenant plusieurs images regroupées (similaire à l'affichage dans JW Library, par exemple dans la leçon 02 du livre Vivez pour toujours ! (lff)).
+
+### 🎨 Améliorations
+
+- Bandeau d'Information : Le texte du bandeau d'information est maintenant centré sur la hauteur.
+- Navigation Bible (BottomMenu) :
+  - Le BottomMenu "Bible" a été mis à jour pour afficher tous les livres bibliques d'un seul coup, offrant une vue plus complète.
+  - Si l'utilisateur est déjà sur l'onglet "Bible" et appuie à nouveau sur le bouton, l'affichage revient directement sur l'onglet "Livres".
+- Navigation Bibliothèque (BottomMenu) : Si l'utilisateur est déjà sur l'onglet "Bibliothèque" et appuie à nouveau sur le bouton, l'affichage revient directement sur l'onglet "Publications".
+- Mise à Jour de l'Interface Utilisateur (UI) : L'interface du BottomMenu pour les sections "Réunions et Assemblées" a été repensée pour être plus dense et plus compacte avec de nouvelles couleurs !
+- Simplification de la Navigation : Retrait des boutons de navigation précédent et suivant pour un design plus épuré, aligné sur l'esthétique de JW.ORG.
+
+### ✅ Correctifs
+
+- Gestion des Langues dans les Alertes : Correction de l'affichage dans la section Alertes. Si l'utilisateur sélectionne une langue sans alerte disponible, le message "Aucune alerte d'information disponible dans cette langue" est désormais correctement affiché.
+
+---
+
+## 04/10/2025
+
+### 📂 Nouveautés
+
+- Accès aux Publications : Possibilité d'accéder directement à une publication depuis les alertes et d'y changer la langue.
+- Contenu des Réunions : Ajout des publications pour les réunions dans la page dédiée (Réunions et Assemblées).
+- Panoplie d'Enseignement : Ajout de la panoplie complète d'enseignement, avec les tracts affichés en deuxième ligne pour une mise en conformité avec JW Library.
+- Conformité du Contenu : Mise en conformité pour inclure les nouvelles vidéos et les publications des nouveaux tracts.
+- Affichage des Descriptions : La description d'une publication n'est maintenant enregistrée et affichée que si elle correspond bien à la description de la publication.
+
+### 🎨 Améliorations
+
+- Page de Recherche : La page de recherche a été améliorée (performances/ergonomie).
+- Titres Courts : Ajout des titres courts sous les publications de la panoplie d'enseignement.
+
+### ✅ Correctifs
+
+- Recherche de Versets : Correction d'un bug sur la page recherche de certains versets.
+- Bouton Diamant : Correction du bug qui survenait en cliquant sur le diamant depuis la dernière la mise à jour.
+- Téléchargement/Suppression : Correction du bug qui empêchait de retélécharger une publication immédiatement après l'avoir supprimée.
+
+---
+
+## 03/10/2025
+
+### 🎨 Améliorations
+
+- Harmonisation avec jw.org : La bannière d'informations (Point d'actualité, etc.) adopte désormais les couleurs officielles du site jw.org.
+- Meilleure gestion du HTML : Le texte de la bannière remplace automatiquement les balises HTML par des styles appropriés.
+- Support RTL amélioré : Les icônes avec chevrons gauche/droite s'affichent correctement pour les langues RTL (Arabe, Hébreu, etc.).
+- Alertes redessinées : Les alertes d'information sont maintenant dans un conteneur bleu conforme au style jw.org.
+- Indicateur de lecture : Petit logo "Stream" ajouté sur le lecteur audio pour distinguer la lecture en ligne de la lecture locale.
+- Navigation améliorée :
+  - Retrait de la flèche retour sur la page Bible uniquement quand affichée dans le BottomMenu Bible.
+  - Animation de transition entre les pages (sauf pour webview, vidéo ou image).
+- Identité visuelle mise à jour :
+  - Changement des couleurs principales vers le bleu style jw.org.
+  - Logo principal en bleu foncé.
+  - Logo de chargement avec fond blanc sur les lettres "JW Life" même en mode sombre.
+- Interface enrichie :
+  - Ligne sous les onglets de la Bible et de la bibliothèque comme sur JW Library.
+  - Les livres de la Bible affichent leur texte en gras avec des couleurs adaptées.
+- Navigation dans les articles : Ajout des boutons "Précédent" et "Suivant" en bas des articles comme sur jw.org.
+- Optimisation du surlignage : Amélioration des performances.
+- Couleurs redessinées : Les ronds de couleurs sont maintenant dessinés dynamiquement au lieu d'utiliser des images.
+
+### 📂 Nouveautés
+
+- Gestion des playlists : Menu "Ajouter à la playlist de lecture" disponible pour tous les audios et vidéos.
+- Vérification ETag : Ajout de la vérification ETag pour les bibliothèques Realm des vidéos et audios.
+- Récupération enrichie : Les articles récupérés du site jw.org incluent maintenant la couleur de fond des boîtes (clair ou foncé).
+- Nouvelles icônes : Ajout de 3 icônes dans la police jw-icons (Surligneur, Souligner, Texte coloré).
+- Annotation avancée :
+  - Possibilité de souligner et de mettre du texte en couleur.
+  - Deux nouvelles couleurs disponibles : Rouge et Marron (⚠️ Attention : ces couleurs ne sont pas compatibles avec la synchronisation JW Library et fais planter votre sauvegarde).
+- Gestion des notes : Lecture et modification des notes dans les dialogues (par exemple, notes de versets).
+- Page Personnel unifiée : Une seule page pour la section Personnel, sans onglets.
+- Références de versets : Affichage conforme à celui d'un verset classique.
+- Fermeture automatique : Fermeture de la fenêtre sur le webview lors de la suppression d'une note ouverte.
+
+### ✅ Correctifs
+
+- Gestion des médias : Bug corrigé lors de la suppression d'un média téléchargé les images couverture sont toujours là.
+- Changement de langue : La modification de langue d'une catégorie audio ou vidéo met à jour et affiche correctement tout le contenu.
+- Gestion API : Meilleure récupération du dernier fichier webapp_assets.zip en ligne.
+- Doublons médias : Plus de bugs lors de l'ajout d'un audio et d'une vidéo identiques (exemple : cantique 1, 2, 3 etc.).
+- Téléchargement vidéo : Possibilité de télécharger une vidéo sans sous-titres sans erreur.
+- Affichage conditionnel : La page Réunions et Assemblées n'affiche plus le bloc "Prochaine réunion" s'il n'y a pas de congrégations.
+- Synchronisation webview : Les notes ajoutées depuis un webview se mettent à jour instantanément sur la page Personnel.
+- Gestion des playlists :
+  - Correction de tous les bugs liés aux playlists.
+  - Ajout, suppression et renommage fonctionnels.
+  - Suppression et renommage d'éléments de playlist.
+  - Modification du bouton d'action de fin.
+- Descriptions de publications : Toutes les descriptions des publications avec onglets s'affichent correctement.
+- Base de données : Remapping de la base Realm pour éviter qu'elle ne se remplisse indéfiniment.
+- Import de sauvegarde : Fermeture de tous les éléments ouverts et retour à la page initiale lors de l'import.
+- Favoris : Correction du bug lors de la suppression d'un favori.
+- Lecture depuis playlist : Les audios et vidéos de la bibliothèque dans les playlists peuvent être lus correctement.
+- Rendu HTML : Correction du wrap des mots pour certaines classes HTML.
+- Vue cantiques : Affichage correct des cantiques en vue image (gauche à gauche, droite à droite).
+
+---
+
+## 25/09/2025
+
+### ✅ Correctifs
+
+- Le bouton d'arrêt du lecteur audio a été supprimé des notifications.
+- La navigation avec la flèche "retour" dans le lecteur audio a été modifiée : un premier appui remet au début du morceau, un second appui passe au morceau précédent.
+- Un bug de retour sur le dialogue "Supprimer Catégories" a été corrigé.
+- Quand une publication qui n'est pas dans le catalogue est supprimée, elle est maintenant bien retirée et elle disparait.
+- Les messages flottants en bas de l'écran ont été mieux placés à la bonne hauteur.
+- Quand une nouvelle catégorie est ajoutée aux notes via le webview, le clavier ne se ferme plus automatiquement.
+
+### 🎨 Améliorations
+
+- Les menus du lecteur audio ont été améliorés et optimisés.
+- La barre de défilement sur les pages web (webview) disparaît après 3 secondes d'inactivité et réapparaît lors du défilement.
+- L'affichage des notes a été optimisé : le titre et le contenu s'ajustent à la taille du texte et on ne voit plus les bords quand on sélectionne un des ces zones.
+- Les dialogues pour la suppression de notes sur le webview ont été améliorés.
+- L'emplacement du lecteur audio sur le webview est maintenant correct et à la bonne hauteur.
+- Les champs de texte sont maintenant compatibles avec JW Library quand on crée une sauvegarde.
+
+### 📂 Nouveautés
+
+- Un effet de fondu (fade) a été ajouté à l'ouverture d'un document ou du texte du jour.
+- Dans la section de recherche, les versets sont maintenant cliquables et redirigent vers l'emplacement exact dans la Bible.
+- Il n'est plus nécessaire de quitter l'application pour que les notes et les surlignages se mettent à jour après l'importation d'une sauvegarde.
+- La bibliothèque Realm a été mise à jour de la version 20.1.1 à 20.2.0.
+
+---
+
+## 20/09/2025
+
+### ✅ Correctifs
+
+- Ajustement de la position du premier paragraphe lors de l’ouverture via un lien (ex. Genèse 3:15-21).
+- Limitation de la récupération des articles aux 3 plus récents (triés par timeStamp décroissant).
+
+### 🎨 Améliorations
+
+- Conversion des balises HTML (<strong>, <em>, <sup>, etc.) en styles natifs Flutter dans la recherche.
+- Amélioration de l’interface de recherche pour les articles, vidéos, audios et versets.
+
+### 📂 Nouveautés
+
+- Ajout d’une fenêtre d’affichage lors de l’importation de fichiers .jwpub.
+- Gestion des erreurs d’import de .jwpub avec affichage d’une boîte de dialogue explicative.
+
+---
+
+## 16/09/2025
+
+### 🧩 Changements
+
+- La fenêtre de menu pour "Supprimer la note" et "Changer la couleur" s'enlève comme il faut quand on clique ailleurs.
+- Le bouton de retour quand on va de dialogue en dialogue a été remplacé par le logo de retour JW.
+- Dans les catégories Audio et Vidéo, on peut maintenant changer la langue spécifiquement pour la page de la catégorie.
+- Les sélections de texte dans les WebViews se désactivent lorsque l'on clique ailleurs, sauf si on clique sur un lien.
+- L'emplacement de la barre de défilement (scrollbar) dans les WebViews a été corrigé pour qu'elle démarre juste en dessous de l'Appbar.
+- Un problème qui empêchait de revenir en arrière depuis la page des Catégories a été résolu.
+- Le bouton de langue dans la section "réunion" fonctionne maintenant comme celui de la page d'accueil, permettant de changer la langue de l'ensemble de l'application.
+- Il est désormais possible de sélectionner le texte des sous-titres et d'utiliser des flèches pour naviguer mot par mot avec la fonction recherche.
+- Un message s'affiche quand on essaie de créer une catégorie qui existe déjà.
+- La fonction "Autres langues" pour les médias est maintenant opérationnelle.
+- Quand le lecteur audio est présent dans un WebView, celui-ci s'adapte pour que le bouton rond flottant soit visible et que les fenêtres en plein écran soient dimensionnées correctement.
+- La base de données des médias (Audio et Vidéo) vérifie si un média existe avant de l'ajouter et le remplace s'il est déjà présent.
+
+---
+
+## 11/09/2025
+
+### 🧩 Changements
+
+- Possibilité de rechercher une publication directement depuis une catégorie de publication.
+- Résolution de bugs lors du téléchargement d’audios.
+- Actualisation automatique de la page AudioItems lorsque le lecteur audio est fermé.
+- Lorsqu’un audio est lancé dans la Bible, le verset lu par le frère est désormais mis en évidence.
+
+---
+
+## 10/09/2025
+
+### 🧩 Changements
+
+- 📑 Les articles sont désormais affichés dans l’ordre chronologique correct (le plus récent en premier).
+- 🎵 Ajout d’une barre de progression de téléchargement pour les audios d’un document dans le PublicationMenu.
+- 📖 Les versets des Psaumes s’affichent correctement même en présence d’une suscription.
+- ✨ Les suscriptions sont maintenant affichées au-dessus du premier verset lors de la lecture de la Bible.
+- ⏰ Possibilité de choisir l’heure des rappels pour le texte du jour et la lecture de la Bible, avec option d’activation/désactivation dans les paramètres.
+- 🔕 Option pour désactiver les notifications lors du téléchargement d’une publication ou d’un média.
+- 🔍 Nouvelle recherche : possibilité de trouver un verset dans toutes les publications via l’onglet « VERSETS ».
+- 🏛️ Ajout du menu « Assemblées Locales » : il est désormais possible d’ajouter une assemblée locale en réimportant une sauvegarde.
+- 📅 Dans la section « Réunions et Assemblées », l’application affiche maintenant la prochaine réunion prévue si une assemblée locale est ajoutée.
+- Mise en commun des onglets Lecture de la Bible et Étude individuelle dans le menu "Personel"
+
+---
+
+## 08/09/2025
+
+### 🧩 Changements
+
+- Correction du bug lié à la flèche de retour dans le widget Audio en Fullscreen, permettant de fermer la page sans erreur.
+- Passage de l'onglet comparaison des bibles tout en dernier.
+- Possibilité d'avoir juste le contenu qu'on veut pour le guide de recherche sans avoir à télécharger la publication.
+
+---
+
+## 05/09/2025
+
+### 🧩 Changements
+
+- Amélioration et optimisation de la gestion des audios et vidéos.
+- Ajout d’une barre de progression lors du téléchargement d’une vidéo ou d’un audio.
+- Ajout d’un léger espacement entre l’AppBar et le texte du jour sur la page d’accueil.
+- Correction de l’enregistrement du timestamp lors de la sauvegarde d’un article dans la base de données.
+- Correction du problème d’écran noir après le téléchargement d’une Bible depuis la boîte de dialogue de la page Bible.
+
+---
+
+## 02/09/2025
+
+### 🧩 Changements
+
+- Le bouton de recherche fonctionne désormais dans la Bible.
+- Les fenêtres peuvent être déplacées librement, seules les barres de titre empêchent qu’elles sortent du document.
+- Il est à nouveau possible de créer des notes sans surlignage, et elles s’enregistrent correctement dans la sauvegarde.
+- Les mots de la classe gen-field ne sont plus « wrapper » dans Vivez pour toujours.
+- La page de recherche Wikipédia est désormais placée en dernière position.
+- Lorsque l’on utilise le bouton retour depuis une page autre que l’accueil, on est redirigé vers la page d’accueil.
+- Correction de certains versets dans les Psaumes lorsqu’une souscription est active.
+- Les notes d’étude s’affichent désormais dans un dialogue lorsqu’elles sont seules.
+- Amélioration du mode Image pour les cantiques.
