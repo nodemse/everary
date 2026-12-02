@@ -10,12 +10,16 @@
 
   function appliquer(theme) {
     racine.dataset.theme = theme;
-    // Les captures de la galerie suivent le thème du site
-    var dossier = theme === 'dark' ? 'dark' : 'light';
-    document.querySelectorAll('.galerie img[data-nom]').forEach(function (img) {
-      var src = '../assets/shots/' + dossier + '/' + img.dataset.nom + '.jpg';
-      if (img.getAttribute('src') !== src) img.setAttribute('src', src);
-    });
+    // Les captures de la galerie suivent le thème du site, si la langue a ce thème
+    var galerie = document.querySelector('.galerie[data-dossier]');
+    if (galerie) {
+      var dispo = (galerie.dataset.themes || 'light').split(' ');
+      var dossier = dispo.indexOf(theme) !== -1 ? theme : dispo[0];
+      galerie.querySelectorAll('img[data-nom]').forEach(function (img) {
+        var src = galerie.dataset.dossier + '/' + dossier + '/' + img.dataset.nom + '.jpg';
+        if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+      });
+    }
     if (bouton) {
       // Le libellé décrit le thème vers lequel le bouton bascule
       var vers = theme === 'dark' ? bouton.dataset.labelLight : bouton.dataset.labelDark;

@@ -22,6 +22,7 @@ LANGS = {
     "fr": {
         "name": "Français",
         "html_lang": "fr",
+        "shots_themes": ["light", "dark"],  # dossiers dans assets/shots/fr/
         "title": "Everary · Application d'étude biblique pour Android et PC",
         "description": "Everary réunit la Bible, les publications, les médias, les notes et la prédication dans une seule application, sur Android, Windows, macOS et Linux. Gratuite et non officielle.",
         "og_description": "La Bible, les publications, les notes et la prédication dans une seule application.",
@@ -139,6 +140,7 @@ LANGS = {
     "en": {
         "name": "English",
         "html_lang": "en",
+        "shots_themes": ["light"],  # captures anglaises en thème clair uniquement
         "title": "Everary · Bible study app for Android and PC",
         "description": "Everary brings the Bible, publications, media, notes and ministry together in one app, on Android, Windows, macOS and Linux. Free and unofficial.",
         "og_description": "The Bible, publications, notes and ministry in one app.",
@@ -201,7 +203,7 @@ LANGS = {
             ]),
         ],
         "shots_title": "Screenshots",
-        "shots_text": "Scroll to see each page. The screenshots follow the site theme.",
+        "shots_text": "Scroll to see each page.",
         "shots_label": "App screenshots",
         "shots": {"home": "Home", "bible": "Bible", "publications": "Publications", "videos": "Videos", "audios": "Audio", "meetings": "Meetings", "conventions": "Conventions", "predication": "Ministry", "personal": "Personal", "search": "Search"},
         "platforms_title": "On your phone, your tablet and your computer",
@@ -350,8 +352,10 @@ def home_page(code, t):
 {chr(10).join(f'            <li>{i}</li>' for i in items)}
           </ul>
         </div>""" for title, items in t["features"])
+    themes = t["shots_themes"]
+    hero_theme = "dark" if "dark" in themes else themes[0]
     shots = "\n".join(
-        f'        <figure><img src="../assets/shots/light/{s}.jpg" data-nom="{s}" alt="{t["shots"][s]}" loading="lazy" width="540" height="1200"><figcaption>{t["shots"][s]}</figcaption></figure>'
+        f'        <figure><img src="../assets/shots/{code}/light/{s}.jpg" data-nom="{s}" alt="{t["shots"][s]}" loading="lazy" width="540" height="1200"><figcaption>{t["shots"][s]}</figcaption></figure>'
         for s in SHOTS)
     plats = "\n".join(
         f"""        <div class="plateforme">
@@ -409,9 +413,9 @@ def home_page(code, t):
         <p class="heros-note">{t['hero_note']}</p>
       </div>
       <div class="telephones" aria-hidden="true">
-        <img src="../assets/shots/dark/bible.jpg" alt="">
-        <img src="../assets/shots/dark/home.jpg" alt="">
-        <img src="../assets/shots/dark/publications.jpg" alt="">
+        <img src="../assets/shots/{code}/{hero_theme}/bible.jpg" alt="">
+        <img src="../assets/shots/{code}/{hero_theme}/home.jpg" alt="">
+        <img src="../assets/shots/{code}/{hero_theme}/publications.jpg" alt="">
       </div>
     </div>
   </section>
@@ -440,7 +444,7 @@ def home_page(code, t):
         <h2>{t['shots_title']}</h2>
         <p>{t['shots_text']}</p>
       </div>
-      <div class="galerie" tabindex="0" aria-label="{t['shots_label']}">
+      <div class="galerie" tabindex="0" aria-label="{t['shots_label']}" data-dossier="../assets/shots/{code}" data-themes="{' '.join(themes)}">
 {shots}
       </div>
     </div>

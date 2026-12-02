@@ -65,18 +65,18 @@ Elle vise à :
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/F/light/home.jpg" width="180"><br><sub>Accueil</sub></td>
-    <td align="center"><img src="docs/screenshots/F/light/bible.jpg" width="180"><br><sub>Bible</sub></td>
-    <td align="center"><img src="docs/screenshots/F/light/publications.jpg" width="180"><br><sub>Publications</sub></td>
-    <td align="center"><img src="docs/screenshots/F/light/videos.jpg" width="180"><br><sub>Vidéos</sub></td>
-    <td align="center"><img src="docs/screenshots/F/light/audios.jpg" width="180"><br><sub>Audios</sub></td>
+    <td align="center"><img src="docs/screenshots/fr/light/home.jpg" width="180"><br><sub>Accueil</sub></td>
+    <td align="center"><img src="docs/screenshots/fr/light/bible.jpg" width="180"><br><sub>Bible</sub></td>
+    <td align="center"><img src="docs/screenshots/fr/light/publications.jpg" width="180"><br><sub>Publications</sub></td>
+    <td align="center"><img src="docs/screenshots/fr/light/videos.jpg" width="180"><br><sub>Vidéos</sub></td>
+    <td align="center"><img src="docs/screenshots/fr/light/audios.jpg" width="180"><br><sub>Audios</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/F/light/meetings.jpg" width="180"><br><sub>Réunions</sub></td>
-    <td align="center"><img src="docs/screenshots/F/light/conventions.jpg" width="180"><br><sub>Conventions</sub></td>
-    <td align="center"><img src="docs/screenshots/F/light/predication.jpg" width="180"><br><sub>Prédication</sub></td>
-    <td align="center"><img src="docs/screenshots/F/light/personal.jpg" width="180"><br><sub>Personnel</sub></td>
-    <td align="center"><img src="docs/screenshots/F/light/search.jpg" width="180"><br><sub>Recherche</sub></td>
+    <td align="center"><img src="docs/screenshots/fr/light/meetings.jpg" width="180"><br><sub>Réunions</sub></td>
+    <td align="center"><img src="docs/screenshots/fr/light/conventions.jpg" width="180"><br><sub>Conventions</sub></td>
+    <td align="center"><img src="docs/screenshots/fr/light/predication.jpg" width="180"><br><sub>Prédication</sub></td>
+    <td align="center"><img src="docs/screenshots/fr/light/personal.jpg" width="180"><br><sub>Personnel</sub></td>
+    <td align="center"><img src="docs/screenshots/fr/light/search.jpg" width="180"><br><sub>Recherche</sub></td>
   </tr>
 </table>
 
@@ -86,27 +86,27 @@ Elle vise à :
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/F/dark/home.jpg" width="180"><br><sub>Accueil</sub></td>
-    <td align="center"><img src="docs/screenshots/F/dark/bible.jpg" width="180"><br><sub>Bible</sub></td>
-    <td align="center"><img src="docs/screenshots/F/dark/publications.jpg" width="180"><br><sub>Publications</sub></td>
-    <td align="center"><img src="docs/screenshots/F/dark/videos.jpg" width="180"><br><sub>Vidéos</sub></td>
-    <td align="center"><img src="docs/screenshots/F/dark/audios.jpg" width="180"><br><sub>Audios</sub></td>
+    <td align="center"><img src="docs/screenshots/fr/dark/home.jpg" width="180"><br><sub>Accueil</sub></td>
+    <td align="center"><img src="docs/screenshots/fr/dark/bible.jpg" width="180"><br><sub>Bible</sub></td>
+    <td align="center"><img src="docs/screenshots/fr/dark/publications.jpg" width="180"><br><sub>Publications</sub></td>
+    <td align="center"><img src="docs/screenshots/fr/dark/videos.jpg" width="180"><br><sub>Vidéos</sub></td>
+    <td align="center"><img src="docs/screenshots/fr/dark/audios.jpg" width="180"><br><sub>Audios</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/F/dark/meetings.jpg" width="180"><br><sub>Réunions</sub></td>
-    <td align="center"><img src="docs/screenshots/F/dark/conventions.jpg" width="180"><br><sub>Conventions</sub></td>
-    <td align="center"><img src="docs/screenshots/F/dark/predication.jpg" width="180"><br><sub>Prédication</sub></td>
-    <td align="center"><img src="docs/screenshots/F/dark/personal.jpg" width="180"><br><sub>Personnel</sub></td>
-    <td align="center"><img src="docs/screenshots/F/dark/search.jpg" width="180"><br><sub>Recherche</sub></td>
+    <td align="center"><img src="docs/screenshots/fr/dark/meetings.jpg" width="180"><br><sub>Réunions</sub></td>
+    <td align="center"><img src="docs/screenshots/fr/dark/conventions.jpg" width="180"><br><sub>Conventions</sub></td>
+    <td align="center"><img src="docs/screenshots/fr/dark/predication.jpg" width="180"><br><sub>Prédication</sub></td>
+    <td align="center"><img src="docs/screenshots/fr/dark/personal.jpg" width="180"><br><sub>Personnel</sub></td>
+    <td align="center"><img src="docs/screenshots/fr/dark/search.jpg" width="180"><br><sub>Recherche</sub></td>
   </tr>
 </table>
 
 ### Tablette et PC
 
 <p align="center">
-  <img src="docs/screenshots/F/tablet.jpg" width="420" alt="Version tablette">
+  <img src="docs/screenshots/fr/tablet.jpg" width="420" alt="Version tablette">
   &nbsp;
-  <img src="docs/screenshots/F/desktop.jpg" width="520" alt="Version PC">
+  <img src="docs/screenshots/fr/desktop.jpg" width="520" alt="Version PC">
 </p>
 
 ---
