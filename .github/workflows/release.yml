@@ -98,9 +98,6 @@ jobs:
       - run: flutter pub get
       - name: Build + MSIX
         shell: bash
-        env:
-          # audio_service_win still uses the deprecated /await coroutines
-          CL: /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
         run: |
           V=${{ needs.prepare.outputs.version }}
           sed -i "s/msix_version: .*/msix_version: $V.0/" pubspec.yaml
