@@ -98,6 +98,9 @@ jobs:
       - run: flutter pub get
       - name: Build + MSIX
         shell: bash
+        env:
+          # audio_service_win still uses the deprecated /await coroutines
+          CL: /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
         run: |
           V=${{ needs.prepare.outputs.version }}
           sed -i "s/msix_version: .*/msix_version: $V.0/" pubspec.yaml
@@ -157,6 +160,8 @@ jobs:
         env: { KEYS_DART_B64: "${{ secrets.KEYS_DART_B64 }}" }
         run: echo "$KEYS_DART_B64" | tr -d "\r\n " | base64 -d > lib/core/constants/keys.dart
       - run: flutter pub get
+      # webview_plus has no Swift Package Manager product: fall back to CocoaPods
+      - run: flutter config --no-enable-swift-package-manager
       - run: flutter build macos --release
       - name: DMG
         run: |
