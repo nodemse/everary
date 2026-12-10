@@ -86,6 +86,9 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install unzip (required by flutter-action)
+        shell: pwsh
+        run: choco install unzip -y --no-progress
       - uses: subosito/flutter-action@v2
         with: { channel: stable, flutter-version: "${{ env.FLUTTER_VERSION }}", cache: true }
       - name: keys.dart
@@ -121,7 +124,11 @@ jobs:
         env: { KEYS_DART_B64: "${{ secrets.KEYS_DART_B64 }}" }
         run: echo "$KEYS_DART_B64" | tr -d "\r\n " | base64 -d > lib/core/constants/keys.dart
       - run: flutter pub get
-      - run: flutter build linux --release
+      - name: Build Linux
+        env:
+          CFLAGS: -Wno-error=unused-variable -Wno-error=unused-function -Wno-error=deprecated-declarations
+          CXXFLAGS: -Wno-error=unused-variable -Wno-error=unused-function -Wno-error=deprecated-declarations
+        run: flutter build linux --release
       - name: AppImage
         run: |
           D=${{ needs.prepare.outputs.dash }}
