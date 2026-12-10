@@ -102,7 +102,7 @@ jobs:
           V=${{ needs.prepare.outputs.version }}
           sed -i "s/msix_version: .*/msix_version: $V.0/" pubspec.yaml
           flutter build windows --release
-          dart run msix:create --build-windows false --output-path out --output-name everary-${{ needs.prepare.outputs.dash }}
+          dart run msix:create --build-windows false --install-certificate false --output-path out --output-name everary-${{ needs.prepare.outputs.dash }}
       - uses: actions/upload-artifact@v4
         with: { name: windows, path: out/*.msix }
 
