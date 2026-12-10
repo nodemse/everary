@@ -1,0 +1,446 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:device_info_plus/device_info_plus.dart';
+import 'package:http/http.dart' as http;
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'package:everary/core/utils/network_utils.dart';
+import 'package:everary/core/api/api_service.dart';
+import 'package:everary/core/constants/keys.dart';
+import 'package:everary/core/logging/app_logger.dart';
+
+typedef Rows = List<Map<String, dynamic>>;
+
+/// Service Supabase du forum de feedback.
+///
+/// ⚠️ Les droits "admin" sont appliqués côté application (l'app n'utilise pas
+/// Supabase Auth, donc les policies RLS restent ouvertes). Le flag `IsAdmin`
+/// est par contre calculé côté base par un trigger (voir le .sql).
+class FeedbackService {
+  static const int maxImages = 5;
+
+  /// À appeler au démarrage de l'app (comme avant).
+  static Future<void> initialize() async {
+    await Supabase.initialize(
+      url: 'https://${Keys.supabaseUrl}',
+      anonKey: Keys.supabaseKey,
+      // Mode hors ligne : les requêtes Supabase sont refusées comme les autres
+      httpClient: OfflineGuardClient(),
+    );
+  }
+
+  /// Cache des profils (jamais la date de naissance !)
+  static final Map<String, Map<String, dynamic>> _userCache = {};
+
+  SupabaseClient get _db => Supabase.instance.client;
+
+  // ---------------------------------------------------------------------------
+  // UTILISATEURS
+  // ---------------------------------------------------------------------------
+
+  /// Retourne {FirstName, LastName, IsAdmin} de l'utilisateur courant.
+  Future<Map<String, dynamic>?> fetchMe(String userId) async {
+    if (userId.isEmpty) return null;
+    try {
+      final row = await _db
+          .from('Users')
+          .select('UserId, FirstName, LastName, IsAdmin')
+          .eq('UserId', userId)
+          .maybeSingle();
+      if (row != null) _userCache[userId] = Map<String, dynamic>.from(row);
+      return row;
+    } catch (e) {
+      AppLogger.logger.e('Erreur fetchMe', error: e);
+      return null;
+    }
+  }
+
+  Future<void> _ensureUsers(Iterable<String> ids) async {
+    final missing = ids.where((id) => !_userCache.containsKey(id)).toSet().toList();
+    if (missing.isEmpty) return;
+    try {
+      final rows = await _db
+          .from('Users')
+          .select('UserId, FirstName, LastName, IsAdmin')
+          .inFilter('UserId', missing);
+      for (final r in rows) {
+        _userCache[r['UserId'] as String] = Map<String, dynamic>.from(r);
+      }
+    } catch (e) {
+      AppLogger.logger.e('Erreur chargement utilisateurs', error: e);
+    }
+  }
+
+  Map<String, dynamic> _withUser(Map<String, dynamic> row) {
+    final u = _userCache[row['UserId']];
+    final first = (u?['FirstName'] ?? '').toString();
+    final last = (u?['LastName'] ?? '').toString();
+    return {
+      ...row,
+      'FirstName': first,
+      'LastName': last,
+      'UserName': '$first $last'.trim(),
+      'AuthorIsAdmin': u?['IsAdmin'] == true,
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // STREAMS (temps réel)
+  // ---------------------------------------------------------------------------
+
+  /// Tous les retours, enrichis (auteur, pièces jointes, nb de commentaires).
+  Stream<Rows> get feedbackStream => _combinedFeedbackStream();
+
+  /// Un seul retour (null s'il a été supprimé).
+  Stream<Map<String, dynamic>?> feedbackByIdStream(String id) {
+    return _combinedFeedbackStream(onlyId: id).map((list) => list.isEmpty ? null : list.first);
+  }
+
+  Stream<Rows> _combinedFeedbackStream({String? onlyId}) {
+    late final StreamController<Rows> controller;
+    final subs = <StreamSubscription>[];
+
+    Rows? feedbacks;
+    Rows? attachments;
+    Rows? comments;
+    int version = 0;
+
+    Future<void> emit() async {
+      final fb = feedbacks;
+      final att = attachments;
+      final com = comments;
+      if (fb == null || att == null || com == null) return;
+
+      final myVersion = ++version;
+      await _ensureUsers(fb.map((e) => e['UserId'] as String));
+      if (myVersion != version || controller.isClosed) return;
+
+      final attByFeedback = <String, Rows>{};
+      for (final a in att) {
+        attByFeedback.putIfAbsent(a['FeedbackId'] as String, () => []).add(a);
+      }
+      for (final list in attByFeedback.values) {
+        list.sort((x, y) => '${x['CreatedAt']}'.compareTo('${y['CreatedAt']}'));
+      }
+
+      final commentCount = <String, int>{};
+      for (final c in com) {
+        final id = c['FeedbackId'] as String;
+        commentCount[id] = (commentCount[id] ?? 0) + 1;
+      }
+
+      final result = fb.map<Map<String, dynamic>>((f) {
+        final id = f['Id'] as String;
+        return {
+          ..._withUser(f),
+          'Attachments': attByFeedback[id] ?? <Map<String, dynamic>>[],
+          'CommentCount': commentCount[id] ?? 0,
+        };
+      }).toList();
+
+      controller.add(result);
+    }
+
+    controller = StreamController<Rows>(
+      onListen: () {
+        final fStream = onlyId == null
+            ? _db.from('Feedbacks').stream(primaryKey: ['Id'])
+            : _db.from('Feedbacks').stream(primaryKey: ['Id']).eq('Id', onlyId);
+        final aStream = onlyId == null
+            ? _db.from('Attachments').stream(primaryKey: ['Id'])
+            : _db.from('Attachments').stream(primaryKey: ['Id']).eq('FeedbackId', onlyId);
+        final cStream = onlyId == null
+            ? _db.from('Comments').stream(primaryKey: ['Id'])
+            : _db.from('Comments').stream(primaryKey: ['Id']).eq('FeedbackId', onlyId);
+
+        subs.add(fStream.listen((rows) {
+          feedbacks = rows;
+          emit();
+        }, onError: controller.addError));
+        subs.add(aStream.listen((rows) {
+          attachments = rows;
+          emit();
+        }, onError: controller.addError));
+        subs.add(cStream.listen((rows) {
+          comments = rows;
+          emit();
+        }, onError: controller.addError));
+      },
+      onCancel: () async {
+        for (final s in subs) {
+          await s.cancel();
+        }
+        subs.clear();
+      },
+    );
+
+    return controller.stream;
+  }
+
+  /// Commentaires d'un retour (à plat, triés par date croissante).
+  Stream<Rows> getCommentsStream(String feedbackId) {
+    return _db
+        .from('Comments')
+        .stream(primaryKey: ['Id'])
+        .eq('FeedbackId', feedbackId)
+        .asyncMap((rows) async {
+      await _ensureUsers(rows.map((e) => e['UserId'] as String));
+      final list = rows.map<Map<String, dynamic>>(_withUser).toList();
+      list.sort((a, b) => '${a['CreatedAt']}'.compareTo('${b['CreatedAt']}'));
+      return list;
+    });
+  }
+
+  /// Historique des changements de statut.
+  Stream<Rows> getHistoryStream(String feedbackId) {
+    return _db
+        .from('FeedbackHistory')
+        .stream(primaryKey: ['Id'])
+        .eq('FeedbackId', feedbackId)
+        .asyncMap((rows) async {
+      await _ensureUsers(rows.where((e) => e['UserId'] != null).map((e) => e['UserId'] as String));
+      final list = rows.map<Map<String, dynamic>>(_withUser).toList();
+      list.sort((a, b) => '${a['CreatedAt']}'.compareTo('${b['CreatedAt']}'));
+      return list;
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // RETOURS : création / modification / suppression
+  // ---------------------------------------------------------------------------
+
+  Future<Map<String, String>> _collectDeviceInfo() async {
+    final deviceInfo = DeviceInfoPlugin();
+    final packageInfo = await PackageInfo.fromPlatform();
+
+    String deviceName = 'Unknown Device';
+    String osVersion = 'Unknown OS';
+
+    try {
+      if (Platform.isAndroid) {
+        final android = await deviceInfo.androidInfo;
+        deviceName = '${android.manufacturer} ${android.model}';
+        osVersion = 'Android ${android.version.release}';
+      } else if (Platform.isIOS) {
+        final ios = await deviceInfo.iosInfo;
+        deviceName = ios.utsname.machine;
+        osVersion = 'iOS ${ios.systemVersion}';
+      } else if (Platform.isWindows) {
+        final win = await deviceInfo.windowsInfo;
+        deviceName = win.computerName;
+        osVersion = 'Windows ${win.displayVersion}';
+      } else if (Platform.isMacOS) {
+        final mac = await deviceInfo.macOsInfo;
+        deviceName = mac.model;
+        osVersion = 'macOS ${mac.osRelease}';
+      }
+    } catch (e) {
+      AppLogger.logger.e('Erreur infos appareil', error: e);
+    }
+
+    return {
+      'OS': osVersion,
+      'DeviceInfo': deviceName,
+      'AppVersion': packageInfo.version,
+    };
+  }
+
+  Future<String> addFeedback({
+    required String title,
+    required String description,
+    required String type,
+    required String userId,
+    String priority = 'normal',
+    List<File>? imageFiles,
+  }) async {
+    final info = await _collectDeviceInfo();
+
+    final inserted = await _db
+        .from('Feedbacks')
+        .insert({
+          'UserId': userId,
+          'Type': type,
+          'Title': title.trim(),
+          'Description': description.trim(),
+          'Priority': priority,
+          'OS': info['OS'],
+          'DeviceInfo': info['DeviceInfo'],
+          'AppVersion': info['AppVersion'],
+        })
+        .select('Id')
+        .single();
+
+    final String id = inserted['Id'] as String;
+
+    if (imageFiles != null && imageFiles.isNotEmpty) {
+      await addAttachments(id, imageFiles);
+    }
+    return id;
+  }
+
+  /// Modifie titre / description / type (/ priorité pour un admin).
+  /// Un utilisateur normal ne peut modifier que SES retours.
+  Future<void> updateFeedback({
+    required String feedbackId,
+    required String currentUserId,
+    required bool isAdmin,
+    String? title,
+    String? description,
+    String? type,
+    String? priority,
+  }) async {
+    final data = <String, dynamic>{
+      if (title != null) 'Title': title.trim(),
+      if (description != null) 'Description': description.trim(),
+      'Type': ?type,
+      'Priority': ?priority,
+      'LastModifiedBy': currentUserId,
+    };
+
+    var q = _db.from('Feedbacks').update(data).eq('Id', feedbackId);
+    if (!isAdmin) q = q.eq('UserId', currentUserId);
+    await q;
+  }
+
+  Future<void> deleteFeedback(String feedbackId, String currentUserId, bool isAdmin) async {
+    var q = _db.from('Feedbacks').delete().eq('Id', feedbackId);
+    if (!isAdmin) q = q.eq('UserId', currentUserId);
+    await q;
+  }
+
+  // ---------------------------------------------------------------------------
+  // ACTIONS ADMIN
+  // ---------------------------------------------------------------------------
+
+  Future<void> _updateRow(String id, Map<String, dynamic> data) async {
+    await _db.from('Feedbacks').update(data).eq('Id', id);
+  }
+
+  Future<void> setStatus(String feedbackId, String status, String adminId) =>
+      _updateRow(feedbackId, {'Status': status, 'LastModifiedBy': adminId});
+
+  Future<void> setPriority(String feedbackId, String priority, String adminId) =>
+      _updateRow(feedbackId, {'Priority': priority, 'LastModifiedBy': adminId});
+
+  Future<void> setPinned(String feedbackId, bool pinned) =>
+      _updateRow(feedbackId, {'IsPinned': pinned});
+
+  Future<void> setLocked(String feedbackId, bool locked) =>
+      _updateRow(feedbackId, {'IsLocked': locked});
+
+  Future<void> setAdminResponse(String feedbackId, String response, String adminId) =>
+      _updateRow(feedbackId, {
+        'AdminResponse': response.trim().isEmpty ? null : response.trim(),
+        'LastModifiedBy': adminId,
+      });
+
+  // ---------------------------------------------------------------------------
+  // LIKES
+  // ---------------------------------------------------------------------------
+
+  Future<void> toggleLike(String feedbackId, String userId, List<dynamic> currentLikedBy) async {
+    final row = await _db.from('Feedbacks').select('LikedBy').eq('Id', feedbackId).maybeSingle();
+    final likes = List<String>.from((row?['LikedBy'] ?? currentLikedBy) as List);
+    if (likes.contains(userId)) {
+      likes.remove(userId);
+    } else {
+      likes.add(userId);
+    }
+    await _db.from('Feedbacks').update({'LikedBy': likes, 'Votes': likes.length}).eq('Id', feedbackId);
+  }
+
+  Future<void> toggleCommentLike(String commentId, String userId, List<dynamic> currentLikedBy) async {
+    final row = await _db.from('Comments').select('LikedBy').eq('Id', commentId).maybeSingle();
+    final likes = List<String>.from((row?['LikedBy'] ?? currentLikedBy) as List);
+    if (likes.contains(userId)) {
+      likes.remove(userId);
+    } else {
+      likes.add(userId);
+    }
+    await _db.from('Comments').update({'LikedBy': likes}).eq('Id', commentId);
+  }
+
+  // ---------------------------------------------------------------------------
+  // COMMENTAIRES
+  // ---------------------------------------------------------------------------
+
+  Future<void> addComment({
+    required String feedbackId,
+    required String userId,
+    required String content,
+    String? parentCommentId,
+    bool isOfficial = false,
+  }) async {
+    await _db.from('Comments').insert({
+      'FeedbackId': feedbackId,
+      'UserId': userId,
+      'Content': content.trim(),
+      'ParentCommentId': parentCommentId,
+      'IsOfficial': isOfficial,
+    });
+  }
+
+  /// Seul l'auteur peut modifier son commentaire.
+  Future<void> editComment({
+    required String commentId,
+    required String userId,
+    required String content,
+  }) async {
+    await _db
+        .from('Comments')
+        .update({'Content': content.trim(), 'IsEdited': true})
+        .eq('Id', commentId)
+        .eq('UserId', userId);
+  }
+
+  /// L'auteur OU un admin peut supprimer (les réponses sont supprimées en cascade).
+  Future<void> deleteComment(String commentId, String userId, {bool isAdmin = false}) async {
+    var q = _db.from('Comments').delete().eq('Id', commentId);
+    if (!isAdmin) q = q.eq('UserId', userId);
+    await q;
+  }
+
+  // ---------------------------------------------------------------------------
+  // PIÈCES JOINTES
+  // ---------------------------------------------------------------------------
+
+  /// Envoie une image sur ImgBB et retourne son URL (ou null en cas d'échec).
+  Future<String?> uploadToImgbb(File imageFile) async {
+    const String imgbbApiKey = Keys.imgbbApiKey;
+    final url = Uri.parse(ApiService.imgbbApi);
+
+    final request = http.MultipartRequest('POST', url)
+      ..fields['key'] = imgbbApiKey
+      ..files.add(await http.MultipartFile.fromPath('image', imageFile.path));
+
+    final response = await request.send();
+    if (response.statusCode == 200) {
+      final res = await http.Response.fromStream(response);
+      final data = jsonDecode(res.body);
+      return data['data']['url'];
+    }
+    return null;
+  }
+
+  Future<void> addAttachments(String feedbackId, List<File> files) async {
+    for (final file in files) {
+      final url = await uploadToImgbb(file);
+      if (url != null) {
+        await _db.from('Attachments').insert({
+          'FeedbackId': feedbackId,
+          'Url': url,
+          'FileType': 'image',
+        });
+      }
+    }
+  }
+
+  /// Supprime la pièce jointe de la base.
+  /// (ImgBB ne permet pas de supprimer le fichier distant avec la simple clé d'API.)
+  Future<void> deleteAttachment(String attachmentId, String url) async {
+    await _db.from('Attachments').delete().eq('Id', attachmentId);
+  }
+}

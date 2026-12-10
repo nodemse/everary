@@ -1,0 +1,5 @@
+arb-dir: i18n
+output-dir: lib/i18n
+template-arb-file: intl_fr.arb
+output-localization-file: localization.dart
+#untranslated-messages-file: desiredFileName.txt

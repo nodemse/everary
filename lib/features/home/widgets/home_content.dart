@@ -1,0 +1,69 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'package:everary/core/ui/app_dimens.dart';
+import 'package:everary/core/utils/user_activity.dart';
+import 'package:everary/features/daily_text/widgets/daily_text_widget.dart';
+import 'package:everary/features/home/widgets/app_banner.dart';
+import 'package:everary/features/home/widgets/articles_widget.dart';
+import 'package:everary/features/home/widgets/favorite_section.dart';
+import 'package:everary/features/home/widgets/frequently_used_section.dart';
+import 'package:everary/features/home/widgets/whats_new_section.dart';
+import 'package:everary/features/home/widgets/linear_progress.dart';
+import 'package:everary/features/home/widgets/online_section.dart';
+import 'package:everary/features/home/widgets/teaching_toolbox_section.dart';
+
+class HomeContent extends StatelessWidget {
+  final double sizeDivider;
+
+  const HomeContent({
+    super.key,
+    required this.sizeDivider,
+  });
+
+  /// Section isolée dans sa propre couche de rendu : une animation dans une section (barre de
+  /// progression, squelette de chargement, image qui arrive) ne redessine plus toute la page.
+  /// Sans cela, le défilement saccadait tant que le chargement du démarrage n'était pas fini.
+  static Widget _section(Widget child) => SliverToBoxAdapter(child: RepaintBoundary(child: child));
+
+  @override
+  Widget build(BuildContext context) {
+    final double contentPadding = AppDimensions.getContentPadding();
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+
+    // Chaque section gère elle-même son skeleton (chargement + debugForceSkeletons).
+    return NotificationListener<ScrollUpdateNotification>(
+      // Les travaux lourds du démarrage attendent que l'utilisateur arrête de faire défiler
+      onNotification: (_) {
+        UserActivity.markScroll();
+        return false;
+      },
+      child: CustomScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        slivers: [
+          _section(const AppBanner()),
+          _section(const LinearProgress()),
+          _section(const DailyTextWidget()),
+          SliverToBoxAdapter(
+            child: Divider(
+              height: 0.8,
+              thickness: 1,
+              color: isDark ? Colors.grey[800] : Colors.grey[400],
+            ),
+          ),
+          _section(const ArticlesWidget()),
+          const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.s30)),
+          _section(const FavoritesSection()),
+          _section(FrequentlyUsedSection(sizeDivider: sizeDivider)),
+          SliverToBoxAdapter(child: SizedBox(height: sizeDivider)),
+          _section(const TeachingToolboxSection()),
+          SliverToBoxAdapter(child: SizedBox(height: sizeDivider)),
+          _section(const WhatsNewSection()),
+          const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.s4)),
+          SliverToBoxAdapter(child: SizedBox(height: sizeDivider)),
+          _section(const OnlineSection()),
+          SliverToBoxAdapter(child: SizedBox(height: contentPadding)),
+        ],
+      ),
+    );
+  }
+}

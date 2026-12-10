@@ -1,0 +1,185 @@
+name: Release
+
+# Se déclenche à chaque push sur main. Si la version du pubspec.yaml n'a pas encore
+# de release (tag vX.Y.Z), compile Android/Windows/Linux/macOS et publie la release.
+# Pas de changement de version = aucun build.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: "3.50.2"
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      dash: ${{ steps.v.outputs.dash }}
+      release: ${{ steps.v.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          VERSION=$(grep -m1 '^version:' pubspec.yaml | sed 's/version:[[:space:]]*//; s/+.*//' | tr -d '\r"')
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "dash=${VERSION//./-}" >> $GITHUB_OUTPUT
+          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" >/dev/null 2>&1; then
+            echo "release=false" >> $GITHUB_OUTPUT
+            echo "v$VERSION existe déjà : rien à publier."
+          else
+            echo "release=true" >> $GITHUB_OUTPUT
+          fi
+
+  # Génère lib/core/constants/keys.dart (non versionné) depuis le secret KEYS_DART_B64
+  # (= base64 de ton keys.dart local). Voir README du workflow ci-dessous.
+  android:
+    needs: prepare
+    if: needs.prepare.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, flutter-version: "${{ env.FLUTTER_VERSION }}", cache: true }
+      - name: Secrets (keys.dart + signature Android)
+        env:
+          KEYS_DART_B64: ${{ secrets.KEYS_DART_B64 }}
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          echo "$KEYS_DART_B64" | base64 -d > lib/core/constants/keys.dart
+          echo "$ANDROID_KEYSTORE_B64" | base64 -d > android/app/upload-keystore.jks
+          cat > android/key.properties <<EOF
+          storePassword=$ANDROID_KEYSTORE_PASSWORD
+          keyPassword=$ANDROID_KEY_PASSWORD
+          keyAlias=$ANDROID_KEY_ALIAS
+          storeFile=upload-keystore.jks
+          EOF
+          sed -i 's/^ *//' android/key.properties
+      - run: flutter pub get
+      - run: flutter build apk --release --split-per-abi --build-number=${{ github.run_number }}
+      - name: Renommage des APK
+        run: |
+          D=${{ needs.prepare.outputs.dash }}
+          mkdir out
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            cp build/app/outputs/flutter-apk/app-$abi-release.apk out/everary-$D-$abi.apk
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: out/*.apk }
+
+  windows:
+    needs: prepare
+    if: needs.prepare.outputs.release == 'true'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, flutter-version: "${{ env.FLUTTER_VERSION }}", cache: true }
+      - name: keys.dart
+        shell: bash
+        env: { KEYS_DART_B64: "${{ secrets.KEYS_DART_B64 }}" }
+        run: echo "$KEYS_DART_B64" | base64 -d > lib/core/constants/keys.dart
+      - run: flutter pub get
+      - name: Build + MSIX
+        shell: bash
+        run: |
+          V=${{ needs.prepare.outputs.version }}
+          sed -i "s/msix_version: .*/msix_version: $V.0/" pubspec.yaml
+          flutter build windows --release
+          dart run msix:create --build-windows false --output-path out --output-name everary-${{ needs.prepare.outputs.dash }}
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: out/*.msix }
+
+  linux:
+    needs: prepare
+    if: needs.prepare.outputs.release == 'true'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, flutter-version: "${{ env.FLUTTER_VERSION }}", cache: true }
+      - name: Dépendances système
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev \
+            libmpv-dev mpv libsecret-1-dev libjsoncpp-dev libayatana-appindicator3-dev \
+            libasound2-dev libfuse2 libsqlite3-dev
+      - name: keys.dart
+        env: { KEYS_DART_B64: "${{ secrets.KEYS_DART_B64 }}" }
+        run: echo "$KEYS_DART_B64" | base64 -d > lib/core/constants/keys.dart
+      - run: flutter pub get
+      - run: flutter build linux --release
+      - name: AppImage
+        run: |
+          D=${{ needs.prepare.outputs.dash }}
+          B=build/linux/x64/release/bundle
+          mkdir -p AppDir/usr/bin out
+          cp -r $B/* AppDir/usr/bin/
+          cp assets/icons/everary.png AppDir/everary.png
+          printf '[Desktop Entry]\nType=Application\nName=Everary\nExec=everary\nIcon=everary\nCategories=Education;\n' > AppDir/everary.desktop
+          printf '#!/bin/sh\nHERE="$(dirname "$(readlink -f "$0")")"\nexport LD_LIBRARY_PATH="$HERE/usr/bin/lib:$LD_LIBRARY_PATH"\nexec "$HERE/usr/bin/everary" "$@"\n' > AppDir/AppRun
+          chmod +x AppDir/AppRun
+          wget -q https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x appimagetool-x86_64.AppImage
+          ARCH=x86_64 ./appimagetool-x86_64.AppImage --appimage-extract-and-run AppDir out/everary-$D.AppImage
+      - uses: actions/upload-artifact@v4
+        with: { name: linux, path: out/*.AppImage }
+
+  macos:
+    needs: prepare
+    if: needs.prepare.outputs.release == 'true'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, flutter-version: "${{ env.FLUTTER_VERSION }}", cache: true }
+      - name: keys.dart
+        env: { KEYS_DART_B64: "${{ secrets.KEYS_DART_B64 }}" }
+        run: echo "$KEYS_DART_B64" | base64 -d > lib/core/constants/keys.dart
+      - run: flutter pub get
+      - run: flutter build macos --release
+      - name: DMG
+        run: |
+          D=${{ needs.prepare.outputs.dash }}
+          mkdir -p dmg out
+          cp -R build/macos/Build/Products/Release/Everary.app dmg/
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname Everary -srcfolder dmg -ov -format UDZO out/everary-$D.dmg
+      - uses: actions/upload-artifact@v4
+        with: { name: macos, path: out/*.dmg }
+
+  publish:
+    needs: [prepare, android, windows, linux, macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/download-artifact@v4
+        with: { path: artifacts, merge-multiple: true }
+      - name: Notes de release (depuis CHANGELOG.md)
+        run: python3 scripts/release_notes.py "${{ needs.prepare.outputs.version }}" > notes.md
+      - name: Création de la release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          V=${{ needs.prepare.outputs.version }}
+          gh release create "v$V" artifacts/* --title "Everary $V" --notes-file notes.md --target "${{ github.sha }}"
+      - name: Mise à jour de api/app_config.json
+        run: |
+          python3 scripts/update_app_config.py "${{ needs.prepare.outputs.version }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add api/app_config.json
+          git diff --cached --quiet || (git commit -m "chore: app_config.json -> v${{ needs.prepare.outputs.version }} [skip ci]" && git push)

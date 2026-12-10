@@ -1,0 +1,331 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- ─── Permissions réseau & stockage ─── -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+
+    <!-- ─── Notifications & alarmes ─── -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- ─── Wi-Fi & localisation ─── -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:minSdkVersion="32" android:name="android.permission.NEARBY_WIFI_DEVICES" />
+
+    <!-- ─── Bluetooth ─── -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+
+    <application
+        android:label="Everary"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:usesCleartextTraffic="true">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustNothing"
+            android:showWhenLocked="false">
+
+            <meta-data android:name="io.flutter.embedding.android.NormalTheme" android:resource="@style/NormalTheme" />
+
+            <meta-data android:name="flutter_deeplinking_enabled" android:value="false" />
+
+            <!-- ═══ LAUNCHER ═══ -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- ═══ Liens jw.org (finder / open / bible) ═══ -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="www.jw.org" />
+                <data android:host="jw.org" />
+                <data android:pathPrefix="/finder" />
+                <data android:pathPrefix="/open" />
+                <data android:path="/bible" />
+            </intent-filter>
+
+            <!-- ═══ FICHIERS : ouvrir avec… ═══
+                 Seuls sont acceptés : .everary, .jwlibrary, .jwpub, .jwlplaylist, .pdf, audio et vidéo.
+                 Aucun type générique (application/octet-stream, zip, */* sans extension) :
+                 l'app n'est donc PAS proposée pour les autres fichiers.
+                 RÈGLE ANDROID : sans android:host, TOUS les attributs path* sont IGNORÉS,
+                 host="*" est donc obligatoire pour que le filtre par extension fonctionne. -->
+
+            <!-- 1) Filtre par extension, URI avec type MIME (content:// d'un gestionnaire de fichiers) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:mimeType="*/*" />
+                <data android:pathPattern=".*\\.everary" />
+                <data android:pathPattern=".*\\..*\\.everary" />
+                <data android:pathPattern=".*\\..*\\..*\\.everary" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.everary" />
+                <data android:pathPattern=".*\\.jwlibrary" />
+                <data android:pathPattern=".*\\..*\\.jwlibrary" />
+                <data android:pathPattern=".*\\..*\\..*\\.jwlibrary" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.jwlibrary" />
+                <data android:pathPattern=".*\\.jwpub" />
+                <data android:pathPattern=".*\\..*\\.jwpub" />
+                <data android:pathPattern=".*\\..*\\..*\\.jwpub" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.jwpub" />
+                <data android:pathPattern=".*\\.jwlplaylist" />
+                <data android:pathPattern=".*\\..*\\.jwlplaylist" />
+                <data android:pathPattern=".*\\..*\\..*\\.jwlplaylist" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.jwlplaylist" />
+                <data android:pathPattern=".*\\.pdf" />
+                <data android:pathPattern=".*\\..*\\.pdf" />
+                <data android:pathPattern=".*\\..*\\..*\\.pdf" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.pdf" />
+            </intent-filter>
+
+            <!-- 2) Filtre par extension, URI SANS type MIME (file:// : le type est souvent null) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:pathPattern=".*\\.everary" />
+                <data android:pathPattern=".*\\..*\\.everary" />
+                <data android:pathPattern=".*\\..*\\..*\\.everary" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.everary" />
+                <data android:pathPattern=".*\\.jwlibrary" />
+                <data android:pathPattern=".*\\..*\\.jwlibrary" />
+                <data android:pathPattern=".*\\..*\\..*\\.jwlibrary" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.jwlibrary" />
+                <data android:pathPattern=".*\\.jwpub" />
+                <data android:pathPattern=".*\\..*\\.jwpub" />
+                <data android:pathPattern=".*\\..*\\..*\\.jwpub" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.jwpub" />
+                <data android:pathPattern=".*\\.jwlplaylist" />
+                <data android:pathPattern=".*\\..*\\.jwlplaylist" />
+                <data android:pathPattern=".*\\..*\\..*\\.jwlplaylist" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.jwlplaylist" />
+                <data android:pathPattern=".*\\.pdf" />
+                <data android:pathPattern=".*\\..*\\.pdf" />
+                <data android:pathPattern=".*\\..*\\..*\\.pdf" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.pdf" />
+            </intent-filter>
+
+            <!-- 3) Types MIME dédiés : JW + PDF -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/vnd.jw.library" />
+                <data android:mimeType="application/vnd.jw.publication" />
+                <data android:mimeType="application/vnd.jw.playlist" />
+                <data android:mimeType="application/pdf" />
+            </intent-filter>
+
+            <!-- 4) Audio / vidéo : import du média -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="video/*" />
+            </intent-filter>
+
+            <!-- ═══ PARTAGER vers l'app (SEND) : texte/liens + fichiers autorisés ═══ -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="application/vnd.jw.library" />
+                <data android:mimeType="application/vnd.jw.publication" />
+                <data android:mimeType="application/vnd.jw.playlist" />
+                <data android:mimeType="application/pdf" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="video/*" />
+            </intent-filter>
+
+            <!-- ═══ PARTAGER fichiers par extension (mimeType générique octet-stream) ═══ -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:host="*" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:pathPattern=".*\\.everary" />
+                <data android:pathPattern=".*\\..*\\.everary" />
+                <data android:pathPattern=".*\\..*\\..*\\.everary" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.everary" />
+                <data android:pathPattern=".*\\.jwlibrary" />
+                <data android:pathPattern=".*\\..*\\.jwlibrary" />
+                <data android:pathPattern=".*\\..*\\..*\\.jwlibrary" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.jwlibrary" />
+                <data android:pathPattern=".*\\.jwpub" />
+                <data android:pathPattern=".*\\..*\\.jwpub" />
+                <data android:pathPattern=".*\\..*\\..*\\.jwpub" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.jwpub" />
+                <data android:pathPattern=".*\\.jwlplaylist" />
+                <data android:pathPattern=".*\\..*\\.jwlplaylist" />
+                <data android:pathPattern=".*\\..*\\..*\\.jwlplaylist" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.jwlplaylist" />
+            </intent-filter>
+
+            <!-- ═══ PARTAGER fichiers par extension (*/*) ═══ -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:host="*" />
+                <data android:mimeType="*/*" />
+                <data android:pathPattern=".*\\.everary" />
+                <data android:pathPattern=".*\\..*\\.everary" />
+                <data android:pathPattern=".*\\..*\\..*\\.everary" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.everary" />
+                <data android:pathPattern=".*\\.jwlibrary" />
+                <data android:pathPattern=".*\\..*\\.jwlibrary" />
+                <data android:pathPattern=".*\\..*\\..*\\.jwlibrary" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.jwlibrary" />
+                <data android:pathPattern=".*\\.jwpub" />
+                <data android:pathPattern=".*\\..*\\.jwpub" />
+                <data android:pathPattern=".*\\..*\\..*\\.jwpub" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.jwpub" />
+                <data android:pathPattern=".*\\.jwlplaylist" />
+                <data android:pathPattern=".*\\..*\\.jwlplaylist" />
+                <data android:pathPattern=".*\\..*\\..*\\.jwlplaylist" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.jwlplaylist" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.nfc.action.NDEF_DISCOVERED" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+
+        </activity>
+
+        <!-- ─── Service audio ─── -->
+        <service android:name="com.ryanheise.audioservice.AudioService"
+            android:foregroundServiceType="mediaPlayback"
+            android:exported="true" tools:ignore="Instantiatable">
+        <intent-filter>
+            <action android:name="android.media.browse.MediaBrowserService" />
+        </intent-filter>
+        </service>
+
+        <receiver android:name="com.ryanheise.audioservice.MediaButtonReceiver"
+            android:exported="true" tools:ignore="Instantiatable">
+        <intent-filter>
+            <action android:name="android.intent.action.MEDIA_BUTTON" />
+        </intent-filter>
+        </receiver> 
+
+        <!-- ─── Notifications planifiées ─── -->
+        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
+        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
+            </intent-filter>
+        </receiver>
+
+        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ActionBroadcastReceiver" />
+
+        <service
+            android:name="com.dexterous.flutterlocalnotifications.ForegroundService"
+            android:exported="false"
+            android:stopWithTask="false"
+            android:foregroundServiceType="mediaPlayback|dataSync" />
+
+        <!-- ─── Écran arrière (Presentation Display) ─── -->
+        <activity
+            android:name="com.namit.presentation_displays.PresentationActivity"
+            android:theme="@style/PresentationTheme"
+            android:exported="false"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode">
+            <!-- Flag Xiaomi HyperOS pour autoriser l'affichage sur l'écran arrière -->
+            <meta-data android:name="miui.rear.policy" android:value="1" />
+        </activity>
+
+        <!-- ─── Widget écran d'accueil ─── -->
+        <receiver android:name="HomeScreenWidgetProvider" android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info" />
+        </receiver>
+
+        <!-- ─── Meta-data Flutter & ML Kit ─── -->
+        <meta-data android:name="flutterEmbedding" android:value="2" />
+
+        <!-- Hybrid Composition++ (Android 14+ / Impeller Vulkan, expérimental) -->
+        <meta-data android:name="io.flutter.embedding.android.EnableHcpp" android:value="true" />
+        <meta-data android:name="com.google.mlkit.vision.DEPENDENCIES" android:value="barcode" />
+
+        <!-- Google Cast framework configuration -->
+        <meta-data
+            android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
+            android:value="com.felnanuke.google_cast.GoogleCastOptionsProvider" />
+
+        <!-- Media notification service for cast controls -->
+        <service
+            android:name="com.google.android.gms.cast.framework.media.MediaNotificationService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+    </application>
+
+    <!-- ─── Requêtes intents sortants ─── -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT" />
+            <data android:mimeType="text/plain" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="application/vnd.jw.library" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="application/vnd.jw.playlist" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="application/vnd.jw.publication" />
+        </intent>
+    </queries>
+
+</manifest>

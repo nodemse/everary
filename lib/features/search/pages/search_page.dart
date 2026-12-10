@@ -1,0 +1,386 @@
+import 'package:everary/core/storage/app_shared_preferences.dart';
+import 'package:everary/data/services/app_data_service.dart';
+import 'package:everary/shared/dialogs/language_dialogs.dart';
+import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'package:everary/app/shell/app_page.dart';
+import 'package:everary/app/shell/main_app_bar.dart';
+import 'package:everary/core/ui/app_colors.dart';
+import 'package:everary/core/ui/app_dimens.dart';
+import 'package:everary/core/ui/icons.dart';
+import 'package:everary/core/utils/network_utils.dart';
+import 'package:everary/features/search/controllers/search_page_controller.dart';
+import 'package:everary/features/search/pages/search_results_page.dart';
+import 'package:everary/features/search/tabs/dictionary_search_tab.dart';
+import 'package:everary/features/search/tabs/images_search_tab.dart';
+import 'package:everary/features/search/tabs/input_fields_search_tab.dart';
+import 'package:everary/features/search/tabs/notes_search_tab.dart';
+import 'package:everary/features/search/tabs/verses_search_tab.dart';
+import 'package:everary/features/search/tabs/wikipedia_search_tab.dart';
+import 'package:everary/features/search/tabs/wol_search_tab.dart';
+import 'package:everary/i18n/i18n.dart';
+import 'package:everary/shared/actions/page_navigation.dart';
+import 'package:everary/shared/widgets/lazy_indexed_stack.dart';
+import 'package:everary/shared/widgets/state_widgets.dart';
+// TODO : si kSearchResultsScreenWidth n'est pas dans app_dimens.dart, ajoute ici son import
+
+enum SearchTabType {
+  all,
+  wol,
+  publications,
+  videos,
+  audio,
+  bible,
+  verses,
+  images,
+  notes,
+  inputFields,
+  dictionary,
+  wikipedia,
+}
+
+class TabItem {
+  final SearchTabType type;
+  final String label;
+  final WidgetBuilder builder;
+
+  TabItem({
+    required this.type,
+    required this.label,
+    required this.builder,
+  });
+}
+
+class SearchPage extends StatefulWidget {
+  final String query;
+  final SearchTabType initialTab;
+
+  const SearchPage({
+    super.key,
+    required this.query,
+    this.initialTab = SearchTabType.all,
+  });
+
+  @override
+  _SearchPageState createState() => _SearchPageState();
+}
+
+class _SearchPageState extends State<SearchPage> with SingleTickerProviderStateMixin {
+  late SearchPageController _searchPageController;
+  TabController? _tabController;
+  List<TabItem> _visibleTabs = [];
+  bool _isLoading = true;
+
+  // TODO : remplace par ta clé i18n si tu en as une
+  static const String _pageTitle = 'Recherche';
+
+  @override
+  void initState() {
+    super.initState();
+    _searchPageController = SearchPageController(query: widget.query);
+    _initializeData();
+  }
+
+  @override
+  void dispose() {
+    _tabController?.removeListener(_handleTabSelection);
+    _tabController?.dispose();
+    super.dispose();
+  }
+
+  Future<void> _initializeData() async {
+    bool hasConnection = await hasInternetConnection();
+    final bool isVerseMatch = _searchPageController.isVerseMatch(widget.query);
+
+    List<TabItem> tabs = [
+      if (hasConnection) ...[
+        TabItem(
+          type: SearchTabType.all,
+          label: i18n().label_research_all,
+          builder: (ctx) => SearchResultsPage(model: _searchPageController, path: 'all'),
+        ),
+        TabItem(
+          type: SearchTabType.wol,
+          label: i18n().label_research_wol,
+          builder: (ctx) => WolSearchTab(model: _searchPageController),
+        ),
+        TabItem(
+          type: SearchTabType.publications,
+          label: i18n().navigation_publications_uppercase,
+          builder: (ctx) => SearchResultsPage(model: _searchPageController, path: 'publications'),
+        ),
+        TabItem(
+          type: SearchTabType.videos,
+          label: i18n().pub_type_videos_uppercase,
+          builder: (ctx) => SearchResultsPage(model: _searchPageController, path: 'videos'),
+        ),
+        TabItem(
+          type: SearchTabType.audio,
+          label: i18n().pub_type_audio_programs_uppercase,
+          builder: (ctx) => SearchResultsPage(model: _searchPageController, path: 'audio'),
+        ),
+        TabItem(
+          type: SearchTabType.bible,
+          label: i18n().label_research_bible,
+          builder: (ctx) => SearchResultsPage(model: _searchPageController, path: 'bible'),
+        ),
+      ],
+      if (isVerseMatch)
+        TabItem(
+          type: SearchTabType.verses,
+          label: i18n().label_research_verses,
+          builder: (ctx) => VersesSearchTab(model: _searchPageController),
+        ),
+      TabItem(
+        type: SearchTabType.images,
+        label: i18n().label_research_images,
+        builder: (ctx) => ImagesSearchTab(model: _searchPageController),
+      ),
+      TabItem(
+        type: SearchTabType.notes,
+        label: i18n().label_research_notes,
+        builder: (ctx) => NotesSearchTab(model: _searchPageController),
+      ),
+      TabItem(
+        type: SearchTabType.inputFields,
+        label: i18n().label_research_inputs_fields,
+        builder: (ctx) => InputFieldsSearchTab(model: _searchPageController),
+      ),
+      if (hasConnection)
+        TabItem(
+          type: SearchTabType.dictionary,
+          label: i18n().label_research_dictionary,
+          builder: (ctx) => DictionarySearchTab(model: _searchPageController),
+        ),
+      if (hasConnection)
+        TabItem(
+          type: SearchTabType.wikipedia,
+          label: i18n().label_research_wikipedia,
+          builder: (ctx) => WikipediaSearchTab(model: _searchPageController),
+        ),
+    ];
+
+    if (mounted) {
+      // Recherche de l'index réel de l'onglet demandé dans la liste dynamique
+      int targetIndex = tabs.indexWhere((t) => t.type == widget.initialTab);
+
+      // Fallback vers 0 si l'onglet demandé n'est pas disponible (ex: hors ligne)
+      if (targetIndex == -1) {
+        targetIndex = 0;
+      }
+
+      setState(() {
+        _visibleTabs = tabs;
+        _tabController = TabController(
+          length: _visibleTabs.length,
+          vsync: this,
+          initialIndex: targetIndex,
+        );
+
+        _tabController!.addListener(_handleTabSelection);
+        _isLoading = false;
+      });
+    }
+  }
+
+  void _handleTabSelection() {
+    // indexIsChanging permet d'éviter de reconstruire inutilement pendant l'animation
+    if (!_tabController!.indexIsChanging) {
+      setState(() {});
+    }
+  }
+
+  // Nouvelle recherche depuis le champ de la page : on rouvre la page sur le même onglet
+  void _onNewSearch(String text) {
+    final SearchTabType currentTab = _visibleTabs[_tabController!.index].type;
+    showPage(SearchPage(query: text, initialTab: currentTab));
+  }
+
+  // Centre le contenu et limite sa largeur, comme les articles des résultats
+  Widget _constrained(Widget child) {
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: kSearchResultsScreenWidth),
+        child: child,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_isLoading) {
+      return AppPage(
+        body: Center(child: getLoadingWidget(Theme.of(context).primaryColor)),
+      );
+    }
+
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final Color linkColor = isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight;
+    final double contentPadding = AppDimensions.getContentPadding();
+
+    // App bar standard (retour + titre) ; la barre de recherche est dans le corps de la page.
+    return AppPage(
+      appBar: MainAppBar(
+        title: _pageTitle,
+        canPop: true,
+        actions: [
+          IconTextButton(
+            icon: const Icon(JwIcons.language),
+            onPressed: (buildContext) async {
+              final language = await showLanguageDialog(context);
+              if (language != null) {
+                await AppSharedPreferences().setLibraryLanguage(language);
+                AppDataService().changeLibraryLanguageAndRefresh();
+              }
+            },
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          // ── Barre de recherche (champ + bouton bleu) ──
+          _constrained(
+            Padding(
+              padding: EdgeInsets.fromLTRB(contentPadding, AppSpacing.s8, contentPadding, AppSpacing.s12),
+              child: _ResultsSearchBar(
+                initialQuery: widget.query,
+                onSubmit: _onNewSearch,
+              ),
+            ),
+          ),
+
+          // ── Onglets : mêmes bornes (largeur max + padding) que la barre de recherche ──
+          Material(
+            color: isDark ? AppColors.grey111111 : AppColors.white,
+            child: _constrained(
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: contentPadding),
+                child: TabBar(
+                  controller: _tabController,
+                  tabAlignment: TabAlignment.start,
+                  isScrollable: true,
+                  // Pas de marge autour : le souligné commence au bord gauche du champ
+                  padding: EdgeInsets.zero,
+                  labelPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12),
+                  labelColor: linkColor,
+                  indicatorColor: linkColor,
+                  unselectedLabelColor: isDark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B,
+                  tabs: _visibleTabs.map((tab) => Tab(text: tab.label)).toList(),
+                  dividerHeight: 1,
+                  dividerColor: isDark ? AppColors.grey5B5B5B : AppColors.greyC0C0C0,
+                ),
+              ),
+            ),
+          ),
+          Expanded(
+            child: LazyIndexedStack(
+              index: _tabController!.index,
+              builders: _visibleTabs.map((tab) => tab.builder).toList(),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Barre de recherche de la page de résultats (uniquement ici).
+// Champ avec bordure + croix (JwIcons.x) + bouton carré bleu avec loupe.
+// Le champ de recherche des autres pages (SearchFieldAll) n'est pas touché.
+// ─────────────────────────────────────────────────────────────────────────────
+class _ResultsSearchBar extends StatefulWidget {
+  final String initialQuery;
+  final void Function(String text) onSubmit;
+
+  const _ResultsSearchBar({
+    required this.initialQuery,
+    required this.onSubmit,
+  });
+
+  @override
+  State<_ResultsSearchBar> createState() => _ResultsSearchBarState();
+}
+
+class _ResultsSearchBarState extends State<_ResultsSearchBar> {
+  late final TextEditingController _controller =
+      TextEditingController(text: widget.initialQuery);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final text = _controller.text.trim();
+    if (text.isEmpty) return;
+    widget.onSubmit(text);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final Color borderColor = isDark ? AppColors.grey5B5B5B : AppColors.greyC0C0C0;
+    final Color fillColor = isDark ? AppColors.grey111111 : AppColors.white;
+    const double height = 44;
+    final Radius radius = Radius.circular(AppRadius.r4);
+
+    return SizedBox(
+      height: height,
+      child: Row(
+        children: [
+          Expanded(
+            child: Container(
+              decoration: BoxDecoration(
+                color: fillColor,
+                border: Border.all(color: borderColor),
+                borderRadius: BorderRadius.horizontal(left: radius),
+              ),
+              alignment: Alignment.center,
+              child: TextField(
+                controller: _controller,
+                textInputAction: TextInputAction.search,
+                onSubmitted: (_) => _submit(),
+                style: const TextStyle(fontSize: 16),
+                decoration: InputDecoration(
+                  filled: false,
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  isDense: true,
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                  suffixIcon: ValueListenableBuilder<TextEditingValue>(
+                    valueListenable: _controller,
+                    builder: (context, value, _) {
+                      if (value.text.isEmpty) return const SizedBox.shrink();
+                      return IconButton(
+                        iconSize: 18,
+                        icon: Icon(JwIcons.x, color: borderColor),
+                        onPressed: _controller.clear,
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Material(
+            color: AppColors.blue4a6da7,
+            borderRadius: BorderRadius.horizontal(right: radius),
+            child: InkWell(
+              borderRadius: BorderRadius.horizontal(right: radius),
+              onTap: _submit,
+              child: const SizedBox(
+                width: height,
+                height: height,
+                child: Icon(JwIcons.magnifying_glass, color: AppColors.white, size: 22),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

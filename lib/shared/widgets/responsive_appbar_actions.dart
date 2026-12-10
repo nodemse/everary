@@ -1,0 +1,169 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'package:everary/app/services/system/global_key_service.dart';
+import 'package:everary/core/ui/app_dimens.dart';
+import 'package:everary/core/ui/icons.dart';
+import 'package:everary/shared/widgets/app_switch.dart';
+import 'package:everary/shared/widgets/app_popup_menu_item.dart';
+
+class ResponsiveAppBarActions extends StatelessWidget {
+  final List<IconTextButton> allActions;
+  final bool canPop;
+  final Color? iconsColor;
+  final bool withSearchBar;
+
+  const ResponsiveAppBarActions({
+    super.key,
+    required this.allActions,
+    this.canPop = true,
+    this.iconsColor,
+    this.withSearchBar = false,
+  });
+
+  Icon _cloneIconWithColor(Icon icon, Color? color) {
+    return Icon(
+      icon.icon,
+      size: icon.size,
+      color: color,
+      semanticLabel: icon.semanticLabel,
+      textDirection: icon.textDirection,
+      key: icon.key,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final double screenWidth = MediaQuery.of(context).size.width;
+
+    int baseVisibleCount = canPop ? 2 : 3;
+    if (withSearchBar) {
+      baseVisibleCount = canPop ? 1 : 2;
+      if (screenWidth > 950) {
+        baseVisibleCount = canPop ? 5 : 6;
+      } else if (screenWidth > 900) {
+        baseVisibleCount = canPop ? 4 : 5;
+      } else if (screenWidth > 850) {
+        baseVisibleCount = canPop ? 3 : 4;
+      } else if (screenWidth > 800) {
+        baseVisibleCount = canPop ? 2 : 3;
+      }
+    } else {
+      if (screenWidth > 800) {
+        baseVisibleCount = canPop ? 5 : 6;
+      }
+      if (screenWidth > 750) {
+        baseVisibleCount = canPop ? 4 : 5;
+      } else if (screenWidth > 650) {
+        baseVisibleCount = canPop ? 3 : 4;
+      } else if (screenWidth > 600) {
+        baseVisibleCount = canPop ? 2 : 3;
+      }
+    }
+
+    final finalVisibleCount = baseVisibleCount.clamp(0, allActions.length);
+
+    if (finalVisibleCount >= allActions.length) {
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        children: allActions
+            .map((action) => Builder(
+                  builder: (anchorContext) => IconButton(
+                    onPressed: () => action.onPressed?.call(anchorContext),
+                    icon: _cloneIconWithColor(action.icon, iconsColor),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                ))
+            .toList(),
+      );
+    }
+
+    final visibleIcons = allActions.take(finalVisibleCount).toList();
+    final menuItems = allActions.skip(finalVisibleCount).toList();
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ...visibleIcons.map((action) => Builder(
+              builder: (anchorContext) => IconButton(
+                onPressed: () => action.onPressed?.call(anchorContext),
+                visualDensity: VisualDensity.compact,
+                icon: _cloneIconWithColor(action.icon, iconsColor),
+              ),
+            )),
+        if (menuItems.isNotEmpty)
+          RepaintBoundary(
+            child: PopupMenuButton<IconTextButton>(
+              style: const ButtonStyle(visualDensity: VisualDensity.compact),
+              useRootNavigator: true,
+              popUpAnimationStyle: AnimationStyle(
+                  curve: Curves.easeInExpo,
+                  duration: const Duration(milliseconds: 200)),
+              icon: Icon(JwIcons.three_dots_horizontal, color: iconsColor),
+              onOpened: () => GlobalKeyService.mainPageKey.currentState
+                  ?.togglePopMenuOpen(true),
+              onCanceled: () => GlobalKeyService.mainPageKey.currentState
+                  ?.togglePopMenuOpen(false),
+              itemBuilder: (menuContext) => menuItems.map((action) {
+                bool switchValue = action.isSwitch ?? false;
+
+                return AppPopupMenuItem<IconTextButton>(
+                  padding: EdgeInsets.zero,
+                  // On garde un onTap nul sur le AppPopupMenuItem pour contrôler la fermeture nous-mêmes
+                  child: StatefulBuilder(
+                    builder: (itemContext, setMenuState) {
+                      final isDark = Theme.of(itemContext).brightness == Brightness.dark;
+                      return ListTile(
+                        dense: true,
+                        contentPadding:
+                            const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
+                        iconColor: iconsColor ?? Theme.of(itemContext).primaryColor,
+                        textColor: isDark ? Colors.white : Colors.black87,
+                        leading: _cloneIconWithColor(
+                            action.icon, Theme.of(itemContext).primaryColor),
+                        title: Text(action.text ?? ''),
+                        trailing: action.onSwitchChange != null &&
+                                action.isSwitch != null
+                            ? AppSwitch(
+                                value: switchValue,
+                                onChanged: (newValue) {
+                                  setMenuState(() {
+                                    switchValue = newValue;
+                                  });
+                                  action.onSwitchChange?.call(newValue);
+                                },
+                              )
+                            : null,
+                        onTap: () {
+                          // Ferme le menu seulement lors du clic sur le ListTile
+                          GlobalKeyService.mainPageKey.currentState
+                              ?.togglePopMenuOpen(false);
+                          Navigator.of(itemContext).pop();
+                          action.onPressed?.call(itemContext);
+                        },
+                      );
+                    },
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class IconTextButton {
+  final String? text;
+  final Icon icon;
+  final void Function(BuildContext context)? onPressed;
+  final bool? isSwitch;
+  final ValueChanged<bool>? onSwitchChange;
+
+  const IconTextButton({
+    this.text,
+    required this.icon,
+    this.onPressed,
+    this.isSwitch,
+    this.onSwitchChange,
+  });
+}

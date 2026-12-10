@@ -1,0 +1,15 @@
+{
+    "search.exclude": {
+      "**/build": true,
+      "**/.dart_tool": true,
+      "**/ios/Pods": true,
+      "**/android/.gradle": true,
+      "**/.git": true
+    },
+    "files.watcherExclude": {
+      "**/build/**": true,
+      "**/.dart_tool/**": true,
+      "**/ios/Pods/**": true
+    },
+    "search.useIgnoreFiles": false
+  }

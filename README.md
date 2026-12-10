@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/nodemse/everary/blob/main/assets/icons/everary.jpg?raw=true" alt="Everary Logo" width="150">
+  <img src="https://github.com/nodemse/everary/blob/main/assets/icons/full_everary.png?raw=true" alt="Everary Logo" width="150">
 </p>
 
 <h1 align="center">Everary</h1>
@@ -115,13 +115,14 @@ Elle vise à :
 
 ### 📖 Lecture et étude
 - **Bible** (traductions disponibles dans beaucoup de langues) : lecture par chapitre, notes de bas de page, références, commentaires, guide de recherche, comparateur de versions d'un verset.
-- **Publications** (fichiers JWPUB) : téléchargement, import manuel, navigation par menus, recherche dans la publication.
+- **Publications** (fichiers JWPUB) : téléchargement, import manuel, navigation par menus, recherche dans la publication. Les publications non téléchargées peuvent être ouvertes directement sur **WOL** ou **jw.org**.
 - **Texte du jour** et sélection d'**articles**, avec les nouveautés de jw.org.
 - **Boîte à outils d'enseignement**, éléments **Favoris**, **Fréquemment utilisés** et **Nouveautés** sur la page d'accueil.
-- Taille du texte, thème clair / sombre, surlignage et recherche dans la page.
+- Taille du texte, thème clair / sombre, surlignage (y compris dans les fenêtres) et recherche dans la page.
 
 ### 📚 Bibliothèque
 - Publications, vidéos et audios classés par catégories.
+- **Import de PDF** : importe n'importe quel PDF et range-le dans la catégorie de ton choix avec détection automatique du titre et de l'année.
 - **Téléchargements** et **Mises à jour**.
 - Choix de la langue d'une publication ou d'un média.
 - Recherche dans toute la bibliothèque.
@@ -130,7 +131,7 @@ Elle vise à :
 Une recherche unifiée avec des onglets dédiés : Tout, Bible, Publications, Versets, Vidéos, Audios, Images, Notes, Champs de saisie, Dictionnaire, Wikipédia, Dictionnaire et Watchtower Online Library.
 
 ### 📝 Notes et étude personnelle
-- **Notes** avec **Catégories** et champs de saisie dans les documents.
+- **Notes en texte enrichi** : gras, italique, listes, insertion d'**images** et barre d'outils de formatage. Associées à des **Catégories** et aux champs de saisie dans les documents.
 - **Playlists** audio/vidéo avec découpage et lecteur dédié.
 - **Sauvegarde / transfert** de tes données personnelles (export, import, synchronisation avec Google Drive).
 

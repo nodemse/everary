@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Thème appliqué à la fenêtre Android au démarrage en mode sombre -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <!-- Affiche un écran de démarrage sur l'activité -->
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:colorControlActivated">#FFA0B9E2</item>
+    </style>
+    
+    <!-- Thème appliqué dès que le processus a démarré -->
+    <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">?android:colorBackground</item>
+        <item name="android:colorControlActivated">#FFA0B9E2</item>
+    </style>
+</resources>

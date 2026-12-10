@@ -1,0 +1,14 @@
+class Keys {
+  static const String imgbbApiKey = 'REPLACE_ME';
+  static const String albumId = 'REPLACE_ME';
+
+  // Clé pour l'API de supabase
+  static const String supabaseUrl = 'REPLACE_ME';
+  static const String supabaseKey = 'REPLACE_ME';
+
+  // Clé pour l'authentification Google Drive
+  static const String identifier = 'REPLACE_ME';
+  static const String webIdentifier = 'REPLACE_ME';
+  static const String secret = 'REPLACE_ME';
+  static const String webSecret = 'REPLACE_ME';
+}

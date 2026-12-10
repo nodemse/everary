@@ -1,0 +1,667 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'package:everary/app/services/config/settings_service.dart';
+import 'package:everary/core/ui/app_colors.dart';
+import 'package:everary/core/ui/app_dimens.dart';
+import 'package:everary/core/ui/icons.dart';
+import 'package:everary/core/uri/jworg_uri.dart';
+import 'package:everary/core/utils/format_utils.dart';
+import 'package:everary/core/utils/network_utils.dart';
+import 'package:everary/data/databases/catalog_database.dart';
+import 'package:everary/data/meps/meps_languages.dart';
+import 'package:everary/data/models/media/audio.dart';
+import 'package:everary/data/models/media/media.dart';
+import 'package:everary/data/models/publication/publication.dart';
+import 'package:everary/data/services/whats_new_service.dart';
+import 'package:everary/features/document/widgets/document_dialogs.dart';
+import 'package:everary/features/library/widgets/rectangle_media_item_item.dart';
+import 'package:everary/features/library/widgets/rectangle_publication_item.dart';
+import 'package:everary/i18n/i18n.dart';
+import 'package:everary/shared/actions/page_navigation.dart';
+import 'package:everary/shared/actions/publication_actions.dart';
+import 'package:everary/shared/dialogs/share_dialog.dart';
+import 'package:everary/shared/widgets/app_popup_menu_item.dart';
+import 'package:everary/shared/widgets/image_cached_widget.dart';
+
+/// Côté de la vignette (carrée) : la même que celle des résultats de recherche.
+double whatsNewImageSize() => AppDimensions.menuItemHeight();
+
+/// « Il y a 3 heures », « Il y a 2 jours »... comme sur les media items.
+/// Une nouveauté n'a qu'une date (sans heure) : aujourd'hui → « Aujourd'hui ».
+String _agoText(DateTime? date) {
+  if (date == null) return '';
+  final now = DateTime.now();
+  if (date.year == now.year && date.month == now.month && date.day == now.day) {
+    return i18n().label_whats_new_today;
+  }
+  return timeAgo(date);
+}
+
+/// Ligne commune (même mise en page que les articles des résultats de recherche) : SANS fond,
+/// vignette carrée arrondie de `menuItemHeight` à gauche, texte à droite, menu « … » en haut à droite.
+///
+/// [overlays] (menu, bouton de téléchargement, progression...) sont placés dans une zone de la taille
+/// EXACTE de la ligne : certains (ex. le bouton dynamique des médias) renvoient un Stack qui a besoin
+/// de contraintes bornées, alors que la hauteur de la ligne dépend de son texte.
+///
+/// [overlayShift] décale horizontalement les overlays (en pixels, vers le bord de fin de la ligne) :
+/// sert à aligner le menu « … » des vidéos sur celui des articles.
+class _FeedRow extends StatelessWidget {
+  final Widget imageContent;
+  final List<Widget> imageOverlays;
+  final List<Widget> textChildren;
+  final List<Widget> overlays;
+  final List<Widget> actions;
+  /// Éléments à positionner en bas de la ligne entière (ex. barre de progression).
+  final List<Widget> bottomOverlays;
+  final double overlayShift;
+  /// Hauteur de la zone du nuage (par défaut : vignette + 15). Plus petite = nuage plus haut.
+  final double? actionsHeight;
+  final VoidCallback? onTap;
+
+  const _FeedRow({
+    required this.imageContent,
+    this.imageOverlays = const [],
+    required this.textChildren,
+    this.overlays = const [],
+    this.actions = const [],
+    this.bottomOverlays = const [],
+    this.overlayShift = 0,
+    this.actionsHeight,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final bool isRtl = Directionality.of(context) == TextDirection.rtl;
+    final double imageSize = whatsNewImageSize();
+
+    return Padding(
+      padding: const EdgeInsets.only(
+        top: AppSpacing.s4,
+        bottom: AppSpacing.s10,
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onTap,
+          // Pas de découpage : le menu « … » dépasse légèrement de la ligne (comme sur les résultats).
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: imageSize,
+                    height: imageSize,
+                    margin: const EdgeInsetsDirectional.only(end: 10, start: 5),
+                    decoration: BoxDecoration(
+                      color: isDark
+                          ? AppColors.grey4F4F4F
+                          : AppColors.grey8E8E8E,
+                      borderRadius: BorderRadius.circular(kRoundedBorderRadius),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(kRoundedBorderRadius),
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [imageContent, ...imageOverlays],
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsetsDirectional.only(
+                        end: 30,
+                        top: 2,
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: textChildren,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              // Menu « … » : accroché en haut à droite, décalé si besoin pour s'aligner.
+              if (overlays.isNotEmpty)
+                Positioned.fill(
+                  child: Transform.translate(
+                    offset: Offset(isRtl ? -overlayShift : overlayShift, 0),
+                    child: Stack(clipBehavior: Clip.none, children: overlays),
+                  ),
+                ),
+              // Nuage : zone de hauteur FIXE (celle de la vignette), donc au même
+              // endroit sur chaque ligne, quelle que soit la hauteur du texte.
+              if (actions.isNotEmpty)
+                PositionedDirectional(
+                  top: 0,
+                  start: 0,
+                  end: 0,
+                  height: actionsHeight ?? imageSize + 15,
+                  child: Stack(clipBehavior: Clip.none, children: actions),
+                ),
+              // Barre de progression : positionnée en bas de la ligne entière.
+              if (bottomOverlays.isNotEmpty)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  height: 2, // Hauteur de la barre de progression
+                  child: Stack(clipBehavior: Clip.none, children: bottomOverlays),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Nouveauté jw.org dans la liste « Nouveautés » : même ligne pour tous les types.
+///
+///  - **PublicationArticle** : document associé à sa publication ([getPublication]) ; menu « … » avec
+///    actions de publication, marque-page du document et partage. Le clic ouvre directement l'article en ligne.
+///  - **NewsArticlePage** (actualités) : même ligne, ouverture en ligne ; menu partager et marque-page.
+///  - **PublicationIssue** (clé + numéro + langue) et **Publication** (clé + langue) : publication
+///    retrouvée dans le catalogue → MÊME ligne, mais avec l'image de la publication et son menu
+///    (favori, télécharger, langues, partager). Le clic ouvre toujours l'article en ligne ; le nuage sert
+///    à télécharger ou mettre à jour la publication sans dialogue intermédiaire. Absente du catalogue →
+///    ouverture directe en ligne.
+class WhatsNewItemWidget extends StatefulWidget {
+  final WhatsNewItem item;
+
+  const WhatsNewItemWidget({super.key, required this.item});
+
+  @override
+  State<WhatsNewItemWidget> createState() => _WhatsNewItemWidgetState();
+}
+
+class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
+  /// Publications déjà associées aux nouveautés (clé : [_resolveKey]) : quand la liste est
+  /// reconstruite (rafraîchissement, changement de langue, page « Nouveautés »...), la ligne
+  /// s'affiche tout de suite dans son état final, sans nouvelle requête au catalogue ni « saut »
+  /// de l'image et du nuage.
+  static final Map<String, Publication?> _resolved = {};
+  static final Map<String, Future<Publication?>> _pending = {};
+
+  late Future<Publication?> _publicationFuture;
+  Publication? _initialPublication;
+
+  WhatsNewItem get _item => widget.item;
+
+  /// Id de langue MEPS (le catalogue travaille avec l'id) : conversion du symbole avec [MepsLanguages].
+  int get _languageId =>
+      MepsLanguages.fromSymbol(_item.languageSymbol)?.languageId ??
+      EverarySettings().latestLanguage.value.languageId;
+
+  @override
+  void initState() {
+    super.initState();
+    _resolvePublication();
+    CatalogDatabase().ready.addListener(_onCatalogReady);
+  }
+
+  @override
+  void dispose() {
+    CatalogDatabase().ready.removeListener(_onCatalogReady);
+    super.dispose();
+  }
+
+  /// 1er lancement : le catalogue arrive après les nouveautés. Les lignes restées sans
+  /// publication (non mises en cache) relancent alors leur recherche.
+  void _onCatalogReady() {
+    if (!mounted || !CatalogDatabase().ready.value || _resolved.containsKey(_resolveKey)) return;
+    _pending.remove(_resolveKey); // requête lancée sans catalogue : on n'attend pas son résultat
+    setState(_resolvePublication);
+  }
+
+  @override
+  void didUpdateWidget(covariant WhatsNewItemWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (_resolveKeyOf(oldWidget.item) != _resolveKey) _resolvePublication();
+  }
+
+  static String _resolveKeyOf(WhatsNewItem item) =>
+      '${item.type}|${item.languageSymbol}|${item.keySymbol}|${item.issueTagNumber}|${item.mepsDocumentId}';
+
+  String get _resolveKey => _resolveKeyOf(_item);
+
+  void _resolvePublication() {
+    final key = _resolveKey;
+    if (_resolved.containsKey(key)) {
+      _initialPublication = _resolved[key];
+      _publicationFuture = Future<Publication?>.value(_initialPublication);
+      return;
+    }
+    _initialPublication = null;
+    // Catalogue pas encore ouvert (1er lancement) : on cherche quand même (la publication peut être
+    // téléchargée), mais un « introuvable » n'est pas mis en cache : _onCatalogReady relancera.
+    final bool catalogReady = CatalogDatabase().isReady;
+    final pending = _pending[key];
+    if (pending != null) {
+      _publicationFuture = pending;
+      return;
+    }
+    late final Future<Publication?> query;
+    query = _queryPublication().then((publication) {
+      if (publication != null || catalogReady) _resolved[key] = publication;
+      if (identical(_pending[key], query)) _pending.remove(key);
+      return publication;
+    });
+    _publicationFuture = _pending[key] = query;
+  }
+
+  /// Associe l'élément à sa publication du catalogue (numéro de revue, publication classique ou document).
+  Future<Publication?> _queryPublication() {
+    final int languageId = _languageId;
+    final int? issue = _item.issueTagNumber == 0 ? null : _item.issueTagNumber;
+
+    if (_item.isIssue) {
+      // Numéro : clé + numéro (format du catalogue : 20260100) + langue.
+      return (_item.keySymbol.isEmpty || issue == null)
+          ? Future<Publication?>.value(null)
+          : CatalogDatabase()
+                .searchPub(_item.keySymbol, issue, languageId)
+                .catchError((_) => null);
+    } else if (_item.isPublication) {
+      // Publication classique : clé + langue seulement.
+      return _item.keySymbol.isEmpty
+          ? Future<Publication?>.value(null)
+          : CatalogDatabase()
+                .searchPublicationByKeySymbol(_item.keySymbol, languageId)
+                .catchError((_) => null);
+    } else if (_item.mepsDocumentId != null) {
+      return getPublication(
+        _item.mepsDocumentId!,
+        languageId,
+      ).catchError((_) => null);
+    }
+    return Future<Publication?>.value(null);
+  }
+
+  /// Priorité au téléchargé : si la publication est téléchargée et à jour, on l'ouvre hors ligne
+  /// (menu pour un numéro / une publication, lecteur pour un document). Sinon : lecture en ligne.
+  Future<void> _open(BuildContext context, Publication? publication) async {
+    if (publication != null &&
+        publication.isDownloadedNotifier.value &&
+        !publication.hasUpdateNotifier.value &&
+        _item.type != 'NewsArticlePage') {
+      await showWhatsNewItem(context, _item);
+      return;
+    }
+    await _openOnline(context, publication: publication);
+  }
+
+  Future<void> _openOnline(
+    BuildContext context, {
+    Publication? publication,
+  }) async {
+    // type: 'stream' pour afficher le dialogue des données cellulaires (comme pour vidéos/audios)
+    if (await hasInternetConnection(context: context, type: 'stream')) {
+      await showWhatsNewOnlineItem(
+        _item,
+        publication: publication,
+      );
+    }
+  }
+
+  Widget _menuButton(
+    BuildContext context,
+    List<PopupMenuEntry> Function(BuildContext) itemBuilder,
+  ) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return PositionedDirectional(
+      top: -5,
+      end: 0,
+      child: RepaintBoundary(
+        child: PopupMenuButton(
+          useRootNavigator: true,
+          padding: EdgeInsets.zero,
+          icon: Icon(
+            JwIcons.three_dots_horizontal,
+            color: isDark ? AppColors.grey8E8E8E : AppColors.grey757575,
+          ),
+          itemBuilder: itemBuilder,
+        ),
+      ),
+    );
+  }
+
+  /// Menu d'un document : actions de sa publication, marque-page du document et partage.
+  Widget _buildDocumentMenu(BuildContext context, Publication? publication) {
+    return _menuButton(context, (context) {
+      final List<PopupMenuEntry> menuItems = [];
+      final int? docId = _item.mepsDocumentId;
+
+      if (publication != null) {
+        menuItems.addAll([
+          getPubFavoriteItem(publication),
+          getPubDownloadItem(context, publication),
+          getPubLanguagesItem(
+            context,
+            i18n().label_languages_more,
+            publication,
+          ),
+        ]);
+      }
+
+      // Marque-page : il suffit d'un id de document, d'une clé de publication et d'une langue.
+      if (docId != null && _item.keySymbol.isNotEmpty) {
+        menuItems.add(
+          AppPopupMenuItem(
+            child: Row(
+              children: [
+                const Icon(JwIcons.bookmark),
+                const SizedBox(width: AppSpacing.s8),
+                Text(i18n().action_bookmarks),
+              ],
+            ),
+            onTap: () => showBookmarkDialogForDocument(
+              context,
+              mepsDocumentId: docId,
+              keySymbol: _item.keySymbol,
+              issueTagNumber: _item.issueTagNumber,
+              mepsLanguageId: _languageId,
+              title: _item.title,
+              snippet: '',
+            ),
+          ),
+        );
+      }
+
+      menuItems.add(
+        AppPopupMenuItem(
+          child: Row(
+            children: [
+              const Icon(JwIcons.share),
+              const SizedBox(width: AppSpacing.s8),
+              Text(i18n().action_share),
+            ],
+          ),
+          onTap: () {
+            final String link = docId != null
+                ? JwOrgUri.document(
+                    wtlocale: _item.languageSymbol,
+                    docid: docId,
+                    par: null,
+                  ).toString()
+                : _item.link;
+
+            showShareDialog(
+              context,
+              title: _item.title,
+              subtitle: publication?.getTitle() ?? _item.contextTitle,
+              imageUrl: _item.imageLink,
+              icon: publication?.category.icon ?? JwIcons.article,
+              link: link,
+            );
+          },
+        ),
+      );
+
+      return menuItems;
+    });
+  }
+
+  /// Menu d'une publication : celui du rectangle des publications.
+  Widget _buildPublicationMenu(BuildContext context, Publication publication) {
+    return _menuButton(
+      context,
+      (context) => [
+        getPubFavoriteItem(publication),
+        getPubDownloadItem(context, publication),
+        getPubLanguagesItem(context, i18n().label_languages_more, publication),
+        getPubShareItem(context, publication),
+      ],
+    );
+  }
+
+  Widget _buildRow(BuildContext context, Publication? publication) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final double imageSize = whatsNewImageSize();
+    final Color subtitleColor = isDark
+        ? AppColors.greyC0C0C0
+        : AppColors.grey5B5B5B;
+    final Color greyColor = isDark
+        ? AppColors.grey8E8E8E
+        : AppColors.grey757575;
+    final String ago = _agoText(_item.date);
+
+    final bool hasPublication = publication != null;
+    final bool isWholePublicationRow =
+        _item.isWholePublication && publication != null;
+
+    // Image : celle de la publication pour un numéro / une publication, sinon celle de la nouveauté.
+    final Widget image;
+    if (isWholePublicationRow) {
+      image = ImageCachedWidget(
+        imageUrl: publication.imageSqr,
+        icon: publication.category.icon,
+        width: imageSize,
+        height: imageSize,
+        fit: BoxFit.cover,
+      );
+    } else if (_item.imageLink.isNotEmpty) {
+      image = ImageCachedWidget(
+        imageUrl: _item.imageLink,
+        width: imageSize,
+        height: imageSize,
+        fit: BoxFit.cover,
+      );
+    } else {
+      image = const Center(
+        child: Icon(JwIcons.article, color: AppColors.white, size: 32),
+      );
+    }
+
+    return _FeedRow(
+      imageContent: image,
+      textChildren: [
+        if (_item.contextTitle.isNotEmpty)
+          Text(
+            _item.contextTitle,
+            style: TextStyle(color: subtitleColor, fontSize: 12),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        const SizedBox(height: AppSpacing.s4),
+        Text(
+          _item.title,
+          style: TextStyle(
+            color: isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight,
+            fontSize: 16.5,
+            height: 1.1,
+          ),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+        if (_item.description.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.s4),
+          Text(
+            _item.description,
+            style: TextStyle(
+              color: isDark ? AppColors.white : AppColors.black,
+              fontSize: 12,
+            ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
+        if (ago.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.s4),
+          Text(ago, style: TextStyle(color: subtitleColor, fontSize: 11)),
+        ],
+      ],
+      overlays: [
+        if (isWholePublicationRow)
+          _buildPublicationMenu(context, publication)
+        else
+          _buildDocumentMenu(context, publication),
+      ],
+      actions: hasPublication
+          ? [
+              PublicationDynamicButton(
+                publication: publication,
+                showSize: false,
+                greyColor: greyColor,
+              ),
+            ]
+          : const [],
+      bottomOverlays: hasPublication
+          ? [
+              PublicationProgressBar(
+                publication: publication,
+                itemHeight: imageSize + 15,
+                greyColor: greyColor,
+              ),
+            ]
+          : const [],
+      onTap: () => _open(context, publication),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<Publication?>(
+      future: _publicationFuture,
+      initialData: _initialPublication,
+      builder: (context, snapshot) => _buildRow(context, snapshot.data),
+    );
+  }
+}
+
+/// Catégorie d'une vidéo / d'un audio (« Diffusion », « Programmes »...) : elle joue le rôle du
+/// contextTitle des articles et s'affiche au même endroit.
+/// À ADAPTER : remplace `categoryName` par le vrai champ de [Media] qui contient la catégorie.
+String _mediaCategory(Media media) => media.primaryCategoryName;
+
+/// Dernière vidéo / audio : le contenu de [RectangleMediaItemItem] (durée, note, menu contextuel,
+/// bouton de téléchargement / favori, progression) mais à la MÊME place que les articles et les
+/// actualités : vignette `menuItemHeight` à gauche, texte à droite, sans fond.
+class WhatsNewMediaItem extends StatelessWidget {
+  final Media media;
+
+  const WhatsNewMediaItem({super.key, required this.media});
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final Color greyColor = isDark
+        ? AppColors.grey8E8E8E
+        : AppColors.grey757575;
+    final Color subtitleColor = isDark
+        ? AppColors.greyC0C0C0
+        : AppColors.grey5B5B5B;
+    final double imageSize = whatsNewImageSize();
+
+    // Les briques (menu, note, bouton, progression) viennent directement du widget rectangle.
+    final rectangle = RectangleMediaItemItem(media: media);
+
+    final String imageUrl =
+        media.imagePath ??
+        media.images?.squareImageUrl ??
+        media.images?.squareFullSizeImageUrl ??
+        media.images?.wideImageUrl ??
+        media.images?.wideFullSizeImageUrl ??
+        '';
+
+    final DateTime? published = media.firstPublished;
+    final String ago = published != null ? timeAgo(published) : '';
+    final String category = _mediaCategory(media);
+
+    return _FeedRow(
+      // Nuage des médias remonté de 15 px pour rester dans la ligne (texte court).
+      actionsHeight: imageSize,
+      // Le menu « … » du rectangle est déjà à end:0, comme celui des articles (donc dans la zone de survol).
+      imageContent: ImageCachedWidget(
+        imageUrl: imageUrl,
+        icon: media is Audio ? JwIcons.headphones__simple : JwIcons.video,
+        width: imageSize,
+        height: imageSize,
+        fit: BoxFit.cover,
+      ),
+      imageOverlays: [
+        // Durée (bandeau en haut à gauche, comme sur le rectangle)
+        PositionedDirectional(
+          top: 0,
+          start: 0,
+          child: Container(
+            color: AppColors.black.withValues(alpha: 0.8),
+            padding: const EdgeInsets.only(
+              left: AppSpacing.s2,
+              right: AppSpacing.s4,
+              top: AppSpacing.s2,
+              bottom: AppSpacing.s2,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                media is Audio
+                    ? const Icon(
+                        JwIcons.headphones__simple,
+                        size: 8,
+                        color: AppColors.white,
+                      )
+                    : const Icon(
+                        Icons.play_arrow,
+                        size: 8,
+                        color: AppColors.white,
+                      ),
+                const SizedBox(width: AppSpacing.s5),
+                Text(
+                  formatDuration(media.duration),
+                  style: const TextStyle(
+                    color: AppColors.white,
+                    fontSize: 10.5,
+                    height: 1.1,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        // Indicateur de note : dans son propre Builder, pour que seule cette pastille (et non toute
+        // la ligne) se reconstruise quand les notes changent.
+        Builder(builder: rectangle.buildNoteIndicator),
+      ],
+      textChildren: [
+        // Catégorie : même place et même style que le contextTitle des articles.
+        if (category.isNotEmpty)
+          Text(
+            category.toUpperCase(),
+            style: TextStyle(color: subtitleColor, fontSize: 12),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        const SizedBox(height: AppSpacing.s4),
+        Text(
+          media.title,
+          style: TextStyle(
+            height: 1.1,
+            fontSize: 16.5, // même taille que le titre des articles
+            color: isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight,
+          ),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+        if (ago.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.s4),
+          Text(ago, style: TextStyle(color: subtitleColor, fontSize: 11)),
+        ],
+      ],
+      overlays: [rectangle.buildPopupMenu(context, greyColor)],
+      actions: [
+        rectangle.buildDynamicButton(greyColor, showSizeLabel: false),
+      ],
+      bottomOverlays: [
+        rectangle.buildProgressBar(imageSize, greyColor),
+      ],
+      onTap: () => media.showPlayer(context),
+    );
+  }
+}

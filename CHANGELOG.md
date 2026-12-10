@@ -6,7 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
-- [v2.0.0 (22/11/2026)](#v200-22112026)
+- [v2.0.0 (10/12/2026)](#v200-10122026)
 - [v1.4.11 (14/02/2026)](#v1411-14022026)
 - [v1.4.10 (05/02/2026)](#v1410-05022026)
 - [v1.4.9 (01/02/2026)](#v149-01022026)
@@ -56,7 +56,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 
 ---
 
-## v2.0.0 (22/11/2026)
+## v2.0.0 (10/12/2026)
 
 ### 🚀 Nouvelles Fonctionnalités
 
@@ -87,7 +87,10 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - **Infos d’un verset** – Ajout d’un bouton « Personnaliser » pour choisir les Bibles affichées. Si aucune Bible n’est téléchargée, un bloc propose d’en télécharger une, et les fenêtres se mettent à jour automatiquement quand on ajoute ou retire une Bible. Un message indique quand un verset est absent d’une traduction.
 - **Infos d’un verset** – Les notes personnelles sont désormais présentes dans les informations d’un verset.
 - **Extraits** – Ajout d’un bouton « Traduire » sous un extrait : un rond de chargement s’affiche puis la traduction apparaît en dessous de l’original, qui n’est jamais retardé.
-- **Surlignage sur les fenêtres** – Il est désormais possible de surligner, souligner ou mettre en couleur le texte dans les fenêtres sur une webview comme sur la page principale. Il est également possible de surligner les notes d'études sur la fenêtre principal de la bible.
+- **Surlignage sur les fenêtres** – Il est désormais possible de surligner, souligner ou mettre en couleur le texte dans les fenêtres sur une webview comme sur la page principale. Il est également possible de surligner les notes d’études sur la fenêtre principal de la bible.
+- **Notes en texte enrichi** – Les notes supportent désormais le texte enrichi (gras, italique, listes) et l’insertion d’images. L’éditeur propose une barre d’outils pour formater le contenu.
+- **Import de PDF** – Il est possible d’importer n’importe quel fichier PDF dans la bibliothèque. L’application propose de choisir la langue, la catégorie et la sous-catégorie pour ranger le PDF. Le titre et l’année sont détectés automatiquement quand c’est possible. Le PDF s’ouvre ensuite dans un lecteur intégré avec sélection de texte, copie et partage.
+- **Publications en ligne** – Les publications non téléchargées peuvent être ouvertes directement sur WOL (Watchtower Online Library) ou sur jw.org depuis l’application. Un bouton permet de basculer vers la version en ligne quand la publication n’est pas disponible localement.
 - **Synchronisation** – Les surlignages et les notes sont relus dans toutes les fenêtres ouvertes (versets, extraits, commentaires, notes de bas de page, références) dès qu’ils changent ; avant seules les pages principales étaient actualisées.
 - **Notes** – Ajout d’un tableau de bord des notes de la page : la note choisie est mise en évidence et son champ prend le focus avec le curseur en fin de texte. Si la note existe déjà dans le tableau de bord, on y va directement au lieu d’ouvrir une fenêtre en double.
 - **Notes** – Les notes sont rangées dans l’ordre des surlignages, les notes sans surlignage étant placées à la fin.
