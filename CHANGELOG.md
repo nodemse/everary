@@ -222,30 +222,33 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - DocumentView.js (déplacé de assets/html vers assets/webapp) a été entièrement réécrit : nouveau gestionnaire de fenêtres (DialogWindows / DialogTab), fenêtre principale, panneau latéral, ancrage du défilement, synchronisation des notes, gestion du stylet et des poignées de sélection.
 - Ajout de DocumentStyle.css et JwDocumentStyle.css (feuilles de style dédiées), de ContentView.html (vue de contenu), de YearTextView.html (second écran) et de polices Noto Sans en local ; DocumentView.html est réduit à une coquille qui charge le script.
 - Ajout de dependency_overrides pour media_kit et media_kit_video (dépôt GitHub officiel).
+- Ajout de google_sign_in : 7.2.0
+- Ajout de googleapis_auth : 2.4.0
+- Ajout de pdfrx : 3.6.0
+- Ajout de synchronized : 3.6.1
 - Ajout de workflows GitHub Actions : à chaque nouvelle version, construction et publication automatiques (APK Android par architecture, MSIX Windows, AppImage Linux, DMG macOS), mise à jour de api/app_config.json (version, liens, notes de version) et incrément de la version des polices quand le dossier fonts change.
 - Ajout de la configuration msix (Everary, app.nodemse.everary) et de flutter_launcher_icons ; la police d’icônes devient jw-icons-all.
 - Le projet est réorganisé par fonctionnalité (app, core, data, features, shared) avec AppColors, AppSpacing et AppRadius centralisés, et les requêtes SQL JWPUB sont regroupées dans data/jwpub.
 - Ajout de android_intent_plus : 6.1.0
 - Ajout de app_links : 7.2.2
 - Ajout de async
-- Ajout de audio_service_win : 0.0.3
-- Ajout de background_downloader : 9.6.6
-- Ajout de cupertino_ui : 1.1.7
+- Ajout de audio_service_win : 0.1.0
+- Ajout de background_downloader : 9.7.1
+- Ajout de cupertino_ui : 1.1.8
 - Ajout de desktop_drop : 0.8.4
 - Ajout de dio_http2_adapter : 2.9.0
-- Ajout de extension_google_sign_in_as_googleapis_auth : 3.0.0
 - Ajout de flutter_chrome_cast : 2.0.0
 - Ajout de flutter_launcher_icons : 0.14.4
 - Ajout de flutter_secure_storage : 11.2.0
 - Ajout de flutter_staggered_grid_view : 0.7.0
-- Ajout de go_router : 18.1.4
+- Ajout de go_router : 18.2.0
 - Ajout de google_sign_in_all_platforms : 2.0.3
 - Ajout de googleapis : 14.0.0
 - Ajout de home_widget : 0.10.0
 - Ajout de http
 - Ajout de image : 4.13.1
 - Ajout de logger : 2.8.0
-- Ajout de material_ui : 1.11.1
+- Ajout de material_ui : 1.13.0
 - Ajout de media_kit : 1.2.6
 - Ajout de media_kit_libs_video : 1.0.7
 - Ajout de media_kit_libs_windows_video : 1.0.11
@@ -253,15 +256,15 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - Ajout de media_metadata : 2.2.2
 - Ajout de msix : 3.18.0
 - Ajout de native_dio_adapter : 1.8.0
-- Ajout de nativeapi_flutter : 0.6.1
+- Ajout de nativeapi_flutter : 0.6.3
 - Ajout de nearby_connections : 4.3.0
 - Ajout de open_device_settings : 1.0.1
 - Ajout de path
-- Ajout de sqflite_common
+- Ajout de sqflite_common : 2.5.17
 - Ajout de sqflite_common_ffi : 2.4.7
-- Ajout de supabase_flutter : 2.18.3
+- Ajout de supabase_flutter : 2.18.4
 - Ajout de timezone
-- Ajout de webview_plus : 0.9.6
+- Ajout de webview_plus : 0.9.7
 - Mise à jour de archive : 4.0.7 → 4.7.1
 - Mise à jour de audio_service : 0.18.18 → 0.18.19
 - Mise à jour de audio_session : 0.2.2 → 0.2.4
@@ -269,12 +272,12 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - Mise à jour de crypto : 3.0.7 → 3.0.8
 - Mise à jour de device_info_plus : 12.3.0 → 13.3.0
 - Mise à jour de dio : 5.9.1 → 5.11.1
-- Mise à jour de file_picker : 10.3.10 → 13.4.0
-- Mise à jour de flutter_contacts : 1.1.9+2 → 2.6.0
-- Mise à jour de flutter_local_notifications : 20.1.0 → 23.0.2
+- Mise à jour de file_picker : 10.3.10 → 13.6.1
+- Mise à jour de flutter_contacts : 1.1.9+2 → 2.6.4
+- Mise à jour de flutter_local_notifications : 20.1.0 → 23.0.4
 - Mise à jour de gal : 2.3.2 → 3.0.1
 - Mise à jour de gpt_markdown : 1.1.5 → 1.4.1
-- Mise à jour de html : 0.15.6 → 0.15.7
+- Mise à jour de html : 0.15.6 → 0.15.8
 - Mise à jour de image_picker : 1.2.1 → 1.2.4
 - Mise à jour de intl : 0.20.2 → 0.20.3
 - Mise à jour de mime : 2.0.0 → 2.1.0
@@ -282,13 +285,13 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - Mise à jour de open_file : 3.5.11 → 4.0.0
 - Mise à jour de package_info_plus : 9.0.0 → 10.2.2
 - Mise à jour de path_provider : 2.1.5 → 2.1.6
-- Mise à jour de permission_handler : 12.0.1 → 13.0.2
+- Mise à jour de permission_handler : 12.0.1 → 13.1.1
 - Mise à jour de share_plus : 12.0.1 → 13.3.1
 - Mise à jour de shared_preferences : 2.5.4 → 2.5.6
 - Mise à jour de sqflite : 2.4.2 → 2.4.6
 - Mise à jour de string_similarity : 2.1.1 → 2.2.0
 - Mise à jour de url_launcher : 6.3.2 → 6.3.3
-- Mise à jour de uuid : 4.5.2 → 4.6.0
+- Mise à jour de uuid : 4.5.2 → 4.7.0
 - Suppression de app_settings : 7.0.0
 - Suppression de audio_info : 0.0.4
 - Suppression de flutter_inappwebview : 6.1.5
@@ -301,8 +304,8 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - Suppression de realm : 20.2.0
 - Suppression de table_calendar : 3.2.0
 - Suppression de video_player : 2.10.1
-- Mise à jour de Dart : 3.11.0 → 3.14.0
-- Mise à jour de Flutter : 3.41.1 → 3.50.0
+- Mise à jour de Dart : 3.11.0 → 3.14.2
+- Mise à jour de Flutter : 3.41.1 → 3.50.2
 
 ---
 
