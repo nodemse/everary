@@ -59,8 +59,8 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
-          echo "$KEYS_DART_B64" | base64 -d > lib/core/constants/keys.dart
-          echo "$ANDROID_KEYSTORE_B64" | base64 -d > android/app/upload-keystore.jks
+          echo "$KEYS_DART_B64" | tr -d "\r\n " | base64 -d > lib/core/constants/keys.dart
+          echo "$ANDROID_KEYSTORE_B64" | tr -d "\r\n " | base64 -d > android/app/upload-keystore.jks
           cat > android/key.properties <<EOF
           storePassword=$ANDROID_KEYSTORE_PASSWORD
           keyPassword=$ANDROID_KEY_PASSWORD
@@ -91,7 +91,7 @@ jobs:
       - name: keys.dart
         shell: bash
         env: { KEYS_DART_B64: "${{ secrets.KEYS_DART_B64 }}" }
-        run: echo "$KEYS_DART_B64" | base64 -d > lib/core/constants/keys.dart
+        run: echo "$KEYS_DART_B64" | tr -d "\r\n " | base64 -d > lib/core/constants/keys.dart
       - run: flutter pub get
       - name: Build + MSIX
         shell: bash
@@ -119,7 +119,7 @@ jobs:
             libasound2-dev libfuse2 libsqlite3-dev
       - name: keys.dart
         env: { KEYS_DART_B64: "${{ secrets.KEYS_DART_B64 }}" }
-        run: echo "$KEYS_DART_B64" | base64 -d > lib/core/constants/keys.dart
+        run: echo "$KEYS_DART_B64" | tr -d "\r\n " | base64 -d > lib/core/constants/keys.dart
       - run: flutter pub get
       - run: flutter build linux --release
       - name: AppImage
@@ -148,7 +148,7 @@ jobs:
         with: { channel: stable, flutter-version: "${{ env.FLUTTER_VERSION }}", cache: true }
       - name: keys.dart
         env: { KEYS_DART_B64: "${{ secrets.KEYS_DART_B64 }}" }
-        run: echo "$KEYS_DART_B64" | base64 -d > lib/core/constants/keys.dart
+        run: echo "$KEYS_DART_B64" | tr -d "\r\n " | base64 -d > lib/core/constants/keys.dart
       - run: flutter pub get
       - run: flutter build macos --release
       - name: DMG
