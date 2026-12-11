@@ -7,6 +7,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild and replace the files of the current version's release (hotfix without a version bump)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -32,7 +37,10 @@ jobs:
           VERSION=$(grep -m1 '^version:' pubspec.yaml | sed 's/version:[[:space:]]*//; s/+.*//' | tr -d '\r"')
           echo "version=$VERSION" >> $GITHUB_OUTPUT
           echo "dash=${VERSION//./-}" >> $GITHUB_OUTPUT
-          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" >/dev/null 2>&1; then
+          if [ "${{ inputs.force }}" = "true" ]; then
+            echo "release=true" >> $GITHUB_OUTPUT
+            echo "Forced rebuild of v$VERSION."
+          elif git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" >/dev/null 2>&1; then
             echo "release=false" >> $GITHUB_OUTPUT
             echo "v$VERSION existe déjà : rien à publier."
           else
@@ -134,7 +142,11 @@ jobs:
           D=${{ needs.prepare.outputs.dash }}
           B=build/linux/x64/release/bundle
           mkdir -p AppDir/usr/bin out
+          python3 scripts/bundle_linux_libs.py $B
           cp -r $B/* AppDir/usr/bin/
+          # Fail the build if a shared library is still missing (webkit/gtk come from the host system)
+          if LD_LIBRARY_PATH=AppDir/usr/bin/lib ldd AppDir/usr/bin/everary | grep "not found"; then exit 1; fi
+          ls AppDir/usr/bin/lib | grep -i mpv
           cp assets/icons/everary.png AppDir/everary.png
           printf '[Desktop Entry]\nType=Application\nName=Everary\nExec=everary\nIcon=everary\nCategories=Education;\n' > AppDir/everary.desktop
           printf '#!/bin/sh\nHERE="$(dirname "$(readlink -f "$0")")"\nexport LD_LIBRARY_PATH="$HERE/usr/bin/lib:$LD_LIBRARY_PATH"\nexec "$HERE/usr/bin/everary" "$@"\n' > AppDir/AppRun
@@ -184,7 +196,13 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           V=${{ needs.prepare.outputs.version }}
-          gh release create "v$V" artifacts/* --title "Everary $V" --notes-file notes.md --target "${{ github.sha }}"
+          if gh release view "v$V" >/dev/null 2>&1; then
+            # Forced rebuild: replace the files and refresh the notes
+            gh release upload "v$V" artifacts/* --clobber
+            gh release edit "v$V" --notes-file notes.md
+          else
+            gh release create "v$V" artifacts/* --title "Everary $V" --notes-file notes.md --target "${{ github.sha }}"
+          fi
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
       - name: Update app_config.json, README and website to the new version

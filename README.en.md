@@ -170,6 +170,8 @@ Latest version: **2.0.0** — all versions are on the [**Releases**](https://git
 2. On first launch, if macOS blocks the app (unidentified developer), **right-click → Open**.
 
 ### Linux
+Requirements: a GTK 3 environment and **WebKitGTK 4.1** (`libwebkit2gtk-4.1-0` on Debian/Ubuntu, `webkit2gtk4.1` on Fedora). `libmpv` is already bundled in the AppImage.
+
 ```bash
 chmod +x everary-2-0-0.AppImage
 ./everary-2-0-0.AppImage
