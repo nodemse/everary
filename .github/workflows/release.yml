@@ -185,10 +185,13 @@ jobs:
         run: |
           V=${{ needs.prepare.outputs.version }}
           gh release create "v$V" artifacts/* --title "Everary $V" --notes-file notes.md --target "${{ github.sha }}"
-      - name: Mise à jour de api/app_config.json
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Update app_config.json, README and website to the new version
         run: |
           python3 scripts/update_app_config.py "${{ needs.prepare.outputs.version }}"
+          python3 scripts/sync_version_refs.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add api/app_config.json
-          git diff --cached --quiet || (git commit -m "chore: app_config.json -> v${{ needs.prepare.outputs.version }} [skip ci]" && git push)
+          git add api/app_config.json README.md docs
+          git diff --cached --quiet || (git commit -m "chore: sync app_config, README and website to v${{ needs.prepare.outputs.version }} [skip ci]" && git pull --rebase && git push)

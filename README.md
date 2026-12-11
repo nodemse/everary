@@ -101,14 +101,6 @@ Elle vise à :
   </tr>
 </table>
 
-### Tablette et PC
-
-<p align="center">
-  <img src="docs/screenshots/fr/tablet.jpg" width="420" alt="Version tablette">
-  &nbsp;
-  <img src="docs/screenshots/fr/desktop.jpg" width="520" alt="Version PC">
-</p>
-
 ---
 
 ## 🚀 Fonctionnalités
@@ -173,14 +165,16 @@ Everary est **adaptatif** : l'interface s'ajuste automatiquement à la taille de
 
 ## 📥 Installation
 
+<!-- DOWNLOADS:START (généré par scripts/sync_version_refs.py, ne pas modifier à la main) -->
 Dernière version : **2.0.0** — toutes les versions sont sur la page [**Releases**](https://github.com/nodemse/everary/releases).
 
 | Plateforme | Fichier | Téléchargement |
 |---|---|---|
-| 🤖 Android (téléphone / tablette) | `everary-2-0-0.apk` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.0.0/everary-2-0-0.apk) |
-| 🪟 Windows | `everary-2-0-0.exe` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.0.0/everary-2-0-0.exe) |
+| 🤖 Android (téléphone / tablette) | `everary-2-0-0-arm64-v8a.apk` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.0.0/everary-2-0-0-arm64-v8a.apk) |
+| 🪟 Windows | `everary-2-0-0.msix` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.0.0/everary-2-0-0.msix) |
 | 🍎 macOS | `everary-2-0-0.dmg` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.0.0/everary-2-0-0.dmg) |
 | 🐧 Linux | `everary-2-0-0.AppImage` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.0.0/everary-2-0-0.AppImage) |
+<!-- DOWNLOADS:END -->
 
 ### Android
 1. Télécharge le fichier `.apk` sur ton téléphone ou ta tablette.

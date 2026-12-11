@@ -12,7 +12,13 @@ from pathlib import Path
 DOCS = Path(__file__).resolve().parent.parent
 SRC = DOCS / "_src"
 SITE = "https://nodemse.github.io/everary"
-VERSION = "2.0.0"
+# La version vient de pubspec.yaml : un seul endroit à modifier à chaque release.
+VERSION = next(
+    l.split(":", 1)[1].strip().split("+")[0].strip("\"' ")
+    for l in (DOCS.parent / "pubspec.yaml").read_text(encoding="utf-8").splitlines()
+    if l.startswith("version:")
+)
+DASH = VERSION.replace(".", "-")
 DL = f"https://github.com/nodemse/everary/releases/download/v{VERSION}"
 GH = "https://github.com/nodemse/everary"
 
@@ -112,7 +118,7 @@ LANGS = {
         "dl_badge": "Pour ton appareil",
         "dl_button": "Télécharger",
         "dl_android": "Téléphone et tablette. Fichier .apk",
-        "dl_android_more": f'Appareil ancien : <a href="{DL}/everary-2-0-0-armeabi-v7a.apk">version 32 bits</a>. Émulateur : <a href="{DL}/everary-2-0-0-x86_64.apk">x86_64</a>.',
+        "dl_android_more": f'Appareil ancien : <a href="{DL}/everary-{DASH}-armeabi-v7a.apk">version 32 bits</a>. Émulateur : <a href="{DL}/everary-{DASH}-x86_64.apk">x86_64</a>.',
         "dl_windows": "Windows 10 et 11. Fichier .msix",
         "dl_macos": "Fichier .dmg",
         "dl_linux": "Fichier .AppImage",
@@ -230,7 +236,7 @@ LANGS = {
         "dl_badge": "For your device",
         "dl_button": "Download",
         "dl_android": "Phone and tablet. .apk file",
-        "dl_android_more": f'Older device: <a href="{DL}/everary-2-0-0-armeabi-v7a.apk">32-bit version</a>. Emulator: <a href="{DL}/everary-2-0-0-x86_64.apk">x86_64</a>.',
+        "dl_android_more": f'Older device: <a href="{DL}/everary-{DASH}-armeabi-v7a.apk">32-bit version</a>. Emulator: <a href="{DL}/everary-{DASH}-x86_64.apk">x86_64</a>.',
         "dl_windows": "Windows 10 and 11. .msix file",
         "dl_macos": ".dmg file",
         "dl_linux": ".AppImage file",
@@ -376,15 +382,15 @@ def home_page(code, t):
           <a class="bouton bouton-sombre" href="{DL}/{file_}">{t['dl_button']}</a>{f'{chr(10)}          <p class="autres">{more}</p>' if more else ''}
         </div>"""
     cards = "\n".join([
-        card("android", "Android", t["dl_android"], "everary-2-0-0-arm64-v8a.apk", t["dl_android_more"]),
-        card("windows", "Windows", t["dl_windows"], "everary-2-0-0.msix"),
-        card("macos", "macOS", t["dl_macos"], "everary-2-0-0.dmg"),
-        card("linux", "Linux", t["dl_linux"], "everary-2-0-0.AppImage"),
+        card("android", "Android", t["dl_android"], f"everary-{DASH}-arm64-v8a.apk", t["dl_android_more"]),
+        card("windows", "Windows", t["dl_windows"], f"everary-{DASH}.msix"),
+        card("macos", "macOS", t["dl_macos"], f"everary-{DASH}.dmg"),
+        card("linux", "Linux", t["dl_linux"], f"everary-{DASH}.AppImage"),
     ])
     inst = []
     for i, (title, steps) in enumerate(t["install"]):
         lis = "\n".join(f"            <li>{s}</li>" for s in steps)
-        extra = '\n          <code class="bloc-code">chmod +x everary-2-0-0.AppImage\n./everary-2-0-0.AppImage</code>' if i == 3 else ""
+        extra = f'\n          <code class="bloc-code">chmod +x everary-{DASH}.AppImage\n./everary-{DASH}.AppImage</code>' if i == 3 else ""
         inst.append(f"""        <div>
           <h3>{title}</h3>
           <ol>
