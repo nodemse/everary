@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.0.1 (11/12/2026)](#v201-11122026)
 - [v2.0.0 (10/12/2026)](#v200-10122026)
 - [v1.4.11 (14/02/2026)](#v1411-14022026)
 - [v1.4.10 (05/02/2026)](#v1410-05022026)
@@ -55,6 +56,25 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.0.1 (11/12/2026)
+
+### 🐞 Corrections & Stabilité
+
+- **Linux** – L’AppImage ne démarrait pas sur les systèmes sans mpv (`libmpv.so.1: cannot open shared object file`). Elle embarque désormais `libmpv` et ses dépendances (ffmpeg, libsecret, etc.) et pèse donc plus lourd. GTK 3 et WebKitGTK 4.1 (`libwebkit2gtk-4.1-0` sous Debian/Ubuntu) restent ceux du système.
+- **Windows** – Le MSIX est de nouveau généré correctement : compilation de `audio_service_win` avec les coroutines MSVC dépréciées et plus de question bloquante sur l’installation du certificat de test.
+- **macOS** – La compilation ne dépend plus de Swift Package Manager (non pris en charge par `webview_plus`) et utilise CocoaPods.
+
+### 📦 Mises à Jour Techniques
+
+- Ajout d’un workflow GitHub Actions de publication automatique : quand la version du `pubspec.yaml` change, il compile et publie les 3 APK Android (`arm64-v8a`, `armeabi-v7a`, `x86_64`), le MSIX Windows, l’AppImage Linux et le DMG macOS dans une release, avec les notes extraites de ce CHANGELOG.
+- Le workflow accepte un déclenchement manuel « force » pour reconstruire et remplacer les fichiers de la version courante sans changer de numéro.
+- Après chaque release, `api/app_config.json` (version et liens de téléchargement), les deux README et le site sont mis à jour automatiquement à partir du `pubspec.yaml` (`scripts/sync_version_refs.py`, `scripts/update_app_config.py`).
+- Le build Linux vérifie qu’aucune bibliothèque partagée ne manque (`scripts/bundle_linux_libs.py`) et installe `libwebkit2gtk-4.1-dev` ; les avertissements du plugin `webview_plus` ne bloquent plus la compilation.
+- Les secrets (`keys.dart`, keystore Android) sont fournis au CI par GitHub Secrets ; `lib/core/constants/keys.dart` est exclu du dépôt (modèle : `keys.dart.example`).
+- Le code source est désormais versionné dans le dépôt GitHub (le `.gitignore` exclut les secrets et fichiers locaux).
+- Site et README : ajout d’un README en anglais (`README.en.md`), version et noms de fichiers dérivés du `pubspec.yaml`, et indication des prérequis Linux sur la page de téléchargement.
+- Dépendances : ajout de `google_sign_in`, `googleapis_auth`, `sqflite_common` et `synchronized` (utilisés mais non déclarés) ; suppression de `reorderables` et `extension_google_sign_in_as_googleapis_auth` (inutilisés).
 
 ## v2.0.0 (10/12/2026)
 
