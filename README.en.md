@@ -5,7 +5,7 @@
 <h1 align="center">Everary</h1>
 
 <p align="center">
-  <a href="README.md">🇫🇷 Français</a> &nbsp;|&nbsp; <b>🇬🇧 English</b>
+  <a href="README.md">🇫🇷 Français</a> &nbsp;|&nbsp; <b>🇺🇸 English</b>
 </p>
 
 <p align="center">
@@ -283,7 +283,7 @@ The app is available in **24 languages**:
 
 The language is set automatically from the device language, but can be changed at any time in **Settings**.
 
-This README is available in: [🇫🇷 Français](README.md) · [🇬🇧 English](README.en.md)
+This README is available in: [🇫🇷 Français](README.md) · [🇺🇸 English](README.en.md)
 
 ---
 
