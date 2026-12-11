@@ -74,7 +74,6 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - Les secrets (`keys.dart`, keystore Android) sont fournis au CI par GitHub Secrets ; `lib/core/constants/keys.dart` est exclu du dépôt (modèle : `keys.dart.example`).
 - Le code source est désormais versionné dans le dépôt GitHub (le `.gitignore` exclut les secrets et fichiers locaux).
 - Site et README : ajout d’un README en anglais (`README.en.md`), version et noms de fichiers dérivés du `pubspec.yaml`, et indication des prérequis Linux sur la page de téléchargement.
-- Dépendances : ajout de `google_sign_in`, `googleapis_auth`, `sqflite_common` et `synchronized` (utilisés mais non déclarés) ; suppression de `reorderables` et `extension_google_sign_in_as_googleapis_auth` (inutilisés).
 
 ## v2.0.0 (10/12/2026)
 
