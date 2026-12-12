@@ -51,7 +51,14 @@ def needed(path):
     return re.findall(r"\(NEEDED\).*\[(.+?)\]", out)
 
 
+# La excludelist AppImage suppose ces bibliothèques présentes sur l'hôte, mais libmpv/ffmpeg en ont besoin et
+# beaucoup de machines n'ont pas JACK (l'app ne démarre alors pas). On les embarque donc quand même : l'AppRun
+# ne les utilise que si le système ne les fournit pas.
+FORCE_BUNDLE = {"libjack.so.0", "libpipewire-0.3.so.0", "libasound.so.2"}
+
 def skip(name):
+    if name in FORCE_BUNDLE:
+        return False
     return name in excluded or name.startswith(SYSTEM_PREFIXES)
 
 
