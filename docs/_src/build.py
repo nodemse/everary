@@ -121,15 +121,16 @@ LANGS = {
         "dl_android": "Téléphone et tablette. Fichier .apk",
         "dl_android_more": f'Appareil ancien : <a href="{DL}/everary-{DASH}-armeabi-v7a.apk">version 32 bits</a>. Émulateur : <a href="{DL}/everary-{DASH}-x86_64.apk">x86_64</a>.',
         "dl_windows": "Windows 10 et 11. Fichier .msix",
+        "dl_windows_more": f'Installation : télécharge aussi le <a href="{DL}/everary.cer">certificat everary.cer</a> et approuve-le une fois (voir ci-dessous).',
         "dl_macos": "Fichier .dmg",
         "dl_linux": "Fichier .AppImage",
-        "dl_linux_more": "Nécessite GTK 3 et WebKitGTK 4.1 (paquet <code>libwebkit2gtk-4.1-0</code> sous Debian/Ubuntu). <code>libmpv</code> est inclus. Mise à jour automatique.",
+        "dl_linux_more": f"Nécessite GTK 3 et WebKitGTK 4.1 (paquet <code>libwebkit2gtk-4.1-0</code> sous Debian/Ubuntu). <code>libmpv</code> est inclus. Mise à jour automatique. <a href=\"{DL}/everary-{DASH}-linux.tar.gz\">Archive .tar.gz</a> (conserve le droit d'exécution).",
         "dl_all": f'Toutes les versions sont sur la page <a href="{GH}/releases">des versions publiées</a>.',
         "install": [
             ("Installer sur Android", ["Télécharge le fichier .apk sur ton téléphone ou ta tablette.", "Ouvre-le. Si Android le demande, autorise l'installation d'applications inconnues pour ton navigateur.", "Touche Installer, puis ouvre Everary."]),
-            ("Installer sur Windows", ["Télécharge le fichier .msix.", "Double-clique dessus, puis clique sur Installer.", "Ouvre Everary depuis le menu Démarrer. Les mises à jour s'installent ensuite toutes seules."]),
+            ("Installer sur Windows", ["Télécharge le fichier .msix et le certificat everary.cer.", "Une seule fois : double-clique sur everary.cer, choisis Installer le certificat, puis Ordinateur local, Placer tous les certificats dans le magasin suivant, Personnes autorisées, et Terminer (droits administrateur requis).", "Double-clique sur le fichier .msix, puis clique sur Installer.", "Ouvre Everary depuis le menu Démarrer. Les mises à jour s'installent ensuite toutes seules."]),
             ("Installer sur macOS", ["Ouvre le fichier .dmg.", "Glisse Everary dans le dossier Applications.", "Au premier lancement, si macOS bloque l'application, fais un clic droit sur Everary puis Ouvrir."]),
-            ("Installer sur Linux", ["Télécharge le fichier .AppImage et range-le dans un dossier modifiable (par exemple ~/Applications).", "Rends-le exécutable, puis lance-le une première fois :", "Everary s'ajoute tout seul au menu des applications, avec son icône. Les mises à jour s'installent ensuite toutes seules."]),
+            ("Installer sur Linux", ["Le plus simple : télécharge l'archive .tar.gz (elle conserve le droit d'exécution), extrais-la dans un dossier modifiable (par exemple ~/Applications) avec la commande ci-dessous, puis lance le fichier .AppImage.", "Si tu as téléchargé le .AppImage directement, le navigateur retire le droit d'exécution (erreur « Permission non accordée ») : clic droit, Propriétés, Permissions, Autoriser l'exécution, ou utilise la commande chmod ci-dessous.", "Everary s'ajoute tout seul au menu des applications, avec son icône. Les mises à jour s'installent ensuite toutes seules."]),
         ],
         "langs_title": "Disponible en 127 langues",
         "langs_text": "L'application suit la langue de ton appareil. Tu peux la changer à tout moment dans les paramètres.",
@@ -144,6 +145,8 @@ LANGS = {
             ("Puis-je utiliser Everary sur plusieurs appareils ?", "Oui. Exporte une sauvegarde puis importe-la sur l'autre appareil, ou utilise la synchronisation Google Drive."),
             ("Et sur iPhone ou iPad ?", "Pas encore. Everary fonctionne sur Android, Windows, macOS et Linux."),
             ("Comment mettre à jour l'application ?", "L'application te prévient quand une nouvelle version est disponible. Sur Windows et Linux (AppImage), les mises à jour s'installent toutes seules ; sur Android, installe le nouveau fichier .apk par-dessus l'ancien."),
+            ("Windows affiche « le certificat de l'éditeur n'a pas pu être vérifié ».", "Everary n'est pas signée par une autorité payante. Télécharge le fichier everary.cer de la même page, double-clique dessus, choisis Installer le certificat, Ordinateur local, Personnes autorisées (droits administrateur requis), puis relance l'installation du .msix. Cette étape n'est à faire qu'une fois."),
+            ("Sous Linux, « Permission non accordée » au lancement de l'AppImage.", "Le navigateur retire le droit d'exécution des fichiers téléchargés. Télécharge plutôt l'archive .tar.gz (elle le conserve), ou fais un clic droit sur le fichier, Propriétés, Permissions, Autoriser l'exécution, ou lance chmod +x sur le fichier."),
             ("Android refuse d'installer le fichier .apk.", "Autorise l'installation d'applications inconnues pour ton navigateur ou ton gestionnaire de fichiers, dans les paramètres d'Android, puis recommence."),
             ("Comment signaler un bug ou proposer une idée ?", "Utilise la page Suggestions dans l'application, ou ouvre un ticket sur GitHub en indiquant ton appareil, ta version d'Everary et les étapes pour reproduire le problème."),
         ],
@@ -253,15 +256,16 @@ LANGS = {
         "dl_android": "Phone and tablet. .apk file",
         "dl_android_more": f'Older device: <a href="{DL}/everary-{DASH}-armeabi-v7a.apk">32-bit version</a>. Emulator: <a href="{DL}/everary-{DASH}-x86_64.apk">x86_64</a>.',
         "dl_windows": "Windows 10 and 11. .msix file",
+        "dl_windows_more": f'To install: also download the <a href="{DL}/everary.cer">everary.cer certificate</a> and trust it once (see below).',
         "dl_macos": ".dmg file",
         "dl_linux": ".AppImage file",
-        "dl_linux_more": "Requires GTK 3 and WebKitGTK 4.1 (<code>libwebkit2gtk-4.1-0</code> package on Debian/Ubuntu). <code>libmpv</code> is bundled. Updates itself.",
+        "dl_linux_more": f"Requires GTK 3 and WebKitGTK 4.1 (<code>libwebkit2gtk-4.1-0</code> package on Debian/Ubuntu). <code>libmpv</code> is bundled. Updates itself. <a href=\"{DL}/everary-{DASH}-linux.tar.gz\">.tar.gz archive</a> (keeps the executable permission).",
         "dl_all": f'All versions are on the <a href="{GH}/releases">releases page</a>.',
         "install": [
             ("Install on Android", ["Download the .apk file to your phone or tablet.", "Open it. If Android asks, allow your browser to install unknown apps.", "Tap Install, then open Everary."]),
-            ("Install on Windows", ["Download the .msix file.", "Double-click it, then click Install.", "Open Everary from the Start menu. Updates then install by themselves."]),
+            ("Install on Windows", ["Download the .msix file and the everary.cer certificate.", "One time only: double-click everary.cer, choose Install Certificate, then Local Machine, Place all certificates in the following store, Trusted People, and Finish (administrator rights needed).", "Double-click the .msix file, then click Install.", "Open Everary from the Start menu. Updates then install by themselves."]),
             ("Install on macOS", ["Open the .dmg file.", "Drag Everary into the Applications folder.", "On first launch, if macOS blocks the app, right-click Everary and choose Open."]),
-            ("Install on Linux", ["Download the .AppImage file and keep it in a writable folder (for example ~/Applications).", "Make it executable, then run it once:", "Everary adds itself to the applications menu, with its icon. Updates then install by themselves."]),
+            ("Install on Linux", ["Easiest: download the .tar.gz archive (it keeps the executable permission), extract it in a writable folder (for example ~/Applications) with the command below, then run the .AppImage file.", "If you downloaded the .AppImage directly, the browser removes the executable permission (\"Permission denied\" error): right-click, Properties, Permissions, Allow executing, or use the chmod command below.", "Everary adds itself to the applications menu, with its icon. Updates then install by themselves."]),
         ],
         "langs_title": "Available in 127 languages",
         "langs_text": "The app follows your device language. You can change it anytime in the settings.",
@@ -276,6 +280,8 @@ LANGS = {
             ("Can I use Everary on several devices?", "Yes. Export a backup and import it on the other device, or use Google Drive sync."),
             ("What about iPhone or iPad?", "Not yet. Everary runs on Android, Windows, macOS and Linux."),
             ("How do I update the app?", "The app tells you when a new version is available. On Windows and Linux (AppImage), updates install by themselves; on Android, install the new .apk file over the old one."),
+            ("Windows says \"the publisher certificate could not be verified\".", "Everary is not signed by a paid authority. Download the everary.cer file from the same page, double-click it, choose Install Certificate, Local Machine, Trusted People (administrator rights needed), then run the .msix installation again. You only do this once."),
+            ("On Linux, \"Permission denied\" when starting the AppImage.", "The browser removes the executable permission of downloaded files. Download the .tar.gz archive instead (it keeps it), or right-click the file, Properties, Permissions, Allow executing, or run chmod +x on the file."),
             ("Android refuses to install the .apk file.", "In Android settings, allow your browser or file manager to install unknown apps, then try again."),
             ("How do I report a bug or suggest an idea?", "Use the Suggestions page in the app, or open an issue on GitHub with your device, your Everary version and the steps to reproduce the problem."),
         ],
@@ -424,14 +430,14 @@ def home_page(code, t):
         </div>"""
     cards = "\n".join([
         card("android", "Android", t["dl_android"], f"everary-{DASH}-arm64-v8a.apk", t["dl_android_more"]),
-        card("windows", "Windows", t["dl_windows"], f"everary-{DASH}.msix"),
+        card("windows", "Windows", t["dl_windows"], f"everary-{DASH}.msix", t["dl_windows_more"]),
         card("macos", "macOS", t["dl_macos"], f"everary-{DASH}.dmg"),
         card("linux", "Linux", t["dl_linux"], f"everary-{DASH}.AppImage", t["dl_linux_more"]),
     ])
     inst = []
     for i, (title, steps) in enumerate(t["install"]):
         lis = "\n".join(f"            <li>{s}</li>" for s in steps)
-        extra = f'\n          <code class="bloc-code">chmod +x everary-{DASH}.AppImage\n./everary-{DASH}.AppImage</code>' if i == 3 else ""
+        extra = f'\n          <code class="bloc-code">tar xzf everary-{DASH}-linux.tar.gz\n./everary-{DASH}.AppImage\n\nchmod +x everary-{DASH}.AppImage</code>' if i == 3 else ""
         inst.append(f"""        <div>
           <h3>{title}</h3>
           <ol>

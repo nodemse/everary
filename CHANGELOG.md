@@ -7,7 +7,6 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <summary><b>Sommaire</b></summary>
 
 - [v2.1.2 (12/12/2026)](#v212-12122026)
-- [v2.1.1 (12/12/2026)](#v211-12122026)
 - [v2.1.0 (12/12/2026)](#v210-12122026)
 - [v2.0.0 (10/12/2026)](#v200-10122026)
 - [v1.4.11 (14/02/2026)](#v1411-14022026)
@@ -63,16 +62,18 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 
 ### 🐞 Corrections & Stabilité
 
-- **Linux – AppImage** – L’AppImage ne démarrait pas sur certaines distributions (`libpulsecommon-15.99.so` introuvable) : elle embarquait une copie de PulseAudio incompatible avec celle du système. L’AppImage utilise désormais le son (PulseAudio / PipeWire) du système.
-
----
-
-## v2.1.1 (12/12/2026)
-
-### 🐞 Corrections & Stabilité
-
 - **Android – mise à jour automatique** – Après le téléchargement, l’installeur Android s’ouvre enfin : la permission `REQUEST_INSTALL_PACKAGES` manquait, ce qui bloquait silencieusement l’installation. Au premier essai, Android peut demander d’autoriser Everary à installer des applications inconnues ; il suffit d’accepter puis de relancer la mise à jour. Si l’installeur ne peut pas s’ouvrir, un message d’erreur s’affiche au lieu de ne rien faire.
-- **macOS** – Mise à jour de `webview_plus` (1.0.2), qui corrige l’erreur de compilation Swift de la version précédente.
+- **Linux – AppImage** – L’AppImage ne démarrait pas sur certaines distributions (`libpulsecommon-15.99.so` introuvable) : elle embarquait une copie de PulseAudio incompatible avec celle du système. Elle utilise désormais le son (PulseAudio / PipeWire) du système.
+- **Linux – « Permission non accordée »** – Les navigateurs retirent le droit d’exécution des fichiers téléchargés. Chaque release propose maintenant une archive `everary-X-Y-Z-linux.tar.gz` qui le conserve (`tar xzf`, puis lancer l’AppImage). Le clic droit → Propriétés → Autoriser l’exécution ou `chmod +x` fonctionnent toujours.
+- **macOS** – Mise à jour de `webview_plus` (1.0.2), qui corrige l’erreur de compilation Swift.
+
+### ✨ Nouveautés
+
+- **Windows – certificat joint à la release** – Chaque release contient `everary.cer`, le certificat public de signature du `.msix`. Il suffit de l’approuver une seule fois (double-clic → Installer le certificat → Ordinateur local → Personnes autorisées) pour supprimer l’erreur « le certificat de l’éditeur n’a pas pu être vérifié » (`0x800B010A`) ; les mises à jour automatiques passent ensuite sans avertissement.
+
+### 📚 Documentation
+
+- **README et site web** – Les instructions d’installation de Windows (approbation du certificat) et de Linux (archive `.tar.gz`, droit d’exécution) sont ajoutées en français et en anglais, avec deux nouvelles questions dans la FAQ et des liens vers `everary.cer` et l’archive Linux dans les cartes de téléchargement.
 
 ---
 
