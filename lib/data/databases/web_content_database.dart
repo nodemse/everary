@@ -439,7 +439,7 @@ class WebContentDatabase {
   factory WebContentDatabase() => _instance;
   WebContentDatabase._internal();
 
-  static const int _version = 1;
+  static const int _version = 2; // v2 : ImageAsset.Subfolder
 
   Database? _database;
   Future<Database>? _opening;
@@ -538,6 +538,16 @@ class WebContentDatabase {
       },
       onCreate: (db, version) async {
         await createSchema(db);
+      },
+      onUpgrade: (db, oldVersion, newVersion) async {
+        // v1 -> v2 : ajout de Subfolder (art, wpub...) pour reconstruire l'URL des images.
+        if (oldVersion < 2) {
+          final cols = await db.rawQuery('PRAGMA table_info(ImageAsset)');
+          final hasSubfolder = cols.any((c) => c['name'] == 'Subfolder');
+          if (!hasSubfolder) {
+            await db.execute("ALTER TABLE ImageAsset ADD COLUMN Subfolder TEXT NOT NULL DEFAULT 'art'");
+          }
+        }
       },
     );
 
