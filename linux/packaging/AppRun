@@ -3,7 +3,7 @@
 # L'AppImage n'ajoute que celles qui manquent à la machine (libmpv, ffmpeg...). Évite les conflits de
 # versions (ex. « undefined symbol » quand une lib embarquée plus ancienne masque celle du système).
 HERE="$(dirname "$(readlink -f "$0")")"
-LIBS="$HERE/usr/bin/lib"
+LIBS="$HERE/usr/bin/syslibs"          # bibliothèques de secours (lib/ = Flutter + plugins, trouvées par RUNPATH)
 
 # Noms des bibliothèques connues du système (cache ldconfig)
 SYS="$( (/sbin/ldconfig -p 2>/dev/null || ldconfig -p 2>/dev/null) | sed -n 's/^[[:space:]]*\([^ ]*\) (.*/\1/p')"
@@ -22,7 +22,7 @@ else
 fi
 # Diagnostic (CI) : liste TOUTES les bibliothèques introuvables d'un coup, sans lancer l'application
 if [ -n "$EVERARY_LIBCHECK" ]; then
-  for f in "$HERE/usr/bin/everary" "$LIBS"/*.so*; do ldd "$f" 2>/dev/null | grep 'not found'; done | sort -u
+  for f in "$HERE/usr/bin/everary" "$HERE"/usr/bin/lib/*.so* "$LIBS"/*.so*; do ldd "$f" 2>/dev/null | grep 'not found'; done | sort -u
   exit 0
 fi
 exec "$HERE/usr/bin/everary" "$@"

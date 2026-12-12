@@ -155,8 +155,8 @@ jobs:
           python3 scripts/bundle_linux_libs.py $B
           cp -r $B/* AppDir/usr/bin/
           # Fail the build if a shared library is still missing (webkit/gtk come from the host system)
-          if LD_LIBRARY_PATH=AppDir/usr/bin/lib ldd AppDir/usr/bin/everary | grep "not found"; then exit 1; fi
-          ls AppDir/usr/bin/lib | grep -i mpv
+          if LD_LIBRARY_PATH=AppDir/usr/bin/lib:AppDir/usr/bin/syslibs ldd AppDir/usr/bin/everary | grep "not found"; then exit 1; fi
+          ls AppDir/usr/bin/syslibs | grep -i mpv
           cp assets/icons/everary.png AppDir/everary.png
           printf '[Desktop Entry]\nType=Application\nName=Everary\nExec=everary\nIcon=everary\nCategories=Education;\nStartupWMClass=nodemse.app.everary\n' > AppDir/everary.desktop
           cp linux/packaging/AppRun AppDir/AppRun
@@ -182,7 +182,8 @@ jobs:
               echo '--- démarrage ---'
               timeout 25 xvfb-run -a /out/everary-$D.AppImage --appimage-extract-and-run 2>&1 | head -80
             " | tee log-$IMG.txt || true
-            if grep -E "not found|symbol lookup error|error while loading shared libraries" log-$IMG.txt; then
+            # libjvm.so : bibliothèque Java d'un plugin Android, jamais chargée sous Linux
+            if grep -v "libjvm.so" log-$IMG.txt | grep -E "not found|symbol lookup error|error while loading shared libraries"; then
               echo "::error::Erreur de bibliothèque sur $IMG"; exit 1
             fi
           done

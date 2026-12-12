@@ -15,8 +15,12 @@ import sys
 from pathlib import Path
 
 bundle = Path(sys.argv[1]).resolve()
-libdir = bundle / "lib"
+libdir = bundle / "lib"                 # bibliothèques de Flutter et de ses plugins (RUNPATH de l'exécutable)
+syslibdir = bundle / "syslibs"          # bibliothèques de SECOURS : exposées par l'AppRun seulement si le système ne les a pas.
+                                        # Séparées de lib/ : sinon le RUNPATH ($ORIGIN/lib) les ferait passer avant celles
+                                        # du système (ex. vieille harfbuzz masquant celle que libpango du système exige).
 libdir.mkdir(exist_ok=True)
+syslibdir.mkdir(exist_ok=True)
 
 # On N'utilise PLUS la « excludelist » des AppImage (libusb, libjack, libasound, libGL... y figurent alors que
 # libmpv/ffmpeg en ont besoin et que beaucoup de machines ne les ont pas). L'AppRun d'Everary ne charge une
@@ -70,19 +74,19 @@ while queue:
         if not src:
             print("  ! introuvable :", name)
             continue
-        dst = libdir / name
+        dst = syslibdir / name
         shutil.copy2(Path(src).resolve(), dst)
         copied.append(name)
         queue.append(dst)
 
-print(f"{len(copied)} bibliothèques ajoutées à {libdir}")
-print("libmpv présente :", any(n.startswith("libmpv") for n in copied) or any(p.name.startswith("libmpv") for p in libdir.iterdir()))
+print(f"{len(copied)} bibliothèques de secours ajoutées à {syslibdir}")
+print("libmpv présente :", any(n.startswith("libmpv") for n in copied) or any(p.name.startswith("libmpv") for p in syslibdir.iterdir()))
 
 # media_kit ouvre d'abord « libmpv.so » (nom sans version). Si seul libmpv.so.2 est embarqué,
 # les machines qui ont libmpv-dev chargent AUSSI la copie du système : deux libmpv dans le même
 # processus, ce qui fait planter mpv (assertion m_config_cache_from_shadow). On expose donc la
 # copie embarquée sous ce nom pour qu'une seule libmpv soit chargée.
-mpv_so = libdir / "libmpv.so"
-if (libdir / "libmpv.so.2").exists() and not mpv_so.exists():
+mpv_so = syslibdir / "libmpv.so"
+if (syslibdir / "libmpv.so.2").exists() and not mpv_so.exists():
     mpv_so.symlink_to("libmpv.so.2")
     print("lien créé : libmpv.so -> libmpv.so.2")
