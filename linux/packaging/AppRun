@@ -1,0 +1,23 @@
+#!/bin/sh
+# AppRun d'Everary : les bibliothèques du SYSTÈME passent avant celles de l'AppImage.
+# L'AppImage n'ajoute que celles qui manquent à la machine (libmpv, ffmpeg...). Évite les conflits de
+# versions (ex. « undefined symbol » quand une lib embarquée plus ancienne masque celle du système).
+HERE="$(dirname "$(readlink -f "$0")")"
+LIBS="$HERE/usr/bin/lib"
+
+# Noms des bibliothèques connues du système (cache ldconfig)
+SYS="$( (/sbin/ldconfig -p 2>/dev/null || ldconfig -p 2>/dev/null) | sed -n 's/^[[:space:]]*\([^ ]*\) (.*/\1/p')"
+
+# Dossier de liens vers les seules bibliothèques embarquées que le système n'a pas
+DIR="$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/everary-libs.XXXXXX" 2>/dev/null)"
+if [ -n "$DIR" ] && [ -n "$SYS" ]; then
+  for f in "$LIBS"/*; do
+    n="$(basename "$f")"
+    if ! printf '%s\n' "$SYS" | grep -qxF "$n"; then ln -s "$f" "$DIR/$n"; fi
+  done
+  export LD_LIBRARY_PATH="$DIR${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+else
+  # Repli (ldconfig introuvable) : comportement précédent
+  export LD_LIBRARY_PATH="$LIBS${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+fi
+exec "$HERE/usr/bin/everary" "$@"

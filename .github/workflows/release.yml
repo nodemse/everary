@@ -159,7 +159,7 @@ jobs:
           ls AppDir/usr/bin/lib | grep -i mpv
           cp assets/icons/everary.png AppDir/everary.png
           printf '[Desktop Entry]\nType=Application\nName=Everary\nExec=everary\nIcon=everary\nCategories=Education;\nStartupWMClass=nodemse.app.everary\n' > AppDir/everary.desktop
-          printf '#!/bin/sh\nHERE="$(dirname "$(readlink -f "$0")")"\nexport LD_LIBRARY_PATH="$HERE/usr/bin/lib:$LD_LIBRARY_PATH"\nexec "$HERE/usr/bin/everary" "$@"\n' > AppDir/AppRun
+          cp linux/packaging/AppRun AppDir/AppRun
           chmod +x AppDir/AppRun
           wget -q https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
           chmod +x appimagetool-x86_64.AppImage
@@ -167,6 +167,22 @@ jobs:
           chmod +x out/everary-$D.AppImage
           # GitHub retire le droit d'exécution des fichiers téléchargés : le .tar.gz le conserve
           tar czf out/everary-$D-linux.tar.gz -C out everary-$D.AppImage
+      # Test de démarrage de l'AppImage sur des distributions récentes (sans libmpv installée) : échoue
+      # seulement sur une erreur de bibliothèque (symbole manquant / bibliothèque introuvable).
+      - name: Test de démarrage (Ubuntu 24.04, Debian 12)
+        run: |
+          D=${{ needs.prepare.outputs.dash }}
+          for IMG in ubuntu:24.04 debian:12; do
+            echo "=== $IMG ==="
+            docker run --rm -v "$PWD/out:/out" $IMG bash -c "
+              export DEBIAN_FRONTEND=noninteractive
+              apt-get update -qq && apt-get install -y -qq xvfb xauth libgtk-3-0 libwebkit2gtk-4.1-0 libsecret-1-0 libayatana-appindicator3-1 libgl1-mesa-dri libfuse2 >/dev/null 2>&1
+              timeout 25 xvfb-run -a /out/everary-$D.AppImage --appimage-extract-and-run 2>&1 | head -80
+            " | tee log-$IMG.txt || true
+            if grep -E "symbol lookup error|error while loading shared libraries" log-$IMG.txt; then
+              echo "::error::Erreur de bibliothèque sur $IMG"; exit 1
+            fi
+          done
       - uses: actions/upload-artifact@v4
         with: { name: linux, path: "out/*" }
 
