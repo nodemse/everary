@@ -20,4 +20,9 @@ else
   # Repli (ldconfig introuvable) : comportement précédent
   export LD_LIBRARY_PATH="$LIBS${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 fi
+# Diagnostic (CI) : liste TOUTES les bibliothèques introuvables d'un coup, sans lancer l'application
+if [ -n "$EVERARY_LIBCHECK" ]; then
+  for f in "$HERE/usr/bin/everary" "$LIBS"/*.so*; do ldd "$f" 2>/dev/null | grep 'not found'; done | sort -u
+  exit 0
+fi
 exec "$HERE/usr/bin/everary" "$@"

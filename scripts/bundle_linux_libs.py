@@ -3,7 +3,7 @@ libsecret, jsoncpp, appindicator...) pour que l'AppImage tourne sans les install
 
 Principe : on lit les dépendances (NEEDED) du binaire et des plugins, on résout chaque
 bibliothèque via `ldconfig -p`, et on la copie dans <bundle>/lib sauf si elle fait partie de
-la « excludelist » officielle des AppImage (glibc, GPU, X11...) ou de la pile GTK / WebKit,
+la « excludelist » officielle des AppImage (glibc) ou de la pile GTK / WebKit,
 qui doit rester celle du système (les processus d'aide de WebKit ne sont pas relocalisables).
 
 Usage : python3 scripts/bundle_linux_libs.py build/linux/x64/release/bundle
@@ -12,19 +12,21 @@ import re
 import shutil
 import subprocess
 import sys
-import urllib.request
 from pathlib import Path
 
 bundle = Path(sys.argv[1]).resolve()
 libdir = bundle / "lib"
 libdir.mkdir(exist_ok=True)
 
-EXCLUDELIST = "https://raw.githubusercontent.com/AppImageCommunity/pkg2appimage/master/excludelist"
-excluded = set()
-for line in urllib.request.urlopen(EXCLUDELIST).read().decode().splitlines():
-    line = line.split("#")[0].strip()
-    if line:
-        excluded.add(line.split()[0])
+# On N'utilise PLUS la « excludelist » des AppImage (libusb, libjack, libasound, libGL... y figurent alors que
+# libmpv/ffmpeg en ont besoin et que beaucoup de machines ne les ont pas). L'AppRun d'Everary ne charge une
+# bibliothèque embarquée que si le système ne la fournit pas : embarquer « en secours » est donc sans risque.
+# Seules restent exclues la glibc / le runtime C++ (toujours présents, jamais substituables).
+excluded = {
+    "libc.so.6", "libm.so.6", "libdl.so.2", "libpthread.so.0", "librt.so.1", "libutil.so.1", "libresolv.so.2",
+    "libnsl.so.1", "libanl.so.1", "libcrypt.so.1", "libBrokenLocale.so.1", "libthread_db.so.1",
+    "ld-linux-x86-64.so.2", "ld-linux.so.2", "linux-vdso.so.1", "libstdc++.so.6", "libgcc_s.so.1",
+}
 # Pile graphique / WebKit : on garde celle du système
 SYSTEM_PREFIXES = ("libwebkit2gtk", "libjavascriptcoregtk", "libgtk-3", "libgdk-3", "libpango", "libcairo",
                    "libatk", "libgdk_pixbuf", "libsoup", "libwpe", "libmanette", "libgraphene", "libepoxy",
@@ -51,14 +53,7 @@ def needed(path):
     return re.findall(r"\(NEEDED\).*\[(.+?)\]", out)
 
 
-# La excludelist AppImage suppose ces bibliothèques présentes sur l'hôte, mais libmpv/ffmpeg en ont besoin et
-# beaucoup de machines n'ont pas JACK (l'app ne démarre alors pas). On les embarque donc quand même : l'AppRun
-# ne les utilise que si le système ne les fournit pas.
-FORCE_BUNDLE = {"libjack.so.0", "libpipewire-0.3.so.0", "libasound.so.2"}
-
 def skip(name):
-    if name in FORCE_BUNDLE:
-        return False
     return name in excluded or name.startswith(SYSTEM_PREFIXES)
 
 

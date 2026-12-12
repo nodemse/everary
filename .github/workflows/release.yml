@@ -177,9 +177,12 @@ jobs:
             docker run --rm -v "$PWD/out:/out" $IMG bash -c "
               export DEBIAN_FRONTEND=noninteractive
               apt-get update -qq && apt-get install -y -qq xvfb xauth libgtk-3-0 libwebkit2gtk-4.1-0 libsecret-1-0 libayatana-appindicator3-1 libgl1-mesa-dri libfuse2 >/dev/null 2>&1
+              echo '--- bibliothèques introuvables (liste complète) ---'
+              EVERARY_LIBCHECK=1 /out/everary-$D.AppImage --appimage-extract-and-run 2>&1
+              echo '--- démarrage ---'
               timeout 25 xvfb-run -a /out/everary-$D.AppImage --appimage-extract-and-run 2>&1 | head -80
             " | tee log-$IMG.txt || true
-            if grep -E "symbol lookup error|error while loading shared libraries" log-$IMG.txt; then
+            if grep -E "not found|symbol lookup error|error while loading shared libraries" log-$IMG.txt; then
               echo "::error::Erreur de bibliothèque sur $IMG"; exit 1
             fi
           done
