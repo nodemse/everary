@@ -30,7 +30,12 @@ SYSTEM_PREFIXES = ("libwebkit2gtk", "libjavascriptcoregtk", "libgtk-3", "libgdk-
                    "libatk", "libgdk_pixbuf", "libsoup", "libwpe", "libmanette", "libgraphene", "libepoxy",
                    # Son : libpulse charge libpulsecommon-<version> (privée, hors ldconfig) qui doit être de la même version
                    # que libpulse ; on garde donc toute la pile PulseAudio / PipeWire du système.
-                   "libpulse", "libpipewire", "libspa", "libjack")
+                   "libpulse", "libpipewire", "libspa", "libjack",
+                   # GLib et ses dérivés : la pile GTK / WebKit du système (libgudev, libmanette...) utilise
+                   # la glib du système ; en embarquer une plus ancienne (celle du CI) provoque
+                   # « undefined symbol: g_once_init_enter_pointer » sur les distributions récentes.
+                   "libglib-2.0", "libgobject-2.0", "libgio-2.0", "libgmodule-2.0", "libgthread-2.0",
+                   "libgudev", "libudev", "libsystemd")
 
 # nom de bibliothèque -> chemin, d'après ldconfig
 paths = {}

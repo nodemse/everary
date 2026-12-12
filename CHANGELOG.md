@@ -64,6 +64,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 ### 🐞 Corrections & Stabilité
 
 - **Nouveautés et articles en ligne** – Correction de l’erreur de chargement (`no such column: ia.Subfolder`) sur les installations existantes : la base `web_content.db` créée avant l’ajout de la colonne `Subfolder` (sous-dossier des images, ex. `art`) est désormais migrée automatiquement (version 2 du schéma). Les données et images déjà enregistrées sont conservées.
+- **Linux – AppImage (glib)** – L’AppImage 2.1.2 ne démarrait pas sur les distributions récentes (`undefined symbol: g_once_init_enter_pointer`) : elle embarquait une `glib` plus ancienne que celle du système, que la pile GTK / WebKit utilisait à tort. La `glib` (et `libgudev`, `libudev`, `libsystemd`) vient désormais toujours du système.
 - **Android – numéro de build** – Le numéro de build (`versionCode`) est désormais calculé à partir de la version (2.1.2 → 20102), au lieu du numéro d’exécution du CI : un APK compilé sur un autre PC ne peut plus bloquer la mise à jour (« Application non installée »). Un APK de test (clé de debug) ou d’une autre clé doit toujours être désinstallé une fois avant de passer à la version publiée.
 - **Android – builds de debug** – Les builds de debug sont signés avec la clé de release quand `android/key.properties` existe : un build de test et la version publiée s’installent l’un par-dessus l’autre sans désinstaller (donc sans perdre les données).
 
