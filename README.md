@@ -196,9 +196,13 @@ Dernière version : **2.1.0** — toutes les versions sont sur la page [**Releas
 ### Linux
 Prérequis : un environnement GTK 3 et **WebKitGTK 4.1** (paquet `libwebkit2gtk-4.1-0` sous Debian/Ubuntu, `webkit2gtk4.1` sous Fedora). `libmpv` est déjà inclus dans l'AppImage.
 
+**Le plus simple :** télécharge `everary-2-1-2-linux.tar.gz` (il conserve le droit d'exécution), extrais-le (`tar xzf everary-2-1-2-linux.tar.gz`) et lance l'AppImage.
+
+Si tu as téléchargé le `.AppImage` directement, le navigateur retire le droit d'exécution (erreur « Permission non accordée ») : clic droit → **Propriétés** → **Permissions** → *Autoriser l'exécution*, ou :
+
 ```bash
-chmod +x everary-2-1-0.AppImage
-./everary-2-1-0.AppImage
+chmod +x everary-2-1-2.AppImage
+./everary-2-1-2.AppImage
 ```
 
 Au premier lancement, Everary s'ajoute tout seul au menu des applications (icône et lanceur dans `~/.local/share`) et se met ensuite à jour automatiquement. Range l'AppImage dans un dossier modifiable (par exemple `~/Applications`, pas `/opt`) pour que la mise à jour puisse le remplacer.
