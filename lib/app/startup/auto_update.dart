@@ -340,10 +340,13 @@ class EveraryAutoUpdater {
 
     // Android : l'installeur système s'ouvre (APK).
     // macOS (repli) : le .dmg s'ouvre. Linux (hors AppImage modifiable) : lancement du fichier.
-    await OpenFile.open(
+    final result = await OpenFile.open(
       filePath,
       type: Platform.isAndroid ? 'application/vnd.android.package-archive' : null,
     );
+    if (result.type != ResultType.done) {
+      throw Exception('Ouverture du fichier de mise à jour impossible : ${result.type} ${result.message}');
+    }
   }
 
   // ── Windows : installation automatique du .msix ──────────────────────────

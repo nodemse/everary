@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.1.1 (12/12/2026)](#v211-12122026)
 - [v2.1.0 (12/12/2026)](#v210-12122026)
 - [v2.0.0 (10/12/2026)](#v200-10122026)
 - [v1.4.11 (14/02/2026)](#v1411-14022026)
@@ -54,6 +55,15 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.1.1 (12/12/2026)
+
+### 🐞 Corrections & Stabilité
+
+- **Android – mise à jour automatique** – Après le téléchargement, l’installeur Android s’ouvre enfin : la permission `REQUEST_INSTALL_PACKAGES` manquait, ce qui bloquait silencieusement l’installation. Au premier essai, Android peut demander d’autoriser Everary à installer des applications inconnues ; il suffit d’accepter puis de relancer la mise à jour. Si l’installeur ne peut pas s’ouvrir, un message d’erreur s’affiche au lieu de ne rien faire.
+- **macOS** – Mise à jour de `webview_plus` (1.0.2), qui corrige l’erreur de compilation Swift de la version précédente.
 
 ---
 
