@@ -195,6 +195,8 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: actions/download-artifact@v4
         with: { path: artifacts, merge-multiple: true }
+      - name: Certificat Windows (public) joint à la release
+        run: cp signing/everary.cer artifacts/everary.cer
       - name: Notes de release (depuis CHANGELOG.md)
         run: python3 scripts/release_notes.py "${{ needs.prepare.outputs.version }}" > notes.md
       - name: Création de la release

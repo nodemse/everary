@@ -160,10 +160,10 @@ Latest version: **2.1.0** — all versions are on the [**Releases**](https://git
 
 ### Windows
 
-1. Download the `.msix` file.
-2. Double-click the downloaded file.
-3. Click **Install** to start installing Everary.
-4. Once the installation is complete, open the app from the Start menu.
+1. Download the `.msix` file and the `everary.cer` certificate ([Releases](https://github.com/nodemse/everary/releases/latest) page).
+2. **One time only**: double-click `everary.cer` → **Install Certificate** → **Local Machine** → **Place all certificates in the following store** → **Trusted People** → **Finish** (administrator rights needed). This avoids the "publisher certificate could not be verified" error: the app is not signed by a paid authority.
+3. Double-click the `.msix` file, then **Install**.
+4. Open Everary from the Start menu. Later updates are done from within the app.
 
 ### macOS
 1. Open the `.dmg` file and drag **Everary** into the **Applications** folder.

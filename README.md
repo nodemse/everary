@@ -183,10 +183,10 @@ Dernière version : **2.1.0** — toutes les versions sont sur la page [**Releas
 
 ### Windows
 
-1. Télécharge le fichier `.msix`.
-2. Double-clique sur le fichier téléchargé.
-3. Clique sur **Installer** pour lancer l'installation d'Everary.
-4. Une fois l'installation terminée, ouvre l'application depuis le menu Démarrer.
+1. Télécharge le fichier `.msix` et le certificat `everary.cer` (page [Releases](https://github.com/nodemse/everary/releases/latest)).
+2. **Une seule fois** : double-clique sur `everary.cer` → **Installer le certificat** → **Ordinateur local** → **Placer tous les certificats dans le magasin suivant** → **Personnes autorisées** → **Terminer** (il faut être administrateur). Cela évite l'erreur « le certificat de l'éditeur n'a pas pu être vérifié » : l'application n'est pas signée par une autorité payante.
+3. Double-clique sur le fichier `.msix`, puis **Installer**.
+4. Ouvre Everary depuis le menu Démarrer. Les mises à jour suivantes se font depuis l'application.
 
 
 ### macOS
