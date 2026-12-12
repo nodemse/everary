@@ -2168,10 +2168,10 @@ packages:
     dependency: "direct main"
     description:
       name: webview_plus
-      sha256: "4728e69ba19aa5be89e130f5d13ece0961c60de8df71cc4ba120ef9aae44777a"
+      sha256: fb2a18c6b98280d99fd010c1fc7ab27818fd55796779adcfdee0e2998a8e6204
       url: "https://pub.dev"
     source: hosted
-    version: "1.0.1"
+    version: "1.0.2"
   win32:
     dependency: transitive
     description:

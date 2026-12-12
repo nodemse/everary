@@ -62,7 +62,7 @@ dependencies:
   native_dio_adapter: ^1.8.0
   dio_http2_adapter: ^2.9.0
   
-  webview_plus: ^1.0.1
+  webview_plus: ^1.0.2
   url_launcher: ^6.3.3
   html: ^0.15.8
 
