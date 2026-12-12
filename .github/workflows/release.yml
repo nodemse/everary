@@ -77,7 +77,12 @@ jobs:
           EOF
           sed -i 's/^ *//' android/key.properties
       - run: flutter pub get
-      - run: flutter build apk --release --split-per-abi --build-number=${{ github.run_number }}
+      # versionCode dérivé de la version (2.1.2 -> 20102) : toujours croissant, quel que soit le PC ou le CI
+      # qui compile (avec run_number, un APK local pouvait avoir un code supérieur et bloquer la mise à jour).
+      - name: Build APK
+        run: |
+          IFS=. read MA MI PA <<< "${{ needs.prepare.outputs.version }}"
+          flutter build apk --release --split-per-abi --build-number=$((MA*10000 + MI*100 + PA))
       - name: Renommage des APK
         run: |
           D=${{ needs.prepare.outputs.dash }}

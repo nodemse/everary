@@ -65,7 +65,12 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - **Android – mise à jour automatique** – Après le téléchargement, l’installeur Android s’ouvre enfin : la permission `REQUEST_INSTALL_PACKAGES` manquait, ce qui bloquait silencieusement l’installation. Au premier essai, Android peut demander d’autoriser Everary à installer des applications inconnues ; il suffit d’accepter puis de relancer la mise à jour. Si l’installeur ne peut pas s’ouvrir, un message d’erreur s’affiche au lieu de ne rien faire.
 - **Linux – AppImage** – L’AppImage ne démarrait pas sur certaines distributions (`libpulsecommon-15.99.so` introuvable) : elle embarquait une copie de PulseAudio incompatible avec celle du système. Elle utilise désormais le son (PulseAudio / PipeWire) du système.
 - **Linux – « Permission non accordée »** – Les navigateurs retirent le droit d’exécution des fichiers téléchargés. Chaque release propose maintenant une archive `everary-X-Y-Z-linux.tar.gz` qui le conserve (`tar xzf`, puis lancer l’AppImage). Le clic droit → Propriétés → Autoriser l’exécution ou `chmod +x` fonctionnent toujours.
+- **Android – numéro de build** – Le numéro de build (`versionCode`) est désormais calculé à partir de la version (2.1.2 → 20102), au lieu du numéro d’exécution du CI : un APK compilé sur un autre PC ne peut plus bloquer la mise à jour (« Application non installée »). Un APK de test (clé de debug) ou d’une autre clé doit toujours être désinstallé une fois avant de passer à la version publiée.
 - **macOS** – Mise à jour de `webview_plus` (1.0.2), qui corrige l’erreur de compilation Swift.
+
+### 📄 Licence
+
+- **Licence MIT** – Le code source d’Everary est publié sous licence MIT (fichier `LICENSE`).
 
 ### ✨ Nouveautés
 
