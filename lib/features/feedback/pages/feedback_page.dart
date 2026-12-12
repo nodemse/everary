@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 
 import 'package:everary/app/services/cloud/feedback_service.dart';
 import 'package:everary/app/services/config/settings_service.dart';
@@ -520,7 +521,7 @@ class _FeedBackPageState extends State<FeedBackPage> {
                       child: Container(
                         padding: const EdgeInsets.all(AppSpacing.s4),
                         decoration: BoxDecoration(
-                          color: AppColors.grey111111,
+                          color: AppColors.grey121212,
                           borderRadius: BorderRadius.circular(AppRadius.r4),
                         ),
                         child: Text(
@@ -679,7 +680,7 @@ class _FeedBackPageState extends State<FeedBackPage> {
     }
 
     return PopupMenuButton<String>(
-      icon: Icon(JwIcons.three_dots_horizontal, size: 20, color: iconColor),
+      icon: Icon(JwIcons.three_dots_horizontal, size: 20, color: jwIconColor(context, iconColor)),
       padding: EdgeInsets.zero,
       tooltip: i18n().feedback_admin_actions,
       onSelected: (action) => _onAdminAction(context, item, action, isPinned, isLocked),

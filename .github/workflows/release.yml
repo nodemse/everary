@@ -106,11 +106,16 @@ jobs:
       - run: flutter pub get
       - name: Build + MSIX
         shell: bash
+        env:
+          MSIX_PFX_B64: ${{ secrets.MSIX_PFX_B64 }}
+          MSIX_PFX_PASSWORD: ${{ secrets.MSIX_PFX_PASSWORD }}
         run: |
+          mkdir -p signing
+          echo "$MSIX_PFX_B64" | tr -d "\r\n " | base64 -d > signing/everary.pfx
           V=${{ needs.prepare.outputs.version }}
           sed -i "s/msix_version: .*/msix_version: $V.0/" pubspec.yaml
           flutter build windows --release
-          dart run msix:create --build-windows false --install-certificate false --output-path out --output-name everary-${{ needs.prepare.outputs.dash }}
+          dart run msix:create --build-windows false --install-certificate false --certificate-path signing/everary.pfx --certificate-password "$MSIX_PFX_PASSWORD" --output-path out --output-name everary-${{ needs.prepare.outputs.dash }}
       - uses: actions/upload-artifact@v4
         with: { name: windows, path: out/*.msix }
 
@@ -148,7 +153,7 @@ jobs:
           if LD_LIBRARY_PATH=AppDir/usr/bin/lib ldd AppDir/usr/bin/everary | grep "not found"; then exit 1; fi
           ls AppDir/usr/bin/lib | grep -i mpv
           cp assets/icons/everary.png AppDir/everary.png
-          printf '[Desktop Entry]\nType=Application\nName=Everary\nExec=everary\nIcon=everary\nCategories=Education;\n' > AppDir/everary.desktop
+          printf '[Desktop Entry]\nType=Application\nName=Everary\nExec=everary\nIcon=everary\nCategories=Education;\nStartupWMClass=nodemse.app.everary\n' > AppDir/everary.desktop
           printf '#!/bin/sh\nHERE="$(dirname "$(readlink -f "$0")")"\nexport LD_LIBRARY_PATH="$HERE/usr/bin/lib:$LD_LIBRARY_PATH"\nexec "$HERE/usr/bin/everary" "$@"\n' > AppDir/AppRun
           chmod +x AppDir/AppRun
           wget -q https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage

@@ -123,6 +123,102 @@ class JwOrgClient {
   static String articlePagePath(Uri url) =>
       'jworg://article?url=${Uri.encodeQueryComponent(url.toString())}';
 
+  /// Chemin interne de la page des alertes d'information (pas une vraie URL jw.org).
+  static const String alertsPagePath = 'jworg://alerts';
+
+  /// Construit une page lisible dans DocumentPage à partir des alertes de l'API
+  /// (`{title, body}` en HTML). Les liens sont adaptés comme ceux d'un article jw.org :
+  /// versets -> dialogue de versets, pages jw.org -> lecteur de l'application.
+  static WolPage alertsPage({
+    required List<dynamic> alerts,
+    required String title,
+    required String languageSymbol,
+    required bool isRtl,
+    String? emptyMessage,
+    Map<String, String> bibleHtmlApis = const {},
+  }) {
+    // Mêmes classes que l'ancienne page des alertes (styles du site : alertContainer, alertItem…)
+    final dirClass = isRtl ? 'dir-rtl' : 'dir-ltr';
+    final dir = isRtl ? 'rtl' : 'ltr';
+    final buffer = StringBuffer();
+    if (alerts.isEmpty) {
+      buffer.write('<div dir="$dir" class="alertItem"><p>${emptyMessage ?? ''}</p></div>');
+    }
+    for (final alert in alerts) {
+      final alertTitle = (alert['title'] ?? '').toString();
+      final alertBody = (alert['body'] ?? '').toString();
+      buffer.write('<div class="alertItem"><h3>$alertTitle</h3><p>$alertBody</p></div>');
+    }
+    final wrapped = '<div id="newsAlerts" dir="$dir" class="$dirClass jsAlertModule alertContainer cms-clearfix jsAlertsLoaded">'
+        '<div class="jsAlertList">$buffer</div></div>';
+
+    final content = Element.tag('div')..innerHtml = wrapped;
+
+    // Liens de versets (https://www.jw.org/bible?ranges=45015005) -> jwpub://b/NWTR/45:15:5-45:15:5
+    final apiKey = ['nwtsty', 'nwt', ...bibleHtmlApis.keys].where(bibleHtmlApis.containsKey).firstOrNull;
+    final rangesPattern = RegExp(r'[?&]ranges=(\d{7,8})(?:-(\d{7,8}))?');
+    for (final anchor in content.querySelectorAll('a[href]')) {
+      final match = rangesPattern.firstMatch(anchor.attributes['href'] ?? '');
+      if (match == null) continue;
+      String coords(String code) {
+        final value = int.parse(code);
+        return '${value ~/ 1000000}:${(value % 1000000) ~/ 1000}:${value % 1000}';
+      }
+
+      final start = match.group(1)!;
+      final end = match.group(2) ?? start;
+      if (apiKey != null) {
+        // Verset lu en ligne via l'API biblique de jw.org (aucune Bible téléchargée requise)
+        anchor.attributes['href'] = '$jwOrgVerseLinkPrefix/$apiKey/$start${end == start ? '' : '-$end'}';
+      } else {
+        anchor.attributes['href'] = 'jwpub://b/NWTR/${coords(start)}-${coords(end)}';
+      }
+      anchor.classes.add('b');
+      anchor.attributes.remove('target');
+    }
+
+    // Autres liens jw.org -> jwpub://p/jworg?url=... (ouverts dans l'application)
+    _prepareResourcesAndLinks(content, const {});
+
+    for (final anchor in content.querySelectorAll('a[target]')) {
+      anchor.attributes.remove('target');
+    }
+
+    final className = 'document html5 jwac layout-landing ml-$languageSymbol $dirClass';
+    final innerHtml = content.innerHtml;
+    return WolPage(
+      path: alertsPagePath,
+      title: title,
+      html: '<article id="article" class="$className">$innerHtml</article>',
+      innerHtml: innerHtml,
+      className: className,
+      bibleHtmlApis: bibleHtmlApis,
+    );
+  }
+
+  /// Endpoints de l'API biblique (`#pageConfig`) lus sur une page jw.org (vide en cas d'échec).
+  Future<Map<String, String>> loadBibleHtmlApis(Uri url) async {
+    try {
+      final response = await JwApi.httpGet(url.toString(), responseType: ResponseType.plain);
+      final document = parse(response.data?.toString() ?? '');
+      final pageConfig = document.querySelector('#pageConfig');
+      final apis = <String, String>{};
+      if (pageConfig != null) {
+        const prefix = 'data-bible_html_api_';
+        for (final rawName in pageConfig.attributes.keys) {
+          final name = rawName.toString();
+          final value = pageConfig.attributes[rawName]?.toString().trim() ?? '';
+          if (name.startsWith(prefix) && value.isNotEmpty) {
+            apis[name.substring(prefix.length).toLowerCase()] = value;
+          }
+        }
+      }
+      return apis;
+    } catch (_) {
+      return const {};
+    }
+  }
+
   static Uri? parseArticlePagePath(String path) {
     final link = Uri.tryParse(path);
     if (link == null || link.scheme != 'jworg' || link.host != 'article') {

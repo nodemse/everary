@@ -16,6 +16,7 @@ Future<T?> _showLanguagesDialog<T>(BuildContext context, Widget content) {
     context: context,
     titleText: i18n().action_languages,
     maxWidth: kMaxDialogWidth,
+    useHorizontalPadding: true,
     content: content,
     buttons: [
       AppDialogButton(label: i18n().action_done_uppercase),

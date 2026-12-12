@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white" alt="Dart">
   <img src="https://img.shields.io/badge/Platforms-Android%20%7C%20Windows%20%7C%20macOS%20%7C%20Linux-3DDC84" alt="Platforms">
   <img src="https://img.shields.io/github/v/release/nodemse/everary?label=version" alt="Latest version">
-  <img src="https://img.shields.io/badge/Languages-24-blue" alt="24 languages">
+  <img src="https://img.shields.io/badge/Languages-127-blue" alt="127 languages">
   <img src="https://img.shields.io/badge/Theme-light%20%2F%20dark-444" alt="Light / dark theme">
 </p>
 
@@ -117,7 +117,7 @@ A unified search with dedicated tabs: All, Bible, Publications, Verses, Videos, 
 - Contact import from the device.
 
 ### ⚙️ Miscellaneous
-- Interface in **24 languages**.
+- Interface in **127 languages**.
 - Deep links (jw.org links open directly in the app), notifications for the daily text, Bible reading and the ministry report.
 - Built-in **feedback / suggestions** page.
 - Release notes and a **debug** page for testers.
@@ -176,6 +176,8 @@ Requirements: a GTK 3 environment and **WebKitGTK 4.1** (`libwebkit2gtk-4.1-0` o
 chmod +x everary-2-0-0.AppImage
 ./everary-2-0-0.AppImage
 ```
+
+On first launch, Everary adds itself to the applications menu (icon and launcher in `~/.local/share`) and then updates itself automatically. Keep the AppImage in a writable folder (for example `~/Applications`, not `/opt`) so the update can replace it.
 
 ---
 
@@ -256,32 +258,135 @@ Conventions: colors in `AppColors`, spacing and radii in `AppSpacing` / `AppRadi
 
 ## 🌍 Languages
 
-The app is available in **24 languages**:
+The app is available in **127 languages**:
 
 - Afrikaans
+- Albanian
 - Amharic
 - Arabic
+- Armenian
 - Assamese
 - Aymara
 - Azerbaijani
-- German
+- Bambara
+- Basque
+- Bengali
+- Bislama
+- Bulgarian
+- Burmese
+- Cantonese
+- Catalan
+- Chichewa
+- Chinese (Simplified)
+- Chinese (Traditional, Hong Kong)
+- Chinese (Traditional, Taiwan)
+- Croatian
+- Czech
+- Danish
+- Dutch
 - English
-- Spanish
-- Persian (Farsi)
+- Estonian
+- Ewe
+- Fijian
+- Finnish
 - French
 - Galician
+- Ganda
+- Georgian
+- German
+- Greek
+- Guarani
+- Gujarati
+- Haitian Creole
+- Hausa
+- Hebrew
+- Herero
+- Hindi
+- Hiri Motu
 - Hungarian
+- Icelandic
+- Igbo
+- Indonesian
+- Inuktitut
+- Irish
 - Italian
 - Japanese
+- Javanese
+- Kannada
+- Kazakh
+- Khmer
+- Kikuyu
+- Kinyarwanda
+- Kirundi
+- Kongo
 - Korean
+- Kuanyama
+- Kyrgyz
+- Lao
+- Latvian
+- Lingala
+- Lithuanian
+- Luba-Katanga
+- Luxembourgish
+- Macedonian
+- Malagasy
+- Malay
+- Malayalam
+- Maltese
+- Maori
+- Marathi
+- Mongolian
 - Nepali
-- Dutch
+- North Ndebele
+- Norwegian (Bokmål)
+- Odia
+- Oromo
+- Persian
+- Polish
 - Portuguese
+- Punjabi
+- Quechua
+- Romanian
 - Russian
+- Samoan
+- Sango
+- Scottish Gaelic
+- Serbian
+- Shona
+- Sinhala
+- Slovak
+- Slovenian
+- Somali
+- South Ndebele
+- Southern Sotho
+- Spanish
+- Swahili
+- Swati
+- Swedish
+- Tagalog
+- Tahitian
+- Tajik
+- Tamil
+- Tatar
+- Telugu
+- Thai
+- Tigrinya
+- Tongan
+- Tsonga
+- Tswana
 - Turkish
-- Simplified Chinese
-- Traditional Chinese (Hong Kong)
-- Traditional Chinese (Taiwan)
+- Turkmen
+- Twi
+- Ukrainian
+- Urdu
+- Uyghur
+- Uzbek
+- Venda
+- Vietnamese
+- Welsh
+- Xhosa
+- Yoruba
+- Zulu
 
 The language is set automatically from the device language, but can be changed at any time in **Settings**.
 

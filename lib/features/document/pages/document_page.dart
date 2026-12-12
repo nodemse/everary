@@ -1,3 +1,4 @@
+import 'package:everary/shared/services/bars_scroll.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -111,10 +112,15 @@ class DocumentPage extends StatefulWidget {
   /// Titre initial à afficher (ex. titre de l'extrait) en attendant le chargement de la page.
   final String? initialTitle;
 
+  /// Alertes d'information : mêmes pages que les articles, mais le menu se limite à
+  /// langue, historique et taille du texte.
+  final bool isAlert;
+
   const DocumentPage({
     super.key,
     required this.publication,
     required this.mepsDocumentId,
+    this.isAlert = false,
     this.startBlockIdentifierId,
     this.endBlockIdentifierId,
     this.textTag,
@@ -219,6 +225,7 @@ class DocumentPageState extends State<DocumentPage>
 
     // Rotation / changement d'insets : la sidebar et les dialogues JS doivent suivre l'app bar et la bottom nav bar
     WidgetsBinding.instance.addObserver(this);
+    WebViewSettingsService().keepSystemBars.addListener(_pushSystemInsets);
 
     // Lecture en ligne : la liste des documents est remplacée quand le reste de la publication arrive
     final dm = widget.publication.documentsManager;
@@ -272,6 +279,7 @@ class DocumentPageState extends State<DocumentPage>
     }
     _onlineDm?.onlineListVersion.removeListener(_onOnlineListChanged);
     _noLyricsNotifier.dispose();
+    WebViewSettingsService().keepSystemBars.removeListener(_pushSystemInsets);
     WidgetsBinding.instance.removeObserver(this);
     _notesDebounce?.cancel();
     _insetsTimer?.cancel();
@@ -303,10 +311,11 @@ class DocumentPageState extends State<DocumentPage>
     if (!mounted || !_controllerReady) return;
     // Valeurs COURANTES lues sur la vue (et non figées à l'init) : en paysage, la barre d'état / les encoches changent
     final Map<String, dynamic> insets = {
+      'keepSystemBars': WebViewSettingsService().keepSystemBars.value,
       'topPadding': AppDimensions.getTopPadding(),
       'bottomPadding': AppDimensions.getBottomPadding(),
       'appBarHeight': kToolbarHeight,
-      'bottomNavBarHeight': kBottomNavigationBarHeight - 1,
+      'bottomNavBarHeight': AppDimensions.bottomNavBarHeight() > 0 ? kBottomNavigationBarHeight - 1 : 0,
       'audioPlayerHeight': kAudioWidgetHeight,
       'noteWidgetHeight': kNoteHeight,
     };
@@ -2155,10 +2164,8 @@ class DocumentPageState extends State<DocumentPage>
             } else {
               controlsKey.currentState?.toggleControls(true);
 
-              if (await hasInternetConnection(context: context)) {
-                // ouvrir le lien dans le navigateur externe
-                await launchUrl(uri, mode: LaunchMode.externalApplication);
-              }
+              // Autre lien jw.org : ouvert dans l'application
+              await showPageArticle('', url);
             }
 
             // Annule la navigation pour gérer le lien manuellement
@@ -2168,8 +2175,10 @@ class DocumentPageState extends State<DocumentPage>
           else if (url.startsWith('https://')) {
             controlsKey.currentState?.toggleControls(true);
 
-            // Permet la navigation pour tous les autres liens
-            if (await hasInternetConnection(context: context)) {
+            if (uri.host.endsWith('jw.org')) {
+              // Pages jw.org : ouvertes dans l'application
+              await showPageArticle('', url);
+            } else if (await hasInternetConnection(context: context)) {
               await launchUrl(uri, mode: LaunchMode.externalApplication);
             }
             return false;
@@ -2249,6 +2258,10 @@ class DocumentPageState extends State<DocumentPage>
           final double bottomPadding = AppDimensions.getBottomPadding();
           final map = {
             'isDark': webViewData.theme == 'cc-theme--dark',
+            'newDesign': EverarySettings().isNewDesign,
+            'progressiveBars': true,
+            'keepSystemBars': WebViewSettingsService().keepSystemBars.value,
+            'firstDialogDocked': EverarySettings().firstDialogDocked,
             'fontSize': webViewData.fontSize,
             'isRtl': publication.mepsLanguage.isRtl,
             'lightPrimaryColor': toHex(EverarySettings().lightPrimaryColor),
@@ -2268,7 +2281,7 @@ class DocumentPageState extends State<DocumentPage>
             'topPadding': topPadding,
             'bottomPadding': bottomPadding,
             'appBarHeight': kToolbarHeight,
-            'bottomNavBarHeight': kBottomNavigationBarHeight - 1,
+            'bottomNavBarHeight': AppDimensions.bottomNavBarHeight() > 0 ? kBottomNavigationBarHeight - 1 : 0,
             'audioPlayerHeight': kAudioWidgetHeight,
             'noteWidgetHeight': kNoteHeight,
 
@@ -2355,6 +2368,7 @@ class DocumentPageState extends State<DocumentPage>
             wordsSelected: widget.wordsSelected,
             followAudio: widget.followAudio,
             initialTitle: widget.initialTitle,
+            isAlert: widget.isAlert,
             firstVerseNumber: widget.firstVerseNumber,
             lastVerseNumber: widget.lastVerseNumber,
           ),
@@ -2469,6 +2483,19 @@ class DocumentPageState extends State<DocumentPage>
       handlerName: 'changePageAt',
       callback: (args) async {
         await changePageAt(args[0] as int);
+      },
+    );
+
+    // Position des barres pendant le scroll (voir BarsScroll) : 1 = visibles, 0 = masquées
+    controller.addJavaScriptHandler(
+      handlerName: 'onBarsProgress',
+      callback: (args) {
+        BarsScroll.instance.onJsProgress(
+          (args[0] as num).toDouble(),
+          args[1] == true,
+          onShow: () => controlsKey.currentState?.toggleOnScroll(true),
+          onHidden: () => controlsKey.currentState?.toggleOnScroll(false),
+        );
       },
     );
 
@@ -3045,7 +3072,11 @@ class DocumentPageState extends State<DocumentPage>
         }
 
         // Publication lue en ligne : versets récupérés sur WOL ou JW.ORG
-        if (widget.publication.documentsManager!.online) {
+        // (sauf alertes : leurs liens jwpub://b/NWTR/… se lisent dans les Bibles téléchargées)
+        final useLocalBibles = widget.isAlert &&
+            payload['clicked'].toString().startsWith('jwpub://b/NWTR/') &&
+            PublicationRepository().getOrderBibles().isNotEmpty;
+        if (widget.publication.documentsManager!.online && !useLocalBibles) {
           return await _fetchOnlineVerses(payload);
         }
 

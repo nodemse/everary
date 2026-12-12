@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/features/home/widgets/home_section_title.dart';
+
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/ui/theme_extensions.dart';
@@ -50,9 +52,9 @@ class FrequentlyUsedSection extends StatelessWidget {
               )
             else
               SizedBox(
-                height: itemHeight + 40,
+                height: AppDimensions.rowHeight(40),
                 child: DesktopScrollArrows(
-                  arrowAreaHeight: itemHeight, // flèches centrées sur l'image
+                  arrowAreaHeight: AppDimensions.itemImageHeight(), // flèches centrées sur l'image
                   builder: (context, controller) => ListView.separated(
                     controller: controller,
                     padding: EdgeInsets.symmetric(horizontal: contentPadding),
@@ -82,17 +84,7 @@ class FrequentlyUsedSection extends StatelessWidget {
       onTap: () => showPage(const FrequentlyUsedPage()),
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: contentPadding),
-        child: Row(
-          children: [
-            Text(i18n().navigation_frequently_used, style: context.appStyles.labelTitle),
-            const SizedBox(width: kSpacingTitle),
-            Icon(
-              JwIcons.chevron_right,
-              color: Theme.of(context).secondaryHeaderColor,
-              size: 24,
-            ),
-          ],
-        ),
+        child: HomeSectionTitleRow(text: i18n().navigation_frequently_used),
       ),
     );
   }

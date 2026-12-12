@@ -95,6 +95,7 @@ Future<void> fetchVerseOfTheDay(Publication pub) async {
     // 3) Texte = mis dans le second ValueNotifier + cache pour le prochain lancement
     AppDataService().dailyTextHtml.value = paragraphText;
     saveDailyTextCache(paragraphText);
+
   }
 }
 

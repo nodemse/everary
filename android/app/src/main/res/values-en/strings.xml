@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Everary</string>
+
+    <string name="widget_publication_label">Publication</string>
+    <string name="widget_daily_text_label">Daily text</string>
+    <string name="widget_meeting_label">Meetings</string>
+    <string name="widget_visits_label">Visits</string>
+    <string name="widget_studies_label">Bible studies</string>
+    <string name="widget_visits_desc">People to revisit</string>
+    <string name="widget_studies_desc">Your current Bible studies</string>
+    <string name="widget_ministry_label">Ministry</string>
+    <string name="widget_memorial_label">Memorial</string>
+    <string name="widget_yeartext_label">Yeartext</string>
+    <string name="widget_quick_open_label">Quick access</string>
+
+    <string name="widget_publication_desc">Display a publication on your home screen</string>
+    <string name="widget_daily_text_desc">Today\'s daily text</string>
+    <string name="widget_meeting_desc">Next meeting and countdown</string>
+    <string name="widget_ministry_desc">Your ministry hours this month</string>
+    <string name="widget_memorial_desc">Countdown to the Memorial</string>
+    <string name="widget_yeartext_desc">The current year\'s text</string>
+    <string name="widget_quick_open_desc">Quick access to main features</string>
+
+    <string name="w_loading">Loading…</string>
+    <string name="w_head_meeting">Next meeting</string>
+    <string name="w_head_reading">Bible reading</string>
+    <string name="w_head_ministry">Ministry</string>
+    <string name="w_head_memorial">Memorial</string>
+    <string name="w_head_yeartext">Yeartext</string>
+    <string name="w_sample_text">“Trust in Jehovah with all your heart, and do not rely on your own understanding.”</string>
+    <string name="w_sample_ref">Proverbs 3:5</string>
+    <string name="w_sample_date">Tuesday, July 7</string>
+    <string name="w_sample_meeting">Midweek meeting</string>
+    <string name="w_sample_datetime">Thursday 7:30 PM</string>
+    <string name="w_sample_countdown">In 3 day(s)</string>
+    <string name="w_sample_reading">Psalms 1–5</string>
+    <string name="w_sample_week">July 7–13</string>
+    <string name="w_hours">hours</string>
+    <string name="w_studies">studies</string>
+    <string name="w_bible">Bible</string>
+    <string name="w_meetings">Worship</string>
+    <string name="w_media">Library</string>
+    <string name="w_search">Search</string>
+</resources>

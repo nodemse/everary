@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/utils/user_activity.dart';
 import 'package:everary/features/daily_text/widgets/daily_text_widget.dart';
@@ -29,6 +30,13 @@ class HomeContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final double contentPadding = AppDimensions.getContentPadding();
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    // Nouveau design : une fine séparation entre chaque section (comme sur le site).
+    final bool jw = EverarySettings().isNewDesign;
+    Widget gap(double h) => SliverToBoxAdapter(
+          child: jw
+              ? Divider(height: h < 40 ? 40 : h, thickness: 1, color: isDark ? const Color(0xFF3C3C3C) : const Color(0xFFD8D8D8))
+              : SizedBox(height: h),
+        );
 
     // Chaque section gère elle-même son skeleton (chargement + debugForceSkeletons).
     return NotificationListener<ScrollUpdateNotification>(
@@ -51,15 +59,15 @@ class HomeContent extends StatelessWidget {
             ),
           ),
           _section(const ArticlesWidget()),
-          const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.s30)),
+          gap(AppSpacing.s30),
           _section(const FavoritesSection()),
           _section(FrequentlyUsedSection(sizeDivider: sizeDivider)),
-          SliverToBoxAdapter(child: SizedBox(height: sizeDivider)),
+          gap(sizeDivider),
           _section(const TeachingToolboxSection()),
-          SliverToBoxAdapter(child: SizedBox(height: sizeDivider)),
+          gap(sizeDivider),
           _section(const WhatsNewSection()),
           const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.s4)),
-          SliverToBoxAdapter(child: SizedBox(height: sizeDivider)),
+          gap(sizeDivider),
           _section(const OnlineSection()),
           SliverToBoxAdapter(child: SizedBox(height: contentPadding)),
         ],

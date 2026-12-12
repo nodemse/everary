@@ -496,9 +496,9 @@ class _PlaylistTrimPageState extends State<PlaylistTrimPage> {
                   ),
                   // Zones exclues (assombries)
                   Positioned(left: 0, top: 0, bottom: 0, width: startX + _handleWidth,
-                      child: Container(color: AppColors.grey111111)),
+                      child: Container(color: AppColors.grey121212)),
                   Positioned(left: endX, top: 0, bottom: 0, right: 0,
-                      child: Container(color: AppColors.grey111111)),
+                      child: Container(color: AppColors.grey121212)),
                   // Partie sélectionnée : couleur principale plus foncée
                   Positioned(
                     left: startX + _handleWidth, width: endX - startX - _handleWidth, top: 0, bottom: 0,

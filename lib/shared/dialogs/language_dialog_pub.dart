@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:sqflite/sqflite.dart';
 
 import 'package:everary/core/ui/app_colors.dart';
@@ -436,7 +437,7 @@ class _LanguagesPubDialogContentState extends State<LanguagesPubDialogContent>
             bottom: 0,
             child: PopupMenuButton(
               useRootNavigator: true,
-              icon: const Icon(JwIcons.three_dots_horizontal, color: AppColors.greyC0C0C0),
+              icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, AppColors.greyC0C0C0)),
               itemBuilder: (context) => [
                 AppPopupMenuItem(
                   onTap: () async {

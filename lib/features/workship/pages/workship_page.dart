@@ -1,10 +1,12 @@
 import 'package:collection/collection.dart';
 import 'package:everary/shared/dialogs/share_dialog.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:everary/data/services/meetings_pubs_service.dart';
 import 'package:everary/shared/widgets/document_tile.dart';
 
+import 'package:everary/app/services/config/app_config_service.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/app/shell/app_page.dart';
 import 'package:everary/app/shell/main_app_bar.dart';
@@ -28,11 +30,12 @@ import 'package:everary/features/publication/pages/publication_menu_page.dart';
 import 'package:everary/features/workship/pages/attendants_page.dart';
 import 'package:everary/features/workship/pages/brothers_and_sisters_page.dart';
 import 'package:everary/features/workship/pages/congregations_page.dart';
+import 'package:everary/features/widgets/services/home_widget_service.dart';
+import 'package:everary/features/widgets/services/home_widget_sync.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/dialogs/app_dialogs.dart';
 import 'package:everary/shared/dialogs/language_dialogs.dart';
-import 'package:everary/shared/dialogs/qr_code_dialog.dart';
 import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
 import 'package:everary/shared/widgets/skeleton_widgets.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
@@ -63,6 +66,9 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
     _tabController = TabController(length: 2, vsync: this);
     debugForceSkeletons.addListener(_onDebugSkeletons);
 
+    // Changer de congrégation change la prochaine réunion affichée par le widget
+    _congregationValue.addListener(_syncMeetingWidget);
+
     fetchFirstCongregation();
 
     // On charche les réunions pour les afficher
@@ -82,8 +88,11 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
     if (mounted) setState(() {});
   }
 
+  void _syncMeetingWidget() => HomeWidgetSync().syncMeeting();
+
   @override
   void dispose() {
+    _congregationValue.removeListener(_syncMeetingWidget);
     debugForceSkeletons.removeListener(_onDebugSkeletons);
     _tabController.dispose();
     super.dispose();
@@ -163,6 +172,22 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
     final firstDayOfYear = DateTime(date.year, 1, 1);
     final daysPassed = date.difference(firstDayOfYear).inDays;
     return (daysPassed / 7).ceil();
+  }
+
+  /// Vrai si [date] tombe le jour du Mémorial (date fournie par l'API).
+  bool _isMemorialDay(DateTime date) {
+    final DateTime? memorial = AppConfigService().memorialDate(date.year);
+    return memorial != null && memorial.year == date.year && memorial.month == date.month && memorial.day == date.day;
+  }
+
+  /// Date du Mémorial si elle tombe dans la semaine (lundi → dimanche) de [date], sinon null.
+  DateTime? _memorialInWeek(DateTime date) {
+    final DateTime monday = DateTime(date.year, date.month, date.day).subtract(Duration(days: date.weekday - 1));
+    for (int i = 0; i < 7; i++) {
+      final DateTime day = DateTime(monday.year, monday.month, monday.day + i);
+      if (_isMemorialDay(day)) return day;
+    }
+    return null;
   }
 
   String formatWeekRange(DateTime date) {
@@ -408,6 +433,18 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
               showShareDialog(context, title: formatWeekRange(_dateOfMeetingValue.value), link: uri);
             },
           ),
+          // Widget écran d'accueil : prochaine réunion (mobile uniquement)
+          if (HomeWidgetService().isSupported)
+            IconTextButton(
+              text: i18n().widget_add_to_home,
+              icon: const Icon(JwIcons.article),
+              onPressed: (anchorContext) async {
+                final ok = await HomeWidgetSync().pin(HomeWidgetType.meeting);
+                if (!ok && context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(i18n().widget_pin_failed)));
+                }
+              },
+            ),
           IconTextButton(
             text: i18n().action_congregations,
             icon: const Icon(JwIcons.kingdom_hall),
@@ -439,7 +476,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
           // 3. Le TabBar est injecté ici pour qu'il scrolle avec le contenu
           SliverToBoxAdapter(
             child: Container(
-              color: isDark ? AppColors.grey111111 : AppColors.white,
+              color: isDark ? AppColors.grey121212 : AppColors.white,
               child: tabBarWidget,
             ),
           ),
@@ -465,6 +502,17 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
 
   /// --- ONGLET 1 : RÉUNIONS ---
   Widget _buildMeetingsTab(BuildContext context, bool isDark, double menuItemHeight) {
+    return ValueListenableBuilder<DateTime>(
+      valueListenable: _dateOfMeetingValue,
+      builder: (context, weekDate, _) => _buildMeetingsTabContent(context, isDark, menuItemHeight, weekDate),
+    );
+  }
+
+  Widget _buildMeetingsTabContent(BuildContext context, bool isDark, double menuItemHeight, DateTime weekDate) {
+    final DateTime? memorialDay = _memorialInWeek(weekDate);
+    final bool hasMemorialMidweek = memorialDay != null && memorialDay.weekday <= DateTime.friday;
+    final bool hasMemorialWeekend = memorialDay != null && memorialDay.weekday >= DateTime.saturday;
+
     return Column(
       children: [
         ValueListenableBuilder(
@@ -480,7 +528,10 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
                 final nextNextMeeting = congregation.nextNextMeeting(dateValue);
                 final date1 = nextMeeting["date"] as DateTime;
                 final type = nextMeeting["type"] as String;
-                final icon = (type == "midweek") ? JwIcons.sheep__fill : JwIcons.watchtower__fill;
+                // Semaine du Mémorial : logo pain et vin toute la semaine à la place du logo de réunion
+                final icon = _memorialInWeek(dateValue) != null
+                    ? JwIcons.wine_bread
+                    : (type == "midweek") ? JwIcons.sheep__fill : JwIcons.watchtower__fill;
                 final locale = getSafeLocale();
 
                 final dateStr1 = DateFormat("EEEE d MMMM", locale).format(date1);
@@ -597,20 +648,30 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
           ],
         ),
         const SizedBox(height: AppSpacing.s15),
-        _buildMeetingCard(
-          context: context,
-          title: i18n().navigation_workship_life_and_ministry,
-          icon: JwIcons.sheep,
-          child: _isMidweekMeetingContentIsDownload(context, _dateOfMeetingValue.value, menuItemHeight),
-        ),
-        const SizedBox(height: 25),
-        _buildMeetingCard(
-          context: context,
-          title: i18n().navigation_workship_watchtower_study,
-          icon: JwIcons.watchtower,
-          child: _isWeekendMeetingContentIsDownload(context, _dateOfMeetingValue.value, menuItemHeight),
-        ),
-        const SizedBox(height: 25),
+        if (memorialDay != null) ...[
+          _buildMemorialBanner(context, isDark, memorialDay, menuItemHeight),
+          const SizedBox(height: 25),
+        ],
+        // Semaine du Mémorial : pas de réunion le jour où il tombe
+        // (jour de semaine → pas de réunion de semaine ; week-end → pas de réunion du weekend)
+        if (!hasMemorialMidweek) ...[
+          _buildMeetingCard(
+            context: context,
+            title: i18n().navigation_workship_life_and_ministry,
+            icon: JwIcons.sheep,
+            child: _isMidweekMeetingContentIsDownload(context, _dateOfMeetingValue.value, menuItemHeight),
+          ),
+          const SizedBox(height: 25),
+        ],
+        if (!hasMemorialWeekend) ...[
+          _buildMeetingCard(
+            context: context,
+            title: i18n().navigation_workship_watchtower_study,
+            icon: JwIcons.watchtower,
+            child: _isWeekendMeetingContentIsDownload(context, _dateOfMeetingValue.value, menuItemHeight),
+          ),
+          const SizedBox(height: 25),
+        ],
         Divider(height: 1, thickness: 1, color: isDark ? AppColors.grey5B5B5B : AppColors.greyC0C0C0),
         const SizedBox(height: 25),
         _buildExpandableCard(
@@ -621,6 +682,44 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
           isExpanded: _isOtherPublicationsToggle,
           onToggle: () => setState(() => _isOtherPublicationsToggle = !_isOtherPublicationsToggle),
           isExpandable: true
+        ),
+      ],
+    );
+  }
+
+  /// Tuile « Mémorial » affichée toute la semaine où il tombe : même style que les tuiles de réunion
+  /// (vignette carrée arrondie avec le logo pain et vin au centre, date en petit, titre en bleu).
+  Widget _buildMemorialBanner(BuildContext context, bool isDark, DateTime memorialDay, double menuItemHeight) {
+    final Color titleColor = isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight;
+    final Color subtitleColor = isDark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B;
+    final String dateStr = DateFormat("EEEE d MMMM", getSafeLocale()).format(memorialDay);
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          width: menuItemHeight,
+          height: menuItemHeight,
+          margin: const EdgeInsetsDirectional.only(end: 10),
+          decoration: BoxDecoration(
+            color: isDark ? AppColors.grey4F4F4F : AppColors.grey8E8E8E,
+            borderRadius: BorderRadius.circular(kRoundedBorderRadius),
+          ),
+          child: const Center(child: Icon(JwIcons.wine_bread, color: AppColors.white, size: 30)),
+        ),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsetsDirectional.only(top: 1.0, end: 30),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(dateStr.toUpperCase(),
+                    style: TextStyle(fontSize: 12, color: subtitleColor, height: 1.1), maxLines: 1, overflow: TextOverflow.ellipsis),
+                const SizedBox(height: AppSpacing.s2),
+                Text(i18n().label_memorial, style: TextStyle(fontSize: 14.5, color: titleColor, height: 1.1), maxLines: 2),
+              ],
+            ),
+          ),
         ),
       ],
     );
@@ -918,7 +1017,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
                                 child: PopupMenuButton(
                                   padding: EdgeInsets.zero,
                                   useRootNavigator: true,
-                                  icon: Icon(JwIcons.three_dots_horizontal, color: isDark ? AppColors.grey8E8E8E : AppColors.grey757575),
+                                  icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, isDark ? AppColors.grey8E8E8E : AppColors.grey757575)),
                                   itemBuilder: (context) {
                                     final color = isDark ? AppColors.white : AppColors.black;
                                     return [

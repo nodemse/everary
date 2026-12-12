@@ -66,5 +66,171 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+
+	<!-- ═══ Types de fichiers pris en charge ═══ -->
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<!-- .jwpub -->
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>JW Publication</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>app.everary.jwpub</string>
+				<string>public.zip-archive</string>
+				<string>public.data</string>
+			</array>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>jwpub</string>
+			</array>
+		</dict>
+		<!-- .jwlibrary -->
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>JW Library Backup</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>app.everary.jwlibrary</string>
+				<string>public.zip-archive</string>
+				<string>public.data</string>
+			</array>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>jwlibrary</string>
+			</array>
+		</dict>
+		<!-- .jwlplaylist -->
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>JW Library Playlist</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>app.everary.jwlplaylist</string>
+				<string>public.zip-archive</string>
+				<string>public.data</string>
+			</array>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>jwlplaylist</string>
+			</array>
+		</dict>
+		<!-- .everary -->
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Everary Backup</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>app.everary.backup</string>
+				<string>public.zip-archive</string>
+				<string>public.data</string>
+			</array>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>everary</string>
+			</array>
+		</dict>
+	</array>
+
+	<!-- ═══ Déclaration des UTI exportés ═══ -->
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>app.everary.jwpub</string>
+			<key>UTTypeDescription</key>
+			<string>JW Publication</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+				<string>public.zip-archive</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>jwpub</string>
+				</array>
+				<key>public.mime-type</key>
+				<string>application/vnd.jw.publication</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>app.everary.jwlibrary</string>
+			<key>UTTypeDescription</key>
+			<string>JW Library Backup</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+				<string>public.zip-archive</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>jwlibrary</string>
+				</array>
+				<key>public.mime-type</key>
+				<string>application/vnd.jw.library</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>app.everary.jwlplaylist</string>
+			<key>UTTypeDescription</key>
+			<string>JW Library Playlist</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+				<string>public.zip-archive</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>jwlplaylist</string>
+				</array>
+				<key>public.mime-type</key>
+				<string>application/vnd.jw.playlist</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>app.everary.backup</string>
+			<key>UTTypeDescription</key>
+			<string>Everary Backup</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+				<string>public.zip-archive</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>everary</string>
+				</array>
+				<key>public.mime-type</key>
+				<string>application/vnd.everary.backup</string>
+			</dict>
+		</dict>
+	</array>
 </dict>
 </plist>

@@ -2,29 +2,64 @@
 
 #include <flutter_linux/flutter_linux.h>
 
+#include <epoxy/egl.h>
+
 #include "flutter/generated_plugin_registrant.h"
 
+// Le runner repose sur FlApplication (Flutter >= 3.38) : le moteur demande la
+// fenêtre de chaque vue via `create_window`, avant tout rendu.
 struct _MyApplication {
-  GtkApplication parent_instance;
-  char** dart_entrypoint_arguments;
+  FlApplication parent_instance;
 };
 
-G_DEFINE_TYPE(MyApplication, my_application, GTK_TYPE_APPLICATION)
+G_DEFINE_TYPE(MyApplication, my_application, fl_application_get_type())
 
-// Called when first Flutter frame received.
-static void first_frame_cb(MyApplication* self, FlView* view) {
-  gtk_widget_show(gtk_widget_get_toplevel(GTK_WIDGET(view)));
+// Contournement du bug Flutter « GLX BadAccess / Failed to setup compositor
+// shaders » avec les fenêtres secondaires sous X11 (flutter/flutter#186577) :
+// le moteur laisse un contexte EGL courant sur le thread GTK, et libglvnd
+// refuse alors le make-current GLX de GDK. On libère EGL avant chaque dessin
+// de fenêtre et le contexte GDK à la réalisation des widgets d'une FlView.
+static void clear_egl_context_before_paint(GdkFrameClock* clock,
+                                           gpointer user_data) {
+  if (eglGetCurrentContext() != EGL_NO_CONTEXT) {
+    eglMakeCurrent(eglGetCurrentDisplay(), EGL_NO_SURFACE, EGL_NO_SURFACE,
+                   EGL_NO_CONTEXT);
+  }
 }
 
-// Implements GApplication::activate.
-static void my_application_activate(GApplication* application) {
-  MyApplication* self = MY_APPLICATION(application);
+static gboolean clear_gl_contexts_on_realize(GSignalInvocationHint* hint,
+                                             guint n_params,
+                                             const GValue* params,
+                                             gpointer user_data) {
+  GtkWidget* widget = GTK_WIDGET(g_value_get_object(&params[0]));
+  if (GTK_IS_WINDOW(widget)) {
+    g_signal_connect(gtk_widget_get_frame_clock(widget), "before-paint",
+                     G_CALLBACK(clear_egl_context_before_paint), nullptr);
+  }
+  if (gtk_widget_get_ancestor(widget, fl_view_get_type()) != nullptr) {
+    gdk_gl_context_clear_current();
+  }
+  return TRUE;
+}
 
+// Implements FlApplication::create_window.
+//
+// webview_plus (mode intégré) : les Webviews sont de vrais widgets GTK ajoutés
+// par le plugin comme enfants overlay SOUS la vue Flutter. La FlView est
+// dessinée par-dessus avec un fond TRANSPARENT ; le widget Webview de Dart
+// perce un trou à son emplacement. Cette structure doit être créée ICI, avant
+// que la FlView soit réalisée, sinon le plugin retombe en mode texture
+// (lent et instable).
+static GtkWindow* my_application_create_window(FlApplication* application,
+                                               FlView* view) {
   GtkWindow* window =
       GTK_WINDOW(gtk_application_window_new(GTK_APPLICATION(application)));
 
-  // Taille par défaut de la fenêtre (comme Windows)
+  // Titre, icône, taille par défaut (comme Windows)
+  gtk_window_set_title(window, "Everary");
+  gtk_window_set_icon_name(window, "everary");
   gtk_window_set_default_size(window, 1280, 720);
+  gtk_window_set_position(window, GTK_WIN_POS_CENTER);
 
   // Taille minimale de la fenêtre (comme Windows: 400x420)
   GdkGeometry geometry;
@@ -32,102 +67,56 @@ static void my_application_activate(GApplication* application) {
   geometry.min_height = 420;
   gtk_window_set_geometry_hints(window, NULL, &geometry, GDK_HINT_MIN_SIZE);
 
-  // Centrer la fenêtre sur l'écran
-  gtk_window_set_position(window, GTK_WIN_POS_CENTER);
+  // Structure requise : overlay > (backdrop en dessous, FlView au-dessus).
+  GtkWidget* overlay = gtk_overlay_new();
+  GtkWidget* backdrop = gtk_fixed_new();
+  gtk_container_add(GTK_CONTAINER(overlay), backdrop);
+  gtk_widget_show(backdrop);
 
-  // Titre de la fenêtre
-  gtk_window_set_title(window, "Everary");
-
-  // Icône de la fenêtre (cherche dans les thèmes d'icônes installés ou le chemin local)
-  gtk_window_set_icon_name(window, "everary");
-
-  g_autoptr(FlDartProject) project = fl_dart_project_new();
-  fl_dart_project_set_dart_entrypoint_arguments(
-      project, self->dart_entrypoint_arguments);
-
-  FlView* view = fl_view_new(project);
-  GdkRGBA background_color;
-  // Background defaults to black, override it here if necessary, e.g. #00000000
-  // for transparent.
-  gdk_rgba_parse(&background_color, "#000000");
+  GdkRGBA background_color = {0.0, 0.0, 0.0, 0.0};  // transparent
   fl_view_set_background_color(view, &background_color);
-  gtk_widget_show(GTK_WIDGET(view));
-  gtk_container_add(GTK_CONTAINER(window), GTK_WIDGET(view));
+  gtk_overlay_add_overlay(GTK_OVERLAY(overlay), GTK_WIDGET(view));
+  gtk_widget_show(overlay);
+  gtk_container_add(GTK_CONTAINER(window), overlay);
 
-  // Show the window when Flutter renders.
-  // Requires the view to be realized so we can start rendering.
-  g_signal_connect_swapped(view, "first-frame", G_CALLBACK(first_frame_cb),
-                           self);
-  gtk_widget_realize(GTK_WIDGET(view));
-
-  fl_register_plugins(FL_PLUGIN_REGISTRY(view));
-
-  gtk_widget_grab_focus(GTK_WIDGET(view));
-}
-
-// Implements GApplication::local_command_line.
-static gboolean my_application_local_command_line(GApplication* application,
-                                                  gchar*** arguments,
-                                                  int* exit_status) {
-  MyApplication* self = MY_APPLICATION(application);
-  // Strip out the first argument as it is the binary name.
-  self->dart_entrypoint_arguments = g_strdupv(*arguments + 1);
-
-  g_autoptr(GError) error = nullptr;
-  if (!g_application_register(application, nullptr, &error)) {
-    g_warning("Failed to register: %s", error->message);
-    *exit_status = 1;
-    return TRUE;
+  // Fond noir derrière la vue (évite un flash blanc/gris quand une Webview
+  // est masquée brièvement). Installé une seule fois.
+  static gboolean css_installed = FALSE;
+  if (!css_installed) {
+    css_installed = TRUE;
+    GtkCssProvider* css = gtk_css_provider_new();
+    gtk_css_provider_load_from_data(
+        css, "window { background-color: #000000; }", -1, nullptr);
+    gtk_style_context_add_provider_for_screen(
+        gdk_screen_get_default(), GTK_STYLE_PROVIDER(css),
+        GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+    g_object_unref(css);
   }
 
-  g_application_activate(application);
-  *exit_status = 0;
-
-  return TRUE;
+  return window;
 }
 
-// Implements GApplication::startup.
-static void my_application_startup(GApplication* application) {
-  // MyApplication* self = MY_APPLICATION(object);
-
-  // Perform any actions required at application startup.
-
-  G_APPLICATION_CLASS(my_application_parent_class)->startup(application);
-}
-
-// Implements GApplication::shutdown.
-static void my_application_shutdown(GApplication* application) {
-  // MyApplication* self = MY_APPLICATION(object);
-
-  // Perform any actions required at application shutdown.
-
-  G_APPLICATION_CLASS(my_application_parent_class)->shutdown(application);
-}
-
-// Implements GObject::dispose.
-static void my_application_dispose(GObject* object) {
-  MyApplication* self = MY_APPLICATION(object);
-  g_clear_pointer(&self->dart_entrypoint_arguments, g_strfreev);
-  G_OBJECT_CLASS(my_application_parent_class)->dispose(object);
+// Implements FlApplication::register_plugins.
+static void my_application_register_plugins(FlApplication* application,
+                                            FlPluginRegistry* registry) {
+  fl_register_plugins(registry);
 }
 
 static void my_application_class_init(MyApplicationClass* klass) {
-  G_APPLICATION_CLASS(klass)->activate = my_application_activate;
-  G_APPLICATION_CLASS(klass)->local_command_line =
-      my_application_local_command_line;
-  G_APPLICATION_CLASS(klass)->startup = my_application_startup;
-  G_APPLICATION_CLASS(klass)->shutdown = my_application_shutdown;
-  G_OBJECT_CLASS(klass)->dispose = my_application_dispose;
+  FL_APPLICATION_CLASS(klass)->create_window = my_application_create_window;
+  FL_APPLICATION_CLASS(klass)->register_plugins =
+      my_application_register_plugins;
 }
 
 static void my_application_init(MyApplication* self) {}
 
 MyApplication* my_application_new() {
-  // Set the program name to the application ID, which helps various systems
-  // like GTK and desktop environments map this running application to its
-  // corresponding .desktop file. This ensures better integration by allowing
-  // the application to be recognized beyond its binary name.
   g_set_prgname(APPLICATION_ID);
+
+  // Doit être installé avant la création de la première FlView.
+  g_type_class_ref(GTK_TYPE_WIDGET);  // le signal « realize » doit exister
+  g_signal_add_emission_hook(g_signal_lookup("realize", GTK_TYPE_WIDGET), 0,
+                             clear_gl_contexts_on_realize, nullptr, nullptr);
 
   return MY_APPLICATION(g_object_new(my_application_get_type(),
                                      "application-id", APPLICATION_ID, "flags",

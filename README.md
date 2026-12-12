@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white" alt="Dart">
   <img src="https://img.shields.io/badge/Plateformes-Android%20%7C%20Windows%20%7C%20macOS%20%7C%20Linux-3DDC84" alt="Plateformes">
   <img src="https://img.shields.io/github/v/release/nodemse/everary?label=version" alt="Dernière version">
-  <img src="https://img.shields.io/badge/Langues-24-blue" alt="24 langues">
+  <img src="https://img.shields.io/badge/Langues-127-blue" alt="127 langues">
   <img src="https://img.shields.io/badge/Th%C3%A8me-clair%20%2F%20sombre-444" alt="Thème clair / sombre">
 </p>
 
@@ -140,7 +140,7 @@ Une recherche unifiée avec des onglets dédiés : Tout, Bible, Publications, Ve
 - Import de contacts depuis l'appareil.
 
 ### ⚙️ Divers
-- Interface en **24 langues**.
+- Interface en **127 langues**.
 - Liens profonds (ouverture directe de liens jw.org dans l'application), notifications pour le texte du jour, la lecture de la bible et le rapport de prédication.
 - Page de **retours / suggestions** intégrée à l'application.
 - Notes de version et page de **débogage** pour les testeurs.
@@ -200,6 +200,8 @@ Prérequis : un environnement GTK 3 et **WebKitGTK 4.1** (paquet `libwebkit2gtk-
 chmod +x everary-2-0-0.AppImage
 ./everary-2-0-0.AppImage
 ```
+
+Au premier lancement, Everary s'ajoute tout seul au menu des applications (icône et lanceur dans `~/.local/share`) et se met ensuite à jour automatiquement. Range l'AppImage dans un dossier modifiable (par exemple `~/Applications`, pas `/opt`) pour que la mise à jour puisse le remplacer.
 
 ---
 
@@ -276,32 +278,135 @@ Conventions : couleurs dans `AppColors`, espacements et rayons dans `AppSpacing`
 
 ## 🌍 Langues
 
-L'application est disponible en **24 langues** :
+L'application est disponible en **127 langues** :
 
 - Afrikaans
+- Albanais
+- Allemand
 - Amharique
+- Anglais
 - Arabe
+- Arménien
 - Assamais
 - Aymara
-- Azéri
-- Allemand
-- Anglais
-- Espagnol
-- Persan (Farsi)
-- Français
-- Galicien
-- Hongrois
-- Italien
-- Japonais
-- Coréen
-- Népalais
-- Néerlandais
-- Portugais
-- Russe
-- Turc
+- Azerbaïdjanais
+- Bambara
+- Basque
+- Bengali
+- Bichelamar
+- Birman
+- Bulgare
+- Cantonais
+- Catalan
+- Chichewa
 - Chinois simplifié
 - Chinois traditionnel (Hong Kong)
 - Chinois traditionnel (Taïwan)
+- Cingalais
+- Coréen
+- Créole haïtien
+- Croate
+- Danois
+- Espagnol
+- Estonien
+- Éwé
+- Fidjien
+- Finnois
+- Français
+- Gaélique écossais
+- Galicien
+- Gallois
+- Ganda
+- Géorgien
+- Goudjarati
+- Grec
+- Guarani
+- Haoussa
+- Hébreu
+- Héréro
+- Hindi
+- Hiri motu
+- Hongrois
+- Igbo
+- Indonésien
+- Inuktitut
+- Irlandais
+- Islandais
+- Italien
+- Japonais
+- Javanais
+- Kannada
+- Kazakh
+- Khmer
+- Kikongo
+- Kikuyu
+- Kinyarwanda
+- Kirghize
+- Kirundi
+- Kuanyama
+- Lao
+- Letton
+- Lingala
+- Lituanien
+- Luba-katanga (kiluba)
+- Luxembourgeois
+- Macédonien
+- Malais
+- Malayalam
+- Malgache
+- Maltais
+- Maori
+- Marathi
+- Mongol
+- Ndébélé du Nord
+- Ndébélé du Sud
+- Néerlandais
+- Népalais
+- Norvégien (bokmål)
+- Odia
+- Oromo
+- Ouïghour
+- Ourdou
+- Ouzbek
+- Pendjabi
+- Persan
+- Polonais
+- Portugais
+- Quechua
+- Roumain
+- Russe
+- Samoan
+- Sango
+- Serbe
+- Shona
+- Slovaque
+- Slovène
+- Somali
+- Sotho du Sud
+- Suédois
+- Swahili
+- Swati
+- Tadjik
+- Tagalog
+- Tahitien
+- Tamoul
+- Tatar
+- Tchèque
+- Télougou
+- Thaï
+- Tigrigna
+- Tongien
+- Tsonga
+- Tswana
+- Turc
+- Turkmène
+- Twi
+- Ukrainien
+- Venda
+- Vietnamien
+- Xhosa
+- Yoruba
+- Zoulou
 
 La langue est automatiquement définie en fonction de celle de l'appareil, mais peut être modifiée à tout moment dans **Paramètres**.
 

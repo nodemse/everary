@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_launcher_background">#191F35</color>
+
+    <!-- Widgets écran d'accueil : mêmes valeurs que AppColors (clair) -->
+    <color name="widget_bg">#FFFFFF</color>
+    <color name="widget_text">#000000</color>
+    <color name="widget_text_secondary">#5B5B5B</color>
+    <color name="widget_accent">#4A6DA7</color>
 </resources>

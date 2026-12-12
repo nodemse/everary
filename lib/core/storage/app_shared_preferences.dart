@@ -464,6 +464,27 @@ class AppSharedPreferences {
     value,
   );
 
+  // -- AFFICHAGE --
+  bool getShowPreachingTab() =>
+      sharedPreferences.getBool(SharedPreferencesKeys.showPreachingTab.key) ??
+      SharedPreferencesKeys.showPreachingTab.defaultValue;
+  Future<bool> setShowPreachingTab(bool value) => sharedPreferences.setBool(
+    SharedPreferencesKeys.showPreachingTab.key,
+    value,
+  );
+
+  bool getNewDesign() =>
+      sharedPreferences.getBool(SharedPreferencesKeys.newDesign.key) ??
+      SharedPreferencesKeys.newDesign.defaultValue;
+  Future<bool> setNewDesign(bool value) =>
+      sharedPreferences.setBool(SharedPreferencesKeys.newDesign.key, value);
+
+  bool getFirstDialogDocked() =>
+      sharedPreferences.getBool(SharedPreferencesKeys.firstDialogDocked.key) ??
+      SharedPreferencesKeys.firstDialogDocked.defaultValue;
+  Future<bool> setFirstDialogDocked(bool value) =>
+      sharedPreferences.setBool(SharedPreferencesKeys.firstDialogDocked.key, value);
+
   // --- JW FONTS ---
   String getJwFontsVersion() {
     return sharedPreferences.getString(
@@ -552,6 +573,17 @@ class AppSharedPreferences {
       SharedPreferencesKeys.fullscreenMode.key,
       fullscreen,
     );
+  }
+
+  // --- BARRES SYSTÈME CONSERVÉES (document / texte du jour) ---
+
+  bool getKeepSystemBars() {
+    return sharedPreferences.getBool(SharedPreferencesKeys.keepSystemBars.key) ??
+        SharedPreferencesKeys.keepSystemBars.defaultValue;
+  }
+
+  Future<void> setKeepSystemBars(bool value) async {
+    await sharedPreferences.setBool(SharedPreferencesKeys.keepSystemBars.key, value);
   }
 
   // --- READING MODE PUBLICATION ---

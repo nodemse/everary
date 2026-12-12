@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 
 import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/app/shell/app_page.dart';
@@ -723,7 +724,7 @@ class PersonalPageState extends State<PersonalPage> {
                                 top: -5,
                                 end: -8,
                                 child: PopupMenuButton(
-                                  icon: const Icon(JwIcons.three_dots_horizontal, color: AppColors.greyC0C0C0),
+                                  icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, AppColors.greyC0C0C0)),
                                   useRootNavigator: true,
                                   itemBuilder: (context) => [
                                     buildPopupMenuItem(JwIcons.pencil, i18n().action_rename, () async {

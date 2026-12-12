@@ -77,9 +77,20 @@ class UserdataDatabase {
 
   static const int _version = 16;
 
+  bool _ready = false;
+  Future<void>? _initFuture;
+
+  /// Ouvre la base si ce n'est pas déjà fait (partage l'ouverture en cours, réessaie après un échec).
+  Future<void> ensureInitialized() async {
+    if (_ready) return;
+    final running = _initFuture ??= initialize().whenComplete(() => _initFuture = null);
+    await running;
+  }
+
   Future<void> initialize() async {
     final userdataFilePath = getUserdataDatabasePath();
 
+    _ready = false;
     database = await openDatabase(
       userdataFilePath,
       version: _version,
@@ -219,9 +230,11 @@ class UserdataDatabase {
         }
       }
     );
+    _ready = true;
   }
 
   Future<void> close() async {
+    _ready = false;
     await database.close();
   }
 
@@ -345,6 +358,9 @@ class UserdataDatabase {
     List<dynamic> favorites = [];
 
     try {
+      // Sur certains téléphones (ex. Samsung rapide) la Home demande les favoris avant que
+      // userData.db soit ouverte (ou après un échec d'ouverture) : on garantit l'ouverture.
+      await ensureInitialized();
       final rows = await database.rawQuery('''
         SELECT DISTINCT
           loc.BookNumber,

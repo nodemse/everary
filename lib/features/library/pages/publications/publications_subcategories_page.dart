@@ -235,22 +235,33 @@ class _CategoryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Nouveau design : même carte arrondie que la page des catégories de publications
+    final bool jw = EverarySettings().isNewDesign;
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Material(
-      color: background,
+      color: jw ? (isDark ? AppColors.grey282828 : AppColors.white) : background,
+      shape: jw
+          ? RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(kRoundedBorderRadius),
+              side: BorderSide(color: isDark ? AppColors.grey4F4F4F : AppColors.greyC0C0C0, width: 0.5),
+            )
+          : null,
+      clipBehavior: jw ? Clip.antiAlias : Clip.none,
       child: InkWell(
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s20),
           child: Row(
             children: [
-              Icon(icon, size: 38.0, color: textColor),
-              const SizedBox(width: 25.0),
+              Icon(icon, size: 38.0, color: jw ? Theme.of(context).primaryColor : textColor),
+              SizedBox(width: jw ? 18.0 : 25.0),
               Flexible(
                 child: Text(
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: textColor),
+                  style: TextStyle(color: textColor, fontWeight: jw ? FontWeight.w500 : null),
                 ),
               ),
             ],

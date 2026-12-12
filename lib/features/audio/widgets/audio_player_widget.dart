@@ -390,6 +390,7 @@ class _MediaPlayerWidgetState extends State<MediaPlayerWidget> {
                                     if (_currentMedia != null) {
                                       if(_currentMedia is Audio) {
                                         items.add(getMediaShareItem(context, _currentMedia as Audio));
+                                        items.add(getMediaAddToHomeItem(context, _currentMedia as Audio));
                                         items.add(getMediaAddPlaylistItem(context, _currentMedia as Audio));
                                         // Paroles : voir / copier
                                         items.add(getAudioLyricsItem(context, _currentMedia as Audio));
@@ -397,6 +398,7 @@ class _MediaPlayerWidgetState extends State<MediaPlayerWidget> {
                                       }
                                       else if(_currentMedia is Video) {
                                         items.add(getMediaShareItem(context, _currentMedia as Video));
+                                        items.add(getMediaAddToHomeItem(context, _currentMedia as Video));
                                         items.add(getMediaAddPlaylistItem(context, _currentMedia as Video));
                                       }
                                     }

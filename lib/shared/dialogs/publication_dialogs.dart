@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter/foundation.dart' show compute;
 import 'package:image/image.dart' as img;
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:pdfrx/pdfrx.dart' as pdfrx;
 import 'package:gal/gal.dart';
 import 'package:http/http.dart' as http;
@@ -802,6 +803,7 @@ Future<void> showVideoFloatingMenuAtPosition(BuildContext context, String link, 
 
   final List<PopupMenuEntry<dynamic>> items = <PopupMenuEntry<dynamic>>[
     getMediaShareItem(context, video),
+    getMediaAddToHomeItem(context, video),
     getMediaAddPlaylistItem(context, video),
     getVideoLanguagesItem(context, video),
     getMediaFavoriteItem(video),
@@ -936,10 +938,11 @@ Widget buildMediaTile(BuildContext context, Media media) {
             const AnimationStyle(curve: Curves.ease),
             0.5,
           ),
-          icon: const Icon(JwIcons.three_dots_horizontal, color:  AppColors.grey9D9D9D),
+          icon: Icon(JwIcons.three_dots_horizontal, color:  jwIconColor(context, AppColors.grey9D9D9D)),
           itemBuilder: (context) => media is Audio
               ? [
             getMediaShareItem(context, media),
+            getMediaAddToHomeItem(context, media),
             getMediaAddPlaylistItem(context, media),
             getAudioLanguagesItem(context, media),
             getMediaFavoriteItem(media),
@@ -948,6 +951,7 @@ Widget buildMediaTile(BuildContext context, Media media) {
             getCopyLyricsItem(media)
           ] : media is Video ? [
             getMediaShareItem(context, media),
+            getMediaAddToHomeItem(context, media),
             getMediaAddPlaylistItem(context, media),
             getVideoLanguagesItem(context, media),
             getMediaFavoriteItem(media),

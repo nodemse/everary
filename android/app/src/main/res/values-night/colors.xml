@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Widgets écran d'accueil : mêmes valeurs que AppColors (sombre) -->
+    <color name="widget_bg">#1E1E1E</color>
+    <color name="widget_text">#FFFFFF</color>
+    <color name="widget_text_secondary">#C0C0C0</color>
+    <color name="widget_accent">#9FB9E3</color>
+</resources>

@@ -728,6 +728,8 @@ class Publication {
       // Pas téléchargée et pas en cours de téléchargement : lecture directe en ligne (WOL),
       // sans question. Le téléchargement se fait avec le nuage.
       if (!isDownloadingNotifier.value) {
+        // Publication d'un seul document (ex. S-478) : directement le document, pas son menu
+        if (EverarySettings().autoOpenSingleDocument && await tryShowOnlineSingleDocument(this)) return;
         // La vérification (mode hors ligne / données cellulaires) est faite par showOnlinePublicationMenu
         await showOnlinePublicationMenu(this);
         return;

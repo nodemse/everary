@@ -343,6 +343,7 @@ class _MediaItemItemWidgetState extends State<MediaItemItemWidget> {
           return widget.media is Audio
               ? [
             getMediaShareItem(context, widget.media as Audio),
+            getMediaAddToHomeItem(context, widget.media as Audio),
             getMediaAddPlaylistItem(context, widget.media as Audio),
             getAudioLanguagesItem(context, widget.media as Audio),
             getMediaFavoriteItem(widget.media as Audio),
@@ -351,6 +352,7 @@ class _MediaItemItemWidgetState extends State<MediaItemItemWidget> {
             getCopyLyricsItem(widget.media as Audio),
           ] : [
             getMediaShareItem(context, widget.media as Video),
+            getMediaAddToHomeItem(context, widget.media as Video),
             getMediaAddPlaylistItem(context, widget.media as Video),
             getVideoAddNoteItem(context, widget.media as Video),
             getVideoLanguagesItem(context, widget.media as Video),

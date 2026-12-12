@@ -1,6 +1,7 @@
 import 'package:everary/features/pdf/pdf_import.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
@@ -121,9 +122,12 @@ class _DownloadItemsWidgetState extends State<DownloadItemsWidget>
 
     final double contentPadding = AppDimensions.getContentPadding();
     final double screenWidth = MediaQuery.sizeOf(context).width;
-    final Color itemColor = Theme.of(context).brightness == Brightness.dark
-        ? AppColors.grey292929
-        : AppColors.white;
+    final bool isNewDesign = EverarySettings().isNewDesign;
+    final Color itemColor = isNewDesign
+        ? Colors.transparent
+        : (Theme.of(context).brightness == Brightness.dark
+            ? AppColors.grey292929
+            : AppColors.white);
 
     return ListenableBuilder(
       listenable: _model,

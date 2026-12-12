@@ -1,0 +1,5580 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'localization.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Malayalam (`ml`).
+class AppLocalizationsMl extends AppLocalizations {
+  AppLocalizationsMl([String locale = 'ml']) : super(locale);
+
+  @override
+  String get search_hint => 'Rechercher…';
+
+  @override
+  String get action_about => 'À propos';
+
+  @override
+  String get action_accept => 'അംഗീകരിക്കുക';
+
+  @override
+  String get action_accept_uppercase => 'അംഗീകരിക്കുക';
+
+  @override
+  String get action_add => 'ചേർക്കുക';
+
+  @override
+  String get action_add_a_note => 'കുറിപ്പ് ചേർക്കുക';
+
+  @override
+  String get action_add_a_tag => 'ടാഗ് ചെയ്യുക';
+
+  @override
+  String get action_add_from_camera => 'ക്യാമറയിൽ നിന്ന് ചേർക്കുക';
+
+  @override
+  String get action_add_from_files => 'ഫയലിൽ നിന്ന് ചേർക്കുക';
+
+  @override
+  String get action_add_from_photos => 'ഫോട്ടോയിൽ നിന്ന് ചേർക്കുക';
+
+  @override
+  String get action_add_playlist => 'പ്ലേലിസ്റ്റ് ചേർക്കുക';
+
+  @override
+  String get action_add_to_playlist => 'പ്ലേലിസ്റ്റിൽ ചേർക്കുക';
+
+  @override
+  String get action_add_to_playlist_uppercase => 'പ്ലേലിസ്റ്റിൽ ചേർക്കുക';
+
+  @override
+  String get action_add_uppercase => 'ചേർക്കുക';
+
+  @override
+  String get action_allow => 'അനുവദിക്കുക';
+
+  @override
+  String get action_ask_me_again_later => 'പിന്നീട് ചോദിക്കുക';
+
+  @override
+  String get action_ask_me_again_later_uppercase => 'പിന്നീട് ചോദിക്കുക';
+
+  @override
+  String get action_back => 'പിന്നിലേക്ക്';
+
+  @override
+  String get action_backup_and_restore => 'സൂക്ഷിക്കുക/തിരിച്ചെടുക്കുക';
+
+  @override
+  String get action_backup_create => 'ഒരു പകര്‍പ്പ് ഉണ്ടാക്കുക';
+
+  @override
+  String get action_bookmark => 'ബുക്ക്മാര്‍ക്ക്';
+
+  @override
+  String get action_bookmark_replace => 'ബുക്ക്മാര്‍ക്ക് മാറ്റാന്‍';
+
+  @override
+  String get action_bookmark_uppercase => 'ബുക്ക്മാര്‍ക്ക്';
+
+  @override
+  String get action_bookmarks => 'ബുക്ക്മാര്‍ക്കുകൾ';
+
+  @override
+  String get action_books => 'പുസ്തകങ്ങള്‍';
+
+  @override
+  String get action_cancel => 'റദ്ദാക്കുക';
+
+  @override
+  String get action_cancel_uppercase => 'റദ്ദാക്കുക';
+
+  @override
+  String get action_change_color => 'Changer la couleur';
+
+  @override
+  String get action_chapters => 'അധ്യായങ്ങള്‍';
+
+  @override
+  String get action_chapters_uppercase => 'അധ്യായങ്ങള്‍';
+
+  @override
+  String get action_chronometer => 'Chronomètre';
+
+  @override
+  String get action_check => 'പരിശോധിക്കുക';
+
+  @override
+  String get action_clear => 'മായ്ക്കുക';
+
+  @override
+  String get action_clear_cache => 'Vider le cache';
+
+  @override
+  String get action_clear_selection => 'തിരഞ്ഞെടുത്തത് മായ്ക്കുക';
+
+  @override
+  String get action_close => 'അടയ്ക്കുക';
+
+  @override
+  String get action_close_upper => 'FERMER';
+
+  @override
+  String get action_collapse => 'ചുരുക്കുക';
+
+  @override
+  String get action_contents => 'ഉള്ളടക്കം';
+
+  @override
+  String get action_continue => 'തുടരുക';
+
+  @override
+  String get action_continue_uppercase => 'തുടരുക';
+
+  @override
+  String get action_copy => 'പകർത്തുക';
+
+  @override
+  String get action_copy_uppercase => 'പകർത്തുക';
+
+  @override
+  String get action_copy_lyrics => 'Copier les paroles';
+
+  @override
+  String get action_copy_subtitles => 'Copier les sous-titres';
+
+  @override
+  String get action_create => 'ഉണ്ടാക്കുക';
+
+  @override
+  String get action_create_a_playlist => 'പ്ലേലിസ്റ്റ് ഉണ്ടാക്കുക';
+
+  @override
+  String get action_create_a_playlist_uppercase => 'പ്ലേലിസ്റ്റ് ഉണ്ടാക്കുക';
+
+  @override
+  String get action_customize => 'ഇഷ്ടാനുസൃതമാക്കുക';
+
+  @override
+  String get action_customize_uppercase => 'ഇഷ്ടാനുസൃതമാക്കുക';
+
+  @override
+  String get action_decline => 'നിരസിക്കുക';
+
+  @override
+  String get action_decline_uppercase => 'നിരസിക്കുക';
+
+  @override
+  String get action_define => 'നിര്‍വചിക്കുക';
+
+  @override
+  String get action_define_uppercase => 'നിര്‍വചിക്കുക';
+
+  @override
+  String get action_delete => 'മായ്ക്കുക';
+
+  @override
+  String get action_delete_all => 'എല്ലാം മായ്ക്കുക';
+
+  @override
+  String get action_delete_all_media => 'മീഡിയ എല്ലാം';
+
+  @override
+  String get action_delete_all_media_uppercase => 'മീഡിയ എല്ലാം';
+
+  @override
+  String get action_delete_audio => 'ഓഡിയോ മായ്ക്കുക';
+
+  @override
+  String action_delete_item(Object name) {
+    return '\"$name\" നീക്കം ചെയ്യുക';
+  }
+
+  @override
+  String get action_delete_media_from_this_publication =>
+      'ഈ പ്രസിദ്ധീകരണത്തിലെ മീഡിയ';
+
+  @override
+  String get action_delete_media_from_this_publication_uppercase =>
+      'ഈ പ്രസിദ്ധീകരണത്തിലെ മീഡിയ';
+
+  @override
+  String get action_delete_note => 'കുറിപ്പ് നീക്കം ചെയ്യുക';
+
+  @override
+  String get action_delete_publication => 'പ്രസിദ്ധീകരണം നീക്കം ചെയ്യുക';
+
+  @override
+  String get action_delete_publication_media =>
+      'പ്രസിദ്ധീകരണവും മീഡിയയും നീക്കം ചെയ്യുക';
+
+  @override
+  String get action_delete_publication_media_uppercase =>
+      'പ്രസിദ്ധീകരണവും മീഡിയയും നീക്കം ചെയ്യുക';
+
+  @override
+  String get action_delete_publication_only =>
+      'പ്രസിദ്ധീകരണം മാത്രം നീക്കം ചെയ്യുക';
+
+  @override
+  String get action_delete_publication_only_uppercase =>
+      'പ്രസിദ്ധീകരണം മാത്രം നീക്കം ചെയ്യുക';
+
+  @override
+  String action_delete_publications(Object count) {
+    return '$count ഇനങ്ങള്‍ നീക്കം ചെയ്യുക';
+  }
+
+  @override
+  String get action_delete_uppercase => 'നീക്കം ചെയ്യുക';
+
+  @override
+  String get action_deselect_all => 'തിരഞ്ഞെടുത്തതെല്ലാം മാറ്റുക';
+
+  @override
+  String get action_discard => 'മാറ്റങ്ങൾ വേണ്ട';
+
+  @override
+  String get action_display_furigana => 'ഫ്യുറിഗാന കാണിക്കുക';
+
+  @override
+  String get action_display_pinyin => 'പിൻയിൻ കാണിക്കുക';
+
+  @override
+  String get action_display_menu => 'Afficher le menu';
+
+  @override
+  String get action_display_yale => 'യേൽ റോമനൈസേഷൻ കാണിക്കുക';
+
+  @override
+  String get action_do_not_show_again => 'ഇനി കാണിക്കേണ്ട';
+
+  @override
+  String get action_done => 'കഴിഞ്ഞു';
+
+  @override
+  String get action_done_uppercase => 'TERMINÉ';
+
+  @override
+  String get action_download => 'ഡൗണ്‍ലോഡ്';
+
+  @override
+  String get action_download_all => 'എല്ലാം ഡൗണ്‍ലോഡ് ചെയ്യുക';
+
+  @override
+  String get action_download_all_uppercase => 'എല്ലാം ഡൗണ്‍‌ലോഡ് ചെയ്യുക';
+
+  @override
+  String get action_download_audio => 'ഓഡിയോ ഡൗണ്‍‌ലോഡ് ചെയ്യുക';
+
+  @override
+  String action_download_audio_size(Object size) {
+    return 'ഓഡിയോ ഡൗണ്‍‌ലോഡ് ചെയ്യുക ($size)';
+  }
+
+  @override
+  String get action_download_bible => 'Télécharger une Bible';
+
+  @override
+  String get action_download_media => 'മീഡിയ ഡൗണ്‍‌ലോഡ് ചെയ്യുക';
+
+  @override
+  String action_download_publication(Object title) {
+    return '$title ഡൗണ്‍ലോഡ് ചെയ്യുക';
+  }
+
+  @override
+  String get action_download_supplemental_videos =>
+      'കൂടെയുള്ള വീഡിയോകൾ ഡൗണ്‍‌ലോഡ് ചെയ്യുക';
+
+  @override
+  String get action_download_uppercase => 'ഡൗൺലോഡ്';
+
+  @override
+  String action_download_video(Object option, Object size) {
+    return 'ഡൗണ്‍ലോഡ് $option ($size)';
+  }
+
+  @override
+  String get action_download_videos => 'വീഡിയോകൾ ഡൗണ്‍‌ലോഡ് ചെയ്യുക';
+
+  @override
+  String get action_duplicate => 'പകർപ്പ് ഉണ്ടാക്കുക';
+
+  @override
+  String get action_edit => 'മാറ്റം വരുത്തുക';
+
+  @override
+  String get action_edit_uppercase => 'മാറ്റം വരുത്തുക';
+
+  @override
+  String get action_enter => 'നൽകുക';
+
+  @override
+  String get action_enter_uppercase => 'നൽകുക';
+
+  @override
+  String get action_expand => 'വികസിപ്പിക്കുക';
+
+  @override
+  String get action_export => 'എക്സ്പോർട്ട് ചെയ്യുക';
+
+  @override
+  String get action_favorites_add => 'ഇഷ്ടപ്പെട്ടവയോട് ചേർക്കുക';
+
+  @override
+  String get action_favorites_remove => 'ഇഷ്ടപ്പെട്ടവയിൽനിന്ന് നീക്കുക';
+
+  @override
+  String get action_full_screen => 'മുഴുവന്‍ സ്ക്രീന്‍';
+
+  @override
+  String get action_full_screen_exit =>
+      'മുഴുവൻ സ്ക്രീനിൽനിന്ന് പുറത്ത് കടക്കുക';
+
+  @override
+  String get action_keep_system_bars => 'Conserver les barres système';
+
+  @override
+  String get action_go_to_playlist => 'പ്ലേലിസ്റ്റിലേക്കു പോകുക';
+
+  @override
+  String get action_go_to_publication => 'പ്രസിദ്ധീകരണത്തിലേക്കുപോകുക';
+
+  @override
+  String get action_got_it => 'മനസ്സിലായി';
+
+  @override
+  String get action_got_it_uppercase => 'മനസ്സിലായി';
+
+  @override
+  String get action_hide => 'മറയ്ക്കുക';
+
+  @override
+  String get action_highlight => 'അടയാളപ്പെടുത്തുക';
+
+  @override
+  String get action_history => 'മുമ്പ് നോക്കിയവ';
+
+  @override
+  String get action_import_anyway => 'ഇംപോർട്ട് ചെയ്യുക';
+
+  @override
+  String get action_import_file => 'ഫയൽ ഇംപോർട്ട് ചെയ്യുക';
+
+  @override
+  String get action_import_publication => 'Importer une publication';
+
+  @override
+  String get action_import_playlist => 'പ്ലേലിസ്റ്റ് ഇംപോർട്ട് ചെയ്യുക';
+
+  @override
+  String get action_just_once => 'ഇത്തവണത്തേക്ക്';
+
+  @override
+  String get action_just_once_uppercase => 'ഇത്തവണത്തേക്ക്';
+
+  @override
+  String get action_keep_editing => 'മാറ്റം വരുത്തുന്നതിൽ തുടരുക';
+
+  @override
+  String get action_languages => 'ഭാഷകള്‍';
+
+  @override
+  String get action_later => 'പിന്നീട്';
+
+  @override
+  String get action_learn_more => 'കൂടുതലായി അറിയാൻ';
+
+  @override
+  String get action_make_available_offline => 'ഇന്‍റർനെറ്റ് ഇല്ലാതെയും കാണാൻ';
+
+  @override
+  String get action_media_minimize => 'ചെറുതാക്കുക';
+
+  @override
+  String get action_media_restore => 'വലുതാക്കുക';
+
+  @override
+  String get action_more_songs => 'കൂടുതൽ പാട്ടുകൾ';
+
+  @override
+  String get action_navigation_menu_close => 'നാവിഗേഷൻ മെനു അടയ്ക്കുക';
+
+  @override
+  String get action_navigation_menu_open => 'നാവിഗേഷൻ മെനു തുറക്കുക';
+
+  @override
+  String get action_new_note_in_this_tag => 'ഈ ടാഗിൽ പുതിയ കുറിപ്പ്';
+
+  @override
+  String get action_new_tag => 'പുതിയ ടാഗ്';
+
+  @override
+  String get action_next => 'അടുത്തത്';
+
+  @override
+  String get action_no => 'അല്ല';
+
+  @override
+  String get action_note_minimize => 'കുറിപ്പ് ചെറുതാക്കുക';
+
+  @override
+  String get action_note_restore => 'കുറിപ്പ് പുനഃസ്ഥാപിക്കുക';
+
+  @override
+  String get action_ok => 'ശരി';
+
+  @override
+  String get action_open => 'തുറക്കുക';
+
+  @override
+  String get action_open_in => 'തുറക്കുക';
+
+  @override
+  String get action_open_in_jworg => 'JW.ORG-ൽ തുറക്കുക';
+
+  @override
+  String get action_open_in_online_library => 'ഓണ്‍ലൈന്‍ ലൈബ്രറിയില്‍ തുറക്കുക';
+
+  @override
+  String get action_open_in_share => 'ലിങ്ക് പങ്കിടുക';
+
+  @override
+  String get action_open_in_share_file => 'ഫയൽ പങ്കിടുക';
+
+  @override
+  String get action_open_uppercase => 'തുറക്കുക';
+
+  @override
+  String get action_outline_of_contents => 'ഉള്ളടക്കം';
+
+  @override
+  String get action_outline_of_contents_uppercase => 'ഉള്ളടക്കം';
+
+  @override
+  String get action_pause => 'അല്പം നിര്‍ത്തുക';
+
+  @override
+  String get action_personal_data_backup => 'ഒരു പകര്‍പ്പ് ഉണ്ടാക്കുക';
+
+  @override
+  String get action_personal_data_backup_internal =>
+      'അവസാനം അപ്‌ഡേറ്റ് ചെയ്തതിൽനിന്ന് പകർപ്പ് ഉണ്ടാക്കുക';
+
+  @override
+  String get action_personal_data_backup_internal_uppercase =>
+      'അവസാനം അപ്‌ഡേറ്റ് ചെയ്തതിൽനിന്ന് പകർപ്പ് ഉണ്ടാക്കുക';
+
+  @override
+  String get action_personal_data_backup_uppercase =>
+      'ഒരു പകര്‍പ്പ് ഉണ്ടാക്കുക';
+
+  @override
+  String get action_personal_data_backup_what_i_have_now =>
+      'ഇപ്പോൾ ഉള്ളതിന്റെ പകർപ്പ് ഉണ്ടാക്കുക';
+
+  @override
+  String get action_personal_data_backup_what_i_have_now_uppercase =>
+      'ഇപ്പോൾ ഉള്ളതിന്റെ പകർപ്പ് ഉണ്ടാക്കുക';
+
+  @override
+  String get action_personal_data_delete_backup => 'പകർപ്പ് നീക്കം ചെയ്യുക';
+
+  @override
+  String get action_personal_data_delete_backup_uppercase =>
+      'പകർപ്പ് നീക്കം ചെയ്യുക';
+
+  @override
+  String get action_personal_data_do_not_backup => 'പകർപ്പ് വേണ്ട';
+
+  @override
+  String get action_personal_data_do_not_backup_uppercase => 'പകർപ്പ് വേണ്ട';
+
+  @override
+  String get action_personal_data_keep_current => 'ഇപ്പോൾ ഉള്ളത് നിലനിർത്തുക';
+
+  @override
+  String get action_personal_data_keep_current_uppercase =>
+      'ഇപ്പോൾ ഉള്ളത് നിലനിർത്തുക';
+
+  @override
+  String get action_personal_data_restore_internal_backup =>
+      'പകർപ്പ് പുനഃസ്ഥാപിക്കുക';
+
+  @override
+  String get action_personal_data_restore_internal_backup_uppercase =>
+      'പകർപ്പ് പുനഃസ്ഥാപിക്കുക';
+
+  @override
+  String get action_play => 'പ്ലേ ചെയ്യുക';
+
+  @override
+  String get action_play_all => 'എല്ലാം പ്ലേ ചെയ്യുക';
+
+  @override
+  String get action_play_audio => 'ഓഡിയോ പ്ലേ ചെയ്യുക';
+
+  @override
+  String get action_play_downloaded => 'ഡൗൺലോഡ് ചെയ്തത് പ്ലേ ചെയ്യുക';
+
+  @override
+  String get action_play_this_track_only => 'ഒരെണ്ണം പ്ലേ ചെയ്യുക';
+
+  @override
+  String get action_playlist_end_continue => 'തുടരുക';
+
+  @override
+  String get action_playlist_end_freeze => 'നിശ്ചലമാക്കുക';
+
+  @override
+  String get action_playlist_end_stop => 'നിറുത്തുക';
+
+  @override
+  String get action_previous => 'പിന്നിലുള്ളത്';
+
+  @override
+  String get action_reading_mode => 'Mode lecture';
+
+  @override
+  String get action_refresh => 'പുതുക്കുക';
+
+  @override
+  String get action_refresh_uppercase => 'പുതുക്കുക';
+
+  @override
+  String get action_remove => 'നീക്കുക';
+
+  @override
+  String action_remove_audio_size(Object size) {
+    return 'ഓഡിയോ നീക്കം ചെയ്യുക ($size)';
+  }
+
+  @override
+  String get action_remove_from_device => 'ഉപകരണത്തിൽനിന്ന് നീക്കം ചെയ്യുക';
+
+  @override
+  String get action_remove_supplemental_videos =>
+      'കൂടെയുള്ള വീഡിയോകൾ നീക്കം ചെയ്യുക';
+
+  @override
+  String get action_remove_tag => 'ടാഗ് നീക്കം ചെയ്യുക';
+
+  @override
+  String get action_remove_uppercase => 'നീക്കുക';
+
+  @override
+  String action_remove_video_size(Object size) {
+    return 'വീഡിയോ നീക്കം ചെയ്യുക ($size)';
+  }
+
+  @override
+  String get action_remove_videos => 'വീഡിയോകൾ നീക്കം ചെയ്യുക';
+
+  @override
+  String get action_rename => 'പേര് മാറ്റുക';
+
+  @override
+  String get action_rename_uppercase => 'പേര് മാറ്റുക';
+
+  @override
+  String get action_reopen_second_window => 'വീണ്ടും തുറക്കുക';
+
+  @override
+  String get action_replace => 'മാറ്റി വെക്കുക';
+
+  @override
+  String get action_reset => 'പുനഃക്രമീകരിക്കുക';
+
+  @override
+  String get action_reset_uppercase => 'പുനഃക്രമീകരിക്കുക';
+
+  @override
+  String get action_reset_today_uppercase => 'AUJOURD\'HUI';
+
+  @override
+  String get action_restore => 'തിരിച്ചെടുക്കുക';
+
+  @override
+  String get action_restore_a_backup => 'പകർപ്പ് പുനഃസ്ഥാപിക്കുക';
+
+  @override
+  String get action_restore_uppercase => 'തിരിച്ചെടുക്കുക';
+
+  @override
+  String get action_retry => 'വീണ്ടും ശ്രമിക്കുക';
+
+  @override
+  String get action_retry_uppercase => 'വീണ്ടും ശ്രമിക്കുക';
+
+  @override
+  String get action_save_image => 'Enregistrer l\'image';
+
+  @override
+  String get action_search => 'തിരയുക';
+
+  @override
+  String get action_search_uppercase => 'തിരയുക';
+
+  @override
+  String get action_see_all => 'എല്ലാം കാണുക';
+
+  @override
+  String get action_select => 'തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get action_select_all => 'എല്ലാം തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get action_settings => 'ക്രമീകരണങ്ങള്‍';
+
+  @override
+  String get action_settings_uppercase => 'ക്രമീകരണങ്ങൾ';
+
+  @override
+  String get action_share => 'പങ്കിടുക';
+
+  @override
+  String get action_share_uppercase => 'പങ്കിടുക';
+
+  @override
+  String get action_share_image => 'Partager l\'image';
+
+  @override
+  String get action_shuffle => 'ഇടകലര്‍ത്തുക';
+
+  @override
+  String get action_show_lyrics => 'Voir les paroles';
+
+  @override
+  String get action_show_subtitles => 'Voir les sous-titres';
+
+  @override
+  String get action_sort_by => 'ക്രമീകരിക്കുക';
+
+  @override
+  String get action_stop_download => 'ഡൗണ്‍ലോഡ് നിറുത്തുക';
+
+  @override
+  String get action_stop_trying => 'വീണ്ടും ശ്രമിക്കേണ്ടാ';
+
+  @override
+  String get action_stop_trying_uppercase => 'വീണ്ടും ശ്രമിക്കേണ്ടാ';
+
+  @override
+  String get action_stream => 'സ്ട്രീം ചെയ്യുക';
+
+  @override
+  String get action_text_settings => 'അക്ഷരവലുപ്പം';
+
+  @override
+  String get action_translations => 'ഭാഷാന്തരങ്ങള്‍';
+
+  @override
+  String get action_trim => 'മുറിക്കുക';
+
+  @override
+  String get action_try_again => 'വീണ്ടും ശ്രമിക്കുക';
+
+  @override
+  String get action_try_again_uppercase => 'വീണ്ടും ശ്രമിക്കുക';
+
+  @override
+  String get action_ungroup => 'മുറിക്കുക';
+
+  @override
+  String get action_update => 'പുതുക്കുക';
+
+  @override
+  String get action_update_all => 'കാലികമാക്കുക';
+
+  @override
+  String action_update_audio_size(Object size) {
+    return 'ഓഡിയോ പുതുക്കുക ($size)';
+  }
+
+  @override
+  String action_update_video_size(Object size) {
+    return 'വീഡിയോ പുതുക്കുക ($size)';
+  }
+
+  @override
+  String get action_view_mode_image => 'അച്ചടിച്ച പതിപ്പ്';
+
+  @override
+  String get action_view_mode_text => 'ഡിജിറ്റൽ പതിപ്പ്';
+
+  @override
+  String get action_view_picture => 'ചിത്രം കാണിക്കുക';
+
+  @override
+  String get action_view_source => 'ഉറവിടം കാണുക';
+
+  @override
+  String get action_view_text => 'എഴുത്തുകളായി കാണാൻ';
+
+  @override
+  String get action_volume_adjust => 'ശബ്ദം ക്രമീകരിക്കുക';
+
+  @override
+  String get action_volume_mute => 'നിശ്ശബ്ദമാക്കുക';
+
+  @override
+  String get action_volume_unmute => 'ശബ്ദമുള്ളതാക്കുക';
+
+  @override
+  String get action_yes => 'അതെ';
+
+  @override
+  String get label_additional_reading => 'കൂടുതൽ വായിക്കാൻ';
+
+  @override
+  String label_all_notes(Object count) {
+    return 'മൊത്തം $count കുറിപ്പുകൾ';
+  }
+
+  @override
+  String label_all_tags(Object count) {
+    return 'മൊത്തം $count ടാഗുകൾ';
+  }
+
+  @override
+  String get label_all_types => 'എല്ലാ തരങ്ങളും';
+
+  @override
+  String get label_audio_available => 'ഓഡിയോ ലഭ്യമാണ്';
+
+  @override
+  String get label_breaking_news => 'ഇപ്പോൾ കിട്ടിയ വാർത്ത';
+
+  @override
+  String label_breaking_news_count(Object count, Object total) {
+    return '$total-ൽ $count';
+  }
+
+  @override
+  String get label_color_blue => 'നീല';
+
+  @override
+  String get label_color_green => 'പച്ച';
+
+  @override
+  String get label_color_orange => 'ഓറഞ്ച്';
+
+  @override
+  String get label_color_pink => 'പിങ്ക്';
+
+  @override
+  String get label_color_purple => 'പർപ്പിൾ';
+
+  @override
+  String get label_color_yellow => 'മഞ്ഞ';
+
+  @override
+  String label_convention_day(Object number) {
+    return '$number-ാം ദിവസം';
+  }
+
+  @override
+  String get label_convention_releases =>
+      'കണ്‍വെന്‍ഷനില്‍ പ്രകാശനം ചെയ്ത പ്രസിദ്ധീകരണങ്ങള്‍';
+
+  @override
+  String label_date_range_one_month(Object day1, Object day2, Object month) {
+    return '$month $day1-$day2';
+  }
+
+  @override
+  String label_date_range_two_months(
+    Object day1,
+    Object day2,
+    Object month1,
+    Object month2,
+  ) {
+    return '$month1 $day1-$month2 $day2';
+  }
+
+  @override
+  String label_document_pub_title(Object doc, Object pub) {
+    return '$doc - $pub';
+  }
+
+  @override
+  String get label_download_all_cloud_uppercase => 'ക്ലൌഡിൽ';
+
+  @override
+  String get label_download_all_device_uppercase => 'ഉപകരണത്തില്‍';
+
+  @override
+  String label_download_all_files(Object count) {
+    return '$count ഫയലുകള്‍';
+  }
+
+  @override
+  String get label_download_all_one_file => '1 ഫയൽ';
+
+  @override
+  String get label_download_all_up_to_date => 'പുതുതായി ഒന്നുമില്ല';
+
+  @override
+  String get label_download_video => 'വീഡിയോ ഡൗൺലോഡ് ചെയ്യുക';
+
+  @override
+  String get label_downloaded => 'ഡൗണ്‍ലോഡ് ചെയ്തവ';
+
+  @override
+  String get label_downloaded_uppercase => 'ഡൗണ്‍ലോഡ് ചെയ്തവ';
+
+  @override
+  String label_duration(Object time) {
+    return 'ദൈർഘ്യം $time';
+  }
+
+  @override
+  String get label_entire_video => 'മുഴുവൻ വീഡിയോയും';
+
+  @override
+  String get label_home_frequently_used => 'കൂടെക്കൂടെ ഉപയോഗിക്കുന്നവ';
+
+  @override
+  String get label_icon_bookmark => 'അടയാളറിബണ്‍';
+
+  @override
+  String get label_icon_bookmark_actions => 'മാറ്റം വരുത്താന്‍';
+
+  @override
+  String get label_icon_bookmark_delete => 'അടയാളം കളയാന്‍';
+
+  @override
+  String get label_icon_download_publication =>
+      'പ്രസിദ്ധീകരണം ഡൗണ്‍ലോഡ് ചെയ്യാന്‍';
+
+  @override
+  String get label_icon_extracted_content =>
+      'പ്രസിദ്ധീകരണങ്ങളിൽനിന്നുള്ള പരാമർശങ്ങൾ';
+
+  @override
+  String get label_icon_footnotes => 'അടിക്കുറിപ്പുകള്‍';
+
+  @override
+  String get label_icon_marginal_references => 'ഒത്തുവാക്യങ്ങള്‍';
+
+  @override
+  String get label_icon_parallel_translations => 'സമാന്തരഭാഷാന്തരങ്ങള്‍';
+
+  @override
+  String get label_icon_scroll_down => 'താഴേക്ക് നീക്കാൻ';
+
+  @override
+  String get label_icon_search_suggestion => 'തിരയാന്‍ ഉദ്ദേശിക്കുന്നത്';
+
+  @override
+  String get label_icon_supplementary_hide =>
+      'പഠനകുറിപ്പുകളുള്ള ഭാഗം മറയ്ക്കുക';
+
+  @override
+  String get label_icon_supplementary_show => 'പഠനകുറിപ്പുകളുള്ള ഭാഗം കാണുക';
+
+  @override
+  String get label_import => 'ഇംപോർട്ട്';
+
+  @override
+  String get label_import_jwpub => 'Importer JWPUB';
+
+  @override
+  String get label_import_playlists => 'പ്ലേലിസ്റ്റുകൾ ഇംപോർട്ട് ചെയ്യുക';
+
+  @override
+  String get label_import_uppercase => 'ഇംപോർട്ട്';
+
+  @override
+  String label_languages_2(Object language1, Object language2) {
+    return '$language1-ഉം $language2-ഉം';
+  }
+
+  @override
+  String label_languages_3_or_more(Object count, Object language) {
+    return '$language കൂടാതെ $count ഭാഷകൾ';
+  }
+
+  @override
+  String get label_languages_more => 'കൂടുതല്‍ ഭാഷകള്‍';
+
+  @override
+  String get label_languages_more_uppercase => 'കൂടുതല്‍ ഭാഷകള്‍';
+
+  @override
+  String get label_languages_recommended => 'ശുപാര്‍ശ ചെയ്യുന്നത്';
+
+  @override
+  String get label_languages_recommended_uppercase => 'ശുപാര്‍ശ ചെയ്യുന്നത്';
+
+  @override
+  String label_last_updated(Object datetime) {
+    return 'അവസാനം കാലികമാക്കിയതനുസരിച്ച് $datetime';
+  }
+
+  @override
+  String get label_marginal_general => 'എല്ലാം';
+
+  @override
+  String get label_marginal_parallel_account => 'സമാന്തരവിവരണം';
+
+  @override
+  String get label_marginal_quotation => 'ഉദ്ധരണി';
+
+  @override
+  String get label_markers => 'ഭാഗങ്ങൾ';
+
+  @override
+  String get label_media_gallery => 'വീഡിയോകളും ചിത്രങ്ങളും';
+
+  @override
+  String get label_memorial => 'Mémorial';
+
+  @override
+  String get label_more => 'കൂടുതലായി';
+
+  @override
+  String get label_not_included => 'തിരഞ്ഞെടുക്കാത്തവ';
+
+  @override
+  String get label_not_included_uppercase => 'തിരഞ്ഞെടുക്കാത്തവ';
+
+  @override
+  String get label_note => 'കുറിപ്പ്';
+
+  @override
+  String get label_note_title => 'ശീർഷകം';
+
+  @override
+  String get label_notes => 'കുറിപ്പുകൾ';
+
+  @override
+  String get label_notes_uppercase => 'കുറിപ്പുകൾ';
+
+  @override
+  String get label_off => 'ഓഫ് ചെയ്യുക';
+
+  @override
+  String get label_on => 'ഓൺ';
+
+  @override
+  String get label_other_articles => 'ഈ ലക്കത്തിലെ മറ്റു ലേഖനങ്ങൾ';
+
+  @override
+  String get label_other_meeting_publications =>
+      'മീറ്റിങ്ങിനുള്ള മറ്റു പ്രസിദ്ധീകരണങ്ങൾ';
+
+  @override
+  String get label_overview => 'ചുരുക്കത്തിൽ';
+
+  @override
+  String get label_paused => 'നിറുത്തിവെച്ചിരിക്കുന്നു';
+
+  @override
+  String get label_pending_updates => 'കാലികമല്ലാത്തവ';
+
+  @override
+  String get label_pending_updates_uppercase => 'കാലികമല്ലാത്തവ';
+
+  @override
+  String get label_picture => 'ചിത്രം';
+
+  @override
+  String get label_pictures => 'ചിത്രങ്ങൾ';
+
+  @override
+  String get label_pictures_videos_uppercase => 'ചിത്രങ്ങളും വീഡിയോകളും';
+
+  @override
+  String get label_playback_position => 'പ്ലേ ചെയ്യേണ്ട സ്ഥാനം';
+
+  @override
+  String get label_playback_speed => 'വേഗത';
+
+  @override
+  String label_playback_speed_colon(Object speed) {
+    return 'വേഗത: $speed';
+  }
+
+  @override
+  String label_playback_speed_normal(Object speed) {
+    return '$speed · സാധാരണ';
+  }
+
+  @override
+  String get label_playing => 'പ്ലേ ചെയ്യുന്നു';
+
+  @override
+  String get label_playing_pip => 'പിക്ചർ-ഇൻ-പിക്ചറിൽ പ്ലേ ആകുന്നു';
+
+  @override
+  String label_playlist_duration(Object number) {
+    return '$number മിനിട്ട്';
+  }
+
+  @override
+  String label_playlist_items(Object count) {
+    return '$count എണ്ണം';
+  }
+
+  @override
+  String label_playlist_midweek_meeting(Object date) {
+    return 'ജീവിത-സേവന യോഗം · $date';
+  }
+
+  @override
+  String get label_playlist_name => 'പ്ലേലിസ്റ്റിന്‍റെ പേര്';
+
+  @override
+  String label_playlist_watchtower_study(Object date) {
+    return 'വീക്ഷാഗോപുരപഠനം · $date';
+  }
+
+  @override
+  String get label_playlist_when_done => 'കഴിയുമ്പോൾ...';
+
+  @override
+  String get label_reference_works => 'പരാമര്‍‌ശങ്ങൾ';
+
+  @override
+  String get label_related_scriptures => 'ബന്ധപ്പെട്ട തിരുവെഴുത്തുകൾ';
+
+  @override
+  String get label_repeat => 'ആവര്‍ത്തിക്കുക';
+
+  @override
+  String get label_repeat_all => 'എല്ലാം വീണ്ടും പ്ലേ ചെയ്യുക';
+
+  @override
+  String get label_repeat_all_short => 'എല്ലാം';
+
+  @override
+  String get label_repeat_off => 'വീണ്ടും പ്ലേ ചെയ്യുന്നത് നിറുത്തുക';
+
+  @override
+  String get label_repeat_one => 'വീണ്ടും കേൾക്കാൻ';
+
+  @override
+  String get label_repeat_one_short => 'ഒന്ന്';
+
+  @override
+  String get label_research_guide => 'ഗവേഷണസഹായി';
+
+  @override
+  String get label_search_jworg => 'JW.ORG-ൽ സേർച്ച് ചെയ്യുക';
+
+  @override
+  String get label_search_playlists => 'പ്ലേലിസ്റ്റ് കണ്ടുപിടിക്കുക';
+
+  @override
+  String get label_seek_back_5 => '5 സെക്കന്‍റ് പിന്നിലേക്ക്';
+
+  @override
+  String get label_seek_forward_15 => '15 സെക്കന്‍റ് മുന്നിലേക്ക്';
+
+  @override
+  String get label_select_a_week => 'ആഴ്ച തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get label_select_markers => 'ഭാഗങ്ങൾ തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get label_settings => 'ക്രമീകരണങ്ങള്‍';
+
+  @override
+  String get label_settings_airplay => 'എയർപ്ലേ';
+
+  @override
+  String get label_settings_airplay_disconnect => 'എയർപ്ലേ വിച്ഛേദിക്കുക';
+
+  @override
+  String get label_settings_cast => 'കാസ്റ്റ് ചെയ്യുക';
+
+  @override
+  String get label_settings_cast_disconnect => 'കാസ്റ്റ് വിച്ഛേദിക്കുക';
+
+  @override
+  String label_share_start_at(Object marker) {
+    return '$marker-ൽ തുടങ്ങുക';
+  }
+
+  @override
+  String get label_shuffle_off => 'ക്രമം അനുസരിച്ച് കേൾക്കാൻ';
+
+  @override
+  String get label_shuffle_on => 'ക്രമം ഇടകലർത്താൻ';
+
+  @override
+  String get label_sort_frequently_used => 'കൂടെക്കൂടെ ഉപയോഗിക്കുന്നവ';
+
+  @override
+  String get label_sort_largest_size => 'വലുപ്പമനുസരിച്ച്';
+
+  @override
+  String get label_sort_publication_symbol => 'പ്രസിദ്ധീകരണചിഹ്നം';
+
+  @override
+  String get label_sort_rarely_used => 'ഇടയ്ക്കുമാത്രം ഉപയോഗിക്കുന്നവ';
+
+  @override
+  String get label_sort_title => 'പേര്';
+
+  @override
+  String get label_sort_year => 'വർഷം';
+
+  @override
+  String label_streaming_media(Object title) {
+    return 'സംപ്രേഷണം നടക്കുന്നത്: $title';
+  }
+
+  @override
+  String get label_study_bible_content_available =>
+      'പഠനബൈബിൾകുറിപ്പുകൾ ലഭ്യമാണ്';
+
+  @override
+  String get label_study_content => 'പഠനവിവരങ്ങൾ';
+
+  @override
+  String get label_supplemental_videos => 'കൂടെയുള്ള വീഡിയോകൾ';
+
+  @override
+  String get label_support_code => 'കോഡ്';
+
+  @override
+  String get label_support_code_uppercase => 'കോഡ്';
+
+  @override
+  String get label_tags => 'ടാഗുകൾ';
+
+  @override
+  String get label_tags_uppercase => 'ടാഗുകൾ';
+
+  @override
+  String get label_text_size_slider => 'അക്ഷരവലുപ്പം മാറ്റാനുള്ള സഹായി';
+
+  @override
+  String get label_thumbnail_publication => 'പ്രസിദ്ധീകരണത്തിന്‍റെ ലഘുചിത്രം';
+
+  @override
+  String get label_topics_publications_media =>
+      'വിഷയങ്ങൾ, പ്രസിദ്ധീകരണങ്ങൾ, മീഡിയ';
+
+  @override
+  String label_trim_current(Object timecode) {
+    return 'ഇപ്പോൾ $timecode';
+  }
+
+  @override
+  String label_trim_end(Object timecode) {
+    return 'അവസാനം $timecode';
+  }
+
+  @override
+  String label_trim_start(Object timecode) {
+    return 'തുടക്കം $timecode';
+  }
+
+  @override
+  String label_units_storage_bytes(Object number) {
+    return '$number ബൈറ്റുകൾ';
+  }
+
+  @override
+  String label_units_storage_gb(Object number) {
+    return '$number GB';
+  }
+
+  @override
+  String label_units_storage_kb(Object number) {
+    return '$number KB';
+  }
+
+  @override
+  String label_units_storage_mb(Object number) {
+    return '$number MB';
+  }
+
+  @override
+  String label_units_storage_tb(Object number) {
+    return '$number TB';
+  }
+
+  @override
+  String get label_untagged => 'ടാഗ് ചെയ്യാത്തവ';
+
+  @override
+  String get label_unused_bookmark => 'ഉപയോഗിക്കാത്ത ബുക്ക്‌മാർക്ക്';
+
+  @override
+  String get label_update_available => 'പുതുക്കിയ പതിപ്പ് ലഭ്യമാണ്';
+
+  @override
+  String get label_videos => 'വീഡിയോകൾ';
+
+  @override
+  String get label_view_original => 'ആദ്യത്തേത്';
+
+  @override
+  String get label_volume_level => 'ശബ്ദത്തിന്റെ അളവ്';
+
+  @override
+  String label_volume_percent(Object value) {
+    return '$value ശതമാനം';
+  }
+
+  @override
+  String get label_weeks => 'ആഴ്ചകള്‍';
+
+  @override
+  String get label_whats_new_1_day_ago => 'ഒരു ദിവസം മുമ്പ്';
+
+  @override
+  String get label_whats_new_1_hour_ago => 'ഒരു മണിക്കൂർ മുമ്പ്';
+
+  @override
+  String get label_whats_new_1_minute_ago => 'ഒരു മിനിട്ട് മുമ്പ്';
+
+  @override
+  String get label_whats_new_1_month_ago => 'Il y a 1 mois';
+
+  @override
+  String get label_whats_new_1_year_ago => 'Il y a 1 an';
+
+  @override
+  String get label_whats_new_earlier => 'മുമ്പുള്ളവ';
+
+  @override
+  String get label_whats_new_last_month => 'കഴിഞ്ഞ മാസം';
+
+  @override
+  String label_whats_new_multiple_days_ago(Object count) {
+    return '$count ദിവസം മുമ്പ്';
+  }
+
+  @override
+  String label_whats_new_multiple_hours_ago(Object count) {
+    return '$count മണിക്കൂർ മുമ്പ്';
+  }
+
+  @override
+  String label_whats_new_multiple_minutes_ago(Object count) {
+    return '$count മിനിട്ടു മുമ്പ്';
+  }
+
+  @override
+  String label_whats_new_multiple_months_ago(Object count) {
+    return 'Il y a $count mois';
+  }
+
+  @override
+  String label_whats_new_multiple_year_ago(Object count) {
+    return 'Il y a $count ans';
+  }
+
+  @override
+  String get label_whats_new_multiple_seconds_ago => 'Il y a quelques secondes';
+
+  @override
+  String get label_whats_new_this_month => 'ഈ മാസം';
+
+  @override
+  String get label_whats_new_this_week => 'ഈ ആഴ്ച';
+
+  @override
+  String get label_whats_new_today => 'ഇന്ന്';
+
+  @override
+  String label_yeartext_currently(Object language) {
+    return 'നിലവിൽ: $language';
+  }
+
+  @override
+  String get label_yeartext_language => 'വാർഷികവാക്യം കാണേണ്ട ഭാഷ';
+
+  @override
+  String get label_yeartext_meetings_tab => 'മീറ്റിങ്ങ് ടാബ് ഭാഷ പോലെ';
+
+  @override
+  String get label_yeartext_off => 'വാർഷികവാക്യം കാണിക്കില്ല';
+
+  @override
+  String labels_media_player_elapsed_time(
+    Object time_elapsed,
+    Object total_duration,
+  ) {
+    return '$total_duration-ൽ $time_elapsed പിന്നിട്ടു';
+  }
+
+  @override
+  String get labels_pip_exit => 'പിക്ചർ ഇൻ പിക്ചർ മോഡിൽനിന്ന് പുറത്തുകടക്കുക';
+
+  @override
+  String get labels_pip_play => 'പിക്ചർ ഇൻ പിക്ചർ';
+
+  @override
+  String get labels_this_week => 'ഈ ആഴ്ച';
+
+  @override
+  String get message_access_file_permission_rationale_description =>
+      'പ്രസിദ്ധീകരണങ്ങളും ഓഡിയോ വീഡിയോ ഫയലുകളും ബാക്കപ്പുകളും ആപ്പിലേക്ക് ഇമ്പോർട്ട് ചെയ്യാൻ അനുവാദം കൊടുക്കുന്നതിന് അടുത്ത മെസേജിലെ അനുവദിക്കുക എന്നതിൽ ക്ലിക്ക് ചെയ്യുക.';
+
+  @override
+  String get message_access_file_permission_rationale_title =>
+      'നിങ്ങളുടെ ഫയലുകളിലേക്ക് പ്രവേശിക്കാൻ JW ലൈബ്രറിക്ക് അനുവാദം വേണം';
+
+  @override
+  String get message_accessibility_narrator_enabled =>
+      'ആഖ്യാതാവ് പ്രവർത്തിക്കുന്നതിനാൽ അടയാളപ്പെടുത്താന്‍ കഴിയില്ല.';
+
+  @override
+  String get message_accessibility_talkback_enabled =>
+      'ടോക്ക്ബാക്ക് ഓണായിരിക്കുന്നതിനാൽഅടയാളപ്പെടുത്താന്‍ കഴിയില്ല.';
+
+  @override
+  String get message_accessibility_voiceover_enabled =>
+      'വോയ്സ് ഓവര്‍ ഓണായിരിക്കുന്നതിനാൽഅടയാളപ്പെടുത്താന്‍ കഴിയില്ല.';
+
+  @override
+  String get message_added_to_playlist => 'പ്ലേലിസ്റ്റിൽ ചേർത്തു';
+
+  @override
+  String message_added_to_playlist_name(Object playlistItem) {
+    return 'Ajouté à la liste de lecture « \'$playlistItem »';
+  }
+
+  @override
+  String get message_auto_update_pubs =>
+      'ഭാവിയില്‍, പ്രസിദ്ധീകരണങ്ങള്‍ സ്വയം പുതുക്കപ്പെടാന്‍ നിങ്ങള്‍ ആഗ്രഹിക്കുന്നുവോ?';
+
+  @override
+  String get message_backup_create_explanation =>
+      'കുറിപ്പുകൾ, ടാഗുകൾ, അടയാളങ്ങൾ, ഇഷ്ടപ്പെട്ടവ, ബുക്ക്മാർക്കുകൾ എന്നിവ സൂക്ഷിക്കുക';
+
+  @override
+  String get message_clear_cache => 'Suppression du cache en cours...';
+
+  @override
+  String get message_catalog_downloading =>
+      'പുതിയ കാറ്റലോഗ് ഡൗണ്‌ലോഡ് ചെയ്യുന്നു';
+
+  @override
+  String get message_catalog_fail => 'കാറ്റലോഗ് പുതുക്കാൻ കഴിഞ്ഞില്ല';
+
+  @override
+  String get message_catalog_new => 'പുതിയ പ്രസിദ്ധീകരണങ്ങൾ ലഭ്യമാണ്';
+
+  @override
+  String get message_catalog_success => 'കാറ്റലോഗ് പുതുക്കിയിരിക്കുന്നു';
+
+  @override
+  String get message_catalog_up_to_date => 'കാറ്റലോഗ് കാലികമാണ്';
+
+  @override
+  String get message_checking => 'പരിശോധിക്കുന്നു...';
+
+  @override
+  String get message_choose_playlist => 'പ്ലേലിസ്റ്റ് തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get message_coaching_change_speed => 'വേഗത മാറ്റുക';
+
+  @override
+  String get message_coaching_change_speed_description =>
+      'മുകളിലേക്കോ താഴേക്കോ തൊട്ടുനീക്കുക';
+
+  @override
+  String get message_coaching_more_button => '\'കൂടുതലായി\' ബട്ടൺ';
+
+  @override
+  String get message_coaching_more_button_description =>
+      '\"നീക്കം ചെയ്യുക\" എന്നതുപോലുള്ള കൂടുതൽ ഓപ്ഷനുകൾക്കായി തൊടുക';
+
+  @override
+  String get message_coaching_next_prev_marker => 'അടുത്ത/പിന്നിലുള്ള അടയാളം';
+
+  @override
+  String get message_coaching_next_prev_marker_description =>
+      'ഇടത്തേക്കോ വലത്തേക്കോ തൊട്ടുനീക്കുക';
+
+  @override
+  String get message_coaching_play_pause => 'നിശ്ചലമാക്കുക/പ്ലേ ചെയ്യുക';
+
+  @override
+  String get message_coaching_play_pause_description =>
+      'രണ്ടു വിരലുകൾകൊണ്ട് തൊടുക';
+
+  @override
+  String get message_coaching_playlists =>
+      'വീഡിയോകൾക്കും ഓഡിയോകൾക്കും ചിത്രങ്ങൾക്കും ആയി പ്ലേലിസ്റ്റ് ഉണ്ടാക്കുക. അത് ഉപയോഗിക്കാനും അതിൽ മാറ്റം വരുത്താനും “വ്യക്തിപരമായ പഠനം” എന്ന ടാബിലേക്കു പോകുക.';
+
+  @override
+  String get message_coaching_publications_download =>
+      'വീഡിയോകൾ കിട്ടുന്നതിന് ആദ്യം ഓരോ പ്രസിദ്ധീകരണവും ഡൗൺലോഡ് ചെയ്യണം.';
+
+  @override
+  String get message_confirm_delete => 'നീക്കം ചെയ്യട്ടെ?';
+
+  @override
+  String get message_confirm_stop_download =>
+      'ഡൗണ്‍ലോഡ് ചെയ്യുന്നത് നിറുത്തട്ടെ?';
+
+  @override
+  String get message_content_not_available => 'പ്രസിദ്ധീകരണം ലഭ്യമല്ല';
+
+  @override
+  String get message_content_not_available_in_selected_language =>
+      'നിങ്ങളുടെ ഭാഷയിൽ വിവരങ്ങളെല്ലാം ലഭ്യമല്ല.';
+
+  @override
+  String get message_delete_failure_title => 'നീക്കം ചെയ്യാനായില്ല';
+
+  @override
+  String get message_delete_publication_media =>
+      'ഈ പ്രസിദ്ധീകരണത്തിനൊപ്പം, ഇതിനോട് ബന്ധപ്പെട്ട ഒരു ഓഡിയോ/വീഡിയോ ഉണ്ട്. ഏതാണ് നീക്കം ചെയ്യേണ്ടത്?';
+
+  @override
+  String message_delete_publication_media_multiple(Object count) {
+    return 'ഈ പ്രസിദ്ധീകരണത്തിനൊപ്പം, ഇതിനോട് ബന്ധപ്പെട്ട $count ഓഡിയോ/വീഡിയോ ഉണ്ട്. ഏതാണ് നീക്കം ചെയ്യേണ്ടത്?';
+  }
+
+  @override
+  String get message_delete_publication_videos =>
+      'ഇത് ഈ പ്രസിദ്ധീകരണത്തിന്‍റെ വീഡിയോകളും നീക്കം ചെയ്യും';
+
+  @override
+  String get message_discard_changes => 'മാറ്റങ്ങൾ വരുത്തണ്ട';
+
+  @override
+  String get message_discard_changes_title => 'മാറ്റങ്ങൾ വരുത്തണോ?';
+
+  @override
+  String get message_do_not_close_app => 'ദയവായി ഈ ആപ്പ് അടയ്ക്കരുത്.';
+
+  @override
+  String get message_download_complete => 'ഡൗൺലോഡ് പൂർത്തിയായി';
+
+  @override
+  String get message_download_from_jworg =>
+      'ഫയലുകൾ ഡൗൺലോഡ് ചെയ്യുന്നതിന് jw.org-ലെ ഈ പേജിലേക്കു പോകുക.';
+
+  @override
+  String get message_download_from_jworg_title =>
+      'JW.ORG-ൽ നിന്നും ഫയലുകൾ ഡൗൺലോഡ് ചെയ്യുക';
+
+  @override
+  String get message_download_publications_for_meeting =>
+      'മീറ്റിങ്ങുകള്‍ക്ക് ഉപയോഗിക്കുന്ന ഈ പ്രസിദ്ധീകരണങ്ങള്‍ ഡൗണ്‍ലോഡ് ചെയ്യുക';
+
+  @override
+  String get message_download_research_guide =>
+      'സഹായകമായ പരാമർശങ്ങൾക്ക് ഏറ്റവും പുതിയ ഗവേഷണസഹായി ഡൗണ്‍ലോഡ് ചെയ്യുക.';
+
+  @override
+  String get message_download_will_close_item =>
+      'ഡൗൺലോഡ് ചെയ്യുമ്പോൾ ഇത് അടഞ്ഞുപോകും.';
+
+  @override
+  String get message_empty_audio => 'ഓഡിയോ ലഭ്യമല്ല';
+
+  @override
+  String get message_empty_pictures_videos => 'ചിത്രങ്ങളും വീഡിയോകളും ലഭ്യമല്ല';
+
+  @override
+  String get message_file_cannot_open =>
+      'ഈ ഫയൽ JW ലൈബ്രറിയിൽ തുറക്കാൻ കഴിയില്ല.';
+
+  @override
+  String message_file_corrupted(Object filename) {
+    return '\"$filename\" JW ലൈബ്രറിയിലേക്ക് ഇംപോർട്ട് ചെയ്യാൻ പറ്റുന്നില്ല. വീണ്ടും ഡൗൺലോഡ് ചെയ്യുക.';
+  }
+
+  @override
+  String get message_file_corrupted_title => 'ഫയലിന് പ്രശ്നമുണ്ട്';
+
+  @override
+  String message_file_fail_multiple(Object number) {
+    return '$number ഫയലുകൾ ഇംപോർട്ട് ചെയ്തില്ല';
+  }
+
+  @override
+  String get message_file_failed => 'ഒരു ഫയൽ ഇംപോർട്ട് ചെയ്തില്ല';
+
+  @override
+  String get message_file_found =>
+      'ഇവിടെ നിന്ന് ഒരു ഫയൽ കൂടെ JW ലൈബ്രറിയിലേക്ക് ഇംപോർട്ട് ചെയ്യാൻ ലഭ്യമാണ്. അങ്ങനെ ചെയ്യണോ?';
+
+  @override
+  String message_file_found_multiple(Object number) {
+    return 'ഇവിടെ നിന്ന് $numberഫയലുകൾ കൂടെ JW ലൈബ്രറിയിലേക്ക് ഇംപോർട്ട്ചെയ്യാൻ ലഭ്യമാണ്. അങ്ങനെ ചെയ്യണോ?';
+  }
+
+  @override
+  String get message_file_found_title => 'കൂടുതൽ ഫയലുകൾ ഉണ്ട്';
+
+  @override
+  String get message_file_import_complete => 'ഇംപോർട്ട് പൂർത്തിയായി';
+
+  @override
+  String get message_file_import_fail => 'ഈ ഫയൽ ഇംപോർട്ട് ചെയ്യാനായില്ല.';
+
+  @override
+  String get message_file_importing => 'ഒരു ഫയൽ ബാക്കിയുണ്ട്';
+
+  @override
+  String message_file_importing_multiple(Object number) {
+    return '$number ഫയലുകൾ ബാക്കിയുണ്ട്';
+  }
+
+  @override
+  String get message_file_importing_title => 'ഫയലുകൾ ഇംപോർട്ട്ചെ യ്യുന്നു';
+
+  @override
+  String message_file_importing_name(Object fileName) {
+    return 'Importation du fichier $fileName en cours…';
+  }
+
+  @override
+  String message_file_missing_pub(Object symbol) {
+    return 'ഇതിന്റെ പ്രസിദ്ധീകരണം കണ്ടെത്താനായില്ല. ഒന്നുകിൽ \"$symbol\" പ്രസിദ്ധീകരണം ഇൻസ്റ്റാൾ ചെയ്തതിനു ശേഷം വീണ്ടും ശ്രമിക്കുക. അല്ലെങ്കിൽ മറ്റൊരു പ്രസിദ്ധീകരണത്തിൽ ഇതിന്റെ പരാമർശം ഉണ്ടെങ്കിൽ അവിടെനിന്ന് നേരിട്ട് ഈ ഫയൽ ഇംപോർട്ട് ചെയ്യുക.';
+  }
+
+  @override
+  String get message_file_missing_pub_title =>
+      'പ്രസിദ്ധീകരണം ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല';
+
+  @override
+  String get message_file_not_recognized =>
+      'JW ലൈബ്രറിയിലുള്ള ഒന്നുമായി ഈ ഫയൽ ചേരുന്നില്ല. ചേരുന്ന ഒരു പ്രസിദ്ധീകരണം ആദ്യം ഡൗണ്‍ലോഡ് ചെയ്തുക, അല്ലെങ്കിൽ മറ്റൊരു മീഡിയ ഫയൽ തിരഞ്ഞെടുക്കുക.';
+
+  @override
+  String get message_file_not_recognized_title => 'ഫയൽ തിരിച്ചറിയുന്നില്ല';
+
+  @override
+  String get message_file_not_supported_title => 'ഫയല്‍ പിന്തുണയ്ക്കുന്നില്ല';
+
+  @override
+  String get message_file_success =>
+      'ഒരു ഫയൽ പരിശോധിച്ച് JW ലൈബ്രറിയിലേക്കു ഇംപോർട്ട് ചെയ്തിട്ടുണ്ട്';
+
+  @override
+  String message_file_success_multiple(Object number) {
+    return '$number ഫയലുകൾ പരിശോധിച്ച് JW ലൈബ്രറിയിലേക്കു ഇംപോർട്ട് ചെയ്തിട്ടുണ്ട്';
+  }
+
+  @override
+  String get message_file_unknown_type => 'ഈ ഫയൽ തുറക്കാനാകുന്നില്ല';
+
+  @override
+  String get message_file_wrong => 'ഫയലിന്റെ പേര് തെറ്റാണ്.';
+
+  @override
+  String get message_file_wrong_title => 'തെറ്റായ ഫയൽ';
+
+  @override
+  String get message_full_screen_left_swipe =>
+      'നാവിഗേറ്റ് ചെയ്യുന്നതിനായി ഇടത്തുനിന്നു തൊട്ടുനീക്കുക.';
+
+  @override
+  String get message_full_screen_title =>
+      'ഇപ്പോള്‍ മുഴുവന്‍ സ്ക്രീനിലാണ് കാണുന്നത്';
+
+  @override
+  String get message_full_screen_top_swipe =>
+      'ചെറിയ സ്ക്രീനിലേക്കു മാറാന്‍ മുകളില്‍നിന്നു തൊട്ടുനീക്കുക.';
+
+  @override
+  String get message_help_us_improve =>
+      'JW ലൈബ്രറി അൽപ്പം മുമ്പ് ക്രാഷായി. ഡയഗ്നോസ്‌റ്റിക്ക് ഡാറ്റ ഞങ്ങൾക്ക് അയച്ചുതരാൻ നിങ്ങൾ ആഗ്രഹിക്കുന്നുണ്ടോ? ആ വിവരങ്ങൾ ലഭിച്ചാൽ ആപ്പ് കൂടുതൽ കാര്യക്ഷമമാക്കാൻ ഞങ്ങൾക്ക് കഴിയും.';
+
+  @override
+  String get message_help_us_improve_title => 'മെച്ചപ്പെടാൻ സഹായിക്കുക';
+
+  @override
+  String get message_import_jwlsl_playlist =>
+      'ഈ പകർപ്പിൽ JW ലൈബ്രറി ആംഗ്യഭാഷാ ആപ്ലിക്കേഷനിൽനിന്നുള്ള പ്ലേലിസ്റ്റുകളുണ്ട്. ഇംപോർട്ട് ചെയ്യട്ടേ?';
+
+  @override
+  String get message_install_failure =>
+      'ഇന്‍സ്റ്റലേഷന്‍ പൂര്‍ത്തിയാക്കാനായില്ല.';
+
+  @override
+  String get message_install_failure_description =>
+      'JW ലൈബ്രറിക്ക് ഇത് ഇൻസ്റ്റാൾ ചെയ്യാൻ സാധിച്ചില്ല. ദയവായി ഒന്നുകൂടെ ഡൗൺലോഡ് ചെയ്ത് ഇൻസ്റ്റാൾ ചെയ്യുക.';
+
+  @override
+  String get message_install_failure_title => 'ഇന്‍സ്റ്റലേഷന്‍ പരാജയപ്പെട്ടു';
+
+  @override
+  String get message_install_latest =>
+      'ഈ പ്രസിദ്ധീകരണം ഇൻസ്റ്റാൾ ചെയ്യാൻ JW ലൈബ്രറിയുടെ ഏറ്റവും പുതിയ പതിപ്പിലേക്ക് മാറുക.';
+
+  @override
+  String get message_install_media_extensions =>
+      'Microsoft Store-ൽ നിന്ന് HEIF ഇമേജും HEVC വീഡിയോ എക്സ്റ്റെൻഷനും ദയവായി ഇൻസ്റ്റാൾ ചെയ്ചുക.';
+
+  @override
+  String get message_install_study_edition =>
+      'പുതിയ ലോക ഭാഷാന്തരത്തിലെ ബുക്ക്മാർക്കുകൾ, അടയാളങ്ങൾ, കുറിപ്പുകൾ എന്നിവ പഠനപ്പതിപ്പിലേക്കു മാറ്റപ്പെടും.';
+
+  @override
+  String get message_install_study_edition_title =>
+      'പഠനപ്പതിപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക';
+
+  @override
+  String get message_install_success_study_edition =>
+      'പുതിയ ലോക ഭാഷാന്തരത്തിലെ അടയാളങ്ങൾ, കുറിപ്പുകൾ എന്നിവ പഠനപ്പതിപ്പിലേക്ക് മാറ്റിയിരിക്കുന്നു.';
+
+  @override
+  String get message_install_success_title => 'ഇൻസ്റ്റലേഷൻ വിജയിച്ചു';
+
+  @override
+  String get message_installing => 'ഇൻസ്റ്റാൾ ചെയ്യുന്നു...';
+
+  @override
+  String get message_item_unavailable =>
+      'ഫയൽ ഇപ്പോൾ ലഭ്യമല്ല. വീണ്ടും ശ്രമിക്കുക, അഥവാ ഉപകരണത്തിലുള്ള ഫയൽ ഇംപോർട്ട് ചെയ്യുക.';
+
+  @override
+  String get message_item_unavailable_title => 'ഫയൽ ലഭ്യമല്ല';
+
+  @override
+  String message_large_file_warning(Object size) {
+    return 'ഈ ഫയൽ $size ഉണ്ട്. നിങ്ങളുടെ ഉപകരണത്തിലെ കുറെ സ്ഥലം ഇതിനു വേണ്ടിവരും. ഈ ഫയൽ ഇംപോർട്ട് ചെയ്യാൻ ആഗ്രഹിക്കുന്നോ?';
+  }
+
+  @override
+  String get message_large_file_warning_title => 'വലിയ ഫയൽ';
+
+  @override
+  String get message_media_starting_may_2016 =>
+      '2016 മെയ് മുതലോ അതിനു ശേഷമുള്ളതോ ആയ യോഗങ്ങൾക്കുള്ള പ്രസിദ്ധീകരണങ്ങൾ ഇതിൽ ഉൾപ്പെടുന്നു.';
+
+  @override
+  String message_media_up_next(Object title) {
+    return 'അടുത്തത്: $title';
+  }
+
+  @override
+  String get message_migration_failure_study_edition =>
+      'പുതിയ ലോക ഭാഷാന്തരത്തിലെ അടയാളങ്ങൾ, കുറിപ്പുകൾ എന്നിവ പഠനപ്പതിപ്പിലേക്ക് മാറ്റിയിട്ടില്ല. പഠനപ്പതിപ്പ് നീക്കം ചെയ്തശേഷം വീണ്ടും ഡൗൺലോഡ് ചെയ്തുനോക്കുക.';
+
+  @override
+  String get message_migration_failure_title => 'മാറ്റാൻ കഴിഞ്ഞില്ല';
+
+  @override
+  String get message_migration_study_edition =>
+      'കുറിപ്പുകളും അടയാളങ്ങളും പഠനപ്പതിപ്പിലേക്ക് മാറ്റുന്നതിനാൽ കാത്തിരിക്കുക. കുറച്ചു സമയമെടുത്തേക്കാം.';
+
+  @override
+  String get message_missing_download_location =>
+      'ഡൗണ്‍ലോഡ് ചെയ്യേണ്ടത് എവിടെയാണെന്ന് ദയവായി സെറ്റിങ്ങില്‍ നിന്ന് തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get message_missing_download_location_title =>
+      'ഡൗണ്‍ലോഡ് ചെയ്യാനാകുന്നില്ല';
+
+  @override
+  String get message_missing_download_location_windows_n =>
+      'ഡൗൺലോഡ് ചെയ്യേണ്ട സ്ഥലം ലഭ്യമല്ല.';
+
+  @override
+  String get message_name_taken => 'ഈ പേര് നിലവിലുള്ളതാണ്.';
+
+  @override
+  String get message_no_audio_programs =>
+      'ഓഡിയോ പരിപാടികളൊന്നും ഈ ഭാഷയിൽ ലഭ്യമല്ല.';
+
+  @override
+  String get message_no_content => 'ഒന്നും ലഭ്യമല്ല';
+
+  @override
+  String get message_no_lyrics => 'Aucune parole disponible';
+
+  @override
+  String get message_no_footnotes => 'അടിക്കുറിപ്പുകള്‍ ഇല്ല.';
+
+  @override
+  String get message_no_internet_audio =>
+      'ഓഡിയോ ലഭ്യമാണോ എന്ന് അറിയാൻ ഇന്‍റർനെറ്റിലേയ്ക്ക് ബന്ധിപ്പിക്കുക';
+
+  @override
+  String get message_no_internet_audio_programs =>
+      'ലഭ്യമായ ഓഡിയോ പരിപാടികൾ കാണാൻ ഇന്‍റർനെറ്റിലേയ്ക്ക് ബന്ധിപ്പിക്കുക.';
+
+  @override
+  String get message_no_internet_connection =>
+      'ഇന്‍റര്‍നെറ്റുമായി ബന്ധിപ്പിക്കുക.';
+
+  @override
+  String get message_no_internet_connection_title => 'ഇന്‍റര്‍നെറ്റ് ലഭ്യമല്ല';
+
+  @override
+  String get message_no_internet_language =>
+      'ലഭ്യമായ ഭാഷകൾ കാണാൻ ഇന്‍റർനെറ്റിലേയ്ക്ക് ബന്ധിപ്പിക്കുക.';
+
+  @override
+  String get message_no_internet_media =>
+      'ലഭ്യമായ ഓഡിയോ വീഡിയോ പരിപാടികൾ കാണാൻ ഇന്‍റർനെറ്റിലേയ്ക്ക് ബന്ധിപ്പിക്കുക.';
+
+  @override
+  String get message_no_internet_meeting =>
+      'ലഭ്യമായ യോഗപരിപാടികൾ കാണുന്നതിന് ഇന്റർനെറ്റുമായി ബന്ധിപ്പിക്കുക.';
+
+  @override
+  String get message_no_internet_publications =>
+      'ലഭ്യമായ പ്രസിദ്ധീകരണങ്ങൾ കാണുന്നതിന് ഇന്റർനെറ്റുമായി ബന്ധിപ്പിക്കുക.';
+
+  @override
+  String get message_no_internet_videos_media =>
+      'ലഭ്യമായ വീഡിയോകൾ കാണാൻ ഇന്‍റർനെറ്റിലേയ്ക്ക് ബന്ധിപ്പിക്കുക.';
+
+  @override
+  String get message_no_items_audios =>
+      'Il n\'y a pas d\'audios disponibles dans cette langue.';
+
+  @override
+  String get message_no_items_publications =>
+      'Il n\'y a pas de publications disponibles dans cette langue.';
+
+  @override
+  String get message_no_items_videos =>
+      'Il n\'y a pas de vidéos disponibles dans cette langue.';
+
+  @override
+  String get message_no_marginal_references => 'ഒത്തുവാക്യങ്ങള്‍ ഇല്ല.';
+
+  @override
+  String get message_no_media => 'ഓഡിയോ വീഡിയോ പരിപാടികള്‍ ഡൗണ്‍ലോഡ് ചെയ്യുക';
+
+  @override
+  String get message_no_media_items =>
+      'ഈ ഭാഷയിൽ പുതിയ ഓഡിയോ വീഡിയോ പരിപാടികൾ ഇല്ല.';
+
+  @override
+  String get message_no_media_title => 'ഓഡിയോ വീഡിയോ ഇല്ല';
+
+  @override
+  String get message_no_midweek_meeting_content =>
+      'Aucun contenu pour la réunion de semaine pour cette date.';
+
+  @override
+  String get message_no_weekend_meeting_content =>
+      'Aucun contenu pour pour la réunions du weekend pour cette date.';
+
+  @override
+  String get message_no_ministry_publications =>
+      'ശുശ്രൂഷയ്ക്കുള്ള പ്രസിദ്ധീകരണങ്ങൾ ഈ ഭാഷയിൽ ലഭ്യമല്ല.';
+
+  @override
+  String get message_no_notes =>
+      'വ്യക്തിപരമായ പഠനത്തിനു കുറിപ്പുകൾ തയ്യാറാക്കുക';
+
+  @override
+  String get message_no_other_bibles =>
+      'ഈ അധ്യായമുള്ള മറ്റു ബൈബിളുകള്‍ ലഭ്യമല്ല.';
+
+  @override
+  String get message_no_playlist_items =>
+      'കാണാനോ കേൾക്കാനോ കഴിയേണ്ടതിന് ഇവിടേക്ക് എന്തെങ്കിലും ചേർക്കുക';
+
+  @override
+  String get message_no_playlists =>
+      'വീഡിയോകളുടെയും ഓഡിയോകളുടെയും ചിത്രങ്ങളുടെയും പ്ലേലിസ്റ്റുകൾ ഉണ്ടാക്കുക';
+
+  @override
+  String get message_no_study_content => 'പഠനവിവരങ്ങളില്ല';
+
+  @override
+  String message_no_tags(Object name) {
+    return '\"$name\" എന്നതിൽ നിങ്ങൾ ടാഗ് ചെയ്ത വിവരങ്ങൾ ഇവിടെ കാണാം.';
+  }
+
+  @override
+  String get message_no_topics_found => 'വിഷയങ്ങൾ കണ്ടെത്തിയില്ല.';
+
+  @override
+  String get message_no_verses_available =>
+      'ഈ ബൈബിൾ പുസ്തകത്തിലെ വാക്യങ്ങളൊന്നും ലഭ്യമല്ല.';
+
+  @override
+  String get message_no_videos => 'വീഡിയോകളൊന്നും ഈ ഭാഷയിൽ ലഭ്യമല്ല.';
+
+  @override
+  String get message_no_wifi_connection =>
+      'ഡേറ്റാ ചാർജ് ഈടാക്കിയേക്കാം. എപ്പോഴും മൊബൈൽ ഡാറ്റ വഴി ഡൗണ്‍ലോഡ് ചെയ്യുന്നതിന് സെറ്റിങ്ങിൽ ക്രമീകരിക്കാവുന്നതാണ്. മുന്നോട്ട് പോകണോ?';
+
+  @override
+  String get message_no_wifi_connection_missing_items =>
+      'എല്ലാം പ്ലേ ചെയ്യണമെങ്കിൽ ചിലത് സ്ട്രീം ചെയ്യേണ്ടതുണ്ട്. ഡേറ്റാ ചാർജ് ഈടാക്കിയേക്കാം. തുടരണോ?';
+
+  @override
+  String get message_not_enough_storage =>
+      'ഈ പ്രസിദ്ധീകരണം ഡൗണ്‍ലോഡ് ചെയ്യുന്നതിന് ആവശ്യമായ സ്ഥലമില്ല. ക്രമീകരണങ്ങള്‍ ഉപയോഗിച്ച് സംഭരണസ്ഥലം ക്രമീകരിക്കുക.';
+
+  @override
+  String get message_not_enough_storage_title => 'ആവശ്യമായ സ്ഥലമില്ല';
+
+  @override
+  String get message_offline_mode_enabled => 'Mode hors ligne activé';
+
+  @override
+  String get message_offline_mode =>
+      'JW ലൈബ്രറി ഇന്‍റർനെറ്റുമായി ബന്ധിപ്പിച്ചിട്ടില്ല. മുന്നോട്ട് പോകണോ?';
+
+  @override
+  String get message_offline_mode_multiple_items =>
+      'JW ലൈബ്രറി ഇന്‍റർനെറ്റുമായി ബന്ധിപ്പിച്ചിട്ടില്ല. ഇതിൽ ചിലത് പ്ലേ ആകണമെങ്കിൽ ഇന്‍റർനെറ്റ് ആവശ്യമാണ്. മുന്നോട്ട് പോകണോ?';
+
+  @override
+  String message_offline_terms(Object url) {
+    return 'JW ലൈബ്രറിക്ക് ഈ ഫയൽ തുറക്കാൻ കഴിഞ്ഞില്ല. ഉപയോഗനിബന്ധനകൾ അംഗീകരിക്കുന്നതിനു മുമ്പ് ഇന്റർനെറ്റ് സൗകര്യമുള്ള ഒരു ഉപകരണത്തിൽ, $url-ൽനിന്ന് നിബന്ധനകൾ വായിക്കുക.';
+  }
+
+  @override
+  String get message_permission_files =>
+      'മറ്റു ആപ്ലിക്കേഷനുകളിലെ ഫയലുകൾ തുറക്കാൻ, നിങ്ങളുടെ ഉപകരണത്തിലുള്ള ഫോള്‍ഡറുകള്‍ തുറക്കാനുള്ള അനുവാദം വേണം.';
+
+  @override
+  String get message_permission_photos =>
+      'ചിത്രങ്ങൾ നിങ്ങളുടെ ഉപകരണത്തിൽ സൂക്ഷിക്കാൻ ഇതു സഹായിക്കും.';
+
+  @override
+  String get message_permission_title => 'അനുവാദം വേണം';
+
+  @override
+  String get message_personal_data_backup_confirmation =>
+      'നിങ്ങള്‍ക്ക് ഉറപ്പാണോ? നിങ്ങളുടെ കുറിപ്പുകളും സവിശേഷായങ്ങളും പിന്നീട് പുനഃസ്ഥാപിക്കുന്നതിന് ഇപ്പോൾ ഒരു പകർപ്പ് ഉണ്ടാക്കാൻ ഞങ്ങൾ നിർദേശിക്കുന്നു.';
+
+  @override
+  String get message_personal_data_backup_found_description =>
+      'അവസാനം അപ്‌ഡേറ്റ് ചെയ്തതപ്പോൾ നഷ്ടമായ നിങ്ങളുടെ കുറിപ്പുകളും സവിശേഷായങ്ങളും അടങ്ങുന്ന ഒരു പകർപ്പ് ഇപ്പോഴും JW ലൈബ്രറിയിൽ ഉണ്ട്. ഏത് പകർപ്പാണ് നിങ്ങൾ സൂക്ഷിക്കാൻ ആഗ്രഹിക്കുന്നത്?';
+
+  @override
+  String get message_personal_data_backup_found_title =>
+      'പകർപ്പ് കണ്ടെത്തിയിരിക്കുന്നു';
+
+  @override
+  String get message_personal_data_delete_backup =>
+      'ഇപ്പോൾ നിങ്ങൾക്ക് ആവശ്യമായതെല്ലാം ഉണ്ടെങ്കിൽ, നഷ്ടമായ കുറിപ്പുകളും സവിശേഷായങ്ങളും അടങ്ങുന്ന പകർപ്പ് നീക്കം ചെയ്യാവുന്നതാണ്. അത് വീണ്ടം പുനഃസ്ഥാപിക്കാൻ കഴിയില്ല. പകർപ്പ് നീക്കം ചെയ്യാൻ നിങ്ങൾ ആഗ്രഹിക്കുന്നുണ്ടോ?';
+
+  @override
+  String get message_personal_data_not_enough_storage =>
+      'എന്തോ കുഴപ്പം സംഭവിച്ചു, JW ലൈബ്രറി തുറക്കാൻ കഴിയുന്നില്ല. ആവശ്യത്തിന് സ്ഥലം ഇല്ലാത്തതുകൊണ്ടായിരിക്കാം.';
+
+  @override
+  String get message_personal_data_restore_internal_backup_description =>
+      'അവസാനം അപ്‌ഡേറ്റ് ചെയ്തതപ്പോൾ നഷ്ടമായ നിങ്ങളുടെ കുറിപ്പുകളും സവിശേഷായങ്ങളും അടങ്ങുന്ന ഒരു പകർപ്പ് ഇപ്പോഴും JW ലൈബ്രറിയിൽ ഉണ്ട്. ആ പകർപ്പ് സൂക്ഷിക്കാൻ നിങ്ങൾ ആഗ്രഹിക്കുന്നുണ്ടോ?';
+
+  @override
+  String get message_personal_data_update_fail_description =>
+      'നിങ്ങളുടെ കുറിപ്പുകളും സവിശേഷായങ്ങളും സൂക്ഷിക്കുന്നതിന് ഒരു പകർപ്പ് ഉണ്ടാക്കുക. അടുത്ത പ്രാവശ്യം ഒരു അപ്‌ഡേറ്റ് ഉണ്ടാകുമ്പോൾ, നിങ്ങൾക്ക് ഈ പകർപ്പ് പുനഃസ്ഥാപിക്കാൻ കഴിഞ്ഞേക്കും.';
+
+  @override
+  String get message_personal_data_update_fail_title =>
+      'എന്തോ കുഴപ്പം സംഭവിച്ചു.';
+
+  @override
+  String get message_playing_pip => 'പിക്ചർ ഇൻ പിക്ചർ പ്ലേ ചെയ്യുന്നു';
+
+  @override
+  String get message_please_select_a_bible =>
+      'ആദ്യം ഒരു ബൈബിള്‍ ഡൗൺലോഡ് ചെയ്യുക.';
+
+  @override
+  String get message_privacy_settings =>
+      'ഈ ആപ്പ് പ്രവർത്തിക്കാൻ ചില അവശ്യവിവരങ്ങൾ നിങ്ങളുടെ ഉപകരണത്തിൽനിന്ന് ഞങ്ങൾക്ക് അയയ്ക്കേണ്ടതുണ്ട്. കൂടാതെ നിങ്ങളുടെ ഉപയോഗം കൂടുതൽ സുഖമമാക്കാൻ ഈ ആപ്പിന്റെ ഉപയോഗത്തെക്കുറിച്ചുള്ള ചില വിവരങ്ങൾ ഞങ്ങളെ സഹായിക്കും. എന്നാൽ അത് അയയ്ക്കണോ വേണ്ടയോ എന്നു നിങ്ങൾക്ക് തീരുമാനിക്കാം. “അംഗീകരിക്കുക” എന്നതിൽ തൊട്ടാൽ ഈ ആപ്പ് നന്നായി പ്രവർത്തിപ്പിക്കാനായി വിവരങ്ങൾ ഞങ്ങൾക്ക് ഉപയോഗിക്കാമെന്ന് നിങ്ങൾ സമ്മതിക്കുകയാണ്. ഈ വിവരങ്ങളൊന്നും വിൽക്കുകയോ മാർക്കറ്റിങ്ങിനായി ഉപയോഗിക്കുകയോ ഇല്ല. ഈ വിവരങ്ങൾ ഞങ്ങൾ എങ്ങനെ ഉപയോഗിക്കുമെന്ന് കൂടുതൽ അറിയാനും സെറ്റിങ്ങുകൾ എപ്പോൾ വേണമെങ്കിലും ഇഷ്ടാനുസരണം മാറ്റാനും താഴെ കൊടുത്തിരിക്കുന്ന “ഇഷ്ടാനുസൃതമാക്കുക” എന്ന ബട്ടണിൽ തൊടുകയോ ഈ ആപ്പിന്റെ ക്രമീകരണങ്ങൾ എന്ന പേജിലേക്കു പോകുകയോ ചെയ്താൽ മതി.';
+
+  @override
+  String get message_privacy_settings_title => 'സ്വകാര്യതാ ക്രമീകരണങ്ങൾ';
+
+  @override
+  String get message_publication_no_videos =>
+      'ഈ പ്രസിദ്ധീകരണത്തിന് വീഡിയോകൾ ഇല്ല. ഈ ആപ്പിലെ മറ്റ് ചില സവിശേഷതകളിലേക്കുള്ള റഫറൻസ് ആണ് ഇത്.';
+
+  @override
+  String get message_publication_unavailable =>
+      'ഈ പ്രസിദ്ധീകരണം ഇപ്പോള്‍ ലഭ്യമല്ല. പിന്നീട് ശ്രമിക്കുക.';
+
+  @override
+  String get message_publication_unavailable_title => 'പ്രസിദ്ധീകരണം ലഭ്യമല്ല';
+
+  @override
+  String message_remove_tag(Object name) {
+    return 'ഇത് \"$name\" എന്ന ടാഗ് എല്ലാത്തിൽനിന്നും നീക്കം ചെയ്യും. കുറിപ്പുകൾ നീക്കം ചെയ്യില്ല.';
+  }
+
+  @override
+  String get message_request_timed_out_title => 'സമയപരിധി കഴിഞ്ഞു';
+
+  @override
+  String get message_restore_a_backup_explanation =>
+      'ഈ ഉപകരണത്തിലെ വ്യക്തിപരമായ പഠനവിവരങ്ങൾ പുനരാലേഖനം ചെയ്യപ്പെടും';
+
+  @override
+  String get message_restore_confirm_explanation =>
+      'ഈ ഉപകരണത്തിലെ കുറിപ്പുകൾ, ടാഗുകൾ, അടയാളങ്ങൾ, ഇഷ്ടപ്പെട്ടവ, ബുക്ക്മാർക്കുകൾ, പ്ലേലിസ്റ്റുകൾ എന്നിവ പുനരാലേഖനം ചെയ്യപ്പെടും.';
+
+  @override
+  String get message_restore_confirm_explanation_playlists =>
+      'ഈ ഉപകരണത്തിലെ പ്ലേ ലിസ്റ്റ് പുതുക്കും';
+
+  @override
+  String get message_restore_confirm_explanation_updated =>
+      'ഈ ഉപകരണത്തിലെ കുറിപ്പുകൾ, ടാഗുകൾ, അടയാളങ്ങൾ, ഇഷ്ടപ്പെട്ടവ, ബുക്ക്മാർക്കുകൾ, പ്ലേലിസ്റ്റുകൾ എന്നിവ പിൻവരുന്ന പകർപ്പ് ഉപയോഗിച്ച് പുനരാലേഖനം ചെയ്യപ്പെടും:';
+
+  @override
+  String get message_restore_failed => 'തിരിച്ചെടുക്കാൻ കഴിഞ്ഞില്ല';
+
+  @override
+  String get message_restore_failed_explanation =>
+      'സൂക്ഷിച്ചുവെച്ച ഫയലിന് എന്തോ കുഴപ്പമുണ്ട്.';
+
+  @override
+  String get message_restore_in_progress => 'തിരിച്ചെടുക്കുന്നു...';
+
+  @override
+  String get message_restore_successful => 'തിരിച്ചെടുത്തിരിക്കുന്നു';
+
+  @override
+  String get message_ruby_coaching_tip =>
+      'ചൈനീസ്, ജാപ്പനീസ് ഭാഷകൾക്കായുള്ള പിൻയിൻ, ഫ്യുറിഗാന ഉച്ചാരണസഹായികൾ കാണുക.';
+
+  @override
+  String get message_search_topics_publications =>
+      'വിഷയമോ പ്രസിദ്ധീകരണങ്ങളോ തിരയുക';
+
+  @override
+  String get message_second_window_closed =>
+      'രണ്ടാമത്തെ സ്ക്രീൻ അടഞ്ഞിരിക്കുന്നു.';
+
+  @override
+  String get message_select_a_bible => 'ബൈബിള്‍ തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get message_select_video_size_title => 'ഗുണമേന്മ';
+
+  @override
+  String message_selection_count(Object count) {
+    return '$count തിരഞ്ഞെടുത്തു';
+  }
+
+  @override
+  String get message_setting_up => 'കാര്യങ്ങൾ ക്രമീകരിച്ചുകൊണ്ടിരിക്കുന്നു...';
+
+  @override
+  String get message_sideload_older_than_current =>
+      'ഈ ഫയൽ ഇൻസ്റ്റാൾ ചെയ്യാനായില്ല. കാരണം ഈ പ്രസിദ്ധീകരണത്തിന്റെ ഇതേ പതിപ്പോ പുതിയ പതിപ്പോ ഇപ്പോൾത്തന്നെ ഇതിലുണ്ട്.';
+
+  @override
+  String message_sideload_overwrite(Object title) {
+    return '\"$title\"-ന് പുതുക്കിയ ഒരു പതിപ്പുണ്ട്.';
+  }
+
+  @override
+  String get message_sideload_unsupported_version =>
+      'JW ലൈബ്രറിയുടെ ഈ പതിപ്പ് ഈ ഫയൽ പിന്താങ്ങുന്നില്ല.';
+
+  @override
+  String get message_still_watching =>
+      'ആരും കാണുന്നില്ലെങ്കിൽ, സ്ട്രീമിങ്ങ് തുടരാൻ നിങ്ങൾ ആഗ്രഹിക്കുന്നുണ്ടോ?';
+
+  @override
+  String get message_still_watching_title =>
+      'നിങ്ങൾ ഇപ്പോഴും കണ്ടുകൊണ്ടിരിക്കുകയാണോ?';
+
+  @override
+  String get message_support_code_invalid =>
+      'ശരിയായ കോഡ് ഉപയോഗിച്ച് വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get message_support_code_invalid_title => 'തെറ്റായ കോഡ്';
+
+  @override
+  String get message_support_enter_code =>
+      'മുന്നോട്ടു പോകാൻ ഇവിടെ സഹായ കോഡ് നൽകുക.';
+
+  @override
+  String get message_support_read_help =>
+      'JW ലൈബ്രറിയെക്കുറിച്ചുള്ള ചില ചോദ്യങ്ങൾക്ക് jw.org-ൽനിന്ന് ഉത്തരം കണ്ടെത്താം.';
+
+  @override
+  String get message_support_reset_confirmation =>
+      'നിങ്ങൾ സഹായ മോഡ് അവസാനിപ്പിക്കുകയാണോ?';
+
+  @override
+  String get message_support_reset_confirmation_title => 'സഹായ മോഡ്';
+
+  @override
+  String get message_tap_link => 'ഒരു ലിങ്കില്‍ തൊടുക.';
+
+  @override
+  String get message_tap_verse_number =>
+      'ഒരു വാക്യത്തിന്‍റെ അക്കത്തില്‍ തൊടുക.';
+
+  @override
+  String get message_terms_accept =>
+      '“അംഗീകരിക്കുക” എന്നതിൽ തൊട്ടാൽ ഞങ്ങളുടെ ഉപയോഗനിബന്ധനകൾ നിങ്ങൾ അംഗീകരിക്കുകയാണ്. ഉപയോഗനിബന്ധനകളെക്കുറിച്ചും സ്വകാര്യതാ നയത്തെക്കുറിച്ചും എപ്പോൾ വേണമെങ്കിലും വായിക്കാം. അതിനായി ഈ ആപ്പിന്റെ ക്രമീകരണങ്ങളുടെ പേജിൽ പോയാൽ മതി.';
+
+  @override
+  String get message_terms_of_use =>
+      'ഉപയോഗനിബന്ധനകൾ വായിക്കുക. അംഗീകരിക്കുന്നതിനു മുമ്പ് താഴെ വരെ വായിച്ചുനോക്കേണ്ടതാണ്.';
+
+  @override
+  String get message_this_cannot_be_undone => 'ഇത് തിരിച്ചെടുക്കാൻ കഴിയില്ല.';
+
+  @override
+  String get message_try_again_later => 'പിന്നീട് വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String message_unavailable_playlist_media(Object title) {
+    return '\"$title\" ഡൗൺലോഡ് ചെയ്തിട്ട് വീണ്ടും ശ്രമിക്കുക.';
+  }
+
+  @override
+  String get message_uninstall_deletes_media =>
+      'ആപ്ലിക്കേഷന്‍ അണ്‍ഇസ്റ്റാൾ ചെയ്താൽ ഡൗണ്‍ലോഡ് ചെയ്ത വീഡിയോകളും ചിത്രങ്ങളും ഒക്കെ നഷ്ടമാകും.';
+
+  @override
+  String message_unrecognized_language_title(Object languageid) {
+    return 'തിരിച്ചറിയാനാകാത്ത ഭാഷ ($languageid)';
+  }
+
+  @override
+  String get message_update_android_webview =>
+      'വിവരങ്ങൾ കൃത്യമായി കാണാൻ, “ആൻഡ്രോയ്ഡ് സിസ്റ്റം വെബ് വ്യൂ” അല്ലെങ്കിൽ “ഗൂഗിൾ ക്രോം” എന്നിവയുടെ ഏറ്റവും പുതിയ പതിപ്പ് ഗൂഗിൽ പ്ലേയിൽനിന്ന് ഇൻസ്റ്റാൾ ചെയ്യുക.';
+
+  @override
+  String get message_update_app =>
+      'പുതിയ പ്രസിദ്ധീകരണങ്ങള്‍ ലഭിക്കുന്നതിന് JW ലൈബ്രറിയുടെ പുതുക്കിയ പതിപ്പ് ആവശ്യമാണ്.';
+
+  @override
+  String get message_update_in_progress_title =>
+      'അപ്ഡേറ്റ് ചെയ്തുകൊണ്ടിരിക്കുന്നു';
+
+  @override
+  String message_update_os(Object version) {
+    return 'JW ലൈബ്രറിയുടെ അടുത്ത അപ്ഡേറ്റിന് കുറഞ്ഞത് $version ആവശ്യമാണ്.';
+  }
+
+  @override
+  String get message_update_os_description =>
+      'JW ലൈബ്രറി സുരക്ഷിതമായി മികച്ച രീതിയിൽ പ്രവർത്തിക്കുന്നതിന്, ഇടയ്ക്കൊക്കെ ചില മാറ്റങ്ങൾ വരുത്തേണ്ടതുണ്ട്. കഴിയുമെങ്കിൽ നിങ്ങളുടെ ഉപകരണം ഓപ്പറേറ്റിങ് സിസ്റ്റത്തിന്റെ ഏറ്റവും പുതിയ പതിപ്പിലേക്ക് മാറ്റേണ്ടതാണ്. JW ലൈബ്രറിക്ക് ആവശ്യമായ പതിപ്പിലേക്ക് നിങ്ങളുടെ ഉപകരണം മാറ്റാനാകുന്നില്ലെങ്കിൽ കുറച്ചുകാലത്തേക്കുകൂടിലൈബ്രറി പ്രവർത്തിച്ചേക്കാം. പക്ഷേ പുതിയ അപ്ഡേറ്റുകളൊന്നും നിങ്ങൾക്ക് കിട്ടില്ല.';
+
+  @override
+  String get message_update_os_title => 'സിസ്റ്റം അപ്ഡേറ്റ് ചെയ്യേണ്ടതുണ്ട്';
+
+  @override
+  String get message_updated_item => 'ഇതിന്‍റെ പുതുക്കിയ പതിപ്പ് ലഭ്യമാണ്.';
+
+  @override
+  String get message_updated_publication =>
+      'ഈ പ്രസിദ്ധീകരണത്തിന്‍റെ പുതുക്കിയ പതിപ്പ് ലഭ്യമാണ്.';
+
+  @override
+  String get message_updated_video => 'ഈ വീഡിയോ പുതുക്കിയിട്ടുണ്ട്.';
+
+  @override
+  String get message_updated_video_trim =>
+      'ഈ വീഡിയോ വീണ്ടും ട്രിം ചെയ്യേണ്ടതായിട്ടുണ്ട്.';
+
+  @override
+  String get message_updated_video_trim_title => 'വീഡിയോ പുതുക്കിയിരിക്കുന്നു';
+
+  @override
+  String get message_verse_not_present =>
+      'തിരഞ്ഞെടുത്ത വാക്യം ഈ ബൈബിളില്‍ ഇല്ല';
+
+  @override
+  String get message_verses_not_present =>
+      'തിരഞ്ഞെടുത്ത വാക്യങ്ങള്‍ ഈ ബൈബിളില്‍ ഇല്ല';
+
+  @override
+  String get message_video_import_incomplete =>
+      'ഡൗൺലോഡ് ചെയ്ത എല്ലാ വീഡിയോകളും എത്തിയില്ല.';
+
+  @override
+  String get message_video_import_incomplete_titel =>
+      'വീഡിയോകളെല്ലാം എത്തിയില്ല';
+
+  @override
+  String get message_video_playback_failed =>
+      'ഈ വീഡിയോ ഫോര്‍മാറ്റ് നിങ്ങളുടെ ഉപകരണത്തില്‍ പ്രവര്‍ത്തിക്കില്ല.';
+
+  @override
+  String get message_video_playback_failed_title =>
+      'വീഡിയോ പ്ലേ ചെയ്യാനാകുന്നില്ല';
+
+  @override
+  String get message_welcome_to_everary => 'Bienvenue sur Everary';
+
+  @override
+  String get message_app_for_jehovah_witnesses =>
+      'Une application pour la vie d\'un Témoin de Jéhovah';
+
+  @override
+  String message_download_daily_text(Object year) {
+    return 'Télécharger le Texte du jour de l\'année $year';
+  }
+
+  @override
+  String get message_whatsnew_add_favorites =>
+      'ഇഷ്ടപ്പെട്ടവയോടു കൂടുതൽ ചേർക്കുന്നതിന് കൂടുതലായി ബട്ടൺ അമർത്തുക';
+
+  @override
+  String get message_whatsnew_audio_recordings =>
+      'ബൈബിളിന്‍റെയോ മറ്റ് പ്രസിദ്ധീകരണങ്ങളുടെയോ ഓഡിയോ റെക്കോഡിങ്ങുകൾ കേൾക്കുക';
+
+  @override
+  String get message_whatsnew_bible_gem =>
+      'ബൈബിളിൽ രത്നത്തിന്റെ ഐക്കണിൽ തൊടുമ്പോൾ ആ വാക്യത്തോടു ബന്ധപ്പെട്ട ഗവേഷണ സഹായിയിലെ പരാമർശങ്ങൾ ഉൾപ്പെടെയുള്ള എല്ലാ പഠനവിവരങ്ങളും അടങ്ങിയ ഒരു ഭാഗം തെളിഞ്ഞുവരും.';
+
+  @override
+  String get message_whatsnew_bookmarks =>
+      'ലേഖനത്തിന്‍റെ ഒരു ഭാഗം ബുക്ക്മാര്‍ക്ക് ചെയ്യുക';
+
+  @override
+  String get message_whatsnew_create_tags =>
+      'നിങ്ങളുടെ കുറിപ്പുകൾ ക്രമപ്പെടുത്തിവെക്കാൻ ടാഗുകൾ ഉണ്ടാക്കുക';
+
+  @override
+  String get message_whatsnew_download_media =>
+      'പ്രസിദ്ധീകരണത്തിൽനിന്ന് ഓഡിയോയും വീഡിയോയും ഡൗൺലോഡ് ചെയ്യുക.';
+
+  @override
+  String get message_whatsnew_download_sorting =>
+      'ഡൗണ്‍ലോഡ് ചെയ്ത പ്രസിദ്ധീകരണങ്ങള്‍ പല വിധത്തില്‍ അടുക്കാം';
+
+  @override
+  String get message_whatsnew_highlight =>
+      'അടയാളപ്പെടുത്താനായി തൊട്ട് അമര്‍ത്തിക്കൊണ്ട് വിരല്‍ നീക്കുക';
+
+  @override
+  String get message_whatsnew_highlight_textselection =>
+      'പഠിച്ച ഭാഗം അടയാളപ്പെടുത്തുക';
+
+  @override
+  String get message_whatsnew_home =>
+      'നിങ്ങൾ കൂടെക്കൂടെ ഉപയോഗിക്കുന്നതിനെക്കുറിച്ചുള്ള വിവരങ്ങൾ കാണിക്കുന്ന തുടക്കം പേജ്';
+
+  @override
+  String get message_whatsnew_many_sign_languages =>
+      'പല ആംഗ്യഭാഷകളിലുള്ള വീഡിയോകൾ നിങ്ങൾക്ക് ഇപ്പോൾ ഡൗൺലോഡ് ചെയ്യാവുന്നതാണ്!';
+
+  @override
+  String get message_whatsnew_media =>
+      'വീഡിയോ ഓഡിയോ പരിപാടികൾ തിരയാനുള്ള വിഭാഗം';
+
+  @override
+  String get message_whatsnew_meetings =>
+      'മീറ്റിങ്ങുകള്‍ക്ക് വേണ്ട പ്രസിദ്ധീകരണങ്ങള്‍ കാണാം';
+
+  @override
+  String get message_whatsnew_noversion_title => 'Everary-യിൽ പുതുതായി വന്നത്';
+
+  @override
+  String get message_whatsnew_playlists =>
+      'നിങ്ങളുടെ ഇഷ്ടപ്പെട്ട വീഡിയോകൾ അടങ്ങുന്ന പ്ലേലിസ്സുകൾ ഉണ്ടാക്കുക.';
+
+  @override
+  String get message_whatsnew_research_guide =>
+      'പഠനബൈബിളിൽ കൂടുതൽ ഗവേഷണകുറിപ്പുകൾ കാണാൻ ഗവേഷണസഹായി ഡൗൺലോഡ് ചെയ്യുക.';
+
+  @override
+  String get message_whatsnew_sign_language =>
+      'ഇപ്പോഴുള്ള ഭാഷകൾക്കു പുറമേ ആംഗ്യഭാഷാ പ്രസിദ്ധീകരണങ്ങളും ഉൾപ്പെടുത്തിയിട്ടുണ്ട്.';
+
+  @override
+  String get message_whatsnew_sign_language_migration =>
+      'പഴയ പതിപ്പിൽ ഡൗൺലോഡ് ചെയ്ത വീഡിയോകൾ ഇങ്ങോട്ട് മാറ്റുന്നതിനാൽ കാത്തിരിക്കുക. കുറച്ചു സമയമെടുത്തേക്കാം.';
+
+  @override
+  String get message_whatsnew_stream =>
+      'ഏതെങ്കിലും വീഡിയോ അല്ലെങ്കിൽ പാട്ട് സ്ട്രീം അല്ലെങ്കിൽ ഡൗണ്‍ലോഡ് ചെയ്യുക.';
+
+  @override
+  String get message_whatsnew_stream_video =>
+      'ഏതെങ്കിലും വീഡിയോ സ്ട്രീം അല്ലെങ്കിൽ ഡൗണ്‍ലോഡ് ചെയ്യുക.';
+
+  @override
+  String get message_whatsnew_study_edition =>
+      'പുതിയ ലോക ഭാഷാന്തരം പഠനപ്പതിപ്പ് ഇപ്പോൾ ലഭ്യമാണ്!';
+
+  @override
+  String get message_whatsnew_take_notes => 'പഠിക്കുമ്പോൾ കുറിപ്പുകളെടുക്കാം';
+
+  @override
+  String get message_whatsnew_tap_longpress =>
+      'സ്ട്രീം ചെയ്യുന്നതിനായി വെറുതെ സ്പർശിക്കുക. ഡൗണ്‍ലോഡ് ചെയ്യുന്നതിനായി അമർത്തിപ്പിടിക്കുക അല്ലെങ്കിൽ മൗസിന്റെ വലതു ബട്ടണിൽ ക്ലിക്ക് ചെയ്യുക.';
+
+  @override
+  String message_whatsnew_title(Object version) {
+    return 'Everary $version-ല്‍ പുതുതായി വന്നത്';
+  }
+
+  @override
+  String get messages_coaching_appearance_setting_description =>
+      'ക്രമീകരണങ്ങൾക്കു കീഴിൽ സ്ക്രീനിനെ തെളിച്ചമുള്ളതോ ഇരുണ്ടതോ ആക്കാനുള്ള സൗകര്യമുണ്ട്.';
+
+  @override
+  String get messages_coaching_library_tab_description =>
+      'പ്രസിദ്ധീകരണങ്ങളുടെയും മീഡിയയുടെയും ടാബുകൾ ഇപ്പോൾ ലൈബ്രറി എന്ന പുതിയ ടാബിലേക്ക് മാറ്റിയിരിക്കുന്നു.';
+
+  @override
+  String get messages_convention_releases_prompt =>
+      'നിങ്ങള്‍ ഈ വർഷത്തെ കൺവെൻഷനിൽ പങ്കെടുത്തവരാണോ?';
+
+  @override
+  String get messages_convention_releases_prompt_watched =>
+      'നിങ്ങള്‍ ഈ വർഷത്തെ കൺവെൻഷൻ പരിപാടികൾ കണ്ടോ?';
+
+  @override
+  String get messages_convention_theme_2015 => 'യേശുവിനെ അനുകരിക്കുക!';
+
+  @override
+  String get messages_convention_theme_2016 => 'യഹോവയോടു വിശ്വസ്തരായിരിക്കുക!';
+
+  @override
+  String get messages_convention_theme_2017 => 'മടുത്ത് പിന്മാറരുത്!';
+
+  @override
+  String get messages_convention_theme_2018 =>
+      '‘ധൈര്യ​മു​ള്ള​വ​രാ​യി​രി​ക്കുക!’';
+
+  @override
+  String get messages_empty_downloads =>
+      'ഡൗണ്‍ലോഡ് ചെയ്ത പ്രസിദ്ധീകരണം ഇവിടെ കാണാം.';
+
+  @override
+  String get messages_empty_favorites =>
+      'എളുപ്പത്തിൽ കിട്ടാൻ നിങ്ങൾക്ക് ഇഷ്ടപ്പെട്ടവ ഇവിടെ ചേർക്കുക';
+
+  @override
+  String get messages_help_download_bibles =>
+      'കൂടുതല്‍ ഭാഷകളില്‍ ഡൗണ്‍ലോഡ് ചെയ്യാൻ ബൈബിള്‍ എന്നതിനു കീഴിൽ ഭാഷകള്‍ എന്നതില്‍ അമര്‍ത്തുക.';
+
+  @override
+  String get messages_internal_publication =>
+      'ഈ പ്രസിദ്ധീകരണം യഹോവയുടെ സാക്ഷികളുടെ സഭകള്‍ക്കുവേണ്ടി മാത്രമുള്ളതാണ്; പൊതുവിതരണത്തിനുള്ളതല്ല.';
+
+  @override
+  String get messages_internal_publication_title => 'ഡൗണ്‍ലോഡ് തുടരണമോ?';
+
+  @override
+  String get messages_locked_sd_card =>
+      'SD കാര്‍ഡില്‍ റൈറ്റ് ചെയ്യാന്‍ നിങ്ങളുടെ ഉപകരണം JW ലൈബ്രറിയെ അനുവദിക്കുന്നില്ല.';
+
+  @override
+  String get messages_no_new_publications =>
+      'ഈ ഭാഷയില്‍ പുതിയ പ്രസിദ്ധീകരണങ്ങള്‍ ലഭ്യമല്ല.';
+
+  @override
+  String get messages_no_pending_updates =>
+      'ഡൗണ്‍ലോഡ് ചെയ്ത എല്ലാ പ്രസിദ്ധീകരണങ്ങളും കാലികമാണ്.';
+
+  @override
+  String get messages_tap_publication_type =>
+      'പ്രസിദ്ധീകരണങ്ങള്‍ കാണുന്നതിനായി അവയുടെ ഇനത്തില്‍ തൊടുക.';
+
+  @override
+  String get messages_turn_on_pip =>
+      'പിക്ചർ ഇൻ പിക്ചർ വിൻഡോയിൽ ഈ വീഡിയോ കാണുന്നതിന് ക്രമീകരണങ്ങൾ എന്നതിൽ പോയി അത് ഓൺ ചെയ്യുക.';
+
+  @override
+  String get navigation_home => 'തുടക്കം';
+
+  @override
+  String get navigation_bible => 'ബൈബിള്‍';
+
+  @override
+  String get navigation_library => 'ലൈബ്രറി';
+
+  @override
+  String get navigation_workship => 'Culte';
+
+  @override
+  String get navigation_predication => 'Prédication';
+
+  @override
+  String get navigation_personal => 'Personnel';
+
+  @override
+  String get navigation_settings => 'Paramètres';
+
+  @override
+  String get navigation_favorites => 'ഇഷ്ടപ്പെട്ടവ';
+
+  @override
+  String get navigation_frequently_used => 'Souvent Utilisé';
+
+  @override
+  String get navigation_ministry => 'പഠിപ്പിക്കാനുള്ള ഉപകരണങ്ങൾ';
+
+  @override
+  String get navigation_whats_new => 'പുതുതായി വന്നത്';
+
+  @override
+  String get navigation_online => 'ഓണ്‍ലൈന്‍';
+
+  @override
+  String get navigation_official_website => 'ഔദ്യോഗിക വെബ്സൈറ്റ്';
+
+  @override
+  String get navigation_online_broadcasting => 'പ്രക്ഷേപണം';
+
+  @override
+  String get navigation_online_library => 'ഓണ്‍ലൈന്‍ ലൈബ്രറി';
+
+  @override
+  String get navigation_online_donation => 'സംഭാവന';
+
+  @override
+  String get navigation_online_gitub => 'GitHub de Everary';
+
+  @override
+  String get navigation_bible_reading => 'Ma lecture de la Bible';
+
+  @override
+  String get navigation_workship_assembly_br =>
+      'Assemblées de circonscription avec un représentant de la filiale';
+
+  @override
+  String get navigation_workship_assembly_co =>
+      'Assemblées de circonscription avec le responsable de circonscription';
+
+  @override
+  String get navigation_workship_convention => 'Assemblée régionale';
+
+  @override
+  String get navigation_workship_life_and_ministry => 'Réunion de semaine';
+
+  @override
+  String get navigation_workship_watchtower_study => 'Réunion du weekend';
+
+  @override
+  String get navigation_workship_meetings => 'RÉUNIONS';
+
+  @override
+  String get navigation_workship_conventions => 'ASSEMBLÉES';
+
+  @override
+  String get navigation_drawer_content_description => 'നാവിഗേഷൻ ഡ്രോയർ';
+
+  @override
+  String get navigation_meetings_assembly => 'സമ്മേളനം';
+
+  @override
+  String get navigation_meetings_assembly_uppercase => 'സമ്മേളനം';
+
+  @override
+  String get navigation_meetings_convention => 'കണ്‍വെന്‍ഷന്‍';
+
+  @override
+  String get navigation_meetings_convention_uppercase => 'കണ്‍വെന്‍ഷന്‍';
+
+  @override
+  String get navigation_meetings_life_and_ministry => 'ജീവിത-സേവന യോഗം';
+
+  @override
+  String get navigation_meetings_life_and_ministry_uppercase =>
+      'ജീവിത-സേവന യോഗം';
+
+  @override
+  String get navigation_meetings_show_media => 'ദൃശ്യസഹായി';
+
+  @override
+  String get navigation_meetings_watchtower_study => 'വീക്ഷാഗോപുരപഠനം';
+
+  @override
+  String get navigation_meetings_watchtower_study_uppercase =>
+      'വീക്ഷാഗോപുരപഠനം';
+
+  @override
+  String get navigation_menu => 'നാവിഗേഷൻ മെനു';
+
+  @override
+  String get navigation_notes_and_tag => 'കുറിപ്പുകളും ടാഗുകളും';
+
+  @override
+  String get navigation_personal_study => 'വ്യക്തിപരമായ പഠനം';
+
+  @override
+  String get navigation_playlists => 'പ്ലേലിസ്റ്റുകൾ';
+
+  @override
+  String get navigation_publications => 'പ്രസിദ്ധീകരണങ്ങള്‍';
+
+  @override
+  String get navigation_publications_uppercase => 'പ്രസിദ്ധീകരണങ്ങള്‍';
+
+  @override
+  String get navigation_pubs_by_type => 'ഇനമനുസരിച്ച്';
+
+  @override
+  String get navigation_pubs_by_type_uppercase => 'ഇനമനുസരിച്ച്';
+
+  @override
+  String get pub_attributes_archive => 'പഴയ പ്രസിദ്ധീകരണങ്ങൾ';
+
+  @override
+  String get pub_attributes_ao_form => 'FORMULAIRE AO';
+
+  @override
+  String get pub_attributes_assembly_hall => 'SALLE D’ASSEMBLÉE';
+
+  @override
+  String get pub_attributes_assembly_convention => 'സമ്മേളനവും കണ്‍വെന്‍ഷനും';
+
+  @override
+  String get pub_attributes_b_form => 'FORMULAIRE B';
+
+  @override
+  String get pub_attributes_bethel => 'ബഥേൽ';
+
+  @override
+  String get pub_attributes_circuit_assembly => 'സര്‍ക്കിട്ട് സമ്മേളനം';
+
+  @override
+  String get pub_attributes_circuit_overseer => 'സര്‍ക്കിട്ട് മേല്‍വിചാരകന്‍';
+
+  @override
+  String get pub_attributes_congregation => 'സഭ';
+
+  @override
+  String get pub_attributes_congregation_circuit_overseer =>
+      'സഭയും സര്‍ക്കിട്ട് മേല്‍വിചാരകനും';
+
+  @override
+  String get pub_attributes_convention => 'കണ്‍വെന്‍ഷന്‍';
+
+  @override
+  String get pub_attributes_convention_invitation =>
+      'കണ്‍വെന്‍ഷന്‍ ക്ഷണക്കത്തുകൾ';
+
+  @override
+  String get pub_attributes_ca_form => 'FORMULAIRE CA';
+
+  @override
+  String get pub_attributes_cn_form => 'FORMULAIRE CN';
+
+  @override
+  String get pub_attributes_co_form => 'FORMULAIRE CO';
+
+  @override
+  String get pub_attributes_dc_form => 'FORMULAIRE DC';
+
+  @override
+  String get pub_attributes_design_construction => 'ഡിസൈൻ / നിർമാണം';
+
+  @override
+  String get pub_attributes_drama => 'നാടകങ്ങള്‍';
+
+  @override
+  String get pub_attributes_dramatic_bible_reading => 'ബൈബിള്‍ നാടകവായന';
+
+  @override
+  String get pub_attributes_envelope => 'ENVELOPPE';
+
+  @override
+  String get pub_attributes_examining_the_scriptures =>
+      'തിരുവെഴുത്തുകള്‍ പരിശോധിക്കല്‍';
+
+  @override
+  String get pub_attributes_f_form => 'FORMULAIRE F';
+
+  @override
+  String get pub_attributes_financial => 'സാമ്പത്തികം';
+
+  @override
+  String get pub_attributes_invitation => 'ക്ഷണക്കത്തുകള്‍';
+
+  @override
+  String get pub_attributes_h_form => 'FORMULAIRE H';
+
+  @override
+  String get pub_attributes_insert => 'ENCART';
+
+  @override
+  String get pub_attributes_kingdom_news => 'രാജ്യവാര്‍ത്ത';
+
+  @override
+  String get pub_attributes_large_print => 'GROS CARACTÈRES';
+
+  @override
+  String get pub_attributes_m_form => 'FORMULAIRE M';
+
+  @override
+  String get pub_attributes_medical => 'മെഡിക്കൽ';
+
+  @override
+  String get pub_attributes_meetings => 'മീറ്റിങ്ങുകൾ';
+
+  @override
+  String get pub_attributes_ministry => 'ശുശ്രൂഷ';
+
+  @override
+  String get pub_attributes_music => 'സംഗീതം';
+
+  @override
+  String get pub_attributes_ost => 'BANDE ORIGINALE';
+
+  @override
+  String get pub_attributes_outline => 'PLAN';
+
+  @override
+  String get pub_attributes_pd_form => 'FORMULAIRE PD';
+
+  @override
+  String get pub_attributes_poster => 'AFFICHE';
+
+  @override
+  String get pub_attributes_public => 'പൊതുപതിപ്പ്';
+
+  @override
+  String get pub_attributes_reprint => 'RÉIMPRESSION';
+
+  @override
+  String get pub_attributes_purchasing => 'വാങ്ങൽ';
+
+  @override
+  String get pub_attributes_safety => 'സുരക്ഷ';
+
+  @override
+  String get pub_attributes_s_form => 'FORMULAIRE S';
+
+  @override
+  String get pub_attributes_sad => 'ASSEMBLÉE SPÉCIALE';
+
+  @override
+  String get pub_attributes_script => 'SCRIPT';
+
+  @override
+  String get pub_attributes_schools => 'സ്കൂളുകൾ';
+
+  @override
+  String get pub_attributes_sign_language => 'LANGUE DES SIGNES';
+
+  @override
+  String get pub_attributes_simplified => 'ലളിതമായ പതിപ്പ്';
+
+  @override
+  String get pub_attributes_study => 'പഠനപ്പതിപ്പ്';
+
+  @override
+  String get pub_attributes_study_questions => 'പഠനചോദ്യങ്ങൾ';
+
+  @override
+  String get pub_attributes_study_simplified =>
+      'പഠനപ്പതിപ്പ് (ലളിതവൽക്കരിച്ചത്)';
+
+  @override
+  String get pub_attributes_t_form => 'FORMULAIRE T';
+
+  @override
+  String get pub_attributes_to_form => 'FORMULAIRE TO';
+
+  @override
+  String get pub_attributes_transcript => 'TRANSCRIPTION';
+
+  @override
+  String get pub_attributes_vocal_rendition => 'പാടിയ പാട്ടുകള്‍';
+
+  @override
+  String get pub_attributes_web => 'WEB';
+
+  @override
+  String get pub_attributes_writing_translation => 'എഴുത്ത് / പരിഭാഷ';
+
+  @override
+  String get pub_attributes_yearbook =>
+      'വാര്‍ഷികപുസ്തകങ്ങളും സേവനവർഷ റിപ്പോർട്ടുകളും';
+
+  @override
+  String get pub_type_audio_programs => 'ഓഡിയോ';
+
+  @override
+  String get pub_type_audio_programs_sign_language => 'പാട്ടുകളും നാടകങ്ങളും';
+
+  @override
+  String get pub_type_audio_programs_uppercase => 'ഓഡിയോ';
+
+  @override
+  String get pub_type_audio_programs_uppercase_sign_language =>
+      'പാട്ടുകളും നാടകങ്ങളും';
+
+  @override
+  String get pub_type_awake => 'ഉണരുക!';
+
+  @override
+  String get pub_type_bibles => 'Bibles';
+
+  @override
+  String get pub_type_books => 'പുസ്തകങ്ങള്‍';
+
+  @override
+  String get pub_type_broadcast_programs => 'പ്രക്ഷേപണപരിപാടികൾ';
+
+  @override
+  String get pub_type_brochures_booklets => 'പത്രികകളും ചെറുപുസ്തകങ്ങളും';
+
+  @override
+  String get pub_type_calendars => 'കലണ്ടര്‍';
+
+  @override
+  String get pub_type_curriculums => 'പാഠ്യപദ്ധതി';
+
+  @override
+  String get pub_type_forms => 'ഫാറങ്ങള്‍';
+
+  @override
+  String get pub_type_index => 'സൂചിക';
+
+  @override
+  String get pub_type_information_packets => 'വിവരങ്ങൾ';
+
+  @override
+  String get pub_type_kingdom_ministry => 'രാജ്യശുശ്രൂഷ';
+
+  @override
+  String get pub_type_letters => 'കത്തുകള്‍';
+
+  @override
+  String get pub_type_manuals_guidelines => 'നിര്‍ദേശങ്ങള്‍';
+
+  @override
+  String get pub_type_meeting_workbook => 'യോഗത്തിനുള്ള പഠനസഹായി';
+
+  @override
+  String get pub_type_other => 'മറ്റുള്ളവ';
+
+  @override
+  String get pub_type_programs => 'പരിപാടികൾ';
+
+  @override
+  String get pub_type_talks => 'പ്രസംഗ ബാഹ്യരേഖകൾ';
+
+  @override
+  String get pub_type_tour_items => 'ടൂറിനുവേണ്ടി';
+
+  @override
+  String get pub_type_tracts => 'ലഘുലേഖകളും ക്ഷണക്കത്തുകളും';
+
+  @override
+  String get pub_type_videos => 'വീഡിയോ';
+
+  @override
+  String get pub_type_videos_uppercase => 'വീഡിയോ';
+
+  @override
+  String get pub_type_watchtower => 'വീക്ഷാഗോപുരം';
+
+  @override
+  String get pub_type_web => 'ലേഖന പരമ്പര';
+
+  @override
+  String get search_all_results => 'എല്ലാ ഫലങ്ങളും';
+
+  @override
+  String get search_bar_search => 'തിരയുക';
+
+  @override
+  String get search_commonly_used => 'സാധാരണയായി ഉപയോഗിക്കുന്നവ';
+
+  @override
+  String get search_match_exact_phrase => 'സമാനപദക്കൂട്ടം കണ്ടെത്തുക';
+
+  @override
+  String get search_menu_title => 'തിരയുക';
+
+  @override
+  String get search_prompt => 'വാക്കുകളോ പേജ് നമ്പരോ ടൈപ്പ് ചെയ്യുക';
+
+  @override
+  String search_prompt_languages(Object count) {
+    return 'ഭാഷകള്‍ തിരയുക ($count)';
+  }
+
+  @override
+  String search_prompt_playlists(Object count) {
+    return 'പ്ലേലിസ്റ്റ് തിരയുക ($count)';
+  }
+
+  @override
+  String get search_results_articles => 'ലേഖനങ്ങള്‍';
+
+  @override
+  String get search_results_none => 'ഫലങ്ങളൊന്നും കണ്ടെത്തിയില്ല';
+
+  @override
+  String get search_results_occurence => 'ഒരെണ്ണം മാത്രം';
+
+  @override
+  String search_results_occurences(Object count) {
+    return '$count പ്രാവശ്യം';
+  }
+
+  @override
+  String get search_results_title => 'തിരയല്‍ ഫലങ്ങള്‍';
+
+  @override
+  String search_results_title_with_query(Object query) {
+    return '\"$query\" എന്നതിനുള്ള ഫലങ്ങള്‍';
+  }
+
+  @override
+  String search_suggestion_page_number_title(Object number, Object title) {
+    return 'പേജ് $number, $title';
+  }
+
+  @override
+  String get search_suggestions => 'ഇതാണോ ഉദ്ദേശിച്ചത്?';
+
+  @override
+  String get search_suggestions_page_number => 'പേജ് നമ്പര്‍';
+
+  @override
+  String get search_results_per_chronological => 'CHRONOLOGIQUE';
+
+  @override
+  String get search_results_per_top_verses => 'LES PLUS CITÉS';
+
+  @override
+  String get search_results_per_occurences => 'OCCURENCES';
+
+  @override
+  String get search_show_less => 'VOIR MOINS';
+
+  @override
+  String get search_show_more => 'VOIR PLUS';
+
+  @override
+  String get search_suggestions_recent => 'അടുത്തിടെ നോക്കിയവ';
+
+  @override
+  String get search_suggestions_topics => 'വിഷയങ്ങള്‍';
+
+  @override
+  String get search_suggestions_topics_uppercase => 'വിഷയങ്ങള്‍';
+
+  @override
+  String get searchview_clear_text_content_description =>
+      'ടെക്‌സ്‌റ്റ് മായ്‌ക്കുക';
+
+  @override
+  String get searchview_navigation_content_description => 'മടങ്ങുക';
+
+  @override
+  String get selected => 'തിരഞ്ഞെടുത്തു';
+
+  @override
+  String get settings_about => 'ഇതെക്കുറിച്ച്';
+
+  @override
+  String get settings_about_uppercase => 'ഇതെക്കുറിച്ച്';
+
+  @override
+  String get settings_acknowledgements => 'കടപ്പാട്';
+
+  @override
+  String get settings_always => 'എപ്പോഴും';
+
+  @override
+  String get settings_always_uppercase => 'എപ്പോഴും';
+
+  @override
+  String get settings_appearance => 'കാണുന്നത്';
+
+  @override
+  String get settings_appearance_dark => 'ഇരുണ്ടത്';
+
+  @override
+  String get settings_appearance_display => 'ഡിസ്പ്ലേ';
+
+  @override
+  String get settings_appearance_display_upper => 'ഡിസ്പ്ലേ';
+
+  @override
+  String get settings_transparent_system_bars => 'Barres système transparentes';
+
+  @override
+  String get settings_transparent_system_bars_subtitle =>
+      'Rendre transparentes les barres système en haut et en bas.';
+
+  @override
+  String get settings_appearance_light => 'തെളിച്ചമുള്ളത്';
+
+  @override
+  String get settings_appearance_system => 'സിസ്റ്റം';
+
+  @override
+  String get settings_application_version => 'പതിപ്പ്';
+
+  @override
+  String get settings_ask_every_time => 'എപ്പോഴും ചോദിക്കുക';
+
+  @override
+  String get settings_ask_every_time_uppercase => 'എപ്പോഴും ചോദിക്കുക';
+
+  @override
+  String get settings_audio_player_controls => 'ഓഡിയോ പ്ലേയർ നിയന്ത്രണങ്ങൾ';
+
+  @override
+  String get settings_auto_update_pubs => 'പ്രസിദ്ധീകരണങ്ങൾ തനിയെ പുതുക്കാൻ';
+
+  @override
+  String get settings_auto_update_pubs_wifi_only => 'വൈഫൈ-യിലൂടെ മാത്രം';
+
+  @override
+  String get settings_bad_windows_music_library =>
+      'വിൻഡോസ് സംഗീത ലൈബ്രറിക്ക് സ്ഥാനം ഒന്നും ഇല്ല. ഫയൽ എക്സ്പ്ലോററിൽ ലൈബ്രറികൾ\\സംഗീതം എന്നതിന്‍റെ ഗുണവിശേഷതകൾ തുറന്ന് സംരക്ഷിക്കൽ സ്ഥാനം സജ്ജമാക്കുക.';
+
+  @override
+  String get settings_bad_windows_video_library =>
+      'വിൻഡോസ് വീഡിയോ ലൈബ്രറിക്ക് സ്ഥാനം ഒന്നും ഇല്ല. ഫയൽ എക്സ്പ്ലോററിൽ ലൈബ്രറികൾ\\സംഗീതം എന്നതിന്‍റെ ഗുണവിശേഷതകൾ തുറന്ന് സംരക്ഷിക്കൽ സ്ഥാനം സജ്ജമാക്കുക.';
+
+  @override
+  String get settings_cache => 'Cache';
+
+  @override
+  String get settings_cache_upper => 'CACHE';
+
+  @override
+  String get settings_catalog_date => 'കാറ്റലോഗ് ഉണ്ടാക്കിയ തീയതി';
+
+  @override
+  String get settings_library_date => 'Date de la bibliothèque';
+
+  @override
+  String get settings_category_app_uppercase => 'ആപ്ലിക്കേഷന്‍';
+
+  @override
+  String get settings_category_download => 'സംപ്രേഷണം, ഡൗൺലോഡ്';
+
+  @override
+  String get settings_category_download_uppercase => 'സംപ്രേഷണം, ഡൗൺലോഡ്';
+
+  @override
+  String get settings_category_legal => 'നിയമപരം';
+
+  @override
+  String get settings_category_legal_uppercase => 'നിയമപരം';
+
+  @override
+  String get settings_category_playlists_uppercase => 'പ്ലേലിസ്റ്റുകൾ';
+
+  @override
+  String settings_category_privacy_subtitle(
+    Object settings_how_jwl_uses_your_data,
+  ) {
+    return 'ഈ ആപ്പ് പ്രവർത്തിക്കാൻ ചില അവശ്യവിവരങ്ങൾ നിങ്ങളുടെ ഉപകരണത്തിൽനിന്ന് ഞങ്ങൾക്ക് അയയ്ക്കേണ്ടതുണ്ട്. ഈ വിവരങ്ങളൊന്നും വിൽക്കുകയോ മാർക്കറ്റിങ്ങിനായി ഉപയോഗിക്കുകയോ ഇല്ല. കൂടുതൽ വിവരങ്ങൾ അറിയാൻ$settings_how_jwl_uses_your_data വായിക്കുക.';
+  }
+
+  @override
+  String get settings_default_end_action =>
+      'ഒരു മീഡിയ പരിപാടി അവസാനിക്കുമ്പോൾ ചെയ്യേണ്ടത്';
+
+  @override
+  String get settings_download_over_cellular =>
+      'മൊബൈൽ ഡാറ്റ വഴി ഡൗണ്‍ലോഡ് ചെയ്യുക';
+
+  @override
+  String get settings_download_over_cellular_subtitle =>
+      'ഡേറ്റാ ചാര്‍ജ് ഈടാക്കിയേക്കാം.';
+
+  @override
+  String get settings_how_jwl_uses_your_data =>
+      'JW ലൈബ്രറി എങ്ങനെയാണ് നിങ്ങളുടെ വിവരങ്ങൾ ഉപയോഗിക്കുന്നത്';
+
+  @override
+  String get settings_languages => 'Langue';
+
+  @override
+  String get settings_languages_upper => 'LANGUES';
+
+  @override
+  String get settings_language_app => 'Langue de l\'Application';
+
+  @override
+  String get settings_language_library => 'Langue de la Bibliothèque';
+
+  @override
+  String get settings_license => 'Contrat de licence';
+
+  @override
+  String get settings_license_agreement => 'ലൈസന്‍സ് കരാര്‍';
+
+  @override
+  String get settings_main_color => 'Couleur principale';
+
+  @override
+  String get settings_main_books_color => 'Couleur des livres de la Bible';
+
+  @override
+  String get settings_never => 'ഒരിക്കലും വേണ്ട';
+
+  @override
+  String get settings_never_uppercase => 'ഒരിക്കലും വേണ്ട';
+
+  @override
+  String get settings_notifications => 'Notifications et rappels';
+
+  @override
+  String get settings_notifications_upper => 'NOTIFICATIONS & RAPPELS';
+
+  @override
+  String get settings_notifications_daily_text => 'Rappel du text du jour';
+
+  @override
+  String settings_notifications_hour(Object hour) {
+    return 'Heure du rappel: $hour';
+  }
+
+  @override
+  String get settings_notifications_bible_reading =>
+      'Rappel de la lecture de la bible';
+
+  @override
+  String get settings_notifications_download_file =>
+      'Notifications de fichiers téléchargés';
+
+  @override
+  String get settings_notifications_download_file_subtitle =>
+      'Une notification est envoyée chaque fois qu’un fichier est téléchargé.';
+
+  @override
+  String get settings_offline_mode => 'ഇന്‍റർനെറ്റ് ഇല്ലാതെ';
+
+  @override
+  String get settings_offline_mode_subtitle =>
+      'വിവരങ്ങൾ പുതുക്കാതിരിക്കാൻ ഇന്‍റർനെറ്റുമായി ബന്ധം വിച്ഛേദികുക.';
+
+  @override
+  String get settings_open_source_licenses => 'ഓപ്പൺ സോഴ്സ് ലൈസന്‍സുകള്‍';
+
+  @override
+  String get settings_play_video_second_display =>
+      'രണ്ടാമത്തെ സ്ക്രീനില്‍ വീഡിയോ കാണിക്കുക';
+
+  @override
+  String get settings_privacy => 'സ്വകാര്യതാനയം';
+
+  @override
+  String get settings_privacy_policy => 'സ്വകാര്യതാ നയം';
+
+  @override
+  String get settings_privacy_uppercase => 'സ്വകാര്യതാനയം';
+
+  @override
+  String get settings_send_diagnostic_data =>
+      'ഡയഗ്നോസ്‌റ്റിക്ക് ഡാറ്റ അയയ്ക്കുക';
+
+  @override
+  String get settings_send_diagnostic_data_subtitle =>
+      'ഈ ആപ്പ് ക്രാഷാകുമ്പോഴോ ഇതിന് എന്തെങ്കിലും തകരാറ് സംഭവിക്കുമ്പോഴോ വിവരങ്ങൾ ശേഖരിക്കാൻ ഞങ്ങൾ ആഗ്രഹിക്കുന്നു. ആപ്പിന്റെ പ്രവർത്തനം മെച്ചപ്പെടുത്താൻവേണ്ടി മാത്രമേ ഈ വിവരങ്ങൾ ഉപയോഗിക്കൂ.';
+
+  @override
+  String get settings_send_usage_data => 'ഉപയോഗവിവരങ്ങൾ അയയ്ക്കുക';
+
+  @override
+  String get settings_send_usage_data_subtitle =>
+      'ഈ ആപ്പ് നിങ്ങൾ എങ്ങനെ ഉപയോഗിക്കുന്നു എന്നതിനെക്കുറിച്ചുള്ള വിവരങ്ങൾ ശേഖരിക്കാൻ ഞങ്ങൾ ആഗ്രഹിക്കുന്നു. ഇതിന്റെ ഡിസൈൻ, പ്രവർത്തനമികവ്, സ്ഥിരത എന്നിവ മെച്ചപ്പെടുത്താൻ മാത്രമേ ഈ വിവരങ്ങൾ ഉപയോഗിക്കൂ.';
+
+  @override
+  String get settings_start_action => 'ആരംഭിക്കേണ്ട പ്രവൃത്തി';
+
+  @override
+  String get settings_stop_all_downloads => 'എല്ലാ ഡൗൺലോഡുകളും നിറുത്തുക';
+
+  @override
+  String get settings_storage_device => 'ഉപകരണം';
+
+  @override
+  String get settings_storage_external => 'മെമ്മറി കാര്‍ഡ്';
+
+  @override
+  String get settings_storage_folder_title_audio_programs =>
+      'ഓഡിയോ പരിപാടികള്‍ ഇതിലേക്ക് ഡൗണ്‍ലോഡ് ചെയ്യുക';
+
+  @override
+  String get settings_storage_folder_title_media =>
+      'മാധ്യമങ്ങള്‍ ഇതിലേക്ക് ഡൗണ്‍ലോഡ് ചെയ്യുക';
+
+  @override
+  String get settings_storage_folder_title_videos =>
+      'വീഡിയോ ഇതിലേക്ക് ഡൗണ്‍ലോഡ് ചെയ്യുക';
+
+  @override
+  String settings_storage_free_space(Object free, Object total) {
+    return '$free ശേഷിക്കുന്നു $total -യില്‍';
+  }
+
+  @override
+  String get settings_stream_over_cellular => 'മൊബൈൽ ഡാറ്റ വഴി പ്ലേ ചെയ്യുക';
+
+  @override
+  String get settings_subtitles => 'സബ്ടൈറ്റിലുകൾ';
+
+  @override
+  String get settings_subtitles_not_available => 'ലഭ്യമല്ല';
+
+  @override
+  String get settings_suggestions => 'Suggestions & Bugs';
+
+  @override
+  String get settings_suggestions_upper => 'SUGGESTIONS & BUGS';
+
+  @override
+  String get settings_suggestions_send => 'Envoyer une suggestion';
+
+  @override
+  String get settings_suggestions_subtitle =>
+      'Écrivez votre suggestion dans un champ qui sera automatiquement envoyé au développeur.';
+
+  @override
+  String get settings_bugs_send => 'Décrire un bug rencontré';
+
+  @override
+  String get settings_bugs_subtitle =>
+      'Décrivez votre bug dans un champ qui sera automatiquement envoyé au développeur.';
+
+  @override
+  String get settings_support => 'സഹായം';
+
+  @override
+  String get settings_terms_of_use => 'ഉപയോഗനിബന്ധനകള്‍';
+
+  @override
+  String get settings_userdata => 'Sauvegarde';
+
+  @override
+  String get settings_userdata_upper => 'SAUVEGARDE';
+
+  @override
+  String get settings_userdata_import => 'Importer une sauvegarde';
+
+  @override
+  String get settings_userdata_export => 'Exporter la sauvegarde';
+
+  @override
+  String get settings_userdata_reset => 'Réinitialiser cette sauvegarde';
+
+  @override
+  String get settings_userdata_export_jwlibrary =>
+      'Exporter les données utilisateur vers JW Library';
+
+  @override
+  String get settings_video_display => 'വീഡിയോ പ്ലേബാക്ക്';
+
+  @override
+  String get settings_video_display_uppercase => 'വീഡിയോ പ്ലേബാക്ക്';
+
+  @override
+  String message_download_publication(Object publicationTitle) {
+    return 'Souhaitez-vous télécharger « $publicationTitle » ?';
+  }
+
+  @override
+  String get message_import_data =>
+      'Importation des données de l\'app en cours…';
+
+  @override
+  String get label_sort_title_asc => 'Titre (A-Z)';
+
+  @override
+  String get label_sort_title_desc => 'Titre (Z-A)';
+
+  @override
+  String get label_sort_year_asc => 'Année (Plus ancien)';
+
+  @override
+  String get label_sort_year_desc => 'Année (Plus récent)';
+
+  @override
+  String get label_sort_symbol_asc => 'Symbole (A-Z)';
+
+  @override
+  String get label_sort_symbol_desc => 'Symbole (Z-A)';
+
+  @override
+  String get message_delete_publication => 'Publication supprimée';
+
+  @override
+  String get message_update_cancel => 'Mis à jour annulée';
+
+  @override
+  String get message_download_cancel => 'Téléchargement annulé';
+
+  @override
+  String message_item_download_title(Object title) {
+    return '« $title » n\'est pas téléchargé';
+  }
+
+  @override
+  String message_item_download(Object title) {
+    return 'Souhaitez-vous télécharger « $title » ?';
+  }
+
+  @override
+  String message_item_downloading(Object title) {
+    return 'Téléchargement de « $title »';
+  }
+
+  @override
+  String get message_confirm_userdata_reset_title =>
+      'Confirmer la réinitialisation';
+
+  @override
+  String get message_confirm_userdata_reset =>
+      'Voulez-vous vraiment réinitialiser cette sauvegarde ? Vous perdrez toutes vos données de votre étude individuelle. Cette action est irréversible.';
+
+  @override
+  String get message_exporting_userdata =>
+      'Exportation des données en cours...';
+
+  @override
+  String get message_delete_userdata_title => 'Sauvegarde supprimée';
+
+  @override
+  String get message_delete_userdata => 'La sauvegarde a bien été supprimée.';
+
+  @override
+  String message_file_not_supported_1_extension(Object extention) {
+    return 'Le fichier doit avoir une extension $extention.';
+  }
+
+  @override
+  String message_file_not_supported_2_extensions(
+    Object exention1,
+    Object extention2,
+  ) {
+    return 'Le fichier doit avoir une extension $exention1 ou $extention2.';
+  }
+
+  @override
+  String message_file_not_supported_multiple_extensions(Object extensions) {
+    return 'Le fichier doit avoir l\'une des extensions suivantes : $extensions.';
+  }
+
+  @override
+  String get message_file_error_title => 'Erreur avec le fichier';
+
+  @override
+  String message_file_error(Object extension) {
+    return 'Le fichier $extension sélectionné est corrompu ou invalide. Veuillez vérifier le fichier et réessayer.';
+  }
+
+  @override
+  String get message_publication_invalid_title => 'Mauvaise publication';
+
+  @override
+  String message_publication_invalid(Object symbol) {
+    return 'Le fichier .jwpub sélectionné ne correspond pas à la publication requise. Veuillez choisir une publication avec pour symbol « $symbol ».';
+  }
+
+  @override
+  String get message_import_playlist_successful =>
+      'Importation de la liste de lecture réussi.';
+
+  @override
+  String get message_userdata_reseting =>
+      'Réinitialisation de la sauvegarde en cours…';
+
+  @override
+  String get message_download_in_progress => 'Téléchargement en cours...';
+
+  @override
+  String label_tag_notes(Object count) {
+    return '$count notes';
+  }
+
+  @override
+  String label_tags_and_notes(Object count1, Object count2) {
+    return '$count1 catégories et $count2 notes';
+  }
+
+  @override
+  String get message_delete_playlist_title => 'Supprimer la liste de lecture';
+
+  @override
+  String message_delete_playlist(Object name) {
+    return 'Cette action supprimera définitivement la liste de lecture « $name ».';
+  }
+
+  @override
+  String message_delete_item(Object item) {
+    return '« $item » a été supprimé';
+  }
+
+  @override
+  String message_app_up_to_date(Object currentVersion) {
+    return ' Aucune mise à jour disponible (version actuelle: $currentVersion)';
+  }
+
+  @override
+  String get message_app_update_available => 'Nouvelle version disponible';
+
+  @override
+  String message_whats_new(Object version) {
+    return 'Nouveautés de la version $version';
+  }
+
+  @override
+  String get label_next_meeting => 'PROCHAINE RÉUNION';
+
+  @override
+  String label_date_next_meeting(Object date, Object hour, Object minute) {
+    return '$date à $hour:$minute';
+  }
+
+  @override
+  String get label_workship_public_talk_choosing =>
+      'Choisir le numéro de discours ici...';
+
+  @override
+  String get action_public_talk_replace => 'Remplacer le discours';
+
+  @override
+  String get action_public_talk_choose => 'Choisir un discours';
+
+  @override
+  String get action_public_talk_remove => 'Supprimer le discours';
+
+  @override
+  String get action_congregations => 'Assemblées Locales';
+
+  @override
+  String get congregations_edit_title => 'Modifier l\'assemblée locale';
+
+  @override
+  String get congregations_name => 'Nom';
+
+  @override
+  String congregations_midweek(Object day, Object time) {
+    return 'Semaine : $day à $time';
+  }
+
+  @override
+  String congregations_weekend(Object day, Object time) {
+    return 'Week-end : $day à $time';
+  }
+
+  @override
+  String get congregations_go_there => 'Y aller';
+
+  @override
+  String get congregations_all_updated =>
+      'Toutes les assemblées ont été mises à jour.';
+
+  @override
+  String get action_meeting_management => 'Planning des Réunions';
+
+  @override
+  String get action_brothers_and_sisters => 'Frères et Sœurs';
+
+  @override
+  String get action_blocking_horizontally_mode => 'Blocage Horizontal';
+
+  @override
+  String get action_qr_code => 'Générer un code QR';
+
+  @override
+  String get action_scan_qr_code => 'Scanner un Code QR';
+
+  @override
+  String get settings_page_transition => 'Transition des pages';
+
+  @override
+  String get settings_page_transition_bottom => 'Transition par le bas';
+
+  @override
+  String get settings_page_transition_right => 'Transition par la droite';
+
+  @override
+  String get label_research_all => 'TOUT';
+
+  @override
+  String get label_research_wol => 'WOL';
+
+  @override
+  String get label_research_bible => 'BIBLE';
+
+  @override
+  String get label_research_verses => 'VERSETS';
+
+  @override
+  String get label_research_images => 'IMAGES';
+
+  @override
+  String get label_research_notes => 'NOTES';
+
+  @override
+  String get label_research_inputs_fields => 'CHAMPS';
+
+  @override
+  String get label_research_wikipedia => 'WIKIPÉDIA';
+
+  @override
+  String get meps_language => 'MY';
+
+  @override
+  String get label_icon_commentary => 'Note d\'étude';
+
+  @override
+  String get label_verses_side_by_side => 'Versets côte à côte';
+
+  @override
+  String get message_verses_side_by_side =>
+      'Afficher les deux premières traductions côte à côte';
+
+  @override
+  String get settings_menu_display_upper => 'MENU';
+
+  @override
+  String get settings_show_publication_description =>
+      'Afficher la description des publications';
+
+  @override
+  String get settings_show_publication_description_subtitle =>
+      'Afficher la description qui a sur le site internet en dessous du titre.';
+
+  @override
+  String get settings_show_document_description =>
+      'Afficher la description pour les documents';
+
+  @override
+  String get settings_show_document_description_subtitle =>
+      'Afficher la description qui a sur le site internet en dessous des documents';
+
+  @override
+  String get settings_menu_auto_open_single_document =>
+      'Ouvrir directement le document';
+
+  @override
+  String get settings_menu_auto_open_single_document_subtitle =>
+      'Si un seul document est présent, l\'ouvrir sans afficher le menu.';
+
+  @override
+  String get settings_display_preferences_upper => 'AFFICHAGE';
+
+  @override
+  String get settings_show_preaching_tab => 'Afficher l\'onglet Prédication';
+
+  @override
+  String get settings_show_preaching_tab_subtitle =>
+      'Afficher ou masquer l\'onglet Prédication dans la barre de navigation.';
+
+  @override
+  String get settings_first_dialog_docked => 'Première fenêtre bloquée en bas';
+
+  @override
+  String get settings_first_dialog_docked_subtitle =>
+      'En portrait, la première fenêtre (versets, notes…) est ancrée en bas de l\'écran et se déploie vers le haut. Sinon, elle reste une fenêtre flottante. À rouvrir pour appliquer.';
+
+  @override
+  String get settings_new_design => 'Nouveau design (bêta)';
+
+  @override
+  String get settings_new_design_subtitle =>
+      'Essayer le nouvel affichage de l\'application. Il sera activé par défaut en janvier.';
+
+  @override
+  String get settings_appearance_frequently_used =>
+      'Publications souvent utilisées';
+
+  @override
+  String get settings_appearance_frequently_used_subtitle =>
+      'Afficher les publications les plus utilisées sur la page d\'accueil en dessous de la section « Favoris »';
+
+  @override
+  String get action_all_selection => 'Tout sélectionner';
+
+  @override
+  String get action_translate => 'Traduire';
+
+  @override
+  String get action_open_in_everary => 'Ouvrir dans Everary';
+
+  @override
+  String get action_open_document => 'Ouvrir le document';
+
+  @override
+  String get search_scope_article => 'Dans un même article';
+
+  @override
+  String get search_scope_paragraph => 'Dans un même paragraphe';
+
+  @override
+  String get search_scope_sentence => 'Dans une même phrase';
+
+  @override
+  String get forebears_subtitle => 'Origine des noms';
+
+  @override
+  String get forebears_search_hint => 'Rechercher un nom ou prénom...';
+
+  @override
+  String forebears_count_description(Object count) {
+    return 'Environ $count personnes portent ce nom';
+  }
+
+  @override
+  String get forebears_prevalent_label => 'Le plus répandu :';
+
+  @override
+  String get forebears_density_label => 'Densité la plus élevée :';
+
+  @override
+  String get forebears_map_title => 'Carte de répartition';
+
+  @override
+  String get forebears_table_title => 'Répartition par pays';
+
+  @override
+  String get forebears_external_link =>
+      'Voir plus d\'informations sur Forebears';
+
+  @override
+  String get forebears_incidence_label => 'Incidence :';
+
+  @override
+  String get forebears_frequency_label => 'Fréquence :';
+
+  @override
+  String get forebears_rank_label => 'Rang :';
+
+  @override
+  String get forebears_gender_stats_title => 'Répartition par genre';
+
+  @override
+  String get forebears_table_header_place => 'Lieu';
+
+  @override
+  String get forebears_table_header_incidence => 'Incidence';
+
+  @override
+  String get forebears_table_header_rank => 'Rang';
+
+  @override
+  String get forebears_empty_state_text =>
+      'Rechercher un nom ou prénom sur Forebears pour connaître sa répartition mondiale.';
+
+  @override
+  String get forebears_type_surname => 'Nom de famille';
+
+  @override
+  String get forebears_type_firstname => 'Prénom';
+
+  @override
+  String forebears_frequency_format(Object ratio, Object total) {
+    return '$ratio sur $total';
+  }
+
+  @override
+  String get forebears_unknown => 'Inconnu';
+
+  @override
+  String get action_quit => 'Quitter';
+
+  @override
+  String get message_quit_app =>
+      'Voulez-vous vraiment quitter l\'application Everary ?';
+
+  @override
+  String get sort_relevance => 'Pertinence';
+
+  @override
+  String get sort_newest => 'Les + récents';
+
+  @override
+  String get sort_oldest => 'Les - récents';
+
+  @override
+  String get settings_cloud_userdata_import => 'Récupérer les données du Cloud';
+
+  @override
+  String get settings_cloud_userdata_export => 'Sauvegarder vers le Cloud';
+
+  @override
+  String get settings_cloud_userdata => 'Cloud';
+
+  @override
+  String get settings_cloud_userdata_upper => 'CLOUD';
+
+  @override
+  String get message_file_format_title => 'Format de fichier invalide';
+
+  @override
+  String message_file_format_error(Object wrongExtension) {
+    return 'Le fichier sélectionné ($wrongExtension) n’est pas au bon format.';
+  }
+
+  @override
+  String message_file_format_expected(Object expectedFormatsText) {
+    return 'Formats attendus : $expectedFormatsText';
+  }
+
+  @override
+  String message_export_playlist_failed_content(Object playlistName) {
+    return 'Impossible d’exporter la playlist « $playlistName ».';
+  }
+
+  @override
+  String action_download_videos_label(Object label) {
+    return 'Télécharger les vidéos en $label';
+  }
+
+  @override
+  String get message_tag_already_exist_title => 'Catégorie déjà existante';
+
+  @override
+  String message_tag_already_exist_content(Object tagName) {
+    return '\"La catégorie « $tagName » existe déjà.';
+  }
+
+  @override
+  String message_file_format_error_multiple(Object invalidFilesList) {
+    return 'Les fichiers suivants n\'ont pas une extension autorisée :\\n- $invalidFilesList';
+  }
+
+  @override
+  String get label_research_dictionary => 'DICTIONNAIRE';
+
+  @override
+  String get terms_title => 'Conditions générales d\'utilisation';
+
+  @override
+  String get terms_last_update => 'Dernière mise à jour : 13 octobre 2026';
+
+  @override
+  String get terms_intro =>
+      'Bienvenue sur l\'application Everary. En téléchargeant, en installant ou en utilisant cette application, vous acceptez sans réserve les présentes Conditions générales d\'utilisation (CGU). Si vous n\'acceptez pas ces conditions, veuillez ne pas utiliser l\'application.';
+
+  @override
+  String get terms_scroll_to_accept =>
+      'Faites défiler jusqu\'à la fin du document pour pouvoir accepter.';
+
+  @override
+  String get terms_must_accept =>
+      'Vous devez accepter ces conditions pour pouvoir utiliser l\'application.';
+
+  @override
+  String get terms_article_1_title =>
+      'Article 1 – Objet et description du service';
+
+  @override
+  String get terms_article_1_p1 =>
+      'Everary est une application tierce et indépendante, destinée à aider ses utilisateurs à gérer, consulter et organiser leurs données et contenus personnels liés à leur vie chrétienne.';
+
+  @override
+  String get terms_article_1_notice_title =>
+      'Avis important de non-affiliation';
+
+  @override
+  String get terms_article_1_notice_text =>
+      'Everary est une application strictement indépendante. Elle n\'est en aucun cas affiliée, associée, autorisée, soutenue, commanditée ou liée officiellement à la Watch Tower Bible and Tract Society of Pennsylvania, au site JW.ORG, ni à toute autre entité ou marque officielle liée à l\'application Everary.';
+
+  @override
+  String get terms_article_2_title =>
+      'Article 2 – Accessibilité et maintien du service';
+
+  @override
+  String get terms_article_2_p1 =>
+      'L\'éditeur s\'efforce de maintenir l\'application disponible et fonctionnelle. Toutefois,';
+
+  @override
+  String get terms_article_2_p1_highlight =>
+      'l\'éditeur ne garantit en aucun cas le maintien à vie, la continuité ou la disponibilité ininterrompue de l\'application.';
+
+  @override
+  String get terms_article_2_p2_intro =>
+      'L\'éditeur se réserve le droit, à tout moment, sans préavis et sans indemnité :';
+
+  @override
+  String get terms_article_2_p2_item1 =>
+      'de modifier, suspendre, interrompre ou arrêter définitivement l\'accès à tout ou partie de l\'application ;';
+
+  @override
+  String get terms_article_2_p2_item2 =>
+      'de procéder à des mises à jour, des corrections de bugs ou des interventions de maintenance.';
+
+  @override
+  String get terms_article_3_title =>
+      'Article 3 – Interdiction de redistribution et de partage (fichier d\'installation)';
+
+  @override
+  String get terms_article_3_p1_label => 'Licence d\'utilisation personnelle :';
+
+  @override
+  String get terms_article_3_p1_text =>
+      'l\'application est mise à disposition pour un usage strictement personnel, privé et non commercial.';
+
+  @override
+  String get terms_article_3_p2_label => 'Interdiction de partage :';
+
+  @override
+  String get terms_article_3_p2_text =>
+      'il est formellement interdit de redistribuer, partager, réhéberger, vendre, louer, sous-licencier ou diffuser le fichier d\'installation (APK ou tout autre format) de l\'application Everary à un tiers, sous quelque forme que ce soit, sans l\'autorisation écrite préalable et expresse de l\'éditeur.';
+
+  @override
+  String get terms_article_3_p3 =>
+      'Tout partage ou diffusion non autorisé du fichier d\'installation constitue une violation des présentes CGU et peut entraîner la révocation immédiate du droit d\'utiliser l\'application.';
+
+  @override
+  String get terms_article_4_title =>
+      'Article 4 – Gestion et sauvegarde des données de l\'utilisateur';
+
+  @override
+  String get terms_article_4_p1_label => 'Responsabilité de l\'utilisateur :';
+
+  @override
+  String get terms_article_4_p1_text =>
+      'l\'utilisateur est seul responsable des données, fichiers et contenus qu\'il saisit, importe, sauvegarde, modifie ou manipule dans l\'application (notamment le fichier .jwlibrary).';
+
+  @override
+  String get terms_article_4_p2_intro =>
+      'Exclusion de responsabilité : l\'éditeur ne saurait en aucun cas être tenu responsable en cas de :';
+
+  @override
+  String get terms_article_4_p2_item1 =>
+      'perte, corruption, altération, effacement ou détérioration, partielle ou totale, de la base de données ou des fichiers personnels ;';
+
+  @override
+  String get terms_article_4_p2_item2 =>
+      'dysfonctionnement ou erreur lors de l\'importation ou de l\'exportation de fichiers de sauvegarde ;';
+
+  @override
+  String get terms_article_4_p2_item3 =>
+      'incompatibilité ou corruption de la base de données survenant à la suite d\'une mise à jour du système d\'exploitation, du matériel de l\'utilisateur ou de l\'application.';
+
+  @override
+  String get terms_article_4_p3 =>
+      'Il est fortement recommandé à l\'utilisateur d\'effectuer des sauvegardes régulières et indépendantes de ses données sur un support externe sécurisé.';
+
+  @override
+  String get terms_article_5_title =>
+      'Article 5 – Données personnelles et confidentialité';
+
+  @override
+  String get terms_article_5_p1 =>
+      'L\'éditeur ne collecte aucune donnée d\'utilisation : l\'application n\'intègre ni outil de mesure d\'audience, ni publicité, ni suivi. Vos données personnelles (fichier .jwlibrary, notes, etc.) restent sur votre appareil et ne sont pas transmises à l\'éditeur.';
+
+  @override
+  String get terms_article_5_p2_intro =>
+      'Seules les informations suivantes sont traitées, et uniquement si vous utilisez la fonctionnalité de feedback :';
+
+  @override
+  String get terms_article_5_p2_item1 =>
+      'votre prénom, votre nom et votre date de naissance ;';
+
+  @override
+  String get terms_article_5_p2_item2 =>
+      'le contenu des feedbacks que vous rédigez.';
+
+  @override
+  String get terms_article_5_p3 =>
+      'Ces informations servent uniquement à retrouver votre « compte » afin que vous puissiez envoyer des feedbacks et les consulter. Elles ne sont ni vendues, ni louées, ni utilisées à des fins publicitaires ou commerciales.';
+
+  @override
+  String get terms_article_5_p4 =>
+      'Ce traitement repose sur votre consentement, que vous donnez en saisissant volontairement ces informations. La fonctionnalité de feedback est facultative : l\'application reste utilisable sans elle. Les données sont conservées le temps nécessaire au fonctionnement de ce service, puis supprimées sur simple demande.';
+
+  @override
+  String get terms_article_5_p5 =>
+      'Conformément au RGPD et à la loi Informatique et Libertés, vous disposez d\'un droit d\'accès, de rectification, d\'effacement, d\'opposition, de limitation et de portabilité de vos données. Pour l\'exercer, contactez l\'éditeur à l\'adresse suivante : nodemse.bourmault@gmail.com. Vous pouvez également introduire une réclamation auprès de la CNIL (www.cnil.fr).';
+
+  @override
+  String get terms_article_6_title => 'Article 6 – Contenus de tiers';
+
+  @override
+  String get terms_article_6_p1 =>
+      'L\'application peut afficher ou donner accès à des contenus appartenant à des tiers (textes, publications, médias, etc.). Ces contenus restent la propriété exclusive de leurs détenteurs et demeurent soumis à leurs propres conditions d\'utilisation. L\'éditeur n\'est pas responsable de leur disponibilité, de leur exactitude ni de leur contenu.';
+
+  @override
+  String get terms_article_7_title => 'Article 7 – Propriété intellectuelle';
+
+  @override
+  String get terms_article_7_p1 =>
+      'L\'architecture, la structure, le design, l\'interface graphique et le code source de l\'application Everary sont la propriété exclusive de son éditeur, à l\'exception des éléments sous licence libre et des composants tiers.';
+
+  @override
+  String get terms_article_7_p2 =>
+      'Toutes les marques, logos, noms de domaine et autres éléments de propriété intellectuelle appartenant à des tiers (y compris Everary et JW.ORG) restent la propriété exclusive de leurs détenteurs respectifs.';
+
+  @override
+  String get terms_article_8_title =>
+      'Article 8 – Limitation de responsabilité';
+
+  @override
+  String get terms_article_8_p1 =>
+      'L\'application est fournie « en l\'état » (« as is ») et « selon disponibilité », sans garantie d\'aucune sorte, expresse ou implicite.';
+
+  @override
+  String get terms_article_8_p2 =>
+      'Dans les limites autorisées par la loi, l\'éditeur ne pourra en aucun cas être tenu responsable de tout dommage direct, indirect, accessoire, spécial ou consécutif (y compris, sans s\'y limiter, la perte de données, la perte de temps, l\'interruption d\'activité ou les dysfonctionnements de l\'appareil) découlant de l\'utilisation ou de l\'impossibilité d\'utiliser l\'application.';
+
+  @override
+  String get terms_article_9_title => 'Article 9 – Modification des CGU';
+
+  @override
+  String get terms_article_9_p1 =>
+      'L\'éditeur se réserve le droit de modifier les présentes CGU à tout moment. Les modifications prennent effet dès leur publication dans l\'application ou sur le support officiel du service. Il pourra vous être demandé d\'accepter à nouveau les CGU après une modification importante. L\'utilisation continue de l\'application après la publication des modifications vaut acceptation pleine et entière des nouvelles conditions.';
+
+  @override
+  String get terms_article_10_title =>
+      'Article 10 – Droit applicable et juridiction compétente';
+
+  @override
+  String get terms_article_10_p1 =>
+      'Les présentes CGU sont régies par le droit français. Tout litige relatif à leur interprétation, leur validité ou leur exécution relève des tribunaux français compétents, sous réserve des règles impératives de compétence applicables aux consommateurs.';
+
+  @override
+  String get feedback_title => 'Retours Utilisateurs';
+
+  @override
+  String get feedback_empty_matching =>
+      'Aucun retour ne correspond à vos critères.';
+
+  @override
+  String get feedback_empty => 'Aucun retour pour le moment';
+
+  @override
+  String get feedback_comment_hint => 'Ajouter un commentaire...';
+
+  @override
+  String get feedback_edit => 'Modifier mon retour';
+
+  @override
+  String get feedback_new => 'Nouveau retour';
+
+  @override
+  String get feedback_add_image => 'Ajouter une image';
+
+  @override
+  String get feedback_sort => 'Trier';
+
+  @override
+  String get feedback_sort_popular => 'Les plus populaires';
+
+  @override
+  String get feedback_sort_recent => 'Les plus récents';
+
+  @override
+  String get feedback_sort_updated => 'Dernière activité';
+
+  @override
+  String get feedback_sort_comments => 'Les plus commentés';
+
+  @override
+  String get feedback_admin_banner =>
+      'Mode administrateur — tu peux tout modifier, supprimer et changer les statuts.';
+
+  @override
+  String feedback_admin_banner_named(Object name) {
+    return 'Mode administrateur · $name — tu peux tout modifier, supprimer et changer les statuts.';
+  }
+
+  @override
+  String get feedback_stat_feedbacks => 'Retours';
+
+  @override
+  String get feedback_stat_in_progress => 'En cours';
+
+  @override
+  String get feedback_stat_resolved => 'Résolus';
+
+  @override
+  String get feedback_stat_mine => 'Les miens';
+
+  @override
+  String get feedback_filter_all => 'Tout';
+
+  @override
+  String get feedback_filter_mine => 'Mes retours';
+
+  @override
+  String get feedback_filter_all_statuses => 'Tous statuts';
+
+  @override
+  String get feedback_answered_uppercase => 'RÉPONDU';
+
+  @override
+  String get feedback_admin_actions => 'Actions administrateur';
+
+  @override
+  String get feedback_change_status => 'Changer le statut';
+
+  @override
+  String get feedback_change_priority => 'Changer la priorité';
+
+  @override
+  String get feedback_official_response => 'Réponse officielle';
+
+  @override
+  String get feedback_pin => 'Épingler';
+
+  @override
+  String get feedback_unpin => 'Désépingler';
+
+  @override
+  String get feedback_lock_comments => 'Verrouiller les commentaires';
+
+  @override
+  String get feedback_unlock_comments => 'Déverrouiller';
+
+  @override
+  String get feedback_detail_title => 'Détail';
+
+  @override
+  String get feedback_not_found => 'Ce retour n\'existe plus.';
+
+  @override
+  String get feedback_pinned_uppercase => 'ÉPINGLÉ';
+
+  @override
+  String feedback_edited_suffix(Object date) {
+    return ' · modifié $date';
+  }
+
+  @override
+  String get feedback_no_description => 'Aucune description.';
+
+  @override
+  String get feedback_copied => 'Copié';
+
+  @override
+  String get feedback_admin_panel => 'Panneau administrateur';
+
+  @override
+  String get feedback_status => 'Statut';
+
+  @override
+  String get feedback_priority => 'Priorité';
+
+  @override
+  String get feedback_pin_to_top => 'Épingler en haut de la liste';
+
+  @override
+  String get feedback_team_response => 'Réponse de l\'équipe';
+
+  @override
+  String get feedback_technical_info => 'Informations techniques';
+
+  @override
+  String get feedback_system => 'Système';
+
+  @override
+  String get feedback_device => 'Appareil';
+
+  @override
+  String get feedback_created_on => 'Créé le';
+
+  @override
+  String get feedback_updated_on => 'Mis à jour le';
+
+  @override
+  String get feedback_history => 'Historique';
+
+  @override
+  String feedback_created_by(Object name) {
+    return 'Créé par $name';
+  }
+
+  @override
+  String feedback_status_changed(Object status) {
+    return 'Statut → $status';
+  }
+
+  @override
+  String feedback_status_changed_by(Object name, Object status) {
+    return 'Statut → $status par $name';
+  }
+
+  @override
+  String feedback_comments_count(Object count) {
+    return 'Commentaires ($count)';
+  }
+
+  @override
+  String get feedback_sort_comments_tooltip => 'Trier les commentaires';
+
+  @override
+  String get feedback_comments_oldest => 'Plus anciens';
+
+  @override
+  String get feedback_comments_newest => 'Plus récents';
+
+  @override
+  String get feedback_comments_top => 'Plus aimés';
+
+  @override
+  String get feedback_no_comments =>
+      'Aucun commentaire. Sois le premier à réagir !';
+
+  @override
+  String get feedback_official_uppercase => 'OFFICIEL';
+
+  @override
+  String get feedback_edited => '(modifié)';
+
+  @override
+  String get feedback_reply => 'Répondre';
+
+  @override
+  String get feedback_edit_comment => 'Modifier le commentaire';
+
+  @override
+  String get feedback_comment => 'Commentaire';
+
+  @override
+  String get feedback_delete_confirm_title => 'Supprimer ?';
+
+  @override
+  String get feedback_delete_reply_confirm => 'Supprimer ce commentaire ?';
+
+  @override
+  String get feedback_delete_comment_confirm =>
+      'Supprimer ce commentaire ? Ses réponses seront aussi supprimées.';
+
+  @override
+  String get feedback_comments_locked => 'Les commentaires sont verrouillés.';
+
+  @override
+  String feedback_reply_to(Object name) {
+    return 'Réponse à $name';
+  }
+
+  @override
+  String get feedback_post_as_official =>
+      'Poster en tant que réponse officielle';
+
+  @override
+  String get transfer_title => 'Transfert Rapide';
+
+  @override
+  String get transfer_ready => 'Prêt pour le transfert';
+
+  @override
+  String get transfer_unknown_device => 'Appareil inconnu';
+
+  @override
+  String get transfer_receive => 'Recevoir';
+
+  @override
+  String get transfer_waiting_for_send => 'Attendre un envoi';
+
+  @override
+  String get transfer_send => 'Envoyer';
+
+  @override
+  String get transfer_search_for_device => 'Chercher un appareil';
+
+  @override
+  String get transfer_searching_devices =>
+      'Recherche d\'appareils à proximité...';
+
+  @override
+  String get transfer_waiting_for_connection =>
+      'En attente d\'une connexion...';
+
+  @override
+  String get transfer_tap_receive_or_send => 'Appuyez sur Recevoir ou Envoyer';
+
+  @override
+  String transfer_devices_detected(Object count) {
+    return 'Appareils détectés ($count)';
+  }
+
+  @override
+  String get transfer_device => 'Appareil';
+
+  @override
+  String get transfer_waiting_for_send_status => 'En attente d\'un envoi...';
+
+  @override
+  String get transfer_searching_devices_status => 'Recherche d\'appareils...';
+
+  @override
+  String get transfer_receiving => 'Réception en cours...';
+
+  @override
+  String get transfer_file_sent => 'Fichier envoyé avec succès !';
+
+  @override
+  String get transfer_preparing_file => 'Préparation du fichier...';
+
+  @override
+  String get transfer_imported_successfully =>
+      'Sauvegarde importée avec succès !';
+
+  @override
+  String get transfer_finished => 'Transfert terminé';
+
+  @override
+  String get transfer_backup_installed =>
+      'La sauvegarde a été installée avec succès sur cet appareil.';
+
+  @override
+  String get transfer_receiving_status => 'Réception en cours';
+
+  @override
+  String get transfer_stopped => 'Transfert arrêté';
+
+  @override
+  String get predication_choose_existing_contact =>
+      'Choisir un contact existant';
+
+  @override
+  String get predication_new_contact => 'Nouveau contact';
+
+  @override
+  String get predication_bible_studies => 'Cours bibliques';
+
+  @override
+  String get predication_no_bible_studies => 'Aucun cours biblique';
+
+  @override
+  String get predication_no_sessions_recorded => 'Aucune séance enregistrée';
+
+  @override
+  String get predication_last_study => 'Dernier cours :';
+
+  @override
+  String get predication_next_study => 'Prochain cours :';
+
+  @override
+  String get predication_edit_session => 'Modifier la séance';
+
+  @override
+  String get predication_add_session_manually =>
+      'Ajouter une séance manuellement';
+
+  @override
+  String get predication_date_and_time => 'Date et heure';
+
+  @override
+  String get predication_no_session => 'Aucune séance';
+
+  @override
+  String get predication_new_visits => 'Nouvelles visites';
+
+  @override
+  String get predication_no_visits => 'Aucune visite';
+
+  @override
+  String get predication_no_visits_recorded => 'Aucune visite enregistrée';
+
+  @override
+  String get predication_edit_visit => 'Modifier la visite';
+
+  @override
+  String get predication_add_visit_manually =>
+      'Ajouter une visite manuellement';
+
+  @override
+  String get predication_choose_contact => 'Choisir un contact';
+
+  @override
+  String get predication_no_contact_found => 'Aucun contact trouvé.';
+
+  @override
+  String get predication_search_name => 'Rechercher un nom';
+
+  @override
+  String get predication_future_statuses => 'STATUTS FUTURS';
+
+  @override
+  String get predication_auxiliary_pioneer => 'Pionnier Auxiliaire';
+
+  @override
+  String get predication_permanent_pioneer => 'Pionnier Permanent';
+
+  @override
+  String get predication_special_pioneer => 'Pionnier Spécial';
+
+  @override
+  String get predication_start_month => 'Mois de début';
+
+  @override
+  String get predication_keep_status => 'Conserver le statut les mois suivants';
+
+  @override
+  String get predication_calculate_prorata => 'Calculer au prorata';
+
+  @override
+  String get predication_no_service_scheduled =>
+      'Aucun service programmé pour le moment.';
+
+  @override
+  String get predication_no_visits_in_progress => 'Aucune visite en cours';
+
+  @override
+  String get predication_service_year => 'ANNÉE DE SERVICE';
+
+  @override
+  String get predication_cancel_service => 'Annuler ce service';
+
+  @override
+  String get predication_add_or_edit_territories =>
+      'Ajouter ou modifier mes territoires';
+
+  @override
+  String get predication_territories => 'Territoires';
+
+  @override
+  String get predication_no_territory_created => 'Aucun territoire créé';
+
+  @override
+  String get predication_letters_and_qr => 'Courriers & QR';
+
+  @override
+  String get predication_no_letters_created => 'Aucun courrier créé';
+
+  @override
+  String get predication_delete_letter_qr_title =>
+      'Supprimer ce courrier ou ce QR code ?';
+
+  @override
+  String predication_delete_letter_qr_content(
+    Object firstName,
+    Object lastName,
+  ) {
+    return 'Le courrier ou le QR code avec $firstName $lastName et toutes ses séances seront supprimés. Cette action est irréversible.';
+  }
+
+  @override
+  String get predication_choose_publication => 'Choisir une publication';
+
+  @override
+  String get predication_document_chapter => 'Document / chapitre';
+
+  @override
+  String get predication_activity_title => 'Activités de prédication';
+
+  @override
+  String get predication_no_activity_today => 'Aucune activité ce jour';
+
+  @override
+  String get predication_no_period_today =>
+      'Aucune période enregistrée pour cette journée.';
+
+  @override
+  String get predication_select_student_hint => 'Sélectionner l\'étudiant...';
+
+  @override
+  String get predication_no_student_selected => 'Aucun étudiant sélectionné';
+
+  @override
+  String get predication_companions_uppercase => 'COMPAGNONS DE PRÉDICATION';
+
+  @override
+  String get predication_add_companion => 'Ajouter un compagnon...';
+
+  @override
+  String get predication_no_companion_selected => 'Aucun compagnon sélectionné';
+
+  @override
+  String get predication_notes_remarks => 'Notes / Remarques';
+
+  @override
+  String get transfer_local_between_devices =>
+      'Transférer localement entre appareils';
+
+  @override
+  String get playlist_no_downloaded_items =>
+      'Aucun élément téléchargé dans cette liste de lecture.';
+
+  @override
+  String get predication_select_student => 'Sélectionner un étudiant';
+
+  @override
+  String get predication_no_student_found => 'Aucun étudiant trouvé';
+
+  @override
+  String get predication_select_people => 'Sélectionner des personnes';
+
+  @override
+  String get predication_add_from_contacts => 'Ajouter depuis mes contacts';
+
+  @override
+  String get predication_no_person_found => 'Aucune personne trouvée';
+
+  @override
+  String predication_bible_study_with(Object name) {
+    return 'Cours biblique avec : $name';
+  }
+
+  @override
+  String get predication_bible_study_with_prefix => 'Cours biblique avec';
+
+  @override
+  String get predication_preaching_with => 'Prédication avec';
+
+  @override
+  String get predication_activity_comments =>
+      'Commentaires ou notes de prédication';
+
+  @override
+  String get predication_edit_activity => 'Modifier l\'activité';
+
+  @override
+  String get predication_new_activity => 'Nouvelle activité';
+
+  @override
+  String get predication_activity_date => 'Date de l\'activité';
+
+  @override
+  String get predication_ministry_time => 'TEMPS DANS LE MINISTÈRE';
+
+  @override
+  String get predication_bible_studies_given => 'Cours bibliques donnés';
+
+  @override
+  String get predication_duration_minutes => 'Durée (minutes)';
+
+  @override
+  String get predication_notes_optional => 'Notes (optionnel)';
+
+  @override
+  String get predication_visit_notes_hint =>
+      'Notes (sujet abordé, ressenti...)';
+
+  @override
+  String get predication_delete_session_title => 'Supprimer cette séance ?';
+
+  @override
+  String get predication_delete_session_content =>
+      'Cette action supprimera cette séance pour cet étudiant. Cette action est irréversible.';
+
+  @override
+  String get predication_delete_bible_study_title =>
+      'Supprimer ce cours biblique ?';
+
+  @override
+  String predication_delete_bible_study_with_name_content(Object name) {
+    return 'Le cours avec $name et toutes ses séances seront définitivement supprimés.';
+  }
+
+  @override
+  String predication_delete_bible_study_content(
+    Object firstName,
+    Object lastName,
+  ) {
+    return 'Le cours biblique avec $firstName $lastName et toutes ses séances seront supprimés. Cette action est irréversible.';
+  }
+
+  @override
+  String get predication_delete_visit_title => 'Supprimer cette visite ?';
+
+  @override
+  String get predication_delete_visit_file_title =>
+      'Supprimer ce dossier de visite ?';
+
+  @override
+  String predication_delete_visit_file_with_name_content(Object name) {
+    return 'Le dossier de $name et tout son historique seront définitivement supprimés.';
+  }
+
+  @override
+  String predication_delete_visit_content(Object firstName, Object lastName) {
+    return 'Le dossier de $firstName $lastName et tout son historique seront supprimés.';
+  }
+
+  @override
+  String predication_last_visit(Object count, Object date) {
+    return 'Dernière visite : $date ($count)';
+  }
+
+  @override
+  String predication_sessions_total_one(Object duration) {
+    return 'Total : $duration en 1 séance';
+  }
+
+  @override
+  String predication_sessions_total_other(Object count, Object duration) {
+    return 'Total : $duration en $count séances';
+  }
+
+  @override
+  String predication_marker_paragraph(Object number) {
+    return 'Paragraphe $number';
+  }
+
+  @override
+  String predication_marker_verse(Object number) {
+    return 'Verset $number';
+  }
+
+  @override
+  String predication_marker_paragraphs_range(Object end, Object start) {
+    return 'Paragraphes $start à $end';
+  }
+
+  @override
+  String predication_marker_verses_range(Object end, Object start) {
+    return 'Versets $start à $end';
+  }
+
+  @override
+  String predication_marker_todo(Object marker) {
+    return 'À faire : $marker';
+  }
+
+  @override
+  String get predication_publication => 'Publication';
+
+  @override
+  String get predication_publication_not_downloaded =>
+      'Cette publication n\'est pas téléchargée, ou ne contient aucun document.';
+
+  @override
+  String predication_start_date_label(Object date) {
+    return 'Début : $date';
+  }
+
+  @override
+  String predication_goal_remaining(Object remaining, Object target) {
+    return 'Objectif : $target — reste $remaining';
+  }
+
+  @override
+  String predication_monthly_goal_remaining(Object remaining, Object target) {
+    return 'Objectif du mois : $target — reste $remaining';
+  }
+
+  @override
+  String predication_annual_goal_remaining(Object remaining, Object target) {
+    return 'Objectif annuel : $target — reste $remaining';
+  }
+
+  @override
+  String get predication_people_to_revisit_count_one => '1 personne à revoir';
+
+  @override
+  String predication_people_to_revisit_count_other(Object count) {
+    return '$count personnes à revoir';
+  }
+
+  @override
+  String get predication_active_bible_studies_count_one =>
+      '1 cours biblique actif';
+
+  @override
+  String predication_active_bible_studies_count_other(Object count) {
+    return '$count cours bibliques actifs';
+  }
+
+  @override
+  String get predication_status => 'Statut';
+
+  @override
+  String get predication_this_month => 'Ce mois-ci';
+
+  @override
+  String get predication_no_hours_goal =>
+      'Aucun objectif d\'heures pour ce statut.';
+
+  @override
+  String get predication_goal => 'Objectif';
+
+  @override
+  String get predication_achieved => 'Réalisé';
+
+  @override
+  String get predication_exceeded => 'Dépassement';
+
+  @override
+  String get predication_remaining_for_me => 'Il me reste';
+
+  @override
+  String get predication_days_left => 'Jours restants';
+
+  @override
+  String get predication_per_day => 'À faire par jour';
+
+  @override
+  String get predication_per_month => 'À faire par mois';
+
+  @override
+  String get predication_no_name => 'Sans nom';
+
+  @override
+  String get predication_outing_count_one => '1 sortie';
+
+  @override
+  String predication_outing_count_other(Object count) {
+    return '$count sorties';
+  }
+
+  @override
+  String predication_last_outing_suffix(Object date) {
+    return ' · dernière : $date';
+  }
+
+  @override
+  String get predication_delete_activity_title => 'Supprimer cette activité ?';
+
+  @override
+  String get predication_delete_activity_content =>
+      'Cette action supprimera cette activité. Cette action est irréversible.';
+
+  @override
+  String predication_month_total(Object month, Object total) {
+    return '$month - Total : $total';
+  }
+
+  @override
+  String get predication_week_short => 'Sem.';
+
+  @override
+  String predication_total_value(Object value) {
+    return 'Total : $value';
+  }
+
+  @override
+  String predication_entry_summary(Object credit, Object preaching) {
+    return 'Prédication : $preaching | Crédit : $credit';
+  }
+
+  @override
+  String predication_period_title(Object hours, Object number) {
+    return 'Période $number : $hours';
+  }
+
+  @override
+  String predication_credit_line(Object credit) {
+    return 'Crédit : $credit';
+  }
+
+  @override
+  String predication_credit_line_with_notes(Object credit, Object notes) {
+    return 'Crédit : $credit | Notes : $notes';
+  }
+
+  @override
+  String get predication_start_time => 'Heure de début';
+
+  @override
+  String get predication_start_time_optional_uppercase =>
+      'HEURE DE DÉBUT (OPTIONNEL)';
+
+  @override
+  String get predication_all_day => 'Toute la journée';
+
+  @override
+  String get predication_remove_time => 'Retirer l\'heure';
+
+  @override
+  String get predication_preaching_time_uppercase => 'TEMPS DE PRÉDICATION';
+
+  @override
+  String get predication_hours => 'Heures';
+
+  @override
+  String get predication_minutes_short => 'Min';
+
+  @override
+  String get predication_credit_uppercase => 'CRÉDIT D\'HEURES';
+
+  @override
+  String get predication_credit_hours => 'Crédit (h)';
+
+  @override
+  String get predication_credit_minutes => 'Crédit (min)';
+
+  @override
+  String get predication_unknown => 'Inconnu';
+
+  @override
+  String predication_create_named(Object name) {
+    return 'Créer « $name »';
+  }
+
+  @override
+  String get people_search_contact => 'Rechercher un contact';
+
+  @override
+  String get people_import_contacts => 'Importer des contacts';
+
+  @override
+  String get people_import_from_contacts => 'Importer depuis mes contacts';
+
+  @override
+  String get people_edit_contact => 'Modifier le contact';
+
+  @override
+  String get people_no_contact_matches =>
+      'Aucun contact ne correspond à cette recherche.';
+
+  @override
+  String get people_new_manual_contact => 'Nouveau contact manuel';
+
+  @override
+  String get people_search_name_hint => 'Rechercher un nom...';
+
+  @override
+  String get people_last_name => 'Nom';
+
+  @override
+  String get people_phone => 'Téléphone';
+
+  @override
+  String get people_email_optional => 'Email (optionnel)';
+
+  @override
+  String get people_address_optional => 'Adresse (optionnel)';
+
+  @override
+  String get people_linked_contact => 'Contact lié ✓';
+
+  @override
+  String get debug_page_title => 'Page Debug';
+
+  @override
+  String get debug_databases => 'BASES DE DONNÉES';
+
+  @override
+  String get debug_detach_databases => 'Détacher toutes les bases de données';
+
+  @override
+  String get debug_delete_catalog_mediator => 'Supprimer Catalog & Mediator';
+
+  @override
+  String get debug_logs_diagnostics => 'LOGS & DIAGNOSTIC';
+
+  @override
+  String get debug_send_log_file => 'Envoyer le fichier de logs';
+
+  @override
+  String get debug_share_log_description =>
+      'Partager ou envoyer les logs de l\'application';
+
+  @override
+  String get debug_copy_logs => 'Copier les logs';
+
+  @override
+  String get debug_copy_log_description =>
+      'Copier le texte des logs dans le presse-papier';
+
+  @override
+  String get debug_backup_drive => 'SAUVEGARDE & DRIVE';
+
+  @override
+  String get debug_export_backup_description =>
+      'Générer et exporter le fichier de sauvegarde utilisateur';
+
+  @override
+  String get debug_sync_drive => 'Synchroniser / Mettre sur le Drive';
+
+  @override
+  String get debug_send_backup_cloud =>
+      'Envoyer directement la sauvegarde sur le Cloud';
+
+  @override
+  String get debug_databases_detached =>
+      'Toutes les bases de données ont été détachées et fermées.';
+
+  @override
+  String get debug_databases_deleted =>
+      'Bases Catalog et Mediator supprimées avec succès !';
+
+  @override
+  String get debug_logs_copied => 'Logs copiés dans le presse-papier.';
+
+  @override
+  String get person_status_bible_student => 'Étudiant biblique';
+
+  @override
+  String get person_status_unbaptized_publisher => 'Proclamateur non baptisé';
+
+  @override
+  String get person_status_baptized_publisher => 'Proclamateur baptisé';
+
+  @override
+  String person_status_other(Object statusType) {
+    return 'Statut #$statusType';
+  }
+
+  @override
+  String get person_role_ministerial_servant => 'Assistant ministériel';
+
+  @override
+  String get person_role_elder => 'Ancien';
+
+  @override
+  String person_role_other(Object roleType) {
+    return 'Rôle #$roleType';
+  }
+
+  @override
+  String person_period_from_to(Object end, Object start) {
+    return 'Du $start au $end';
+  }
+
+  @override
+  String person_period_since(Object date) {
+    return 'Depuis le $date';
+  }
+
+  @override
+  String person_period_until(Object date) {
+    return 'Jusqu\'au $date';
+  }
+
+  @override
+  String get person_dates_not_provided => 'Dates non renseignées';
+
+  @override
+  String get person_edit_role => 'Modifier le rôle';
+
+  @override
+  String get person_edit_status => 'Modifier le statut';
+
+  @override
+  String get person_add_role => 'Ajouter un rôle';
+
+  @override
+  String get person_add_status => 'Ajouter un statut';
+
+  @override
+  String get person_start_date => 'Date de début';
+
+  @override
+  String get person_end_date => 'Date de fin';
+
+  @override
+  String get person_leave_empty_hint =>
+      'Laisse vide si tu ne connais pas la date.';
+
+  @override
+  String get person_delete_role_title => 'Supprimer ce rôle ?';
+
+  @override
+  String get person_delete_status_title => 'Supprimer ce statut ?';
+
+  @override
+  String get person_delete_contact_title => 'Supprimer ce contact ?';
+
+  @override
+  String get person_delete_contact_content =>
+      'Cette action est irréversible (cours bibliques et visites associés resteront mais ne seront plus reliés à personne).';
+
+  @override
+  String get person_call => 'Appeler';
+
+  @override
+  String get person_message => 'Message';
+
+  @override
+  String get person_contact_details => 'Coordonnées';
+
+  @override
+  String get person_congregation => 'Assemblée';
+
+  @override
+  String get congregations_none => 'Aucune assemblée locale';
+
+  @override
+  String get person_no_congregation => 'Aucune assemblée';
+
+  @override
+  String get person_preaching_together => 'Prédication ensemble';
+
+  @override
+  String get person_no_outings_together => 'Aucune sortie ensemble';
+
+  @override
+  String get person_add_as_companion_hint =>
+      'Ajoute cette personne comme compagnon dans ton rapport';
+
+  @override
+  String get person_hours_together_outings_one =>
+      'prêchées ensemble • 1 sortie';
+
+  @override
+  String person_hours_together_outings_other(Object count) {
+    return 'prêchées ensemble • $count sorties';
+  }
+
+  @override
+  String get person_statuses => 'Statuts';
+
+  @override
+  String get person_no_status => 'Aucun statut';
+
+  @override
+  String get person_roles => 'Rôles';
+
+  @override
+  String get person_no_role => 'Aucun rôle';
+
+  @override
+  String get person_end_today => 'Terminer aujourd\'hui';
+
+  @override
+  String get profile_title => 'Mon Profil';
+
+  @override
+  String get profile_myself => 'Moi';
+
+  @override
+  String get profile_prompt =>
+      'Cliquez ci-dessous pour renseigner vos informations';
+
+  @override
+  String get profile_birth_date => 'Date de Naissance';
+
+  @override
+  String get profile_baptism_date => 'Date de Baptême';
+
+  @override
+  String get profile_not_provided => 'Non renseignée';
+
+  @override
+  String get profile_notes => 'Remarques / Notes';
+
+  @override
+  String get profile_email => 'E-mail';
+
+  @override
+  String get profile_address => 'Adresse';
+
+  @override
+  String profile_baptism_info(Object date) {
+    return 'Baptême : $date';
+  }
+
+  @override
+  String get action_default_uppercase => 'PAR DÉFAUT';
+
+  @override
+  String get settings_choose_display => 'Choisir l\'écran d\'affichage';
+
+  @override
+  String get settings_open_source_licenses_description =>
+      'Afficher les licences open source des plugins de l\'application';
+
+  @override
+  String get settings_log_file => 'Fichier log';
+
+  @override
+  String get settings_log_file_subtitle => 'Envoyer le fichier log';
+
+  @override
+  String get settings_webview_fast_subtitle =>
+      'Utilise le WebView Fast pour améliorer les performances du Webview mais peut causer des problèmes de rapidité sur l\'application.';
+
+  @override
+  String get settings_display_default_name => 'Écran';
+
+  @override
+  String get settings_display_selected => 'Sélectionné';
+
+  @override
+  String get settings_cloud_send_delta => 'Envoyer mon delta (Drive)';
+
+  @override
+  String get settings_cloud_receive_deltas => 'Récupérer les deltas (Drive)';
+
+  @override
+  String get settings_import_delta_file => 'Importer un delta (fichier)';
+
+  @override
+  String get settings_export_delta_file => 'Exporter mon delta (fichier)';
+
+  @override
+  String get settings_userdata_export_to_jw_library =>
+      'Exporter vers JW Library';
+
+  @override
+  String get settings_notifications_preaching_report =>
+      'Rapport de prédication';
+
+  @override
+  String settings_notifications_preaching_report_subtitle(Object hour) {
+    return 'Le 1er de chaque mois, $hour';
+  }
+
+  @override
+  String get notification_daily_text_title => 'Texte du jour';
+
+  @override
+  String get notification_read_text => 'Lire le texte';
+
+  @override
+  String get notification_read_bible => 'Lire la Bible';
+
+  @override
+  String get notification_daily_text_body =>
+      'Cliquez ici pour lire le texte du jour';
+
+  @override
+  String get notification_bible_reading_title => 'Lecture de la Bible';
+
+  @override
+  String get notification_bible_reading_body =>
+      'Cliquez ici pour ouvrir la Bible';
+
+  @override
+  String get notification_downloads_channel => 'Téléchargements';
+
+  @override
+  String get notification_download_progress_description =>
+      'Notifications de téléchargement avec progression';
+
+  @override
+  String get notification_downloads_complete_channel =>
+      'Téléchargements terminés';
+
+  @override
+  String get notification_download_complete_description =>
+      'Notifications de fin de téléchargement';
+
+  @override
+  String get cloud_update_from_cloud => 'Mise à jour depuis le cloud';
+
+  @override
+  String get cloud_less_recent_warning =>
+      'Le cloud est moins récent que votre appareil.';
+
+  @override
+  String get cloud_this_device => 'Cet appareil';
+
+  @override
+  String get cloud_importing_backup =>
+      'Importation de la sauvegarde depuis Google Drive';
+
+  @override
+  String get cloud_sync_success => 'Synchronisation réussie !';
+
+  @override
+  String get action_save_backup => 'Enregistrer la sauvegarde';
+
+  @override
+  String get releases_all_versions => 'Toutes les versions';
+
+  @override
+  String get releases_title => 'Les mises à jour de l\'application';
+
+  @override
+  String get releases_filter_version => 'Filtrer par version:';
+
+  @override
+  String get label_commentary => 'Commentaires';
+
+  @override
+  String get label_medias => 'Médias';
+
+  @override
+  String get label_guide => 'Guide de recherche';
+
+  @override
+  String get label_footnotes => 'Notes en bas de page';
+
+  @override
+  String get label_versions => 'Versions de la Bible';
+
+  @override
+  String get predication_stats_title => 'Statistiques';
+
+  @override
+  String get predication_program_tab => 'PROGRAMMER';
+
+  @override
+  String get predication_status_stop_service =>
+      'Proclamateur (Arrêter le service)';
+
+  @override
+  String get predication_hours_goal => 'Objectif d\'heures';
+
+  @override
+  String get predication_goal_15h => '15 heures';
+
+  @override
+  String get predication_goal_30h => '30 heures';
+
+  @override
+  String get predication_until_further_notice => 'Jusqu\'à nouvel ordre';
+
+  @override
+  String get predication_proportional_adjustment =>
+      'Ajuste les heures pour l\'année en cours';
+
+  @override
+  String get predication_full_year_600h => 'Année complète (600h)';
+
+  @override
+  String get predication_goal_monthly => 'Objectif du mois';
+
+  @override
+  String get predication_goal_annual => 'Objectif annuel';
+
+  @override
+  String get predication_goal_reached => 'Objectif atteint, bravo !';
+
+  @override
+  String get predication_goal_annual_reached =>
+      'Objectif annuel atteint, bravo !';
+
+  @override
+  String predication_service_year_title(Object end, Object start) {
+    return 'Année de service $start-$end';
+  }
+
+  @override
+  String get predication_total_preaching_credit =>
+      'Total (prédication + crédit)';
+
+  @override
+  String get predication_monthly_average => 'Moyenne par mois';
+
+  @override
+  String get predication_outing_average => 'Moyenne par sortie';
+
+  @override
+  String get predication_outings_count => 'Sorties';
+
+  @override
+  String get predication_preaching_days_count => 'Jours de prédication';
+
+  @override
+  String get predication_annual_projection => 'Projection sur l\'année';
+
+  @override
+  String get predication_required_monthly_average =>
+      'Moyenne mensuelle requise';
+
+  @override
+  String get predication_monthly_hours_title => 'Heures par mois';
+
+  @override
+  String get predication_companions_tab_year => 'Année';
+
+  @override
+  String get predication_companions_tab_total => 'Total';
+
+  @override
+  String get predication_no_companions_recorded =>
+      'Aucune prédication avec un compagnon enregistrée.';
+
+  @override
+  String get predication_companions_title => 'Avec qui j\'ai prêché';
+
+  @override
+  String get predication_bible_studies_and_visits_title =>
+      'Cours bibliques et nouvelles visites';
+
+  @override
+  String get predication_active_bible_studies => 'Cours bibliques actifs';
+
+  @override
+  String get predication_people_to_revisit => 'Personnes à revoir';
+
+  @override
+  String get predication_study_hours_annual =>
+      'Heures avec un étudiant (année)';
+
+  @override
+  String get predication_stats_menu_title => 'Statistiques';
+
+  @override
+  String get predication_stats_menu_subtitle =>
+      'Heures, moyennes, compagnons de prédication';
+
+  @override
+  String get predication_territories_menu_title => 'Territoires';
+
+  @override
+  String get predication_letters_menu_title => 'Courriers & QR';
+
+  @override
+  String get predication_letters_menu_subtitle =>
+      'Prédication par lettre et liens JW.ORG';
+
+  @override
+  String get predication_forebears_menu_title => 'Forebears';
+
+  @override
+  String chronometer_lap(Object number) {
+    return 'Tour $number';
+  }
+
+  @override
+  String get chronometer_lap_button => 'Tour';
+
+  @override
+  String get chronometer_start => 'Démarrer';
+
+  @override
+  String get attendants_title => 'Assistance Réunion';
+
+  @override
+  String get attendants_count_label => 'Nombre de présents';
+
+  @override
+  String get action_attendants => 'Accueil';
+
+  @override
+  String get workship_no_program_convention =>
+      'Pas de programme pour l\'Assemblée Régionale';
+
+  @override
+  String get workship_no_program_circuit_br =>
+      'Pas de programme pour l\'Assemblée de circonscription avec un représentant de la filiale';
+
+  @override
+  String get workship_no_program_circuit_co =>
+      'Pas de programme pour l\'Assemblée de circonscription avec le responsable de circonscription';
+
+  @override
+  String get people_sort_and_filter => 'Trier et filtrer';
+
+  @override
+  String get people_sort_name => 'Nom';
+
+  @override
+  String get people_congregation => 'Assemblée';
+
+  @override
+  String get people_status => 'Statut';
+
+  @override
+  String get people_role => 'Rôle';
+
+  @override
+  String get people_sort_status_pioneers_first =>
+      'Statut (pionniers en premier)';
+
+  @override
+  String get people_sort_role_elders_first => 'Rôle (anciens, assistants…)';
+
+  @override
+  String get people_all_congregations => 'Toutes les assemblées';
+
+  @override
+  String get people_all_statuses => 'Tous les statuts';
+
+  @override
+  String get people_all_pioneers => 'Tous les pionniers';
+
+  @override
+  String get people_all_roles => 'Tous les rôles';
+
+  @override
+  String get people_pioneers => 'Pionniers';
+
+  @override
+  String get people_no_congregation => 'Sans assemblée';
+
+  @override
+  String get people_no_status => 'Sans statut';
+
+  @override
+  String get people_no_role => 'Sans rôle';
+
+  @override
+  String get people_with_role => 'Avec un rôle';
+
+  @override
+  String get people_delete_contact => 'Supprimer le contact';
+
+  @override
+  String people_delete_contact_confirm(Object name) {
+    return 'Voulez-vous vraiment supprimer $name ?';
+  }
+
+  @override
+  String get people_contact_deleted => 'Contact supprimé.';
+
+  @override
+  String get people_delete_multiple => 'Suppression multiple';
+
+  @override
+  String people_delete_multiple_confirm(Object count) {
+    return 'Voulez-vous supprimer ces $count contact(s) sélectionné(s) ?';
+  }
+
+  @override
+  String people_contacts_deleted(Object count) {
+    return '$count contact(s) supprimé(s).';
+  }
+
+  @override
+  String people_congregation_of_contacts(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Assemblée des $count contacts',
+      one: 'Assemblée du contact',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String people_contacts_imported(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contacts importés.',
+      one: '1 contact importé.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String people_selected_count(Object count) {
+    return '$count sélectionné(s)';
+  }
+
+  @override
+  String get people_no_contact_matches_filters =>
+      'Aucun contact ne correspond à ces filtres.';
+
+  @override
+  String get people_empty_list =>
+      'Aucun contact. Ajoute un frère ou une sœur manuellement,\nou importe-les depuis les contacts de ton téléphone.';
+
+  @override
+  String get pdf_import_title => 'Importer un PDF';
+
+  @override
+  String get pdf_import_replace_title => 'Remplacer le PDF';
+
+  @override
+  String get pdf_import_label_title => 'Titre';
+
+  @override
+  String get pdf_import_label_language => 'Langue';
+
+  @override
+  String get pdf_import_label_category => 'Catégorie';
+
+  @override
+  String get pdf_import_label_subcategory => 'Sous-catégorie';
+
+  @override
+  String get pdf_import_subcategory_none => 'Aucune';
+
+  @override
+  String get pdf_import_label_year => 'Année';
+
+  @override
+  String get pdf_import_year_helper => 'Utilisé pour le tri par année';
+
+  @override
+  String get pdf_import_choose_language => 'Choisir une langue';
+
+  @override
+  String get pdf_import_error => 'Erreur lors de l\'import du PDF';
+
+  @override
+  String get pdf_file_not_found => 'Fichier PDF introuvable';
+
+  @override
+  String get pdf_delete_title => 'Supprimer le PDF';
+
+  @override
+  String pdf_delete_confirm(Object title) {
+    return 'Voulez-vous supprimer « $title » ?';
+  }
+
+  @override
+  String get note_editor_bold => 'Gras';
+
+  @override
+  String get note_editor_italic => 'Italique';
+
+  @override
+  String get note_editor_underline => 'Souligné';
+
+  @override
+  String get note_editor_spell => 'Correction orthographique';
+
+  @override
+  String get note_editor_color => 'Couleur du texte';
+
+  @override
+  String get note_editor_default_color => 'Couleur par défaut';
+
+  @override
+  String get note_editor_left => 'Aligner à gauche';
+
+  @override
+  String get note_editor_center => 'Centrer';
+
+  @override
+  String get note_editor_right => 'Aligner à droite';
+
+  @override
+  String get note_editor_ul => 'Liste à puces';
+
+  @override
+  String get note_editor_ol => 'Liste numérotée';
+
+  @override
+  String get note_editor_checklist => 'Liste à cocher';
+
+  @override
+  String get note_editor_quote => 'Citation';
+
+  @override
+  String get note_editor_undo => 'Annuler';
+
+  @override
+  String get note_editor_redo => 'Rétablir';
+
+  @override
+  String get note_editor_caps => 'Majuscules (Aa → AA → aa)';
+
+  @override
+  String get note_editor_clear => 'Effacer la mise en forme';
+
+  @override
+  String get note_editor_outdent => 'Décaler vers la gauche';
+
+  @override
+  String get note_editor_indent => 'Décaler vers la droite';
+
+  @override
+  String get note_editor_link => 'Lien';
+
+  @override
+  String get note_editor_link_url => 'Adresse du lien (https://…)';
+
+  @override
+  String get note_editor_remove_link => 'Supprimer le lien';
+
+  @override
+  String get note_editor_unlink => 'Retirer le lien';
+
+  @override
+  String get note_editor_article => 'Insérer un document';
+
+  @override
+  String get note_editor_publication => 'Insérer une publication';
+
+  @override
+  String get note_editor_media => 'Insérer une vidéo ou un audio';
+
+  @override
+  String get note_editor_image => 'Image';
+
+  @override
+  String get note_editor_grid => 'Tableau';
+
+  @override
+  String get note_editor_columns => 'Colonnes';
+
+  @override
+  String get note_editor_rows => 'Lignes';
+
+  @override
+  String get note_editor_insert => 'Insérer';
+
+  @override
+  String get note_editor_date => 'Date';
+
+  @override
+  String get note_editor_today => 'Aujourd\'hui';
+
+  @override
+  String get note_editor_icon => 'Insérer une icône';
+
+  @override
+  String get note_editor_icon_name => 'Nom de l\'icône (ex. puzzle-pieces)';
+
+  @override
+  String get note_editor_icon_none => 'Aucune icône';
+
+  @override
+  String get dialog_identification_title => 'Identification';
+
+  @override
+  String get dialog_identification_desc =>
+      'Cette identification te permet de retrouver tes retours sur un autre appareil.';
+
+  @override
+  String get dialog_identification_error_fields =>
+      'Merci de remplir le prénom, le nom et la date de naissance.';
+
+  @override
+  String get dialog_identification_error_save =>
+      'Impossible d\'enregistrer le profil. Vérifie ta connexion et réessaie.';
+
+  @override
+  String get delta_apply_title_one => 'Appliquer le delta';
+
+  @override
+  String delta_apply_title_many(Object count) {
+    return 'Appliquer $count deltas';
+  }
+
+  @override
+  String get delta_device_default => 'Appareil';
+
+  @override
+  String get delta_full_label => '(complet)';
+
+  @override
+  String get delta_conflict_title => 'En cas de conflit :';
+
+  @override
+  String get delta_conflict_newest => 'Garder le plus récent';
+
+  @override
+  String get delta_conflict_mine => 'Garder ma version';
+
+  @override
+  String get delta_conflict_theirs => 'Prendre la version reçue';
+
+  @override
+  String get delta_apply_button => 'APPLIQUER';
+
+  @override
+  String get delta_applying => 'Application des modifications…';
+
+  @override
+  String get delta_applied_title => 'Delta appliqué';
+
+  @override
+  String get delta_error_apply => 'Impossible d\'appliquer le delta';
+
+  @override
+  String get pitch_plus_2 => '+2 demi-tons au-dessus';
+
+  @override
+  String get pitch_plus_1 => '+1 demi-ton au-dessus';
+
+  @override
+  String get pitch_normal => 'Pitch normal';
+
+  @override
+  String get pitch_minus_1 => '-1 demi-ton en dessous';
+
+  @override
+  String get pitch_minus_2 => '-2 demi-tons en dessous';
+
+  @override
+  String get territory_delete_confirm_title => 'Supprimer ce territoire ?';
+
+  @override
+  String get territory_delete_confirm_message =>
+      'Ce territoire sera supprimé. Cette action est irréversible.';
+
+  @override
+  String get html_editor_title => 'Éditeur HTML';
+
+  @override
+  String get html_editor_placeholder => 'Éditez le HTML ici';
+
+  @override
+  String get rear_display_tooltip => 'Afficher sur l\'écran arrière';
+
+  @override
+  String get rear_display_sent => 'Envoyé à l\'écran arrière';
+
+  @override
+  String get rear_display_test_title => 'Tester l\'écran arrière';
+
+  @override
+  String get rear_display_test_subtitle =>
+      'Afficher l\'horloge sur l\'écran arrière';
+
+  @override
+  String get rear_display_clock_shown =>
+      'Horloge affichée sur l\'écran arrière';
+
+  @override
+  String get congregation_optional => 'Assemblée (optionnel)';
+
+  @override
+  String get congregation_none => 'Aucune';
+
+  @override
+  String get attribution_no_studies =>
+      'Aucun cours/visite en cours pour l\'instant.';
+
+  @override
+  String get congregation_not_found => 'Aucune assemblée trouvée';
+
+  @override
+  String get bible_chapters_unavailable => 'Chapitres non disponibles.';
+
+  @override
+  String get feedback_priority_label => 'Priorité';
+
+  @override
+  String get error_generic => 'Erreur';
+
+  @override
+  String get error_loading => 'Erreur de chargement';
+
+  @override
+  String get no_results => 'Aucun résultat';
+
+  @override
+  String no_definition_found(Object query) {
+    return 'Aucune définition trouvée pour « $query ».';
+  }
+
+  @override
+  String no_wikipedia_found(Object query) {
+    return 'Aucun article Wikipédia trouvé pour « $query ».';
+  }
+
+  @override
+  String publication_filename(Object name) {
+    return 'Nom du fichier : $name';
+  }
+
+  @override
+  String publication_filesize(Object size) {
+    return 'Taille : $size';
+  }
+
+  @override
+  String publication_fileformat(Object format) {
+    return 'Format(s) : $format';
+  }
+
+  @override
+  String get widget_publication => 'Publication';
+
+  @override
+  String get widget_publication_desc =>
+      'Affiche une publication sur votre écran d\'accueil';
+
+  @override
+  String get widget_daily_text => 'Texte du jour';
+
+  @override
+  String get widget_daily_text_desc =>
+      'Le texte du jour avec le verset biblique';
+
+  @override
+  String get widget_meeting => 'Réunions';
+
+  @override
+  String get widget_meeting_desc => 'Prochaine réunion et compte à rebours';
+
+  @override
+  String get widget_meeting_next => 'Prochaine réunion';
+
+  @override
+  String get widget_meeting_midweek => 'Réunion de semaine';
+
+  @override
+  String get widget_meeting_weekend => 'Réunion du week-end';
+
+  @override
+  String widget_meeting_countdown(Object days) {
+    return 'Dans $days jour(s)';
+  }
+
+  @override
+  String get widget_meeting_today => 'Aujourd\'hui';
+
+  @override
+  String get widget_visits_desc =>
+      'Les personnes à revoir et leur dernière visite';
+
+  @override
+  String get widget_studies_desc => 'Vos cours bibliques en cours';
+
+  @override
+  String get widget_reading_desc => 'Votre progression de lecture biblique';
+
+  @override
+  String get widget_ministry => 'Service';
+
+  @override
+  String get widget_ministry_desc => 'Vos statistiques de service';
+
+  @override
+  String get widget_ministry_hours => 'heures';
+
+  @override
+  String get widget_ministry_studies => 'études';
+
+  @override
+  String get widget_ministry_add_time => '+ Ajouter du temps';
+
+  @override
+  String get widget_memorial => 'Mémorial';
+
+  @override
+  String get widget_memorial_desc => 'Compte à rebours vers le Mémorial';
+
+  @override
+  String widget_memorial_countdown(Object days) {
+    return 'Dans $days jour(s)';
+  }
+
+  @override
+  String get widget_memorial_today => 'C\'est aujourd\'hui !';
+
+  @override
+  String get widget_yeartext => 'Texte de l\'année';
+
+  @override
+  String get widget_yeartext_desc => 'Le texte de l\'année en cours';
+
+  @override
+  String get widget_quick_open => 'Accès rapide';
+
+  @override
+  String get widget_quick_open_desc => 'Accès rapide aux fonctions principales';
+
+  @override
+  String get widget_quick_bible => 'Bible';
+
+  @override
+  String get widget_quick_meetings => 'Réunions';
+
+  @override
+  String get widget_quick_media => 'Médias';
+
+  @override
+  String get widget_quick_search => 'Rechercher';
+
+  @override
+  String get widget_add_to_home => 'Ajouter à l\'écran d\'accueil';
+
+  @override
+  String get widget_loading => 'Chargement...';
+
+  @override
+  String get widget_page_title => 'Widgets';
+
+  @override
+  String get widget_settings_subtitle =>
+      'Texte du jour, réunions, verset, Mémorial…';
+
+  @override
+  String get widget_help_manual =>
+      'Vous pouvez aussi maintenir le doigt sur l\'écran d\'accueil, puis appuyer sur « Widgets ».';
+
+  @override
+  String get widget_unsupported =>
+      'Les widgets ne sont disponibles que sur mobile.';
+
+  @override
+  String get widget_pin_failed => 'Impossible d\'ajouter le widget.';
+
+  @override
+  String get widget_memorial_unknown => 'Date non encore annoncée';
+
+  @override
+  String get widget_meeting_none => 'Aucune réunion planifiée';
+
+  @override
+  String get widget_meeting_none_hint =>
+      'Ajoutez votre assemblée dans l\'onglet Réunions';
+
+  @override
+  String get widget_reading_none => 'Téléchargez le cahier de la réunion';
+
+  @override
+  String get widget_yeartext_none => 'Texte de l\'année indisponible';
+}

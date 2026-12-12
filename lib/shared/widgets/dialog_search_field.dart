@@ -1,14 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:everary/core/ui/app_colors.dart';
-import 'package:everary/core/ui/app_dimens.dart';
-import 'package:everary/core/ui/fluent_theme.dart';
 import 'package:everary/core/ui/icons.dart';
-import 'package:everary/core/utils/platform_utils.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 
-/// Champ de recherche en haut des dialogues de langues.
-/// Mobile : loupe + champ simple (sans ouverture auto du clavier).
-/// Desktop : champ au style Fluent, comme les autres champs de recherche.
+/// Champ de recherche en haut des dialogues (langues, historique, notes...).
+/// Style du nouveau design : champ plein à coins de 4 px (fond sombre en thème sombre, blanc avec fine
+/// bordure en thème clair), loupe à droite, croix pour effacer quand il y a du texte.
 class DialogSearchField extends StatelessWidget {
   final TextEditingController controller;
   final String hintText;
@@ -30,113 +27,70 @@ class DialogSearchField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final mobile = isMobile();
+    final bool isDark = theme.brightness == Brightness.dark;
+    final JwDesignColors c = JwDesignColors.forBrightness(theme.brightness);
 
-    // Si on est sur mobile et qu'un focusNode est passé par le parent,
-    // on empêche l'ouverture automatique du clavier si le parent appelle requestFocus().
-    if (mobile && focusNode != null) {
-      focusNode!.canRequestFocus = false;
-    }
+    // Sur mobile, le clavier ne s'ouvre pas tout seul : seulement quand on touche le champ.
+    final bool mobile = theme.platform == TargetPlatform.android || theme.platform == TargetPlatform.iOS;
+    if (mobile && focusNode != null) focusNode!.canRequestFocus = false;
 
-    if (isDesktop()) {
-      final c = FluentColors.of(context);
-      final accent = theme.primaryColor;
+    final OutlineInputBorder border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(JwDesignRadius.control),
+      borderSide: isDark ? BorderSide.none : BorderSide(color: c.border),
+    );
 
-      FluentInputBorder border(Color bottom, double width) => FluentInputBorder(
-            borderSide: BorderSide(color: c.stroke),
-            bottomColor: bottom,
-            bottomWidth: width,
-          );
-
-      final double windowsHorizontalPadding = useHorizontalPadding ? 16 : 0;
-
-      return Padding(
-        padding: EdgeInsets.fromLTRB(windowsHorizontalPadding, 4, windowsHorizontalPadding, 6),
-        child: TextField(
-          controller: controller,
-          focusNode: focusNode,
-          autofocus: autofocus,
-          autocorrect: false,
-          enableSuggestions: false,
-          onChanged: onChanged,
-          style: TextStyle(fontSize: 14, color: c.text),
-          cursorColor: accent,
-          decoration: InputDecoration(
-            hintText: hintText,
-            hintStyle: TextStyle(color: c.textSecondary, fontSize: 14),
-            isDense: true,
-            filled: true,
-            fillColor: c.controlFill,
-            hoverColor: c.controlFillHover,
-            focusColor: c.focusFill,
-            contentPadding: const EdgeInsets.only(left: 12, right: 0, top: 7, bottom: 7),
-            border: border(c.strokeStrong, 1),
-            enabledBorder: border(c.strokeStrong, 1),
-            focusedBorder: border(accent, 2),
-            suffixIconConstraints: const BoxConstraints(minHeight: 30, maxHeight: 30),
-            suffixIcon: ValueListenableBuilder<TextEditingValue>(
-              valueListenable: controller,
-              builder: (context, value, _) => Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (value.text.isNotEmpty)
-                    IconButton(
-                      visualDensity: VisualDensity.compact,
-                      constraints: const BoxConstraints.tightFor(width: 28, height: 28),
-                      padding: EdgeInsets.zero,
-                      icon: Icon(JwIcons.x, size: 12, color: c.textSecondary),
-                      onPressed: () {
-                        controller.clear();
-                        onChanged?.call('');
-                      },
-                    ),
-                  Padding(
-                    padding: const EdgeInsets.only(right: 8, left: 4),
-                    child: Icon(JwIcons.magnifying_glass, size: 12, color: c.textSecondary),
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: useHorizontalPadding ? 20 : 0, vertical: 4),
+      child: TextField(
+        controller: controller,
+        focusNode: focusNode,
+        autofocus: mobile ? false : autofocus,
+        onTap: () {
+          if (mobile && focusNode != null && !focusNode!.canRequestFocus) {
+            focusNode!.canRequestFocus = true;
+            focusNode!.requestFocus();
+          }
+        },
+        autocorrect: false,
+        enableSuggestions: false,
+        onChanged: onChanged,
+        style: TextStyle(fontSize: 16, color: c.text),
+        cursorColor: jwAccentFill(context),
+        decoration: InputDecoration(
+          hintText: hintText,
+          hintStyle: TextStyle(color: c.textSubdued, fontSize: 16),
+          filled: true,
+          fillColor: isDark ? const Color(0xFF121212) : Colors.white,
+          isDense: true,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          border: border,
+          enabledBorder: border,
+          focusedBorder: border.copyWith(borderSide: BorderSide(color: jwAccentFill(context), width: 1.5)),
+          suffixIconConstraints: const BoxConstraints(minHeight: 0, minWidth: 0),
+          suffixIcon: ValueListenableBuilder<TextEditingValue>(
+            valueListenable: controller,
+            builder: (context, value, _) => Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (value.text.isNotEmpty)
+                  IconButton(
+                    visualDensity: VisualDensity.compact,
+                    constraints: const BoxConstraints.tightFor(width: 32, height: 32),
+                    padding: EdgeInsets.zero,
+                    icon: Icon(JwIcons.x, size: 16, color: c.textSubdued),
+                    onPressed: () {
+                      controller.clear();
+                      onChanged?.call('');
+                    },
                   ),
-                ],
-              ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 12, left: 4),
+                  child: Icon(JwIcons.magnifying_glass, size: 24, color: c.text),
+                ),
+              ],
             ),
           ),
         ),
-      );
-    }
-
-    final double horizontalPadding = useHorizontalPadding ? AppSpacing.s20 : 0;
-
-    final hintColor = isDark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B;
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: horizontalPadding, vertical: AppSpacing.s8),
-      child: Row(
-        children: [
-          Icon(JwIcons.magnifying_glass, color: hintColor),
-          const SizedBox(width: AppSpacing.s16),
-          Expanded(
-            child: TextField(
-              controller: controller,
-              focusNode: focusNode,
-              autofocus: mobile ? false : autofocus,
-              // Réautorise le focus uniquement quand l'utilisateur tape explicitement sur le champ
-              onTap: () {
-                if (mobile && focusNode != null && !focusNode!.canRequestFocus) {
-                  focusNode!.canRequestFocus = true;
-                  focusNode!.requestFocus();
-                }
-              },
-              autocorrect: false,
-              enableSuggestions: false,
-              onChanged: onChanged,
-              decoration: InputDecoration(
-                hintText: hintText,
-                hintStyle: TextStyle(color: hintColor, fontSize: 16),
-                isDense: true,
-                contentPadding: EdgeInsets.zero,
-              ),
-              style: TextStyle(fontSize: 16, color: theme.textTheme.bodyLarge?.color),
-            ),
-          ),
-        ],
       ),
     );
   }

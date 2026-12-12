@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'dart:io';
 
 import 'package:collection/collection.dart';
@@ -575,7 +576,8 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
 
     return AppPage(
       isWebview: true,
-      backgroundColor: AppColors.grey111111,
+      reserveSystemBars: false,
+      backgroundColor: AppColors.black,
       // Se reconstruit quand le note widget / le lecteur audio apparaissent ou disparaissent
       body: ListenableBuilder(
         listenable: Listenable.merge([
@@ -617,7 +619,7 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
                 itemCount: _multimedias.length,
                 wantKeepAlive: true,
                 backgroundDecoration: const BoxDecoration(
-                  color: AppColors.grey111111,
+                  color: AppColors.black,
                 ),
                 builder: (context, index) {
                   Multimedia multimedia = _multimedias[index];
@@ -1114,6 +1116,7 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
 
     items.addAll([
       getMediaShareItem(context, video),
+      getMediaAddToHomeItem(context, video),
       getMediaAddPlaylistItem(context, video),
       getVideoLanguagesItem(context, video),
       getMediaFavoriteItem(video),
@@ -1299,7 +1302,7 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
               return FloatingActionButton(
                 heroTag: null,
                 onPressed: () => _descriptionVisible.value = !visible,
-                backgroundColor: Theme.of(context).primaryColor,
+                backgroundColor: jwAccentFill(context),
                 foregroundColor: AppColors.grey333333,
                 child: Icon(visible ? JwIcons.image : JwIcons.image_box_text),
               );
@@ -1343,7 +1346,7 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
               return FloatingActionButton(
                 heroTag: null,
                 onPressed: () => _toggleCaption(context),
-                backgroundColor: Theme.of(context).primaryColor,
+                backgroundColor: Theme.of(context).colorScheme.primary,
                 foregroundColor: AppColors.grey333333,
                 // Légende à la place de l'image (portrait) : on propose de revenir à l'image ; sinon le gem ouvre / ferme la sidebar
                 child: Icon(

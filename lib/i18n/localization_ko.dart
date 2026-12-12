@@ -327,6 +327,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get action_full_screen_exit => '전체 화면 종료';
 
   @override
+  String get action_keep_system_bars => 'Conserver les barres système';
+
+  @override
   String get action_go_to_playlist => '재생 목록으로 이동';
 
   @override
@@ -909,6 +912,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get label_media_gallery => '미디어 갤러리';
+
+  @override
+  String get label_memorial => '기념식';
 
   @override
   String get label_more => '더 보기';
@@ -3213,6 +3219,29 @@ class AppLocalizationsKo extends AppLocalizations {
       '문서가 하나만 있는 경우 메뉴를 표시하지 않고 엽니다.';
 
   @override
+  String get settings_display_preferences_upper => '화면 표시';
+
+  @override
+  String get settings_show_preaching_tab => '전도 탭 표시';
+
+  @override
+  String get settings_show_preaching_tab_subtitle => '탐색 바에서 전도 탭을 표시하거나 숨깁니다.';
+
+  @override
+  String get settings_first_dialog_docked => '첫 번째 창을 아래에 고정';
+
+  @override
+  String get settings_first_dialog_docked_subtitle =>
+      '세로 모드에서는 첫 번째 창(성구, 메모 등)이 화면 아래에 고정되어 위로 펼쳐집니다. 그렇지 않으면 떠 있는 창으로 유지됩니다. 적용하려면 다시 여세요.';
+
+  @override
+  String get settings_new_design => '새 디자인(베타)';
+
+  @override
+  String get settings_new_design_subtitle =>
+      '새로운 앱 화면을 사용해 보세요. 1월에 기본으로 적용됩니다.';
+
+  @override
   String get settings_appearance_frequently_used => '자주 사용하는 간행물';
 
   @override
@@ -5189,4 +5218,138 @@ class AppLocalizationsKo extends AppLocalizations {
   String publication_fileformat(Object format) {
     return '형식: $format';
   }
+
+  @override
+  String get widget_publication => '출판물';
+
+  @override
+  String get widget_publication_desc => '홈 화면에 출판물을 표시합니다';
+
+  @override
+  String get widget_daily_text => '오늘의 성구';
+
+  @override
+  String get widget_daily_text_desc => '성구가 포함된 오늘의 텍스트';
+
+  @override
+  String get widget_meeting => '집회';
+
+  @override
+  String get widget_meeting_desc => '다음 집회 및 카운트다운';
+
+  @override
+  String get widget_meeting_next => '다음 집회';
+
+  @override
+  String get widget_meeting_midweek => '주중 집회';
+
+  @override
+  String get widget_meeting_weekend => '주말 집회';
+
+  @override
+  String widget_meeting_countdown(Object days) {
+    return '$days일 후';
+  }
+
+  @override
+  String get widget_meeting_today => '오늘';
+
+  @override
+  String get widget_visits_desc =>
+      'Les personnes à revoir et leur dernière visite';
+
+  @override
+  String get widget_studies_desc => 'Vos cours bibliques en cours';
+
+  @override
+  String get widget_reading_desc => '성경 읽기 진행 상황';
+
+  @override
+  String get widget_ministry => '봉사';
+
+  @override
+  String get widget_ministry_desc => '봉사 통계';
+
+  @override
+  String get widget_ministry_hours => '시간';
+
+  @override
+  String get widget_ministry_studies => '연구';
+
+  @override
+  String get widget_ministry_add_time => '+ 시간 추가';
+
+  @override
+  String get widget_memorial => '기념식';
+
+  @override
+  String get widget_memorial_desc => '기념식까지 카운트다운';
+
+  @override
+  String widget_memorial_countdown(Object days) {
+    return '$days일 후';
+  }
+
+  @override
+  String get widget_memorial_today => '오늘입니다!';
+
+  @override
+  String get widget_yeartext => '연간 성구';
+
+  @override
+  String get widget_yeartext_desc => '올해의 연간 성구';
+
+  @override
+  String get widget_quick_open => '빠른 실행';
+
+  @override
+  String get widget_quick_open_desc => '주요 기능에 빠르게 접근';
+
+  @override
+  String get widget_quick_bible => '성경';
+
+  @override
+  String get widget_quick_meetings => '집회';
+
+  @override
+  String get widget_quick_media => '미디어';
+
+  @override
+  String get widget_quick_search => '검색';
+
+  @override
+  String get widget_add_to_home => '홈 화면에 추가';
+
+  @override
+  String get widget_loading => '불러오는 중...';
+
+  @override
+  String get widget_page_title => '위젯';
+
+  @override
+  String get widget_settings_subtitle => '오늘의 텍스트, 집회, 성구, 기념식…';
+
+  @override
+  String get widget_help_manual => '홈 화면을 길게 누른 다음 \"위젯\"을 탭할 수도 있습니다.';
+
+  @override
+  String get widget_unsupported => '위젯은 모바일에서만 사용할 수 있습니다.';
+
+  @override
+  String get widget_pin_failed => '위젯을 추가할 수 없습니다.';
+
+  @override
+  String get widget_memorial_unknown => '아직 날짜가 발표되지 않았습니다';
+
+  @override
+  String get widget_meeting_none => '예정된 집회가 없습니다';
+
+  @override
+  String get widget_meeting_none_hint => '집회 탭에서 회중을 추가하세요';
+
+  @override
+  String get widget_reading_none => '집회 워크북을 다운로드하세요';
+
+  @override
+  String get widget_yeartext_none => '연간 성구를 사용할 수 없습니다';
 }

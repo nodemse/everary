@@ -11,22 +11,125 @@ import 'localization_ar.dart';
 import 'localization_as.dart';
 import 'localization_ay.dart';
 import 'localization_az.dart';
+import 'localization_bg.dart';
+import 'localization_bi.dart';
+import 'localization_bm.dart';
+import 'localization_bn.dart';
+import 'localization_ca.dart';
+import 'localization_cs.dart';
+import 'localization_cy.dart';
+import 'localization_da.dart';
 import 'localization_de.dart';
+import 'localization_ee.dart';
+import 'localization_el.dart';
 import 'localization_en.dart';
 import 'localization_es.dart';
+import 'localization_et.dart';
+import 'localization_eu.dart';
 import 'localization_fa.dart';
+import 'localization_fi.dart';
+import 'localization_fj.dart';
 import 'localization_fr.dart';
+import 'localization_ga.dart';
+import 'localization_gd.dart';
 import 'localization_gl.dart';
+import 'localization_gn.dart';
+import 'localization_gu.dart';
+import 'localization_ha.dart';
+import 'localization_he.dart';
+import 'localization_hi.dart';
+import 'localization_ho.dart';
+import 'localization_hr.dart';
+import 'localization_ht.dart';
 import 'localization_hu.dart';
+import 'localization_hy.dart';
+import 'localization_hz.dart';
+import 'localization_id.dart';
+import 'localization_ig.dart';
+import 'localization_is.dart';
 import 'localization_it.dart';
+import 'localization_iu.dart';
 import 'localization_ja.dart';
+import 'localization_jv.dart';
+import 'localization_ka.dart';
+import 'localization_kg.dart';
+import 'localization_ki.dart';
+import 'localization_kj.dart';
+import 'localization_kk.dart';
+import 'localization_km.dart';
+import 'localization_kn.dart';
 import 'localization_ko.dart';
+import 'localization_ky.dart';
+import 'localization_lb.dart';
+import 'localization_lg.dart';
+import 'localization_ln.dart';
+import 'localization_lo.dart';
+import 'localization_lt.dart';
+import 'localization_lu.dart';
+import 'localization_lv.dart';
+import 'localization_mg.dart';
+import 'localization_mi.dart';
+import 'localization_mk.dart';
+import 'localization_ml.dart';
+import 'localization_mn.dart';
+import 'localization_mr.dart';
+import 'localization_ms.dart';
+import 'localization_mt.dart';
+import 'localization_my.dart';
+import 'localization_nb.dart';
+import 'localization_nd.dart';
 import 'localization_ne.dart';
 import 'localization_nl.dart';
+import 'localization_nr.dart';
+import 'localization_ny.dart';
+import 'localization_om.dart';
+import 'localization_or.dart';
+import 'localization_pa.dart';
+import 'localization_pl.dart';
 import 'localization_pt.dart';
+import 'localization_qu.dart';
+import 'localization_rn.dart';
+import 'localization_ro.dart';
 import 'localization_ru.dart';
+import 'localization_rw.dart';
+import 'localization_sg.dart';
+import 'localization_si.dart';
+import 'localization_sk.dart';
+import 'localization_sl.dart';
+import 'localization_sm.dart';
+import 'localization_sn.dart';
+import 'localization_so.dart';
+import 'localization_sq.dart';
+import 'localization_sr.dart';
+import 'localization_ss.dart';
+import 'localization_st.dart';
+import 'localization_sv.dart';
+import 'localization_sw.dart';
+import 'localization_ta.dart';
+import 'localization_te.dart';
+import 'localization_tg.dart';
+import 'localization_th.dart';
+import 'localization_ti.dart';
+import 'localization_tk.dart';
+import 'localization_tl.dart';
+import 'localization_tn.dart';
+import 'localization_to.dart';
 import 'localization_tr.dart';
+import 'localization_ts.dart';
+import 'localization_tt.dart';
+import 'localization_tw.dart';
+import 'localization_ty.dart';
+import 'localization_ug.dart';
+import 'localization_uk.dart';
+import 'localization_ur.dart';
+import 'localization_uz.dart';
+import 'localization_ve.dart';
+import 'localization_vi.dart';
+import 'localization_xh.dart';
+import 'localization_yo.dart';
+import 'localization_yue.dart';
 import 'localization_zh.dart';
+import 'localization_zu.dart';
 
 // ignore_for_file: type=lint
 
@@ -117,24 +220,127 @@ abstract class AppLocalizations {
     Locale('as'),
     Locale('ay'),
     Locale('az'),
+    Locale('bg'),
+    Locale('bi'),
+    Locale('bm'),
+    Locale('bn'),
+    Locale('ca'),
+    Locale('cs'),
+    Locale('cy'),
+    Locale('da'),
     Locale('de'),
+    Locale('ee'),
+    Locale('el'),
     Locale('en'),
     Locale('es'),
+    Locale('et'),
+    Locale('eu'),
     Locale('fa'),
+    Locale('fi'),
+    Locale('fj'),
     Locale('fr'),
+    Locale('ga'),
+    Locale('gd'),
     Locale('gl'),
+    Locale('gn'),
+    Locale('gu'),
+    Locale('ha'),
+    Locale('he'),
+    Locale('hi'),
+    Locale('ho'),
+    Locale('hr'),
+    Locale('ht'),
     Locale('hu'),
+    Locale('hy'),
+    Locale('hz'),
+    Locale('id'),
+    Locale('ig'),
+    Locale('is'),
     Locale('it'),
+    Locale('iu'),
     Locale('ja'),
+    Locale('jv'),
+    Locale('ka'),
+    Locale('kg'),
+    Locale('ki'),
+    Locale('kj'),
+    Locale('kk'),
+    Locale('km'),
+    Locale('kn'),
     Locale('ko'),
+    Locale('ky'),
+    Locale('lb'),
+    Locale('lg'),
+    Locale('ln'),
+    Locale('lo'),
+    Locale('lt'),
+    Locale('lu'),
+    Locale('lv'),
+    Locale('mg'),
+    Locale('mi'),
+    Locale('mk'),
+    Locale('ml'),
+    Locale('mn'),
+    Locale('mr'),
+    Locale('ms'),
+    Locale('mt'),
+    Locale('my'),
+    Locale('nb'),
+    Locale('nd'),
     Locale('ne'),
     Locale('nl'),
+    Locale('nr'),
+    Locale('ny'),
+    Locale('om'),
+    Locale('or'),
+    Locale('pa'),
+    Locale('pl'),
     Locale('pt'),
+    Locale('qu'),
+    Locale('rn'),
+    Locale('ro'),
     Locale('ru'),
+    Locale('rw'),
+    Locale('sg'),
+    Locale('si'),
+    Locale('sk'),
+    Locale('sl'),
+    Locale('sm'),
+    Locale('sn'),
+    Locale('so'),
+    Locale('sq'),
+    Locale('sr'),
+    Locale('ss'),
+    Locale('st'),
+    Locale('sv'),
+    Locale('sw'),
+    Locale('ta'),
+    Locale('te'),
+    Locale('tg'),
+    Locale('th'),
+    Locale('ti'),
+    Locale('tk'),
+    Locale('tl'),
+    Locale('tn'),
+    Locale('to'),
     Locale('tr'),
+    Locale('ts'),
+    Locale('tt'),
+    Locale('tw'),
+    Locale('ty'),
+    Locale('ug'),
+    Locale('uk'),
+    Locale('ur'),
+    Locale('uz'),
+    Locale('ve'),
+    Locale('vi'),
+    Locale('xh'),
+    Locale('yo'),
+    Locale('yue'),
     Locale('zh'),
     Locale('zh', 'HK'),
     Locale('zh', 'TW'),
+    Locale('zu'),
   ];
 
   /// No description provided for @search_hint.
@@ -748,6 +954,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Quitter le mode « plein écran »'**
   String get action_full_screen_exit;
+
+  /// No description provided for @action_keep_system_bars.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conserver les barres système'**
+  String get action_keep_system_bars;
 
   /// No description provided for @action_go_to_playlist.
   ///
@@ -1839,6 +2051,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Galerie multimédia'**
   String get label_media_gallery;
+
+  /// No description provided for @label_memorial.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mémorial'**
+  String get label_memorial;
 
   /// No description provided for @label_more.
   ///
@@ -5982,6 +6200,48 @@ abstract class AppLocalizations {
   /// **'Si un seul document est présent, l\'ouvrir sans afficher le menu.'**
   String get settings_menu_auto_open_single_document_subtitle;
 
+  /// No description provided for @settings_display_preferences_upper.
+  ///
+  /// In fr, this message translates to:
+  /// **'AFFICHAGE'**
+  String get settings_display_preferences_upper;
+
+  /// No description provided for @settings_show_preaching_tab.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher l\'onglet Prédication'**
+  String get settings_show_preaching_tab;
+
+  /// No description provided for @settings_show_preaching_tab_subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher ou masquer l\'onglet Prédication dans la barre de navigation.'**
+  String get settings_show_preaching_tab_subtitle;
+
+  /// No description provided for @settings_first_dialog_docked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Première fenêtre bloquée en bas'**
+  String get settings_first_dialog_docked;
+
+  /// No description provided for @settings_first_dialog_docked_subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'En portrait, la première fenêtre (versets, notes…) est ancrée en bas de l\'écran et se déploie vers le haut. Sinon, elle reste une fenêtre flottante. À rouvrir pour appliquer.'**
+  String get settings_first_dialog_docked_subtitle;
+
+  /// No description provided for @settings_new_design.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau design (bêta)'**
+  String get settings_new_design;
+
+  /// No description provided for @settings_new_design_subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essayer le nouvel affichage de l\'application. Il sera activé par défaut en janvier.'**
+  String get settings_new_design_subtitle;
+
   /// No description provided for @settings_appearance_frequently_used.
   ///
   /// In fr, this message translates to:
@@ -9557,6 +9817,264 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Format(s) : {format}'**
   String publication_fileformat(Object format);
+
+  /// No description provided for @widget_publication.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publication'**
+  String get widget_publication;
+
+  /// No description provided for @widget_publication_desc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Affiche une publication sur votre écran d\'accueil'**
+  String get widget_publication_desc;
+
+  /// No description provided for @widget_daily_text.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte du jour'**
+  String get widget_daily_text;
+
+  /// No description provided for @widget_daily_text_desc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le texte du jour avec le verset biblique'**
+  String get widget_daily_text_desc;
+
+  /// No description provided for @widget_meeting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réunions'**
+  String get widget_meeting;
+
+  /// No description provided for @widget_meeting_desc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prochaine réunion et compte à rebours'**
+  String get widget_meeting_desc;
+
+  /// No description provided for @widget_meeting_next.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prochaine réunion'**
+  String get widget_meeting_next;
+
+  /// No description provided for @widget_meeting_midweek.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réunion de semaine'**
+  String get widget_meeting_midweek;
+
+  /// No description provided for @widget_meeting_weekend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réunion du week-end'**
+  String get widget_meeting_weekend;
+
+  /// No description provided for @widget_meeting_countdown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans {days} jour(s)'**
+  String widget_meeting_countdown(Object days);
+
+  /// No description provided for @widget_meeting_today.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd\'hui'**
+  String get widget_meeting_today;
+
+  /// No description provided for @widget_visits_desc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les personnes à revoir et leur dernière visite'**
+  String get widget_visits_desc;
+
+  /// No description provided for @widget_studies_desc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos cours bibliques en cours'**
+  String get widget_studies_desc;
+
+  /// No description provided for @widget_reading_desc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre progression de lecture biblique'**
+  String get widget_reading_desc;
+
+  /// No description provided for @widget_ministry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Service'**
+  String get widget_ministry;
+
+  /// No description provided for @widget_ministry_desc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos statistiques de service'**
+  String get widget_ministry_desc;
+
+  /// No description provided for @widget_ministry_hours.
+  ///
+  /// In fr, this message translates to:
+  /// **'heures'**
+  String get widget_ministry_hours;
+
+  /// No description provided for @widget_ministry_studies.
+  ///
+  /// In fr, this message translates to:
+  /// **'études'**
+  String get widget_ministry_studies;
+
+  /// No description provided for @widget_ministry_add_time.
+  ///
+  /// In fr, this message translates to:
+  /// **'+ Ajouter du temps'**
+  String get widget_ministry_add_time;
+
+  /// No description provided for @widget_memorial.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mémorial'**
+  String get widget_memorial;
+
+  /// No description provided for @widget_memorial_desc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte à rebours vers le Mémorial'**
+  String get widget_memorial_desc;
+
+  /// No description provided for @widget_memorial_countdown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans {days} jour(s)'**
+  String widget_memorial_countdown(Object days);
+
+  /// No description provided for @widget_memorial_today.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'est aujourd\'hui !'**
+  String get widget_memorial_today;
+
+  /// No description provided for @widget_yeartext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte de l\'année'**
+  String get widget_yeartext;
+
+  /// No description provided for @widget_yeartext_desc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le texte de l\'année en cours'**
+  String get widget_yeartext_desc;
+
+  /// No description provided for @widget_quick_open.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès rapide'**
+  String get widget_quick_open;
+
+  /// No description provided for @widget_quick_open_desc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès rapide aux fonctions principales'**
+  String get widget_quick_open_desc;
+
+  /// No description provided for @widget_quick_bible.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bible'**
+  String get widget_quick_bible;
+
+  /// No description provided for @widget_quick_meetings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réunions'**
+  String get widget_quick_meetings;
+
+  /// No description provided for @widget_quick_media.
+  ///
+  /// In fr, this message translates to:
+  /// **'Médias'**
+  String get widget_quick_media;
+
+  /// No description provided for @widget_quick_search.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher'**
+  String get widget_quick_search;
+
+  /// No description provided for @widget_add_to_home.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter à l\'écran d\'accueil'**
+  String get widget_add_to_home;
+
+  /// No description provided for @widget_loading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chargement...'**
+  String get widget_loading;
+
+  /// No description provided for @widget_page_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Widgets'**
+  String get widget_page_title;
+
+  /// No description provided for @widget_settings_subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte du jour, réunions, verset, Mémorial…'**
+  String get widget_settings_subtitle;
+
+  /// No description provided for @widget_help_manual.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous pouvez aussi maintenir le doigt sur l\'écran d\'accueil, puis appuyer sur « Widgets ».'**
+  String get widget_help_manual;
+
+  /// No description provided for @widget_unsupported.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les widgets ne sont disponibles que sur mobile.'**
+  String get widget_unsupported;
+
+  /// No description provided for @widget_pin_failed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d\'ajouter le widget.'**
+  String get widget_pin_failed;
+
+  /// No description provided for @widget_memorial_unknown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date non encore annoncée'**
+  String get widget_memorial_unknown;
+
+  /// No description provided for @widget_meeting_none.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune réunion planifiée'**
+  String get widget_meeting_none;
+
+  /// No description provided for @widget_meeting_none_hint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez votre assemblée dans l\'onglet Réunions'**
+  String get widget_meeting_none_hint;
+
+  /// No description provided for @widget_reading_none.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargez le cahier de la réunion'**
+  String get widget_reading_none;
+
+  /// No description provided for @widget_yeartext_none.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte de l\'année indisponible'**
+  String get widget_yeartext_none;
 }
 
 class _AppLocalizationsDelegate
@@ -9576,22 +10094,125 @@ class _AppLocalizationsDelegate
     'as',
     'ay',
     'az',
+    'bg',
+    'bi',
+    'bm',
+    'bn',
+    'ca',
+    'cs',
+    'cy',
+    'da',
     'de',
+    'ee',
+    'el',
     'en',
     'es',
+    'et',
+    'eu',
     'fa',
+    'fi',
+    'fj',
     'fr',
+    'ga',
+    'gd',
     'gl',
+    'gn',
+    'gu',
+    'ha',
+    'he',
+    'hi',
+    'ho',
+    'hr',
+    'ht',
     'hu',
+    'hy',
+    'hz',
+    'id',
+    'ig',
+    'is',
     'it',
+    'iu',
     'ja',
+    'jv',
+    'ka',
+    'kg',
+    'ki',
+    'kj',
+    'kk',
+    'km',
+    'kn',
     'ko',
+    'ky',
+    'lb',
+    'lg',
+    'ln',
+    'lo',
+    'lt',
+    'lu',
+    'lv',
+    'mg',
+    'mi',
+    'mk',
+    'ml',
+    'mn',
+    'mr',
+    'ms',
+    'mt',
+    'my',
+    'nb',
+    'nd',
     'ne',
     'nl',
+    'nr',
+    'ny',
+    'om',
+    'or',
+    'pa',
+    'pl',
     'pt',
+    'qu',
+    'rn',
+    'ro',
     'ru',
+    'rw',
+    'sg',
+    'si',
+    'sk',
+    'sl',
+    'sm',
+    'sn',
+    'so',
+    'sq',
+    'sr',
+    'ss',
+    'st',
+    'sv',
+    'sw',
+    'ta',
+    'te',
+    'tg',
+    'th',
+    'ti',
+    'tk',
+    'tl',
+    'tn',
+    'to',
     'tr',
+    'ts',
+    'tt',
+    'tw',
+    'ty',
+    'ug',
+    'uk',
+    'ur',
+    'uz',
+    've',
+    'vi',
+    'xh',
+    'yo',
+    'yue',
     'zh',
+    'zu',
   ].contains(locale.languageCode);
 
   @override
@@ -9627,38 +10248,244 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsAy();
     case 'az':
       return AppLocalizationsAz();
+    case 'bg':
+      return AppLocalizationsBg();
+    case 'bi':
+      return AppLocalizationsBi();
+    case 'bm':
+      return AppLocalizationsBm();
+    case 'bn':
+      return AppLocalizationsBn();
+    case 'ca':
+      return AppLocalizationsCa();
+    case 'cs':
+      return AppLocalizationsCs();
+    case 'cy':
+      return AppLocalizationsCy();
+    case 'da':
+      return AppLocalizationsDa();
     case 'de':
       return AppLocalizationsDe();
+    case 'ee':
+      return AppLocalizationsEe();
+    case 'el':
+      return AppLocalizationsEl();
     case 'en':
       return AppLocalizationsEn();
     case 'es':
       return AppLocalizationsEs();
+    case 'et':
+      return AppLocalizationsEt();
+    case 'eu':
+      return AppLocalizationsEu();
     case 'fa':
       return AppLocalizationsFa();
+    case 'fi':
+      return AppLocalizationsFi();
+    case 'fj':
+      return AppLocalizationsFj();
     case 'fr':
       return AppLocalizationsFr();
+    case 'ga':
+      return AppLocalizationsGa();
+    case 'gd':
+      return AppLocalizationsGd();
     case 'gl':
       return AppLocalizationsGl();
+    case 'gn':
+      return AppLocalizationsGn();
+    case 'gu':
+      return AppLocalizationsGu();
+    case 'ha':
+      return AppLocalizationsHa();
+    case 'he':
+      return AppLocalizationsHe();
+    case 'hi':
+      return AppLocalizationsHi();
+    case 'ho':
+      return AppLocalizationsHo();
+    case 'hr':
+      return AppLocalizationsHr();
+    case 'ht':
+      return AppLocalizationsHt();
     case 'hu':
       return AppLocalizationsHu();
+    case 'hy':
+      return AppLocalizationsHy();
+    case 'hz':
+      return AppLocalizationsHz();
+    case 'id':
+      return AppLocalizationsId();
+    case 'ig':
+      return AppLocalizationsIg();
+    case 'is':
+      return AppLocalizationsIs();
     case 'it':
       return AppLocalizationsIt();
+    case 'iu':
+      return AppLocalizationsIu();
     case 'ja':
       return AppLocalizationsJa();
+    case 'jv':
+      return AppLocalizationsJv();
+    case 'ka':
+      return AppLocalizationsKa();
+    case 'kg':
+      return AppLocalizationsKg();
+    case 'ki':
+      return AppLocalizationsKi();
+    case 'kj':
+      return AppLocalizationsKj();
+    case 'kk':
+      return AppLocalizationsKk();
+    case 'km':
+      return AppLocalizationsKm();
+    case 'kn':
+      return AppLocalizationsKn();
     case 'ko':
       return AppLocalizationsKo();
+    case 'ky':
+      return AppLocalizationsKy();
+    case 'lb':
+      return AppLocalizationsLb();
+    case 'lg':
+      return AppLocalizationsLg();
+    case 'ln':
+      return AppLocalizationsLn();
+    case 'lo':
+      return AppLocalizationsLo();
+    case 'lt':
+      return AppLocalizationsLt();
+    case 'lu':
+      return AppLocalizationsLu();
+    case 'lv':
+      return AppLocalizationsLv();
+    case 'mg':
+      return AppLocalizationsMg();
+    case 'mi':
+      return AppLocalizationsMi();
+    case 'mk':
+      return AppLocalizationsMk();
+    case 'ml':
+      return AppLocalizationsMl();
+    case 'mn':
+      return AppLocalizationsMn();
+    case 'mr':
+      return AppLocalizationsMr();
+    case 'ms':
+      return AppLocalizationsMs();
+    case 'mt':
+      return AppLocalizationsMt();
+    case 'my':
+      return AppLocalizationsMy();
+    case 'nb':
+      return AppLocalizationsNb();
+    case 'nd':
+      return AppLocalizationsNd();
     case 'ne':
       return AppLocalizationsNe();
     case 'nl':
       return AppLocalizationsNl();
+    case 'nr':
+      return AppLocalizationsNr();
+    case 'ny':
+      return AppLocalizationsNy();
+    case 'om':
+      return AppLocalizationsOm();
+    case 'or':
+      return AppLocalizationsOr();
+    case 'pa':
+      return AppLocalizationsPa();
+    case 'pl':
+      return AppLocalizationsPl();
     case 'pt':
       return AppLocalizationsPt();
+    case 'qu':
+      return AppLocalizationsQu();
+    case 'rn':
+      return AppLocalizationsRn();
+    case 'ro':
+      return AppLocalizationsRo();
     case 'ru':
       return AppLocalizationsRu();
+    case 'rw':
+      return AppLocalizationsRw();
+    case 'sg':
+      return AppLocalizationsSg();
+    case 'si':
+      return AppLocalizationsSi();
+    case 'sk':
+      return AppLocalizationsSk();
+    case 'sl':
+      return AppLocalizationsSl();
+    case 'sm':
+      return AppLocalizationsSm();
+    case 'sn':
+      return AppLocalizationsSn();
+    case 'so':
+      return AppLocalizationsSo();
+    case 'sq':
+      return AppLocalizationsSq();
+    case 'sr':
+      return AppLocalizationsSr();
+    case 'ss':
+      return AppLocalizationsSs();
+    case 'st':
+      return AppLocalizationsSt();
+    case 'sv':
+      return AppLocalizationsSv();
+    case 'sw':
+      return AppLocalizationsSw();
+    case 'ta':
+      return AppLocalizationsTa();
+    case 'te':
+      return AppLocalizationsTe();
+    case 'tg':
+      return AppLocalizationsTg();
+    case 'th':
+      return AppLocalizationsTh();
+    case 'ti':
+      return AppLocalizationsTi();
+    case 'tk':
+      return AppLocalizationsTk();
+    case 'tl':
+      return AppLocalizationsTl();
+    case 'tn':
+      return AppLocalizationsTn();
+    case 'to':
+      return AppLocalizationsTo();
     case 'tr':
       return AppLocalizationsTr();
+    case 'ts':
+      return AppLocalizationsTs();
+    case 'tt':
+      return AppLocalizationsTt();
+    case 'tw':
+      return AppLocalizationsTw();
+    case 'ty':
+      return AppLocalizationsTy();
+    case 'ug':
+      return AppLocalizationsUg();
+    case 'uk':
+      return AppLocalizationsUk();
+    case 'ur':
+      return AppLocalizationsUr();
+    case 'uz':
+      return AppLocalizationsUz();
+    case 've':
+      return AppLocalizationsVe();
+    case 'vi':
+      return AppLocalizationsVi();
+    case 'xh':
+      return AppLocalizationsXh();
+    case 'yo':
+      return AppLocalizationsYo();
+    case 'yue':
+      return AppLocalizationsYue();
     case 'zh':
       return AppLocalizationsZh();
+    case 'zu':
+      return AppLocalizationsZu();
   }
 
   throw FlutterError(

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_colors.dart';
@@ -324,7 +325,7 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
           padding: EdgeInsets.zero,
           icon: Icon(
             JwIcons.three_dots_horizontal,
-            color: isDark ? AppColors.grey8E8E8E : AppColors.grey757575,
+            color: jwIconColor(context, isDark ? AppColors.grey8E8E8E : AppColors.grey757575),
           ),
           itemBuilder: itemBuilder,
         ),
@@ -417,6 +418,7 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
         getPubDownloadItem(context, publication),
         getPubLanguagesItem(context, i18n().label_languages_more, publication),
         getPubShareItem(context, publication),
+        getPubAddToHomeItem(context, publication),
       ],
     );
   }

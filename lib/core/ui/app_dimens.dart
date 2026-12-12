@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/core/utils/platform_utils.dart';
 
@@ -27,7 +28,8 @@ const double kSpacingTitle = 4.0;
 
 const double kSpacingTitleWorkship = 10.0;
 
-const double kRoundedBorderRadius = 2.0;
+/// Coins arrondis des vignettes, images et cartes : 2 px (ancien design), 8 px (nouveau design).
+double get kRoundedBorderRadius => 4.0;
 
 const double kItemTopicsHeight = 80.0;
 
@@ -63,6 +65,11 @@ class AppDimensions {
     return MediaQuery.of(GlobalKeyService.mainPageKey.currentContext!).size.height;
   }
 
+  /// Hauteur de la barre de navigation du BAS réellement affichée.
+  /// Sur desktop large (>= kLargeScreenWidth) la navigation est une barre latérale : aucune barre en bas.
+  static double bottomNavBarHeight() =>
+      (isDesktop() && isLargeScreen()) ? 0 : kBottomNavigationBarHeight;
+
   static bool isLargeScreen() {
     final width = getScreenWidth();
     final height = getScreenHeight();
@@ -93,6 +100,7 @@ class AppDimensions {
   }
 
   static double itemSpacing() {
+    if (EverarySettings().isNewDesign) return 8; // nouveau design : vignettes plus aérées
     if (isLargeScreen() && isDesktop()) {
       return 4;
     } 
@@ -119,6 +127,27 @@ class AppDimensions {
     }
   }
 
+  /// Largeur d'une vignette de l'accueil : carrée (ancien design) ou rectangle 2:1 (nouveau design).
+  static double itemWidth() =>
+      EverarySettings().isNewDesign ? _jwTileWidth() : itemHeight();
+
+  /// Nouveau design : une vignette occupe environ 45 % de la largeur de l'écran
+  /// (2 vignettes + le début de la 3e visibles), bornée pour les grands écrans.
+  static double _jwTileWidth() {
+    final ui.FlutterView view = ui.PlatformDispatcher.instance.views.first;
+    final double screenWidth = view.physicalSize.width / view.devicePixelRatio;
+    return (screenWidth * 0.45).clamp(140.0, 280.0);
+  }
+
+  /// Hauteur de l'image d'une vignette de l'accueil.
+  static double itemImageHeight() =>
+      EverarySettings().isNewDesign ? itemWidth() / 2 : itemHeight();
+
+  /// Hauteur d'une rangée de vignettes : image + [extra] pour le texte.
+  /// Le nouveau design affiche un titre plus grand (jusqu'à 3 lignes) + une ligne d'info.
+  static double rowHeight(double extra) =>
+      itemImageHeight() + extra + (EverarySettings().isNewDesign ? 40 : 0);
+
   static double categoriesHeight() {
     if (isLargeScreen()) {
       return 100;
@@ -133,7 +162,7 @@ class AppDimensions {
       return 24;
     } 
     else {
-      return 12;
+      return EverarySettings().isNewDesign ? 16 : 12;
     }
   }
 
@@ -187,6 +216,19 @@ class AppDimensions {
     // Jamais de valeur connue : portrait -> taille standard pour ne pas coller les éléments tout en haut ;
     // paysage -> 0 est la valeur réelle sur beaucoup d'appareils (pas de barre d'état en paysage)
     return landscape ? 0.0 : 24.0;
+  }
+
+  /// Inset système à gauche (encoche, boutons de navigation en paysage), en pixels logiques.
+  static double getLeftPadding() => _sidePadding((v) => v.viewPadding.left);
+
+  /// Inset système à droite (encoche, boutons de navigation en paysage), en pixels logiques.
+  static double getRightPadding() => _sidePadding((v) => v.viewPadding.right);
+
+  static double _sidePadding(double Function(ui.FlutterView view) read) {
+    if (isDesktop()) return 0.0;
+    final view = _view();
+    if (view == null || view.devicePixelRatio == 0) return 0.0;
+    return read(view) / view.devicePixelRatio;
   }
 
   static double getBottomPadding() {

@@ -7,6 +7,7 @@ import 'package:sqflite/sqflite.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/core/utils/string_utils.dart';
 import 'package:everary/data/meps/meps_languages.dart';
 import 'package:everary/data/models/meps_language.dart';
@@ -256,8 +257,6 @@ class LanguageDialogScaffold extends StatelessWidget {
       );
     }
 
-    final colors = LanguageDialogColors.of(context);
-
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -265,20 +264,18 @@ class LanguageDialogScaffold extends StatelessWidget {
         DialogSearchField(
           controller: searchController,
           hintText: i18n().search_prompt_languages(resultCount),
+          useHorizontalPadding: false,
         ),
-        const SizedBox(height: AppSpacing.s10),
-        Divider(color: colors.divider, height: 0),
+        const SizedBox(height: AppSpacing.s8),
         Flexible(
-          child: ListView.separated(
+          child: ListView.builder(
             shrinkWrap: shrinkWrap,
             padding: EdgeInsets.zero,
             itemCount: itemCount,
             addAutomaticKeepAlives: false,
-            separatorBuilder: (_, _) => Divider(color: colors.divider, height: 0),
             itemBuilder: itemBuilder,
           ),
         ),
-        Divider(color: colors.divider, height: 0),
       ],
     );
   }
@@ -310,51 +307,64 @@ class LanguageTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final colors = LanguageDialogColors.of(context);
 
+    final Color accent = jwAccentFill(context);
+
     // Material propre à chaque ligne : le fond sélectionné reste sous l'effet d'encre
-    return Material(
-      color: isSelected ? colors.selectedBackground : Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsetsDirectional.only(start: 40, end: 5, top: 5, bottom: 5),
-          child: Stack(
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  if (leading != null)
-                    leading!
-                  else if (isSelected)
-                    Container(width: 3, height: 20, color: theme.primaryColor),
-                  const SizedBox(width: AppSpacing.s8),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(title, style: const TextStyle(fontSize: 16)),
-                        if (subtitle != null)
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 1),
+      child: Material(
+        color: isSelected ? accent.withValues(alpha: 0.22) : Colors.transparent,
+        borderRadius: BorderRadius.circular(4),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Container(
+            // Barre de sélection de 4 px sur toute la hauteur de la ligne
+            decoration: isSelected
+                ? BoxDecoration(border: BorderDirectional(start: BorderSide(color: accent, width: 4)))
+                : null,
+            padding: const EdgeInsetsDirectional.only(start: 15, end: 5, top: 6, bottom: 6),
+            child: Stack(
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    if (leading != null) ...[leading!, const SizedBox(width: AppSpacing.s8)],
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
                           Text(
-                            subtitle!,
-                            style: TextStyle(fontSize: 14, color: colors.subtitle),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                            title,
+                            style: TextStyle(fontSize: 16, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal),
                           ),
-                        if (caption != null)
-                          Text(
-                            caption!,
-                            style: const TextStyle(fontSize: 10, color: AppColors.greyC0C0C0),
-                          ),
-                      ],
+                          if (subtitle != null)
+                            Text(
+                              subtitle!,
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: colors.subtitle,
+                                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          if (caption != null)
+                            Text(
+                              caption!,
+                              style: TextStyle(fontSize: 13, fontStyle: FontStyle.italic, color: colors.subtitle),
+                            ),
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: AppSpacing.s40), // place pour les boutons
-                ],
-              ),
-              ...overlays,
-            ],
+                    const SizedBox(width: AppSpacing.s40), // place pour les boutons
+                  ],
+                ),
+                ...overlays,
+              ],
+            ),
           ),
         ),
       ),
@@ -372,12 +382,12 @@ class LanguageSectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsetsDirectional.only(start: 25, bottom: bottom, top: top),
+      padding: EdgeInsetsDirectional.only(bottom: bottom, top: top),
       child: Text(
         text,
         style: TextStyle(
-          fontSize: 20,
-          color: Theme.of(context).secondaryHeaderColor,
+          fontSize: 15,
+          color: Theme.of(context).brightness == Brightness.dark ? Colors.white : const Color(0xFF121212),
           fontWeight: FontWeight.bold,
         ),
       ),
@@ -393,11 +403,11 @@ class LanguageSubHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsetsDirectional.only(start: 25, bottom: 4, top: 8),
+      padding: const EdgeInsetsDirectional.only(bottom: 4, top: 8),
       child: Text(
         text,
         style: TextStyle(
-          fontSize: 14,
+          fontSize: 13,
           color: Theme.of(context).secondaryHeaderColor.withValues(alpha: 0.7),
           fontWeight: FontWeight.w600,
         ),

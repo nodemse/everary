@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/app/services/config/settings_service.dart';
+
 /// A [BottomNavigationBar] that adds [onLongPress] support.
 ///
 /// Each tab item wraps its icon in a [GestureDetector] so both short taps
@@ -79,10 +81,58 @@ class LongPressBottomNavBar extends StatelessWidget {
           'currentIndex must be a valid index into items',
         );
 
+  Widget _buildJw(BuildContext context) {
+    // Barre transparente (vidéo / image plein écran) : icônes claires, comme en thème sombre.
+    final bool overMedia = backgroundColor != null && backgroundColor!.a == 0;
+    final bool isDark = overMedia || Theme.of(context).brightness == Brightness.dark;
+    final Color active = isDark ? Colors.white : const Color(0xFF121212);
+    final Color inactive = isDark ? const Color(0xFFC0C0C0) : const Color(0xFF626262);
+    final Color border = isDark ? const Color(0xFF3C3C3C) : const Color(0xFFD8D8D8);
+    final Color bg = backgroundColor ?? Theme.of(context).scaffoldBackgroundColor;
+
+    // Colonne + trait (et non une bordure de DecoratedBox, qui serait recouverte par la barre).
+    return ColoredBox(
+      color: bg,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Trait de séparation en haut, sauf quand la barre est transparente (vidéo / image).
+          if (!overMedia) Divider(height: 1, thickness: 1, color: border),
+          BottomNavigationBar(
+        currentIndex: currentIndex,
+        type: BottomNavigationBarType.fixed,
+        backgroundColor: bg,
+        selectedItemColor: active,
+        unselectedItemColor: inactive,
+        selectedLabelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+        unselectedLabelStyle: const TextStyle(fontSize: 11),
+        showSelectedLabels: true,
+        showUnselectedLabels: true,
+        elevation: 0,
+        landscapeLayout: BottomNavigationBarLandscapeLayout.linear,
+        onTap: onTap,
+        items: List.generate(items.length, (index) {
+          final item = items[index];
+          return BottomNavigationBarItem(
+            label: item.label,
+            tooltip: item.tooltip,
+            icon: _Tappable(index: index, onTap: onTap, onLongPress: onLongPress, child: item.icon),
+            activeIcon: _Tappable(index: index, onTap: onTap, onLongPress: onLongPress, child: item.activeIcon),
+          );
+        }),
+          ),
+        ],
+      ),
+    );
+  }
+
   // ── Build ─────────────────────────────────────────────────────────────────
 
   @override
   Widget build(BuildContext context) {
+    // Nouveau design : séparation fine en haut, libellé actif en gras (sans halo),
+    // icônes et libellés neutres (noir/blanc, gris pour les inactifs).
+    if (EverarySettings().isNewDesign) return _buildJw(context);
     final Color glowColor =
         selectedItemColor ?? Theme.of(context).primaryColor;
 

@@ -81,9 +81,20 @@ class SharedPreferencesKeys {
     true,
   );
 
+  // Affichage
+  static const showPreachingTab = PrefKey('show_preaching_tab', true);
+
+  /// Nouveau design de l'application (en développement).
+  /// TODO(janvier): passer la valeur par défaut à `true` pour l'activer pour tous.
+  static const newDesign = PrefKey('new_design', false);
+  /// Première fenêtre (barre latérale) ancrée en bas en portrait, façon bottom sheet.
+  static const firstDialogDocked = PrefKey('first_dialog_docked', true);
+
   // Document
   static const fontSize = PrefKey('font_size', 18.0);
   static const fullscreenMode = PrefKey('fullscreen', true);
+  /// Garde les barres système (statut / navigation) visibles au scroll ; seules l'app bar et la bottom nav se masquent.
+  static const keepSystemBars = PrefKey('keep_system_bars', false);
   static const readingMode = PrefKey('reading', false);
   static const blockingHorizontallyMode = PrefKey(
     'blocking_horizontally',

@@ -327,6 +327,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get action_full_screen_exit => 'ከሙሉ ስክሪን ውጣ';
 
   @override
+  String get action_keep_system_bars => 'Conserver les barres système';
+
+  @override
   String get action_go_to_playlist => 'ወደ ማጫወቻ ዝርዝር ሂድ';
 
   @override
@@ -909,6 +912,9 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get label_media_gallery => 'የሚዲያ ስብስብ';
+
+  @override
+  String get label_memorial => 'መታሰቢያ በዓል';
 
   @override
   String get label_more => 'ሌሎች';
@@ -3235,6 +3241,30 @@ class AppLocalizationsAm extends AppLocalizations {
       'አንድ ሰነድ ብቻ ካለ ሜኑውን ሳያሳዩ ይክፈቱት።';
 
   @override
+  String get settings_display_preferences_upper => 'አቀራረብ';
+
+  @override
+  String get settings_show_preaching_tab => 'የስብከት ትርን አሳይ';
+
+  @override
+  String get settings_show_preaching_tab_subtitle =>
+      'በአሰሳ አሞሌው ውስጥ የስብከት ትርን አሳይ ወይም ደብቅ።';
+
+  @override
+  String get settings_first_dialog_docked => 'የመጀመሪያው መስኮት ከታች ተቆልፎ';
+
+  @override
+  String get settings_first_dialog_docked_subtitle =>
+      'በቁም አቀማመጥ የመጀመሪያው መስኮት (ጥቅሶች፣ ማስታወሻዎች…) ከማያ ገጹ ግርጌ ይቆማል፤ ወደ ላይም ይዘረጋል። ካልሆነ ተንሳፋፊ መስኮት ሆኖ ይቆያል። ለመተግበር እንደገና ይክፈቱት።';
+
+  @override
+  String get settings_new_design => 'አዲስ ንድፍ (ቤታ)';
+
+  @override
+  String get settings_new_design_subtitle =>
+      'የመተግበሪያውን አዲስ አቀራረብ ይሞክሩ። በጥር ወር በነባሪነት ይነቃል።';
+
+  @override
   String get settings_appearance_frequently_used => 'በተደጋጋሚ ጥቅም ላይ የዋሉ ህትመቶች';
 
   @override
@@ -5227,4 +5257,139 @@ class AppLocalizationsAm extends AppLocalizations {
   String publication_fileformat(Object format) {
     return 'ቅርጸት(ቶች)፦ $format';
   }
+
+  @override
+  String get widget_publication => 'ጽሑፍ';
+
+  @override
+  String get widget_publication_desc => 'በመነሻ ማያ ገጽዎ ላይ አንድ ጽሑፍ ያሳያል';
+
+  @override
+  String get widget_daily_text => 'የዕለቱ ጥቅስ';
+
+  @override
+  String get widget_daily_text_desc => 'የዕለቱ ጥቅስ ከመጽሐፍ ቅዱስ ጥቅሱ ጋር';
+
+  @override
+  String get widget_meeting => 'ስብሰባዎች';
+
+  @override
+  String get widget_meeting_desc => 'ቀጣዩ ስብሰባ እና ቀሪ ጊዜ';
+
+  @override
+  String get widget_meeting_next => 'ቀጣዩ ስብሰባ';
+
+  @override
+  String get widget_meeting_midweek => 'የሳምንቱ አጋማሽ ስብሰባ';
+
+  @override
+  String get widget_meeting_weekend => 'የሳምንቱ መጨረሻ ስብሰባ';
+
+  @override
+  String widget_meeting_countdown(Object days) {
+    return 'በ$days ቀን(ቀናት) ውስጥ';
+  }
+
+  @override
+  String get widget_meeting_today => 'ዛሬ';
+
+  @override
+  String get widget_visits_desc =>
+      'Les personnes à revoir et leur dernière visite';
+
+  @override
+  String get widget_studies_desc => 'Vos cours bibliques en cours';
+
+  @override
+  String get widget_reading_desc => 'በመጽሐፍ ቅዱስ ንባብ ያደረጉት ሂደት';
+
+  @override
+  String get widget_ministry => 'አገልግሎት';
+
+  @override
+  String get widget_ministry_desc => 'የአገልግሎት ስታትስቲክስዎ';
+
+  @override
+  String get widget_ministry_hours => 'ሰዓት';
+
+  @override
+  String get widget_ministry_studies => 'ጥናት';
+
+  @override
+  String get widget_ministry_add_time => '+ ጊዜ ጨምር';
+
+  @override
+  String get widget_memorial => 'መታሰቢያ በዓል';
+
+  @override
+  String get widget_memorial_desc => 'እስከ መታሰቢያ በዓል ያለው ቀሪ ጊዜ';
+
+  @override
+  String widget_memorial_countdown(Object days) {
+    return 'በ$days ቀን(ቀናት) ውስጥ';
+  }
+
+  @override
+  String get widget_memorial_today => 'ዛሬ ነው!';
+
+  @override
+  String get widget_yeartext => 'የዓመቱ ጥቅስ';
+
+  @override
+  String get widget_yeartext_desc => 'የአሁኑ ዓመት ጥቅስ';
+
+  @override
+  String get widget_quick_open => 'ፈጣን መዳረሻ';
+
+  @override
+  String get widget_quick_open_desc => 'ወደ ዋና ዋና ባሕርያት ፈጣን መዳረሻ';
+
+  @override
+  String get widget_quick_bible => 'መጽሐፍ ቅዱስ';
+
+  @override
+  String get widget_quick_meetings => 'ስብሰባዎች';
+
+  @override
+  String get widget_quick_media => 'ሚዲያ';
+
+  @override
+  String get widget_quick_search => 'ፈልግ';
+
+  @override
+  String get widget_add_to_home => 'ወደ መነሻ ማያ ገጽ ጨምር';
+
+  @override
+  String get widget_loading => 'በመጫን ላይ...';
+
+  @override
+  String get widget_page_title => 'ዊጀቶች';
+
+  @override
+  String get widget_settings_subtitle => 'የዕለቱ ጥቅስ፣ ስብሰባዎች፣ ጥቅስ፣ መታሰቢያ በዓል…';
+
+  @override
+  String get widget_help_manual =>
+      'የመነሻ ማያ ገጹን ለረጅም ጊዜ ተጭነው ከዚያ \"ዊጀቶች\" የሚለውን መንካትም ይችላሉ።';
+
+  @override
+  String get widget_unsupported => 'ዊጀቶች በሞባይል ላይ ብቻ ይገኛሉ።';
+
+  @override
+  String get widget_pin_failed => 'ዊጀቱን መጨመር አልተቻለም።';
+
+  @override
+  String get widget_memorial_unknown => 'ቀኑ እስካሁን አልታወቀም';
+
+  @override
+  String get widget_meeting_none => 'የታቀደ ስብሰባ የለም';
+
+  @override
+  String get widget_meeting_none_hint => 'ጉባኤዎን በስብሰባዎች ትር ውስጥ ጨምሩ';
+
+  @override
+  String get widget_reading_none => 'የስብሰባ ማስታወሻ ደብተሩን አውርዱ';
+
+  @override
+  String get widget_yeartext_none => 'የዓመቱ ጥቅስ አይገኝም';
 }

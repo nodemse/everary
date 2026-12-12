@@ -1,3 +1,4 @@
+import 'package:everary/shared/services/bars_scroll.dart';
 import 'package:collection/collection.dart';
 import 'package:everary/shared/dialogs/share_dialog.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,6 +20,8 @@ import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/data/services/app_data_service.dart';
 import 'package:everary/features/daily_text/models/dated_text.dart';
 import 'package:everary/features/document/widgets/document_dialogs.dart';
+import 'package:everary/features/widgets/services/home_widget_service.dart';
+import 'package:everary/features/widgets/services/home_widget_sync.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/dialogs/app_dialogs.dart';
@@ -31,7 +34,10 @@ class DailyTextControlsOverlay extends StatefulWidget {
   final Function() handleBackPress;
   final Function(int page, {int? startBlockId, int? endBlockId, String? articleId}) jumpToPage;
 
-  const DailyTextControlsOverlay({super.key, required this.publication, required this.handleBackPress, required this.jumpToPage});
+  /// Change de langue dans la même page (voir DailyTextPageState.switchPublication).
+  final Future<void> Function(Publication publication, {DateTime? date}) switchPublication;
+
+  const DailyTextControlsOverlay({super.key, required this.publication, required this.handleBackPress, required this.jumpToPage, required this.switchPublication});
 
   @override
   DailyTextControlsOverlayState createState() => DailyTextControlsOverlayState();
@@ -61,7 +67,18 @@ class DailyTextControlsOverlayState extends State<DailyTextControlsOverlay> {
   /// Centralise la mise à jour de la barre de navigation globale de manière sécurisée
   void _updateGlobalNavBarVisibility() {
     // Le ?. s'assure que si MainPage est temporairement démontée, l'app ne crashe pas.
-    GlobalKeyService.mainPageKey.currentState?.toggleNavBarVisibility(_controlsVisible, isWebview: true);
+    GlobalKeyService.mainPageKey.currentState?.toggleNavBarVisibility(
+      _controlsVisible,
+      isWebview: true,
+      keepSystemBars: WebViewSettingsService().keepSystemBars.value,
+    );
+  }
+
+  @override
+  void dispose() {
+    // Les barres reviennent à leur place si la page quitte l'écran pendant un scroll
+    BarsScroll.instance.reset();
+    super.dispose();
   }
 
   void toggleControls(bool visible) {
@@ -163,7 +180,9 @@ class DailyTextControlsOverlayState extends State<DailyTextControlsOverlay> {
             top: 0,
             start: 0,
             end: 0,
-            child: Visibility(
+            child: BarsScrollTranslate(
+             fromTop: true,
+             child: Visibility(
                 visible: _controlsVisible,
                 child: Container(
                   padding: EdgeInsets.only(top: topPadding),
@@ -182,9 +201,15 @@ class DailyTextControlsOverlayState extends State<DailyTextControlsOverlay> {
                           showLanguagePubDialog(context, widget.publication, datedInt: currentDatedText.firstDateOffset).then((dailyTextLanguagePub) async {
                             if (dailyTextLanguagePub != null) {
                               if(dailyTextLanguagePub.mepsLanguage.symbol != widget.publication.mepsLanguage.symbol) {
-                                // Fermer l'anciène fenetre
-                                Navigator.of(context).pop();
-                                showDailyText(context, currentDatedText.firstDateOffset, currentDatedText.lastDateOffset, widget.publication.keySymbol, dailyTextLanguagePub.mepsLanguage.languageId);
+                                final newPub = await getDownloadedDailyText(currentDatedText.firstDateOffset, currentDatedText.lastDateOffset, widget.publication.keySymbol, dailyTextLanguagePub.mepsLanguage.languageId);
+                                if (newPub != null) {
+                                  // Déjà téléchargé : on change la langue dans la même page
+                                  await widget.switchPublication(newPub, date: DateTime.parse(currentDatedText.firstDateOffset.toString()));
+                                } else {
+                                  // À télécharger : ancien comportement
+                                  Navigator.of(context).pop();
+                                  showDailyText(context, currentDatedText.firstDateOffset, currentDatedText.lastDateOffset, widget.publication.keySymbol, dailyTextLanguagePub.mepsLanguage.languageId);
+                                }
                       
                                 await AppSharedPreferences().setDailyTextLanguage(dailyTextLanguagePub.mepsLanguage);
                                 AppDataService().changeDailyTextLanguageAndRefresh();
@@ -261,6 +286,20 @@ class DailyTextControlsOverlayState extends State<DailyTextControlsOverlay> {
                         },
                       ),
                       
+                      // WIDGET ÉCRAN D'ACCUEIL : texte du jour
+                      if (HomeWidgetService().isSupported)
+                        IconTextButton(
+                          text: i18n().widget_add_to_home,
+                          icon: const Icon(JwIcons.article),
+                          onPressed: (anchorContext) async {
+                            // Les données sont envoyées avant l'épinglage : le widget n'apparaît pas vide
+                            final ok = await HomeWidgetSync().pin(HomeWidgetType.dailyText);
+                            if (!ok && context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(i18n().widget_pin_failed)));
+                            }
+                          },
+                        ),
+
                       // GUIDES DE PRONONCIATION
                       if (current != null && current.hasPronunciationGuide)
                         IconTextButton(
@@ -315,7 +354,21 @@ class DailyTextControlsOverlayState extends State<DailyTextControlsOverlay> {
                             setState(() {});
                           },
                         ),
-                      
+
+                      // BARRES SYSTÈME CONSERVÉES AU SCROLL (désactivé par défaut)
+                      if (isMobile())
+                        IconTextButton(
+                          text: i18n().action_keep_system_bars,
+                          icon: Icon(JwIcons.square_stack),
+                          isSwitch: WebViewSettingsService().keepSystemBars.value,
+                          onSwitchChange: (value) async {
+                            await AppSharedPreferences().setKeepSystemBars(value);
+                            WebViewSettingsService().keepSystemBars.value = value;
+                            _updateGlobalNavBarVisibility(); // applique tout de suite l'état des barres système
+                            setState(() {});
+                          },
+                        ),
+
                       // MODE LECTURE
                       IconTextButton(
                         text: i18n().action_reading_mode,
@@ -343,6 +396,7 @@ class DailyTextControlsOverlayState extends State<DailyTextControlsOverlay> {
                     ],
                   ),
                 )
+            ),
             )
         ),
       ],

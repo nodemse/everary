@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/features/home/widgets/home_section_title.dart';
+
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/ui/app_colors.dart';
@@ -43,20 +45,7 @@ class LatestPublicationSection extends StatelessWidget {
                   onTap: () => showPage(const WhatsNewPage()),
                   child: Padding(
                     padding: EdgeInsets.symmetric(horizontal: contentPadding),
-                    child: Row(
-                      children: [
-                        Text(
-                          i18n().navigation_whats_new,
-                          style: context.appStyles.labelTitle
-                        ),
-                        SizedBox(width: kSpacingTitle),
-                        Icon(
-                          JwIcons.chevron_right,
-                          color: Theme.of(context).secondaryHeaderColor,
-                          size: 24,
-                        ),
-                      ],
-                    ),
+                    child: HomeSectionTitleRow(text: i18n().navigation_whats_new),
                   ),
                 ),
                 Padding(
@@ -75,10 +64,12 @@ class LatestPublicationSection extends StatelessWidget {
                                 }
                               });
                             },
-                            child: Text(
-                                mepsLanguage.vernacularName ?? mepsLanguage.englishName ?? '',
-                                style: TextStyle(color: Theme.of(context).primaryColor)
-                            )
+                            child: EverarySettings().isNewDesign
+                                ? Icon(JwIcons.language, color: Theme.of(context).primaryColor)
+                                : Text(
+                                    mepsLanguage.vernacularName ?? mepsLanguage.englishName ?? '',
+                                    style: TextStyle(color: Theme.of(context).primaryColor)
+                                  )
                         );
                       }
                   ),

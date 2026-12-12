@@ -331,6 +331,9 @@ class AppLocalizationsAf extends AppLocalizations {
   String get action_full_screen_exit => 'Verlaat volskerm';
 
   @override
+  String get action_keep_system_bars => 'Conserver les barres système';
+
+  @override
   String get action_go_to_playlist => 'Gaan na Speellys';
 
   @override
@@ -921,6 +924,9 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get label_media_gallery => 'Mediagalery';
+
+  @override
+  String get label_memorial => 'Gedenkmaal';
 
   @override
   String get label_more => 'Meer';
@@ -3329,6 +3335,30 @@ class AppLocalizationsAf extends AppLocalizations {
       'As daar net een dokument is, maak dit oop sonder om die spyskaart te wys.';
 
   @override
+  String get settings_display_preferences_upper => 'VERTONING';
+
+  @override
+  String get settings_show_preaching_tab => 'Wys die Prediking-oortjie';
+
+  @override
+  String get settings_show_preaching_tab_subtitle =>
+      'Wys of versteek die Prediking-oortjie in die navigasiebalk.';
+
+  @override
+  String get settings_first_dialog_docked => 'Eerste venster onder vasgemaak';
+
+  @override
+  String get settings_first_dialog_docked_subtitle =>
+      'In portretmodus word die eerste venster (verse, notas…) onderaan die skerm vasgemaak en vou dit na bo uit. Andersins bly dit \'n swewende venster. Maak dit weer oop om dit toe te pas.';
+
+  @override
+  String get settings_new_design => 'Nuwe ontwerp (beta)';
+
+  @override
+  String get settings_new_design_subtitle =>
+      'Probeer die nuwe voorkoms van die toepassing. Dit sal in Januarie by verstek geaktiveer word.';
+
+  @override
   String get settings_appearance_frequently_used =>
       'Gereeld gebruikte publikasies';
 
@@ -5369,4 +5399,142 @@ class AppLocalizationsAf extends AppLocalizations {
   String publication_fileformat(Object format) {
     return 'Formaat/formate: $format';
   }
+
+  @override
+  String get widget_publication => 'Publikasie';
+
+  @override
+  String get widget_publication_desc => 'Wys \'n publikasie op jou tuisskerm';
+
+  @override
+  String get widget_daily_text => 'Dagteks';
+
+  @override
+  String get widget_daily_text_desc => 'Die dagteks met die Bybelvers';
+
+  @override
+  String get widget_meeting => 'Vergaderings';
+
+  @override
+  String get widget_meeting_desc => 'Volgende vergadering en aftelling';
+
+  @override
+  String get widget_meeting_next => 'Volgende vergadering';
+
+  @override
+  String get widget_meeting_midweek => 'Weeksvergadering';
+
+  @override
+  String get widget_meeting_weekend => 'Naweekvergadering';
+
+  @override
+  String widget_meeting_countdown(Object days) {
+    return 'Oor $days dag(e)';
+  }
+
+  @override
+  String get widget_meeting_today => 'Vandag';
+
+  @override
+  String get widget_visits_desc =>
+      'Les personnes à revoir et leur dernière visite';
+
+  @override
+  String get widget_studies_desc => 'Vos cours bibliques en cours';
+
+  @override
+  String get widget_reading_desc => 'Jou vordering met Bybellees';
+
+  @override
+  String get widget_ministry => 'Bediening';
+
+  @override
+  String get widget_ministry_desc => 'Jou bedieningstatistiek';
+
+  @override
+  String get widget_ministry_hours => 'ure';
+
+  @override
+  String get widget_ministry_studies => 'studies';
+
+  @override
+  String get widget_ministry_add_time => '+ Voeg tyd by';
+
+  @override
+  String get widget_memorial => 'Gedenkmaal';
+
+  @override
+  String get widget_memorial_desc => 'Aftelling tot die Gedenkmaal';
+
+  @override
+  String widget_memorial_countdown(Object days) {
+    return 'Oor $days dag(e)';
+  }
+
+  @override
+  String get widget_memorial_today => 'Dit is vandag!';
+
+  @override
+  String get widget_yeartext => 'Jaarteks';
+
+  @override
+  String get widget_yeartext_desc => 'Die jaarteks vir die huidige jaar';
+
+  @override
+  String get widget_quick_open => 'Vinnige toegang';
+
+  @override
+  String get widget_quick_open_desc => 'Vinnige toegang tot die hooffunksies';
+
+  @override
+  String get widget_quick_bible => 'Bybel';
+
+  @override
+  String get widget_quick_meetings => 'Vergaderings';
+
+  @override
+  String get widget_quick_media => 'Media';
+
+  @override
+  String get widget_quick_search => 'Soek';
+
+  @override
+  String get widget_add_to_home => 'Voeg by tuisskerm';
+
+  @override
+  String get widget_loading => 'Laai tans...';
+
+  @override
+  String get widget_page_title => 'Legstukke';
+
+  @override
+  String get widget_settings_subtitle =>
+      'Dagteks, vergaderings, vers, Gedenkmaal…';
+
+  @override
+  String get widget_help_manual =>
+      'Jy kan ook lank op jou tuisskerm druk en dan op \"Legstukke\" tik.';
+
+  @override
+  String get widget_unsupported =>
+      'Legstukke is slegs op mobiele toestelle beskikbaar.';
+
+  @override
+  String get widget_pin_failed => 'Kon nie die legstuk byvoeg nie.';
+
+  @override
+  String get widget_memorial_unknown => 'Datum nog nie aangekondig nie';
+
+  @override
+  String get widget_meeting_none => 'Geen vergadering geskeduleer nie';
+
+  @override
+  String get widget_meeting_none_hint =>
+      'Voeg jou gemeente by in die Vergaderings-oortjie';
+
+  @override
+  String get widget_reading_none => 'Laai die vergaderingwerkboek af';
+
+  @override
+  String get widget_yeartext_none => 'Jaarteks nie beskikbaar nie';
 }

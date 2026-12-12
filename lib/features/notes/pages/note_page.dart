@@ -7,6 +7,7 @@ import 'dart:convert';
 
 import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:provider/provider.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:webview_plus/webview_plus.dart';
@@ -453,6 +454,7 @@ class _NotePageState extends State<NotePage> {
     return AppPage(
       isNotePage: true,
       backgroundColor: _note.getColor(context),
+      appBarBackgroundColor: _note.getColor(context),   // la zone de la barre d'état prend aussi la couleur de la note
       appBar: AppBar(
         backgroundColor: _note.getColor(context),
         titleSpacing: 0.0,
@@ -471,7 +473,7 @@ class _NotePageState extends State<NotePage> {
         ),
         actions: [
           PopupMenuButton(
-            icon: Icon(JwIcons.three_dots_horizontal, color: isDark ? AppColors.white : AppColors.grey5B5B5B),
+            icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, isDark ? AppColors.white : AppColors.grey5B5B5B)),
             itemBuilder: (context) => [
               // 1. Option Supprimer
               AppPopupMenuItem(
@@ -594,6 +596,15 @@ NoteController().hide();
           ),
 
           // 2. ZONE FIXE EN BAS (PUBLICATION LIÉE) : décalée du clavier par un simple Padding (le contenu ne se reconstruit pas à chaque frame)
+          // Bande à la couleur de la note sous la publication, derrière les boutons de navigation système
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: AppDimensions.getBottomPadding(),
+            child: ColoredBox(color: _note.getColor(context)),
+          ),
+
           Positioned(
             left: 0,
             right: 0,
@@ -603,8 +614,11 @@ NoteController().hide();
               animation: GlobalKeyService.everaryAppKey.currentState!.globalFixedKeyboardHeight,
               builder: (context, child) {
                 _scheduleInsets();   // le clavier a changé : la WebView est prévenue (debounce)
+                // Clavier fermé : on remonte la publication au-dessus des boutons de navigation système.
+                // Clavier ouvert : sa hauteur inclut déjà cette barre, donc pas de cumul.
+                final double keyboard = GlobalKeyService.everaryAppKey.currentState!.globalFixedKeyboardHeight.value;
                 return Padding(
-                  padding: EdgeInsets.only(bottom: GlobalKeyService.everaryAppKey.currentState!.globalFixedKeyboardHeight.value),
+                  padding: EdgeInsets.only(bottom: keyboard > 0 ? keyboard : AppDimensions.getBottomPadding()),
                   child: child,
                 );
               },

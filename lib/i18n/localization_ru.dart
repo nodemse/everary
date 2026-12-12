@@ -332,6 +332,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get action_full_screen_exit => 'Выйти из полноэкранного режима';
 
   @override
+  String get action_keep_system_bars => 'Conserver les barres système';
+
+  @override
   String get action_go_to_playlist => 'Перейти в плейлист';
 
   @override
@@ -917,6 +920,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get label_media_gallery => 'Медиагалерея';
+
+  @override
+  String get label_memorial => 'Вечеря воспоминания';
 
   @override
   String get label_more => 'Еще';
@@ -3325,6 +3331,31 @@ class AppLocalizationsRu extends AppLocalizations {
       'Если имеется только один документ, открыть его без отображения меню.';
 
   @override
+  String get settings_display_preferences_upper => 'ОТОБРАЖЕНИЕ';
+
+  @override
+  String get settings_show_preaching_tab =>
+      'Показывать вкладку «Проповедническое служение»';
+
+  @override
+  String get settings_show_preaching_tab_subtitle =>
+      'Показать или скрыть вкладку «Проповедническое служение» на панели навигации.';
+
+  @override
+  String get settings_first_dialog_docked => 'Первое окно закреплено внизу';
+
+  @override
+  String get settings_first_dialog_docked_subtitle =>
+      'В портретной ориентации первое окно (стихи, заметки…) закрепляется внизу экрана и раскрывается вверх. В остальных случаях оно остаётся плавающим окном. Откройте его заново, чтобы применить изменение.';
+
+  @override
+  String get settings_new_design => 'Новый дизайн (бета)';
+
+  @override
+  String get settings_new_design_subtitle =>
+      'Попробуйте новый вид приложения. По умолчанию он будет включён в январе.';
+
+  @override
   String get settings_appearance_frequently_used =>
       'Часто используемые публикации';
 
@@ -5368,4 +5399,142 @@ class AppLocalizationsRu extends AppLocalizations {
   String publication_fileformat(Object format) {
     return 'Формат(ы): $format';
   }
+
+  @override
+  String get widget_publication => 'Издание';
+
+  @override
+  String get widget_publication_desc => 'Показывает издание на главном экране';
+
+  @override
+  String get widget_daily_text => 'Текст дня';
+
+  @override
+  String get widget_daily_text_desc => 'Текст дня со стихом из Библии';
+
+  @override
+  String get widget_meeting => 'Встречи';
+
+  @override
+  String get widget_meeting_desc => 'Следующая встреча и обратный отсчёт';
+
+  @override
+  String get widget_meeting_next => 'Следующая встреча';
+
+  @override
+  String get widget_meeting_midweek => 'Встреча в будний день';
+
+  @override
+  String get widget_meeting_weekend => 'Встреча в выходной день';
+
+  @override
+  String widget_meeting_countdown(Object days) {
+    return 'Через $days дн.';
+  }
+
+  @override
+  String get widget_meeting_today => 'Сегодня';
+
+  @override
+  String get widget_visits_desc =>
+      'Les personnes à revoir et leur dernière visite';
+
+  @override
+  String get widget_studies_desc => 'Vos cours bibliques en cours';
+
+  @override
+  String get widget_reading_desc => 'Ваш прогресс в чтении Библии';
+
+  @override
+  String get widget_ministry => 'Служение';
+
+  @override
+  String get widget_ministry_desc => 'Ваша статистика служения';
+
+  @override
+  String get widget_ministry_hours => 'часы';
+
+  @override
+  String get widget_ministry_studies => 'изучения';
+
+  @override
+  String get widget_ministry_add_time => '+ Добавить время';
+
+  @override
+  String get widget_memorial => 'Вечеря воспоминания';
+
+  @override
+  String get widget_memorial_desc => 'Обратный отсчёт до Вечери воспоминания';
+
+  @override
+  String widget_memorial_countdown(Object days) {
+    return 'Через $days дн.';
+  }
+
+  @override
+  String get widget_memorial_today => 'Это сегодня!';
+
+  @override
+  String get widget_yeartext => 'Годовой текст';
+
+  @override
+  String get widget_yeartext_desc => 'Годовой текст текущего года';
+
+  @override
+  String get widget_quick_open => 'Быстрый доступ';
+
+  @override
+  String get widget_quick_open_desc => 'Быстрый доступ к основным функциям';
+
+  @override
+  String get widget_quick_bible => 'Библия';
+
+  @override
+  String get widget_quick_meetings => 'Встречи';
+
+  @override
+  String get widget_quick_media => 'Медиа';
+
+  @override
+  String get widget_quick_search => 'Поиск';
+
+  @override
+  String get widget_add_to_home => 'Добавить на главный экран';
+
+  @override
+  String get widget_loading => 'Загрузка...';
+
+  @override
+  String get widget_page_title => 'Виджеты';
+
+  @override
+  String get widget_settings_subtitle =>
+      'Текст дня, встречи, стих, Вечеря воспоминания…';
+
+  @override
+  String get widget_help_manual =>
+      'Также можно удерживать палец на главном экране и нажать «Виджеты».';
+
+  @override
+  String get widget_unsupported =>
+      'Виджеты доступны только на мобильных устройствах.';
+
+  @override
+  String get widget_pin_failed => 'Не удалось добавить виджет.';
+
+  @override
+  String get widget_memorial_unknown => 'Дата ещё не объявлена';
+
+  @override
+  String get widget_meeting_none => 'Встреч не запланировано';
+
+  @override
+  String get widget_meeting_none_hint =>
+      'Добавьте своё собрание на вкладке «Встречи»';
+
+  @override
+  String get widget_reading_none => 'Скачайте рабочую тетрадь для встречи';
+
+  @override
+  String get widget_yeartext_none => 'Годовой текст недоступен';
 }

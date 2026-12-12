@@ -329,6 +329,9 @@ class AppLocalizationsNe extends AppLocalizations {
   String get action_full_screen_exit => 'सानो गर्ने';
 
   @override
+  String get action_keep_system_bars => 'Conserver les barres système';
+
+  @override
   String get action_go_to_playlist => 'प्लेलिस्टमा जाने';
 
   @override
@@ -913,6 +916,9 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get label_media_gallery => 'मिडिया ग्यालरी';
+
+  @override
+  String get label_memorial => 'स्मरणोत्सव';
 
   @override
   String get label_more => 'थप';
@@ -3306,6 +3312,30 @@ class AppLocalizationsNe extends AppLocalizations {
       'यदि केवल एक कागजात छ भने, मेनु नदेखाई यसलाई खोल्नुहोस्।';
 
   @override
+  String get settings_display_preferences_upper => 'प्रदर्शन';
+
+  @override
+  String get settings_show_preaching_tab => 'प्रचार ट्याब देखाउनुहोस्';
+
+  @override
+  String get settings_show_preaching_tab_subtitle =>
+      'नेभिगेसन बारमा प्रचार ट्याब देखाउनुहोस् वा लुकाउनुहोस्।';
+
+  @override
+  String get settings_first_dialog_docked => 'पहिलो झ्याल तल स्थिर गरिएको';
+
+  @override
+  String get settings_first_dialog_docked_subtitle =>
+      'पोर्ट्रेटमा पहिलो झ्याल (पदहरू, नोटहरू…) स्क्रिनको तल जोडिन्छ र माथितिर खुल्छ। नत्र यो तैरिने झ्यालको रूपमा रहन्छ। लागू गर्न फेरि खोल्नुहोस्।';
+
+  @override
+  String get settings_new_design => 'नयाँ डिजाइन (बिटा)';
+
+  @override
+  String get settings_new_design_subtitle =>
+      'एपको नयाँ रूप प्रयास गर्नुहोस्। यो जनवरीमा डिफल्ट रूपमा सक्रिय हुनेछ।';
+
+  @override
   String get settings_appearance_frequently_used =>
       'बारम्बार प्रयोग गरिने प्रकाशनहरू';
 
@@ -5342,4 +5372,141 @@ class AppLocalizationsNe extends AppLocalizations {
   String publication_fileformat(Object format) {
     return 'ढाँचा(हरू): $format';
   }
+
+  @override
+  String get widget_publication => 'प्रकाशन';
+
+  @override
+  String get widget_publication_desc =>
+      'तपाईंको होम स्क्रिनमा एउटा प्रकाशन देखाउँछ';
+
+  @override
+  String get widget_daily_text => 'दिनको पद';
+
+  @override
+  String get widget_daily_text_desc => 'बाइबलको पदसहित दिनको पद';
+
+  @override
+  String get widget_meeting => 'सभाहरू';
+
+  @override
+  String get widget_meeting_desc => 'अर्को सभा र काउन्टडाउन';
+
+  @override
+  String get widget_meeting_next => 'अर्को सभा';
+
+  @override
+  String get widget_meeting_midweek => 'हप्ताको बीचको सभा';
+
+  @override
+  String get widget_meeting_weekend => 'हप्ताको अन्त्यको सभा';
+
+  @override
+  String widget_meeting_countdown(Object days) {
+    return '$days दिनमा';
+  }
+
+  @override
+  String get widget_meeting_today => 'आज';
+
+  @override
+  String get widget_visits_desc =>
+      'Les personnes à revoir et leur dernière visite';
+
+  @override
+  String get widget_studies_desc => 'Vos cours bibliques en cours';
+
+  @override
+  String get widget_reading_desc => 'बाइबल पढाइमा तपाईंको प्रगति';
+
+  @override
+  String get widget_ministry => 'सेवकाइ';
+
+  @override
+  String get widget_ministry_desc => 'तपाईंको सेवकाइको तथ्याङ्क';
+
+  @override
+  String get widget_ministry_hours => 'घण्टा';
+
+  @override
+  String get widget_ministry_studies => 'अध्ययन';
+
+  @override
+  String get widget_ministry_add_time => '+ समय थप्नुहोस्';
+
+  @override
+  String get widget_memorial => 'स्मरणोत्सव';
+
+  @override
+  String get widget_memorial_desc => 'स्मरणोत्सवसम्मको काउन्टडाउन';
+
+  @override
+  String widget_memorial_countdown(Object days) {
+    return '$days दिनमा';
+  }
+
+  @override
+  String get widget_memorial_today => 'आज नै हो!';
+
+  @override
+  String get widget_yeartext => 'वर्षको पद';
+
+  @override
+  String get widget_yeartext_desc => 'यस वर्षको पद';
+
+  @override
+  String get widget_quick_open => 'द्रुत पहुँच';
+
+  @override
+  String get widget_quick_open_desc => 'मुख्य सुविधाहरूमा द्रुत पहुँच';
+
+  @override
+  String get widget_quick_bible => 'बाइबल';
+
+  @override
+  String get widget_quick_meetings => 'सभाहरू';
+
+  @override
+  String get widget_quick_media => 'मिडिया';
+
+  @override
+  String get widget_quick_search => 'खोज्नुहोस्';
+
+  @override
+  String get widget_add_to_home => 'होम स्क्रिनमा थप्नुहोस्';
+
+  @override
+  String get widget_loading => 'लोड हुँदैछ...';
+
+  @override
+  String get widget_page_title => 'विजेटहरू';
+
+  @override
+  String get widget_settings_subtitle => 'दिनको पद, सभाहरू, पद, स्मरणोत्सव…';
+
+  @override
+  String get widget_help_manual =>
+      'तपाईं होम स्क्रिन लामो समय थिचेर \"विजेटहरू\" मा ट्याप पनि गर्न सक्नुहुन्छ।';
+
+  @override
+  String get widget_unsupported => 'विजेटहरू मोबाइलमा मात्र उपलब्ध छन्।';
+
+  @override
+  String get widget_pin_failed => 'विजेट थप्न सकिएन।';
+
+  @override
+  String get widget_memorial_unknown => 'मिति अझै घोषणा गरिएको छैन';
+
+  @override
+  String get widget_meeting_none => 'कुनै सभा तोकिएको छैन';
+
+  @override
+  String get widget_meeting_none_hint =>
+      'सभाहरू ट्याबमा आफ्नो मण्डली थप्नुहोस्';
+
+  @override
+  String get widget_reading_none => 'सभाको कार्यपुस्तिका डाउनलोड गर्नुहोस्';
+
+  @override
+  String get widget_yeartext_none => 'वर्षको पद उपलब्ध छैन';
 }

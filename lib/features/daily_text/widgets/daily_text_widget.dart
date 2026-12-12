@@ -73,7 +73,7 @@ class DailyTextWidget extends StatelessWidget {
       width: double.infinity,
       height: height,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s2),
-      color: Theme.of(context).brightness == Brightness.dark ? AppColors.grey111111 : AppColors.white,
+      color: Theme.of(context).brightness == Brightness.dark ? AppColors.grey121212 : AppColors.white,
       child: const Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -93,7 +93,7 @@ class DailyTextWidget extends StatelessWidget {
       width: double.infinity,
       height: height,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s2),
-      color: Theme.of(context).brightness == Brightness.dark ? AppColors.grey111111 : AppColors.white,
+      color: Theme.of(context).brightness == Brightness.dark ? AppColors.grey121212 : AppColors.white,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -127,7 +127,7 @@ class DailyTextWidget extends StatelessWidget {
         width: double.infinity,
         height: height,
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s2),
-        color: isDark ? AppColors.grey111111 : AppColors.white,
+        color: isDark ? AppColors.grey121212 : AppColors.white,
         child: Stack(
           alignment: Alignment.center,
           clipBehavior: Clip.none,
@@ -223,7 +223,7 @@ class _WelcomeSection extends StatelessWidget {
       width: double.infinity,
       height: dailyTextItemHeight,
       color: Theme.of(context).brightness == Brightness.dark
-              ? AppColors.grey111111
+              ? AppColors.grey121212
               : AppColors.white,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s2),
       alignment: Alignment.center,
@@ -259,22 +259,27 @@ class _DailyTextDateHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final locale = EverarySettings().dailyTextLanguage.value.getSafeLocale();
+    // Nouveau design : date, calendrier et flèche dans la même couleur « lien ».
+    final Color? linkColor = EverarySettings().isNewDesign
+        ? (Theme.of(context).brightness == Brightness.dark ? AppColors.linkBlueDark : AppColors.linkBlueLight)
+        : null;
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const Icon(JwIcons.calendar, size: 24),
+        Icon(JwIcons.calendar, size: 24, color: linkColor),
         const SizedBox(width: AppSpacing.s8),
         Text(
           capitalize(DateFormat('EEEE d MMMM', locale.languageCode).format(DateTime.now())),
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.bold,
-            color: Theme.of(context).primaryColor,
+            // Nouveau design : date en couleur « lien », comme les titres des publications.
+            color: linkColor ?? Theme.of(context).primaryColor,
           ),
         ),
         const SizedBox(width: AppSpacing.s4),
-        const Icon(JwIcons.chevron_right, size: 24),
+        Icon(JwIcons.chevron_right, size: 24, color: linkColor),
       ],
     );
   }

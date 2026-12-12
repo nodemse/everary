@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/features/document/widgets/document_dialogs.dart';
 import 'package:everary/i18n/i18n.dart';
 
@@ -528,6 +529,8 @@ class AllSearchTab extends StatelessWidget {
   }) {
     final menuItemHeight = AppDimensions.menuItemHeight();
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    // Nouveau design : vignette grise #A7A7A7 (coins 4 px), textes plus grands, extrait sur plusieurs lignes.
+    final bool jw = EverarySettings().isNewDesign;
     final results = (isGroup ? result['results'] as List : result as List);
 
     return Column(
@@ -615,7 +618,9 @@ class AllSearchTab extends StatelessWidget {
                           start: 5,
                         ),
                         decoration: BoxDecoration(
-                          color: isDark
+                          color: jw
+                              ? const Color(0xFFA7A7A7)
+                              : isDark
                               ? AppColors.grey4F4F4F
                               : AppColors.grey8E8E8E,
                           borderRadius: BorderRadius.circular(
@@ -658,7 +663,7 @@ class AllSearchTab extends StatelessWidget {
                                     color: isDark
                                         ? AppColors.greyC0C0C0
                                         : AppColors.grey5B5B5B,
-                                    fontSize: 12,
+                                    fontSize: jw ? 14 : 12,
                                   ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
@@ -670,7 +675,7 @@ class AllSearchTab extends StatelessWidget {
                                   color: isDark
                                       ? AppColors.linkBlueDark
                                       : AppColors.linkBlueLight,
-                                  fontSize: 16.5,
+                                  fontSize: jw ? 18 : 16.5,
                                   height: 1.1,
                                 ),
                                 maxLines: 2,
@@ -685,9 +690,9 @@ class AllSearchTab extends StatelessWidget {
                                     color: isDark
                                         ? AppColors.white
                                         : AppColors.black,
-                                    fontSize: 12,
+                                    fontSize: jw ? 14 : 12,
                                   ),
-                                  inOneLine: true,
+                                  inOneLine: !jw,
                                 ),
                               ],
                             ],
@@ -728,7 +733,7 @@ class AllSearchTab extends StatelessWidget {
                                 padding: EdgeInsets.zero,
                                 icon: Icon(
                                   JwIcons.three_dots_horizontal,
-                                  color: greyColor,
+                                  color: jwIconColor(context, greyColor),
                                 ),
                                 itemBuilder: (context) {
                                   final List<PopupMenuEntry> menuItems = [];

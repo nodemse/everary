@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/app/services/config/settings_service.dart';
+
 /// Palette centralisée de l'application[cite: 2].
 ///
 /// - Les couleurs « brutes » sont classées par famille (grey, blue…) et nommées d'après leur valeur hexadécimale[cite: 2].
@@ -11,6 +13,7 @@ class AppColors {
   // ---- grey
   static const Color grey0F0F0F = Color(0xFF0F0F0F);
   static const Color grey111111 = Color(0xFF111111);
+  static const Color grey121212 = Color(0xFF121212);
   static const Color grey96121212 = Color(0x96121212);
   static const Color grey1E1E1E = Color(0xFF1E1E1E);
   static const Color greyEE1E1E1E = Color(0xEE1E1E1E);
@@ -52,7 +55,7 @@ class AppColors {
   // ---- black
   static const Color black = Color(0xFF000000);
   // ---- blue
-  static const Color blue143368 = Color(0xFF143368);
+  static const Color blue143368 = Color(0xFF0A224B);
   static const Color bluee8effb = Color(0xFFE8EFFB);
 
   static const Color blue345996 = Color(0xFF345996);
@@ -61,8 +64,9 @@ class AppColors {
   static const Color blue4a6da7 = Color(0xFF4A6DA7);
 
   // ---- blue app
-  static const Color linkBlueLight = Color(0xFF2F5FA5);
-  static const Color linkBlueDark = Color(0xFF8DA9D9);
+  /// Couleur des liens. Nouveau design : celle du site (#4A6DA7 clair / #9FB9E3 sombre).
+  static Color get linkBlueLight => EverarySettings().isNewDesign ? const Color(0xFF4A6DA7) : const Color(0xFF2F5FA5);
+  static Color get linkBlueDark => EverarySettings().isNewDesign ? const Color(0xFF9FB9E3) : const Color(0xFF8DA9D9);
 
   // ---- Selected color / Handle color
   static const Color handleColorLight = Color(0xFF4A6DA7);

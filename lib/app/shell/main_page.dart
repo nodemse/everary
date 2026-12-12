@@ -1,3 +1,5 @@
+import 'package:everary/shared/services/bars_scroll.dart';
+
 import 'dart:async';
 import 'dart:io';
 import 'dart:math';
@@ -7,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:everary/app/shell/back_interceptors.dart';
+import 'package:everary/core/webview/webview_settings_service.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
@@ -41,6 +44,7 @@ import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/dialogs/app_dialogs.dart';
 import 'package:everary/shared/widgets/long_press_bottom_navigation_bar.dart';
+import 'package:everary/features/widgets/services/home_widget_sync.dart';
 
 class MainPage extends StatefulWidget {
   final StatefulNavigationShell navigationShell;
@@ -92,7 +96,7 @@ class MainPageState extends State<MainPage> {
   // Position initiale du chronomètre flottant : à droite de la sidebar sur desktop (48px + marge)
   Offset chronoWindowOffset = const Offset(60, 100);
   final ValueNotifier<double> chronoFloatingWidth = ValueNotifier<double>(
-    200.0,  // Taille initiale plus grande pour une meilleure lisibilité
+    200.0, // Taille initiale plus grande pour une meilleure lisibilité
   );
   bool _chronoIsResizing = false;
   // Position "brute" suivant exactement la souris pendant le drag (non recadrée)
@@ -115,6 +119,9 @@ class MainPageState extends State<MainPage> {
   @override
   void initState() {
     super.initState();
+    // Widgets de l'écran d'accueil : envoi des données (texte du jour, réunions, service…)
+    HomeWidgetSync().start();
+    EverarySettings().showPreachingTab.addListener(_onNavTabsChanged);
     // On écoute les changements du player flottant pour mettre à jour le contrôleur d'affichage
     floatingMediaController.addListener(() {
       if (floatingMediaController.value != null) {
@@ -165,6 +172,7 @@ class MainPageState extends State<MainPage> {
 
   @override
   void dispose() {
+    EverarySettings().showPreachingTab.removeListener(_onNavTabsChanged);
     _resizeDebounce?.cancel();
     // 1. On libère le lecteur vidéo s'il y en a un d'actif
     floatingController?.detach();
@@ -201,16 +209,23 @@ class MainPageState extends State<MainPage> {
 
   void toggleBottomNavBarVisibility(bool isVisible) {
     controlsVisible.value = isVisible;
+    // Aligne la position des barres, sauf si la page web les pilote pendant un scroll
+    BarsScroll.instance.syncToState(isVisible);
   }
 
   Future<void> toggleNavBarVisibility(
     bool isVisible, {
     bool hideSystemUi = true,
     bool isWebview = false,
+    bool keepSystemBars = false,
   }) async {
     toggleBottomNavBarVisibility(isVisible);
     if (hideSystemUi) {
-      await _updateSystemUiMode(isVisible, isWebview);
+      await _updateSystemUiMode(
+        isVisible,
+        isWebview,
+        keepSystemBars: keepSystemBars,
+      );
     }
   }
 
@@ -223,6 +238,8 @@ class MainPageState extends State<MainPage> {
       newList[currentIndex] = isDisable;
 
       navBarIsTransparentNotifier.value = newList;
+      // Applique tout de suite le mode des barres système (edge-to-edge pour vidéo / image)
+      _updateSystemUiMode(controlsVisible.value, false);
     }
   }
 
@@ -241,6 +258,15 @@ class MainPageState extends State<MainPage> {
         }
       }
     }
+  }
+
+  /// Vrai quand la page tout en haut de l'onglet courant est un lecteur vidéo
+  /// (le widget de note ne doit pas s'afficher par-dessus).
+  bool get isVideoPageOnTop {
+    final pages = pagesByNavigator[currentNavigationBottomBarIndex.value];
+    if (pages == null || pages.isEmpty) return false;
+    final last = pages.last;
+    return last is VideoPlayerPage || last is PlaylistPlayerPage;
   }
 
   void toggleNoteWidgetVisibility(bool isVisible) {
@@ -264,6 +290,7 @@ class MainPageState extends State<MainPage> {
   void setFullscreenMode(bool isFullscreen) {
     isFullScreenMode.value = isFullscreen;
     controlsVisible.value = !isFullscreen;
+    BarsScroll.instance.syncToState(!isFullscreen);
   }
 
   /// Échap (desktop) : quitte le plein écran s'il y en a un (mode plein écran de l'app
@@ -307,16 +334,40 @@ class MainPageState extends State<MainPage> {
     }
   }
 
-  Future<void> _updateSystemUiMode(bool isVisible, bool isWebview) async {
+  Future<void> _updateSystemUiMode(
+    bool isVisible,
+    bool isWebview, {
+    bool keepSystemBars = false,
+  }) async {
+    // Mode « barres système conservées » (document / texte du jour) : seules l'app bar et la bottom nav se masquent
+    // au scroll, les barres système restent visibles (même couleur que l'app bar / la bottom nav, voir _navBarOverlayStyle).
+    if (keepSystemBars &&
+        isWebview &&
+        !EverarySettings().areSystemBarsTransparent) {
+      await SystemChrome.setEnabledSystemUIMode(
+        SystemUiMode.manual,
+        overlays: [SystemUiOverlay.top, SystemUiOverlay.bottom],
+      );
+      return;
+    }
     if (!isVisible || EverarySettings().areSystemBarsTransparent) {
       // Mode plein écran total hors WebView
       await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+    } else if (_currentTabTransparent) {
+      // Vidéo / image : la page passe sous les barres système (transparentes), sans fond d'app gris derrière.
+      await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     } else {
       await SystemChrome.setEnabledSystemUIMode(
         SystemUiMode.manual,
         overlays: [SystemUiOverlay.top, SystemUiOverlay.bottom],
       );
     }
+  }
+
+  bool get _currentTabTransparent {
+    final List<bool> list = navBarIsTransparentNotifier.value;
+    final int i = currentNavigationBottomBarIndex.value;
+    return i < list.length && list[i];
   }
 
   Future<void> handleBack<T>(
@@ -428,6 +479,7 @@ class MainPageState extends State<MainPage> {
           final List<bool> newList = List<bool>.from(currentList);
           newList[currentIndex] = false;
           navBarIsTransparentNotifier.value = newList;
+          _updateSystemUiMode(true, false); // retour aux barres système normales
         }
       });
 
@@ -546,8 +598,68 @@ class MainPageState extends State<MainPage> {
     return Navigator.of(context);
   }
 
+  /// Style de la barre de boutons Android : même couleur que la barre du bas de l'app, sur toutes les pages
+  /// (sinon elle reste claire sur les pages sans WebView et sombre sur les autres).
+  SystemUiOverlayStyle _navBarOverlayStyle(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final Color color =
+        theme.bottomNavigationBarTheme.backgroundColor ??
+        theme.scaffoldBackgroundColor;
+    final bool darkBar =
+        ThemeData.estimateBrightnessForColor(color) == Brightness.dark;
+    // Barres système conservées : la barre de statut prend aussi la couleur de l'app bar
+    final bool keepBars =
+        isMobile() && WebViewSettingsService().keepSystemBars.value;
+    final Color topColor =
+        theme.appBarTheme.backgroundColor ?? theme.scaffoldBackgroundColor;
+    final bool darkTop =
+        ThemeData.estimateBrightnessForColor(topColor) == Brightness.dark;
+    // Vidéo / image plein écran : barres système transparentes, la page occupe tout l'écran.
+    final int tab = widget.navigationShell.currentIndex;
+    final List<bool> transparentTabs = navBarIsTransparentNotifier.value;
+    if (tab < transparentTabs.length && transparentTabs[tab]) {
+      return const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
+        systemNavigationBarColor: Colors.transparent,
+        systemNavigationBarDividerColor: Colors.transparent,
+        systemNavigationBarIconBrightness: Brightness.light,
+        systemNavigationBarContrastEnforced: false,
+      );
+    }
+    return SystemUiOverlayStyle(
+      statusBarColor: keepBars ? topColor : null,
+      statusBarIconBrightness: keepBars
+          ? (darkTop ? Brightness.light : Brightness.dark)
+          : null,
+      statusBarBrightness: keepBars
+          ? (darkTop ? Brightness.dark : Brightness.light)
+          : null,
+      systemNavigationBarColor: color,
+      systemNavigationBarDividerColor: Colors.transparent,
+      systemNavigationBarIconBrightness: darkBar
+          ? Brightness.light
+          : Brightness.dark,
+      systemNavigationBarContrastEnforced: false,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    return ValueListenableBuilder<bool>(
+      valueListenable: WebViewSettingsService().keepSystemBars,
+      builder: (context, _, _) => ValueListenableBuilder<List<bool>>(
+        valueListenable: navBarIsTransparentNotifier,
+        builder: (context, _, _) => AnnotatedRegion<SystemUiOverlayStyle>(
+          value: _navBarOverlayStyle(context),
+          child: _buildShell(context),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildShell(BuildContext context) {
     return PopScope(
       canPop: false, // Bloque la fermeture automatique de l'application
       onPopInvokedWithResult: (didPop, result) async {
@@ -560,10 +672,7 @@ class MainPageState extends State<MainPage> {
         final mainPageState = GlobalKeyService.mainPageKey.currentState;
         if (mainPageState != null) {
           // On utilise mainPageState.context qui est le bon contexte stable du shell
-          await mainPageState.handleBack(
-            mainPageState.context,
-            result: result,
-          );
+          await mainPageState.handleBack(mainPageState.context, result: result);
         }
       },
       child: DropTarget(
@@ -845,11 +954,7 @@ class MainPageState extends State<MainPage> {
                                     child: Column(
                                       children: [
                                         const SizedBox(height: 4),
-                                        for (
-                                          int i = 0;
-                                          i < _navBarItems().length;
-                                          i++
-                                        )
+                                        for (final int i in _visibleBranches())
                                           _buildRailItem(
                                             context,
                                             item: _navBarItems()[i],
@@ -904,88 +1009,119 @@ class MainPageState extends State<MainPage> {
 
                 return Align(
                   alignment: Alignment.bottomCenter,
-                  child: Padding(
-                    padding: EdgeInsetsDirectional.only(start: startPadding),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        // 1. COMPOSANT NOTE WIDGET
-                        ValueListenableBuilder<bool>(
-                          valueListenable: noteWidgetVisible,
-                          builder: (context, noteVisible, child) {
-                            // Visible même quand la barre de navigation est transparente
-                            // (ex. FullScreenImagePage) ; masqué avec le reste via controlsVisible.
-                            if (!noteVisible) {
-                              return const SizedBox.shrink();
-                            }
-                            return child!;
-                          },
-                          child: const NoteWidget(),
-                        ),
+                  // Suit le scroll de la page : la barre du bas descend hors de l'écran
+                  child: BarsScrollTranslate(
+                    fromTop: false,
+                    child: Padding(
+                      padding: EdgeInsetsDirectional.only(start: startPadding),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          // 1. COMPOSANT NOTE WIDGET
+                          ValueListenableBuilder<bool>(
+                            valueListenable: noteWidgetVisible,
+                            builder: (context, noteVisible, child) {
+                              // Visible même quand la barre de navigation est transparente
+                              // (ex. FullScreenImagePage) ; masqué avec le reste via controlsVisible.
+                              // Jamais par-dessus une vidéo.
+                              if (!noteVisible || isVideoPageOnTop) {
+                                return const SizedBox.shrink();
+                              }
+                              return child!;
+                            },
+                            child: const NoteWidget(),
+                          ),
 
-                        // 2. COMPOSANT AUDIO WIDGET
-                        ValueListenableBuilder<bool>(
-                          valueListenable: audioWidgetVisible,
-                          builder: (context, audioVisible, child) {
-                            if (!audioVisible || isTransparent) {
-                              return const SizedBox.shrink();
-                            }
-                            return child!;
-                          },
-                          child: const MediaPlayerWidget(),
-                        ),
+                          // 2. COMPOSANT AUDIO WIDGET
+                          ValueListenableBuilder<bool>(
+                            valueListenable: audioWidgetVisible,
+                            builder: (context, audioVisible, child) {
+                              if (!audioVisible || isTransparent) {
+                                return const SizedBox.shrink();
+                              }
+                              return child!;
+                            },
+                            child: const MediaPlayerWidget(),
+                          ),
 
-                        // 3. BARRE DE NAVIGATION (Uniquement sur écran standard / mobile)
-                        if (!isLargeScreen) ...[
-                          Container(
-                            color: isTransparent
-                                ? Colors.transparent
-                                : Theme.of(context)
-                                          .bottomNavigationBarTheme
-                                          .backgroundColor ??
-                                      Theme.of(context).scaffoldBackgroundColor,
-                            padding: EdgeInsets.only(bottom: bottomPadding),
-                            child: LongPressBottomNavBar(
-                              currentIndex: currentIndex,
-                              type: BottomNavigationBarType.fixed,
-                              backgroundColor: isTransparent
+                          // 3. BARRE DE NAVIGATION (Uniquement sur écran standard / mobile)
+                          if (!isLargeScreen) ...[
+                            Container(
+                              color: isTransparent
                                   ? Colors.transparent
                                   : Theme.of(context)
-                                        .bottomNavigationBarTheme
-                                        .backgroundColor,
-                              selectedItemColor: Theme.of(context)
-                                  .bottomNavigationBarTheme
-                                  .selectedItemColor,
-                              unselectedItemColor: isTransparent
-                                  ? AppColors.white
-                                  : Theme.of(context)
-                                        .bottomNavigationBarTheme
-                                        .unselectedItemColor,
-                              selectedLabelStyle: const TextStyle(fontSize: 9),
-                              unselectedLabelStyle: const TextStyle(
-                                fontSize: 8.0,
+                                            .bottomNavigationBarTheme
+                                            .backgroundColor ??
+                                        Theme.of(context)
+                                            .scaffoldBackgroundColor,
+                              // Vidéo / image : la zone sous la barre (geste système) est peinte en noir,
+                              // sinon le fond gris de l'app transparaît sous les barres système.
+                              padding: EdgeInsets.only(
+                                bottom: bottomPadding,
                               ),
-                              onTap: (index) => changeNavBarIndex(index),
-                              onLongPress: (index) {
-                                // On change d'onglet via GoRouter si l'utilisateur maintient un autre onglet
-                                if (index != currentIndex) {
-                                  changeNavBarIndex(index);
-                                }
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  LongPressBottomNavBar(
+                                    // Position dans la liste des onglets visibles
+                                    currentIndex: _visibleBranches()
+                                        .indexOf(currentIndex)
+                                        .clamp(
+                                          0,
+                                          _visibleBranches().length - 1,
+                                        ),
+                                    type: BottomNavigationBarType.fixed,
+                                    backgroundColor: isTransparent
+                                        ? Colors.transparent
+                                        : Theme.of(context)
+                                              .bottomNavigationBarTheme
+                                              .backgroundColor,
+                                    selectedItemColor: Theme.of(context)
+                                        .bottomNavigationBarTheme
+                                        .selectedItemColor,
+                                    unselectedItemColor: isTransparent
+                                        ? AppColors.white
+                                        : Theme.of(context)
+                                              .bottomNavigationBarTheme
+                                              .unselectedItemColor,
+                                    selectedLabelStyle: const TextStyle(
+                                      fontSize: 9,
+                                    ),
+                                    unselectedLabelStyle: const TextStyle(
+                                      fontSize: 8.0,
+                                    ),
+                                    onTap: (index) => changeNavBarIndex(
+                                      _visibleBranches()[index],
+                                    ),
+                                    onLongPress: (position) {
+                                      // Position visible -> index de branche réel
+                                      final int index =
+                                          _visibleBranches()[position];
+                                      // On change d'onglet via GoRouter si l'utilisateur maintient un autre onglet
+                                      if (index != currentIndex) {
+                                        changeNavBarIndex(index);
+                                      }
 
-                                HapticFeedback.lightImpact();
+                                      HapticFeedback.lightImpact();
 
-                                // Affichage du dialogue d'historique avec le contexte courant
-                                HistoryDatabase().showHistoryDialog(
-                                  context,
-                                  bottomBarIndex: index,
-                                );
-                              },
-                              items: _navBarItems(),
+                                      // Affichage du dialogue d'historique avec le contexte courant
+                                      HistoryDatabase().showHistoryDialog(
+                                        context,
+                                        bottomBarIndex: index,
+                                      );
+                                    },
+                                    items: [
+                                      for (final int i in _visibleBranches())
+                                        _navBarItems()[i],
+                                    ],
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
+                          ],
                         ],
-                      ],
+                      ),
                     ),
                   ),
                 );
@@ -997,7 +1133,32 @@ class MainPageState extends State<MainPage> {
     );
   }
 
+  // --- ONGLETS VISIBLES ---
+  /// Index de la branche « Prédication » dans la navigation.
+  static const int _preachingBranchIndex = 4;
+
+  /// Index des branches affichées dans la barre (les autres sont masquées
+  /// par les préférences d'affichage, mais restent présentes dans le router).
+  List<int> _visibleBranches() {
+    final bool showPreaching = EverarySettings().showPreachingTab.value;
+    return [
+      for (int i = 0; i < 6; i++)
+        if (showPreaching || i != _preachingBranchIndex) i,
+    ];
+  }
+
+  /// Appelé quand une préférence d'affichage des onglets change.
+  void _onNavTabsChanged() {
+    if (!mounted) return;
+    // Si l'onglet masqué est affiché, on revient à l'accueil.
+    if (!_visibleBranches().contains(widget.navigationShell.currentIndex)) {
+      changeNavBarIndex(0);
+    }
+    setState(() {});
+  }
+
   // --- HELPERS POUR LES ITEMS ---
+  /// Items de TOUTES les branches (indexés par index de branche).
   List<BottomNavigationBarItem> _navBarItems() {
     return [
       BottomNavigationBarItem(
@@ -1357,9 +1518,7 @@ class MainPageState extends State<MainPage> {
     // Même logique que la vidéo flottante : sur desktop grand écran, la barre
     // latérale est visible et le chrono ne doit pas passer dessous.
     final bool isNavigationBarVisible =
-        AppDimensions.isLargeScreen() &&
-        isDesktop() &&
-        !isFullScreenMode.value;
+        AppDimensions.isLargeScreen() && isDesktop() && !isFullScreenMode.value;
     final double minX = isNavigationBarVisible ? kNavigationBarWidth : 0.0;
     final double minY = (!isNavigationBarVisible && isDesktop())
         ? kNavigationBarWidth
@@ -1427,10 +1586,7 @@ class MainPageState extends State<MainPage> {
                 // DÉPLACEMENT LIBRE (Drag & Drop)
                 _chronoDragRaw += details.delta;
                 setState(() {
-                  final double maxX = max(
-                    minX,
-                    screenSize.width - actualWidth,
-                  );
+                  final double maxX = max(minX, screenSize.width - actualWidth);
                   final double maxY = max(
                     minY,
                     screenSize.height - actualHeight - bottomReserved,

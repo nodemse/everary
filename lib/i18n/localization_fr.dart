@@ -335,6 +335,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get action_full_screen_exit => 'Quitter le mode « plein écran »';
 
   @override
+  String get action_keep_system_bars => 'Conserver les barres système';
+
+  @override
   String get action_go_to_playlist => 'Aller dans la liste de lecture';
 
   @override
@@ -925,6 +928,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get label_media_gallery => 'Galerie multimédia';
+
+  @override
+  String get label_memorial => 'Mémorial';
 
   @override
   String get label_more => 'Autres fonctions';
@@ -3359,6 +3365,30 @@ class AppLocalizationsFr extends AppLocalizations {
       'Si un seul document est présent, l\'ouvrir sans afficher le menu.';
 
   @override
+  String get settings_display_preferences_upper => 'AFFICHAGE';
+
+  @override
+  String get settings_show_preaching_tab => 'Afficher l\'onglet Prédication';
+
+  @override
+  String get settings_show_preaching_tab_subtitle =>
+      'Afficher ou masquer l\'onglet Prédication dans la barre de navigation.';
+
+  @override
+  String get settings_first_dialog_docked => 'Première fenêtre bloquée en bas';
+
+  @override
+  String get settings_first_dialog_docked_subtitle =>
+      'En portrait, la première fenêtre (versets, notes…) est ancrée en bas de l\'écran et se déploie vers le haut. Sinon, elle reste une fenêtre flottante. À rouvrir pour appliquer.';
+
+  @override
+  String get settings_new_design => 'Nouveau design (bêta)';
+
+  @override
+  String get settings_new_design_subtitle =>
+      'Essayer le nouvel affichage de l\'application. Il sera activé par défaut en janvier.';
+
+  @override
   String get settings_appearance_frequently_used =>
       'Publications souvent utilisées';
 
@@ -5416,4 +5446,144 @@ class AppLocalizationsFr extends AppLocalizations {
   String publication_fileformat(Object format) {
     return 'Format(s) : $format';
   }
+
+  @override
+  String get widget_publication => 'Publication';
+
+  @override
+  String get widget_publication_desc =>
+      'Affiche une publication sur votre écran d\'accueil';
+
+  @override
+  String get widget_daily_text => 'Texte du jour';
+
+  @override
+  String get widget_daily_text_desc =>
+      'Le texte du jour avec le verset biblique';
+
+  @override
+  String get widget_meeting => 'Réunions';
+
+  @override
+  String get widget_meeting_desc => 'Prochaine réunion et compte à rebours';
+
+  @override
+  String get widget_meeting_next => 'Prochaine réunion';
+
+  @override
+  String get widget_meeting_midweek => 'Réunion de semaine';
+
+  @override
+  String get widget_meeting_weekend => 'Réunion du week-end';
+
+  @override
+  String widget_meeting_countdown(Object days) {
+    return 'Dans $days jour(s)';
+  }
+
+  @override
+  String get widget_meeting_today => 'Aujourd\'hui';
+
+  @override
+  String get widget_visits_desc =>
+      'Les personnes à revoir et leur dernière visite';
+
+  @override
+  String get widget_studies_desc => 'Vos cours bibliques en cours';
+
+  @override
+  String get widget_reading_desc => 'Votre progression de lecture biblique';
+
+  @override
+  String get widget_ministry => 'Service';
+
+  @override
+  String get widget_ministry_desc => 'Vos statistiques de service';
+
+  @override
+  String get widget_ministry_hours => 'heures';
+
+  @override
+  String get widget_ministry_studies => 'études';
+
+  @override
+  String get widget_ministry_add_time => '+ Ajouter du temps';
+
+  @override
+  String get widget_memorial => 'Mémorial';
+
+  @override
+  String get widget_memorial_desc => 'Compte à rebours vers le Mémorial';
+
+  @override
+  String widget_memorial_countdown(Object days) {
+    return 'Dans $days jour(s)';
+  }
+
+  @override
+  String get widget_memorial_today => 'C\'est aujourd\'hui !';
+
+  @override
+  String get widget_yeartext => 'Texte de l\'année';
+
+  @override
+  String get widget_yeartext_desc => 'Le texte de l\'année en cours';
+
+  @override
+  String get widget_quick_open => 'Accès rapide';
+
+  @override
+  String get widget_quick_open_desc => 'Accès rapide aux fonctions principales';
+
+  @override
+  String get widget_quick_bible => 'Bible';
+
+  @override
+  String get widget_quick_meetings => 'Réunions';
+
+  @override
+  String get widget_quick_media => 'Médias';
+
+  @override
+  String get widget_quick_search => 'Rechercher';
+
+  @override
+  String get widget_add_to_home => 'Ajouter à l\'écran d\'accueil';
+
+  @override
+  String get widget_loading => 'Chargement...';
+
+  @override
+  String get widget_page_title => 'Widgets';
+
+  @override
+  String get widget_settings_subtitle =>
+      'Texte du jour, réunions, verset, Mémorial…';
+
+  @override
+  String get widget_help_manual =>
+      'Vous pouvez aussi maintenir le doigt sur l\'écran d\'accueil, puis appuyer sur « Widgets ».';
+
+  @override
+  String get widget_unsupported =>
+      'Les widgets ne sont disponibles que sur mobile.';
+
+  @override
+  String get widget_pin_failed => 'Impossible d\'ajouter le widget.';
+
+  @override
+  String get widget_memorial_unknown => 'Date non encore annoncée';
+
+  @override
+  String get widget_meeting_none => 'Aucune réunion planifiée';
+
+  @override
+  String get widget_meeting_none_hint =>
+      'Ajoutez votre assemblée dans l\'onglet Réunions';
+
+  @override
+  String get widget_reading_none => 'Téléchargez le cahier de la réunion';
+
+  @override
+  String get widget_yeartext_none => 'Texte de l\'année indisponible';
 }

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nodemse.github.io/everary/sitemap.xml

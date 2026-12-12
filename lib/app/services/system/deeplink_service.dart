@@ -23,6 +23,9 @@ import 'package:everary/data/databases/catalog_database.dart';
 import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/data/jwpub/jwpub_import.dart';
 import 'package:everary/data/models/publication/publication.dart';
+import 'package:everary/data/services/app_data_service.dart';
+import 'package:everary/features/predication/pages/bible_study_page.dart';
+import 'package:everary/features/predication/pages/visits_page.dart';
 import 'package:everary/data/models/userdata/playlist.dart';
 import 'package:everary/features/pdf/pdf_import.dart';
 import 'package:everary/features/publication/pages/publication_menu_page.dart';
@@ -271,6 +274,9 @@ class DeeplinkService {
         // ⚠️ On ne décode JAMAIS une URI content:// (Uri.decodeFull casse les ids de documents
         // du type "primary%3ADownload%2Ffichier" et les noms avec % ? #) : on la passe telle quelle.
         await _handleFileUri(uri);
+      } else if (uri.scheme == 'everary' && uri.host == 'widget') {
+        // Clic sur un widget de l'écran d'accueil : everary://widget/<action>
+        await _handleWidgetAction(uri.pathSegments.isEmpty ? '' : uri.pathSegments.first, params: uri.queryParameters);
       } else if (_isJwOrgHost(uri.host)) {
         await processJwOrgUrl(uri.toString());
       } else {
@@ -279,6 +285,116 @@ class DeeplinkService {
     } catch (e, s) {
       AppLogger.logger.e('Erreur handleIncomingUri: $uri', error: e, stackTrace: s);
     }
+  }
+
+  /// Démarrage à froid : le catalogue des publications s'ouvre APRÈS l'interface. Sans lui,
+  /// impossible de retrouver le texte du jour ou la réunion : on attend (max 60 s).
+  Future<bool> _waitForCatalog() async {
+    final deadline = DateTime.now().add(const Duration(seconds: 60));
+    while (!CatalogDatabase().isReady && DateTime.now().isBefore(deadline)) {
+      await Future.delayed(const Duration(milliseconds: 250));
+    }
+    return CatalogDatabase().isReady;
+  }
+
+  /// Actions des widgets de l'écran d'accueil (voir WidgetUtils.openAction côté Android).
+  /// [params] : paramètres de l'URI (ex. everary://widget/meeting?type=midweek&ts=...).
+  Future<void> _handleWidgetAction(String action, {Map<String, String> params = const {}}) async {
+    // UI pas prête (démarrage à froid depuis un widget) : mise en file, traité automatiquement
+    if (!_isUiReady) {
+      _enqueue('widget:$action:${params.hashCode}', () => _handleWidgetAction(action, params: params));
+      return;
+    }
+
+    final main = GlobalKeyService.mainPageKey.currentState;
+    if (main == null) return;
+
+    switch (action) {
+      case 'daily-text':
+        // Catalogue requis pour trouver la publication du jour
+        await _waitForCatalog();
+        await processJwOrgUrl(JwOrgUri.dailyText(
+          wtlocale: EverarySettings().dailyTextLanguage.value.symbol,
+          date: 'today',
+        ).toString());
+        break;
+      case 'meeting':
+        await _openMeetingFromWidget(
+          type: params['type'] ?? '',
+          date: DateTime.fromMillisecondsSinceEpoch(int.tryParse(params['ts'] ?? '') ?? DateTime.now().millisecondsSinceEpoch),
+        );
+        break;
+      case 'meetings':
+      case 'memorial':
+        await _waitForCatalog();
+        await processJwOrgUrl(JwOrgUri.meetings(
+          wtlocale: EverarySettings().workshipLanguage.value.symbol,
+          date: convertDateTimeToIntDate(DateTime.now()).toString(),
+        ).toString());
+        break;
+      case 'ministry':
+        // L'onglet prédication peut être masqué dans les réglages : on retombe sur l'accueil
+        main.changeNavBarIndex(EverarySettings().showPreachingTab.value ? 4 : 0, goToFirstPage: true);
+        break;
+      case 'visits':
+      case 'studies':
+        main.changeNavBarIndex(EverarySettings().showPreachingTab.value ? 4 : 0, goToFirstPage: true);
+        if (EverarySettings().showPreachingTab.value) {
+          await Future.delayed(const Duration(milliseconds: 300));
+          showPage(action == 'visits' ? const VisitsPage() : const BibleStudyPage());
+        }
+        break;
+      case 'bible':
+        main.changeNavBarIndex(1, goToFirstPage: true);
+        break;
+      case 'media':
+        main.changeNavBarIndex(2, goToFirstPage: true);
+        break;
+      case 'workship':
+        main.changeNavBarIndex(3, goToFirstPage: true);
+        break;
+      case 'search':
+        showPage(const SearchPage(query: ''));
+        break;
+      default: // 'home', 'yeartext'… : simplement l'accueil
+        main.changeNavBarIndex(0, goToFirstPage: true);
+    }
+  }
+
+  /// Ouvre directement le DOCUMENT de la réunion (cahier de la semaine ou article d'étude
+  /// de La Tour de Garde), pas seulement la page Réunions.
+  Future<void> _openMeetingFromWidget({required String type, required DateTime date}) async {
+    final main = GlobalKeyService.mainPageKey.currentState;
+    if (main == null) return;
+
+    if (!await _waitForCatalog()) return;
+
+    final pubs = await CatalogDatabase().getPublicationsForTheDay(EverarySettings().workshipLanguage.value, date: date);
+    await refreshMeetingsPubs(pubs: pubs, date: date);
+
+    // Va sur l'onglet Culte et sélectionne le jour de la réunion
+    GlobalKeyService.workShipKey.currentState?.refreshSelectedDay(date);
+    main.changeNavBarIndex(3, goToFirstPage: true);
+
+    final isMidweek = type == 'midweek';
+    final data = AppDataService();
+
+    // Les données de la réunion arrivent après le chargement du cahier / de la revue
+    final deadline = DateTime.now().add(const Duration(seconds: 20));
+    Map<String, dynamic>? meeting;
+    Publication? pub;
+    while (DateTime.now().isBefore(deadline)) {
+      meeting = isMidweek ? data.midweekMeeting.value : data.weekendMeeting.value;
+      pub = isMidweek ? data.midweekMeetingPub.value : data.weekendMeetingPub.value;
+      if (meeting != null && pub != null) break;
+      // Publication non téléchargée : on ne peut pas lire le document, la page Réunions suffit
+      if (pub != null && !pub.isDownloadedNotifier.value) return;
+      await Future.delayed(const Duration(milliseconds: 250));
+    }
+
+    final docId = meeting?['MepsDocumentId'];
+    if (meeting == null || pub == null || docId is! int) return;
+    await showPageDocument(pub, docId);
   }
 
   bool _isJwOrgHost(String host) {

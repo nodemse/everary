@@ -537,6 +537,7 @@ class _DocumentMediasViewState extends State<DocumentMediasView> {
                           ),
                           itemBuilder: (context) => [
                             getMediaShareItem(context, video),
+                            getMediaAddToHomeItem(context, video),
                             getMediaAddPlaylistItem(context, video),
                             getVideoDownloadItem(context, video),
                           ],

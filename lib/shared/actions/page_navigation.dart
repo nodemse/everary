@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/app/services/system/global_key_service.dart';
+import 'package:everary/core/api/jw_api.dart';
 import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/core/uri/jworg_uri.dart';
 import 'package:everary/core/utils/string_utils.dart';
@@ -636,6 +637,80 @@ Future<void> showCatalogPublication(
   );
 }
 
+/// Publication provisoire « Web » avec son DocumentsManager en ligne : support commun des
+/// articles jw.org et des alertes d'information affichés dans DocumentPage.
+Future<Publication> _createWebPublication(MepsLanguage language, String title) async {
+  PublicationCategory.initialize();
+  PublicationAttribute.initialize();
+  final webCategory = PublicationCategory.all.firstWhere(
+    (category) => category.type == 'Web',
+  );
+  final publication = Publication(
+    id: -1,
+    mepsLanguage: language,
+    category: webCategory,
+    attributes: const [],
+    title: title,
+    issueTagNumber: 0,
+    symbol: 'web',
+    keySymbol: 'web',
+    isSingleDocument: true,
+  );
+  final documentsManager = DocumentsManager(
+    publication: publication,
+    online: true,
+  );
+  publication.documentsManager = documentsManager;
+  await documentsManager.initializeOnline(const [], const {});
+  return publication;
+}
+
+/// Page des alertes d'information (HTML + liens adaptés) dans la langue [language].
+/// Sans [alerts], elles sont téléchargées.
+Future<WolPage> loadAlertsPage(MepsLanguage language, {List<dynamic>? alerts}) async {
+  final items = alerts ?? await JwApi.fetchAlerts(language.symbol);
+  // Endpoints de l'API biblique de jw.org : permettent d'afficher les versets sans Bible téléchargée
+  final ietf = language.primaryIetfCode ?? 'en';
+  final bibleHtmlApis = await JwOrgClient(language.symbol).loadBibleHtmlApis(Uri.parse('https://www.jw.org/$ietf/'));
+  return JwOrgClient.alertsPage(
+    bibleHtmlApis: bibleHtmlApis,
+    alerts: items,
+    title: i18n().label_breaking_news,
+    languageSymbol: language.symbol,
+    isRtl: language.isRtl,
+    emptyMessage: "Aucune alerte d'information disponible dans cette langue.",
+  );
+}
+
+/// Ouvre les alertes d'information dans le lecteur de documents (DocumentPage en mode alerte :
+/// seulement langue, historique et taille du texte). Sans [alerts], elles sont téléchargées
+/// dans la langue [language] (langue de la bibliothèque par défaut).
+Future<void> showPageAlerts({List<dynamic>? alerts, MepsLanguage? language}) async {
+  final alertsLanguage = language ?? EverarySettings().libraryLanguage.value;
+
+  try {
+    final items = alerts ?? await JwApi.fetchAlerts(alertsLanguage.symbol);
+    final title = i18n().label_breaking_news;
+
+    final publication = await _createWebPublication(alertsLanguage, title);
+    final documentsManager = publication.documentsManager!;
+    final page = await loadAlertsPage(alertsLanguage, alerts: items);
+    documentsManager.onlineSubtitles[page.path] = alertsLanguage.vernacularName ?? alertsLanguage.englishName ?? '';
+    documentsManager.cacheOnlinePageFuture(page.path, Future.value(page));
+
+    await showPageOnlineDocument(
+      publication,
+      0,
+      path: page.path,
+      title: title,
+      subtitle: documentsManager.onlineSubtitles[page.path],
+      isAlert: true,
+    );
+  } catch (e, stackTrace) {
+    AppLogger.logger.e('Ouverture des alertes impossible', error: e, stackTrace: stackTrace);
+  }
+}
+
 Future<void> showPageArticle(
   String title,
   String link, {
@@ -671,28 +746,8 @@ Future<void> showPageArticle(
 
     // La page s'ouvre TOUT DE SUITE (plus d'attente du téléchargement avant l'ouverture) :
     // publication provisoire « Web », complétée dès que l'article est reçu.
-    PublicationCategory.initialize();
-    PublicationAttribute.initialize();
-    final webCategory = PublicationCategory.all.firstWhere(
-      (category) => category.type == 'Web',
-    );
-    final publication = Publication(
-      id: -1,
-      mepsLanguage: articleLanguage,
-      category: webCategory,
-      attributes: const [],
-      title: publicationTitle ?? 'web',
-      issueTagNumber: 0,
-      symbol: 'web',
-      keySymbol: 'web',
-      isSingleDocument: true,
-    );
-    final documentsManager = DocumentsManager(
-      publication: publication,
-      online: true,
-    );
-    publication.documentsManager = documentsManager;
-    await documentsManager.initializeOnline(const [], const {});
+    final publication = await _createWebPublication(articleLanguage, publicationTitle ?? 'web');
+    final documentsManager = publication.documentsManager!;
     if (publicationTitle != null) {
       documentsManager.onlineSubtitles[path] = publicationTitle;
     }
@@ -1103,6 +1158,56 @@ Future<void> showOnlinePublicationMenu(Publication publication) async {
   await showPage(PublicationMenuPage(publication: publication, online: true));
 }
 
+/// Publication non téléchargée composée d'un seul document (ex. « S-478 ») : ouvre directement
+/// ce document dans le lecteur, sans passer par le menu de la publication.
+/// Renvoie true si le document a été ouvert ; false sinon (publication à plusieurs documents,
+/// Bible, hors ligne, introuvable…) : l'appelant affiche alors le menu comme d'habitude.
+Future<bool> tryShowOnlineSingleDocument(Publication publication) async {
+  if (publication.isBible()) return false;
+  if (!await hasInternetConnection(context: GlobalKeyService.mainPageKey.currentContext, type: 'stream')) {
+    return false;
+  }
+  final data = await ensureOnlinePublication(publication);
+
+  // WOL ne connaît pas toujours la publication (ex. « S-478 » : le finder renvoie à l'accueil).
+  // On suit alors la redirection du finder jw.org : si elle mène à un article, c'est le document.
+  if (data == null) {
+    if (publication.issueTagNumber != 0) return false;
+    final articleUrl = Uri.https('www.jw.org', '/finder', {
+      'wtlocale': publication.mepsLanguage.symbol,
+      'pub': publication.keySymbol,
+    });
+    try {
+      // Lève une exception si la redirection ne mène pas à un article (page de liste, etc.)
+      await JwOrgClient(publication.mepsLanguage.symbol).loadArticleUrl(articleUrl);
+    } catch (e) {
+      AppLogger.logger.w('Pas d\'article jw.org pour ${publication.keySymbol}', error: e);
+      return false;
+    }
+    await showPageArticle(
+      publication.getTitle(),
+      articleUrl.toString(),
+      language: publication.mepsLanguage,
+      publicationTitle: publication.getTitle(),
+    );
+    return true;
+  }
+
+  final String? documentPath = data.singleDocumentPath;
+  final int? mepsDocumentId =
+      documentPath == null ? null : WolClient.parseRef(documentPath).mepsDocumentId;
+  if (documentPath == null || mepsDocumentId == null) return false;
+
+  await showPageOnlineDocument(
+    publication,
+    mepsDocumentId,
+    path: documentPath,
+    title: data.titles[documentPath],
+    subtitle: publication.getTitle(),
+  );
+  return true;
+}
+
 /// Ouvre un document en ligne dans le lecteur habituel (DocumentPage).
 Future<void> showPageOnlineDocument(
   Publication publication,
@@ -1115,6 +1220,7 @@ Future<void> showPageOnlineDocument(
   String? title,
   String? subtitle,
   Audio? followAudio,
+  bool isAlert = false,
 }) async {
   // Vérification des données cellulaires pour la lecture en ligne
   if (!await hasInternetConnection(context: GlobalKeyService.mainPageKey.currentContext, type: "stream")) {
@@ -1167,6 +1273,7 @@ Future<void> showPageOnlineDocument(
       wordsSelected: wordsSelected ?? [],
       followAudio: followAudio,
       initialTitle: title,
+      isAlert: isAlert,
     ),
   );
 }
@@ -1530,6 +1637,31 @@ Future<void> showPageBibleChapter(
   );
 }
 
+/// Initialise le DatedTextManager de [publication] et sélectionne le jour [date] (aujourd'hui par défaut).
+Future<void> prepareDailyTextManager(Publication publication, DateTime? date) async {
+  if (publication.datedTextManager != null) {
+    // Peut être en cours de préchauffage (voir AppDataService) : on l'attend.
+    await publication.datedTextManager!.initializeDatabaseAndData();
+    int index = convertDateTimeToIntDate(date ?? DateTime.now());
+    publication.datedTextManager!.selectedDatedTextId = publication
+        .datedTextManager!
+        .datedTexts
+        .indexWhere((element) => element.firstDateOffset == index);
+  } else {
+    publication.datedTextManager = DatedTextManager(
+      publication: publication,
+      initDateTime: date ?? DateTime.now(),
+    );
+    await publication.datedTextManager!.initializeDatabaseAndData();
+  }
+}
+
+/// Texte du jour téléchargé pour ces dates et cette langue, ou null (à télécharger).
+Future<Publication?> getDownloadedDailyText(int start, int end, String keySymbol, int mepsLanguageId) async {
+  final dailyText = await PubCollectionsDatabase().getDatedTextFromAvailable(start, end, keySymbol, mepsLanguageId);
+  return dailyText != null && dailyText.isDownloadedNotifier.value ? dailyText : null;
+}
+
 Future<void> showPageDailyText(
   Publication publication, {
   DateTime? date,
@@ -1546,21 +1678,7 @@ Future<void> showPageDailyText(
           .value]
       .add(dailyTextKey);
 
-  if (publication.datedTextManager != null) {
-    // Peut être en cours de préchauffage (voir AppDataService) : on l'attend.
-    await publication.datedTextManager!.initializeDatabaseAndData();
-    int index = convertDateTimeToIntDate(date ?? DateTime.now());
-    publication.datedTextManager!.selectedDatedTextId = publication
-        .datedTextManager!
-        .datedTexts
-        .indexWhere((element) => element.firstDateOffset == index);
-  } else {
-    publication.datedTextManager = DatedTextManager(
-      publication: publication,
-      initDateTime: date ?? DateTime.now(),
-    );
-    await publication.datedTextManager!.initializeDatabaseAndData();
-  }
+  await prepareDailyTextManager(publication, date);
 
   await showPage(
     DailyTextPage(key: dailyTextKey, publication: publication, date: date),

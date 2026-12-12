@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Valeurs par défaut (français) : sélecteur de widgets Android + aperçu + avant la 1re synchronisation.
+     Une fois l'app lancée, tous les textes viennent de i18n() côté Flutter (langue de l'app). -->
+<resources>
+    <string name="app_name">Everary</string>
+
+    <!-- Noms dans le sélecteur de widgets -->
+    <string name="widget_publication_label">Publication</string>
+    <string name="widget_daily_text_label">Texte du jour</string>
+    <string name="widget_meeting_label">Réunions</string>
+    <string name="widget_visits_label">Visites</string>
+    <string name="widget_studies_label">Cours bibliques</string>
+    <string name="widget_visits_desc">Les personnes à revoir</string>
+    <string name="widget_studies_desc">Vos cours bibliques en cours</string>
+    <string name="widget_ministry_label">Service</string>
+    <string name="widget_memorial_label">Mémorial</string>
+    <string name="widget_yeartext_label">Texte de l\'année</string>
+    <string name="widget_quick_open_label">Accès rapide</string>
+
+    <!-- Descriptions -->
+    <string name="widget_publication_desc">Affiche une publication sur votre écran d\'accueil</string>
+    <string name="widget_daily_text_desc">Le texte du jour</string>
+    <string name="widget_meeting_desc">Prochaine réunion et compte à rebours</string>
+    <string name="widget_ministry_desc">Vos heures de service du mois</string>
+    <string name="widget_memorial_desc">Compte à rebours vers le Mémorial</string>
+    <string name="widget_yeartext_desc">Le texte de l\'année en cours</string>
+    <string name="widget_quick_open_desc">Accès rapide aux fonctions principales</string>
+
+    <!-- Textes d'aperçu / par défaut -->
+    <string name="w_loading">Chargement…</string>
+    <string name="w_head_meeting">Prochaine réunion</string>
+    <string name="w_head_reading">Lecture biblique</string>
+    <string name="w_head_ministry">Service</string>
+    <string name="w_head_memorial">Mémorial</string>
+    <string name="w_head_yeartext">Texte de l\'année</string>
+    <string name="w_sample_text">« Confie-toi en Jéhovah de tout ton cœur et ne t\'appuie pas sur ta propre intelligence. »</string>
+    <string name="w_sample_ref">Proverbes 3:5</string>
+    <string name="w_sample_date">Mardi 7 juillet</string>
+    <string name="w_sample_meeting">Réunion de semaine</string>
+    <string name="w_sample_datetime">Jeudi 19:30</string>
+    <string name="w_sample_countdown">Dans 3 jour(s)</string>
+    <string name="w_sample_reading">Psaumes 1–5</string>
+    <string name="w_sample_week">7–13 juillet</string>
+    <string name="w_hours">heures</string>
+    <string name="w_studies">études</string>
+    <string name="w_bible">Bible</string>
+    <string name="w_meetings">Culte</string>
+    <string name="w_media">Bibliothèque</string>
+    <string name="w_search">Rechercher</string>
+</resources>

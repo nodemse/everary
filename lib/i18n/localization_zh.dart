@@ -326,6 +326,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get action_full_screen_exit => '退出全屏';
 
   @override
+  String get action_keep_system_bars => 'Conserver les barres système';
+
+  @override
   String get action_go_to_playlist => '打开播放列表';
 
   @override
@@ -904,6 +907,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get label_media_gallery => '多媒体资料库';
+
+  @override
+  String get label_memorial => '纪念聚会';
 
   @override
   String get label_more => '更多';
@@ -3164,6 +3170,28 @@ class AppLocalizationsZh extends AppLocalizations {
       '如果只有一个文档，则直接打开而不显示菜单。';
 
   @override
+  String get settings_display_preferences_upper => '显示';
+
+  @override
+  String get settings_show_preaching_tab => '显示“传道”标签页';
+
+  @override
+  String get settings_show_preaching_tab_subtitle => '在导航栏中显示或隐藏“传道”标签页。';
+
+  @override
+  String get settings_first_dialog_docked => '第一个窗口固定在底部';
+
+  @override
+  String get settings_first_dialog_docked_subtitle =>
+      '竖屏时,第一个窗口(经文、笔记等)固定在屏幕底部并向上展开;否则保持为浮动窗口。重新打开后生效。';
+
+  @override
+  String get settings_new_design => '新设计(测试版)';
+
+  @override
+  String get settings_new_design_subtitle => '试用应用的新界面。1月起将默认启用。';
+
+  @override
   String get settings_appearance_frequently_used => '常用出版物';
 
   @override
@@ -5120,6 +5148,140 @@ class AppLocalizationsZh extends AppLocalizations {
   String publication_fileformat(Object format) {
     return '格式：$format';
   }
+
+  @override
+  String get widget_publication => '出版物';
+
+  @override
+  String get widget_publication_desc => '在主屏幕上显示一份出版物';
+
+  @override
+  String get widget_daily_text => '每日经文';
+
+  @override
+  String get widget_daily_text_desc => '每日经文及圣经经文';
+
+  @override
+  String get widget_meeting => '聚会';
+
+  @override
+  String get widget_meeting_desc => '下次聚会和倒计时';
+
+  @override
+  String get widget_meeting_next => '下次聚会';
+
+  @override
+  String get widget_meeting_midweek => '周中聚会';
+
+  @override
+  String get widget_meeting_weekend => '周末聚会';
+
+  @override
+  String widget_meeting_countdown(Object days) {
+    return '还有$days天';
+  }
+
+  @override
+  String get widget_meeting_today => '今天';
+
+  @override
+  String get widget_visits_desc =>
+      'Les personnes à revoir et leur dernière visite';
+
+  @override
+  String get widget_studies_desc => 'Vos cours bibliques en cours';
+
+  @override
+  String get widget_reading_desc => '你的读经进度';
+
+  @override
+  String get widget_ministry => '传道';
+
+  @override
+  String get widget_ministry_desc => '你的传道统计';
+
+  @override
+  String get widget_ministry_hours => '小时';
+
+  @override
+  String get widget_ministry_studies => '研读';
+
+  @override
+  String get widget_ministry_add_time => '+ 添加时间';
+
+  @override
+  String get widget_memorial => '纪念聚会';
+
+  @override
+  String get widget_memorial_desc => '纪念聚会倒计时';
+
+  @override
+  String widget_memorial_countdown(Object days) {
+    return '还有$days天';
+  }
+
+  @override
+  String get widget_memorial_today => '就是今天!';
+
+  @override
+  String get widget_yeartext => '年度经文';
+
+  @override
+  String get widget_yeartext_desc => '今年的年度经文';
+
+  @override
+  String get widget_quick_open => '快速访问';
+
+  @override
+  String get widget_quick_open_desc => '快速访问主要功能';
+
+  @override
+  String get widget_quick_bible => '圣经';
+
+  @override
+  String get widget_quick_meetings => '聚会';
+
+  @override
+  String get widget_quick_media => '媒体';
+
+  @override
+  String get widget_quick_search => '搜索';
+
+  @override
+  String get widget_add_to_home => '添加到主屏幕';
+
+  @override
+  String get widget_loading => '加载中...';
+
+  @override
+  String get widget_page_title => '小组件';
+
+  @override
+  String get widget_settings_subtitle => '每日经文、聚会、经文、纪念聚会…';
+
+  @override
+  String get widget_help_manual => '你也可以长按主屏幕,然后点击“小组件”。';
+
+  @override
+  String get widget_unsupported => '小组件仅在移动设备上可用。';
+
+  @override
+  String get widget_pin_failed => '无法添加小组件。';
+
+  @override
+  String get widget_memorial_unknown => '日期尚未公布';
+
+  @override
+  String get widget_meeting_none => '没有安排聚会';
+
+  @override
+  String get widget_meeting_none_hint => '请在“聚会”标签页中添加你的会众';
+
+  @override
+  String get widget_reading_none => '下载聚会手册';
+
+  @override
+  String get widget_yeartext_none => '年度经文不可用';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -6021,6 +6183,9 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get label_media_gallery => '多媒體資料庫';
+
+  @override
+  String get label_memorial => '紀念聚會';
 
   @override
   String get label_more => '更多';
@@ -8282,6 +8447,28 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
       '如果只有一個文件，則直接開啟而不顯示菜單。';
 
   @override
+  String get settings_display_preferences_upper => '顯示';
+
+  @override
+  String get settings_show_preaching_tab => '顯示「傳道」分頁';
+
+  @override
+  String get settings_show_preaching_tab_subtitle => '在導覽列中顯示或隱藏「傳道」分頁。';
+
+  @override
+  String get settings_first_dialog_docked => '第一個視窗固定在底部';
+
+  @override
+  String get settings_first_dialog_docked_subtitle =>
+      '直向時,第一個視窗(經文、筆記等)會固定在螢幕底部並向上展開;否則維持為浮動視窗。重新開啟後生效。';
+
+  @override
+  String get settings_new_design => '新設計(測試版)';
+
+  @override
+  String get settings_new_design_subtitle => '試用應用程式的新介面。1月起將預設啟用。';
+
+  @override
   String get settings_appearance_frequently_used => '常用刊物';
 
   @override
@@ -10238,6 +10425,133 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String publication_fileformat(Object format) {
     return '格式：$format';
   }
+
+  @override
+  String get widget_publication => '出版品';
+
+  @override
+  String get widget_publication_desc => '在主畫面上顯示一份出版品';
+
+  @override
+  String get widget_daily_text => '每日經文';
+
+  @override
+  String get widget_daily_text_desc => '每日經文及聖經經文';
+
+  @override
+  String get widget_meeting => '聚會';
+
+  @override
+  String get widget_meeting_desc => '下次聚會與倒數計時';
+
+  @override
+  String get widget_meeting_next => '下次聚會';
+
+  @override
+  String get widget_meeting_midweek => '週中聚會';
+
+  @override
+  String get widget_meeting_weekend => '週末聚會';
+
+  @override
+  String widget_meeting_countdown(Object days) {
+    return '還有$days天';
+  }
+
+  @override
+  String get widget_meeting_today => '今天';
+
+  @override
+  String get widget_reading_desc => '你的讀經進度';
+
+  @override
+  String get widget_ministry => '傳道';
+
+  @override
+  String get widget_ministry_desc => '你的傳道統計';
+
+  @override
+  String get widget_ministry_hours => '小時';
+
+  @override
+  String get widget_ministry_studies => '研讀';
+
+  @override
+  String get widget_ministry_add_time => '+ 新增時間';
+
+  @override
+  String get widget_memorial => '紀念聚會';
+
+  @override
+  String get widget_memorial_desc => '紀念聚會倒數計時';
+
+  @override
+  String widget_memorial_countdown(Object days) {
+    return '還有$days天';
+  }
+
+  @override
+  String get widget_memorial_today => '就是今天!';
+
+  @override
+  String get widget_yeartext => '年度經文';
+
+  @override
+  String get widget_yeartext_desc => '今年的年度經文';
+
+  @override
+  String get widget_quick_open => '快速存取';
+
+  @override
+  String get widget_quick_open_desc => '快速存取主要功能';
+
+  @override
+  String get widget_quick_bible => '聖經';
+
+  @override
+  String get widget_quick_meetings => '聚會';
+
+  @override
+  String get widget_quick_media => '媒體';
+
+  @override
+  String get widget_quick_search => '搜尋';
+
+  @override
+  String get widget_add_to_home => '新增到主畫面';
+
+  @override
+  String get widget_loading => '載入中...';
+
+  @override
+  String get widget_page_title => '小工具';
+
+  @override
+  String get widget_settings_subtitle => '每日經文、聚會、經文、紀念聚會…';
+
+  @override
+  String get widget_help_manual => '你也可以長按主畫面,然後點選「小工具」。';
+
+  @override
+  String get widget_unsupported => '小工具僅限行動裝置使用。';
+
+  @override
+  String get widget_pin_failed => '無法新增小工具。';
+
+  @override
+  String get widget_memorial_unknown => '日期尚未公佈';
+
+  @override
+  String get widget_meeting_none => '沒有安排聚會';
+
+  @override
+  String get widget_meeting_none_hint => '請在「聚會」分頁中新增你的會眾';
+
+  @override
+  String get widget_reading_none => '下載聚會手冊';
+
+  @override
+  String get widget_yeartext_none => '年度經文無法使用';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -11139,6 +11453,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get label_media_gallery => '多媒體資料庫';
+
+  @override
+  String get label_memorial => '紀念聚會';
 
   @override
   String get label_more => '更多';
@@ -13400,6 +13717,28 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
       '如果只有一個文件，則直接開啟而不顯示菜單。';
 
   @override
+  String get settings_display_preferences_upper => '顯示';
+
+  @override
+  String get settings_show_preaching_tab => '顯示「傳道」分頁';
+
+  @override
+  String get settings_show_preaching_tab_subtitle => '在導覽列中顯示或隱藏「傳道」分頁。';
+
+  @override
+  String get settings_first_dialog_docked => '第一個視窗固定在底部';
+
+  @override
+  String get settings_first_dialog_docked_subtitle =>
+      '直向時,第一個視窗(經文、筆記等)會固定在螢幕底部並向上展開;否則維持為浮動視窗。重新開啟後生效。';
+
+  @override
+  String get settings_new_design => '新設計(測試版)';
+
+  @override
+  String get settings_new_design_subtitle => '試用應用程式的新介面。1月起將預設啟用。';
+
+  @override
   String get settings_appearance_frequently_used => '常用出版物';
 
   @override
@@ -15356,4 +15695,131 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String publication_fileformat(Object format) {
     return '格式：$format';
   }
+
+  @override
+  String get widget_publication => '出版品';
+
+  @override
+  String get widget_publication_desc => '在主畫面上顯示一份出版品';
+
+  @override
+  String get widget_daily_text => '每日經文';
+
+  @override
+  String get widget_daily_text_desc => '每日經文及聖經經文';
+
+  @override
+  String get widget_meeting => '聚會';
+
+  @override
+  String get widget_meeting_desc => '下次聚會與倒數計時';
+
+  @override
+  String get widget_meeting_next => '下次聚會';
+
+  @override
+  String get widget_meeting_midweek => '週中聚會';
+
+  @override
+  String get widget_meeting_weekend => '週末聚會';
+
+  @override
+  String widget_meeting_countdown(Object days) {
+    return '還有$days天';
+  }
+
+  @override
+  String get widget_meeting_today => '今天';
+
+  @override
+  String get widget_reading_desc => '你的讀經進度';
+
+  @override
+  String get widget_ministry => '傳道';
+
+  @override
+  String get widget_ministry_desc => '你的傳道統計';
+
+  @override
+  String get widget_ministry_hours => '小時';
+
+  @override
+  String get widget_ministry_studies => '研讀';
+
+  @override
+  String get widget_ministry_add_time => '+ 新增時間';
+
+  @override
+  String get widget_memorial => '紀念聚會';
+
+  @override
+  String get widget_memorial_desc => '紀念聚會倒數計時';
+
+  @override
+  String widget_memorial_countdown(Object days) {
+    return '還有$days天';
+  }
+
+  @override
+  String get widget_memorial_today => '就是今天!';
+
+  @override
+  String get widget_yeartext => '年度經文';
+
+  @override
+  String get widget_yeartext_desc => '今年的年度經文';
+
+  @override
+  String get widget_quick_open => '快速存取';
+
+  @override
+  String get widget_quick_open_desc => '快速存取主要功能';
+
+  @override
+  String get widget_quick_bible => '聖經';
+
+  @override
+  String get widget_quick_meetings => '聚會';
+
+  @override
+  String get widget_quick_media => '媒體';
+
+  @override
+  String get widget_quick_search => '搜尋';
+
+  @override
+  String get widget_add_to_home => '新增到主畫面';
+
+  @override
+  String get widget_loading => '載入中...';
+
+  @override
+  String get widget_page_title => '小工具';
+
+  @override
+  String get widget_settings_subtitle => '每日經文、聚會、經文、紀念聚會…';
+
+  @override
+  String get widget_help_manual => '你也可以長按主畫面,然後點選「小工具」。';
+
+  @override
+  String get widget_unsupported => '小工具僅限行動裝置使用。';
+
+  @override
+  String get widget_pin_failed => '無法新增小工具。';
+
+  @override
+  String get widget_memorial_unknown => '日期尚未公佈';
+
+  @override
+  String get widget_meeting_none => '沒有安排聚會';
+
+  @override
+  String get widget_meeting_none_hint => '請在「聚會」分頁中新增你的會眾';
+
+  @override
+  String get widget_reading_none => '下載聚會手冊';
+
+  @override
+  String get widget_yeartext_none => '年度經文無法使用';
 }

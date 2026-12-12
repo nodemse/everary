@@ -98,7 +98,7 @@ class ResponsiveAppBarActions extends StatelessWidget {
               popUpAnimationStyle: AnimationStyle(
                   curve: Curves.easeInExpo,
                   duration: const Duration(milliseconds: 200)),
-              icon: Icon(JwIcons.three_dots_horizontal, color: iconsColor),
+              icon: Icon(JwIcons.three_dots_horizontal, color: iconsColor ?? Theme.of(context).primaryColor),
               onOpened: () => GlobalKeyService.mainPageKey.currentState
                   ?.togglePopMenuOpen(true),
               onCanceled: () => GlobalKeyService.mainPageKey.currentState

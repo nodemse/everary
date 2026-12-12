@@ -9,8 +9,8 @@ import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
-import 'package:everary/core/ui/fluent_theme.dart';
 import 'package:everary/core/ui/icons.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/core/utils/platform_utils.dart';
 import 'package:everary/features/settings/pages/settings_page.dart';
 import 'package:everary/i18n/i18n.dart';
@@ -18,13 +18,6 @@ import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/dialogs/translate_dialog.dart';
 import 'package:everary/shared/widgets/app_safe_area.dart';
 
-// --- Style "Windows 11" des dialogues sur desktop ---
-const double _kDesktopDialogRadius = 8;
-const double _kDesktopDialogPadding = 24;
-const double _kDesktopButtonHeight = 32;
-const double _kDesktopButtonGap = 8;
-const Color _kDesktopBorderDark = Color(0xFF3A3A3A);
-const Color _kDesktopBorderLight = Color(0xFFD0D0D0);
 
 class AppDialogButton {
   final String label;
@@ -78,18 +71,9 @@ Future<T?> showAppDialog<T>({
             child: Dialog(
               insetPadding: EdgeInsets.only(bottom: keyboardBottom + 20, left: AppSpacing.s20, right: AppSpacing.s20, top: AppSpacing.s20),
               constraints: BoxConstraints(maxWidth: maxWidth ?? kMaxDialogWidth),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(
-                  isDesktop() ? _kDesktopDialogRadius : kRoundedBorderRadius,
-                ),
-                side: isDesktop()
-                    ? BorderSide(
-                        color: Theme.of(context).brightness == Brightness.dark
-                            ? _kDesktopBorderDark
-                            : _kDesktopBorderLight,
-                      )
-                    : BorderSide.none,
-              ),
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(JwDesignRadius.dialog)),
               child: AppDialogKeyboard(
                 barrierDismissible: barrierDismissible,
                 leftButtons: leftButtons,
@@ -106,6 +90,7 @@ Future<T?> showAppDialog<T>({
                 buttons: buttons,
                 buttonAxisAlignment: buttonAxisAlignment,
                 buttonDirection: buttonDirection,
+                canClose: barrierDismissible,
               ),
               ),
             ),
@@ -306,6 +291,9 @@ class AppDialogContent extends StatelessWidget {
   final MainAxisAlignment buttonAxisAlignment;
   final Axis buttonDirection;
 
+  /// Nouveau design : affiche la croix de fermeture (dialogue fermable).
+  final bool canClose;
+
   const AppDialogContent({
     super.key,
     this.title,
@@ -318,44 +306,165 @@ class AppDialogContent extends StatelessWidget {
     required this.buttons,
     required this.buttonAxisAlignment,
     required this.buttonDirection,
+    this.canClose = true,
   });
 
-  Widget _buildButton(BuildContext context, AppDialogButton btn) {
-    Widget buildBtn(bool isEnabled) {
-      return TextButton(
-        onPressed: isEnabled
-            ? () {
-                if (btn.closeDialog) {
-                  Navigator.of(context).pop(btn.result);
-                }
-                btn.onPressed?.call(context);
-              }
-            : null,
-        child: Text(
-          btn.label,
-          textAlign: buttonDirection == Axis.vertical ? TextAlign.end : TextAlign.center,
-          style: TextStyle(
-            height: 2.5,
-            fontFamily: 'Roboto',
-            letterSpacing: 1,
-            fontWeight: FontWeight.bold,
-            color: isEnabled ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
-          ),
-        ),
-      );
+  // ---------------------------------------------------------------------------
+  // Variante « nouveau design » : titre + croix de fermeture en haut à droite,
+  // plus de boutons Fermer / Annuler (la croix les remplace). Seuls les boutons
+  // d'action restent, en boutons arrondis.
+  // ---------------------------------------------------------------------------
+
+  /// Bouton qui ne fait que fermer (Fermer, Annuler, OK sans action).
+  bool _isDismissOnly(AppDialogButton b) =>
+      b.closeDialog && b.onPressed == null && b.enabled == null && (b.result == null || b.result == false);
+
+  Widget _buildJwButton(BuildContext context, AppDialogButton btn, bool primary, bool isDark) {
+    final JwDesignColors c = JwDesignColors.forBrightness(isDark ? Brightness.dark : Brightness.light);
+    final Color accent = jwAccentFill(context);
+    final Color onAccent = ThemeData.estimateBrightnessForColor(accent) == Brightness.dark ? Colors.white : Colors.black;
+    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(JwDesignRadius.control));
+
+    Widget build(bool enabled) {
+      void onTap() {
+        if (btn.closeDialog) Navigator.of(context).pop(btn.result);
+        btn.onPressed?.call(context);
+      }
+
+      final Widget label = Text(_desktopLabel(btn.label), maxLines: 1, overflow: TextOverflow.ellipsis);
+      return primary
+          ? FilledButton(
+              onPressed: enabled ? onTap : null,
+              style: FilledButton.styleFrom(
+                backgroundColor: accent,
+                foregroundColor: onAccent,
+                shape: shape,
+                minimumSize: const Size(0, 44),
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+              ),
+              child: label,
+            )
+          : OutlinedButton(
+              onPressed: enabled ? onTap : null,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: c.text,
+                side: BorderSide(color: c.text.withValues(alpha: 0.4)),
+                shape: shape,
+                minimumSize: const Size(0, 44),
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+              ),
+              child: label,
+            );
     }
 
-    if (btn.enabled == null) return buildBtn(true);
+    if (btn.enabled == null) return build(true);
     return ValueListenableBuilder<bool>(
       valueListenable: btn.enabled!,
-      builder: (_, isEnabled, _) => buildBtn(isEnabled),
+      builder: (_, isEnabled, _) => build(isEnabled),
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // Variante desktop (Windows 11) : titre léger, boutons pleins sur toute la
-  // largeur, côte à côte et de même taille, coins peu arrondis, bordure fine.
-  // ---------------------------------------------------------------------------
+  Widget _buildJw(BuildContext context, bool isDark) {
+    final JwDesignColors c = JwDesignColors.forBrightness(isDark ? Brightness.dark : Brightness.light);
+    final List<AppDialogButton> allLeft = leftButtons;
+    final List<AppDialogButton> allRight = buttons;
+    final AppDialogButton? primaryBtn = resolveAppDefaultButton(allLeft, allRight);
+
+    // La croix remplace les boutons qui ne font que fermer.
+    final List<AppDialogButton> left = canClose ? allLeft.where((b) => !_isDismissOnly(b)).toList() : allLeft;
+    final List<AppDialogButton> right = canClose ? allRight.where((b) => !_isDismissOnly(b)).toList() : allRight;
+    final List<AppDialogButton> all = [...left, ...right];
+
+    final bool hasTitle = title != null || titleText != null;
+    final bool hasContent = content != null || contentText != null;
+    const double pad = 32;
+    final EdgeInsets sidePad = EdgeInsets.symmetric(horizontal: useHorizontalPadding ? pad : 0);
+
+    Widget? headerTitle = title ??
+        (titleText != null
+            ? Text(titleText!, style: TextStyle(color: c.text, fontSize: 22, fontWeight: FontWeight.bold))
+            : null);
+
+    final Widget contentBody = content == null
+        ? const SizedBox.shrink()
+        : Flexible(
+            fit: FlexFit.loose,
+            child: Padding(
+              padding: sidePad,
+              child: adaptHeightToContent ? _DialogScrollable(child: content!) : content!,
+            ),
+          );
+
+    return Material(
+      color: c.surface,
+      elevation: 8,
+      shadowColor: Colors.black54,
+      surfaceTintColor: Colors.transparent,
+      borderRadius: BorderRadius.circular(JwDesignRadius.dialog),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (hasTitle || canClose)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(pad, 24, 20, 0),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Expanded(child: headerTitle ?? const SizedBox.shrink()),
+                  if (canClose)
+                    IconButton(
+                      tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                      icon: Icon(JwIcons.x, color: c.text, size: 24),
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
+                ],
+              ),
+            ),
+          if (hasTitle && hasContent) const SizedBox(height: 16),
+          if (!hasTitle && canClose && hasContent) const SizedBox(height: 0),
+          if (content != null) contentBody,
+          if (contentText != null)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: pad),
+              child: Text(contentText!, style: TextStyle(color: c.textSubdued, fontSize: 16)),
+            ),
+          if (all.isNotEmpty) ...[
+            const SizedBox(height: 24),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: pad),
+              child: buttonDirection == Axis.vertical
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (int i = 0; i < all.length; i++) ...[
+                          if (i > 0) const SizedBox(height: 8),
+                          _buildJwButton(context, all[i], identical(all[i], primaryBtn), isDark),
+                        ],
+                      ],
+                    )
+                  // Pleine largeur : sinon le Wrap se réduit à son contenu et reste collé à gauche
+                  // (le Column parent est aligné à gauche), et l'alignement à droite ne sert à rien.
+                  : SizedBox(
+                      width: double.infinity,
+                      child: Wrap(
+                        alignment: WrapAlignment.end,
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final b in all) _buildJwButton(context, b, identical(b, primaryBtn), isDark),
+                        ],
+                      ),
+                    ),
+            ),
+          ],
+          const SizedBox(height: pad),
+        ],
+      ),
+    );
+  }
 
   /// "ANNULER" -> "Annuler" : sur Windows les boutons ne sont pas en capitales.
   String _desktopLabel(String label) {
@@ -363,324 +472,14 @@ class AppDialogContent extends StatelessWidget {
     return label[0] + label.substring(1).toLowerCase();
   }
 
-  AppDialogButton? get _primaryButton => resolveAppDefaultButton(leftButtons, buttons);
-
-  Widget _buildDesktopButton(BuildContext context, AppDialogButton btn, bool isDark) {
-    final FluentColors c = FluentColors.forBrightness(isDark ? Brightness.dark : Brightness.light);
-    final Color accent = Theme.of(context).primaryColor;
-    final Color onAccent = ThemeData.estimateBrightnessForColor(accent) == Brightness.dark ? Colors.white : Colors.black;
-    final bool primary = identical(btn, _primaryButton);
-    final Color accentDisabled = isDark ? const Color(0x28FFFFFF) : const Color(0x37000000);
-
-    Widget buildBtn(bool isEnabled) {
-      return SizedBox(
-        height: _kDesktopButtonHeight,
-        child: TextButton(
-          style: ButtonStyle(
-            minimumSize: WidgetStateProperty.all(Size.zero),
-            padding: WidgetStateProperty.all(const EdgeInsets.symmetric(horizontal: 12)),
-            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            overlayColor: WidgetStateProperty.all(Colors.transparent),
-            side: WidgetStateProperty.all(primary ? BorderSide.none : BorderSide(color: c.stroke)),
-            shape: WidgetStateProperty.all<OutlinedBorder>(
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(FluentRadius.control)),
-            ),
-            backgroundColor: WidgetStateProperty.resolveWith<Color?>((s) {
-              final bool dis = s.contains(WidgetState.disabled);
-              final bool prs = s.contains(WidgetState.pressed);
-              final bool hov = s.contains(WidgetState.hovered);
-              if (primary) {
-                if (dis) return accentDisabled;
-                if (prs) return accent.withValues(alpha: 0.8);
-                if (hov) return accent.withValues(alpha: 0.9);
-                return accent;
-              }
-              if (dis) return c.controlFillDisabled;
-              if (prs) return c.controlFillPressed;
-              if (hov) return c.controlFillHover;
-              return c.controlFill;
-            }),
-            foregroundColor: WidgetStateProperty.resolveWith<Color?>((s) {
-              if (s.contains(WidgetState.disabled)) return c.textDisabled;
-              if (primary) return s.contains(WidgetState.pressed) ? onAccent.withValues(alpha: 0.7) : onAccent;
-              return s.contains(WidgetState.pressed) ? c.textSecondary : c.text;
-            }),
-          ),
-          onPressed: isEnabled
-              ? () {
-                  if (btn.closeDialog) {
-                    Navigator.of(context).pop(btn.result);
-                  }
-                  btn.onPressed?.call(context);
-                }
-              : null,
-          child: Text(
-            _desktopLabel(btn.label),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
-          ),
-        ),
-      );
-    }
-
-    if (btn.enabled == null) return buildBtn(true);
-    return ValueListenableBuilder<bool>(
-      valueListenable: btn.enabled!,
-      builder: (_, isEnabled, _) => buildBtn(isEnabled),
-    );
-  }
-
-  Widget _buildDesktopButtons(BuildContext context, bool isDark) {
-    final List<AppDialogButton> all = [...leftButtons, ...buttons];
-
-    if (buttonDirection == Axis.vertical) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (int i = 0; i < all.length; i++) ...[
-            if (i > 0) const SizedBox(height: _kDesktopButtonGap),
-            _buildDesktopButton(context, all[i], isDark),
-          ],
-        ],
-      );
-    }
-
-    return Row(
-      children: [
-        // Un seul bouton : il occupe la moitié droite (comme sur Windows).
-        if (all.length == 1) const Expanded(child: SizedBox.shrink()),
-        for (int i = 0; i < all.length; i++) ...[
-          if (i > 0 || all.length == 1) const SizedBox(width: _kDesktopButtonGap),
-          Expanded(child: _buildDesktopButton(context, all[i], isDark)),
-        ],
-      ],
-    );
-  }
-
-  Widget _buildDesktop(BuildContext context, bool isDark) {
-    final bool hasTitle = title != null || titleText != null;
-    final bool hasContent = content != null || contentText != null;
-    final bool hasButtons = buttons.isNotEmpty || leftButtons.isNotEmpty;
-
-    // Material (et non Container+BoxDecoration) pour que les ListTile enfants
-    // puissent peindre leur fond et leurs ink splashes.
-    return Material(
-      color: FluentColors.forBrightness(isDark ? Brightness.dark : Brightness.light).dialog,
-      borderRadius: BorderRadius.circular(_kDesktopDialogRadius),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const SizedBox(height: _kDesktopDialogPadding),
-
-          if (title != null)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: _kDesktopDialogPadding),
-              child: title,
-            ),
-          if (titleText != null)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: _kDesktopDialogPadding),
-              child: Text(
-                titleText!,
-                style: TextStyle(
-                  color: isDark ? AppColors.white : AppColors.grey212121,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-
-          if (hasTitle && hasContent) const SizedBox(height: 16),
-
-          if (content != null)
-            adaptHeightToContent
-                // Hauteur du contenu, mais défilable (avec barre) s'il n'y a pas la place (paysage…)
-                ? Flexible(
-                    fit: FlexFit.loose,
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: useHorizontalPadding ? _kDesktopDialogPadding : 0,
-                      ),
-                      child: _DialogScrollable(child: content!),
-                    ),
-                  )
-                : Flexible(
-                    fit: FlexFit.loose,
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: useHorizontalPadding ? _kDesktopDialogPadding : 0,
-                      ),
-                      child: content!,
-                    ),
-                  ),
-
-          if (contentText != null)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: _kDesktopDialogPadding),
-              child: Text(
-                contentText!,
-                style: TextStyle(
-                  color: isDark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B,
-                  fontSize: 14,
-                ),
-              ),
-            ),
-
-          if (hasButtons) ...[
-            const SizedBox(height: _kDesktopDialogPadding),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: _kDesktopDialogPadding),
-              child: SizedBox(
-                width: double.infinity,
-                child: _buildDesktopButtons(context, isDark),
-              ),
-            ),
-          ],
-
-          const SizedBox(height: _kDesktopDialogPadding),
-        ],
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-
-    if (isDesktop()) return _buildDesktop(context, isDark);
-
-    // Construction de la liste globale de tous les boutons selon la direction
-    final List<Widget> allLeftWidgets = leftButtons.map((btn) => _buildButton(context, btn)).toList();
-    final List<Widget> allRightWidgets = buttons.map((btn) => _buildButton(context, btn)).toList();
-
-    Widget buttonsWidget;
-
-    if (buttonDirection == Axis.vertical) {
-      // Conversion de MainAxisAlignment en CrossAxisAlignment équivalent
-      CrossAxisAlignment crossAlign;
-      switch (buttonAxisAlignment) {
-        case MainAxisAlignment.end:
-          crossAlign = CrossAxisAlignment.end;
-          break;
-        case MainAxisAlignment.center:
-          crossAlign = CrossAxisAlignment.center;
-          break;
-        case MainAxisAlignment.spaceBetween:
-        case MainAxisAlignment.spaceAround:
-        case MainAxisAlignment.spaceEvenly:
-        case MainAxisAlignment.start:
-        crossAlign = CrossAxisAlignment.start;
-          break;
-      }
-
-      buttonsWidget = Column(
-        crossAxisAlignment: crossAlign, // <--- Utilise l'alignement demandé
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          ...allLeftWidgets,
-          ...allRightWidgets,
-        ],
-      );
-    } else {
-      // Si la direction est horizontale, on conserve le comportement avec les boutons à gauche et à droite
-      buttonsWidget = Row(
-        mainAxisAlignment: buttonAxisAlignment,
-        children: [
-          if (leftButtons.isNotEmpty) Row(children: allLeftWidgets),
-          if (leftButtons.isNotEmpty && buttons.isNotEmpty && buttonAxisAlignment == MainAxisAlignment.spaceBetween)
-            const Spacer(),
-          if (buttons.isNotEmpty) Row(children: allRightWidgets),
-        ],
-      );
-    }
-
-    // Material (et non Container+BoxDecoration) pour que les ListTile enfants
-    // puissent peindre leur fond et leurs ink splashes.
-    return Material(
-      color: isDesktop()
-          ? (isDark ? AppColors.grey202020 : AppColors.greyF3F3F3)
-          : (isDark ? AppColors.grey333333 : AppColors.white),
-      borderRadius: BorderRadius.circular(kRoundedBorderRadius),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (title != null || titleText != null) const SizedBox(height: AppSpacing.s20),
-          if (title != null)
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: useHorizontalPadding ? kDialogContentPadding : 0),
-              child: title,
-            ),
-          if (titleText != null)
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: kDialogContentPadding),
-              child: Text(
-                titleText!,
-                style: TextStyle(
-                  color: Theme.of(context).brightness == Brightness.dark
-                      ? AppColors.white
-                      : AppColors.grey212121,
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          if (content != null || contentText != null)
-            SizedBox(height: (title == null && titleText == null) ? 18 : 15),
-          
-          // 5. Condition pour s'adapter à la hauteur du contenu au lieu d'imposer un Flexible
-          if (content != null)
-            adaptHeightToContent
-                // Hauteur du contenu, mais défilable (avec barre) s'il n'y a pas la place (paysage…)
-                ? Flexible(
-                    fit: FlexFit.loose,
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: useHorizontalPadding ? kDialogContentPadding : 0,
-                      ),
-                      child: _DialogScrollable(child: content!),
-                    ),
-                  )
-                : Flexible(
-                    fit: FlexFit.loose,
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: useHorizontalPadding ? kDialogContentPadding : 0,
-                      ),
-                      child: content!,
-                    ),
-                  ),
-
-          if (contentText != null)
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: kDialogContentPadding),
-              child: Text(
-                contentText!,
-                style: TextStyle(
-                  color: Theme.of(context).brightness == Brightness.dark
-                      ? AppColors.greyC0C0C0
-                      : AppColors.grey5B5B5B,
-                  fontSize: 16,
-                ),
-              ),
-            ),
-          
-          const SizedBox(height: AppSpacing.s10),
-
-          if (buttons.isNotEmpty || leftButtons.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s10),
-              child: SizedBox(
-                width: double.infinity,
-                child: buttonsWidget,
-              ),
-            ),
-          const SizedBox(height: AppSpacing.s5),
-        ],
-      ),
+    // Tous les champs de texte des dialogues prennent le style du champ de recherche des langues.
+    return Theme(
+      data: JwDesignTheme.dialogInputTheme(Theme.of(context)),
+      child: Builder(builder: (context) => _buildJw(context, isDark)),
     );
   }
 }

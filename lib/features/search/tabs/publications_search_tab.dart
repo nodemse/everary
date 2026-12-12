@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/shared/actions/publication_actions.dart';
 import 'package:everary/shared/dialogs/share_dialog.dart';
 
@@ -355,7 +356,7 @@ class PublicationsSearchTab extends StatelessWidget {
                               padding: EdgeInsets.zero,
                               icon: Icon(
                                 JwIcons.three_dots_horizontal,
-                                color: greyColor,
+                                color: jwIconColor(context, greyColor),
                               ),
                               itemBuilder: (_) {
                                 if (publication != null) {
@@ -368,6 +369,7 @@ class PublicationsSearchTab extends StatelessWidget {
                                       publication,
                                     ),
                                     getPubShareItem(context, publication),
+                                    getPubAddToHomeItem(context, publication),
                                   ];
                                 }
 

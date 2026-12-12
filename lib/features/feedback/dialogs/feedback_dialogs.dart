@@ -198,7 +198,7 @@ Future<void> showFeedbackFormDialog(
           child: GestureDetector(
             onTap: onRemove,
             child: Container(
-              decoration: const BoxDecoration(color: AppColors.grey111111, shape: BoxShape.circle),
+              decoration: const BoxDecoration(color: AppColors.grey121212, shape: BoxShape.circle),
               padding: const EdgeInsets.all(AppSpacing.s2),
               child: const Icon(Icons.close, size: 14, color: AppColors.white),
             ),

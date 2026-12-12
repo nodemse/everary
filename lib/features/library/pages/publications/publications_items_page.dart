@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:everary/app/shell/app_page.dart';
 import 'package:everary/app/shell/app_search_bar.dart';
 import 'package:everary/core/ui/app_colors.dart';
+import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/utils/network_utils.dart';
@@ -345,9 +346,13 @@ class _SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    // Nouveau design : titre de section aligné sur les autres pages (20), filet de séparation au-dessus,
+    // bouton « tout télécharger » aux couleurs du thème.
+    final bool jw = EverarySettings().isNewDesign;
+    final Color accent = Theme.of(context).primaryColor;
 
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.s20),
+    return Container(
+      margin: EdgeInsets.only(top: jw ? AppSpacing.s20 : AppSpacing.s20, bottom: jw ? AppSpacing.s8 : 0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -355,7 +360,7 @@ class _SectionHeader extends StatelessWidget {
             child: Text(
               title,
               style: TextStyle(
-                fontSize: 22,
+                fontSize: jw ? 20 : 22,
                 fontWeight: FontWeight.bold,
                 color: isDark ? AppColors.white : AppColors.black,
               ),
@@ -368,7 +373,7 @@ class _SectionHeader extends StatelessWidget {
                 return const SizedBox.shrink();
               }
               return IconButton(
-                icon: const Icon(JwIcons.cloud_arrow_down),
+                icon: Icon(JwIcons.cloud_arrow_down, color: jw ? accent : null),
                 visualDensity: VisualDensity.compact,
                 tooltip: i18n().action_download_all,
                 onPressed: () => onDownloadAll(publications),

@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/app/services/config/settings_service.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
@@ -74,12 +76,13 @@ class _RectanglePublicationItemState extends State<RectanglePublicationItem> {
             const AnimationStyle(curve: Curves.ease),
             0.5,
           ),
-          icon: Icon(JwIcons.three_dots_horizontal, color: greyColor),
+          icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, greyColor)),
           itemBuilder: (context) => [
             getPubFavoriteItem(widget.publication),
             getPubDownloadItem(context, widget.publication),
             getPubLanguagesItem(context, i18n().label_languages_more, widget.publication),
             getPubShareItem(context, widget.publication),
+            getPubAddToHomeItem(context, widget.publication),
           ],
         ),
       ),
@@ -96,7 +99,12 @@ class _RectanglePublicationItemState extends State<RectanglePublicationItem> {
 
     final ThemeData theme = Theme.of(context);
     final bool isDark = theme.brightness == Brightness.dark;
-    final Color background = isWorkShip ? Colors.transparent : (isDark ? AppColors.grey292929 : AppColors.white);
+    // Nouveau design : ligne sans carte (fond de page), vignette arrondie, titre en couleur lien.
+    final bool jw = EverarySettings().isNewDesign;
+    // Nouveau design : ligne sans carte (comme jw.org), vignette arrondie, titre en couleur lien,
+    // symbole juste sous le titre (hors page Culte qui garde sa mise en page).
+    final bool jwList = jw && !isWorkShip;
+    final Color background = (isWorkShip || jw) ? Colors.transparent : (isDark ? AppColors.grey292929 : AppColors.white);
     final Color subtitleColor = isDark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B;
     final Color titleColor = isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight;
     final Color greyColor = isDark ? AppColors.grey8E8E8E : AppColors.grey757575;
@@ -104,10 +112,10 @@ class _RectanglePublicationItemState extends State<RectanglePublicationItem> {
     final bool hasIssueTitle = pub.issueTitle.isNotEmpty;
     final bool hasCoverTitle = pub.coverTitle.isNotEmpty;
 
-    final double startPadding = 6 + (isWorkShip ? 4 : 0);
+    final double startPadding = 6 + (isWorkShip ? 4 : 0) + (jwList ? 4 : 0);
     final double topPadding = hasIssueTitle || widget.searchWidget || isWorkShip ? 2 : 4;
 
-    final TextStyle titleStyle = isWorkShip
+    final TextStyle titleStyle = (isWorkShip || jw)
         ? TextStyle(fontSize: 14.5, color: titleColor, height: 1.1)
         : TextStyle(height: 1.2, fontSize: isDefaultHeight ? 14.5 : 14, color: theme.secondaryHeaderColor);
     final TextStyle contextStyle = isWorkShip
@@ -129,18 +137,33 @@ class _RectanglePublicationItemState extends State<RectanglePublicationItem> {
                     SizedBox(
                       height: itemHeight,
                       width: itemHeight,
-                      child: ImageCachedWidget(
-                        imageUrl: pub.imageSqr,
-                        icon: pub.category.icon,
-                        height: itemHeight,
-                        width: itemHeight,
-                      ),
+                      // Vignette arrondie : nouveau design, et toujours sur la page Culte (isWorkShip)
+                      child: (jw || isWorkShip)
+                          ? Padding(
+                              // Page Culte : vignette pleine taille, comme les tuiles de réunion (DocumentTile)
+                              padding: EdgeInsets.all(isWorkShip ? 0 : 4),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(kRoundedBorderRadius),
+                                child: ImageCachedWidget(
+                                  imageUrl: pub.imageSqr,
+                                  icon: pub.category.icon,
+                                  height: itemHeight,
+                                  width: itemHeight,
+                                ),
+                              ),
+                            )
+                          : ImageCachedWidget(
+                              imageUrl: pub.imageSqr,
+                              icon: pub.category.icon,
+                              height: itemHeight,
+                              width: itemHeight,
+                            ),
                     ),
                     Expanded(
                       child: Padding(
                         padding: EdgeInsetsDirectional.only(start: startPadding, end: 25.0, top: topPadding, bottom: 2.0),
                         child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisAlignment: jwList ? MainAxisAlignment.start : MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             if (!hasIssueTitle && !hasCoverTitle && widget.searchWidget)
@@ -154,8 +177,8 @@ class _RectanglePublicationItemState extends State<RectanglePublicationItem> {
                               Text(pub.coverTitle, style: titleStyle, maxLines: 2, overflow: TextOverflow.ellipsis),
                             if (!hasIssueTitle && !hasCoverTitle)
                               Text(pub.title, style: titleStyle, maxLines: 2, overflow: TextOverflow.ellipsis),
-                            const Spacer(),
-                            Text(_yearSymbol, style: TextStyle(fontSize: isWorkShip && hasIssueTitle ? 8 : 11, color: subtitleColor)),
+                            if (jwList) const SizedBox(height: AppSpacing.s4) else const Spacer(),
+                            Text(_yearSymbol, style: TextStyle(fontSize: 11, color: subtitleColor)),
                           ],
                         ),
                       ),

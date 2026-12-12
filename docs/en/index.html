@@ -9,6 +9,12 @@
   <meta property="og:description" content="The Bible, publications, notes and ministry in one app.">
   <meta property="og:image" content="https://nodemse.github.io/everary/assets/icon.png">
   <meta property="og:url" content="https://nodemse.github.io/everary/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Everary">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Everary">
+  <meta name="twitter:description" content="The Bible, publications, notes and ministry in one app.">
+  <meta name="twitter:image" content="https://nodemse.github.io/everary/assets/icon.png">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#161c30">
   <link rel="canonical" href="https://nodemse.github.io/everary/en/">
@@ -16,11 +22,14 @@
   <link rel="alternate" hreflang="en" href="https://nodemse.github.io/everary/en/">
   <link rel="alternate" hreflang="x-default" href="https://nodemse.github.io/everary/">
   <link rel="icon" href="../assets/icon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="manifest" href="../assets/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/site.css">
   <script>(function(){var t=null;try{t=localStorage.getItem('everary-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t})();</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Everary", "applicationCategory": "EducationalApplication", "operatingSystem": "Android, Windows, macOS, Linux", "softwareVersion": "2.0.0", "description": "Everary brings the Bible, publications, media, notes and ministry together in one app, on Android, Windows, macOS and Linux. Free and unofficial.", "inLanguage": "en", "image": "https://nodemse.github.io/everary/assets/icon.png", "url": "https://nodemse.github.io/everary/en/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
 </head>
 <body>
 
@@ -31,6 +40,7 @@
       <a href="#fonctionnalites">Features</a>
       <a href="#captures">Screenshots</a>
       <a href="#nouveautes">What's new</a>
+      <a href="#faq">FAQ</a>
       <a href="#confidentialite">Privacy</a>
     </nav>
     <div class="outils">
@@ -56,10 +66,10 @@
         </div>
         <p class="heros-note">Free, no ads. Android, Windows, macOS and Linux.</p>
       </div>
-      <div class="telephones" aria-hidden="true">
-        <img src="../assets/shots/en/light/bible.jpg" alt="">
-        <img src="../assets/shots/en/light/home.jpg" alt="">
-        <img src="../assets/shots/en/light/publications.jpg" alt="">
+      <div class="telephones" aria-hidden="true" data-dossier="../assets/shots/en" data-themes="light">
+        <img src="../assets/shots/en/light/bible.jpg" data-nom="bible" alt="">
+        <img src="../assets/shots/en/light/home.jpg" data-nom="home" alt="">
+        <img src="../assets/shots/en/light/publications.jpg" data-nom="publications" alt="">
       </div>
     </div>
   </section>
@@ -136,7 +146,7 @@
         <div class="chapitre">
           <h3><span class="trait"></span>And more</h3>
           <ul>
-            <li>Interface in <b>24 languages</b>, light or dark theme.</li>
+            <li>Interface in <b>127 languages</b>, light or dark theme.</li>
             <li>jw.org links open directly in the app.</li>
             <li>Reminders for the daily text, Bible reading and your report.</li>
             <li>Built-in suggestions page to share an idea or report a bug.</li>
@@ -261,6 +271,7 @@
           <h3>Linux</h3>
           <p class="fichier">.AppImage file</p>
           <a class="bouton bouton-sombre" href="https://github.com/nodemse/everary/releases/download/v2.0.0/everary-2-0-0.AppImage">Download</a>
+          <p class="autres">Requires GTK 3 and WebKitGTK 4.1 (<code>libwebkit2gtk-4.1-0</code> package on Debian/Ubuntu). <code>libmpv</code> is bundled. Updates itself.</p>
         </div>
       </div>
       <p class="version-info">All versions are on the <a href="https://github.com/nodemse/everary/releases">releases page</a>.</p>
@@ -292,7 +303,9 @@
         <div>
           <h3>Install on Linux</h3>
           <ol>
-            <li>Make the file executable, then run it:</li>
+            <li>Download the .AppImage file and keep it in a writable folder (for example ~/Applications).</li>
+            <li>Make it executable, then run it once:</li>
+            <li>Everary adds itself to the applications menu, with its icon. Updates then install by themselves.</li>
           </ol>
           <code class="bloc-code">chmod +x everary-2-0-0.AppImage
 ./everary-2-0-0.AppImage</code>
@@ -301,13 +314,33 @@
     </div>
   </section>
 
+  <section class="section" id="faq">
+    <div class="conteneur">
+      <div class="section-intro">
+        <h2>Frequently asked questions</h2>
+        <p>Answers to the questions we get most often.</p>
+      </div>
+      <div class="faq">
+        <details><summary>Is Everary free?</summary><p>Yes. Everary is free, with no ads and no in-app purchases.</p></details>
+        <details><summary>Is it an official app?</summary><p>No. Everary is an independent project, not affiliated with jw.org or Watch Tower. It gives access to resources already published on jw.org, without changing them.</p></details>
+        <details><summary>Do I need an internet connection?</summary><p>Only to download. Once downloaded, publications, videos and audio work offline. Your notes and reports are always available.</p></details>
+        <details><summary>Where is my data stored?</summary><p>On your device. Nothing is sent to an Everary server. If you turn on Google Drive backup, it goes to a hidden folder in your own Drive.</p></details>
+        <details><summary>Can I use Everary on several devices?</summary><p>Yes. Export a backup and import it on the other device, or use Google Drive sync.</p></details>
+        <details><summary>What about iPhone or iPad?</summary><p>Not yet. Everary runs on Android, Windows, macOS and Linux.</p></details>
+        <details><summary>How do I update the app?</summary><p>The app tells you when a new version is available. On Windows and Linux (AppImage), updates install by themselves; on Android, install the new .apk file over the old one.</p></details>
+        <details><summary>Android refuses to install the .apk file.</summary><p>In Android settings, allow your browser or file manager to install unknown apps, then try again.</p></details>
+        <details><summary>How do I report a bug or suggest an idea?</summary><p>Use the Suggestions page in the app, or open an issue on GitHub with your device, your Everary version and the steps to reproduce the problem.</p></details>
+      </div>
+    </div>
+  </section>
+
   <section class="section section-suite">
     <div class="conteneur">
       <div class="section-intro">
-        <h2>Available in 24 languages</h2>
+        <h2>Available in 127 languages</h2>
         <p>The app follows your device language. You can change it anytime in the settings.</p>
       </div>
-      <ul class="langues"><li>Afrikaans</li><li>Amharic</li><li>Arabic</li><li>Assamese</li><li>Aymara</li><li>Azerbaijani</li><li>Chinese (Simplified)</li><li>Chinese (Traditional, Hong Kong)</li><li>Chinese (Traditional, Taiwan)</li><li>Dutch</li><li>English</li><li>French</li><li>Galician</li><li>German</li><li>Hungarian</li><li>Italian</li><li>Japanese</li><li>Korean</li><li>Nepali</li><li>Persian</li><li>Portuguese</li><li>Russian</li><li>Spanish</li><li>Turkish</li></ul>
+      <ul class="langues"><li>Afrikaans</li><li>Albanian</li><li>Amharic</li><li>Arabic</li><li>Armenian</li><li>Assamese</li><li>Aymara</li><li>Azerbaijani</li><li>Bambara</li><li>Basque</li><li>Bengali</li><li>Bislama</li><li>Bulgarian</li><li>Burmese</li><li>Cantonese</li><li>Catalan</li><li>Chichewa</li><li>Chinese (Simplified)</li><li>Chinese (Traditional, Hong Kong)</li><li>Chinese (Traditional, Taiwan)</li><li>Croatian</li><li>Czech</li><li>Danish</li><li>Dutch</li><li>English</li><li>Estonian</li><li>Ewe</li><li>Fijian</li><li>Finnish</li><li>French</li><li>Galician</li><li>Ganda</li><li>Georgian</li><li>German</li><li>Greek</li><li>Guarani</li><li>Gujarati</li><li>Haitian Creole</li><li>Hausa</li><li>Hebrew</li><li>Herero</li><li>Hindi</li><li>Hiri Motu</li><li>Hungarian</li><li>Icelandic</li><li>Igbo</li><li>Indonesian</li><li>Inuktitut</li><li>Irish</li><li>Italian</li><li>Japanese</li><li>Javanese</li><li>Kannada</li><li>Kazakh</li><li>Khmer</li><li>Kikuyu</li><li>Kinyarwanda</li><li>Kirundi</li><li>Kongo</li><li>Korean</li><li>Kuanyama</li><li>Kyrgyz</li><li>Lao</li><li>Latvian</li><li>Lingala</li><li>Lithuanian</li><li>Luba-Katanga</li><li>Luxembourgish</li><li>Macedonian</li><li>Malagasy</li><li>Malay</li><li>Malayalam</li><li>Maltese</li><li>Maori</li><li>Marathi</li><li>Mongolian</li><li>Nepali</li><li>North Ndebele</li><li>Norwegian (Bokmål)</li><li>Odia</li><li>Oromo</li><li>Persian</li><li>Polish</li><li>Portuguese</li><li>Punjabi</li><li>Quechua</li><li>Romanian</li><li>Russian</li><li>Samoan</li><li>Sango</li><li>Scottish Gaelic</li><li>Serbian</li><li>Shona</li><li>Sinhala</li><li>Slovak</li><li>Slovenian</li><li>Somali</li><li>South Ndebele</li><li>Southern Sotho</li><li>Spanish</li><li>Swahili</li><li>Swati</li><li>Swedish</li><li>Tagalog</li><li>Tahitian</li><li>Tajik</li><li>Tamil</li><li>Tatar</li><li>Telugu</li><li>Thai</li><li>Tigrinya</li><li>Tongan</li><li>Tsonga</li><li>Tswana</li><li>Turkish</li><li>Turkmen</li><li>Twi</li><li>Ukrainian</li><li>Urdu</li><li>Uyghur</li><li>Uzbek</li><li>Venda</li><li>Vietnamese</li><li>Welsh</li><li>Xhosa</li><li>Yoruba</li><li>Zulu</li></ul>
     </div>
   </section>
 

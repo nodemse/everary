@@ -75,7 +75,7 @@
     --publication-separator-color: rgba(255, 255, 255, 0.1);
 
     --verse-tab-bar-border: rgba(255, 255, 255, 0.2);
-    --verse-tab-bar-bg: #111111;
+    --verse-tab-bar-bg: #121212;
     --verse-tab-btn-color: #ffffff;
     --verse-section-border: rgba(255, 255, 255, 0.15);
     --verse-guide-row-bg: #292929;
@@ -1227,6 +1227,13 @@ body.cc-theme--dark .toolbar-button:hover {
 
 textarea {
     resize: none !important;
+    /* Hauteur gérée nativement par le moteur (Chromium / WebView2 ≥ 123) : toujours exacte, quels que soient
+       la police, la largeur ou le moment de la mesure. Remplace le calcul JS (scrollHeight), qui se trompait
+       d'une ligne selon le timing. !important pour battre le style="height: …px" posé par le JS. */
+    field-sizing: content !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow-y: hidden;
 }
 
 .highlight-yellow      { background-color: rgba(var(--color-yellow-rgb), 0.5); }
@@ -1972,4 +1979,294 @@ body:not(.selectable) .base-footnote .fn-symbol {
 .dialog-dynamic-content-container,
 #page-center {
     overscroll-behavior: contain;
+}
+
+/* ==========================================================================
+   NOUVEAU DESIGN (option Paramètres > Affichage) : classe .jw-new-design sur <body>.
+   Barre latérale / dialogues : en-tête blanc (ou #121212), titre centré, croix à droite,
+   fine séparation grise. Sans la classe, rien ne change.
+   ========================================================================== */
+body.jw-new-design {
+    --dialog-header-bg: #ffffff;
+    --dialog-header-bg-active: #f3f3f3; /* fenêtre active : en-tête très légèrement teinté */
+    --dialog-bg: #ffffff;
+    --title-color: #121212;
+}
+
+/* Thème sombre : fenêtres, barre latérale et bottom sheet partagent le même gris (#1E1E1E),
+   un cran plus clair que la page (#121212) pour bien se distinguer d'elle. */
+body.jw-new-design.cc-theme--dark {
+    --dialog-header-bg: #1e1e1e;
+    --dialog-header-bg-active: #2a2a2a; /* fenêtre active : en-tête légèrement plus clair */
+    --dialog-bg: #1e1e1e;
+    --title-color: #ffffff;
+}
+
+body.jw-new-design.cc-theme--dark .universal-dialog-window.is-sidebar {
+    background: #1e1e1e;
+}
+
+/* Cadre : trait gris à gauche de la barre latérale */
+body.jw-new-design .universal-dialog-window.is-sidebar {
+    border-left: 1px solid #d8d8d8;
+    background: var(--dialog-bg);
+}
+body.jw-new-design.cc-theme--dark .universal-dialog-window.is-sidebar {
+    border-left-color: #3c3c3c;
+}
+
+/* En-tête : fond de page, trait fin dessous, titre centré, croix à droite */
+body.jw-new-design .dialog-header-zone {
+    height: 56px;
+    min-height: 56px;
+    padding: 0 8px;
+    background-color: var(--dialog-header-bg);
+    border-bottom: 1px solid #d8d8d8;
+}
+body.jw-new-design.cc-theme--dark .dialog-header-zone {
+    border-bottom-color: #3c3c3c;
+}
+
+/* Contrepoids à gauche (largeur de la croix) pour que le titre soit vraiment centré */
+body.jw-new-design .dialog-header-zone::before {
+    content: none;
+}
+/* Vide de 40px à gauche : si le diamant est affiché, ou (barre latérale / bottom sheet) pour centrer
+   le titre face à la croix. Une fenêtre flottante sans diamant garde toute la largeur pour le titre. */
+body.jw-new-design .dialog-header-zone.has-home::before,
+body.jw-new-design .universal-dialog-window.is-sidebar .dialog-header-zone::before,
+body.jw-new-design .universal-dialog-window.is-docked .dialog-header-zone::before {
+    content: '';
+    width: 40px;
+    flex: 0 0 40px;
+}
+
+body.jw-new-design .dialog-title-nav-wrapper {
+    justify-content: center;
+    margin-inline-end: 0;
+}
+
+body.jw-new-design .dialog-title-text {
+    font-weight: 400;
+    font-size: 16px;
+    color: var(--title-color);
+}
+
+/* La croix reste visible dans la barre latérale ; le plein écran est masqué */
+body.jw-new-design .universal-dialog-window.is-sidebar .dialog-controls {
+    display: flex !important;
+}
+body.jw-new-design .universal-dialog-window.is-sidebar .dialog-btn-fullscreen {
+    display: none !important;
+}
+body.jw-new-design .dialog-btn-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    color: var(--title-color) !important;
+}
+body.jw-new-design .dialog-btn-close:hover {
+    background: rgba(18, 18, 18, 0.1);
+}
+body.jw-new-design.cc-theme--dark .dialog-btn-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Dialogue flottant : coins 16 px comme les dialogues de l'app */
+body.jw-new-design .universal-dialog-window:not(.is-sidebar) {
+    border-radius: 16px;
+}
+
+/* --- Nouveau design : barre d'en-tête de l'article (ex. « Hébreux 13:16 / Français · Bible d'étude ») ---
+   Fond de page, titre en couleur lien, sous-titre gris, fine séparation dessous. */
+body.jw-new-design .article-header-bar {
+    background-color: transparent;
+    padding: 12px 16px;
+    gap: 12px;
+    border-bottom: 1px solid #d8d8d8;
+}
+body.jw-new-design.cc-theme--dark .article-header-bar {
+    border-bottom-color: #3c3c3c;
+}
+body.jw-new-design .article-header-bar-title {
+    color: #4a6da7;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+body.jw-new-design.cc-theme--dark .article-header-bar-title {
+    color: #9fb9e3;
+}
+body.jw-new-design .article-header-bar-subtitle {
+    color: #626262;
+    font-size: 12px;
+    opacity: 1;
+}
+body.jw-new-design.cc-theme--dark .article-header-bar-subtitle {
+    color: #c0c0c0;
+}
+body.jw-new-design .article-header-bar-arrow {
+    display: none;
+}
+
+/* --- Nouveau design : en-tête d'article, vignette arrondie et texte collé à l'image --- */
+body.jw-new-design .article-header-bar {
+    padding: 10px 14px;
+    gap: 0;
+    justify-content: flex-start;
+}
+body.jw-new-design .article-header-bar > .publication-extract-cover {
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+    min-height: 50px;
+    margin-inline-end: 10px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+body.jw-new-design .article-header-bar > div:not(.publication-extract-cover) {
+    flex-grow: 0 !important;
+    justify-content: flex-start !important;
+    min-width: 0;
+}
+body.jw-new-design .article-header-bar-title {
+    margin: 0 0 2px 0;
+}
+
+
+/* ==========================================================================
+   PREMIÈRE FENÊTRE BLOQUÉE (option) : bottom sheet ancré en bas, en portrait.
+   La poignée (et l'en-tête) se glisse vers le haut pour agrandir la fenêtre.
+   ========================================================================== */
+.dialog-dock-handle {
+    display: none;
+}
+
+.universal-dialog-window.is-docked {
+    border-radius: 16px 16px 0 0 !important;
+    border-bottom: none;
+    max-width: 100vw !important;
+}
+
+.universal-dialog-window.is-docked .dialog-dock-handle {
+    /* Zone de prise pleine largeur, au fond OPAQUE (avant : transparente, la page se voyait au travers) ;
+       le trait gris est dessiné par ::after. */
+    display: block;
+    position: relative;
+    flex: 0 0 auto;
+    width: 100%;
+    height: 22px;
+    background: var(--dialog-bg);
+    touch-action: none;
+    cursor: ns-resize;
+}
+.universal-dialog-window.is-docked .dialog-dock-handle::after {
+    content: '';
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    width: 40px;
+    height: 4px;
+    margin-left: -20px;
+    border-radius: 2px;
+    background: #a7a7a7;
+}
+
+.universal-dialog-window.is-docked .dialog-header-zone {
+    touch-action: none;
+    cursor: ns-resize;
+}
+
+.universal-dialog-window.is-docked .dialog-resize-handle,
+.universal-dialog-window.is-docked .dialog-btn-fullscreen {
+    display: none !important;
+}
+
+/* Le titre n'est plus « déplaçable » : curseur normal */
+.universal-dialog-window.is-docked .dialog-title-text {
+    cursor: inherit;
+}
+
+body.cc-theme--dark .universal-dialog-window.is-docked .dialog-dock-handle::after {
+    background: #6a6a6a;
+}
+
+/* --- Bottom sheet (première fenêtre bloquée) : fond plein + délimitation nette avec la page ---
+   Avant : le fond de la fenêtre n'était pas peint (la page se voyait entre l'en-tête et le contenu)
+   et le fond était le même que celui de la page. */
+.universal-dialog-window.is-docked {
+    background-color: var(--dialog-bg) !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.2);
+    box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.28) !important;
+}
+
+body.cc-theme--dark .universal-dialog-window.is-docked {
+    border-top-color: #4a4a4a;
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Nouveau design, thème sombre : la feuille est un cran plus claire que la page (#121212) */
+body.jw-new-design.cc-theme--dark .universal-dialog-window.is-docked {
+    --dialog-header-bg: #1e1e1e;
+    --dialog-header-bg-active: #2a2a2a;
+    --dialog-bg: #1e1e1e;
+}
+
+/* L'en-tête de l'article reprend le fond de la feuille (plus de zone transparente) */
+.universal-dialog-window.is-docked .article-header-bar {
+    background-color: var(--dialog-bg);
+}
+.universal-dialog-window.is-docked .dialog-dynamic-content-container {
+    background: var(--dialog-bg) !important;
+}
+
+
+/* Fenêtre bloquée : bords exacts de l'écran (la bordure de 1px ne doit pas décaler la largeur) */
+.universal-dialog-window.is-docked {
+    box-sizing: border-box !important;
+    border-left: none !important;
+    border-right: none !important;
+}
+
+/* --- Nouveau design : fenêtre active = en-tête légèrement plus clair (sidebar comprise).
+   Sans cette règle, `body.jw-new-design .dialog-header-zone` (plus spécifique que `.dialog-header-zone.active`)
+   imposait toujours le fond inactif. --- */
+body.jw-new-design:not(.jw-single-dialog) .dialog-header-zone.active {
+    /* Teinte bleutée du verset mis en évidence : bleu lien du site translucide,
+       posé par-dessus le fond normal de l'en-tête pour rester opaque. */
+    background-color: var(--dialog-header-bg);
+    background-image: linear-gradient(rgba(74, 109, 167, 0.12), rgba(74, 109, 167, 0.12));
+}
+body.jw-new-design.cc-theme--dark:not(.jw-single-dialog) .dialog-header-zone.active {
+    background-image: linear-gradient(rgba(74, 109, 167, 0.18), rgba(74, 109, 167, 0.18));
+}
+
+/* --- Nouveau design : le diamant est collé tout à gauche de l'en-tête, en permanence --- */
+body.jw-new-design .dialog-header-zone {
+    position: relative;
+}
+body.jw-new-design .dialog-header-zone .dialog-btn-home {
+    position: absolute;
+    inset-inline-start: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+/* Fenêtre flottante : un peu d'air à gauche du titre (avant, il touchait presque le bord) */
+body.jw-new-design .universal-dialog-window:not(.is-sidebar):not(.is-docked) .dialog-header-zone {
+    padding-inline-start: 18px;
+    padding-inline-end: 10px;
+}
+
+/* Barres de défilement natives (desktop / WebView2) : suivent le thème de l'app.
+   Sans `color-scheme`, le navigateur les dessine toujours en clair, même en thème sombre. */
+html:has(body.cc-theme--dark),
+body.cc-theme--dark,
+body.cc-theme--dark * {
+    color-scheme: dark;
+}
+html:has(body:not(.cc-theme--dark)),
+body:not(.cc-theme--dark) {
+    color-scheme: light;
 }

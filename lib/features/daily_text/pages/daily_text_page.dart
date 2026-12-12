@@ -1,3 +1,4 @@
+import 'package:everary/shared/services/bars_scroll.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -78,6 +79,9 @@ class DailyTextPage extends StatefulWidget {
 }
 
 class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderStateMixin, WidgetsBindingObserver {
+  /// Publication affichée (change quand on bascule de langue sans fermer la page).
+  late Publication _publication = widget.publication;
+
   /* CONTROLLER */
   late WebviewPlusController _controller;
 
@@ -112,6 +116,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
     _tagsController.loadTags();
 
     WidgetsBinding.instance.addObserver(this);
+    WebViewSettingsService().keepSystemBars.addListener(_pushSystemInsets);
 
     init();
   }
@@ -122,6 +127,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
       _dialogSessionHeld = false;
       leaveOnlineSession();
     }
+    WebViewSettingsService().keepSystemBars.removeListener(_pushSystemInsets);
     WidgetsBinding.instance.removeObserver(this);
     _notesDebounce?.cancel();
     _insetsTimer?.cancel();
@@ -147,10 +153,11 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
   Future<void> _pushSystemInsets() async {
     if (!mounted || !_controllerReady) return;
     final Map<String, dynamic> insets = {
+      'keepSystemBars': WebViewSettingsService().keepSystemBars.value,
       'topPadding': AppDimensions.getTopPadding(),
       'bottomPadding': AppDimensions.getBottomPadding(),
       'appBarHeight': kToolbarHeight,
-      'bottomNavBarHeight': kBottomNavigationBarHeight - 1,
+      'bottomNavBarHeight': AppDimensions.bottomNavBarHeight() > 0 ? kBottomNavigationBarHeight - 1 : 0,
     };
     final String payload = jsonEncode(insets);
     if (payload == _lastInsetsPayload) return; // inchangé : rien à envoyer
@@ -175,6 +182,15 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
     }
   }
 
+  /// Bascule vers le texte du jour d'une autre langue dans la MÊME page (pas de fermeture / réouverture).
+  Future<void> switchPublication(Publication publication, {DateTime? date}) async {
+    await prepareDailyTextManager(publication, date);
+    if (!mounted) return;
+    setState(() => _publication = publication);
+    WidgetsBinding.instance.addPostFrameCallback((_) => controlsKey.currentState?.changeTitle());
+    await _controller.reload();
+  }
+
   Future<void> init() async {
     controlsKey.currentState?.changeTitle();
   }
@@ -190,7 +206,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
 
   Future<void> _sendNotesToWebView() async {
     if (!mounted || !_controllerReady) return;
-    final notes = _notesController.getNotesByItem(datedText: widget.publication.datedTextManager!.getCurrentDatedText()).map((note) => note.toMap()).toList();
+    final notes = _notesController.getNotesByItem(datedText: _publication.datedTextManager!.getCurrentDatedText()).map((note) => note.toMap()).toList();
     final jsonNotes = jsonEncode(notes);
     if (jsonNotes == _lastSentNotes) return;
     _lastSentNotes = jsonNotes;
@@ -206,18 +222,18 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
   }
 
   Future<void> changePageAt(int index) async {
-    if (index <= widget.publication.datedTextManager!.datedTexts.length - 1 && index >= 0) {
-      widget.publication.datedTextManager!.selectedDatedTextId = index;
+    if (index <= _publication.datedTextManager!.datedTexts.length - 1 && index >= 0) {
+      _publication.datedTextManager!.selectedDatedTextId = index;
       controlsKey.currentState?.changeTitle();
 
-      DatedText currentDatedText = widget.publication.datedTextManager!.getCurrentDatedText();
+      DatedText currentDatedText = _publication.datedTextManager!.getCurrentDatedText();
       await currentDatedText.changePageAt();
       controlsKey.currentState?.changePageAt(index);
     }
   }
 
   Map<String, dynamic> _getPageData(int index) {
-    final dm = widget.publication.datedTextManager!;
+    final dm = _publication.datedTextManager!;
 
     if (index < 0 || index >= dm.datedTexts.length) {
       return {'title': '', 'html': '', 'className': '', 'audiosMarkers': '', 'isBibleChapter': false, 'error': 'out_of_bounds'};
@@ -228,7 +244,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
     final pub = datedText.publication;
 
     // Vérifier si la publication est toujours téléchargée
-    if (pub != widget.publication && !pub.isDownloadedNotifier.value) {
+    if (pub != _publication && !pub.isDownloadedNotifier.value) {
       // Publication supprimée ! Retourner une erreur pour que JS fasse le cleanup
       return {
         'title': '', 'html': '', 'className': '', 'audiosMarkers': '', 'isBibleChapter': false,
@@ -292,11 +308,11 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
 
   Future<void> _jumpToPage(int page, {int? startBlockId, int? endBlockId, String? articleId}) async {
     articleId ??= 'page-center';
-    if (page != widget.publication.datedTextManager!.selectedDatedTextId) {
-      _pageHistory.add(widget.publication.datedTextManager!.selectedDatedTextId); // Ajouter la page actuelle à l'historique
+    if (page != _publication.datedTextManager!.selectedDatedTextId) {
+      _pageHistory.add(_publication.datedTextManager!.selectedDatedTextId); // Ajouter la page actuelle à l'historique
       _currentPageHistory = page;
 
-      widget.publication.datedTextManager!.selectedDatedTextId = page;
+      _publication.datedTextManager!.selectedDatedTextId = page;
       await _controller.evaluateJavascript("jumpToPage($page, $startBlockId, $endBlockId, '$articleId');");
 
       controlsKey.currentState?.toggleControls(true);
@@ -424,7 +440,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
   Widget build(BuildContext context) {
     return AppPage(
         isWebview: true,
-        backgroundColor: Theme.of(context).brightness == Brightness.dark ? AppColors.grey111111 : AppColors.white,
+        backgroundColor: Theme.of(context).brightness == Brightness.dark ? AppColors.grey121212 : AppColors.white,
         body: Stack(
             children: [
               Padding(
@@ -474,7 +490,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
                             }
                           }
                 
-                          Media? media = await MediatorDatabase().getMediaItemFromLank(jwOrgUri.lank!, jwOrgUri.wtlocale.isEmpty ? widget.publication.mepsLanguage.symbol : jwOrgUri.wtlocale);
+                          Media? media = await MediatorDatabase().getMediaItemFromLank(jwOrgUri.lank!, jwOrgUri.wtlocale.isEmpty ? _publication.mepsLanguage.symbol : jwOrgUri.wtlocale);
                                 
                           if (media == null) {
                             if (await hasInternetConnection(context: context)) {
@@ -523,9 +539,9 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
                     final webViewData = WebViewSettingsService();
         
                     // États de visibilité depuis tes services/clés
-                    final publication = widget.publication;
-                    final firstIndex = widget.publication.datedTextManager!.selectedDatedTextId;
-                    final maxIndex = widget.publication.datedTextManager!.datedTexts.length - 1;
+                    final publication = _publication;
+                    final firstIndex = _publication.datedTextManager!.selectedDatedTextId;
+                    final maxIndex = _publication.datedTextManager!.datedTexts.length - 1;
 
                     final firstPageData = _getPageData(firstIndex);
 
@@ -547,6 +563,10 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
                     final map = {
                       // Configuration Thème & UI
                       'isDark': webViewData.theme == 'cc-theme--dark',
+                      'newDesign': EverarySettings().isNewDesign,
+            'progressiveBars': true,
+            'keepSystemBars': WebViewSettingsService().keepSystemBars.value,
+            'firstDialogDocked': EverarySettings().firstDialogDocked,
                       'fontSize': webViewData.fontSize,
                       'isRtl': publication.mepsLanguage.isRtl,
                       'lightPrimaryColor': toHex(EverarySettings().lightPrimaryColor),
@@ -568,7 +588,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
                       'topPadding': topPadding,
                       'bottomPadding': bottomPadding,
                       'appBarHeight': kToolbarHeight,
-                      'bottomNavBarHeight': kBottomNavigationBarHeight - 1,
+                      'bottomNavBarHeight': AppDimensions.bottomNavBarHeight() > 0 ? kBottomNavigationBarHeight - 1 : 0,
                       'audioPlayerHeight': kAudioWidgetHeight,
                       'noteWidgetHeight': kNoteHeight,
 
@@ -610,9 +630,10 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
             LoadingWidget(key: loadingKey),
 
             DailyTextControlsOverlay(key: controlsKey,
-                publication: widget.publication,
+                publication: _publication,
                 handleBackPress: handleBackPress,
-                jumpToPage: _jumpToPage
+                jumpToPage: _jumpToPage,
+                switchPublication: switchPublication
             ),
           ]
         )
@@ -679,7 +700,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
     controller.addJavaScriptHandler(
       handlerName: 'cleanupAndGetState',
       callback: (args) async {
-        final dm = widget.publication.datedTextManager!;
+        final dm = _publication.datedTextManager!;
         final cleaned = dm.cleanupDeletedPublications();
 
         // Recalculer les années adjacentes
@@ -716,7 +737,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
       handlerName: 'checkAdjacentYear',
       callback: (args) async {
         final direction = args[0] as String; // 'next' ou 'previous'
-        final dm = widget.publication.datedTextManager!;
+        final dm = _publication.datedTextManager!;
 
         if (direction == 'next') {
           final nextPub = await dm.getNextYearPublication(downloadedOnly: false);
@@ -743,7 +764,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
       handlerName: 'loadAdjacentYearTexts',
       callback: (args) async {
         final direction = args[0] as String; // 'next' ou 'previous'
-        final dm = widget.publication.datedTextManager!;
+        final dm = _publication.datedTextManager!;
 
         // Nettoyer les textes des publications supprimées avant toute navigation
         final cleaned = dm.cleanupDeletedPublications();
@@ -823,6 +844,19 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
       },
     );
 
+    // Position des barres pendant le scroll (voir BarsScroll) : 1 = visibles, 0 = masquées
+    controller.addJavaScriptHandler(
+      handlerName: 'onBarsProgress',
+      callback: (args) {
+        BarsScroll.instance.onJsProgress(
+          (args[0] as num).toDouble(),
+          args[1] == true,
+          onShow: () => controlsKey.currentState?.toggleOnScroll(true),
+          onHidden: () => controlsKey.currentState?.toggleOnScroll(false),
+        );
+      },
+    );
+
     controller.addJavaScriptHandler(
       handlerName: 'onScroll',
       callback: (args) {
@@ -850,7 +884,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
       handlerName: 'getUserdata',
       callback: (args) async {
         int index = args[0];
-        DatedText datedText = widget.publication.datedTextManager!.getDatedTextAt(index);
+        DatedText datedText = _publication.datedTextManager!.getDatedTextAt(index);
         await datedText.loadUserdata();
 
         return {
@@ -858,7 +892,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
           'notes': _notesController.getNotesByItem(datedText: datedText).map((note) => note.toMap()).toList(),
           'tags': _tagsController.tags.map((tag) => tag.toMap()).toList(),
           'inputFields': [],
-          'bookmarks': widget.publication.datedTextManager!.getCurrentDatedText().bookmarks,
+          'bookmarks': _publication.datedTextManager!.getCurrentDatedText().bookmarks,
         };
       },
     );
@@ -874,7 +908,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
         final Location? target = args.length > 4 ? locationFromJs(args[4]) : null;
 
         _blockRangesController.addBlockRanges(guid, styleIndex, colorIndex, blockRangeParagraphs,
-            datedText: target == null ? widget.publication.datedTextManager!.getCurrentDatedText() : null,
+            datedText: target == null ? _publication.datedTextManager!.getCurrentDatedText() : null,
             location: target);
       },
     );
@@ -883,7 +917,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
     controller.addJavaScriptHandler(
         handlerName: 'removeBlockRange',
         callback: (args) async {
-          DatedText datedText = widget.publication.datedTextManager!.getCurrentDatedText();
+          DatedText datedText = _publication.datedTextManager!.getCurrentDatedText();
           String userMarkGuid = args[0]['UserMarkGuid'];
           String? newUserMarkGuid = args[0]['NewUserMarkGuid'];
           bool showAlertDialog = args[0]['ShowAlertDialog'];
@@ -952,7 +986,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
     controller.addJavaScriptHandler(
       handlerName: 'getBlockRangeSnapshots',
       callback: (args) {
-        final datedText = widget.publication.datedTextManager!.getCurrentDatedText();
+        final datedText = _publication.datedTextManager!.getCurrentDatedText();
         final List<dynamic>? wanted = args.isNotEmpty ? args[0] as List<dynamic>? : null;
         final Location? target = args.length > 1 ? locationFromJs(args[1]) : null;
         final snapshots = <String, Map<String, dynamic>>{};
@@ -982,7 +1016,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
         final Location? target = locationFromJs(s['Location']);
         await _blockRangesController.addBlockRanges(
           guid, s['StyleIndex'], s['ColorIndex'], List<dynamic>.from(s['Ranges']),
-          datedText: target == null ? widget.publication.datedTextManager!.getCurrentDatedText() : null,
+          datedText: target == null ? _publication.datedTextManager!.getCurrentDatedText() : null,
           location: target,
         );
         return true;
@@ -1056,7 +1090,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
             blockIdentifier,
             0,
             colorIndex,
-            datedText: target == null ? widget.publication.datedTextManager!.getCurrentDatedText() : null,
+            datedText: target == null ? _publication.datedTextManager!.getCurrentDatedText() : null,
             location: target,
         );
 
@@ -1286,7 +1320,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
           };
         }
 
-        return await fetchVerses(payload, widget.publication);
+        return await fetchVerses(payload, _publication);
       },
     );
 
@@ -1331,7 +1365,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
         Map<String, dynamic>? extractPublication = await fetchExtractPublication(
           context,
           'daily',
-          widget.publication,
+          _publication,
           publication,
           mepsDocumentId,
           href,
@@ -1414,8 +1448,8 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
 
           // Vérifie si le document appartient à la publication courante (texte du jour)
           // Si oui, navigue directement dessus au lieu d'ouvrir une nouvelle page
-          if (mepsDocumentId != null && widget.publication.datedTextManager != null) {
-            final int pageIndex = widget.publication.datedTextManager!.getIndexFromMepsDocumentId(mepsDocumentId);
+          if (mepsDocumentId != null && _publication.datedTextManager != null) {
+            final int pageIndex = _publication.datedTextManager!.getIndexFromMepsDocumentId(mepsDocumentId);
             if (pageIndex >= 0) {
               // Le document est dans la publication courante : navigation interne
               await _jumpToPage(pageIndex, startBlockId: startParagraph, endBlockId: endParagraph);
@@ -1451,7 +1485,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
               mepsDocumentId?.toString(),
               null,
               issueTag == 0 ? null : issueTag.toString(),
-              publication?.mepsLanguage.symbol ?? widget.publication.mepsLanguage.symbol,
+              publication?.mepsLanguage.symbol ?? _publication.mepsLanguage.symbol,
               null,
             );
           }
@@ -1467,7 +1501,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
     controller.addJavaScriptHandler(
       handlerName: 'fetchCommentaries',
       callback: (args) async {
-        Map<String, dynamic>? versesCommentaries = await fetchCommentaries(context, widget.publication, args[0], _jumpToPage, _jumpToBlockId);
+        Map<String, dynamic>? versesCommentaries = await fetchCommentaries(context, _publication, args[0], _jumpToPage, _jumpToBlockId);
         return versesCommentaries;
       },
     );
@@ -1475,7 +1509,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
     controller.addJavaScriptHandler(
       handlerName: 'fetchFootnote',
       callback: (args) async {
-        Map<String, dynamic> footnote = await fetchFootnote(context, widget.publication, args[0]);
+        Map<String, dynamic> footnote = await fetchFootnote(context, _publication, args[0]);
         return footnote;
       },
     );
@@ -1483,7 +1517,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
     controller.addJavaScriptHandler(
       handlerName: 'fetchVersesReference',
       callback: (args) async {
-        Map<String, dynamic> versesReference = await fetchVersesReference(context, widget.publication, args[0]);
+        Map<String, dynamic> versesReference = await fetchVersesReference(context, _publication, args[0]);
         return versesReference;
       },
     );
@@ -1564,7 +1598,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
         final arg = args[0];
         final int id = arg['id'];
 
-        showDocumentShareDialog(context, widget.publication.documentsManager!.getCurrentDocument(), id: id);
+        showDocumentShareDialog(context, _publication.documentsManager!.getCurrentDocument(), id: id);
       },
     );
 
@@ -1593,7 +1627,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
           showVideoFloatingMenuAtPosition(
             context,
             args[0] as String,
-            widget.publication.mepsLanguage.symbol,
+            _publication.mepsLanguage.symbol,
             (args[1] as num).toDouble(),
             (args[2] as num).toDouble(),
           );
@@ -1630,7 +1664,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
         int? issue = uri.queryParameters['issue'] != null ? int.parse(uri.queryParameters['issue']!) : null;
         int? docId = uri.queryParameters['docid'] != null ? int.parse(uri.queryParameters['docid']!) : null;
         int? track = uri.queryParameters['track'] != null ? int.parse(uri.queryParameters['track']!) : null;
-        String? langwritten = uri.queryParameters['langwritten'] ?? uri.queryParameters['wtlocale'] ?? widget.publication.mepsLanguage.symbol;
+        String? langwritten = uri.queryParameters['langwritten'] ?? uri.queryParameters['wtlocale'] ?? _publication.mepsLanguage.symbol;
         int? langId = uri.queryParameters['langId'] != null ? int.parse(uri.queryParameters['langId']!) : null;
 
         Media? media;
@@ -1706,7 +1740,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
         final track = uri.queryParameters['track'];
         final issue = uri.queryParameters['issue'];
         final fileformat = uri.queryParameters['fileformat'];
-        final langwritten = uri.queryParameters['langwritten'] ?? widget.publication.mepsLanguage.symbol;
+        final langwritten = uri.queryParameters['langwritten'] ?? _publication.mepsLanguage.symbol;
                   
         if ((pub != null || docId != null)) {
           // PDF : renvoyé au JS (pages en images) pour être affiché dans le dialogue d'extrait
@@ -1723,7 +1757,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
     controller.addJavaScriptHandler(
       handlerName: 'openPdfDocument',
       callback: (args) async {
-        await openPdfDocumentFromLink(context, args[0] as String, widget.publication.mepsLanguage.symbol);
+        await openPdfDocumentFromLink(context, args[0] as String, _publication.mepsLanguage.symbol);
       },
     );
 

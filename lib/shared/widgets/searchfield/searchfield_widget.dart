@@ -136,7 +136,7 @@ class _SearchFieldWidgetState extends State<SearchFieldWidget> {
       );
     }
     return SuggestionDecoration(
-      color: Theme.of(context).brightness == Brightness.dark ? AppColors.grey111111 : AppColors.white,
+      color: Theme.of(context).brightness == Brightness.dark ? AppColors.grey121212 : AppColors.white,
     );
   }
 
@@ -335,7 +335,7 @@ SearchInputDecoration buildSearchInputDecoration(BuildContext context, ValueNoti
     filled: true,
     isDense: true, // supprime la hauteur minimale de 48 px
     visualDensity: VisualDensity.compact,
-    contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.s10, vertical: 12),
+    contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.s10, vertical: 8),
     border: InputBorder.none,
     enabledBorder: InputBorder.none,
     focusedBorder: InputBorder.none,

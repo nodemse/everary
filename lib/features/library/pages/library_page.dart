@@ -281,13 +281,13 @@ class LibraryPageState extends State<LibraryPage> with TickerProviderStateMixin 
       body: Column(
         children: [
           ColoredBox(
-            color: isDark ? AppColors.grey111111 : AppColors.white,
+            color: isDark ? AppColors.grey121212 : AppColors.white,
             child: TabBar(
               controller: controller,
               isScrollable: true,
               tabs: [for (final tab in tabs) Tab(text: _tabLabel(tab))],
               dividerHeight: 1,
-              dividerColor: AppColors.grey5B5B5B,
+              dividerColor: EverarySettings().isNewDesign ? null : AppColors.grey5B5B5B,
             ),
           ),
           Expanded(

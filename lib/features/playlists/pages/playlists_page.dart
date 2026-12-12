@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 
 import 'package:everary/app/shell/app_page.dart';
 import 'package:everary/app/shell/main_app_bar.dart';
@@ -212,7 +213,7 @@ class _PlaylistsPageState extends State<PlaylistsPage> {
                                     top: -5,
                                     end: -8,
                                     child: PopupMenuButton(
-                                      icon: const Icon(JwIcons.three_dots_horizontal, color: AppColors.greyC0C0C0),
+                                      icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, AppColors.greyC0C0C0)),
                                       itemBuilder: (context) => [
                                         buildPopupMenuItem(JwIcons.pencil, i18n().action_rename, () async {
                                           await showEditTagDialog(context, playlist);

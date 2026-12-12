@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/app/services/config/settings_service.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:provider/provider.dart';
 
 import 'package:everary/core/ui/app_colors.dart';
@@ -207,10 +209,11 @@ class RectangleMediaItemItem extends StatelessWidget {
             const AnimationStyle(curve: Curves.ease),
             0.5,
           ),
-          icon: Icon(JwIcons.three_dots_horizontal, color: greyColor),
+          icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, greyColor)),
           itemBuilder: (context) => media is Audio
               ? [
             getMediaShareItem(context, media as Audio),
+            getMediaAddToHomeItem(context, media as Audio),
             getMediaAddPlaylistItem(context, media as Audio),
             getAudioLanguagesItem(context, media as Audio),
             getMediaFavoriteItem(media as Audio),
@@ -219,6 +222,7 @@ class RectangleMediaItemItem extends StatelessWidget {
             getCopyLyricsItem(media as Audio)
           ] : media is Video ? [
             getMediaShareItem(context, media as Video),
+            getMediaAddToHomeItem(context, media as Video),
             getMediaAddPlaylistItem(context, media as Video),
             getVideoAddNoteItem(context, media as Video),
             getVideoLanguagesItem(context, media as Video),
@@ -241,7 +245,9 @@ class RectangleMediaItemItem extends StatelessWidget {
     final bool isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
     // Simplifie le calcul de la couleur de fond
-    final Color itemBackgroundColor = backgroundColor ?? (isDarkMode ? AppColors.grey292929 : AppColors.white);
+    final bool jw = EverarySettings().isNewDesign;
+    final Color itemBackgroundColor = backgroundColor ?? (jw ? Colors.transparent : (isDarkMode ? AppColors.grey292929 : AppColors.white));
+    final Color jwTitleColor = isDarkMode ? AppColors.linkBlueDark : AppColors.linkBlueLight;
     final Color subtitleColor = isDarkMode ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B;
     final Color greyColor = isDarkMode ? AppColors.grey8E8E8E : AppColors.grey757575;
 
@@ -261,12 +267,16 @@ class RectangleMediaItemItem extends StatelessWidget {
                   SizedBox(
                     height: itemHeight,
                     width: itemHeight,
-                    child: ClipRRect(
-                      child: ImageCachedWidget(
-                        imageUrl: imageUrl,
-                        icon: media is Audio ? JwIcons.headphones__simple : JwIcons.video,
-                        height: itemHeight,
-                        width: itemHeight,
+                    child: Padding(
+                      padding: EdgeInsets.all(jw ? 4 : 0),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(jw ? kRoundedBorderRadius : 0),
+                        child: ImageCachedWidget(
+                          imageUrl: imageUrl,
+                          icon: media is Audio ? JwIcons.headphones__simple : JwIcons.video,
+                          height: jw ? itemHeight - 8 : itemHeight,
+                          width: jw ? itemHeight - 8 : itemHeight,
+                        ),
                       ),
                     ),
                   ),
@@ -296,7 +306,7 @@ class RectangleMediaItemItem extends StatelessWidget {
                             style: TextStyle(
                               height: 1.2,
                               fontSize: 14,
-                              color: Theme.of(context).secondaryHeaderColor,
+                              color: jw ? jwTitleColor : Theme.of(context).secondaryHeaderColor,
                             ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,

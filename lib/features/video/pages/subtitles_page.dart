@@ -501,7 +501,7 @@ class _SubtitlesPageState extends State<SubtitlesPage>
 
     return AppPage(
       isWebview: true,
-      backgroundColor: isDarkMode ? AppColors.grey111111 : AppColors.white,
+      backgroundColor: isDarkMode ? AppColors.grey121212 : AppColors.white,
       body: Stack(
         children: [
           Padding(
@@ -643,6 +643,7 @@ class _SubtitlesPageState extends State<SubtitlesPage>
 
                   final map = {
                     'isDark': webViewData.theme == 'cc-theme--dark',
+                    'newDesign': EverarySettings().isNewDesign,
                     'fontSize': webViewData.fontSize,
                     'isRtl': false, // TODO : Récupérer la direction du texte
                     'lightPrimaryColor': toHex(
@@ -666,7 +667,7 @@ class _SubtitlesPageState extends State<SubtitlesPage>
                     'topPadding': topPadding,
                     'bottomPadding': bottomPadding,
                     'appBarHeight': kToolbarHeight,
-                    'bottomNavBarHeight': kBottomNavigationBarHeight - 1,
+                    'bottomNavBarHeight': AppDimensions.bottomNavBarHeight() > 0 ? kBottomNavigationBarHeight - 1 : 0,
                     'audioPlayerHeight': kAudioWidgetHeight,
                     'noteWidgetHeight': kNoteHeight,
 

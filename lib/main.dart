@@ -5,6 +5,8 @@ import 'dart:ui' show FlutterView;
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:everary/core/ui/linux_smooth_wheel.dart';
+import 'package:everary/core/utils/linux_desktop_integration.dart';
 import 'package:flutter/src/foundation/_features.dart' show isWindowingEnabled;
 import 'package:flutter_chrome_cast/_google_cast_context/google_cast_context.dart';
 import 'package:flutter_chrome_cast/entities/cast_options.dart';
@@ -49,6 +51,8 @@ Future<void> main(List<String> args) async {
   }
 
   WidgetsFlutterBinding.ensureInitialized();
+  LinuxSmoothWheel.install(); // molette douce (Linux uniquement)
+  unawaited(LinuxDesktopIntegration.ensureInstalled()); // icône + entrée de menu (AppImage Linux)
 
   // Vérifier si on est lancé comme écran arrière mobile (presentation_displays)
   // Le plugin passe la route initiale au nouveau moteur Flutter

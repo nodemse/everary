@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/core/ui/theme_extensions.dart';
 import 'package:everary/core/utils/format_utils.dart';
 import 'package:everary/data/models/media/audio.dart';
@@ -11,6 +13,7 @@ import 'package:everary/data/models/media/video.dart';
 import 'package:everary/shared/actions/audio_actions.dart';
 import 'package:everary/shared/actions/media_menu_items.dart';
 import 'package:everary/shared/actions/video_actions.dart';
+import 'package:everary/shared/widgets/blurred_backdrop_image.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
 import 'package:everary/shared/widgets/multi_value_listenable_builder.dart';
 
@@ -20,15 +23,20 @@ class HomeSquareMediaItemItem extends StatelessWidget {
 
   const HomeSquareMediaItemItem({super.key, required this.media, this.favorite = false});
 
-  Widget _buildPopupMenu() {
-    return PositionedDirectional(
-      top: -5,
-      end: -8,
-      child: PopupMenuButton(
+  /// [inline] (nouveau design) : bouton « ⋯ » à côté du titre, sans position absolue.
+  Widget _buildPopupMenu({bool inline = false, Color? color}) {
+    final Widget button = PopupMenuButton(
+        padding: inline ? EdgeInsets.zero : const EdgeInsets.all(8),
+        iconSize: inline ? 20 : 24,
         useRootNavigator: true,
-        icon: const Icon(JwIcons.three_dots_horizontal, color: AppColors.white, shadows: [Shadow(color: AppColors.black, blurRadius: 20)]),
+        icon: Icon(
+          JwIcons.three_dots_horizontal,
+          color: inline ? color : AppColors.white,
+          shadows: inline ? null : const [Shadow(color: AppColors.black, blurRadius: 20)],
+        ),
         itemBuilder: (context) => media is Audio ? [
           getMediaShareItem(context, media as Audio),
+          getMediaAddToHomeItem(context, media as Audio),
           getMediaAddPlaylistItem(context, media as Audio),
           getAudioLanguagesItem(context, media as Audio),
           getMediaFavoriteItem(media as Audio),
@@ -38,6 +46,7 @@ class HomeSquareMediaItemItem extends StatelessWidget {
         ]
             : media is Video ? [
           getMediaShareItem(context, media as Video),
+          getMediaAddToHomeItem(context, media as Video),
           getMediaAddPlaylistItem(context, media as Video),
           getVideoAddNoteItem(context, media as Video),
           getVideoLanguagesItem(context, media as Video),
@@ -46,8 +55,9 @@ class HomeSquareMediaItemItem extends StatelessWidget {
           getShowSubtitlesItem(context, media as Video),
           getCopySubtitlesItem(context, media as Video),
         ] : [],
-      ),
-    );
+      );
+    if (inline) return button;
+    return PositionedDirectional(top: -5, end: -8, child: button);
   }
 
   Widget _buildDynamicButton() {
@@ -164,7 +174,11 @@ class HomeSquareMediaItemItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final itemHeight = AppDimensions.itemHeight();
+    final bool jw = EverarySettings().isNewDesign;
+    final double itemWidth = AppDimensions.itemWidth();
+    final double imageHeight = AppDimensions.itemImageHeight();
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final Color titleColor = isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight;
 
     return Material(
       color: Theme.of(context).scaffoldBackgroundColor,
@@ -173,7 +187,7 @@ class HomeSquareMediaItemItem extends StatelessWidget {
             media.showPlayer(context);
           },
           child: SizedBox(
-            width: itemHeight,
+            width: itemWidth,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -181,62 +195,89 @@ class HomeSquareMediaItemItem extends StatelessWidget {
                   children: [
                     ClipRRect(
                       borderRadius: BorderRadius.circular(kRoundedBorderRadius),
-                      child: ImageCachedWidget(
-                        imageUrl: media.images?.squareImageUrl ?? media.images?.squareFullSizeImageUrl,
-                        icon: media is Audio ? JwIcons.headphones__simple : JwIcons.video,
-                        height: itemHeight,
-                        width: itemHeight,
-                      ),
+                      child: (jw && (media.images?.wideImageUrl ?? media.images?.wideFullSizeImageUrl) == null)
+                          // Pas d'image large : vignette carrée centrée sur un fond flouté, zoomé et assombri
+                          ? BlurredBackdropImage(
+                              imageUrl: media.images?.squareImageUrl ?? media.images?.squareFullSizeImageUrl,
+                              icon: media is Audio ? JwIcons.headphones__simple : JwIcons.video,
+                              height: imageHeight,
+                              width: itemWidth,
+                            )
+                          : ImageCachedWidget(
+                              imageUrl: jw
+                                  ? (media.images?.wideImageUrl ?? media.images?.wideFullSizeImageUrl)
+                                  : (media.images?.squareImageUrl ?? media.images?.squareFullSizeImageUrl),
+                              icon: media is Audio ? JwIcons.headphones__simple : JwIcons.video,
+                              height: imageHeight,
+                              width: itemWidth,
+                            ),
                     ),
 
                     PositionedDirectional(
-                      top: 0,
+                      top: jw ? null : 0,
+                      bottom: jw ? 0 : null,
                       start: 0,
                       child: Container(
                         color: AppColors.black.withValues(alpha: 0.85),
                         padding: const EdgeInsets.only(left: AppSpacing.s2, right: AppSpacing.s4, top: AppSpacing.s2, bottom: AppSpacing.s2),
                         child: Row(
-                          mainAxisSize: MainAxisSize.min, // S'assure que le Row ne prend que l'espace nécessaire
+                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            media is Audio 
-                              ? Icon(JwIcons.headphones__simple, size: 8, color: AppColors.white) 
-                              : const Icon(Icons.play_arrow, size: 8, color: AppColors.white), // Utilisation d'une Icon au lieu du texte
+                            media is Audio
+                              ? const Icon(JwIcons.headphones__simple, size: 8, color: AppColors.white)
+                              : const Icon(Icons.play_arrow, size: 8, color: AppColors.white),
                             const SizedBox(width: AppSpacing.s5),
                             Text(
                               formatDuration(media.duration),
-                              style: const TextStyle(
-                                color: AppColors.white, 
-                                fontSize: 10.5,
-                                height: 1.1, // Optionnel : ajuste l'alignement vertical du texte si besoin
-                              ),
+                              style: const TextStyle(color: AppColors.white, fontSize: 10.5, height: 1.1),
                             ),
                           ],
                         ),
                       ),
                     ),
 
-                    _buildPopupMenu(),
+                    if (!jw) _buildPopupMenu(),
 
                     _buildDynamicButton(),
 
-                    _buildProgressBar(itemHeight),
+                    _buildProgressBar(itemWidth),
                   ],
                 ),
 
                 const SizedBox(height: AppSpacing.s4),
-                SizedBox(
-                  width: itemHeight,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s2),
-                    child: Text(
-                      media.title,
-                      style: context.appStyles.squareTitle,
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.start,
+                if (!jw)
+                  SizedBox(
+                    width: itemWidth,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s2),
+                      child: Text(
+                        media.title,
+                        style: context.appStyles.squareTitle,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.start,
+                      ),
                     ),
+                  )
+                else
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          media.title,
+                          style: TextStyle(fontSize: 15, height: 1.2, color: titleColor),
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 24,
+                        height: 24,
+                        child: _buildPopupMenu(inline: true, color: Theme.of(context).primaryColor),
+                      ),
+                    ],
                   ),
-                ),
               ],
             ),
           )

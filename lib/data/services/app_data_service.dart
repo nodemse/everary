@@ -17,6 +17,7 @@ import 'package:everary/core/storage/database_paths.dart';
 import 'package:everary/core/utils/network_utils.dart';
 import 'package:everary/data/databases/catalog_database.dart';
 import 'package:everary/data/databases/database_utils.dart';
+import 'package:everary/data/databases/history_database.dart';
 import 'package:everary/data/databases/mediator_database.dart';
 import 'package:everary/data/databases/meps_unit_database.dart';
 import 'package:everary/data/databases/userdata_database.dart';
@@ -498,6 +499,10 @@ class AppDataService {
     final MepsLanguage libraryLanguage = settings.libraryLanguage.value;
     final MepsLanguage workshipLanguage = settings.workshipLanguage.value;
 
+    // Option désactivée : rien à charger, donc plus de squelette (sinon la section « Fréquemment
+    // utilisés » restait en squelette jusqu'à la fin du chargement du catalogue, voire à jamais).
+    if (!settings.hasFrequentlyUsedPublications) frequentlyUsedLoaded.value = true;
+
     // ① Tâches indépendantes du catalogue : lancées tout de suite, sans attendre.
     final Future<AppLocalizations>? localizations = isFirst ? i18nLocale(settings.locale) : null;
 
@@ -693,30 +698,14 @@ class AppDataService {
       await _guard('texte du jour / réunions', () => _loadDailyTextAndMeetingsPubs(db, loadDailyText: loadDailyText, loadWorkship: loadWorkship));
     }
 
-    final attachments = <String, String>{
-      if (isHistoryFileExist) 'history': getHistoryDatabasePath(),
-    };
-    bool attached = false;
-    bool historyAttached = false;
-
-    try {
-      // ATTACH peut échouer avec SQLITE_BUSY si une autre connexion touche
-      // le même fichier au même instant : on réessaie quelques fois.
-      // Aucun DETACH tant qu'une autre requête du catalogue utilise l'historique.
-      await _retryOnBusy(() => CatalogDatabase().acquireAttached(attachments));
-      attached = true;
-      historyAttached = isHistoryFileExist;
-    }
-    catch (e, stackTrace) {
-      AppLogger.logger.e('Erreur lors de l\'attachement de la base d\'historique', error: e, stackTrace: stackTrace);
-    }
-
-    try {
+    // Plus d'ATTACH de history sur la Home : l'historique est lu via sa propre connexion
+    // (voir fetchFrequentlyUsedPublications) → pas de verrou, pas de SQLITE_BUSY, pas de DETACH.
+    {
       // Les sections se chargent DANS L'ORDRE OÙ ELLES S'AFFICHENT sur la Home (de haut en bas) :
       // texte du jour, article, favoris (déjà lancés plus haut), puis :
       //   ③ les plus utilisées  ④ boîte à outils (pubs puis médias)  ⑤ nouveautés (pubs puis médias)
-      if (loadFrequentlyUsed && historyAttached) {
-        await _guard('publications fréquentes', () => fetchFrequentlyUsedPublications(db, historyAttached));
+      if (loadFrequentlyUsed && isHistoryFileExist) {
+        await _guard('publications fréquentes', () => fetchFrequentlyUsedPublications(db));
       }
 
       if (loadToolbox) {
@@ -738,10 +727,6 @@ class AppDataService {
       if (loadWorkship) {
         await _guard('autres réunions', () => _loadOtherMeetingsPublications(db, settings.workshipLanguage.value));
       }
-    }
-    finally {
-      // Libération comptée : le DETACH n'a lieu que quand plus personne n'utilise la base.
-      if (attached) await CatalogDatabase().releaseAttached(attachments.keys);
     }
   }
 
@@ -934,28 +919,44 @@ class AppDataService {
   }
 
   /// Exécutée sur la connexion du catalogue avec 'history' attachée.
-  Future<void> fetchFrequentlyUsedPublications(DatabaseExecutor db, bool isHistoryFileExist, {limit = 10}) async {
-    String publicationSelectQuery = CatalogDatabase.publicationSelectQuery;
+  /// Sans ATTACH : (1) le top des visites est lu dans history.db (sa propre connexion),
+  /// (2) seules ces publications sont chargées depuis le catalogue, (3) l'ordre est rétabli en Dart.
+  Future<void> fetchFrequentlyUsedPublications(DatabaseExecutor db, {int limit = 10}) async {
+    // Marge : certaines publications de l'historique peuvent ne plus exister dans le catalogue.
+    final top = await HistoryDatabase().database.rawQuery('''
+      SELECT KeySymbol, IssueTagNumber, MepsLanguageId, SUM(VisitCount) AS TotalVisits
+      FROM History
+      WHERE KeySymbol IS NOT NULL AND MepsLanguageId IS NOT NULL
+      GROUP BY KeySymbol, IssueTagNumber, MepsLanguageId
+      ORDER BY TotalVisits DESC
+      LIMIT ${limit * 4};
+    ''');
+    if (top.isEmpty) return;
 
-    if (isHistoryFileExist) {
-      final List<Map<String, Object?>> result2 = await db.rawQuery('''
-        SELECT DISTINCT
-          SUM(hp.VisitCount) AS TotalVisits,
-          $publicationSelectQuery
-        FROM history.History hp
-        INNER JOIN Publication p ON p.KeySymbol = hp.KeySymbol 
-          AND p.IssueTagNumber = hp.IssueTagNumber 
-          AND p.MepsLanguageId = hp.MepsLanguageId
-        INNER JOIN PublicationAsset pa ON p.Id = pa.PublicationId
-        LEFT JOIN PublicationAttributeMap pam ON p.Id = pam.PublicationId
-        GROUP BY p.KeySymbol, p.IssueTagNumber, p.MepsLanguageId
-        ORDER BY TotalVisits DESC
-        LIMIT $limit;
-      ''');
+    final conditions = List.filled(top.length, '(p.KeySymbol = ? AND p.IssueTagNumber = ? AND p.MepsLanguageId = ?)').join(' OR ');
+    final args = [for (final r in top) ...[r['KeySymbol'], r['IssueTagNumber'] ?? 0, r['MepsLanguageId']]];
 
-      if (result2.isNotEmpty) {
-        frequentlyUsed.value = result2.map((item) => Publication.fromJson(item)).toList();
-      }
+    final rows = await db.rawQuery('''
+      SELECT
+        ${CatalogDatabase.publicationSelectQuery}
+      FROM Publication p
+      INNER JOIN PublicationAsset pa ON p.Id = pa.PublicationId
+      LEFT JOIN PublicationAttributeMap pam ON p.Id = pam.PublicationId
+      WHERE $conditions
+      GROUP BY p.KeySymbol, p.IssueTagNumber, p.MepsLanguageId;
+    ''', args);
+
+    final byKey = {
+      for (final r in rows) '${r['KeySymbol']}|${r['IssueTagNumber']}|${r['MepsLanguageId']}': r,
+    };
+
+    final ordered = <Publication>[];
+    for (final r in top) {
+      final row = byKey['${r['KeySymbol']}|${r['IssueTagNumber'] ?? 0}|${r['MepsLanguageId']}'];
+      if (row != null) ordered.add(Publication.fromJson(row));
+      if (ordered.length >= limit) break;
     }
+
+    if (ordered.isNotEmpty) frequentlyUsed.value = ordered;
   }
 }

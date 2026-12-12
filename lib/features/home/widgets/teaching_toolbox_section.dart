@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/features/home/widgets/home_section_title.dart';
+
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/ui/app_colors.dart';
@@ -122,9 +124,9 @@ class TeachingToolboxSection extends StatelessWidget {
                       _buildHeader(context, contentPadding),
                       const SizedBox(height: kSpacingTitle),
                       SizedBox(
-                        height: itemHeight + 40,
+                        height: AppDimensions.rowHeight(40),
                         child: DesktopScrollArrows(
-                          arrowAreaHeight: itemHeight, // flèches centrées sur l'image
+                          arrowAreaHeight: AppDimensions.itemImageHeight(), // flèches centrées sur l'image
                           builder: (context, controller) => ListView.separated(
                             controller: controller,
                             padding: EdgeInsets.symmetric(horizontal: contentPadding),
@@ -139,13 +141,13 @@ class TeachingToolboxSection extends StatelessWidget {
                       ),
                     ],
 
-                    if (hasMainItems && hasTracts) const SizedBox(height: AppSpacing.s10),
+                    if (hasMainItems && hasTracts) SizedBox(height: EverarySettings().isNewDesign ? AppSpacing.s20 : AppSpacing.s10),
 
                     if (hasTracts) ...[
                       SizedBox(
-                        height: itemHeight + 20,
+                        height: AppDimensions.rowHeight(20),
                         child: DesktopScrollArrows(
-                          arrowAreaHeight: itemHeight, // flèches centrées sur l'image
+                          arrowAreaHeight: AppDimensions.itemImageHeight(), // flèches centrées sur l'image
                           builder: (context, controller) => ListView.separated(
                             controller: controller,
                             padding: EdgeInsets.symmetric(horizontal: contentPadding),
@@ -178,20 +180,7 @@ class TeachingToolboxSection extends StatelessWidget {
           onTap: () => showPage(const TeachingToolboxPage()),
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: contentPadding),
-            child: Row(
-              children: [
-                Text(
-                  i18n().navigation_ministry,
-                  style: context.appStyles.labelTitle,
-                ),
-                const SizedBox(width: kSpacingTitle),
-                Icon(
-                  JwIcons.chevron_right,
-                  color: Theme.of(context).secondaryHeaderColor,
-                  size: 24,
-                ),
-              ],
-            ),
+            child: HomeSectionTitleRow(text: i18n().navigation_ministry),
           ),
         ),
         Padding(
@@ -208,10 +197,12 @@ class TeachingToolboxSection extends StatelessWidget {
                     }
                   });
                 },
-                child: Text(
-                  mepsLanguage.vernacularName ?? mepsLanguage.englishName ?? '',
-                  style: TextStyle(color: Theme.of(context).primaryColor),
-                ),
+                child: EverarySettings().isNewDesign
+                    ? Icon(JwIcons.language, color: Theme.of(context).primaryColor)
+                    : Text(
+                        mepsLanguage.vernacularName ?? mepsLanguage.englishName ?? '',
+                        style: TextStyle(color: Theme.of(context).primaryColor),
+                      ),
               );
             },
           ),

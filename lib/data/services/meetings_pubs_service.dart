@@ -19,6 +19,10 @@ void refreshPublicTalks() {
 // Variable globale ou dans ton service pour suivre la dernière date demandée
 DateTime? _lastRequestedDate;
 
+/// Semaine pour laquelle AppDataService().midweekMeeting / weekendMeeting sont actuellement chargés
+/// (la page Réunions peut afficher une autre semaine que la semaine en cours).
+DateTime? get lastRequestedMeetingsDate => _lastRequestedDate;
+
 // Clé (publications + jour) de la dernière récupération COMPLÈTE : évite de refaire
 // les mêmes requêtes quand la page Culte s'ouvre après le préchargement.
 String? _lastLoadedKey;

@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/features/home/widgets/home_section_title.dart';
+
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/ui/app_colors.dart';
@@ -217,20 +219,7 @@ class _WhatsNewSectionState extends State<WhatsNewSection> {
           onTap: () => showPage(const WhatsNewPage()),
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: contentPadding),
-            child: Row(
-              children: [
-                Text(
-                  i18n().navigation_whats_new,
-                  style: context.appStyles.labelTitle,
-                ),
-                SizedBox(width: kSpacingTitle),
-                Icon(
-                  JwIcons.chevron_right,
-                  color: Theme.of(context).secondaryHeaderColor,
-                  size: 24,
-                ),
-              ],
-            ),
+            child: HomeSectionTitleRow(text: i18n().navigation_whats_new),
           ),
         ),
         // Langues choisies (plusieurs possibles) : un clic ouvre le choix avec cases à cocher.
@@ -243,13 +232,15 @@ class _WhatsNewSectionState extends State<WhatsNewSection> {
                 return GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => chooseWhatsNewLanguages(context),
-                  child: Text(
-                    whatsNewLanguagesLabel(currentWhatsNewLanguages()),
-                    style: TextStyle(color: Theme.of(context).primaryColor),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.end,
-                  ),
+                  child: EverarySettings().isNewDesign
+                      ? Icon(JwIcons.speech_balloon_language_plus, color: Theme.of(context).primaryColor)
+                      : Text(
+                          whatsNewLanguagesLabel(currentWhatsNewLanguages()),
+                          style: TextStyle(color: Theme.of(context).primaryColor),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.end,
+                        ),
                 );
               },
             ),

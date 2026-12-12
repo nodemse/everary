@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 
+import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
@@ -25,6 +27,10 @@ class RectanglePdfItem extends StatelessWidget {
     final bool isDark = theme.brightness == Brightness.dark;
     final Color subtitleColor = isDark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B;
     final Color greyColor = isDark ? AppColors.grey8E8E8E : AppColors.grey757575;
+    // Nouveau design : comme RectanglePublicationItem (ligne sans fond, vignette arrondie, titre en bleu lien,
+    // symbole juste sous le titre).
+    final bool jw = EverarySettings().isNewDesign;
+    final Color titleColor = isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight;
 
     final String yearSymbol = pdf.year > 0
         ? '${formatYear(pdf.year, localeCode: pdf.mepsLanguage.getSafeLocale())} · ${pdf.keySymbol}'
@@ -32,7 +38,7 @@ class RectanglePdfItem extends StatelessWidget {
 
     return RepaintBoundary(
       child: Material(
-        color: isDark ? AppColors.grey292929 : AppColors.white,
+        color: jw ? Colors.transparent : (isDark ? AppColors.grey292929 : AppColors.white),
         child: InkWell(
           onTap: () => showPage(PdfViewerPage(pdf: pdf)),
           child: SizedBox(
@@ -44,27 +50,42 @@ class RectanglePdfItem extends StatelessWidget {
                     SizedBox(
                       height: itemHeight,
                       width: itemHeight,
-                      child: ImageCachedWidget(
-                        imageUrl: null,
-                        icon: pdf.category?.icon ?? JwIcons.document,
-                        height: itemHeight,
-                        width: itemHeight,
-                      ),
+                      child: jw
+                          ? Padding(
+                              padding: const EdgeInsets.all(4),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(kRoundedBorderRadius),
+                                child: ImageCachedWidget(
+                                  imageUrl: null,
+                                  icon: pdf.category?.icon ?? JwIcons.document,
+                                  height: itemHeight,
+                                  width: itemHeight,
+                                ),
+                              ),
+                            )
+                          : ImageCachedWidget(
+                              imageUrl: null,
+                              icon: pdf.category?.icon ?? JwIcons.document,
+                              height: itemHeight,
+                              width: itemHeight,
+                            ),
                     ),
                     Expanded(
                       child: Padding(
-                        padding: const EdgeInsetsDirectional.only(start: 6, end: 25.0, top: 4, bottom: 2.0),
+                        padding: EdgeInsetsDirectional.only(start: jw ? 10 : 6, end: 25.0, top: jw ? 2 : 4, bottom: 2.0),
                         child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisAlignment: jw ? MainAxisAlignment.start : MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
                               pdf.title,
-                              style: TextStyle(height: 1.2, fontSize: 14.5, color: theme.secondaryHeaderColor),
+                              style: jw
+                                  ? TextStyle(height: 1.1, fontSize: 14.5, color: titleColor)
+                                  : TextStyle(height: 1.2, fontSize: 14.5, color: theme.secondaryHeaderColor),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                             ),
-                            const Spacer(),
+                            if (jw) const SizedBox(height: AppSpacing.s4) else const Spacer(),
                             Text(yearSymbol, style: TextStyle(fontSize: 11, color: subtitleColor)),
                           ],
                         ),
@@ -77,7 +98,7 @@ class RectanglePdfItem extends StatelessWidget {
                   end: -8,
                   child: PopupMenuButton<String>(
                     useRootNavigator: true,
-                    icon: Icon(JwIcons.three_dots_horizontal, color: greyColor),
+                    icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, greyColor)),
                     itemBuilder: (context) => [
                       PopupMenuItem(
                         value: 'share',

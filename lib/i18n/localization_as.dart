@@ -331,6 +331,9 @@ class AppLocalizationsAs extends AppLocalizations {
   String get action_full_screen_exit => 'ফুল স্ক্ৰীনৰ পৰা বাহিৰলৈ আহক';
 
   @override
+  String get action_keep_system_bars => 'Conserver les barres système';
+
+  @override
   String get action_go_to_playlist => 'প্লেলিষ্টত যাওক';
 
   @override
@@ -917,6 +920,9 @@ class AppLocalizationsAs extends AppLocalizations {
 
   @override
   String get label_media_gallery => 'মিডিয়া গেলেৰি';
+
+  @override
+  String get label_memorial => 'স্মৃতিচিহ্ন';
 
   @override
   String get label_more => 'অন্যান্য';
@@ -3307,6 +3313,30 @@ class AppLocalizationsAs extends AppLocalizations {
       'যদি কেৱল এটা দস্তাবেজ থাকে, তেন্তে মেনু নোখোৱাকৈয়ে ইয়াক খোলক।';
 
   @override
+  String get settings_display_preferences_upper => 'প্ৰদৰ্শন';
+
+  @override
+  String get settings_show_preaching_tab => 'প্ৰচাৰ টেব দেখুৱাওক';
+
+  @override
+  String get settings_show_preaching_tab_subtitle =>
+      'নেভিগেশ্বন বাৰত প্ৰচাৰ টেব দেখুৱাওক বা লুকুৱাওক।';
+
+  @override
+  String get settings_first_dialog_docked => 'প্ৰথম উইণ্ড\' তলত স্থিৰ কৰা';
+
+  @override
+  String get settings_first_dialog_docked_subtitle =>
+      'পৰ্ট্ৰেইটত প্ৰথম উইণ্ড\' (পদ, টোকা আদি) স্ক্ৰীনৰ তলত স্থিৰ হয় আৰু ওপৰলৈ মেলি যায়। নহ\'লে ই এটা ভাহি থকা উইণ্ড\' হৈ থাকে। প্ৰয়োগ কৰিবলৈ পুনৰ খোলক।';
+
+  @override
+  String get settings_new_design => 'নতুন ডিজাইন (বেটা)';
+
+  @override
+  String get settings_new_design_subtitle =>
+      'এপৰ নতুন ৰূপ চেষ্টা কৰক। জানুৱাৰীত ই ডিফ\'ল্ট ৰূপে সক্ৰিয় হ\'ব।';
+
+  @override
   String get settings_appearance_frequently_used => 'সঘনাই ব্যৱহৃত প্ৰকাশনসমূহ';
 
   @override
@@ -5344,4 +5374,140 @@ class AppLocalizationsAs extends AppLocalizations {
   String publication_fileformat(Object format) {
     return 'ফৰ্মেট(সমূহ): $format';
   }
+
+  @override
+  String get widget_publication => 'প্ৰকাশনা';
+
+  @override
+  String get widget_publication_desc =>
+      'আপোনাৰ হ\'ম স্ক্ৰীনত এটা প্ৰকাশনা দেখুৱায়';
+
+  @override
+  String get widget_daily_text => 'দিনৰ পদ';
+
+  @override
+  String get widget_daily_text_desc => 'বাইবেলৰ পদৰ সৈতে দিনৰ পদ';
+
+  @override
+  String get widget_meeting => 'সভাসমূহ';
+
+  @override
+  String get widget_meeting_desc => 'পিছৰ সভা আৰু কাউণ্টডাউন';
+
+  @override
+  String get widget_meeting_next => 'পিছৰ সভা';
+
+  @override
+  String get widget_meeting_midweek => 'সপ্তাহৰ মাজৰ সভা';
+
+  @override
+  String get widget_meeting_weekend => 'সপ্তাহান্তৰ সভা';
+
+  @override
+  String widget_meeting_countdown(Object days) {
+    return '$days দিনত';
+  }
+
+  @override
+  String get widget_meeting_today => 'আজি';
+
+  @override
+  String get widget_visits_desc =>
+      'Les personnes à revoir et leur dernière visite';
+
+  @override
+  String get widget_studies_desc => 'Vos cours bibliques en cours';
+
+  @override
+  String get widget_reading_desc => 'বাইবেল পঢ়াত আপোনাৰ অগ্ৰগতি';
+
+  @override
+  String get widget_ministry => 'সেৱাকাৰ্য';
+
+  @override
+  String get widget_ministry_desc => 'আপোনাৰ সেৱাকাৰ্যৰ পৰিসংখ্যা';
+
+  @override
+  String get widget_ministry_hours => 'ঘণ্টা';
+
+  @override
+  String get widget_ministry_studies => 'অধ্যয়ন';
+
+  @override
+  String get widget_ministry_add_time => '+ সময় যোগ কৰক';
+
+  @override
+  String get widget_memorial => 'স্মৃতিচিহ্ন';
+
+  @override
+  String get widget_memorial_desc => 'স্মৃতিচিহ্নলৈকে কাউণ্টডাউন';
+
+  @override
+  String widget_memorial_countdown(Object days) {
+    return '$days দিনত';
+  }
+
+  @override
+  String get widget_memorial_today => 'আজিয়েই!';
+
+  @override
+  String get widget_yeartext => 'বছৰৰ পদ';
+
+  @override
+  String get widget_yeartext_desc => 'চলিত বছৰৰ পদ';
+
+  @override
+  String get widget_quick_open => 'দ্ৰুত প্ৰৱেশ';
+
+  @override
+  String get widget_quick_open_desc => 'মুখ্য সুবিধাসমূহলৈ দ্ৰুত প্ৰৱেশ';
+
+  @override
+  String get widget_quick_bible => 'বাইবেল';
+
+  @override
+  String get widget_quick_meetings => 'সভাসমূহ';
+
+  @override
+  String get widget_quick_media => 'মিডিয়া';
+
+  @override
+  String get widget_quick_search => 'সন্ধান কৰক';
+
+  @override
+  String get widget_add_to_home => 'হ\'ম স্ক্ৰীনত যোগ কৰক';
+
+  @override
+  String get widget_loading => 'লোড হৈ আছে...';
+
+  @override
+  String get widget_page_title => 'ৱিজেটসমূহ';
+
+  @override
+  String get widget_settings_subtitle => 'দিনৰ পদ, সভাসমূহ, পদ, স্মৃতিচিহ্ন…';
+
+  @override
+  String get widget_help_manual =>
+      'আপুনি হ\'ম স্ক্ৰীন দীঘলীয়াকৈ হেঁচি তাৰ পিছত \"ৱিজেটসমূহ\"ত টেপো কৰিব পাৰে।';
+
+  @override
+  String get widget_unsupported => 'ৱিজেটসমূহ কেৱল মোবাইলত উপলব্ধ।';
+
+  @override
+  String get widget_pin_failed => 'ৱিজেট যোগ কৰিব পৰা নগ\'ল।';
+
+  @override
+  String get widget_memorial_unknown => 'তাৰিখ এতিয়াও ঘোষণা কৰা হোৱা নাই';
+
+  @override
+  String get widget_meeting_none => 'কোনো সভা নিৰ্ধাৰিত নাই';
+
+  @override
+  String get widget_meeting_none_hint => 'সভাসমূহ টেবত আপোনাৰ মণ্ডলী যোগ কৰক';
+
+  @override
+  String get widget_reading_none => 'সভাৰ কাৰ্যপুস্তিকা ডাউনল\'ড কৰক';
+
+  @override
+  String get widget_yeartext_none => 'বছৰৰ পদ উপলব্ধ নহয়';
 }

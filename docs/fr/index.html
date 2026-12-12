@@ -9,6 +9,12 @@
   <meta property="og:description" content="La Bible, les publications, les notes et la prédication dans une seule application.">
   <meta property="og:image" content="https://nodemse.github.io/everary/assets/icon.png">
   <meta property="og:url" content="https://nodemse.github.io/everary/fr/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Everary">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Everary">
+  <meta name="twitter:description" content="La Bible, les publications, les notes et la prédication dans une seule application.">
+  <meta name="twitter:image" content="https://nodemse.github.io/everary/assets/icon.png">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#161c30">
   <link rel="canonical" href="https://nodemse.github.io/everary/fr/">
@@ -16,11 +22,14 @@
   <link rel="alternate" hreflang="en" href="https://nodemse.github.io/everary/en/">
   <link rel="alternate" hreflang="x-default" href="https://nodemse.github.io/everary/">
   <link rel="icon" href="../assets/icon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="manifest" href="../assets/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/site.css">
   <script>(function(){var t=null;try{t=localStorage.getItem('everary-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t})();</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Everary", "applicationCategory": "EducationalApplication", "operatingSystem": "Android, Windows, macOS, Linux", "softwareVersion": "2.0.0", "description": "Everary réunit la Bible, les publications, les médias, les notes et la prédication dans une seule application, sur Android, Windows, macOS et Linux. Gratuite et non officielle.", "inLanguage": "fr", "image": "https://nodemse.github.io/everary/assets/icon.png", "url": "https://nodemse.github.io/everary/fr/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
 </head>
 <body>
 
@@ -31,6 +40,7 @@
       <a href="#fonctionnalites">Fonctionnalités</a>
       <a href="#captures">Captures</a>
       <a href="#nouveautes">Nouveautés</a>
+      <a href="#faq">FAQ</a>
       <a href="#confidentialite">Confidentialité</a>
     </nav>
     <div class="outils">
@@ -56,10 +66,10 @@
         </div>
         <p class="heros-note">Gratuit, sans publicité. Android, Windows, macOS et Linux.</p>
       </div>
-      <div class="telephones" aria-hidden="true">
-        <img src="../assets/shots/fr/dark/bible.jpg" alt="">
-        <img src="../assets/shots/fr/dark/home.jpg" alt="">
-        <img src="../assets/shots/fr/dark/publications.jpg" alt="">
+      <div class="telephones" aria-hidden="true" data-dossier="../assets/shots/fr" data-themes="light dark">
+        <img src="../assets/shots/fr/dark/bible.jpg" data-nom="bible" alt="">
+        <img src="../assets/shots/fr/dark/home.jpg" data-nom="home" alt="">
+        <img src="../assets/shots/fr/dark/publications.jpg" data-nom="publications" alt="">
       </div>
     </div>
   </section>
@@ -136,7 +146,7 @@
         <div class="chapitre">
           <h3><span class="trait"></span>Et aussi</h3>
           <ul>
-            <li>Interface en <b>24 langues</b>, thème clair ou sombre.</li>
+            <li>Interface en <b>127 langues</b>, thème clair ou sombre.</li>
             <li>Les liens jw.org s'ouvrent directement dans l'application.</li>
             <li>Rappels pour le texte du jour, la lecture de la Bible et le rapport.</li>
             <li>Page de suggestions intégrée pour proposer une idée ou signaler un bug.</li>
@@ -261,6 +271,7 @@
           <h3>Linux</h3>
           <p class="fichier">Fichier .AppImage</p>
           <a class="bouton bouton-sombre" href="https://github.com/nodemse/everary/releases/download/v2.0.0/everary-2-0-0.AppImage">Télécharger</a>
+          <p class="autres">Nécessite GTK 3 et WebKitGTK 4.1 (paquet <code>libwebkit2gtk-4.1-0</code> sous Debian/Ubuntu). <code>libmpv</code> est inclus. Mise à jour automatique.</p>
         </div>
       </div>
       <p class="version-info">Toutes les versions sont sur la page <a href="https://github.com/nodemse/everary/releases">des versions publiées</a>.</p>
@@ -292,7 +303,9 @@
         <div>
           <h3>Installer sur Linux</h3>
           <ol>
-            <li>Rends le fichier exécutable, puis lance-le :</li>
+            <li>Télécharge le fichier .AppImage et range-le dans un dossier modifiable (par exemple ~/Applications).</li>
+            <li>Rends-le exécutable, puis lance-le une première fois :</li>
+            <li>Everary s'ajoute tout seul au menu des applications, avec son icône. Les mises à jour s'installent ensuite toutes seules.</li>
           </ol>
           <code class="bloc-code">chmod +x everary-2-0-0.AppImage
 ./everary-2-0-0.AppImage</code>
@@ -301,13 +314,33 @@
     </div>
   </section>
 
+  <section class="section" id="faq">
+    <div class="conteneur">
+      <div class="section-intro">
+        <h2>Questions fréquentes</h2>
+        <p>Les réponses aux questions qu'on nous pose le plus souvent.</p>
+      </div>
+      <div class="faq">
+        <details><summary>Everary est-elle gratuite ?</summary><p>Oui. Everary est gratuite, sans publicité et sans achat intégré.</p></details>
+        <details><summary>Est-ce une application officielle ?</summary><p>Non. Everary est un projet indépendant, sans affiliation avec jw.org ni Watch Tower. Elle donne accès à des ressources déjà publiées sur jw.org, sans les modifier.</p></details>
+        <details><summary>Faut-il une connexion internet ?</summary><p>Seulement pour télécharger. Une fois téléchargés, les publications, vidéos et audios se lisent hors ligne. Tes notes et tes rapports sont toujours disponibles.</p></details>
+        <details><summary>Où sont enregistrées mes données ?</summary><p>Sur ton appareil. Rien n'est envoyé à un serveur d'Everary. Si tu actives la sauvegarde Google Drive, elle va dans un dossier caché de ton propre Drive.</p></details>
+        <details><summary>Puis-je utiliser Everary sur plusieurs appareils ?</summary><p>Oui. Exporte une sauvegarde puis importe-la sur l'autre appareil, ou utilise la synchronisation Google Drive.</p></details>
+        <details><summary>Et sur iPhone ou iPad ?</summary><p>Pas encore. Everary fonctionne sur Android, Windows, macOS et Linux.</p></details>
+        <details><summary>Comment mettre à jour l'application ?</summary><p>L'application te prévient quand une nouvelle version est disponible. Sur Windows et Linux (AppImage), les mises à jour s'installent toutes seules ; sur Android, installe le nouveau fichier .apk par-dessus l'ancien.</p></details>
+        <details><summary>Android refuse d'installer le fichier .apk.</summary><p>Autorise l'installation d'applications inconnues pour ton navigateur ou ton gestionnaire de fichiers, dans les paramètres d'Android, puis recommence.</p></details>
+        <details><summary>Comment signaler un bug ou proposer une idée ?</summary><p>Utilise la page Suggestions dans l'application, ou ouvre un ticket sur GitHub en indiquant ton appareil, ta version d'Everary et les étapes pour reproduire le problème.</p></details>
+      </div>
+    </div>
+  </section>
+
   <section class="section section-suite">
     <div class="conteneur">
       <div class="section-intro">
-        <h2>Disponible en 24 langues</h2>
+        <h2>Disponible en 127 langues</h2>
         <p>L'application suit la langue de ton appareil. Tu peux la changer à tout moment dans les paramètres.</p>
       </div>
-      <ul class="langues"><li>Afrikaans</li><li>Allemand</li><li>Amharique</li><li>Anglais</li><li>Arabe</li><li>Assamais</li><li>Aymara</li><li>Azéri</li><li>Chinois simplifié</li><li>Chinois traditionnel (Hong Kong)</li><li>Chinois traditionnel (Taïwan)</li><li>Coréen</li><li>Espagnol</li><li>Français</li><li>Galicien</li><li>Hongrois</li><li>Italien</li><li>Japonais</li><li>Néerlandais</li><li>Népalais</li><li>Persan</li><li>Portugais</li><li>Russe</li><li>Turc</li></ul>
+      <ul class="langues"><li>Afrikaans</li><li>Albanais</li><li>Allemand</li><li>Amharique</li><li>Anglais</li><li>Arabe</li><li>Arménien</li><li>Assamais</li><li>Aymara</li><li>Azerbaïdjanais</li><li>Bambara</li><li>Basque</li><li>Bengali</li><li>Bichelamar</li><li>Birman</li><li>Bulgare</li><li>Cantonais</li><li>Catalan</li><li>Chichewa</li><li>Chinois simplifié</li><li>Chinois traditionnel (Hong Kong)</li><li>Chinois traditionnel (Taïwan)</li><li>Cingalais</li><li>Coréen</li><li>Créole haïtien</li><li>Croate</li><li>Danois</li><li>Espagnol</li><li>Estonien</li><li>Éwé</li><li>Fidjien</li><li>Finnois</li><li>Français</li><li>Gaélique écossais</li><li>Galicien</li><li>Gallois</li><li>Ganda</li><li>Géorgien</li><li>Goudjarati</li><li>Grec</li><li>Guarani</li><li>Haoussa</li><li>Hébreu</li><li>Héréro</li><li>Hindi</li><li>Hiri motu</li><li>Hongrois</li><li>Igbo</li><li>Indonésien</li><li>Inuktitut</li><li>Irlandais</li><li>Islandais</li><li>Italien</li><li>Japonais</li><li>Javanais</li><li>Kannada</li><li>Kazakh</li><li>Khmer</li><li>Kikongo</li><li>Kikuyu</li><li>Kinyarwanda</li><li>Kirghize</li><li>Kirundi</li><li>Kuanyama</li><li>Lao</li><li>Letton</li><li>Lingala</li><li>Lituanien</li><li>Luba-katanga (kiluba)</li><li>Luxembourgeois</li><li>Macédonien</li><li>Malais</li><li>Malayalam</li><li>Malgache</li><li>Maltais</li><li>Maori</li><li>Marathi</li><li>Mongol</li><li>Ndébélé du Nord</li><li>Ndébélé du Sud</li><li>Néerlandais</li><li>Népalais</li><li>Norvégien (bokmål)</li><li>Odia</li><li>Oromo</li><li>Ouïghour</li><li>Ourdou</li><li>Ouzbek</li><li>Pendjabi</li><li>Persan</li><li>Polonais</li><li>Portugais</li><li>Quechua</li><li>Roumain</li><li>Russe</li><li>Samoan</li><li>Sango</li><li>Serbe</li><li>Shona</li><li>Slovaque</li><li>Slovène</li><li>Somali</li><li>Sotho du Sud</li><li>Suédois</li><li>Swahili</li><li>Swati</li><li>Tadjik</li><li>Tagalog</li><li>Tahitien</li><li>Tamoul</li><li>Tatar</li><li>Tchèque</li><li>Télougou</li><li>Thaï</li><li>Tigrigna</li><li>Tongien</li><li>Tsonga</li><li>Tswana</li><li>Turc</li><li>Turkmène</li><li>Twi</li><li>Ukrainien</li><li>Venda</li><li>Vietnamien</li><li>Xhosa</li><li>Yoruba</li><li>Zoulou</li></ul>
     </div>
   </section>
 

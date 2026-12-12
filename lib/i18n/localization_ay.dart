@@ -337,6 +337,9 @@ class AppLocalizationsAy extends AppLocalizations {
   String get action_full_screen_exit => 'Jan phoqatpach uñjañataki';
 
   @override
+  String get action_keep_system_bars => 'Conserver les barres système';
+
+  @override
   String get action_go_to_playlist => 'Ir a la lista de reproducción';
 
   @override
@@ -928,6 +931,9 @@ class AppLocalizationsAy extends AppLocalizations {
 
   @override
   String get label_media_gallery => 'Galería multimedia';
+
+  @override
+  String get label_memorial => 'Amtäwi uru';
 
   @override
   String get label_more => 'Jukʼampinaka';
@@ -3352,6 +3358,31 @@ class AppLocalizationsAy extends AppLocalizations {
       'Maya qillqata utjchi ukhaxa, jist\'araña jan menu uñachayasa.';
 
   @override
+  String get settings_display_preferences_upper => 'JUCHHAÑA';
+
+  @override
+  String get settings_show_preaching_tab => 'Yatiqaña pestaña uñachtayaña';
+
+  @override
+  String get settings_show_preaching_tab_subtitle =>
+      'Pestaña Yatiqaña navegación barana uñachtayaña jan ukax imañataki.';
+
+  @override
+  String get settings_first_dialog_docked =>
+      'Nayrïr ventana alayaru ch\'ukt\'ata';
+
+  @override
+  String get settings_first_dialog_docked_subtitle =>
+      'Ch\'ullqhi uñnaqanjja nayrïr ventana (versículonaka, qillqatanaka…) pantalla manqharuw ch\'ukt\'ata ukat alayaruw jist\'arasi. Jan ukhajja, akatjam ventana ukhamarakiw qhiparaski. Mayampi jist\'arañamawa.';
+
+  @override
+  String get settings_new_design => 'Machaq diseño (beta)';
+
+  @override
+  String get settings_new_design_subtitle =>
+      'Machaq uñnaqt\'a apliñ uñakipt\'asim. Enero phaxsin pachpaw mayiwi.';
+
+  @override
   String get settings_appearance_frequently_used =>
       'Walja apnaqata yatiyäwinaka';
 
@@ -5394,4 +5425,142 @@ class AppLocalizationsAy extends AppLocalizations {
   String publication_fileformat(Object format) {
     return 'Formato(naka): $format';
   }
+
+  @override
+  String get widget_publication => 'Yatichäwi';
+
+  @override
+  String get widget_publication_desc =>
+      'Utaru pantallar mä yatichäwi uñachtayi';
+
+  @override
+  String get widget_daily_text => 'Uruxa qillqata';
+
+  @override
+  String get widget_daily_text_desc => 'Biblia versíkulum uruxa qillqata';
+
+  @override
+  String get widget_meeting => 'Tantachäwinaka';
+
+  @override
+  String get widget_meeting_desc => 'Jutir tantachäwi ukat qhipa jakhu';
+
+  @override
+  String get widget_meeting_next => 'Jutir tantachäwi';
+
+  @override
+  String get widget_meeting_midweek => 'Semana chiqa tantachäwi';
+
+  @override
+  String get widget_meeting_weekend => 'Semana tukuyir tantachäwi';
+
+  @override
+  String widget_meeting_countdown(Object days) {
+    return '$days uruw';
+  }
+
+  @override
+  String get widget_meeting_today => 'Jichhüru';
+
+  @override
+  String get widget_visits_desc =>
+      'Les personnes à revoir et leur dernière visite';
+
+  @override
+  String get widget_studies_desc => 'Vos cours bibliques en cours';
+
+  @override
+  String get widget_reading_desc => 'Biblia liytañ uñacht\'äwi';
+
+  @override
+  String get widget_ministry => 'Yatiyaña';
+
+  @override
+  String get widget_ministry_desc => 'Yatiyañ jakhunakama';
+
+  @override
+  String get widget_ministry_hours => 'horanaka';
+
+  @override
+  String get widget_ministry_studies => 'yatichäwinaka';
+
+  @override
+  String get widget_ministry_add_time => '+ Pacha yapxataña';
+
+  @override
+  String get widget_memorial => 'Amtäwi uru';
+
+  @override
+  String get widget_memorial_desc => 'Amtäwi uruxama qhipa jakhu';
+
+  @override
+  String widget_memorial_countdown(Object days) {
+    return '$days uruw';
+  }
+
+  @override
+  String get widget_memorial_today => '¡Jichhüruwa!';
+
+  @override
+  String get widget_yeartext => 'Mara qillqata';
+
+  @override
+  String get widget_yeartext_desc => 'Aka mara qillqata';
+
+  @override
+  String get widget_quick_open => 'Ch\'amaki mantaña';
+
+  @override
+  String get widget_quick_open_desc => 'Nayrïr ch\'amanakaru ch\'amaki mantaña';
+
+  @override
+  String get widget_quick_bible => 'Biblia';
+
+  @override
+  String get widget_quick_meetings => 'Tantachäwinaka';
+
+  @override
+  String get widget_quick_media => 'Multimedia';
+
+  @override
+  String get widget_quick_search => 'Thaqhaña';
+
+  @override
+  String get widget_add_to_home => 'Utaru pantallar yapxataña';
+
+  @override
+  String get widget_loading => 'Apthapitaskiwa...';
+
+  @override
+  String get widget_page_title => 'Widgetsanaka';
+
+  @override
+  String get widget_settings_subtitle =>
+      'Uruxa qillqata, tantachäwinaka, versíkulu, Amtäwi uru…';
+
+  @override
+  String get widget_help_manual =>
+      'Utaru pantallaru ch\'ukt\'asa \"Widgetsanaka\" ukar llamkt\'asisa.';
+
+  @override
+  String get widget_unsupported => 'Widgetsanakax celularanakakiw utjapxi.';
+
+  @override
+  String get widget_pin_failed => 'Widget janiw yapxatañjamäkiti.';
+
+  @override
+  String get widget_memorial_unknown => 'Uruxa janïraw yatiyatäkiti';
+
+  @override
+  String get widget_meeting_none => 'Janiw tantachäwix amtatäkiti';
+
+  @override
+  String get widget_meeting_none_hint =>
+      'Tantachäwinaka pestañan tamamaru yapxatam';
+
+  @override
+  String get widget_reading_none => 'Tantachäwi cuadernu apaqt\'am';
+
+  @override
+  String get widget_yeartext_none => 'Mara qillqata janiw utjkiti';
 }

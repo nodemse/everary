@@ -10,16 +10,15 @@
 
   function appliquer(theme) {
     racine.dataset.theme = theme;
-    // Les captures de la galerie suivent le thème du site, si la langue a ce thème
-    var galerie = document.querySelector('.galerie[data-dossier]');
-    if (galerie) {
-      var dispo = (galerie.dataset.themes || 'light').split(' ');
+    // Les captures (héros et galerie) suivent le thème du site, si la langue a ce thème
+    document.querySelectorAll('[data-dossier]').forEach(function (bloc) {
+      var dispo = (bloc.dataset.themes || 'light').split(' ');
       var dossier = dispo.indexOf(theme) !== -1 ? theme : dispo[0];
-      galerie.querySelectorAll('img[data-nom]').forEach(function (img) {
-        var src = galerie.dataset.dossier + '/' + dossier + '/' + img.dataset.nom + '.jpg';
+      bloc.querySelectorAll('img[data-nom]').forEach(function (img) {
+        var src = bloc.dataset.dossier + '/' + dossier + '/' + img.dataset.nom + '.jpg';
         if (img.getAttribute('src') !== src) img.setAttribute('src', src);
       });
-    }
+    });
     if (bouton) {
       // Le libellé décrit le thème vers lequel le bouton bascule
       var vers = theme === 'dark' ? bouton.dataset.labelLight : bouton.dataset.labelDark;
@@ -53,4 +52,14 @@
     var carte = document.querySelector('.carte-os[data-os="' + os + '"]');
     if (carte) carte.classList.add('recommande');
   }
+
+  // Bouton « haut de page »
+  var haut = document.createElement('button');
+  haut.type = 'button'; haut.className = 'haut-page'; haut.textContent = '\u2191';
+  haut.setAttribute('aria-label', racine.lang === 'fr' ? 'Haut de la page' : 'Back to top');
+  haut.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.body.appendChild(haut);
+  window.addEventListener('scroll', function () {
+    haut.classList.toggle('visible', window.scrollY > 700);
+  }, { passive: true });
 })();

@@ -10,12 +10,26 @@ import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/features/publication/widgets/pubmedia_download_content.dart';
+import 'package:everary/features/widgets/services/home_widget_pin.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/dialogs/app_dialogs.dart';
 import 'package:everary/shared/dialogs/language_dialogs.dart';
 
 import 'package:everary/shared/widgets/state_widgets.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
+
+AppPopupMenuItem getPubAddToHomeItem(BuildContext context, Publication publication) {
+  return AppPopupMenuItem(
+    child: Row(
+      children: [
+        const Icon(JwIcons.article),
+        const SizedBox(width: AppSpacing.s8),
+        Text(i18n().widget_add_to_home),
+      ],
+    ),
+    onTap: () => HomeWidgetPin.pinPublication(context, publication),
+  );
+}
 
 AppPopupMenuItem getPubShareItem(BuildContext context, Publication publication) {
   return AppPopupMenuItem(

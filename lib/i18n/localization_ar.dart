@@ -330,6 +330,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get action_full_screen_exit => 'الخروج من وضع ملء الشاشة';
 
   @override
+  String get action_keep_system_bars => 'Conserver les barres système';
+
+  @override
   String get action_go_to_playlist => 'الانتقال إلى قائمة التشغيل‏';
 
   @override
@@ -917,6 +920,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get label_media_gallery => 'الصور والفيديوات';
+
+  @override
+  String get label_memorial => 'الذكرى';
 
   @override
   String get label_more => 'خيارات إضافية';
@@ -3282,6 +3288,30 @@ class AppLocalizationsAr extends AppLocalizations {
       'إذا كان هناك مستند واحد فقط، فافتحه دون عرض القائمة.';
 
   @override
+  String get settings_display_preferences_upper => 'العرض';
+
+  @override
+  String get settings_show_preaching_tab => 'إظهار تبويب الخدمة';
+
+  @override
+  String get settings_show_preaching_tab_subtitle =>
+      'إظهار أو إخفاء تبويب الخدمة في شريط التنقل.';
+
+  @override
+  String get settings_first_dialog_docked => 'تثبيت النافذة الأولى في الأسفل';
+
+  @override
+  String get settings_first_dialog_docked_subtitle =>
+      'في الوضع العمودي، تُثبَّت النافذة الأولى (الآيات، الملاحظات…) أسفل الشاشة وتتوسّع نحو الأعلى. وإلا تبقى نافذة عائمة. أعد فتحها لتطبيق التغيير.';
+
+  @override
+  String get settings_new_design => 'التصميم الجديد (تجريبي)';
+
+  @override
+  String get settings_new_design_subtitle =>
+      'جرّب المظهر الجديد للتطبيق. سيُفعَّل افتراضيًا في يناير.';
+
+  @override
   String get settings_appearance_frequently_used => 'المنشورات المستخدمة بكثرة';
 
   @override
@@ -5296,4 +5326,139 @@ class AppLocalizationsAr extends AppLocalizations {
   String publication_fileformat(Object format) {
     return 'التنسيق (التنسيقات): $format';
   }
+
+  @override
+  String get widget_publication => 'منشور';
+
+  @override
+  String get widget_publication_desc => 'يعرض منشورًا على شاشتك الرئيسية';
+
+  @override
+  String get widget_daily_text => 'نص اليوم';
+
+  @override
+  String get widget_daily_text_desc => 'نص اليوم مع الآية';
+
+  @override
+  String get widget_meeting => 'الاجتماعات';
+
+  @override
+  String get widget_meeting_desc => 'الاجتماع القادم والعدّ التنازلي';
+
+  @override
+  String get widget_meeting_next => 'الاجتماع القادم';
+
+  @override
+  String get widget_meeting_midweek => 'اجتماع وسط الأسبوع';
+
+  @override
+  String get widget_meeting_weekend => 'اجتماع نهاية الأسبوع';
+
+  @override
+  String widget_meeting_countdown(Object days) {
+    return 'بعد $days يوم';
+  }
+
+  @override
+  String get widget_meeting_today => 'اليوم';
+
+  @override
+  String get widget_visits_desc =>
+      'Les personnes à revoir et leur dernière visite';
+
+  @override
+  String get widget_studies_desc => 'Vos cours bibliques en cours';
+
+  @override
+  String get widget_reading_desc => 'تقدّمك في قراءة الكتاب المقدس';
+
+  @override
+  String get widget_ministry => 'الخدمة';
+
+  @override
+  String get widget_ministry_desc => 'إحصائيات خدمتك';
+
+  @override
+  String get widget_ministry_hours => 'ساعات';
+
+  @override
+  String get widget_ministry_studies => 'دروس';
+
+  @override
+  String get widget_ministry_add_time => '+ إضافة وقت';
+
+  @override
+  String get widget_memorial => 'الذكرى';
+
+  @override
+  String get widget_memorial_desc => 'العدّ التنازلي للذكرى';
+
+  @override
+  String widget_memorial_countdown(Object days) {
+    return 'بعد $days يوم';
+  }
+
+  @override
+  String get widget_memorial_today => 'إنها اليوم!';
+
+  @override
+  String get widget_yeartext => 'آية السنة';
+
+  @override
+  String get widget_yeartext_desc => 'آية السنة الحالية';
+
+  @override
+  String get widget_quick_open => 'وصول سريع';
+
+  @override
+  String get widget_quick_open_desc => 'وصول سريع إلى الميزات الرئيسية';
+
+  @override
+  String get widget_quick_bible => 'الكتاب المقدس';
+
+  @override
+  String get widget_quick_meetings => 'الاجتماعات';
+
+  @override
+  String get widget_quick_media => 'الوسائط';
+
+  @override
+  String get widget_quick_search => 'بحث';
+
+  @override
+  String get widget_add_to_home => 'إضافة إلى الشاشة الرئيسية';
+
+  @override
+  String get widget_loading => 'جارٍ التحميل...';
+
+  @override
+  String get widget_page_title => 'الأدوات';
+
+  @override
+  String get widget_settings_subtitle => 'نص اليوم، الاجتماعات، الآية، الذكرى…';
+
+  @override
+  String get widget_help_manual =>
+      'يمكنك أيضًا الضغط مطولًا على الشاشة الرئيسية ثم النقر على \"الأدوات\".';
+
+  @override
+  String get widget_unsupported => 'الأدوات متوفرة على الجوال فقط.';
+
+  @override
+  String get widget_pin_failed => 'تعذّرت إضافة الأداة.';
+
+  @override
+  String get widget_memorial_unknown => 'لم يُعلَن التاريخ بعد';
+
+  @override
+  String get widget_meeting_none => 'لا يوجد اجتماع مجدول';
+
+  @override
+  String get widget_meeting_none_hint => 'أضف جماعتك في تبويب الاجتماعات';
+
+  @override
+  String get widget_reading_none => 'نزّل كراسة الاجتماع';
+
+  @override
+  String get widget_yeartext_none => 'آية السنة غير متوفرة';
 }

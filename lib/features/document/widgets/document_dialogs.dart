@@ -1,4 +1,5 @@
 
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -81,15 +82,15 @@ Future<double?> showFontSizeDialog(BuildContext context, WebviewPlusController? 
             const Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('A', style: TextStyle(fontSize: 20)),
-                Text('A', style: TextStyle(fontSize: 27)),
+                Icon(JwIcons.text_size_small),
+                Icon(JwIcons.text_size_large),
               ],
             ),
             const SizedBox(height: AppSpacing.s12),
             SliderTheme(
               data: SliderTheme.of(context).copyWith(
                 valueIndicatorShape: const RectangularSliderValueIndicatorShape(),
-                valueIndicatorColor: Theme.of(context).primaryColor,
+                valueIndicatorColor: jwAccentFill(context),
                 valueIndicatorTextStyle: const TextStyle(
                   color: AppColors.white,
                   fontSize: 16,
@@ -99,7 +100,7 @@ Future<double?> showFontSizeDialog(BuildContext context, WebviewPlusController? 
                 padding: EdgeInsets.zero,
                 value: fontSize,
                 min: 10.0,
-                max: 40.0,
+                max: 45.0,
                 divisions: 30,
                 label: "${fontSize.toInt()} px",
                 onChanged: (value) {
@@ -441,9 +442,9 @@ Future<Bookmark?> showBookmarkDialog(BuildContext context, Publication publicati
                                   if (bookmark != null)
                                     PopupMenuButton(
                                       useRootNavigator: true,
-                                      icon: const Icon(
+                                      icon: Icon(
                                         JwIcons.three_dots_horizontal,
-                                        color: AppColors.grey9D9D9D,
+                                        color: jwIconColor(context, AppColors.grey9D9D9D),
                                       ),
                                       itemBuilder: (context) {
                                         return [

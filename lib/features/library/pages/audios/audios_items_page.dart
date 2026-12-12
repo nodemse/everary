@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:flutter/rendering.dart';
 import 'package:media_kit/media_kit.dart' as mk;
 
@@ -460,10 +461,11 @@ class _AudioActions extends StatelessWidget {
         ),
         PopupMenuButton(
           useRootNavigator: true,
-          icon: Icon(JwIcons.three_dots_horizontal, color: greyColor, size: 25),
+          icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, greyColor), size: 25),
           padding: const EdgeInsets.only(right: AppSpacing.s5),
           itemBuilder: (context) => [
             getMediaShareItem(context, audio),
+            getMediaAddToHomeItem(context, audio),
             getMediaAddPlaylistItem(context, audio),
             getAudioLanguagesItem(context, audio),
             getMediaFavoriteItem(audio),

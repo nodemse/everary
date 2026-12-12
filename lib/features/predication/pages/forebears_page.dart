@@ -302,7 +302,7 @@ class _ForebearsPageState extends State<ForebearsPage> {
                             child: Container(
                               width: double.infinity,
                               decoration: BoxDecoration(
-                                color: isDark ? AppColors.grey111111 : AppColors.greyF1F1F1,
+                                color: isDark ? AppColors.grey121212 : AppColors.greyF1F1F1,
                                 borderRadius: BorderRadius.circular(kRoundedBorderRadius),
                                 border: Border.all(color: isDark ? AppColors.white : AppColors.grey282828),
                               ),

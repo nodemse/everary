@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:everary/features/widgets/services/home_widget_pin.dart';
+import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:everary/shared/dialogs/share_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -440,6 +442,14 @@ class _SignLanguageDocumentPageState extends State<SignLanguageDocumentPage> {
           text: i18n().action_share,
           icon: const Icon(JwIcons.share),
           onPressed: (anchorContext) => showDocumentShareDialog(context, document),
+        ),
+
+      // AJOUTER À L'ÉCRAN D'ACCUEIL
+      if (document != null && !_isExtract && HomeWidgetService().isSupported)
+        IconTextButton(
+          text: i18n().widget_add_to_home,
+          icon: const Icon(JwIcons.article),
+          onPressed: (anchorContext) => HomeWidgetPin.pinDocument(context, widget.publication, document),
         ),
 
       // VOIR LE TEXTE (juste après le partage)

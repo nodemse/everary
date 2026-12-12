@@ -1,0 +1,15 @@
+{
+  "name": "Everary",
+  "short_name": "Everary",
+  "start_url": "../",
+  "display": "browser",
+  "background_color": "#161c30",
+  "theme_color": "#161c30",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

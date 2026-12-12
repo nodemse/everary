@@ -24,7 +24,7 @@ import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/widgets/state_widgets.dart';
 
 /// Couleur de fond de la légende : le thème est TOUJOURS sombre, même si l'app est en thème clair.
-const Color kCaptionBackground = Color(0xFF111111);
+const Color kCaptionBackground = Color(0xFF121212);
 
 /// Affiche la légende (CaptionContent décodé) d'une image dans DocumentView.js :
 /// mêmes dialogues de versets, mêmes styles que la page de document, mais une seule page, en lecture seule.

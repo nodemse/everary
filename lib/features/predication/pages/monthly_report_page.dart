@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:flutter_contacts/flutter_contacts.dart' show Contact;
 import 'package:intl/intl.dart';
 import 'package:everary/shared/dialogs/app_time_picker.dart';
@@ -1193,7 +1194,7 @@ class _ActivityEditorBottomSheetState
                   ElevatedButton.icon(
                     style: ElevatedButton.styleFrom(
                       visualDensity: VisualDensity.compact,
-                      backgroundColor: Theme.of(context).primaryColor,
+                      backgroundColor: jwAccentFill(context),
                       shape: const RoundedRectangleBorder(
                         borderRadius: BorderRadius.zero,
                       ),
@@ -1265,7 +1266,7 @@ class _ActivityEditorBottomSheetState
                   ElevatedButton.icon(
                     style: ElevatedButton.styleFrom(
                       visualDensity: VisualDensity.compact,
-                      backgroundColor: Theme.of(context).primaryColor,
+                      backgroundColor: Theme.of(context).colorScheme.primary,
                       shape: const RoundedRectangleBorder(
                         borderRadius: BorderRadius.zero,
                       ),

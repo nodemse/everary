@@ -121,10 +121,13 @@ class CatalogDatabase {
      JOIN ImageAsset ia ON paim.ImageAssetId = ia.Id 
      WHERE paim.PublicationAssetId = pa.Id AND ((ia.Width = 270 AND ia.Height = 270) OR (ia.Width = 100 AND ia.Height = 100))
      LIMIT 1) AS ImageSqr,
+    -- Image paysage : 2:1 en priorité (1200x600), sinon la plus proche de 2:1 parmi les images
+    -- plus larges que hautes (ex. traités / tracts qui n'ont pas de 2:1 exact).
     (SELECT ia.NameFragment 
      FROM PublicationAssetImageMap paim 
      JOIN ImageAsset ia ON paim.ImageAssetId = ia.Id 
-     WHERE paim.PublicationAssetId = pa.Id AND (ia.Width = 1200 AND ia.Height = 600)
+     WHERE paim.PublicationAssetId = pa.Id AND ia.Width > ia.Height AND ia.Width <= 2.5 * ia.Height
+     ORDER BY (ia.Width = 2 * ia.Height) DESC, (ia.Width = 1200) DESC, ABS(ia.Width - 2.0 * ia.Height) ASC, ia.Width DESC
      LIMIT 1) AS ImageLsr,
     (SELECT ia.NameFragment 
      FROM PublicationAssetImageMap paim 

@@ -104,8 +104,19 @@ class _CategoryTileState extends State<_CategoryTile> {
     final double padding = isLargeScreen ? 30 : 20;
     final double iconSize = isLargeScreen ? 45 : 35;
 
+    // Nouveau design : carte arrondie aux couleurs du thème, icône d'accent, pas de fond plein écran.
+    final bool jw = EverarySettings().isNewDesign;
+    final Color accent = Theme.of(context).primaryColor;
+
     return Material(
-      color: backgroundColor,
+      color: jw ? (isDark ? AppColors.grey282828 : AppColors.white) : backgroundColor,
+      shape: jw
+          ? RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(kRoundedBorderRadius),
+              side: BorderSide(color: isDark ? AppColors.grey4F4F4F : AppColors.greyC0C0C0, width: 0.5),
+            )
+          : null,
+      clipBehavior: jw ? Clip.antiAlias : Clip.none,
       child: InkWell(
         onTap: _onTap,
         child: Padding(
@@ -113,8 +124,8 @@ class _CategoryTileState extends State<_CategoryTile> {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Icon(widget.category.icon, size: iconSize, color: iconColor),
-              const SizedBox(width: 25.0),
+              Icon(widget.category.icon, size: iconSize, color: jw ? accent : iconColor),
+              SizedBox(width: jw ? 18.0 : 25.0),
               Expanded(
                 child: FutureBuilder<String>(
                   future: _nameFuture,
@@ -122,7 +133,7 @@ class _CategoryTileState extends State<_CategoryTile> {
                   builder: (context, snapshot) {
                     return Text(
                       snapshot.data ?? widget.category.getName(),
-                      style: TextStyle(color: textColor, fontSize: fontSize),
+                      style: TextStyle(color: textColor, fontSize: fontSize, fontWeight: jw ? FontWeight.w500 : null),
                       overflow: TextOverflow.ellipsis,
                       maxLines: 1,
                     );

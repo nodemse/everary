@@ -1,5 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:provider/provider.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -457,7 +458,7 @@ class _NoteItemWidgetState extends State<NoteItemWidget> {
               end: 8,
               child: PopupMenuButton<String>(
                 useRootNavigator: true,
-                icon: Icon(JwIcons.three_dots_horizontal, size: 25, color: isDark ? AppColors.grey8E8E8E : AppColors.grey757575),
+                icon: Icon(JwIcons.three_dots_horizontal, size: 25, color: jwIconColor(context, isDark ? AppColors.grey8E8E8E : AppColors.grey757575)),
                 padding: EdgeInsets.zero,
                 itemBuilder: (buildContext) => [
                   // 1. Option Supprimer

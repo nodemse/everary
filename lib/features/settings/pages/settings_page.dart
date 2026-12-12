@@ -41,6 +41,8 @@ import 'package:everary/data/services/app_data_service.dart';
 import 'package:everary/features/settings/pages/debug_page.dart';
 import 'package:everary/features/settings/pages/releases_page.dart';
 import 'package:everary/features/settings/pages/licenses_page.dart';
+import 'package:everary/features/widgets/pages/widgets_page.dart';
+import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/dialogs/app_dialogs.dart';
@@ -987,10 +989,16 @@ class _SettingsPageState extends State<SettingsPage>
           },
         ),
       ),
-      SettingsColorTile(
-        title: i18n().settings_main_color,
-        color: _selectedColor!,
-        onTap: () => showColorSelectionDialog(true),
+      // Nouveau design : une seule couleur (le bleu de l'app), plus de choix de couleur principale
+      ValueListenableBuilder<bool>(
+        valueListenable: EverarySettings().newDesign,
+        builder: (context, newDesign, _) => newDesign
+            ? const SizedBox.shrink()
+            : SettingsColorTile(
+                title: i18n().settings_main_color,
+                color: _selectedColor!,
+                onTap: () => showColorSelectionDialog(true),
+              ),
       ),
       SettingsColorTile(
         title: i18n().settings_main_books_color,
@@ -1185,6 +1193,59 @@ class _SettingsPageState extends State<SettingsPage>
           },
         ),
       ),
+
+      const Divider(),
+
+      SettingsSectionHeader(i18n().settings_display_preferences_upper),
+      SettingsTile(
+        title: i18n().settings_show_preaching_tab,
+        subtitle: i18n().settings_show_preaching_tab_subtitle,
+        trailing: ValueListenableBuilder<bool>(
+          valueListenable: EverarySettings().showPreachingTab,
+          builder: (context, value, _) => AppSwitch(
+            value: value,
+            onChanged: (bool newValue) {
+              AppSharedPreferences().setShowPreachingTab(newValue);
+              EverarySettings().showPreachingTab.value = newValue;
+            },
+          ),
+        ),
+      ),
+      SettingsTile(
+        title: i18n().settings_first_dialog_docked,
+        subtitle: i18n().settings_first_dialog_docked_subtitle,
+        trailing: StatefulBuilder(
+          builder: (context, setLocalState) => AppSwitch(
+            value: EverarySettings().firstDialogDocked,
+            onChanged: (bool newValue) {
+              AppSharedPreferences().setFirstDialogDocked(newValue);
+              EverarySettings().firstDialogDocked = newValue;
+              setLocalState(() {});
+            },
+          ),
+        ),
+      ),
+      SettingsTile(
+        title: i18n().settings_new_design,
+        subtitle: i18n().settings_new_design_subtitle,
+        trailing: ValueListenableBuilder<bool>(
+          valueListenable: EverarySettings().newDesign,
+          builder: (context, value, _) => AppSwitch(
+            value: value,
+            onChanged: (bool newValue) {
+              AppSharedPreferences().setNewDesign(newValue);
+              EverarySettings().newDesign.value = newValue;
+            },
+          ),
+        ),
+      ),
+      // Widgets de l'écran d'accueil (mobile uniquement) : rangés avec l'apparence
+      if (HomeWidgetService().isSupported)
+        SettingsTile(
+          title: i18n().widget_add_to_home,
+          subtitle: i18n().widget_settings_subtitle,
+          onTap: () => showPage(const WidgetsPage()),
+        ),
 
       const Divider(),
 

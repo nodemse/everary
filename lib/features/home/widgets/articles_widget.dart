@@ -25,6 +25,9 @@ const Color _kLightText = Color(0xFF121212);
 /// min-height du billboard en mode large (>= 760).
 const double _kWideMinHeight = 380;
 
+/// min-height de l'image en mode portrait (.billboard-media.lss).
+const double _kPortraitImageHeight = 280;
+
 /// Breakpoints du CSS.
 const double _kBreakWide = 760;
 const double _kBreakBig = 960;
@@ -104,12 +107,12 @@ class _TextSizes {
     required this.button,
   });
 
-  /// Mode portrait : identique à l'ancienne version.
-  factory _TextSizes.portrait(double w) => _TextSizes(
-        title: (w * 0.045).clamp(22.0, 42.0).toDouble(),
-        contextTitle: (w * 0.025).clamp(14.0, 18.0).toDouble(),
-        desc: (w * 0.030).clamp(15.0, 20.0).toDouble(),
-        button: (w * 0.03).clamp(20.0, 24.0).toDouble(),
+  /// Mode portrait (< 760) : .billboardTitle 1.7497em ≈ 28px, description 1em = 16px.
+  factory _TextSizes.portrait(double w) => const _TextSizes(
+        title: 28,
+        contextTitle: 16,
+        desc: 16,
+        button: 18,
       );
 
   /// Mode large : .billboardTitle 2.108em, .billboardDescription 1.205em (>= 960).
@@ -236,49 +239,96 @@ class ArticlesWidgetState extends State<ArticlesWidget> {
     required int length,
     required int index,
   }) {
-    final double imageHeight = (width / 2).clamp(0.0, 500.0).toDouble();
+    // CSS : .billboard-media-image { min-height: 280px } (lss) puis .billboard-content en dessous.
+    const double imageHeight = _kPortraitImageHeight;
     final sizes = _TextSizes.portrait(width);
 
-    final Color bgColor = theme.isDark
-        ? AppColors.grey202020.withValues(alpha: 0.9)
-        : AppColors.greyF1F1F1.withValues(alpha: 0.95);
+    // padding: 16px 16px (< 520) / 16px 24px (520–759)
+    final double hPad = width >= 520 ? 24 : 16;
 
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        _buildImageContainer(imagePath, imageHeight),
-        ..._buildNavigationArrows(length, index, imageHeight: imageHeight),
-        SizedBox(
-          width: double.infinity,
-          child: Align(
-            alignment: Alignment.center,
-            child: Container(
-              width: width * 0.92,
-              margin: EdgeInsets.only(top: imageHeight * 0.8, bottom: 20),
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: bgColor,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.3),
-                    blurRadius: 10,
-                    offset: const Offset(0, 5),
+    final Widget text = _buildTextColumn(
+      article: article,
+      sizes: sizes,
+      textColor: theme.textColor,
+      shadows: theme.shadows,
+      crossAxis: CrossAxisAlignment.start,
+      textAlign: TextAlign.start,
+      titleLines: 5,
+      descLines: 8,
+    );
+
+    // yGradient-*-bottom : le contenu remonte de 230px sur l'image, avec dégradé.
+    if (theme.kind == _Kind.yGradient) {
+      final Color base = theme.base;
+      return Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            height: imageHeight,
+            child: _buildImageContainer(imagePath, imageHeight),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: imageHeight - 230),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 230),
+              child: Stack(
+                children: [
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: 200,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [base.withValues(alpha: 0.0), base],
+                        ),
+                      ),
+                    ),
+                  ),
+                  Positioned.fill(top: 200, child: ColoredBox(color: base)),
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(hPad, 100, hPad, 16),
+                    child: text,
                   ),
                 ],
               ),
-              child: _buildTextColumn(
-                article: article,
-                sizes: sizes,
-                textColor: theme.isDark ? Colors.white : Colors.black,
-                crossAxis: CrossAxisAlignment.start,
-                textAlign: TextAlign.start,
-                titleLines: 3,
-                descLines: 3,
-              ),
             ),
           ),
+          ..._buildNavigationArrows(length, index, imageHeight: imageHeight),
+          const _LanguageButtonWidget(),
+        ],
+      );
+    }
+
+    // box / transparent / xGradient / angle : image au-dessus, bloc plein largeur en dessous
+    // (background-color: rgba(base, .9), pas de boîte flottante).
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SizedBox(
+          height: imageHeight,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              _buildImageContainer(imagePath, imageHeight),
+              ..._buildNavigationArrows(length, index, imageHeight: imageHeight),
+              const _LanguageButtonWidget(),
+            ],
+          ),
         ),
-        const _LanguageButtonWidget(),
+        Container(
+          width: double.infinity,
+          color: theme.base.withValues(alpha: 0.9),
+          padding: EdgeInsets.symmetric(horizontal: hPad, vertical: 16),
+          child: text,
+        ),
       ],
     );
   }
@@ -886,10 +936,12 @@ class _LanguageButtonWidget extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(AppSpacing.s6),
             color: Colors.black.withValues(alpha: 0.1),
-            child: Text(
-              mepsLanguage.vernacularName ?? mepsLanguage.englishName ?? '',
-              style: TextStyle(color: color, fontWeight: FontWeight.bold),
-            ),
+            child: EverarySettings().isNewDesign
+                ? Icon(JwIcons.language, color: color)
+                : Text(
+                    mepsLanguage.vernacularName ?? mepsLanguage.englishName ?? '',
+                    style: TextStyle(color: color, fontWeight: FontWeight.bold),
+                  ),
           ),
         ),
       ),

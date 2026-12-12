@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
@@ -126,7 +127,7 @@ class PredicationPersonTile extends StatelessWidget {
                     end: -8,
                     child: RepaintBoundary(
                       child: PopupMenuButton<String>(
-                        icon: const Icon(JwIcons.three_dots_horizontal, color: PredicationTheme.iconGrey),
+                        icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, PredicationTheme.iconGrey)),
                         onSelected: onMenuSelected,
                         itemBuilder: (context) => menuItems,
                       ),
@@ -235,7 +236,7 @@ class PredicationSessionTile extends StatelessWidget {
                     end: -8,
                     child: RepaintBoundary(
                       child: PopupMenuButton<String>(
-                        icon: const Icon(JwIcons.three_dots_horizontal, color: PredicationTheme.iconGrey),
+                        icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, PredicationTheme.iconGrey)),
                         onSelected: onMenuSelected,
                         itemBuilder: (context) => menuItems,
                       ),

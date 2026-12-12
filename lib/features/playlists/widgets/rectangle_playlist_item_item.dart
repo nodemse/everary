@@ -1,4 +1,5 @@
 
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -123,7 +124,7 @@ class _RectanglePlaylistItemItemState extends State<RectanglePlaylistItemItem> {
                 width: (endFrac - startFrac) * w,
                 top: 0,
                 bottom: 0,
-                child: Container(color: Theme.of(context).primaryColor),
+                child: Container(color: jwAccentFill(context)),
               ),
             ],
           );
@@ -405,7 +406,7 @@ class _RectanglePlaylistItemItemState extends State<RectanglePlaylistItemItem> {
           child: RepaintBoundary(
             child: PopupMenuButton(
               useRootNavigator: true,
-              icon: Icon(JwIcons.three_dots_horizontal, color: greyColor),
+              icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, greyColor)),
               itemBuilder: (context) {
                 final items = <PopupMenuEntry>[
                   AppPopupMenuItem(
@@ -498,6 +499,7 @@ class _RectanglePlaylistItemItemState extends State<RectanglePlaylistItemItem> {
                 if (media != null && media is Video) {
                   items.addAll([
                     getMediaShareItem(context, media),
+                    getMediaAddToHomeItem(context, media),
                     getMediaAddPlaylistItem(context, media),
                     getVideoAddNoteItem(context, media),
                     getVideoLanguagesItem(context, media),
@@ -511,6 +513,7 @@ class _RectanglePlaylistItemItemState extends State<RectanglePlaylistItemItem> {
                 if (media != null && media is Audio) {
                   items.addAll([
                     getMediaShareItem(context, media),
+                    getMediaAddToHomeItem(context, media),
                     getMediaAddPlaylistItem(context, media),
                     getAudioLanguagesItem(context, media),
                     getMediaFavoriteItem(media),

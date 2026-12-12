@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
@@ -170,9 +171,10 @@ class RectangleTopicItem extends StatelessWidget {
             const AnimationStyle(curve: Curves.ease),
             0.5,
           ),
-          icon: const Icon(JwIcons.three_dots_horizontal, color: AppColors.greyC0C0C0),
+          icon: Icon(JwIcons.three_dots_horizontal, color: AppColors.greyC0C0C0),
           itemBuilder: (context) => [
             getPubShareItem(context, publication),
+            getPubAddToHomeItem(context, publication),
             getPubLanguagesItem(context, i18n().label_languages_more, publication),
             getPubFavoriteItem(publication),
             getPubDownloadItem(context, publication),

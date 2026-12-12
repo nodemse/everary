@@ -8,7 +8,6 @@ import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/models/app_config.dart';
 import 'package:everary/data/services/app_data_service.dart';
-import 'package:everary/features/home/pages/alerts_list_page.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/widgets/text_html_widget.dart';
@@ -121,7 +120,7 @@ class AppBannerState extends State<AppBanner> {
     return GestureDetector(
       key: const ValueKey('active_banner'),
       onTap: () {
-        showPage(AlertsListPage(alerts: alerts));
+        showPageAlerts(alerts: alerts);
       },
       child: Container(
         color: isDark ? AppColors.blue143368 : AppColors.bluee8effb,

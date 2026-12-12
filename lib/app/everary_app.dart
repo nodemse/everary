@@ -316,16 +316,34 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
     // Cache de l'API (synchrone) : blocage, mémorial, boîte à outils... dispo dès le 1er frame, même hors-ligne.
     AppConfigService().loadFromCache();
     AppConfigService().access.addListener(_onAccessChanged);
+    EverarySettings().newDesign.addListener(_onNewDesignChanged);
+    _loadKnownKeyboardHeights();
     initializeData();
     WidgetsBinding.instance.addObserver(this);
     // Défilement animé à la molette (Windows 11)
     if (isDesktop()) SmoothWheelScroll.install();
   }
 
+  /// Option « Nouveau design » : reconstruit les deux thèmes avec/sans la couche JW.
+  void _onNewDesignChanged() {
+    final bool nd = EverarySettings().isNewDesign;
+    final ThemeData light = AppTheme.getLightTheme(EverarySettings().lightPrimaryColor, newDesign: nd);
+    final ThemeData dark = AppTheme.getDarkTheme(EverarySettings().darkPrimaryColor, newDesign: nd);
+    EverarySettings()
+      ..lightData = light
+      ..darkData = dark;
+    if (!mounted) return;
+    setState(() {
+      _lightTheme = light;
+      _darkTheme = dark;
+    });
+  }
+
   @override
   void dispose() {
     _keyboardSettleTimer?.cancel();
     AppConfigService().access.removeListener(_onAccessChanged);
+    EverarySettings().newDesign.removeListener(_onNewDesignChanged);
     _initialized.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
@@ -334,8 +352,38 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
   // Dernière hauteur brute reçue (pour détecter le sens de l'animation),
   // dernière hauteur finale connue du clavier, et timer de stabilisation.
   double _lastRawKeyboardHeight = 0.0;
-  double _knownKeyboardHeight = 0.0;
+  double _knownKeyboardHeight = 0.0;        // clavier ouvert par un champ Flutter (dialogs, formulaires)
+  double _knownWebViewKeyboardHeight = 0.0; // clavier ouvert par une WebView (note, document) : hauteur différente
   Timer? _keyboardSettleTimer;
+
+  static const String _kbFlutterKey = 'known_keyboard_height_flutter';
+  static const String _kbWebViewKey = 'known_keyboard_height_webview';
+
+  /// Recharge les hauteurs mémorisées lors des lancements précédents : la bonne
+  /// hauteur est donc appliquée dès la 1re ouverture, même après un redémarrage.
+  void _loadKnownKeyboardHeights() {
+    try {
+      final prefs = AppSharedPreferences().sharedPreferences;
+      _knownKeyboardHeight = prefs.getDouble(_kbFlutterKey) ?? 0.0;
+      _knownWebViewKeyboardHeight = prefs.getDouble(_kbWebViewKey) ?? 0.0;
+    } catch (_) {
+      // préférences pas encore prêtes : on retombera sur l'estimation
+    }
+  }
+
+  void _saveKnownKeyboardHeight(String key, double value) {
+    try {
+      AppSharedPreferences().sharedPreferences.setDouble(key, value);
+    } catch (_) {}
+  }
+
+  /// true si le clavier est ouvert par un vrai champ texte Flutter ; false si c'est
+  /// une WebView (aucun EditableText ne détient le focus).
+  bool _isFlutterTextFocus() {
+    final ctx = FocusManager.instance.primaryFocus?.context;
+    if (ctx == null) return false;
+    return ctx.widget is EditableText || ctx.findAncestorWidgetOfExactType<EditableText>() != null;
+  }
 
   @override
   void didChangeMetrics() {
@@ -352,7 +400,8 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
     _keyboardSettleTimer?.cancel();
 
     // Fermeture (ou fermé) : on passe directement à 0, une seule fois.
-    if (rawHeight <= 0.0 || (isClosing && rawHeight <= _knownKeyboardHeight)) {
+    final double knownForClose = _isFlutterTextFocus() ? _knownKeyboardHeight : _knownWebViewKeyboardHeight;
+    if (rawHeight <= 0.0 || (isClosing && rawHeight <= knownForClose)) {
       if (globalFixedKeyboardHeight.value != 0.0) {
         globalFixedKeyboardHeight.value = 0.0;
       }
@@ -364,8 +413,12 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
     // estimation la toute première fois) -> le dialog est à sa bonne taille
     // immédiatement et le clavier monte en dessous sans le déplacer.
     if (isOpening && globalFixedKeyboardHeight.value == 0.0) {
-      final double estimate = _knownKeyboardHeight > 0.0
-          ? _knownKeyboardHeight
+      final bool flutterFocus = _isFlutterTextFocus();
+      double known = flutterFocus ? _knownKeyboardHeight : _knownWebViewKeyboardHeight;
+      // Jamais ouvert pour ce type : mieux vaut l'autre hauteur connue qu'une estimation à 40 %.
+      if (known <= 0.0) known = flutterFocus ? _knownWebViewKeyboardHeight : _knownKeyboardHeight;
+      final double estimate = known > 0.0
+          ? known
           : (view.physicalSize.height / devicePixelRatio) * 0.4;
       globalFixedKeyboardHeight.value = estimate;
     }
@@ -376,8 +429,14 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
       if (!mounted) return;
       final double h = _lastRawKeyboardHeight;
       if (h > 150.0) {
-        _knownKeyboardHeight = h;
-        if (h != globalFixedKeyboardHeight.value) {
+        if (_isFlutterTextFocus()) {
+          if (h != _knownKeyboardHeight) _saveKnownKeyboardHeight(_kbFlutterKey, h);
+          _knownKeyboardHeight = h;
+        } else {
+          if (h != _knownWebViewKeyboardHeight) _saveKnownKeyboardHeight(_kbWebViewKey, h);
+          _knownWebViewKeyboardHeight = h;
+        }
+        if (h !=globalFixedKeyboardHeight.value) {
           globalFixedKeyboardHeight.value = h;
         }
       }
@@ -404,8 +463,8 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
     final bool isDark = targetTheme == ThemeMode.dark;
 
     // Conserve l'autre thème intact et met à jour uniquement le concerné
-    final newLightTheme = isDark ? _lightTheme : AppTheme.getLightTheme(color);
-    final newDarkTheme = isDark ? AppTheme.getDarkTheme(color) : _darkTheme;
+    final newLightTheme = isDark ? _lightTheme : AppTheme.getLightTheme(color, newDesign: EverarySettings().isNewDesign);
+    final newDarkTheme = isDark ? AppTheme.getDarkTheme(color, newDesign: EverarySettings().isNewDesign) : _darkTheme;
 
     setState(() {
       _lightTheme = newLightTheme;
@@ -568,13 +627,29 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
     final view = View.of(context);
     final data = MediaQueryData.fromView(view);
 
+    // Haut/bas sont gérés à la main (AppDimensions) ; les CÔTÉS ne l'étaient pas : en paysage,
+    // les boutons de navigation Android ou l'encoche passaient par-dessus l'app (vidéo, notes, barre du bas…).
+    // On réserve donc ici, une fois pour toutes, la bande gauche/droite occupée par le système.
+    final double leftInset = isMobile() ? data.viewPadding.left : 0.0;
+    final double rightInset = isMobile() ? data.viewPadding.right : 0.0;
+    Widget content = child ?? const SizedBox.shrink();
+    if (leftInset > 0 || rightInset > 0) {
+      content = ColoredBox(
+        color: Theme.of(context).scaffoldBackgroundColor,
+        child: Padding(
+          padding: EdgeInsets.only(left: leftInset, right: rightInset),
+          child: content,
+        ),
+      );
+    }
+
     Widget widgetTree = MediaQuery(
       data: data.copyWith(
         padding: EdgeInsets.zero,
         viewPadding: EdgeInsets.zero,
         viewInsets: EdgeInsets.zero,
       ),
-      child: child ?? const SizedBox.shrink(),
+      child: content,
     );
 
     // Bouton "précédent" de la souris (bouton latéral) = retour, comme sous Windows.
@@ -699,7 +774,7 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
         _initDbWithRetry(() => HistoryDatabase().initialize()),
         _initDbWithRetry(() => TilesCacheDatabase().initialize()),
         _initDbWithRetry(() => PdfPublicationsDatabase().initialize()),
-        _initDbWithRetry(() => UserdataDatabase().initialize()),
+        _initDbWithRetry(() => UserdataDatabase().ensureInitialized()),
         _initDbWithRetry(() => MediatorDatabase().initialize()),
       ]);
     } catch (e, stackTrace) {

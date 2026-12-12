@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
+import 'package:everary/features/widgets/services/home_widget_pin.dart';
+import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:everary/shared/dialogs/share_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -251,27 +253,12 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
     return !_startPaused; // 0 = lecture, depuis le début, quelle que soit l'action de fin précédente
   }
 
-  /// Affiche les contrôles + la barre de navigation du bas, et annule tout
-  /// timer de masquage en attente (celui d'un média précédent qui jouait).
-  /// Réappliqué après le prochain frame : à l'ouverture de la page, la barre
-  /// peut être masquée juste après notre premier appel.
-  void _forceShowControls() {
-    if (!mounted) return;
-    _timer?.cancel();
-
-    void apply() {
-      if (!mounted) return;
-      _controlsVisibleNotifier.value = true;
-      GlobalKeyService.mainPageKey.currentState?.toggleNavBarVisibility(true);
-    }
-
-    apply();
-    WidgetsBinding.instance.addPostFrameCallback((_) => apply());
-  }
-
+  /// Démarrage en pause : les contrôles restent masqués (mobile et desktop),
+  /// ils s'affichent à l'interaction de l'utilisateur. On annule seulement un
+  /// éventuel timer de masquage d'un média précédent.
   void _showControlsForPausedStart() {
     if (!mounted) return;
-    _forceShowControls();
+    _timer?.cancel();
     _claimNotificationFocus();
   }
 
@@ -286,10 +273,6 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
     _currentCoreMedia = widget.initialMedia;
     _loadMediaSetup(_currentCoreMedia);
     _endActionNotifier.value = widget.queue?.endAction ?? 0;
-
-    // Démarrage en pause : les barres doivent être visibles dès l'ouverture
-    // (pas seulement quand le média a fini de charger).
-    if (_startPaused) _forceShowControls();
 
     // Réglages vidéo mémorisés : vitesse, sous-titres, volume, répétition
     final AppSharedPreferences prefs = AppSharedPreferences();
@@ -2134,6 +2117,7 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
       },
       child: AppPage(
         isWebview: true,
+        reserveSystemBars: false,
         backgroundColor: AppColors.black,
         body: Stack(
           // Layout empilé : tous les enfants visibles sont des Positioned ; les seuls enfants non positionnés
@@ -2463,6 +2447,12 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
                                                 currentMedia,
                                               ),
                                         ),
+                                        if (HomeWidgetService().isSupported)
+                                          IconTextButton(
+                                            icon: const Icon(JwIcons.article),
+                                            text: i18n().widget_add_to_home,
+                                            onPressed: (ctx) => HomeWidgetPin.pinMedia(context, currentMedia),
+                                          ),
                                       ],
                               ),
                       ),
@@ -2493,7 +2483,9 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
                     onEnter: (_) {
                       if (_controlsVisibleNotifier.value) _timer?.cancel();
                     },
-                    onHover: (_) {
+                    onHover: (event) {
+                      // Ignore les événements synthétiques sans déplacement réel.
+                      if (event.delta == Offset.zero) return;
                       _controlsVisibleNotifier.value = true;
                       _timer?.cancel();
                     },
@@ -2749,6 +2741,10 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
                 },
                 child: MouseRegion(
                   onEnter: (_) {
+                    if (_controlsVisibleNotifier.value) _timer?.cancel();
+                  },
+                  onHover: (event) {
+                    if (event.delta == Offset.zero) return;
                     _controlsVisibleNotifier.value = true;
                     _timer?.cancel();
                   },
@@ -2865,7 +2861,6 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
                     : (AppDimensions.isLargeScreen() && isDesktop()
                           ? 0
                           : kBottomNavigationBarHeight + systemBottomPadding);
-                final double height = 110;
 
                 final Widget controlsBar = SafeArea(
                   top: !stacked,
@@ -2879,57 +2874,27 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
                       alignment: Alignment.bottomCenter,
                       child: Stack(
                         children: [
-                          Positioned(
-                            bottom: bottomPadding,
-                            left: 0,
-                            right: 0,
-                            height: height,
-                            child: IgnorePointer(
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    begin: Alignment.bottomCenter,
-                                    end: Alignment.topCenter,
-                                    colors: [
-                                      AppColors.black.withValues(alpha: 0.3),
-                                      AppColors.black.withValues(alpha: 0.05),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-
-                          // Gradient de fond
-                          Positioned(
-                            bottom: systemBottomPadding,
-                            left: 0,
-                            right: 0,
-                            height: kBottomNavigationBarHeight,
-                            child: IgnorePointer(
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    begin: Alignment.bottomCenter,
-                                    end: Alignment.topCenter,
-                                    colors: [
-                                      AppColors.black.withValues(alpha: 0.7),
-                                      AppColors.black.withValues(alpha: 0.3),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-
-                          // Contenu des contrôles
+                          // Contenu des contrôles (le dégradé de fond épouse
+                          // exactement la hauteur du contenu, mobile comme desktop)
                           IgnorePointer(
                             ignoring: !controlsVisible,
                             child: Container(
+                              width: double.infinity,
                               padding: EdgeInsets.only(
                                 bottom: contentpadding / 2 - 4,
                               ),
-                              color: Colors.transparent,
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [
+                                    AppColors.black.withValues(alpha: 0.05),
+                                    AppColors.black.withValues(alpha: 0.3),
+                                    AppColors.black.withValues(alpha: 0.7),
+                                  ],
+                                  stops: const [0.0, 0.5, 1.0],
+                                ),
+                              ),
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
@@ -3323,7 +3288,7 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
   void _showCastDevicePicker() {
     showModalBottomSheet(
       context: context,
-      backgroundColor: AppColors.grey111111,
+      backgroundColor: AppColors.grey121212,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(AppRadius.r20),

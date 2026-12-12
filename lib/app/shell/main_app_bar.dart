@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
@@ -55,7 +56,7 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
     // sinon Material 3 applique colorScheme.surface (blanc en thème clair).
     final Color bgColor = backgroundColor ??
         (isDesktop()
-            ? (isDark ? AppColors.grey111111 : AppColors.greyF1F1F1)
+            ? (isDark ? AppColors.grey121212 : AppColors.greyF1F1F1)
             : (theme.appBarTheme.backgroundColor ??
                 theme.scaffoldBackgroundColor));
 
@@ -96,10 +97,13 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
       surfaceTintColor: Colors.transparent,
       centerTitle: desktopSearchWidget != null &&
           (actions == null || actions!.isEmpty),
-      shape: isDesktop() && iconsColor == null
+      // Nouveau design : fine séparation sous la barre, sur mobile comme sur desktop.
+      shape: (isDesktop() || EverarySettings().isNewDesign) && iconsColor == null
           ? Border(
               bottom: BorderSide(
-                color: isDark ? AppColors.grey333333 : AppColors.greyC0C0C0,
+                color: EverarySettings().isNewDesign
+                    ? (isDark ? const Color(0xFF3C3C3C) : const Color(0xFFD8D8D8))
+                    : (isDark ? AppColors.grey333333 : AppColors.greyC0C0C0),
                 width: 1,
               ),
             )

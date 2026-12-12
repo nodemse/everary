@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:collection/collection.dart';
 import 'package:everary/shared/dialogs/share_dialog.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_colors.dart';
@@ -179,6 +180,15 @@ class _DocumentTileState extends State<DocumentTile> {
                             child: Stack(
                               fit: StackFit.expand,
                               children: [
+                                // Pas d'image (Introduction, Sommaire...) : icône de document, comme sur jw.org
+                                if (!hasImageFile)
+                                  Center(
+                                    child: Icon(
+                                      JwIcons.document_text,
+                                      color: AppColors.white,
+                                      size: itemHeight * 0.5,
+                                    ),
+                                  ),
                                 if (hasImageFile)
                                   Image.file(
                                     File(widget.imagePath!),
@@ -336,7 +346,7 @@ class _DocumentTileState extends State<DocumentTile> {
     return PopupMenuButton(
       useRootNavigator: true,
       padding: EdgeInsets.zero,
-      icon: Icon(JwIcons.three_dots_horizontal, color: isDark ? AppColors.grey8E8E8E : AppColors.grey757575),
+      icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, isDark ? AppColors.grey8E8E8E : AppColors.grey757575)),
       itemBuilder: (context) {
         final List<PopupMenuEntry> items = [];
 

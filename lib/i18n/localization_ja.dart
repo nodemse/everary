@@ -327,6 +327,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get action_full_screen_exit => '全画面を終了する';
 
   @override
+  String get action_keep_system_bars => 'Conserver les barres système';
+
+  @override
   String get action_go_to_playlist => 'プレイリストへ移動する';
 
   @override
@@ -908,6 +911,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get label_media_gallery => 'メディア・ギャラリー';
+
+  @override
+  String get label_memorial => '記念式';
 
   @override
   String get label_more => 'その他';
@@ -3200,6 +3206,29 @@ class AppLocalizationsJa extends AppLocalizations {
       'ドキュメントが1つしかない場合は、メニューを表示せずに開きます。';
 
   @override
+  String get settings_display_preferences_upper => '表示';
+
+  @override
+  String get settings_show_preaching_tab => '「宣教」タブを表示';
+
+  @override
+  String get settings_show_preaching_tab_subtitle =>
+      'ナビゲーションバーの「宣教」タブを表示または非表示にします。';
+
+  @override
+  String get settings_first_dialog_docked => '最初のウィンドウを下部に固定';
+
+  @override
+  String get settings_first_dialog_docked_subtitle =>
+      '縦向きでは、最初のウィンドウ(聖句、メモなど)が画面下部に固定され、上に展開します。それ以外ではフローティングウィンドウのままです。反映するには開き直してください。';
+
+  @override
+  String get settings_new_design => '新デザイン(ベータ)';
+
+  @override
+  String get settings_new_design_subtitle => 'アプリの新しい表示を試せます。1月にデフォルトで有効になります。';
+
+  @override
   String get settings_appearance_frequently_used => '頻繁に使用される出版物';
 
   @override
@@ -5173,4 +5202,138 @@ class AppLocalizationsJa extends AppLocalizations {
   String publication_fileformat(Object format) {
     return '形式：$format';
   }
+
+  @override
+  String get widget_publication => '出版物';
+
+  @override
+  String get widget_publication_desc => 'ホーム画面に出版物を表示します';
+
+  @override
+  String get widget_daily_text => '今日の聖句';
+
+  @override
+  String get widget_daily_text_desc => '聖句付きの今日のテキスト';
+
+  @override
+  String get widget_meeting => '集会';
+
+  @override
+  String get widget_meeting_desc => '次の集会とカウントダウン';
+
+  @override
+  String get widget_meeting_next => '次の集会';
+
+  @override
+  String get widget_meeting_midweek => '平日の集会';
+
+  @override
+  String get widget_meeting_weekend => '週末の集会';
+
+  @override
+  String widget_meeting_countdown(Object days) {
+    return 'あと$days日';
+  }
+
+  @override
+  String get widget_meeting_today => '今日';
+
+  @override
+  String get widget_visits_desc =>
+      'Les personnes à revoir et leur dernière visite';
+
+  @override
+  String get widget_studies_desc => 'Vos cours bibliques en cours';
+
+  @override
+  String get widget_reading_desc => '聖書朗読の進み具合';
+
+  @override
+  String get widget_ministry => '宣教';
+
+  @override
+  String get widget_ministry_desc => '宣教の統計';
+
+  @override
+  String get widget_ministry_hours => '時間';
+
+  @override
+  String get widget_ministry_studies => '研究';
+
+  @override
+  String get widget_ministry_add_time => '+ 時間を追加';
+
+  @override
+  String get widget_memorial => '記念式';
+
+  @override
+  String get widget_memorial_desc => '記念式までのカウントダウン';
+
+  @override
+  String widget_memorial_countdown(Object days) {
+    return 'あと$days日';
+  }
+
+  @override
+  String get widget_memorial_today => '今日です!';
+
+  @override
+  String get widget_yeartext => '年句';
+
+  @override
+  String get widget_yeartext_desc => '今年の年句';
+
+  @override
+  String get widget_quick_open => 'クイックアクセス';
+
+  @override
+  String get widget_quick_open_desc => '主な機能にすばやくアクセス';
+
+  @override
+  String get widget_quick_bible => '聖書';
+
+  @override
+  String get widget_quick_meetings => '集会';
+
+  @override
+  String get widget_quick_media => 'メディア';
+
+  @override
+  String get widget_quick_search => '検索';
+
+  @override
+  String get widget_add_to_home => 'ホーム画面に追加';
+
+  @override
+  String get widget_loading => '読み込み中...';
+
+  @override
+  String get widget_page_title => 'ウィジェット';
+
+  @override
+  String get widget_settings_subtitle => '今日のテキスト、集会、聖句、記念式…';
+
+  @override
+  String get widget_help_manual => 'ホーム画面を長押しして「ウィジェット」をタップすることもできます。';
+
+  @override
+  String get widget_unsupported => 'ウィジェットはモバイルでのみ利用できます。';
+
+  @override
+  String get widget_pin_failed => 'ウィジェットを追加できませんでした。';
+
+  @override
+  String get widget_memorial_unknown => '日付はまだ発表されていません';
+
+  @override
+  String get widget_meeting_none => '予定されている集会はありません';
+
+  @override
+  String get widget_meeting_none_hint => '「集会」タブで会衆を追加してください';
+
+  @override
+  String get widget_reading_none => '集会用のワークブックをダウンロードしてください';
+
+  @override
+  String get widget_yeartext_none => '年句は利用できません';
 }

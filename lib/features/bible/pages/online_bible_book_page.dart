@@ -572,7 +572,7 @@ class _HtmlContentViewState extends State<_HtmlContentView> {
         NoSmoothWheel(child: WebviewWidget(
           webViewEnvironment: webViewEnvironment,
           initialSettings: getWebViewSettings(backgroundColor: Theme.of(context).scaffoldBackgroundColor),
-          // Même fond que l'article (Scaffold) : sinon les côtés de la page restent en #121212 au lieu de #111111
+          // Même fond que l'article (Scaffold) : sinon les côtés de la page restent en #121212 au lieu d'une autre teinte
           initialCss: 'body, html { background-color: #${Theme.of(context).scaffoldBackgroundColor.toARGB32().toRadixString(16).substring(2)}; }',
           contextMenuItems: getContextMenu(),
           gestureRecognizers: <Factory<OneSequenceGestureRecognizer>>{}

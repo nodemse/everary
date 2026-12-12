@@ -328,6 +328,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get action_full_screen_exit => 'Tam Ekrandan Çık';
 
   @override
+  String get action_keep_system_bars => 'Conserver les barres système';
+
+  @override
   String get action_go_to_playlist => 'Çalma Listesine Git';
 
   @override
@@ -915,6 +918,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get label_media_gallery => 'Görsel Malzemeler';
+
+  @override
+  String get label_memorial => 'Anma Yemeği';
 
   @override
   String get label_more => 'Daha fazla';
@@ -3308,6 +3314,30 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yalnızca bir belge varsa, menüyü görüntülemeden açın.';
 
   @override
+  String get settings_display_preferences_upper => 'GÖRÜNÜM';
+
+  @override
+  String get settings_show_preaching_tab => 'Vaaz sekmesini göster';
+
+  @override
+  String get settings_show_preaching_tab_subtitle =>
+      'Gezinme çubuğundaki Vaaz sekmesini gösterir veya gizler.';
+
+  @override
+  String get settings_first_dialog_docked => 'İlk pencere altta sabit';
+
+  @override
+  String get settings_first_dialog_docked_subtitle =>
+      'Dikey modda ilk pencere (ayetler, notlar…) ekranın altına sabitlenir ve yukarı doğru açılır. Aksi halde yüzen bir pencere olarak kalır. Uygulamak için yeniden açın.';
+
+  @override
+  String get settings_new_design => 'Yeni tasarım (beta)';
+
+  @override
+  String get settings_new_design_subtitle =>
+      'Uygulamanın yeni görünümünü deneyin. Ocak ayında varsayılan olarak etkinleştirilecek.';
+
+  @override
   String get settings_appearance_frequently_used => 'Sık kullanılan yayınlar';
 
   @override
@@ -5340,4 +5370,142 @@ class AppLocalizationsTr extends AppLocalizations {
   String publication_fileformat(Object format) {
     return 'Biçim(ler): $format';
   }
+
+  @override
+  String get widget_publication => 'Yayın';
+
+  @override
+  String get widget_publication_desc => 'Ana ekranınızda bir yayın gösterir';
+
+  @override
+  String get widget_daily_text => 'Günün metni';
+
+  @override
+  String get widget_daily_text_desc => 'Ayetiyle birlikte günün metni';
+
+  @override
+  String get widget_meeting => 'Toplantılar';
+
+  @override
+  String get widget_meeting_desc => 'Sonraki toplantı ve geri sayım';
+
+  @override
+  String get widget_meeting_next => 'Sonraki toplantı';
+
+  @override
+  String get widget_meeting_midweek => 'Hafta içi toplantısı';
+
+  @override
+  String get widget_meeting_weekend => 'Hafta sonu toplantısı';
+
+  @override
+  String widget_meeting_countdown(Object days) {
+    return '$days gün sonra';
+  }
+
+  @override
+  String get widget_meeting_today => 'Bugün';
+
+  @override
+  String get widget_visits_desc =>
+      'Les personnes à revoir et leur dernière visite';
+
+  @override
+  String get widget_studies_desc => 'Vos cours bibliques en cours';
+
+  @override
+  String get widget_reading_desc => 'Mukaddes Kitap okuma ilerlemeniz';
+
+  @override
+  String get widget_ministry => 'Hizmet';
+
+  @override
+  String get widget_ministry_desc => 'Hizmet istatistikleriniz';
+
+  @override
+  String get widget_ministry_hours => 'saat';
+
+  @override
+  String get widget_ministry_studies => 'tetkik';
+
+  @override
+  String get widget_ministry_add_time => '+ Zaman ekle';
+
+  @override
+  String get widget_memorial => 'Anma Yemeği';
+
+  @override
+  String get widget_memorial_desc => 'Anma Yemeğine geri sayım';
+
+  @override
+  String widget_memorial_countdown(Object days) {
+    return '$days gün sonra';
+  }
+
+  @override
+  String get widget_memorial_today => 'Bugün!';
+
+  @override
+  String get widget_yeartext => 'Yıllık ayet';
+
+  @override
+  String get widget_yeartext_desc => 'Bu yılın ayeti';
+
+  @override
+  String get widget_quick_open => 'Hızlı erişim';
+
+  @override
+  String get widget_quick_open_desc => 'Ana özelliklere hızlı erişim';
+
+  @override
+  String get widget_quick_bible => 'Mukaddes Kitap';
+
+  @override
+  String get widget_quick_meetings => 'Toplantılar';
+
+  @override
+  String get widget_quick_media => 'Medya';
+
+  @override
+  String get widget_quick_search => 'Ara';
+
+  @override
+  String get widget_add_to_home => 'Ana ekrana ekle';
+
+  @override
+  String get widget_loading => 'Yükleniyor...';
+
+  @override
+  String get widget_page_title => 'Widget\'lar';
+
+  @override
+  String get widget_settings_subtitle =>
+      'Günün metni, toplantılar, ayet, Anma Yemeği…';
+
+  @override
+  String get widget_help_manual =>
+      'Ana ekrana uzun basıp ardından \"Widget\'lar\"a da dokunabilirsiniz.';
+
+  @override
+  String get widget_unsupported =>
+      'Widget\'lar yalnızca mobilde kullanılabilir.';
+
+  @override
+  String get widget_pin_failed => 'Widget eklenemedi.';
+
+  @override
+  String get widget_memorial_unknown => 'Tarih henüz duyurulmadı';
+
+  @override
+  String get widget_meeting_none => 'Planlanmış toplantı yok';
+
+  @override
+  String get widget_meeting_none_hint =>
+      'Toplantılar sekmesinden cemaatinizi ekleyin';
+
+  @override
+  String get widget_reading_none => 'Toplantı çalışma kitapçığını indirin';
+
+  @override
+  String get widget_yeartext_none => 'Yıllık ayet kullanılamıyor';
 }

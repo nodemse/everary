@@ -5,6 +5,7 @@ import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/data/models/media/media.dart';
+import 'package:everary/features/widgets/services/home_widget_pin.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/playlist_actions.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
@@ -20,6 +21,19 @@ AppPopupMenuItem getMediaShareItem(BuildContext context, Media media) {
       ],
     ),
     onTap: () => showMediaShareDialog(context, media),
+  );
+}
+
+AppPopupMenuItem getMediaAddToHomeItem(BuildContext context, Media media) {
+  return AppPopupMenuItem(
+    child: Row(
+      children: [
+        const Icon(JwIcons.article),
+        const SizedBox(width: AppSpacing.s8),
+        Text(i18n().widget_add_to_home),
+      ],
+    ),
+    onTap: () => HomeWidgetPin.pinMedia(context, media),
   );
 }
 

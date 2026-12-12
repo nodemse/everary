@@ -407,7 +407,7 @@ class _LyricsPageState extends State<LyricsPage> with WebviewReaderActions<Lyric
 
     return AppPage(
       isWebview: true,
-      backgroundColor: isDarkMode ? AppColors.grey111111 : AppColors.white,
+      backgroundColor: isDarkMode ? AppColors.grey121212 : AppColors.white,
       body: Stack(
         children: [
           Padding(
@@ -513,6 +513,7 @@ class _LyricsPageState extends State<LyricsPage> with WebviewReaderActions<Lyric
           
                   final map = {
                     'isDark': webViewData.theme == 'cc-theme--dark',
+                    'newDesign': EverarySettings().isNewDesign,
                     'fontSize': webViewData.fontSize,
                     'isRtl': false, // TODO : Récupérer la direction du texte (à partir de la langue)
                     'lightPrimaryColor': toHex(EverarySettings().lightPrimaryColor),
@@ -531,7 +532,7 @@ class _LyricsPageState extends State<LyricsPage> with WebviewReaderActions<Lyric
                     'topPadding': topPadding,
                     'bottomPadding': bottomPadding,
                     'appBarHeight': kToolbarHeight,
-                    'bottomNavBarHeight': kBottomNavigationBarHeight - 1,
+                    'bottomNavBarHeight': AppDimensions.bottomNavBarHeight() > 0 ? kBottomNavigationBarHeight - 1 : 0,
                     'audioPlayerHeight': kAudioWidgetHeight,
                     'noteWidgetHeight': kNoteHeight,
                     

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:sqflite/sqflite.dart';
 
 import 'package:everary/data/databases/userdata_database.dart';
@@ -952,6 +953,11 @@ class PredicationRepository {
 
   /// Nombre de ticks .NET (100 ns) par heure, même convention que le reste
   /// du schéma JW Library pour les durées (DurationTicks).
+  /// Incrémenté à chaque ajout / modification / suppression d'une période de service :
+  /// le widget « Service » de l'écran d'accueil l'écoute pour se mettre à jour.
+  static final ValueNotifier<int> ministryRevision = ValueNotifier<int>(0);
+  static void _notifyMinistryChanged() => ministryRevision.value++;
+
   static const int _ticksPerHour = 36000000000; // 10 000 000 ticks/s * 3600
 
   static int _ticksFromHoursMinutes(int hours, int minutes) =>
@@ -1000,6 +1006,7 @@ class PredicationRepository {
       });
     }
 
+    _notifyMinistryChanged();
     return entryId;
   }
 
@@ -1052,6 +1059,7 @@ class PredicationRepository {
         'PersonId': bibleStudentId,
       });
     }
+    _notifyMinistryChanged();
   }
 
   /// Récupère la liste des IDs des personnes accompagnantes pour une entrée
@@ -1117,6 +1125,7 @@ class PredicationRepository {
       where: 'MinistryTimeEntryId = ?',
       whereArgs: [ministryTimeEntryId],
     );
+    _notifyMinistryChanged();
   }
 
   Future<Map<String, dynamic>?> getMinistryTimeEntry(
@@ -1146,6 +1155,22 @@ class PredicationRepository {
       whereArgs: [pid, start.toIso8601String(), end.toIso8601String()],
       orderBy: 'Date ASC',
     );
+  }
+
+  /// Nombre d'étudiants bibliques DIFFÉRENTS avec qui une période de service a été notée ce mois-ci
+  /// (c'est la définition du « nombre de cours bibliques » du rapport mensuel).
+  Future<int> getMonthlyBibleStudiesCount(int year, int month, {int? personId}) async {
+    final pid = personId ?? (await getOrCreateMePerson()).personId!;
+    final rows = await _db.rawQuery(
+      '''
+      SELECT COUNT(DISTINCT bs.PersonId) AS total
+      FROM MinistryTimeEntryBibleStudent bs
+      JOIN MinistryTimeEntry e ON e.MinistryTimeEntryId = bs.MinistryTimeEntryId
+      WHERE e.PersonId = ? AND e.Date >= ? AND e.Date < ?
+    ''',
+      [pid, DateTime(year, month, 1).toIso8601String(), DateTime(year, month + 1, 1).toIso8601String()],
+    );
+    return (rows.first['total'] as int?) ?? 0;
   }
 
   Future<double> _sumHours(int personId, DateTime start, DateTime end) async {

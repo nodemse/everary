@@ -1,3 +1,5 @@
+import 'package:everary/features/widgets/services/home_widget_pin.dart';
+import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:everary/core/utils/debug_utils.dart';
 import 'package:everary/app/startup/copy_assets.dart';
 import 'dart:convert';
@@ -377,6 +379,18 @@ class _BibleChapterPageState extends State<BibleChapterPage> {
               );
             },
           ),
+          if (HomeWidgetService().isSupported)
+            IconTextButton(
+              text: i18n().widget_add_to_home,
+              icon: const Icon(JwIcons.article),
+              onPressed: (anchorContext) => HomeWidgetPin.pin(
+                context,
+                title: '${widget.bible.shortTitle} — ${widget.bookName}',
+                link: _controller.getShareUri(),
+                squareImage: widget.bible.imageSqr ?? widget.bible.networkImageSqr,
+                wideImage: widget.bible.imageLsr ?? widget.bible.networkImageLsr ?? widget.bible.imagePnr ?? widget.bible.networkImagePnr,
+              ),
+            ),
         ],
       ),
       body: Directionality(
@@ -876,7 +890,7 @@ class _HtmlContentViewState extends State<_HtmlContentView> {
           // Même couleur que le loader Flutter et que le fond de l'article
           // (Scaffold) : pas de flash entre l'ouverture et le texte.
           initialSettings: getWebViewSettings(backgroundColor: Theme.of(context).scaffoldBackgroundColor),
-          // Même fond que l'article (Scaffold) : sinon les côtés de la page restent en #121212 au lieu de #111111
+          // Même fond que l'article (Scaffold) : sinon les côtés de la page restent en #121212 au lieu d'une autre teinte
           initialCss: 'body, html { background-color: #${Theme.of(context).scaffoldBackgroundColor.toARGB32().toRadixString(16).substring(2)}; }',
           contextMenuItems: getContextMenu(),
           gestureRecognizers: <Factory<OneSequenceGestureRecognizer>>{}

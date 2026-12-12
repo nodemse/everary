@@ -252,7 +252,7 @@ class _SearchPageState extends State<SearchPage> with SingleTickerProviderStateM
 
           // ── Onglets : mêmes bornes (largeur max + padding) que la barre de recherche ──
           Material(
-            color: isDark ? AppColors.grey111111 : AppColors.white,
+            color: isDark ? AppColors.grey121212 : AppColors.white,
             child: _constrained(
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: contentPadding),
@@ -265,7 +265,10 @@ class _SearchPageState extends State<SearchPage> with SingleTickerProviderStateM
                   labelPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12),
                   labelColor: linkColor,
                   indicatorColor: linkColor,
-                  unselectedLabelColor: isDark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B,
+                  // Recherche : onglet actif en bleu (texte normal), les autres noir/blanc
+                  labelStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w400),
+                  unselectedLabelStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w400),
+                  unselectedLabelColor: isDark ? AppColors.white : AppColors.black,
                   tabs: _visibleTabs.map((tab) => Tab(text: tab.label)).toList(),
                   dividerHeight: 1,
                   dividerColor: isDark ? AppColors.grey5B5B5B : AppColors.greyC0C0C0,
@@ -323,8 +326,8 @@ class _ResultsSearchBarState extends State<_ResultsSearchBar> {
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final Color borderColor = isDark ? AppColors.grey5B5B5B : AppColors.greyC0C0C0;
-    final Color fillColor = isDark ? AppColors.grey111111 : AppColors.white;
-    const double height = 44;
+    final Color fillColor = isDark ? AppColors.grey121212 : AppColors.white;
+    const double height = 38;
     final Radius radius = Radius.circular(AppRadius.r4);
 
     return SizedBox(
@@ -350,7 +353,7 @@ class _ResultsSearchBarState extends State<_ResultsSearchBar> {
                   enabledBorder: InputBorder.none,
                   focusedBorder: InputBorder.none,
                   isDense: true,
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   suffixIcon: ValueListenableBuilder<TextEditingValue>(
                     valueListenable: _controller,
                     builder: (context, value, _) {

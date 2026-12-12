@@ -16,6 +16,12 @@ let platform = '';
 let isDesktop = false;
 
 let controlsVisible = true;
+// Barres (app bar + bottom nav) qui suivent le doigt : 1 = visibles, 0 = masquées. Activé par Flutter (progressiveBars).
+let progressiveBars = false;
+let keepSystemBars = false; // barres système conservées : leur place reste réservée quand app bar / bottom nav sont masquées
+let barsProgress = 1;
+let barsSettleTimer = null;
+let barsSendPending = false;
 
 let PUBLICATION_SHORT_TITLE, PUBLICATION_PATH;
 
@@ -219,6 +225,7 @@ const speedBarScroll = `images/speedbar_thumb_regular.png`;
 
 let scrollBar = null;
 let floatingButton = null;
+let floatingHiddenByBars = false; // true : le bouton flottant a été rangé avec les barres (scroll vers le bas)
 
 // Notes supprimées pendant la session : les données déjà reçues de Flutter par certains dialogues
 // (guide de recherche, extraits...) peuvent encore les contenir. On les filtre à chaque rendu.
@@ -315,6 +322,19 @@ function fitTextarea(ta) {
 function fitAllTextareas(root) {
     if (!root) return;
     root.querySelectorAll('textarea').forEach(fitTextarea);
+}
+
+// Le chargement (asynchrone) des polices change le retour à la ligne SANS changer la largeur de la textarea :
+// le ResizeObserver ne se déclenche pas et la hauteur mesurée avec la police de secours reste fausse
+// (ligne en trop ou texte coupé selon les cas). On recalcule donc quand les polices sont prêtes.
+if (document.fonts) {
+    let _fontsFitRaf = 0;
+    const refitOnFonts = () => {
+        cancelAnimationFrame(_fontsFitRaf);
+        _fontsFitRaf = requestAnimationFrame(() => fitAllTextareas(document));
+    };
+    document.fonts.addEventListener('loadingdone', refitOnFonts);
+    document.fonts.ready.then(refitOnFonts);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -679,7 +699,8 @@ function updateSystemInsets(data) {
         return;
     }
     const before = [TOP_PADDING, BOTTOM_PADDING, APPBAR_FIXED_HEIGHT, BOTTOMNAVBAR_FIXED_HEIGHT,
-        AUDIO_PLAYER_FIXED_HEIGHT, NOTE_WIDGET_FIXED_HEIGHT, controlsVisible].join('|');
+        AUDIO_PLAYER_FIXED_HEIGHT, NOTE_WIDGET_FIXED_HEIGHT, controlsVisible, keepSystemBars].join('|');
+    if (data.keepSystemBars !== undefined)      keepSystemBars = !isDesktop && !!data.keepSystemBars;
     if (data.topPadding !== undefined)          TOP_PADDING = isDesktop ? 0 : data.topPadding;
     if (data.bottomPadding !== undefined)       BOTTOM_PADDING = isDesktop ? 0 : data.bottomPadding;
     if (data.appBarHeight !== undefined)        APPBAR_FIXED_HEIGHT = isDesktop ? 0 : data.appBarHeight;
@@ -687,12 +708,13 @@ function updateSystemInsets(data) {
     if (data.audioPlayerHeight !== undefined)   AUDIO_PLAYER_FIXED_HEIGHT = data.audioPlayerHeight;
     if (data.noteWidgetHeight !== undefined)    NOTE_WIDGET_FIXED_HEIGHT = data.noteWidgetHeight;
     if (data.controlsVisible !== undefined)     controlsVisible = !!data.controlsVisible;
+    if (data.controlsVisible !== undefined && !barsSettleTimer) barsProgress = controlsVisible ? 1 : 0;
 
-    appBarHeight = controlsVisible ? getDynamicTopPadding() : 0;
-    bottomNavBarHeight = controlsVisible ? getDynamicBottomPadding() : 0;
+    appBarHeight = barsInsetTop(controlsVisible ? 1 : 0);
+    bottomNavBarHeight = barsInsetBottom(controlsVisible ? 1 : 0);
 
     const after = [TOP_PADDING, BOTTOM_PADDING, APPBAR_FIXED_HEIGHT, BOTTOMNAVBAR_FIXED_HEIGHT,
-        AUDIO_PLAYER_FIXED_HEIGHT, NOTE_WIDGET_FIXED_HEIGHT, controlsVisible].join('|');
+        AUDIO_PLAYER_FIXED_HEIGHT, NOTE_WIDGET_FIXED_HEIGHT, controlsVisible, keepSystemBars].join('|');
     if (before === after) return; // rien n'a changé : pas de recalcul (évite les saccades après rotation)
 
     // La sidebar est calée sur l'app bar et la bottom nav bar : mise à jour IMMÉDIATE (étape légère)
@@ -765,6 +787,274 @@ window.addEventListener('resize', () => {
         initialHeight = window.visualViewport.height;
     }
 });
+
+
+// ═══════════════════════════════════════════════════════════════════════════
+// CLAVIER : le texte que l'on saisit reste TOUJOURS visible
+//
+// Problèmes corrigés :
+//  1. Page principale : chaque lettre tapée faisait défiler la page (défilement natif du curseur + fitTextarea),
+//     ce que le gestionnaire de scroll prenait pour un geste de l'utilisateur => barres masquées / affichées =>
+//     WebView redimensionnée => la page « sautait » entre deux positions.
+//     -> pendant la saisie, le sens du scroll ne pilote plus les barres (_typingScrollLockUntil) et c'est
+//        ensureCaretVisible() qui place le curseur dans la zone réellement visible (au-dessus du clavier).
+//  2. Dialog de base ancré en bas (portrait) : le clavier se posait PAR-DESSUS la fenêtre (le viewport de mise en page
+//     ne change pas, seul le visualViewport rétrécit). La fenêtre est maintenant relevée au-dessus du clavier
+//     (applyKeyboardInset dans la classe de dialog), puis le curseur est ramené dans la zone visible.
+// ═══════════════════════════════════════════════════════════════════════════
+var _typingScrollLockUntil = 0;     // `var` : lu par processScroll quel que soit l'ordre d'initialisation
+var _kbLastEditable = null;
+var _kbLastEditableAt = 0;
+var _kbPaddedScrollers = new Set();   // zones auxquelles ensureCaretVisible() a ajouté de la place en bas
+
+function isTextEditable(el) {
+    if (!el || el.nodeType !== 1) return false;
+    if (el.tagName === 'TEXTAREA') return true;
+    if (el.tagName === 'INPUT') {
+        return !/^(checkbox|radio|button|submit|reset|file|image|range|color|hidden)$/i.test(el.type || 'text');
+    }
+    return !!el.isContentEditable;
+}
+
+// Bas de la zone réellement visible (coordonnées du viewport de mise en page) : le clavier est exclu
+function visibleBottomY() {
+    const vv = window.visualViewport;
+    return vv ? Math.min(window.innerHeight, vv.offsetTop + vv.height) : window.innerHeight;
+}
+
+// Hauteur (px) recouverte par le clavier, 0 s'il est fermé.
+// Si la WebView est redimensionnée par Flutter, innerHeight rétrécit lui aussi => 0 (la mise en page suit déjà).
+function keyboardInset() {
+    const vv = window.visualViewport;
+    if (!vv) return 0;
+    const inset = window.innerHeight - (vv.offsetTop + vv.height);
+    return inset > 80 ? Math.round(inset) : 0;   // seuil : ignore arrondis / petites barres
+}
+
+// Clavier à prendre en compte pour UNE fenêtre : seulement si l'on saisit dedans
+// (un court délai évite qu'elle « plonge » quand le focus passe d'un champ à l'autre)
+function keyboardInsetFor(dialogEl) {
+    const kb = keyboardInset();
+    if (!kb || !dialogEl) return 0;
+    const a = document.activeElement;
+    if (isTextEditable(a) && dialogEl.contains(a)) return kb;
+    if (_kbLastEditable && dialogEl.contains(_kbLastEditable) && performance.now() - _kbLastEditableAt < 400) return kb;
+    return 0;
+}
+
+// Position (dans le viewport) de la ligne du curseur d'une <textarea> : copie invisible du champ jusqu'au curseur
+const _CARET_MIRROR_PROPS = [
+    'boxSizing', 'width', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft',
+    'borderTopWidth', 'borderRightWidth', 'borderBottomWidth', 'borderLeftWidth',
+    'borderTopStyle', 'borderRightStyle', 'borderBottomStyle', 'borderLeftStyle',
+    'fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'fontVariant', 'fontStretch',
+    'letterSpacing', 'wordSpacing', 'lineHeight', 'textTransform', 'textIndent', 'textAlign', 'tabSize', 'direction'
+];
+
+function textareaCaretRect(ta) {
+    const cs = getComputedStyle(ta);
+    const rect = ta.getBoundingClientRect();
+    const mirror = document.createElement('div');
+    const ms = mirror.style;
+    _CARET_MIRROR_PROPS.forEach(p => { ms[p] = cs[p]; });
+    ms.position = 'absolute';
+    ms.visibility = 'hidden';
+    ms.top = '0';
+    ms.left = '-99999px';
+    ms.height = 'auto';
+    ms.overflow = 'hidden';
+    ms.whiteSpace = 'pre-wrap';
+    ms.wordWrap = 'break-word';
+    ms.overflowWrap = 'break-word';
+
+    let pos = 0;
+    try { pos = ta.selectionEnd; } catch (e) { pos = ta.value.length; }
+    mirror.textContent = ta.value.substring(0, pos);
+    const marker = document.createElement('span');
+    marker.textContent = '​';
+    mirror.appendChild(marker);
+    document.body.appendChild(mirror);
+
+    const lineH = parseFloat(cs.lineHeight) || marker.offsetHeight || parseFloat(cs.fontSize) * 1.3 || 20;
+    const top = rect.top + (parseFloat(cs.borderTopWidth) || 0) + marker.offsetTop - ta.scrollTop;
+    document.body.removeChild(mirror);
+    return { top, bottom: top + lineH, height: lineH };
+}
+
+function getCaretRect(el) {
+    if (el.tagName === 'TEXTAREA') return textareaCaretRect(el);
+    if (el.tagName === 'INPUT') {
+        const r = el.getBoundingClientRect();
+        return { top: r.top, bottom: r.bottom, height: r.height };
+    }
+    // contenteditable (éditeur riche des notes)
+    const sel = window.getSelection();
+    if (sel && sel.rangeCount) {
+        const range = sel.getRangeAt(0);
+        if (el.contains(range.endContainer)) {
+            const r = range.cloneRange();
+            r.collapse(false);
+            let rects = r.getClientRects();
+            let box = rects.length ? rects[rects.length - 1] : null;
+            if (!box || box.height === 0) {
+                // Curseur sur une ligne vide : on prend le bloc qui le contient
+                const n = range.endContainer;
+                const host = n.nodeType === 1 ? n : n.parentElement;
+                box = (host || el).getBoundingClientRect();
+                if (box.height > 120) box = { top: box.bottom - 24, bottom: box.bottom, height: 24 };
+            }
+            return { top: box.top, bottom: box.bottom, height: box.height || 20 };
+        }
+    }
+    const r = el.getBoundingClientRect();
+    return { top: r.top, bottom: r.bottom, height: r.height };
+}
+
+// Zone qui défile réellement autour du champ : dialog (.dialog-dynamic-content-container) ou page
+function findEditScroller(el) {
+    let node = el.parentElement;
+    let firstAuto = null;
+    while (node && node !== document.body) {
+        const oy = getComputedStyle(node).overflowY;
+        if (oy === 'auto' || oy === 'scroll') {
+            if (!firstAuto) firstAuto = node;
+            if (node.scrollHeight > node.clientHeight + 1) return node;
+        }
+        node = node.parentElement;
+    }
+    return firstAuto;
+}
+
+// Remet la ligne du curseur dans la zone visible (au-dessus du clavier, sous l'app bar)
+function ensureCaretVisible() {
+    const el = document.activeElement;
+    if (!isTextEditable(el) || !el.isConnected) return;
+    const scroller = findEditScroller(el);
+    if (!scroller) return;
+
+    let caret;
+    try { caret = getCaretRect(el); } catch (e) { return; }
+    if (!caret) return;
+
+    const sr = scroller.getBoundingClientRect();
+    const kb = keyboardInset();
+    const isPage = typeof pageCenter !== 'undefined' && scroller === pageCenter;
+    const ratio = (typeof progressiveBars !== 'undefined' && progressiveBars)
+        ? barsProgress : (controlsVisible ? 1 : 0);
+    const margin = 8;
+
+    const top = sr.top + (isPage ? barsInsetTop(ratio) : 0) + margin;
+    let bottom = kb > 0
+        ? Math.min(sr.bottom, visibleBottomY())
+        : sr.bottom - (isPage ? barsInsetBottom(ratio) : 0);
+    // petite avance : on voit aussi un peu de la ligne suivante
+    const pad = Math.min(28, Math.max(8, caret.height * 0.6));
+    bottom -= margin;
+
+    let delta = 0;
+    if (caret.bottom + pad > bottom) delta = caret.bottom + pad - bottom;
+    else if (caret.top < top) delta = caret.top - top;
+    if (Math.abs(delta) < 1) return;
+
+    // Fin de contenu atteinte : on ajoute la place manquante (sinon le curseur resterait sous le clavier)
+    if (delta > 0) {
+        const maxScroll = scroller.scrollHeight - scroller.clientHeight;
+        const shortfall = scroller.scrollTop + delta - maxScroll;
+        if (shortfall > 0.5) {
+            // Plafond cumulé (1 écran) : garde-fou contre une croissance sans fin si la mise en page ne se stabilise pas
+            const added = scroller._kbExtraPad || 0;
+            const add = Math.min(shortfall, Math.max(0, window.innerHeight - added));
+            if (add > 0.5) {
+                const cur = parseFloat(getComputedStyle(scroller).paddingBottom) || 0;
+                scroller.style.paddingBottom = `${Math.ceil(cur + add)}px`;
+                scroller._kbExtraPad = added + add;
+                _kbPaddedScrollers.add(scroller);
+            }
+        }
+    }
+
+    _typingScrollLockUntil = Math.max(_typingScrollLockUntil, performance.now() + 400);
+    if (isPage) scroller._anchorLockUntil = Math.max(scroller._anchorLockUntil || 0, performance.now() + 250);
+    scroller.scrollTop += delta;
+}
+
+let _kbEnsureRaf = 0;
+function requestEnsureCaretVisible() {
+    if (_kbEnsureRaf) return;
+    _kbEnsureRaf = requestAnimationFrame(() => {
+        _kbEnsureRaf = 0;
+        ensureCaretVisible();
+    });
+}
+
+// Replace les fenêtres (bottom sheet / flottantes) au-dessus du clavier, ou à leur place s'il est fermé
+function updateDialogsForKeyboard() {
+    try {
+        dialogWindowsHistory.forEach(win => {
+            try { win.applyKeyboardInset?.(); } catch (e) { console.error('applyKeyboardInset:', e); }
+        });
+    } catch (e) { /* dialogWindowsHistory pas encore initialisé */ }
+    // La liste des catégories d'une note est positionnée à partir du champ : elle doit suivre la fenêtre qui a bougé
+    try { NoteUI.repositionTagSuggestions(); } catch (e) { /* NoteUI absent */ }
+}
+
+// Le clavier s'ouvre avec une animation (et le viewport bouge en plusieurs étapes) : on suit pendant ~1,2 s
+let _kbFollowTimers = [];
+function scheduleKeyboardFollow() {
+    _kbFollowTimers.forEach(clearTimeout);
+    _kbFollowTimers = [0, 60, 150, 300, 500, 800, 1200].map(d => setTimeout(() => {
+        updateDialogsForKeyboard();
+        requestEnsureCaretVisible();
+    }, d));
+}
+
+document.addEventListener('focusin', (e) => {
+    if (!isTextEditable(e.target)) return;
+    _kbLastEditable = e.target;
+    _kbLastEditableAt = performance.now();
+    _typingScrollLockUntil = performance.now() + 1500;
+    scheduleKeyboardFollow();
+}, true);
+
+document.addEventListener('focusout', (e) => {
+    if (!isTextEditable(e.target)) return;
+    _kbLastEditableAt = performance.now();
+    // Le clavier se referme : les fenêtres retrouvent leur place (sauf si le focus est repris entre-temps)
+    setTimeout(updateDialogsForKeyboard, 450);
+    setTimeout(() => {
+        updateDialogsForKeyboard();
+        // Plus de saisie : le compteur repart de zéro (le padding lui-même est rendu par les gestionnaires de focus existants)
+        if (!isTextEditable(document.activeElement)) {
+            _kbPaddedScrollers.forEach(sc => { sc._kbExtraPad = 0; });
+            _kbPaddedScrollers.clear();
+        }
+    }, 1000);
+}, true);
+
+// Chaque lettre : le champ vient de changer de hauteur (fitTextarea) => on recale APRÈS son propre traitement
+document.addEventListener('input', (e) => {
+    if (!isTextEditable(e.target)) return;
+    _typingScrollLockUntil = performance.now() + 700;
+    requestEnsureCaretVisible();
+    setTimeout(requestEnsureCaretVisible, 70);
+}, true);
+
+// Déplacement du curseur (flèches, toucher dans le texte, suggestions du clavier)
+document.addEventListener('selectionchange', () => {
+    if (isTextEditable(document.activeElement)) requestEnsureCaretVisible();
+});
+
+if (window.visualViewport) {
+    const onVV = () => {
+        updateDialogsForKeyboard();
+        if (isTextEditable(document.activeElement)) {
+            _typingScrollLockUntil = Math.max(_typingScrollLockUntil, performance.now() + 600);
+            requestEnsureCaretVisible();
+        }
+    };
+    window.visualViewport.addEventListener('resize', onVV);
+    window.visualViewport.addEventListener('scroll', onVV);
+}
 
 let paragraphsData = new Map();
 let paragraphsDataDialog = new Map();
@@ -1155,8 +1445,9 @@ async function runHighlightSync() {
         clearBaseDialogCaches();
         if (origin) await refreshUserdataView(currentIndex, { dialogs: false });
         await refreshBibleDialogs({ skipRoot: origin });
-        const baseContainer = dialogWindowsHistory[0]?.hasBaseNote ? dialogWindowsHistory[0].dialogElement?._zones?.contentContainer : null;
-        if (!origin || (baseContainer && !baseContainer.contains(origin))) await updateNotesInBaseDialog(false);
+        // Le dialog de base (tableau de bord des notes) n'est PAS redessiné ici : un surlignage ne change pas la
+        // liste des notes. clearBaseDialogCaches() l'a marqué « périmé » : il se relira à son prochain affichage.
+        // (Les notes d'étude affichées dans le dialog de base sont gérées par selBaseLiveRefresh.)
     } catch (e) {
         console.error('runHighlightSync', e);
     } finally {
@@ -1495,8 +1786,8 @@ function _initFromFlutterNow(data) {
         PUBLICATION_PATH           = data.publicationPath;
         PUBLICATION_SHORT_TITLE    = data.shortTitle;
 
-        appBarHeight = controlsVisible ? getDynamicTopPadding() : 0;
-        bottomNavBarHeight = controlsVisible ? getDynamicBottomPadding() : 0;
+        appBarHeight = barsInsetTop(controlsVisible ? 1 : 0);
+        bottomNavBarHeight = barsInsetBottom(controlsVisible ? 1 : 0);
 
         if (data.firstPageData) {
             cachedPages[currentIndex] = data.firstPageData;
@@ -1504,6 +1795,10 @@ function _initFromFlutterNow(data) {
 
         document.body.style.fontSize = `${fontSize}px`;
         document.body.classList.add(isDark ? 'cc-theme--dark' : 'cc-theme--light');
+        document.body.classList.add('jw-new-design'); // design des fenêtres : toujours le nouveau (plus d'option)
+        firstDialogDocked = !!data.firstDialogDocked;
+        progressiveBars = !isDesktop && !!data.progressiveBars;
+        keepSystemBars = !isDesktop && !!data.keepSystemBars;
         document.body.classList.add(isRtl ? 'rtl' : 'ltr');
         applyRtlStyles();
         if (mainAppWrapper) mainAppWrapper.style.flexDirection = isRtl ? 'row-reverse' : 'row';
@@ -1638,11 +1933,15 @@ function initFromFlutterSubtitles(data) {
         AUDIO_PLAYER_FIXED_HEIGHT  = data.audioPlayerHeight;
         NOTE_WIDGET_FIXED_HEIGHT   = data.noteWidgetHeight;
 
-        appBarHeight = controlsVisible ? getDynamicTopPadding() : 0;
-        bottomNavBarHeight = controlsVisible ? getDynamicBottomPadding() : 0;
+        appBarHeight = barsInsetTop(controlsVisible ? 1 : 0);
+        bottomNavBarHeight = barsInsetBottom(controlsVisible ? 1 : 0);
 
         document.body.style.fontSize = `${fontSize}px`;
         document.body.classList.add(isDark ? 'cc-theme--dark' : 'cc-theme--light');
+        document.body.classList.add('jw-new-design'); // design des fenêtres : toujours le nouveau (plus d'option)
+        firstDialogDocked = !!data.firstDialogDocked;
+        progressiveBars = !isDesktop && !!data.progressiveBars;
+        keepSystemBars = !isDesktop && !!data.keepSystemBars;
         document.body.classList.add(isRtl ? 'rtl' : 'ltr');
         applyRtlStyles();
         changeReadingMode(isReadingMode);
@@ -1832,6 +2131,18 @@ function resolveContentPaddingBottom(container, normalPx) {
         return getDynamicBottomPadding(350);
     }
     return normalPx;
+}
+
+// Barres système conservées (réglage « Conserver les barres système ») : même app bar / bottom nav masquées,
+// la place des barres système (statut / navigation) reste réservée, la page ne passe jamais derrière.
+// Espace réservé en haut pour une part `ratio` (0..1) des barres encore visible
+function barsInsetTop(ratio) {
+    const sys = keepSystemBars ? (TOP_PADDING || 0) : 0;
+    return sys + (getDynamicTopPadding() - sys) * ratio;
+}
+function barsInsetBottom(ratio) {
+    const sys = keepSystemBars ? (BOTTOM_PADDING || 0) : 0;
+    return sys + (getDynamicBottomPadding() - sys) * ratio;
 }
 
 function getDynamicTopPadding(additionalPadding = 0) {
@@ -4144,6 +4455,10 @@ function animateDialogFromTo(dialog, leftFrom, topFrom, widthFrom, heightFrom, l
 // ─── CONSTANTS ───────────────────────────────────────────────────────────────
 const SIDEBAR_BREAKPOINT = 600;
 
+// Option « Première fenêtre bloquée » : en portrait, la fenêtre 0 est ancrée en bas (bottom sheet)
+// au lieu d'être une fenêtre flottante.
+let firstDialogDocked = false;
+
 // Swipe gestures
 const MIN_SWIPE_DISTANCE = 50;
 const MAX_SWIPE_TIME = 300;
@@ -4299,6 +4614,12 @@ function updateAllDialogTitleFontSizes() {
     });
 }
 
+// Une seule fenêtre visible : aucune n'est mise « active » visuellement (classe sur <body>, lue par le CSS)
+function refreshSingleDialogState() {
+    const visibleCount = dialogWindowsHistory.filter(w => w && w.isVisible).length;
+    document.body.classList.toggle('jw-single-dialog', visibleCount <= 1);
+}
+
 // ─── DialogWindows CLASS (LOGIQUE UNIQUE ET FOCUS ROBUSTE) ───────────────────
 class DialogWindows {
     constructor(num) {
@@ -4353,6 +4674,269 @@ class DialogWindows {
         return this.numWin === 0 && window.innerWidth >= SIDEBAR_BREAKPOINT; 
     }
 
+    // Première fenêtre « bloquée » : ancrée en bas de l'écran (portrait), redimensionnable par la poignée
+    // `dockedUser` (null = suit l'option) : choix fait par double-clic sur le titre, valable pour cette fenêtre.
+    isDockedMode() {
+        const wanted = this.dockedUser ?? firstDialogDocked;
+        return wanted && this.numWin === 0 && window.innerWidth < SIDEBAR_BREAKPOINT
+            && !this.isFullscreen() && !this.isIconified();
+    }
+
+    // Double-clic sur le titre (mobile, portrait, première fenêtre) : bascule fenêtre flottante <-> bloquée en bas.
+    // Ne concerne PAS la barre latérale classique (écran large).
+    canToggleDocked() {
+        return this.numWin === 0 && window.innerWidth < SIDEBAR_BREAKPOINT && !this.isFullscreen() && !this.isIconified();
+    }
+
+    toggleDocked() {
+        const el = this.dialogElement;
+        if (!el || !this.canToggleDocked()) return;
+        this.dockedUser = !this.isDockedMode();
+
+        if (this.dockedUser) {
+            this._applyDockedStyles();
+        } else {
+            this._clearDockedStyles();
+            // Géométrie de fenêtre flottante : celle mémorisée, sinon centrée dans l'espace visible
+            const { top, bottom } = this._dockedInsets();
+            const available = Math.max(150, window.innerHeight - top - bottom);
+            const defaultPos = 100 + (this.numWin * 25);
+            if (this.winLeft === defaultPos && this.winTop === defaultPos) {
+                this.winWidth = Math.min(window.innerWidth * 0.8, 450);
+                this.winHeight = Math.min(available * 0.8, 500);
+                this.winLeft = Math.max(0, (window.innerWidth - this.winWidth) / 2);
+                this.winTop = top + (available - this.winHeight) / 2;
+            }
+            const rect = this.getRect();
+            el.style.position = 'fixed';
+            el.style.display = 'flex';
+            el.style.width = `${rect.width}px`;
+            el.style.height = `${rect.height}px`;
+            el.style.left = `${rect.left}px`;
+            el.style.top = `${rect.top}px`;
+        }
+        resizeElements(el);
+        fitAllTextareas(el._zones.contentContainer);
+        updateDialogTitleContent(el, this.getCurrentTab());
+    }
+
+    // Marges haute/basse du bottom sheet : sans barres (app bar / bottom nav masquées), il va tout en haut / tout en bas
+    // `ignoreKeyboard` : pour mémoriser une hauteur « normale » (dockedHeight) qui ne doit pas rétrécir à cause du clavier
+    _dockedInsets(ignoreKeyboard = false) {
+        // Part des barres encore visible (progressive : suit le scroll en continu)
+        const r = progressiveBars ? barsProgress : (controlsVisible ? 1 : 0);
+        const kb = ignoreKeyboard ? 0 : keyboardInsetFor(this.dialogElement);
+        return {
+            top: barsInsetTop(r),
+            // Clavier ouvert (saisie dans la feuille) : elle se pose juste au-dessus de lui
+            bottom: Math.max(barsInsetBottom(r), kb),
+        };
+    }
+
+    // Replace la fenêtre au-dessus du clavier tant que l'on y saisit du texte ; la remet à sa place ensuite.
+    applyKeyboardInset() {
+        const el = this.dialogElement;
+        if (!el || !this.isVisible || this.isIconified()) return;
+
+        // Bottom sheet : _dockedInsets() intègre déjà le clavier (bas, hauteur max)
+        if (this.isDockedMode() && el.classList.contains('is-docked')) {
+            this._resetKeyboardShift();
+            this.followBarsProgress();
+            return;
+        }
+        // Barre latérale / plein écran : leur contenu défile, ensureCaretVisible() amène le curseur au-dessus du clavier
+        if (this.isSidebarMode() || this.isFullscreen()) { this._resetKeyboardShift(); return; }
+
+        // Fenêtre flottante : on la remonte (et on la raccourcit si besoin) pour qu'elle reste au-dessus du clavier
+        const kb = keyboardInsetFor(el);
+        if (!kb) { this._resetKeyboardShift(); return; }
+
+        const r = progressiveBars ? barsProgress : (controlsVisible ? 1 : 0);
+        const topLimit = barsInsetTop(r);
+        const visibleBottom = visibleBottomY() - 8;
+        const shiftNow = el._kbShift || 0;
+        const baseTop = el.getBoundingClientRect().top + shiftNow;
+        const h = el.offsetHeight;
+        const availH = Math.max(150, visibleBottom - topLimit);
+
+        let shift;
+        if (h > availH) {
+            el.style.maxHeight = `${availH}px`;
+            shift = baseTop - topLimit;
+        } else {
+            el.style.maxHeight = '';
+            shift = Math.min(Math.max(0, baseTop + h - visibleBottom), Math.max(0, baseTop - topLimit));
+        }
+        shift = Math.max(0, Math.round(shift));
+        el._kbShift = shift;
+        el.style.translate = shift ? `0px ${-shift}px` : '';
+        el._kbShiftActive = true;
+    }
+
+    _resetKeyboardShift() {
+        const el = this.dialogElement;
+        if (!el || !el._kbShiftActive) return;
+        el._kbShiftActive = false;
+        el._kbShift = 0;
+        el.style.translate = '';
+        if (!el.classList.contains('is-docked')) el.style.maxHeight = '';
+    }
+
+    // Suit les barres pendant le scroll : la feuille monte / descend avec la bottom nav (comme la sidebar)
+    followBarsProgress() {
+        const el = this.dialogElement;
+        if (!el || !this.isVisible || !this.isDockedMode() || !el.classList.contains('is-docked')) return;
+        const { top, bottom } = this._dockedInsets();
+        const available = Math.max(120, window.innerHeight - top - bottom);
+        el.style.bottom = `${bottom}px`;
+        el.style.maxHeight = `${available}px`;
+        if (this.dockedHeight > available) el.style.height = `${available}px`;
+        else if (el.style.height !== `${this.dockedHeight}px`) el.style.height = `${this.dockedHeight}px`;
+    }
+
+    // Hauteur minimale du bottom sheet : la poignée + l'en-tête de la fenêtre (le contenu peut être entièrement replié)
+    _dockedMinHeight() {
+        const el = this.dialogElement;
+        const header = el?._zones?.header;
+        const handle = el?.querySelector('.dialog-dock-handle');
+        // Poignée + en-tête exactement (+ 1px de bordure haute) : plus aucun morceau de contenu visible dessous
+        const h = (header?.offsetHeight || 45) + (handle?.offsetHeight || 22) + 1;
+        return Math.max(60, h);
+    }
+
+    // Applique la géométrie « bottom sheet » : pleine largeur, collée au-dessus de la barre de navigation
+    _applyDockedStyles() {
+        const el = this.dialogElement;
+        if (!el) return;
+        const { top, bottom } = this._dockedInsets(true);   // hauteur « normale » : sans le clavier
+        const available = Math.max(150, window.innerHeight - top - bottom);
+        if (!this.dockedHeight) this.dockedHeight = Math.round(available * 0.5);
+        const h = Math.min(Math.max(this.dockedHeight, this._dockedMinHeight()), available);
+        this.dockedHeight = h;
+
+        el.classList.add('is-docked');
+        el.style.display = 'flex';
+        el.style.position = 'fixed';
+        // left/right à 0 (et non width:100vw) : bords exacts de l'écran, sans dépassement ni décalage
+        el.style.left = '0px';
+        el.style.right = '0px';
+        el.style.top = 'auto';
+        el.style.bottom = `${bottom}px`;
+        el.style.width = 'auto';
+        el.style.maxWidth = 'none';
+        el.style.backgroundColor = 'var(--dialog-bg)';
+        el.style.height = `${h}px`;
+        el.style.maxHeight = `${available}px`;
+        el.style.margin = '0px';
+        el.style.transform = 'none';
+        el.style.visibility = 'visible';
+
+        // Saisie en cours dans la feuille : on la garde au-dessus du clavier
+        if (keyboardInsetFor(el)) this.followBarsProgress();
+    }
+
+    // Ajuste la hauteur de la feuille au contenu (verset...), avec un maximum de 1/2 de l'espace disponible.
+    // Systématique à chaque nouveau contenu, même si l'utilisateur avait agrandi la feuille avant : elle ne garde pas
+    // une grande taille de « fenêtre » pour un petit verset. Le geste de la poignée vaut jusqu'au contenu suivant.
+    _autoFitDocked(force) {
+        const el = this.dialogElement;
+        if (!el || !this.isDockedMode()) return;
+        const min = this._dockedMinHeight();
+
+        const { top, bottom } = this._dockedInsets(true);
+        const available = Math.max(150, window.innerHeight - top - bottom);
+        const zones = el._zones;
+        const handleH = el.querySelector('.dialog-dock-handle')?.offsetHeight || 0;
+        const natural = handleH + zones.header.offsetHeight + zones.contentContainer.scrollHeight + 1;
+        const h = Math.round(Math.min(Math.max(natural, min), available / 2));
+
+        this.dockedHeight = h;
+        this.dockedUserSized = false;
+        el.style.height = `${h}px`;
+    }
+
+    // Retour à la géométrie d'une fenêtre flottante normale
+    _clearDockedStyles() {
+        const el = this.dialogElement;
+        if (!el || !el.classList.contains('is-docked')) return;
+        el.classList.remove('is-docked');
+        el.style.bottom = 'auto';
+        el.style.right = '';
+        el.style.backgroundColor = '';
+        el.style.maxWidth = '';
+        el.style.maxHeight = '';
+    }
+
+    // Poignée / en-tête : glisser vers le haut agrandit la fenêtre jusqu'en haut, comme un bottom sheet
+    _initDockDrag() {
+        const el = this.dialogElement;
+        if (!el || el._dockDragInit) return;
+        el._dockDragInit = true;
+        const handle = el.querySelector('.dialog-dock-handle');
+        const header = el._zones.header;
+        let startY = 0, startH = 0, active = false, closing = false;
+        const CLOSE_DRAG_PX = 80; // distance de glissement sous la hauteur minimale qui déclenche la fermeture
+
+        const onDown = (e) => {
+            if (!this.isDockedMode()) return;
+            if (e.target.closest('.dialog-controls') || e.target.closest('.dialog-title-nav-wrapper button')) return;
+            active = true;
+            startY = e.clientY;
+            startH = el.offsetHeight;
+            e.currentTarget.setPointerCapture?.(e.pointerId);
+            e.preventDefault();
+        };
+        const onMove = (e) => {
+            if (!active) return;
+            const { top, bottom } = this._dockedInsets();
+            const available = Math.max(150, window.innerHeight - top - bottom);
+            const min = this._dockedMinHeight();
+            const raw = startH + (startY - e.clientY);
+            const h = Math.min(Math.max(raw, min), available);
+            this.dockedHeight = h;
+            el.style.height = `${h}px`;
+            // En tirant plus bas que la hauteur minimale, la feuille suit le doigt vers le bas ;
+            // au-delà de CLOSE_DRAG_PX elle se fermera au relâchement.
+            const pulled = Math.max(0, min - raw);
+            el.style.transform = pulled > 0 ? `translateY(${pulled}px)` : 'none';
+            closing = pulled > CLOSE_DRAG_PX;
+            el.style.opacity = closing ? '0.6' : '';
+        };
+        const onUp = (e) => {
+            if (!active) return;
+            active = false;
+            e.currentTarget.releasePointerCapture?.(e.pointerId);
+            el.style.transform = 'none';
+            el.style.opacity = '';
+            // Baissé très fort : on ferme la fenêtre (comme la croix)
+            if (closing) {
+                closing = false;
+                this.iconifyDialogWindow();
+                return;
+            }
+            const { top, bottom } = this._dockedInsets();
+            const available = Math.max(150, window.innerHeight - top - bottom);
+            // Hauteur choisie par l'utilisateur : plus d'auto-ajustement, sauf s'il replie la feuille tout en bas
+            this.dockedUserSized = this.dockedHeight > this._dockedMinHeight() + 4;
+            // Aimantation : presque en haut → tout en haut
+            if (this.dockedHeight > available * 0.85) {
+                this.dockedHeight = available;
+                el.style.height = `${available}px`;
+            }
+            resizeElements(el);
+            fitAllTextareas(el._zones.contentContainer);
+            updateDialogTitleContent(el, this.getCurrentTab());
+        };
+
+        for (const target of [handle, header]) {
+            if (!target) continue;
+            target.addEventListener('pointerdown', onDown);
+            target.addEventListener('pointermove', onMove);
+            target.addEventListener('pointerup', onUp);
+            target.addEventListener('pointercancel', onUp);
+        }
+    }
+
     ensureDialogElementCreated() {
         if (this.dialogElement) return this.dialogElement;
 
@@ -4372,6 +4956,7 @@ class DialogWindows {
         // =====================================================================
 
         dialogElement.innerHTML = `
+            <div class="dialog-dock-handle"></div>
             <div class="dialog-header-zone">
                 <div class="dialog-title-nav-wrapper" style="display: flex; align-items: center; gap: 8px; flex: 1; overflow: hidden;">
                     <button class="jwf-jw-icons-all jwi-gem dialog-btn-home" style="display:none; flex-shrink:0; cursor:pointer; background:none; border:none; padding:0; font-family: jw-icons-all !important; font-size: 20px; color: var(--title-color);"></button>
@@ -4481,6 +5066,7 @@ class DialogWindows {
         });
 
         this.dialogElement = dialogElement;
+        this._initDockDrag(); // poignée du mode « première fenêtre bloquée »
         this.setupPermanentDragAndResize();
         // Swipe à deux doigts (changement d'onglet / de fenêtre) désactivé : trop de conflits avec le pinch-to-zoom,
         // le scroll et les PDF affichés dans les dialogs.
@@ -4506,6 +5092,7 @@ class DialogWindows {
         // --- DRAG PERMANENT (ÉCOUTEURS GLOBAUX VIA CAPTURE) ---
         header.addEventListener('pointerdown', (e) => {
             if (e.target.closest('.dialog-controls') || e.target.closest('.dialog-title-nav-wrapper button')) return;
+            if (this.isDockedMode()) return; // fenêtre bloquée : l'en-tête sert à la redimensionner
             
             isDragging = true;
             startX = e.clientX;
@@ -4587,6 +5174,8 @@ class DialogWindows {
         // Double clic header : bascule entre Normal (auto) et Personnel (taille fixe)
         header.addEventListener('dblclick', (e) => {
             if (e.target.closest('.dialog-controls') || e.target.closest('.dialog-title-nav-wrapper button')) return;
+            // Mobile portrait, première fenêtre : fenêtre flottante <-> bloquée en bas
+            if (this.canToggleDocked()) { this.toggleDocked(); return; }
     
             if (this.isPersonnalWindow()) {
                 this.setNormalWindow();
@@ -4867,6 +5456,9 @@ class DialogWindows {
     
         zones.title.textContent = tab.dialogTitle || 'Dialogue';
     
+        // Mode « première fenêtre bloquée » (bottom sheet) : géométrie + classe CSS
+        if (this.isDockedMode()) this._applyDockedStyles(); else this._clearDockedStyles();
+
         // Adapter dynamiquement les classes CSS suivant le mode (Sidebar ou non)
         if (this.isSidebarMode()) {
             this.dialogElement.classList.add('is-sidebar');
@@ -4883,7 +5475,11 @@ class DialogWindows {
     
         // Diamant : seulement sur la fenêtre 0, et seulement quand on n'est pas déjà sur le premier onglet
         if (zones.btnHome) {
-            zones.btnHome.style.display = (this.numWin === 0 && this.hasBaseNote && this.currentNumTab > 0) ? 'inline-block' : 'none';
+            // Nouveau design : le diamant reste affiché en permanence à gauche de l'en-tête (fenêtre 0)
+            const alwaysShowHome = document.body.classList.contains('jw-new-design');
+            zones.btnHome.style.display = (this.numWin === 0 && this.hasBaseNote && (alwaysShowHome || this.currentNumTab > 0)) ? 'inline-block' : 'none';
+            // Le vide réservé à gauche du titre (pour le diamant) n'existe que si le diamant est affiché
+            zones.header.classList.toggle('has-home', zones.btnHome.style.display === 'inline-block');
         }
 
         // On est sur la première fenêtre sur le premier onglet
@@ -4963,8 +5559,9 @@ class DialogWindows {
         // 4. Attendre le prochain tick d'affichage (le layout du navigateur) pour le positionnement
         requestAnimationFrame(() => {
             if (renderId === this._renderSeq) this.resetContentInteraction();
-            // Placement géométrique (Sauf si Sidebar ou Fullscreen)
-            if (!this.isSidebarMode() && !this.isFullscreen()) {
+            // Placement géométrique (Sauf si Sidebar, Fullscreen ou fenêtre bloquée en bas :
+            // celle-ci a déjà sa géométrie via _applyDockedStyles, sinon elle clignotait en fenêtre flottante)
+            if (!this.isSidebarMode() && !this.isFullscreen() && !this.isDockedMode()) {
                 const rect = this.getRect();
                 this.dialogElement.style.left   = `${rect.left}px`;
                 this.dialogElement.style.top    = `${rect.top}px`;
@@ -4981,10 +5578,26 @@ class DialogWindows {
                     if (this.dialogElement.style.visibility === 'hidden') {
                         this.fitContentHeight();
                         this.dialogElement.style.visibility = '';
-                    } else {
-                        // On rechaine un frame pour s'assurer que le DOM a pris en compte les dimensions du dessus
-                        requestAnimationFrame(() => this.fitContentHeight());
                     }
+                    // Changement d'onglet alors que la fenêtre est déjà visible : on garde la taille de l'onglet
+                    // précédent (tous les onglets d'une fenêtre ont la même taille) -> pas de réajustement au contenu.
+                }
+            }
+            else if (this.isDockedMode()) {
+                // Feuille bloquée : à l'ouverture d'un contenu (verset...), elle prend la taille du contenu, max 1/2 de l'écran
+                // Retour après un scroll : on garde la hauteur qu'avait la feuille avant de se ranger
+                // Nouvel onglet dans une feuille déjà dimensionnée : même hauteur que l'onglet précédent
+                if (this._keepDockedHeightOnNextShow || this._dockedSizedOnce) {
+                    this._keepDockedHeightOnNextShow = false;
+                    this._applyDockedStyles();
+                } else {
+                    this._dockedSizedOnce = true;
+                    this._lastAutoFitRender = renderId;
+                    this._autoFitDocked(false);
+                    // 2e passage : images / polices qui arrivent un peu après le premier rendu
+                    setTimeout(() => {
+                        if (renderId === this._renderSeq && this._lastAutoFitRender === renderId) this._autoFitDocked(true);
+                    }, 250);
                 }
             }
 
@@ -5012,6 +5625,9 @@ class DialogWindows {
 
         if (this.isSidebarMode() || this.isIconified() || !this.isVisible) return;
 
+        if (this.isDockedMode()) { this._applyDockedStyles(); return; }
+        this._clearDockedStyles();
+
         if (this.isFullscreen()) {
             if (sigChanged) this._applyFullscreenStyles();
             return;
@@ -5019,8 +5635,8 @@ class DialogWindows {
 
         if (!geomChanged) return;
 
-        const minTop = controlsVisible ? getDynamicTopPadding() : 0;
-        const bottomReserve = controlsVisible ? getDynamicBottomPadding() : 0;
+        const minTop = barsInsetTop(controlsVisible ? 1 : 0);
+        const bottomReserve = barsInsetBottom(controlsVisible ? 1 : 0);
         const rect = this.getRect();
 
         const maxW = window.innerWidth;
@@ -5044,6 +5660,7 @@ class DialogWindows {
 
     fitContentHeight() {
         if (!this.dialogElement) return;
+        if (this.isDockedMode()) return; // hauteur gérée par la poignée (bottom sheet)
         const zones = this.dialogElement._zones;
     
         // Même min que le resize
@@ -5223,6 +5840,8 @@ class DialogWindows {
         if (idx !== -1) dialogWindowsHistory.splice(idx, 1);
         const idxI = dialogWindowsIconifiedHistory.indexOf(this);
         if (idxI !== -1) dialogWindowsIconifiedHistory.splice(idxI, 1);
+        this.isVisible = false;
+        refreshSingleDialogState();
 
         // 4. Mettre à jour la fenêtre courante
         if (currentDialogWindow === this) {
@@ -5255,10 +5874,12 @@ class DialogWindows {
         this.saveScrollPosition();
         this.dialogElement.style.display = 'none';
         this.isVisible = false;
+        refreshSingleDialogState();
     }
 
     showDialogWindow(restoreDialogFromIconified = false) {
         this.isVisible = true;
+        refreshSingleDialogState();
 
         // On s'assure d'abord que le conteneur de la barre des tâches est réaffiché
         const container = document.getElementById('dialog-taskbar-container');
@@ -5285,7 +5906,11 @@ class DialogWindows {
         else if (this.isFullscreen()) {
             this._applyFullscreenStyles();
         }
+        else if (this.isDockedMode()) {
+            this._applyDockedStyles();
+        }
         else {
+            this._clearDockedStyles();
             this.dialogElement.style.position = 'fixed';
             
             if (window.innerWidth <= SIDEBAR_BREAKPOINT) {
@@ -5472,6 +6097,14 @@ class DialogWindows {
 
     iconifyDialogWindow() {
         if (!this.dialogElement) return;
+
+        // Fenêtre en barre latérale : la fermer referme vraiment la barre (elle libère sa place) et le bouton
+        // flottant revient contre le bord de l'écran pour la rouvrir, au lieu de laisser une barre vide.
+        if (this.isSidebarMode() && !this.isDockedMode()) {
+            this.saveScrollPosition();
+            hideAllDialogs();
+            return;
+        }
 
         this.saveScrollPosition();
         this.setIconified();
@@ -5699,20 +6332,23 @@ function updateSidebarTopAndBottomPosition(force) {
         const contentContainer = sidebarWin?.dialogElement?._zones?.contentContainer
             || sidebarPane.querySelector('.dialog-content-container, [data-zone="content"]');
 
-        if (controlsVisible) {
-            const topPadding = getDynamicTopPadding();
-            const bottomPadding = getDynamicBottomPadding();
+        // Part des barres encore visible : 1 / 0 en général, une valeur intermédiaire pendant qu'elles suivent le scroll
+        const barsRatio = progressiveBars ? barsProgress : (controlsVisible ? 1 : 0);
+        if (barsRatio > 0) {
+            const topPadding = barsInsetTop(barsRatio);
+            const bottomPadding = barsInsetBottom(barsRatio);
             // Laisse la place à l'app bar (haut) et à la barre de navigation / lecteur audio (bas)
             sidebarPane.style.paddingTop = `${topPadding}px`;
+            sidebarPane.style.paddingBottom = '';
             if (contentContainer) {
                 contentContainer.style.paddingBottom = `${resolveContentPaddingBottom(contentContainer, bottomPadding)}px`;
             }
         }
         else {
-            sidebarPane.style.paddingTop = '0';
-            sidebarPane.style.paddingBottom = '0';
+            sidebarPane.style.paddingTop = `${barsInsetTop(0)}px`;
+            sidebarPane.style.paddingBottom = `${barsInsetBottom(0)}px`;
             if (contentContainer) {
-                contentContainer.style.paddingBottom = `${resolveContentPaddingBottom(contentContainer, 0)}px`;
+                contentContainer.style.paddingBottom = `${resolveContentPaddingBottom(contentContainer, barsInsetBottom(0))}px`;
             }
         }
 
@@ -5769,7 +6405,10 @@ function syncWindowZeroSidebarPlacement() {
     // Le déplacement dans le DOM remet scrollTop à 0 : on garde la position de lecture
     runWithScrollAnchor(dialogElement._zones?.contentContainer, () => {
     if (wantSidebar) {
-        // L'écran vient de dépasser 600px → on bascule la fenêtre 0 dans la sidebar
+        // L'écran vient de dépasser 600px → on bascule la fenêtre 0 dans la sidebar.
+        // Sortie du mode « bottom sheet » : sinon is-docked (coins arrondis 16px, ombre, bottom/right inline)
+        // reste appliqué sur la sidebar (la règle .is-docked, déclarée après .is-sidebar, l'emporte).
+        if (typeof winZero._clearDockedStyles === 'function') winZero._clearDockedStyles();
         if (isCenterImagePage && allDialogWindowsClosedOrHidden) {
             // Page image + dialog masqué : on le range dans la sidebar SANS l'afficher
             // (il se rouvrira via le floating button).
@@ -5880,6 +6519,8 @@ function showFloatingButton(force) {
         });
         updateWindowsPositionAndOpacityOnScroll(true);
     } else {
+        // Masqué parce que les barres sont rangées (scroll vers le bas) : il doit pouvoir revenir progressivement
+        floatingHiddenByBars = progressiveBars && (floatingHiddenByBars || btn.style.display !== 'none');
         btn.style.display = 'none';
         syncPresentationButton();
         updateWindowsPositionAndOpacityOnScroll(false);
@@ -5946,6 +6587,25 @@ function updateScrollBarAndArrows() {
     if (arrowLeft)  { arrowLeft.style.left  = rtl ? `${sidebarWidth}px` : '0px'; }
 }
 
+// Le bouton flottant descend / monte avec la bottom nav pendant le scroll (même progression que les barres)
+function updateFloatingButtonFollowBars() {
+    if (!floatingButton) return;
+    const r = progressiveBars ? barsProgress : 1;
+    const travel = (parseFloat(floatingButton.style.bottom) || 15) + (floatingButton.offsetHeight || 56) + 12;
+    const shift = (1 - r) * travel;
+    floatingButton.style.transform = shift > 0.5 ? `translateY(${shift}px)` : '';
+    if (presentationButton) presentationButton.style.transform = floatingButton.style.transform;
+    // Pendant le suivi, le bouton reste affiché (il est masqué seulement une fois les barres complètement rangées)
+    // Au scroll vers le haut, il doit remonter AVEC les barres dès qu'elles commencent à réapparaître
+    // (floatingHiddenByBars) : avant, il fallait attendre controlsVisible (barres entièrement revenues) => apparition d'un coup.
+    if (progressiveBars && r > 0 && floatingButton.style.display === 'none' &&
+        (dialogWindowsHistory.length > 0 || !allDialogWindowsClosedOrHidden || controlsVisible || floatingHiddenByBars)) {
+        floatingButton.style.display = 'flex';
+        syncPresentationButton();
+    }
+    if (r >= 1) floatingHiddenByBars = false;
+}
+
 function hideFloatingButton() {
     if (floatingButton) floatingButton.style.display = 'none';
     syncPresentationButton();
@@ -5953,6 +6613,28 @@ function hideFloatingButton() {
 }
 
 // ─── SHOW / HIDE ALL ──────────────────────────────────────────────────────────
+// Option « Première fenêtre bloquée » : au défilement de la page vers le bas, la fenêtre ancrée disparaît
+// (comme les barres). Le bouton flottant la ramène via showBackAllDialogs().
+let dockedHiddenByScroll = false; // true : la fenêtre était ouverte et a été rangée par le scroll → on la remet ensuite
+
+function hideDockedDialogOnScroll() {
+    if (progressiveBars) return; // la feuille suit les barres (followBarsProgress) au lieu de disparaître
+    if (!firstDialogDocked || allDialogWindowsClosedOrHidden) return;
+    const win0 = dialogWindowsHistory[0];
+    if (win0 && win0.isVisible && win0.isDockedMode()) {
+        win0._keepDockedHeightOnNextShow = true; // au retour, même hauteur (pas de recalage sur le contenu)
+        hideAllDialogs();
+        dockedHiddenByScroll = true;
+    }
+}
+
+// Retour du scroll vers le haut : la fenêtre rangée par le scroll revient telle qu'elle était
+function restoreDockedDialogAfterScroll() {
+    if (!dockedHiddenByScroll) return;
+    dockedHiddenByScroll = false;
+    if (allDialogWindowsClosedOrHidden) showBackAllDialogs(true);
+}
+
 function hideAllDialogs() {
     sidebarWasVisibleBeforeHide = sidebarPane && sidebarPane.style.display !== 'none';
     dialogWindowsHistory.forEach(win => win.hideDialogWindow());
@@ -5972,6 +6654,7 @@ function hideAllDialogs() {
 }
 
 function showBackAllDialogs(fromFloatinButton) {
+    dockedHiddenByScroll = false; // réaffichage (bouton flottant ou scroll) : plus rien à restaurer
     if (sidebarWasVisibleBeforeHide) {
         const activeSidebarWindow = getActiveSidebarWindow();
         if (activeSidebarWindow) {
@@ -10807,16 +11490,21 @@ async function loadUserdata(index) {
             if (input.type === 'checkbox') {
                 input.checked = inputField.Value === '1';
             } else {
-                input.value = inputField.Value;
-                input.style.height = 'auto';
-                input.style.height = `${input.scrollHeight + 4}px`;
+                input.value = input.tagName === 'TEXTAREA'
+                    ? String(inputField.Value ?? '').replace(/[\s​-‍⁠﻿]+$/, '')   // pas de lignes vides en fin de texte
+                    : inputField.Value;
+                // Même calcul que partout ailleurs (bordures incluses + observer de largeur) :
+                // l'ancien « scrollHeight + 4 » figé à ce moment-là laissait une ligne en trop sous Windows
+                if (input.tagName === 'TEXTAREA') fitTextarea(input);
+                else {
+                    input.style.height = 'auto';
+                    input.style.height = `${input.scrollHeight + 4}px`;
+                }
             }
         }
 
         const adjustTextareaHeight = (textarea) => {
-            textarea.rows = 1;
-            textarea.style.height = 'auto';
-            textarea.style.height = `${textarea.scrollHeight + 4}px`;
+            fitTextarea(textarea);
 
             repositionAllNotes(pageCenter);
             repositionAllBookmarks(pageCenter);
@@ -10833,6 +11521,16 @@ async function loadUserdata(index) {
 
         if (input.tagName === 'TEXTAREA') {
             input.addEventListener('input', () => adjustTextareaHeight(input));
+
+            // Quand on quitte le champ, on retire les espaces / retours à la ligne en fin de texte :
+            // ils créent des lignes vides invisibles sous le texte (le curseur apparaît plus bas que le dernier mot)
+            input.addEventListener('blur', () => {
+                const trimmed = input.value.replace(/[\s​-‍⁠﻿]+$/, '');
+                if (trimmed === input.value) return;
+                input.value = trimmed;
+                adjustTextareaHeight(input);
+                window.webview_plus.callHandler('onInputChange', { tag: input.id || '', value: trimmed });
+            });
         }
     });
 
@@ -12012,7 +12710,7 @@ function setupScrollBar() {
 
         // La hauteur visible dépend maintenant de l'état des contrôles
         // Même formule que processScroll (barre du bas comptée seulement si les contrôles sont visibles)
-        const visibleHeight = window.innerHeight - currentAppBarHeight - (controlsVisible ? getDynamicBottomPadding() : 0);
+        const visibleHeight = window.innerHeight - currentAppBarHeight - (barsInsetBottom(controlsVisible ? 1 : 0));
 
         // Les positions min et max de la scrollbar dépendent aussi de l'état des contrôles
         const minTop = currentAppBarHeight;
@@ -12087,7 +12785,9 @@ function processScroll(pageElement) {
     // Re-flow / restauration d'ancre en cours (rotation...) : ce scroll n'est pas un geste de l'utilisateur.
     // Sans ça, le delta était pris pour un scroll « vers le bas / le haut » => barres masquées/affichées => nouveau
     // changement de mise en page => nouveau décalage du scroll (effet de cascade).
-    const reflowLocked = performance.now() < (pageElement._anchorLockUntil || 0);
+    // Pendant la saisie, le défilement vient du curseur (clavier, nouvelle ligne...) : jamais un geste de l'utilisateur
+    const reflowLocked = performance.now() < (pageElement._anchorLockUntil || 0)
+        || performance.now() < _typingScrollLockUntil;
 
     // --- 1. SAUVEGARDE DE LA POSITION ---
     if (targetIndex >= 0) {
@@ -12122,7 +12822,12 @@ function processScroll(pageElement) {
     const dragAtTop = isTouchDragging && scrollTop <= 0;
     if (isTouchDragging && !dragAtTop) directionChangePending = false;
 
-    if (isFullscreenMode && !reflowLocked && (!isTouchDragging || dragAtTop)) {
+    // Barres qui suivent le doigt : leur position (0..1) suit le scroll, puis se cale à 0 ou 1 quand il s'arrête
+    if (progressiveBars && isFullscreenMode && !reflowLocked && !isTouchDragging) {
+        updateBarsFromScroll(scrollTop - lastScrollTop, scrollTop);
+    }
+
+    if (!progressiveBars && isFullscreenMode && !reflowLocked && (!isTouchDragging || dragAtTop)) {
         const scrollDelta = scrollTop - lastScrollTop;
         let scrollDirection = scrollDelta > 0 ? "down" : scrollDelta < 0 ? "up" : "none";
         const now = Date.now();
@@ -12165,9 +12870,13 @@ function processScroll(pageElement) {
     
                 if (scrollDirection === 'down') {
                     controlsVisible = false;
+                    updateSidebarTopAndBottomPosition(); // la sidebar reprend toute la hauteur (barres masquées)
+                    hideDockedDialogOnScroll(); // première fenêtre bloquée : elle se range au scroll
                     if(pageCenter.id === 'page-center') showFloatingButton();
                 } else if (scrollDirection === 'up') {
                     controlsVisible = true;
+                    updateSidebarTopAndBottomPosition(); // la sidebar se recale sous l'app bar / au-dessus de la bottom nav
+                    restoreDockedDialogAfterScroll();
                     if (!isKeyboardCurrentlyOpen && pageCenter.id === 'page-center') showFloatingButton();
                     else wasButtonVisibleBeforeKeyboard = true;
                 }
@@ -12181,7 +12890,7 @@ function processScroll(pageElement) {
 
     // --- 3. MISE À JOUR ULTRA-FLUIDE DE LA POSITION DE LA SCROLLBAR EN GPU ---
     const currentAppBarHeight = getDynamicTopPadding();
-    const bottomNavBarHeight = controlsVisible ? getDynamicBottomPadding() : 0;
+    const bottomNavBarHeight = barsInsetBottom(controlsVisible ? 1 : 0);
     
     const visibleHeight = window.innerHeight - currentAppBarHeight - bottomNavBarHeight;
     const scrollableHeight = scrollHeight - clientHeight;
@@ -12200,6 +12909,70 @@ function processScroll(pageElement) {
 
 // --- VARIABLES D'ÉTAT (Assure-toi qu'elles sont déclarées) ---
 let lastScrollTop = 0;
+
+// ── Barres qui suivent le scroll (app bar + bottom nav, dessinées par Flutter) ─────────────────────
+function sendBarsProgress(settle) {
+    const send = () => {
+        barsSendPending = false;
+        window.webview_plus.callHandler('onBarsProgress', barsProgress, settle);
+        // La barre latérale suit la même position, dans la même frame que les barres de Flutter
+        updateSidebarTopAndBottomPosition();
+        // Le bouton flottant et la feuille ancrée en bas suivent aussi les barres
+        updateFloatingButtonFollowBars();
+        dialogWindowsHistory.forEach(win => win.followBarsProgress?.());
+    };
+    if (settle) { send(); return; }
+    if (barsSendPending) return;           // une seule mise à jour par frame
+    barsSendPending = true;
+    requestAnimationFrame(send);
+}
+
+// Le même changement d'état que l'ancien déclenchement « sens du scroll », mais décidé par la position des barres
+function commitBarsState(visible) {
+    if (visible === controlsVisible) return;
+    controlsVisible = visible;
+    updateSidebarTopAndBottomPosition();
+    if (!visible) {
+        hideDockedDialogOnScroll();
+        if (pageCenter.id === 'page-center') showFloatingButton();
+    } else {
+        restoreDockedDialogAfterScroll();
+        const isKeyboardCurrentlyOpen = window.visualViewport && (window.visualViewport.height < initialHeight - 150);
+        if (!isKeyboardCurrentlyOpen && pageCenter.id === 'page-center') showFloatingButton();
+        else wasButtonVisibleBeforeKeyboard = true;
+    }
+}
+
+function updateBarsFromScroll(delta, scrollTop) {
+    const previous = barsProgress;
+    if (scrollTop <= 0) {
+        barsProgress = 1;
+    } else {
+        if (Math.abs(delta) < 1) return;   // micro-décalage de mise en page : pas un vrai défilement
+        const travel = Math.max(getDynamicTopPadding(), 56);   // distance de scroll pour masquer entièrement les barres
+        barsProgress = Math.min(1, Math.max(0, barsProgress - delta / travel));
+    }
+    if (barsProgress === previous) return;   // rien n'a bougé (barres déjà entièrement visibles ou masquées)
+    sendBarsProgress(false);
+    if (barsProgress <= 0) commitBarsState(false);
+    else if (barsProgress >= 1) commitBarsState(true);
+
+    clearTimeout(barsSettleTimer);
+    barsSettleTimer = setTimeout(settleBars, 140);
+}
+
+function settleBars() {
+    barsSettleTimer = null;
+    if (!progressiveBars) return;
+    if (barsProgress > 0 && barsProgress < 1) {
+        barsProgress = barsProgress >= 0.5 ? 1 : 0;
+        sendBarsProgress(true);
+        commitBarsState(barsProgress === 1);
+    } else {
+        sendBarsProgress(true);
+    }
+}
+
 let lastDirection = null;
 let directionChangePending = false;
 let directionChangeStartTime = 0;

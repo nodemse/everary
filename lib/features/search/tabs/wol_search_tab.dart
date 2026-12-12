@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/api/jw_api.dart';
@@ -198,7 +199,7 @@ class _WolSearchTabState extends State<WolSearchTab> {
                   padding: EdgeInsets.zero,
                   icon: Icon(
                     JwIcons.three_dots_horizontal,
-                    color: isDark ? AppColors.grey8E8E8E : AppColors.grey757575,
+                    color: jwIconColor(context, isDark ? AppColors.grey8E8E8E : AppColors.grey757575),
                   ),
                   itemBuilder: (context) {
                     List<PopupMenuEntry> menuItems = [];

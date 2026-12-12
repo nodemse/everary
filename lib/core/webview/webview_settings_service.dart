@@ -29,6 +29,8 @@ class WebViewSettingsService {
   int colorIndex = AppSharedPreferences().getColorIndex();
   int styleIndex = AppSharedPreferences().getStyleIndex();
   bool isFullScreenMode = AppSharedPreferences().getFullscreenMode();
+  /// Barres système (statut / navigation) gardées au scroll, de la couleur de l'app bar / bottom nav.
+  final ValueNotifier<bool> keepSystemBars = ValueNotifier<bool>(AppSharedPreferences().getKeepSystemBars());
   bool isReadingMode = AppSharedPreferences().getReadingMode();
   bool isBlockingHorizontallyMode = AppSharedPreferences().getBlockingHorizontallyMode();
   bool versesInParallel = AppSharedPreferences().getVersesInParallel();

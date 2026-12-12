@@ -400,7 +400,6 @@ class HistoryDatabase {
 
   Future<void> showHistoryDialog(BuildContext mainContext, {int? bottomBarIndex}) async {
     bool isDarkMode = Theme.of(mainContext).brightness == Brightness.dark;
-    final Color dividerColor = isDarkMode ? AppColors.black : AppColors.greyF1F1F1;
     final Color subtitleColor = isDarkMode ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B;
 
     // Variables d'état
@@ -416,6 +415,7 @@ class HistoryDatabase {
       context: buildContext,
       titleText: i18n().action_history,
       maxWidth: kMaxDialogWidth,
+      useHorizontalPadding: true,
       content: StatefulBuilder(
         builder: (BuildContext context, StateSetter setState) {
           // Fonction pour filtrer l'historique et mettre à jour l'état du dialogue
@@ -443,22 +443,20 @@ class HistoryDatabase {
               DialogSearchField(
                 controller: searchController,
                 hintText: i18n().search_hint,
+                useHorizontalPadding: false,
                 onChanged: (query) {
                   filterHistory(query);
                 },
               ),
-              
-              const SizedBox(height: AppSpacing.s10),
-          
-              Divider(color: dividerColor, height: 0),
-           
+
+              const SizedBox(height: AppSpacing.s8),
+
               // Liste de l'historique flexible
               Flexible(
-                child: ListView.separated(
+                child: ListView.builder(
                   shrinkWrap: true,
                   padding: EdgeInsets.zero,
                   itemCount: filteredHistory.length,
-                  separatorBuilder: (context, index) => Divider(color: dividerColor, height: 0),
                   itemBuilder: (context, index) {
                     var item = filteredHistory[index];
                     var pub = item["PublicationTitle"] == null && item['Type'] == 'document'
@@ -471,6 +469,8 @@ class HistoryDatabase {
                     
                     return Material(
                       color: Colors.transparent,
+                      borderRadius: BorderRadius.circular(4),
+                      clipBehavior: Clip.antiAlias,
                       child: InkWell(
                         onTap: () async {
                           Navigator.of(context).pop();
@@ -527,7 +527,8 @@ class HistoryDatabase {
                         child: Directionality(
                           textDirection: item["IsRTL"] == 1 ? TextDirection.rtl : TextDirection.ltr,
                           child: Container(
-                            padding: const EdgeInsets.only(left: AppSpacing.s15, right: AppSpacing.s15, top: AppSpacing.s5, bottom: AppSpacing.s5),
+                            // 16 px = marge intérieure du champ de recherche : texte aligné avec celui du champ
+                            padding: const EdgeInsets.only(left: 16, right: 16, top: AppSpacing.s6, bottom: AppSpacing.s6),
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
@@ -552,7 +553,7 @@ class HistoryDatabase {
                                                     item['KeySymbol'] ??
                                                     ''),
                                         style: TextStyle(
-                                          fontSize: 14,
+                                          fontSize: 13,
                                           color: subtitleColor,
                                         ),
                                         maxLines: 1,

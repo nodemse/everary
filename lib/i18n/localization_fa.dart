@@ -332,6 +332,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get action_full_screen_exit => 'خروج از حالت تمام صفحه';
 
   @override
+  String get action_keep_system_bars => 'Conserver les barres système';
+
+  @override
   String get action_go_to_playlist => 'مراجعه به لیست پخش';
 
   @override
@@ -918,6 +921,9 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get label_media_gallery => 'گالری';
+
+  @override
+  String get label_memorial => 'یادبود';
 
   @override
   String get label_more => 'گزینه‌های بیشتر';
@@ -3294,6 +3300,30 @@ class AppLocalizationsFa extends AppLocalizations {
       'اگر فقط یک سند وجود دارد، آن را بدون نمایش منو باز کنید.';
 
   @override
+  String get settings_display_preferences_upper => 'نمایش';
+
+  @override
+  String get settings_show_preaching_tab => 'نمایش زبانهٔ خدمت';
+
+  @override
+  String get settings_show_preaching_tab_subtitle =>
+      'نمایش یا پنهان کردن زبانهٔ خدمت در نوار پیمایش.';
+
+  @override
+  String get settings_first_dialog_docked => 'پنجرهٔ اول در پایین ثابت شود';
+
+  @override
+  String get settings_first_dialog_docked_subtitle =>
+      'در حالت عمودی، پنجرهٔ اول (آیات، یادداشت‌ها و…) در پایین صفحه قرار می‌گیرد و به سمت بالا باز می‌شود. در غیر این صورت، به‌صورت پنجرهٔ شناور باقی می‌ماند. برای اعمال تغییر دوباره آن را باز کنید.';
+
+  @override
+  String get settings_new_design => 'طراحی جدید (آزمایشی)';
+
+  @override
+  String get settings_new_design_subtitle =>
+      'ظاهر جدید برنامه را امتحان کنید. این ظاهر در ژانویه به‌طور پیش‌فرض فعال می‌شود.';
+
+  @override
   String get settings_appearance_frequently_used =>
       'نشریاتی که اغلب استفاده می‌شوند';
 
@@ -5316,4 +5346,141 @@ class AppLocalizationsFa extends AppLocalizations {
   String publication_fileformat(Object format) {
     return 'قالب(ها): $format';
   }
+
+  @override
+  String get widget_publication => 'نشریه';
+
+  @override
+  String get widget_publication_desc =>
+      'یک نشریه را در صفحهٔ اصلی نمایش می‌دهد';
+
+  @override
+  String get widget_daily_text => 'متن روز';
+
+  @override
+  String get widget_daily_text_desc => 'متن روز همراه با آیهٔ کتاب مقدس';
+
+  @override
+  String get widget_meeting => 'جلسات';
+
+  @override
+  String get widget_meeting_desc => 'جلسهٔ بعدی و شمارش معکوس';
+
+  @override
+  String get widget_meeting_next => 'جلسهٔ بعدی';
+
+  @override
+  String get widget_meeting_midweek => 'جلسهٔ میان‌هفته';
+
+  @override
+  String get widget_meeting_weekend => 'جلسهٔ آخر هفته';
+
+  @override
+  String widget_meeting_countdown(Object days) {
+    return '$days روز دیگر';
+  }
+
+  @override
+  String get widget_meeting_today => 'امروز';
+
+  @override
+  String get widget_visits_desc =>
+      'Les personnes à revoir et leur dernière visite';
+
+  @override
+  String get widget_studies_desc => 'Vos cours bibliques en cours';
+
+  @override
+  String get widget_reading_desc => 'پیشرفت شما در خواندن کتاب مقدس';
+
+  @override
+  String get widget_ministry => 'خدمت';
+
+  @override
+  String get widget_ministry_desc => 'آمار خدمت شما';
+
+  @override
+  String get widget_ministry_hours => 'ساعت';
+
+  @override
+  String get widget_ministry_studies => 'مطالعه';
+
+  @override
+  String get widget_ministry_add_time => '+ افزودن زمان';
+
+  @override
+  String get widget_memorial => 'یادبود';
+
+  @override
+  String get widget_memorial_desc => 'شمارش معکوس تا یادبود';
+
+  @override
+  String widget_memorial_countdown(Object days) {
+    return '$days روز دیگر';
+  }
+
+  @override
+  String get widget_memorial_today => 'امروز است!';
+
+  @override
+  String get widget_yeartext => 'آیهٔ سال';
+
+  @override
+  String get widget_yeartext_desc => 'آیهٔ سال جاری';
+
+  @override
+  String get widget_quick_open => 'دسترسی سریع';
+
+  @override
+  String get widget_quick_open_desc => 'دسترسی سریع به امکانات اصلی';
+
+  @override
+  String get widget_quick_bible => 'کتاب مقدس';
+
+  @override
+  String get widget_quick_meetings => 'جلسات';
+
+  @override
+  String get widget_quick_media => 'رسانه';
+
+  @override
+  String get widget_quick_search => 'جستجو';
+
+  @override
+  String get widget_add_to_home => 'افزودن به صفحهٔ اصلی';
+
+  @override
+  String get widget_loading => 'در حال بارگذاری...';
+
+  @override
+  String get widget_page_title => 'ویجت‌ها';
+
+  @override
+  String get widget_settings_subtitle => 'متن روز، جلسات، آیه، یادبود…';
+
+  @override
+  String get widget_help_manual =>
+      'می‌توانید صفحهٔ اصلی را نگه دارید و سپس روی «ویجت‌ها» بزنید.';
+
+  @override
+  String get widget_unsupported => 'ویجت‌ها فقط روی موبایل در دسترس هستند.';
+
+  @override
+  String get widget_pin_failed => 'افزودن ویجت ممکن نشد.';
+
+  @override
+  String get widget_memorial_unknown => 'تاریخ هنوز اعلام نشده است';
+
+  @override
+  String get widget_meeting_none => 'جلسه‌ای برنامه‌ریزی نشده است';
+
+  @override
+  String get widget_meeting_none_hint =>
+      'جماعت خود را در زبانهٔ جلسات اضافه کنید';
+
+  @override
+  String get widget_reading_none => 'دفترچهٔ جلسه را دانلود کنید';
+
+  @override
+  String get widget_yeartext_none => 'آیهٔ سال در دسترس نیست';
 }

@@ -1,0 +1,118 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:everary/app/services/system/global_key_service.dart';
+
+/// Position de l'app bar et de la barre de navigation pendant le scroll d'une WebView.
+///
+/// [progress] vaut 1 quand les barres sont entièrement visibles et 0 quand elles sont
+/// entièrement masquées. La page web (DocumentView.js) l'envoie à chaque frame de scroll,
+/// puis une dernière fois avec `settle = true` quand le défilement s'arrête : les barres
+/// glissent alors jusqu'à 0 ou 1.
+class BarsScroll {
+  BarsScroll._();
+  static final BarsScroll instance = BarsScroll._();
+
+  /// 1 = barres visibles, 0 = barres masquées.
+  final ValueNotifier<double> progress = ValueNotifier<double>(1.0);
+
+  /// Vrai tant que la page web pilote les barres (de la première valeur jusqu'à la fin du calage).
+  bool _driving = false;
+  bool get driving => _driving;
+
+  Timer? _settleTimer;
+
+  static const Duration _settleDuration = Duration(milliseconds: 160);
+  static const Duration _frame = Duration(milliseconds: 16);
+
+  /// Reçoit la position envoyée par la page web.
+  /// [onShow] : réaffiche les barres (état Flutter) si elles étaient masquées.
+  /// [onHidden] : les masque pour de bon une fois la glissade terminée.
+  void onJsProgress(
+    double value,
+    bool settle, {
+    required VoidCallback onShow,
+    required VoidCallback onHidden,
+  }) {
+    final target = value.clamp(0.0, 1.0);
+    _driving = true;
+
+    final main = GlobalKeyService.mainPageKey.currentState;
+    final bool hiddenState = main != null && !main.controlsVisible.value;
+    if (target > 0 && hiddenState) onShow();
+
+    if (!settle) {
+      _settleTimer?.cancel();
+      progress.value = target;
+      return;
+    }
+
+    _animateTo(target, () {
+      _driving = false;
+      if (target <= 0) onHidden();
+    });
+  }
+
+  /// Aligne les barres sur l'état « visible / masqué » décidé ailleurs (plein écran, changement de page...).
+  /// Sans effet pendant un pilotage par la page web.
+  void syncToState(bool visible) {
+    if (_driving) return;
+    _settleTimer?.cancel();
+    progress.value = visible ? 1.0 : 0.0;
+  }
+
+  /// Retour immédiat à « visible » (quitter la page, nouvelle page...).
+  void reset() {
+    _settleTimer?.cancel();
+    _driving = false;
+    progress.value = 1.0;
+  }
+
+  void _animateTo(double target, VoidCallback onDone) {
+    _settleTimer?.cancel();
+    final double from = progress.value;
+    if ((from - target).abs() < 0.001) {
+      progress.value = target;
+      onDone();
+      return;
+    }
+
+    final stopwatch = Stopwatch()..start();
+    _settleTimer = Timer.periodic(_frame, (timer) {
+      final t = (stopwatch.elapsedMilliseconds / _settleDuration.inMilliseconds).clamp(0.0, 1.0);
+      final eased = Curves.easeOut.transform(t);
+      progress.value = from + (target - from) * eased;
+      if (t >= 1.0) {
+        timer.cancel();
+        progress.value = target;
+        onDone();
+      }
+    });
+  }
+}
+
+/// Décale [child] avec le défilement : [fromTop] pour une barre qui monte hors de l'écran,
+/// sinon elle descend.
+class BarsScrollTranslate extends StatelessWidget {
+  final bool fromTop;
+  final Widget child;
+
+  const BarsScrollTranslate({super.key, required this.fromTop, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<double>(
+      valueListenable: BarsScroll.instance.progress,
+      child: child,
+      builder: (context, p, child) {
+        if (p >= 1.0) return child!;
+        final double hidden = 1.0 - p;
+        return FractionalTranslation(
+          translation: Offset(0, fromTop ? -hidden : hidden),
+          child: child,
+        );
+      },
+    );
+  }
+}

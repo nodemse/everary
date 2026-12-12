@@ -1,3 +1,6 @@
+import 'package:everary/features/widgets/services/home_widget_pin.dart';
+import 'package:everary/features/widgets/services/home_widget_service.dart';
+import 'package:everary/shared/services/bars_scroll.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -54,18 +57,55 @@ class DocumentControlsOverlay extends StatefulWidget {
   final Audio? followAudio;
   /// Titre initial à afficher (ex. titre de l'extrait) en attendant le chargement de la page.
   final String? initialTitle;
+  /// Alertes d'information : le menu se limite à langue, historique et taille du texte.
+  final bool isAlert;
   /// Numéro du premier verset à afficher dans le titre initial (ex. Jean 17:4).
   final int? firstVerseNumber;
   /// Numéro du dernier verset (si plage de versets).
   final int? lastVerseNumber;
 
-  const DocumentControlsOverlay({super.key, required this.publication, required this.notesController, required this.handleBackPress, required this.jumpToPage, required this.jumpToBlockId, required this.wordsSelected, this.followAudio, this.initialTitle, this.firstVerseNumber, this.lastVerseNumber});
+  const DocumentControlsOverlay({super.key, required this.publication, required this.notesController, required this.handleBackPress, required this.jumpToPage, required this.jumpToBlockId, required this.wordsSelected, this.followAudio, this.initialTitle, this.isAlert = false, this.firstVerseNumber, this.lastVerseNumber});
 
   @override
   DocumentControlsOverlayState createState() => DocumentControlsOverlayState();
 }
 
 class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
+  /// Menu des alertes d'information : langue, historique, taille du texte.
+  List<IconTextButton> _alertActions() {
+    return [
+      IconTextButton(
+        text: i18n().action_languages,
+        icon: const Icon(JwIcons.language),
+        onPressed: (anchorContext) async {
+          final language = await showLanguageDialog(context, firstSelectedLanguage: widget.publication.mepsLanguage.symbol);
+          if (language is! Map<String, dynamic>) return;
+          final mepsLanguage = MepsLanguages.fromJson(language);
+          if (mepsLanguage == null || !context.mounted) return;
+          // Même page : on remplace le contenu par les alertes de la nouvelle langue
+          final page = await loadAlertsPage(mepsLanguage);
+          final publication = widget.publication;
+          final dm = publication.documentsManager!;
+          publication.mepsLanguage = mepsLanguage;
+          dm.onlineSubtitles[page.path] = mepsLanguage.vernacularName ?? mepsLanguage.englishName ?? '';
+          dm.cacheOnlinePageFuture(page.path, Future.value(page));
+          await _controller.reload();
+          if (mounted) setState(() {});
+        },
+      ),
+      IconTextButton(
+        text: i18n().action_history,
+        icon: const Icon(JwIcons.arrow_circular_left_clock),
+        onPressed: (anchorContext) => HistoryDatabase().showHistoryDialog(context),
+      ),
+      IconTextButton(
+        text: i18n().action_text_settings,
+        icon: const Icon(JwIcons.text_size),
+        onPressed: (anchorContext) => showFontSizeDialog(context, _controller),
+      ),
+    ];
+  }
+
   late WebviewPlusController _controller;
 
   String _query = '';
@@ -107,7 +147,18 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
   /// Centralise la mise à jour de la barre de navigation globale de manière sécurisée
   void _updateGlobalNavBarVisibility() {
     // Le ?. s'assure que si MainPage est temporairement démontée, l'app ne crashe pas.
-    GlobalKeyService.mainPageKey.currentState?.toggleNavBarVisibility(_controlsVisible, isWebview: true);
+    GlobalKeyService.mainPageKey.currentState?.toggleNavBarVisibility(
+      _controlsVisible,
+      isWebview: true,
+      keepSystemBars: WebViewSettingsService().keepSystemBars.value,
+    );
+  }
+
+  @override
+  void dispose() {
+    // Les barres reviennent à leur place si la page quitte l'écran pendant un scroll
+    BarsScroll.instance.reset();
+    super.dispose();
   }
 
   void toggleControls(bool visible) {
@@ -359,7 +410,9 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
           top: 0,
           left: 0,
           right: 0,
-          child: Visibility(
+          child: BarsScrollTranslate(
+           fromTop: true,
+           child: Visibility(
             maintainState: true,
             visible: _controlsVisible,
               child: Container(
@@ -429,7 +482,7 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                   },
                   totalMatches: totalMatchesNotifier,
                   currentMatchIndex: matchIndexNotifier,
-                  additionalActions: [
+                  additionalActions: widget.isAlert ? _alertActions() : [
                     if (_hasSignVideo)
                       IconTextButton(
                         text: i18n().action_view_source,
@@ -680,6 +733,15 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                       },
                     ),
                     
+                    // AJOUTER À L'ÉCRAN D'ACCUEIL (widget qui ouvre ce document)
+                    if (_currentDocument != null && HomeWidgetService().isSupported)
+                      IconTextButton(
+                        text: i18n().widget_add_to_home,
+                        icon: const Icon(JwIcons.article),
+                        onPressed: (anchorContext) =>
+                            HomeWidgetPin.pinDocument(context, widget.publication, _currentDocument!),
+                      ),
+
                     // MODE IMAGE / TEXTE
                     if (_currentDocument != null && _currentDocument!.svgs.isNotEmpty)
                       IconTextButton(
@@ -748,7 +810,21 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                           setState(() {});
                         },
                       ),
-                    
+
+                    // BARRES SYSTÈME CONSERVÉES AU SCROLL (désactivé par défaut)
+                    if (isMobile())
+                      IconTextButton(
+                        text: i18n().action_keep_system_bars,
+                        icon: const Icon(JwIcons.square_stack),
+                        isSwitch: WebViewSettingsService().keepSystemBars.value,
+                        onSwitchChange: (value) async {
+                          await AppSharedPreferences().setKeepSystemBars(value);
+                          WebViewSettingsService().keepSystemBars.value = value;
+                          _updateGlobalNavBarVisibility(); // applique tout de suite l'état des barres système
+                          setState(() {});
+                        },
+                      ),
+
                     // MODE LECTURE
                     IconTextButton(
                       text: i18n().action_reading_mode,
@@ -862,6 +938,7 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                   ],
                 ),
               ),
+          ),
           )
         ),
         PositionedDirectional(

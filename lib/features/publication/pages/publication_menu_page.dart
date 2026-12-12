@@ -2,11 +2,13 @@ import 'dart:ui' show ImageFilter;
 import 'dart:io';
 import 'dart:math';
 
+import 'package:everary/features/widgets/services/home_widget_pin.dart';
 import 'package:everary/shared/dialogs/share_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:home_widget/home_widget.dart';
+import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:everary/shared/widgets/document_tile.dart';
 import 'package:path/path.dart' as p;
 
@@ -693,13 +695,14 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
           padding: EdgeInsets.symmetric(horizontal: 16 + contentpadding),
           child: Text(
             widget.publication.getCoverTitle(),
+            // Nouveau design : titre à gauche, plus grand (comme sur le site).
             style: TextStyle(
-              fontSize: 24,
+              fontSize: EverarySettings().isNewDesign ? 28 : 24,
               fontWeight: FontWeight.bold,
               height: 1.2,
               color: isDarkMode ? AppColors.white : AppColors.black,
             ),
-            textAlign: TextAlign.center,
+            textAlign: EverarySettings().isNewDesign ? TextAlign.start : TextAlign.center,
           ),
         ),
         if (widget.publication.description.isNotEmpty &&
@@ -868,7 +871,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
     return isBible
         ? Container(
             color: Theme.of(context).brightness == Brightness.dark
-                ? AppColors.grey111111
+                ? AppColors.grey121212
                 : AppColors.white,
             child: TabBar(
               controller: _tabController,
@@ -876,27 +879,25 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
               dividerHeight: 1,
               dividerColor: AppColors.grey5B5B5B,
               tabs: tabs,
-              labelStyle: const TextStyle(
-                letterSpacing: 0.5,
-                fontWeight: FontWeight.bold,
-                fontSize: 16,
-              ),
-              unselectedLabelStyle: const TextStyle(
-                letterSpacing: 0.5,
-                fontSize: 16,
-              ),
+              labelStyle: EverarySettings().isNewDesign
+                  ? const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)
+                  : const TextStyle(letterSpacing: 0.5, fontWeight: FontWeight.bold, fontSize: 16),
+              unselectedLabelStyle: EverarySettings().isNewDesign
+                  ? const TextStyle(fontSize: 16, fontWeight: FontWeight.w400)
+                  : const TextStyle(letterSpacing: 0.5, fontSize: 16),
               indicatorWeight: 2,
             ),
           )
         : Material(
             color: Colors.transparent,
             child: SizedBox(
-              height: 40, // Force une hauteur plus petite
+              height: EverarySettings().isNewDesign ? 44 : 40, // Force une hauteur plus petite
               child: TabBar(
                 controller: _tabController,
                 padding: EdgeInsetsDirectional.only(start: contentpadding),
                 isScrollable: true,
-                dividerHeight: 0,
+                // Nouveau design : filet fin sur toute la largeur sous les onglets (style jw.org)
+                dividerHeight: EverarySettings().isNewDesign ? 1 : 0,
                 labelPadding: EdgeInsetsDirectional.only(end: contentpadding),
                 indicatorSize: TabBarIndicatorSize.label,
                 splashFactory: InkRipple.splashFactory,
@@ -909,15 +910,12 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
                 }),
 
                 tabs: tabs, // Assurez-vous que vos widgets Tab n'ont pas de padding interne excessif
-                labelStyle: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 1.5,
-                ),
-                unselectedLabelStyle: const TextStyle(
-                  fontSize: 14,
-                  letterSpacing: 1.5,
-                ),
+                labelStyle: EverarySettings().isNewDesign
+                    ? const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)
+                    : const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, letterSpacing: 1.5),
+                unselectedLabelStyle: EverarySettings().isNewDesign
+                    ? const TextStyle(fontSize: 16, fontWeight: FontWeight.w400)
+                    : const TextStyle(fontSize: 14, letterSpacing: 1.5),
                 indicatorAnimation: TabIndicatorAnimation.linear,
                 indicatorPadding: const EdgeInsets.only(bottom: AppSpacing.s6),
               ),
@@ -1404,41 +1402,11 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
                   onPressed: (anchorContext) =>
                       showPublicationShareDialog(context, widget.publication),
                 ),
-                if (isMobile() && !_online)
+                if (HomeWidgetService().isSupported)
                   IconTextButton(
-                    text: "Ajouter à l'écran d'accueil", // Ou via i18n() si tu as une clé
+                    text: i18n().widget_add_to_home,
                     icon: const Icon(JwIcons.article),
-                    onPressed: (anchorContext) async {
-                      final String title = widget.publication.getShortTitle();
-                      final String imagePath =
-                          widget.publication.imageSqr!; // Chemin de l'image
-                      final String link = widget.publication.shareLink(
-                        hide: true,
-                      );
-
-                      try {
-                        // Appel natif pour demander l'épinglage du widget (Android)
-                        await HomeWidget.saveWidgetData<String>(
-                          'pending_title',
-                          title,
-                        );
-                        await HomeWidget.saveWidgetData<String>(
-                          'pending_image',
-                          imagePath,
-                        );
-                        await HomeWidget.saveWidgetData<String>(
-                          'pending_link',
-                          link,
-                        );
-
-                        await HomeWidget.requestPinWidget(
-                          name: 'HomeScreenWidgetProvider',
-                          androidName: 'HomeScreenWidgetProvider',
-                        );
-                      } catch (e) {
-                        debugPrint("Erreur lors de l'ajout du widget: $e");
-                      }
-                    },
+                    onPressed: (anchorContext) => HomeWidgetPin.pinPublication(context, widget.publication),
                   ),
               ],
             ),

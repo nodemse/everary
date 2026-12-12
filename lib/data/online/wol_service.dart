@@ -757,7 +757,9 @@ class WolClient {
         (issueTagNumber == null || issueTagNumber == 0
             ? publicationPath(pubParam)
             : null);
-    if (finalPath == null) {
+    // Le finder renvoie à l'accueil WOL (/wol/h/...) quand il ne connaît pas la publication
+    // (ex. S-478) : ce n'est pas un menu, la publication est introuvable sur WOL.
+    if (finalPath == null || finalPath.startsWith('/wol/h/')) {
       throw WolException('Publication introuvable en ligne : $pubParam');
     }
 

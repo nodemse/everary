@@ -270,7 +270,7 @@ class _DebugPageState extends State<DebugPage> {
           ),
           if (_isLoading)
             Container(
-              color: AppColors.grey111111,
+              color: AppColors.grey121212,
               child: getLoadingWidget(Theme.of(context).primaryColor),
             ),
         ],

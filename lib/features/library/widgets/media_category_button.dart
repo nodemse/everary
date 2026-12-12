@@ -2,6 +2,7 @@
 
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
@@ -32,9 +33,11 @@ class CategoryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isRtl = Directionality.of(context) == TextDirection.rtl;
+    // Nouveau design : bannière aux coins arrondis avec contour fin, comme les cartes de catégories des publications.
+    final bool jw = EverarySettings().isNewDesign;
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return RepaintBoundary(
-      child: SizedBox(
+    final Widget banner = SizedBox(
         width: width,
         height: height,
         child: Stack(
@@ -62,8 +65,8 @@ class CategoryButton extends StatelessWidget {
                     begin: AlignmentDirectional.centerStart,
                     end: AlignmentDirectional.centerEnd,
                     colors: [
-                      AppColors.grey111111,
-                      AppColors.grey111111,
+                      AppColors.grey121212,
+                      AppColors.grey121212,
                       AppColors.grey96121212,
                       Colors.transparent,
                     ],
@@ -88,6 +91,7 @@ class CategoryButton extends StatelessWidget {
                       category.name ?? '',
                       style: TextStyle(
                         fontSize: fontSize,
+                        fontWeight: jw ? FontWeight.w500 : null,
                         color: AppColors.white,
                         overflow: TextOverflow.ellipsis,
                         shadows: const [
@@ -120,9 +124,26 @@ class CategoryButton extends StatelessWidget {
                 ),
               ),
             ),
+            // 5. Contour fin (nouveau design)
+            if (jw)
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(kRoundedBorderRadius),
+                      border: Border.all(color: isDark ? AppColors.grey4F4F4F : AppColors.greyC0C0C0, width: 0.5),
+                    ),
+                  ),
+                ),
+              ),
           ],
         ),
-      ),
+      );
+
+    return RepaintBoundary(
+      child: jw
+          ? ClipRRect(borderRadius: BorderRadius.circular(kRoundedBorderRadius), child: banner)
+          : banner,
     );
   }
 }

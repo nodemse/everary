@@ -31,6 +31,7 @@ Future<void> handleUri(JwOrgUri uri, {BuildContext? currentContext, bool openInC
         if (!openInCurrentContext) {
           GlobalKeyService.mainPageKey.currentState!.changeNavBarIndex(0);
         }
+        // showMenu ouvre directement le document pour une publication à document unique
         publication.showMenu(context);
       }
     }

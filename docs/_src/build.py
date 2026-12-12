@@ -7,6 +7,7 @@ plus docs/index.html (redirection selon la langue du navigateur).
 Ajouter une langue : copier un bloc de LANGS, traduire, ajouter _src/privacy_<code>.html.
 Aucune dépendance : bibliothèque standard uniquement.
 """
+import json
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent.parent
@@ -32,7 +33,7 @@ LANGS = {
         "title": "Everary · Application d'étude biblique pour Android et PC",
         "description": "Everary réunit la Bible, les publications, les médias, les notes et la prédication dans une seule application, sur Android, Windows, macOS et Linux. Gratuite et non officielle.",
         "og_description": "La Bible, les publications, les notes et la prédication dans une seule application.",
-        "nav": {"features": "Fonctionnalités", "shots": "Captures", "news": "Nouveautés", "privacy": "Confidentialité", "download": "Télécharger"},
+        "nav": {"features": "Fonctionnalités", "shots": "Captures", "news": "Nouveautés", "faq": "FAQ", "privacy": "Confidentialité", "download": "Télécharger"},
         "theme": {"label": "Changer de thème", "light": "Thème clair", "dark": "Thème sombre"},
         "lang_label": "Langue",
         "logo_alt": "Logo d'Everary : un livre ouvert et un crayon dorés",
@@ -84,7 +85,7 @@ LANGS = {
                 "Attributions pour les réunions et chronomètre.",
             ]),
             ("Et aussi", [
-                "Interface en <b>24 langues</b>, thème clair ou sombre.",
+                "Interface en <b>127 langues</b>, thème clair ou sombre.",
                 "Les liens jw.org s'ouvrent directement dans l'application.",
                 "Rappels pour le texte du jour, la lecture de la Bible et le rapport.",
                 "Page de suggestions intégrée pour proposer une idée ou signaler un bug.",
@@ -122,16 +123,30 @@ LANGS = {
         "dl_windows": "Windows 10 et 11. Fichier .msix",
         "dl_macos": "Fichier .dmg",
         "dl_linux": "Fichier .AppImage",
+        "dl_linux_more": "Nécessite GTK 3 et WebKitGTK 4.1 (paquet <code>libwebkit2gtk-4.1-0</code> sous Debian/Ubuntu). <code>libmpv</code> est inclus. Mise à jour automatique.",
         "dl_all": f'Toutes les versions sont sur la page <a href="{GH}/releases">des versions publiées</a>.',
         "install": [
             ("Installer sur Android", ["Télécharge le fichier .apk sur ton téléphone ou ta tablette.", "Ouvre-le. Si Android le demande, autorise l'installation d'applications inconnues pour ton navigateur.", "Touche Installer, puis ouvre Everary."]),
             ("Installer sur Windows", ["Télécharge le fichier .msix.", "Double-clique dessus, puis clique sur Installer.", "Ouvre Everary depuis le menu Démarrer. Les mises à jour s'installent ensuite toutes seules."]),
             ("Installer sur macOS", ["Ouvre le fichier .dmg.", "Glisse Everary dans le dossier Applications.", "Au premier lancement, si macOS bloque l'application, fais un clic droit sur Everary puis Ouvrir."]),
-            ("Installer sur Linux", ["Rends le fichier exécutable, puis lance-le :"]),
+            ("Installer sur Linux", ["Télécharge le fichier .AppImage et range-le dans un dossier modifiable (par exemple ~/Applications).", "Rends-le exécutable, puis lance-le une première fois :", "Everary s'ajoute tout seul au menu des applications, avec son icône. Les mises à jour s'installent ensuite toutes seules."]),
         ],
-        "langs_title": "Disponible en 24 langues",
+        "langs_title": "Disponible en 127 langues",
         "langs_text": "L'application suit la langue de ton appareil. Tu peux la changer à tout moment dans les paramètres.",
-        "app_langs": ["Afrikaans", "Allemand", "Amharique", "Anglais", "Arabe", "Assamais", "Aymara", "Azéri", "Chinois simplifié", "Chinois traditionnel (Hong Kong)", "Chinois traditionnel (Taïwan)", "Coréen", "Espagnol", "Français", "Galicien", "Hongrois", "Italien", "Japonais", "Néerlandais", "Népalais", "Persan", "Portugais", "Russe", "Turc"],
+        "app_langs": ["Afrikaans", "Albanais", "Allemand", "Amharique", "Anglais", "Arabe", "Arménien", "Assamais", "Aymara", "Azerbaïdjanais", "Bambara", "Basque", "Bengali", "Bichelamar", "Birman", "Bulgare", "Cantonais", "Catalan", "Chichewa", "Chinois simplifié", "Chinois traditionnel (Hong Kong)", "Chinois traditionnel (Taïwan)", "Cingalais", "Coréen", "Créole haïtien", "Croate", "Danois", "Espagnol", "Estonien", "Éwé", "Fidjien", "Finnois", "Français", "Gaélique écossais", "Galicien", "Gallois", "Ganda", "Géorgien", "Goudjarati", "Grec", "Guarani", "Haoussa", "Hébreu", "Héréro", "Hindi", "Hiri motu", "Hongrois", "Igbo", "Indonésien", "Inuktitut", "Irlandais", "Islandais", "Italien", "Japonais", "Javanais", "Kannada", "Kazakh", "Khmer", "Kikongo", "Kikuyu", "Kinyarwanda", "Kirghize", "Kirundi", "Kuanyama", "Lao", "Letton", "Lingala", "Lituanien", "Luba-katanga (kiluba)", "Luxembourgeois", "Macédonien", "Malais", "Malayalam", "Malgache", "Maltais", "Maori", "Marathi", "Mongol", "Ndébélé du Nord", "Ndébélé du Sud", "Néerlandais", "Népalais", "Norvégien (bokmål)", "Odia", "Oromo", "Ouïghour", "Ourdou", "Ouzbek", "Pendjabi", "Persan", "Polonais", "Portugais", "Quechua", "Roumain", "Russe", "Samoan", "Sango", "Serbe", "Shona", "Slovaque", "Slovène", "Somali", "Sotho du Sud", "Suédois", "Swahili", "Swati", "Tadjik", "Tagalog", "Tahitien", "Tamoul", "Tatar", "Tchèque", "Télougou", "Thaï", "Tigrigna", "Tongien", "Tsonga", "Tswana", "Turc", "Turkmène", "Twi", "Ukrainien", "Venda", "Vietnamien", "Xhosa", "Yoruba", "Zoulou"],
+        "faq_title": "Questions fréquentes",
+        "faq_text": "Les réponses aux questions qu'on nous pose le plus souvent.",
+        "faq": [
+            ("Everary est-elle gratuite ?", "Oui. Everary est gratuite, sans publicité et sans achat intégré."),
+            ("Est-ce une application officielle ?", "Non. Everary est un projet indépendant, sans affiliation avec jw.org ni Watch Tower. Elle donne accès à des ressources déjà publiées sur jw.org, sans les modifier."),
+            ("Faut-il une connexion internet ?", "Seulement pour télécharger. Une fois téléchargés, les publications, vidéos et audios se lisent hors ligne. Tes notes et tes rapports sont toujours disponibles."),
+            ("Où sont enregistrées mes données ?", "Sur ton appareil. Rien n'est envoyé à un serveur d'Everary. Si tu actives la sauvegarde Google Drive, elle va dans un dossier caché de ton propre Drive."),
+            ("Puis-je utiliser Everary sur plusieurs appareils ?", "Oui. Exporte une sauvegarde puis importe-la sur l'autre appareil, ou utilise la synchronisation Google Drive."),
+            ("Et sur iPhone ou iPad ?", "Pas encore. Everary fonctionne sur Android, Windows, macOS et Linux."),
+            ("Comment mettre à jour l'application ?", "L'application te prévient quand une nouvelle version est disponible. Sur Windows et Linux (AppImage), les mises à jour s'installent toutes seules ; sur Android, installe le nouveau fichier .apk par-dessus l'ancien."),
+            ("Android refuse d'installer le fichier .apk.", "Autorise l'installation d'applications inconnues pour ton navigateur ou ton gestionnaire de fichiers, dans les paramètres d'Android, puis recommence."),
+            ("Comment signaler un bug ou proposer une idée ?", "Utilise la page Suggestions dans l'application, ou ouvre un ticket sur GitHub en indiquant ton appareil, ta version d'Everary et les étapes pour reproduire le problème."),
+        ],
         "data_title": "Tes données restent chez toi",
         "data_text": "Tes notes, surlignages, rapports et contacts sont enregistrés sur ton appareil. Pas de publicité, pas de pistage, pas de statistiques. La sauvegarde Google Drive est facultative : elle utilise un dossier caché réservé à Everary, dans ton propre Drive.",
         "data_link": "Lire les règles de confidentialité",
@@ -150,7 +165,7 @@ LANGS = {
         "title": "Everary · Bible study app for Android and PC",
         "description": "Everary brings the Bible, publications, media, notes and ministry together in one app, on Android, Windows, macOS and Linux. Free and unofficial.",
         "og_description": "The Bible, publications, notes and ministry in one app.",
-        "nav": {"features": "Features", "shots": "Screenshots", "news": "What's new", "privacy": "Privacy", "download": "Download"},
+        "nav": {"features": "Features", "shots": "Screenshots", "news": "What's new", "faq": "FAQ", "privacy": "Privacy", "download": "Download"},
         "theme": {"label": "Change theme", "light": "Light theme", "dark": "Dark theme"},
         "lang_label": "Language",
         "logo_alt": "Everary logo: a golden open book and pencil",
@@ -202,7 +217,7 @@ LANGS = {
                 "Meeting assignments and stopwatch.",
             ]),
             ("And more", [
-                "Interface in <b>24 languages</b>, light or dark theme.",
+                "Interface in <b>127 languages</b>, light or dark theme.",
                 "jw.org links open directly in the app.",
                 "Reminders for the daily text, Bible reading and your report.",
                 "Built-in suggestions page to share an idea or report a bug.",
@@ -240,16 +255,30 @@ LANGS = {
         "dl_windows": "Windows 10 and 11. .msix file",
         "dl_macos": ".dmg file",
         "dl_linux": ".AppImage file",
+        "dl_linux_more": "Requires GTK 3 and WebKitGTK 4.1 (<code>libwebkit2gtk-4.1-0</code> package on Debian/Ubuntu). <code>libmpv</code> is bundled. Updates itself.",
         "dl_all": f'All versions are on the <a href="{GH}/releases">releases page</a>.',
         "install": [
             ("Install on Android", ["Download the .apk file to your phone or tablet.", "Open it. If Android asks, allow your browser to install unknown apps.", "Tap Install, then open Everary."]),
             ("Install on Windows", ["Download the .msix file.", "Double-click it, then click Install.", "Open Everary from the Start menu. Updates then install by themselves."]),
             ("Install on macOS", ["Open the .dmg file.", "Drag Everary into the Applications folder.", "On first launch, if macOS blocks the app, right-click Everary and choose Open."]),
-            ("Install on Linux", ["Make the file executable, then run it:"]),
+            ("Install on Linux", ["Download the .AppImage file and keep it in a writable folder (for example ~/Applications).", "Make it executable, then run it once:", "Everary adds itself to the applications menu, with its icon. Updates then install by themselves."]),
         ],
-        "langs_title": "Available in 24 languages",
+        "langs_title": "Available in 127 languages",
         "langs_text": "The app follows your device language. You can change it anytime in the settings.",
-        "app_langs": ["Afrikaans", "Amharic", "Arabic", "Assamese", "Aymara", "Azerbaijani", "Chinese (Simplified)", "Chinese (Traditional, Hong Kong)", "Chinese (Traditional, Taiwan)", "Dutch", "English", "French", "Galician", "German", "Hungarian", "Italian", "Japanese", "Korean", "Nepali", "Persian", "Portuguese", "Russian", "Spanish", "Turkish"],
+        "app_langs": ["Afrikaans", "Albanian", "Amharic", "Arabic", "Armenian", "Assamese", "Aymara", "Azerbaijani", "Bambara", "Basque", "Bengali", "Bislama", "Bulgarian", "Burmese", "Cantonese", "Catalan", "Chichewa", "Chinese (Simplified)", "Chinese (Traditional, Hong Kong)", "Chinese (Traditional, Taiwan)", "Croatian", "Czech", "Danish", "Dutch", "English", "Estonian", "Ewe", "Fijian", "Finnish", "French", "Galician", "Ganda", "Georgian", "German", "Greek", "Guarani", "Gujarati", "Haitian Creole", "Hausa", "Hebrew", "Herero", "Hindi", "Hiri Motu", "Hungarian", "Icelandic", "Igbo", "Indonesian", "Inuktitut", "Irish", "Italian", "Japanese", "Javanese", "Kannada", "Kazakh", "Khmer", "Kikuyu", "Kinyarwanda", "Kirundi", "Kongo", "Korean", "Kuanyama", "Kyrgyz", "Lao", "Latvian", "Lingala", "Lithuanian", "Luba-Katanga", "Luxembourgish", "Macedonian", "Malagasy", "Malay", "Malayalam", "Maltese", "Maori", "Marathi", "Mongolian", "Nepali", "North Ndebele", "Norwegian (Bokmål)", "Odia", "Oromo", "Persian", "Polish", "Portuguese", "Punjabi", "Quechua", "Romanian", "Russian", "Samoan", "Sango", "Scottish Gaelic", "Serbian", "Shona", "Sinhala", "Slovak", "Slovenian", "Somali", "South Ndebele", "Southern Sotho", "Spanish", "Swahili", "Swati", "Swedish", "Tagalog", "Tahitian", "Tajik", "Tamil", "Tatar", "Telugu", "Thai", "Tigrinya", "Tongan", "Tsonga", "Tswana", "Turkish", "Turkmen", "Twi", "Ukrainian", "Urdu", "Uyghur", "Uzbek", "Venda", "Vietnamese", "Welsh", "Xhosa", "Yoruba", "Zulu"],
+        "faq_title": "Frequently asked questions",
+        "faq_text": "Answers to the questions we get most often.",
+        "faq": [
+            ("Is Everary free?", "Yes. Everary is free, with no ads and no in-app purchases."),
+            ("Is it an official app?", "No. Everary is an independent project, not affiliated with jw.org or Watch Tower. It gives access to resources already published on jw.org, without changing them."),
+            ("Do I need an internet connection?", "Only to download. Once downloaded, publications, videos and audio work offline. Your notes and reports are always available."),
+            ("Where is my data stored?", "On your device. Nothing is sent to an Everary server. If you turn on Google Drive backup, it goes to a hidden folder in your own Drive."),
+            ("Can I use Everary on several devices?", "Yes. Export a backup and import it on the other device, or use Google Drive sync."),
+            ("What about iPhone or iPad?", "Not yet. Everary runs on Android, Windows, macOS and Linux."),
+            ("How do I update the app?", "The app tells you when a new version is available. On Windows and Linux (AppImage), updates install by themselves; on Android, install the new .apk file over the old one."),
+            ("Android refuses to install the .apk file.", "In Android settings, allow your browser or file manager to install unknown apps, then try again."),
+            ("How do I report a bug or suggest an idea?", "Use the Suggestions page in the app, or open an issue on GitHub with your device, your Everary version and the steps to reproduce the problem."),
+        ],
         "data_title": "Your data stays with you",
         "data_text": "Your notes, highlights, reports and contacts are stored on your device. No ads, no tracking, no analytics. Google Drive backup is optional: it uses a hidden folder reserved for Everary, in your own Drive.",
         "data_link": "Read the privacy policy",
@@ -290,22 +319,33 @@ def head(t, code, page_title, description, path):
   <meta property="og:description" content="{t['og_description']}">
   <meta property="og:image" content="{SITE}/assets/icon.png">
   <meta property="og:url" content="{SITE}/{code}/{path}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Everary">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Everary">
+  <meta name="twitter:description" content="{t['og_description']}">
+  <meta name="twitter:image" content="{SITE}/assets/icon.png">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#161c30">
   <link rel="canonical" href="{SITE}/{code}/{path}">
   {alts}
   <link rel="alternate" hreflang="x-default" href="{SITE}/">
   <link rel="icon" href="../assets/icon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="manifest" href="../assets/site.webmanifest">
   {FONTS}
   <link rel="stylesheet" href="../assets/site.css">
   {THEME_BOOT}
 </head>"""
 
 
+CUR = ' aria-current="true"'
+
+
 def header(t, code, path, home):
     pre = "" if home else "index.html"
     langs = "".join(
-        f'<a href="../{c}/{path}" hreflang="{c}" lang="{c}"{" aria-current=\"true\"" if c == code else ""}>{c.upper()}</a>'
+        f'<a href="../{c}/{path}" hreflang="{c}" lang="{c}"{CUR if c == code else ""}>{c.upper()}</a>'
         for c in LANGS)
     n = t["nav"]
     return f"""<header class="entete">
@@ -315,6 +355,7 @@ def header(t, code, path, home):
       <a href="{pre}#fonctionnalites">{n['features']}</a>
       <a href="{pre}#captures">{n['shots']}</a>
       <a href="{pre}#nouveautes">{n['news']}</a>
+      <a href="{pre}#faq">{n['faq']}</a>
       <a href="{"#confidentialite" if home else "privacy.html"}">{n['privacy']}</a>
     </nav>
     <div class="outils">
@@ -385,7 +426,7 @@ def home_page(code, t):
         card("android", "Android", t["dl_android"], f"everary-{DASH}-arm64-v8a.apk", t["dl_android_more"]),
         card("windows", "Windows", t["dl_windows"], f"everary-{DASH}.msix"),
         card("macos", "macOS", t["dl_macos"], f"everary-{DASH}.dmg"),
-        card("linux", "Linux", t["dl_linux"], f"everary-{DASH}.AppImage"),
+        card("linux", "Linux", t["dl_linux"], f"everary-{DASH}.AppImage", t["dl_linux_more"]),
     ])
     inst = []
     for i, (title, steps) in enumerate(t["install"]):
@@ -398,8 +439,14 @@ def home_page(code, t):
           </ol>{extra}
         </div>""")
     langs = "".join(f"<li>{l}</li>" for l in t["app_langs"])
+    faq = "\n".join(f"        <details><summary>{q}</summary><p>{a}</p></details>" for q, a in t["faq"])
 
-    return f"""{head(t, code, t['title'], t['description'], '')}
+    ld = json.dumps({"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Everary",
+                     "applicationCategory": "EducationalApplication", "operatingSystem": "Android, Windows, macOS, Linux",
+                     "softwareVersion": VERSION, "description": t["description"], "inLanguage": code,
+                     "image": f"{SITE}/assets/icon.png", "url": f"{SITE}/{code}/",
+                     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, ensure_ascii=False)
+    return f"""{head(t, code, t['title'], t['description'], '').replace('</head>', f'  <script type="application/ld+json">{ld}</script>' + chr(10) + '</head>')}
 <body>
 
 {header(t, code, '', True)}
@@ -418,10 +465,10 @@ def home_page(code, t):
         </div>
         <p class="heros-note">{t['hero_note']}</p>
       </div>
-      <div class="telephones" aria-hidden="true">
-        <img src="../assets/shots/{code}/{hero_theme}/bible.jpg" alt="">
-        <img src="../assets/shots/{code}/{hero_theme}/home.jpg" alt="">
-        <img src="../assets/shots/{code}/{hero_theme}/publications.jpg" alt="">
+      <div class="telephones" aria-hidden="true" data-dossier="../assets/shots/{code}" data-themes="{' '.join(themes)}">
+        <img src="../assets/shots/{code}/{hero_theme}/bible.jpg" data-nom="bible" alt="">
+        <img src="../assets/shots/{code}/{hero_theme}/home.jpg" data-nom="home" alt="">
+        <img src="../assets/shots/{code}/{hero_theme}/publications.jpg" data-nom="publications" alt="">
       </div>
     </div>
   </section>
@@ -494,6 +541,18 @@ def home_page(code, t):
       <p class="version-info">{t['dl_all']}</p>
       <div class="installation">
 {chr(10).join(inst)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="conteneur">
+      <div class="section-intro">
+        <h2>{t['faq_title']}</h2>
+        <p>{t['faq_text']}</p>
+      </div>
+      <div class="faq">
+{faq}
       </div>
     </div>
   </section>
@@ -587,6 +646,39 @@ def main():
         privacy_page("fr", LANGS["fr"]).replace('href="../', 'href="').replace('src="../', 'src="')
         .replace('href="index.html"', 'href="fr/"').replace('href="privacy.html"', 'href="fr/privacy.html"'),
         encoding="utf-8", newline="\n")
+    # Page 404 (GitHub Pages) : chemins absolus, car servie à n'importe quelle profondeur
+    (DOCS / "404.html").write_text(f"""<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 · Everary</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="{SITE}/assets/icon.png">
+  <link rel="stylesheet" href="{SITE}/assets/site.css">
+  {THEME_BOOT}
+</head>
+<body>
+<main class="page-texte"><article class="conteneur" style="text-align:center">
+  <img src="{SITE}/assets/logo-gold.png" alt="" width="160" style="margin:0 auto 1.5rem">
+  <h1>404</h1>
+  <p>Cette page n'existe pas. · This page does not exist.</p>
+  <p>{" · ".join(f'<a href="{SITE}/{c}/">{LANGS[c]["name"]}</a>' for c in LANGS)}</p>
+</article></main>
+</body>
+</html>
+""", encoding="utf-8", newline="\n")
+    urls = [f"{SITE}/{c}/{pg}" for c in LANGS for pg in ("", "privacy.html")]
+    alt = lambda pg: "".join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{SITE}/{c}/{pg}"/>' for c in LANGS)
+    (DOCS / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        + "".join(f"  <url><loc>{SITE}/{c}/{pg}</loc>{alt(pg)}</url>\n" for c in LANGS for pg in ("", "privacy.html"))
+        + "</urlset>\n", encoding="utf-8", newline="\n")
+    (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8", newline="\n")
+    (DOCS / "assets" / "site.webmanifest").write_text(json.dumps({
+        "name": "Everary", "short_name": "Everary", "start_url": "../", "display": "browser",
+        "background_color": "#161c30", "theme_color": "#161c30",
+        "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}, indent=2), encoding="utf-8", newline="\n")
     print("Site généré :", ", ".join(LANGS))
 
 

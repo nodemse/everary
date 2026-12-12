@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Everary
+Comment=Everary
+Exec=@INSTALL_DIR@/everary
+Icon=everary
+Terminal=false
+Categories=Education;Utility;
+StartupWMClass=nodemse.app.everary

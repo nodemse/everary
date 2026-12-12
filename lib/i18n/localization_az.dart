@@ -329,6 +329,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get action_full_screen_exit => 'Tam ekran rejimindən çıx';
 
   @override
+  String get action_keep_system_bars => 'Conserver les barres système';
+
+  @override
   String get action_go_to_playlist => 'Pleylistə keç';
 
   @override
@@ -917,6 +920,9 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get label_media_gallery => 'Multimedia';
+
+  @override
+  String get label_memorial => 'Anım Mərasimi';
 
   @override
   String get label_more => 'Daha çox';
@@ -3310,6 +3316,31 @@ class AppLocalizationsAz extends AppLocalizations {
       'Yalnız bir sənəd varsa, menyunu göstərmədən onu açın.';
 
   @override
+  String get settings_display_preferences_upper => 'GÖRÜNÜŞ';
+
+  @override
+  String get settings_show_preaching_tab => 'Təbliğ bölməsini göstər';
+
+  @override
+  String get settings_show_preaching_tab_subtitle =>
+      'Naviqasiya panelində Təbliğ bölməsini göstərir və ya gizlədir.';
+
+  @override
+  String get settings_first_dialog_docked =>
+      'Birinci pəncərə aşağıda sabitlənib';
+
+  @override
+  String get settings_first_dialog_docked_subtitle =>
+      'Şaquli rejimdə birinci pəncərə (ayələr, qeydlər…) ekranın aşağısında sabitlənir və yuxarıya doğru açılır. Əks halda üzən pəncərə olaraq qalır. Tətbiq etmək üçün yenidən açın.';
+
+  @override
+  String get settings_new_design => 'Yeni dizayn (beta)';
+
+  @override
+  String get settings_new_design_subtitle =>
+      'Tətbiqin yeni görünüşünü sınayın. Yanvarda defolt olaraq aktivləşəcək.';
+
+  @override
   String get settings_appearance_frequently_used =>
       'Tez-tez istifadə olunan nəşrlər';
 
@@ -5344,4 +5375,142 @@ class AppLocalizationsAz extends AppLocalizations {
   String publication_fileformat(Object format) {
     return 'Format(lar): $format';
   }
+
+  @override
+  String get widget_publication => 'Nəşr';
+
+  @override
+  String get widget_publication_desc => 'Əsas ekranda nəşri göstərir';
+
+  @override
+  String get widget_daily_text => 'Günün ayəsi';
+
+  @override
+  String get widget_daily_text_desc => 'Müqəddəs Kitab ayəsi ilə günün mətni';
+
+  @override
+  String get widget_meeting => 'Yığıncaqlar';
+
+  @override
+  String get widget_meeting_desc => 'Növbəti yığıncaq və geri sayım';
+
+  @override
+  String get widget_meeting_next => 'Növbəti yığıncaq';
+
+  @override
+  String get widget_meeting_midweek => 'Həftəarası yığıncaq';
+
+  @override
+  String get widget_meeting_weekend => 'Həftəsonu yığıncağı';
+
+  @override
+  String widget_meeting_countdown(Object days) {
+    return '$days gün sonra';
+  }
+
+  @override
+  String get widget_meeting_today => 'Bu gün';
+
+  @override
+  String get widget_visits_desc =>
+      'Les personnes à revoir et leur dernière visite';
+
+  @override
+  String get widget_studies_desc => 'Vos cours bibliques en cours';
+
+  @override
+  String get widget_reading_desc => 'Müqəddəs Kitabı oxumaqda irəliləyişiniz';
+
+  @override
+  String get widget_ministry => 'Xidmət';
+
+  @override
+  String get widget_ministry_desc => 'Xidmət statistikanız';
+
+  @override
+  String get widget_ministry_hours => 'saat';
+
+  @override
+  String get widget_ministry_studies => 'tədqiqat';
+
+  @override
+  String get widget_ministry_add_time => '+ Vaxt əlavə et';
+
+  @override
+  String get widget_memorial => 'Anım Mərasimi';
+
+  @override
+  String get widget_memorial_desc => 'Anım Mərasiminə qədər geri sayım';
+
+  @override
+  String widget_memorial_countdown(Object days) {
+    return '$days gün sonra';
+  }
+
+  @override
+  String get widget_memorial_today => 'Bu gündür!';
+
+  @override
+  String get widget_yeartext => 'İlin ayəsi';
+
+  @override
+  String get widget_yeartext_desc => 'Cari ilin ayəsi';
+
+  @override
+  String get widget_quick_open => 'Sürətli giriş';
+
+  @override
+  String get widget_quick_open_desc => 'Əsas funksiyalara sürətli giriş';
+
+  @override
+  String get widget_quick_bible => 'Müqəddəs Kitab';
+
+  @override
+  String get widget_quick_meetings => 'Yığıncaqlar';
+
+  @override
+  String get widget_quick_media => 'Media';
+
+  @override
+  String get widget_quick_search => 'Axtar';
+
+  @override
+  String get widget_add_to_home => 'Əsas ekrana əlavə et';
+
+  @override
+  String get widget_loading => 'Yüklənir...';
+
+  @override
+  String get widget_page_title => 'Vidjetlər';
+
+  @override
+  String get widget_settings_subtitle =>
+      'Günün mətni, yığıncaqlar, ayə, Anım Mərasimi…';
+
+  @override
+  String get widget_help_manual =>
+      'Əsas ekrana uzun basıb sonra \"Vidjetlər\"ə toxuna da bilərsiniz.';
+
+  @override
+  String get widget_unsupported =>
+      'Vidjetlər yalnız mobil cihazlarda mövcuddur.';
+
+  @override
+  String get widget_pin_failed => 'Vidjeti əlavə etmək mümkün olmadı.';
+
+  @override
+  String get widget_memorial_unknown => 'Tarix hələ elan edilməyib';
+
+  @override
+  String get widget_meeting_none => 'Planlaşdırılmış yığıncaq yoxdur';
+
+  @override
+  String get widget_meeting_none_hint =>
+      'Yığıncaqlar bölməsində yığıncağınızı əlavə edin';
+
+  @override
+  String get widget_reading_none => 'Yığıncaq üçün iş dəftərini yükləyin';
+
+  @override
+  String get widget_yeartext_none => 'İlin ayəsi mövcud deyil';
 }

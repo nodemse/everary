@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/ui/app_theme.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/core/webview/webview_settings_service.dart';
 import 'package:everary/core/utils/platform_utils.dart';
 import 'package:everary/data/meps/meps_languages.dart';
@@ -38,18 +39,27 @@ class EverarySettings {
       .hasFrequentlyUsedPublications();
   ThemeData lightData = AppTheme.getLightTheme(
     AppSharedPreferences().getPrimaryColor(ThemeMode.light),
+    newDesign: AppSharedPreferences().getNewDesign(),
   );
   ThemeData darkData = AppTheme.getDarkTheme(
     AppSharedPreferences().getPrimaryColor(ThemeMode.dark),
+    newDesign: AppSharedPreferences().getNewDesign(),
   );
   List<MapEntry<Locale, String>> appLocalesMeps = [];
   Locale locale = Locale(AppSharedPreferences().getLocale());
-  Color lightPrimaryColor = AppSharedPreferences().getPrimaryColor(
+  Color _lightPrimaryColor = AppSharedPreferences().getPrimaryColor(
     ThemeMode.light,
   );
-  Color darkPrimaryColor = AppSharedPreferences().getPrimaryColor(
+  Color _darkPrimaryColor = AppSharedPreferences().getPrimaryColor(
     ThemeMode.dark,
   );
+
+  /// Couleur principale choisie par l'utilisateur. En nouveau design elle n'existe plus :
+  /// tout l'app (thème, pages web, widgets Android) utilise le bleu « lien » commun.
+  Color get lightPrimaryColor => isNewDesign ? JwDesignColors.light.link : _lightPrimaryColor;
+  set lightPrimaryColor(Color value) => _lightPrimaryColor = value;
+  Color get darkPrimaryColor => isNewDesign ? JwDesignColors.dark.link : _darkPrimaryColor;
+  set darkPrimaryColor(Color value) => _darkPrimaryColor = value;
   Color bibleColor = AppSharedPreferences().getBibleColor();
 
   bool showPublicationDescription = AppSharedPreferences()
@@ -58,6 +68,21 @@ class EverarySettings {
       .getShowDocumentDescription();
   bool autoOpenSingleDocument = AppSharedPreferences()
       .getAutoOpenSingleDocument();
+
+  /// Affiche ou non l'onglet « Prédication » dans la barre de navigation.
+  final ValueNotifier<bool> showPreachingTab = ValueNotifier<bool>(
+    AppSharedPreferences().getShowPreachingTab(),
+  );
+
+  /// Active le nouveau design de l'application (option en développement).
+  /// Les écrans peuvent écouter ce notifier ou lire [isNewDesign].
+  final ValueNotifier<bool> newDesign = ValueNotifier<bool>(
+    AppSharedPreferences().getNewDesign(),
+  );
+  bool get isNewDesign => newDesign.value;
+
+  /// Première fenêtre du document ancrée en bas (portrait) plutôt que flottante.
+  bool firstDialogDocked = AppSharedPreferences().getFirstDialogDocked();
 
   bool notificationDownload = AppSharedPreferences().getDownloadNotification();
 

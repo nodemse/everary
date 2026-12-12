@@ -1,0 +1,5564 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'localization.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Tonga (`to`).
+class AppLocalizationsTo extends AppLocalizations {
+  AppLocalizationsTo([String locale = 'to']) : super(locale);
+
+  @override
+  String get search_hint => 'Rechercher…';
+
+  @override
+  String get action_about => 'À propos';
+
+  @override
+  String get action_accept => 'Tali';
+
+  @override
+  String get action_accept_uppercase => 'TALI';
+
+  @override
+  String get action_add => 'Tānaki';
+
+  @override
+  String get action_add_a_note => 'Tānaki ha Nouti';
+
+  @override
+  String get action_add_a_tag => 'Tānaki ha Leipolo';
+
+  @override
+  String get action_add_from_camera => 'Tānaki mei he Meʻafaitā';
+
+  @override
+  String get action_add_from_files => 'Tānaki mei he Failé';
+
+  @override
+  String get action_add_from_photos => 'Tānaki mei he ʻŪ Tā';
+
+  @override
+  String get action_add_playlist => 'Tānaki ha Lisi';
+
+  @override
+  String get action_add_to_playlist => 'Tānaki ki he Lisi';
+
+  @override
+  String get action_add_to_playlist_uppercase => 'TĀNAKI KI HE LISI';
+
+  @override
+  String get action_add_uppercase => 'TĀNAKI';
+
+  @override
+  String get action_allow => 'Faka‘atā';
+
+  @override
+  String get action_ask_me_again_later => '‘Eke Mai ‘Amui Ange';
+
+  @override
+  String get action_ask_me_again_later_uppercase => '‘EKE MAI ‘AMUI ANGE';
+
+  @override
+  String get action_back => 'Foki';
+
+  @override
+  String get action_backup_and_restore => 'Seivi ‘o Tauhi mo e Fakafoki Mai';
+
+  @override
+  String get action_backup_create => 'Fa‘u ha Tatau ‘o Seivi';
+
+  @override
+  String get action_bookmark => 'Faka‘ilonga';
+
+  @override
+  String get action_bookmark_replace => 'Fetongi ‘a e faka‘ilongá';
+
+  @override
+  String get action_bookmark_uppercase => 'FAKA‘ILONGA';
+
+  @override
+  String get action_bookmarks => 'Faka‘ilonga';
+
+  @override
+  String get action_books => 'Ngaahi Tohi';
+
+  @override
+  String get action_cancel => 'Kaniseli';
+
+  @override
+  String get action_cancel_uppercase => 'KANISELI';
+
+  @override
+  String get action_change_color => 'Changer la couleur';
+
+  @override
+  String get action_chapters => 'Vahe';
+
+  @override
+  String get action_chapters_uppercase => 'VAHE';
+
+  @override
+  String get action_chronometer => 'Chronomètre';
+
+  @override
+  String get action_check => 'Vakaiʻi';
+
+  @override
+  String get action_clear => 'Tāmateʻi';
+
+  @override
+  String get action_clear_cache => 'Vider le cache';
+
+  @override
+  String get action_clear_selection => 'Tāmate‘i e Filí';
+
+  @override
+  String get action_close => 'Tāpuni';
+
+  @override
+  String get action_close_upper => 'FERMER';
+
+  @override
+  String get action_collapse => 'Fakasiʻisiʻi';
+
+  @override
+  String get action_contents => 'Me‘a ‘i Lotó';
+
+  @override
+  String get action_continue => 'Hoko Atu';
+
+  @override
+  String get action_continue_uppercase => 'HOKO ATU';
+
+  @override
+  String get action_copy => 'Hiki';
+
+  @override
+  String get action_copy_uppercase => 'HIKI';
+
+  @override
+  String get action_copy_lyrics => 'Copier les paroles';
+
+  @override
+  String get action_copy_subtitles => 'Copier les sous-titres';
+
+  @override
+  String get action_create => 'Fa‘u';
+
+  @override
+  String get action_create_a_playlist => 'Fa‘u ha Lisi';
+
+  @override
+  String get action_create_a_playlist_uppercase => 'FA‘U HA LISI';
+
+  @override
+  String get action_customize => 'Fe‘unu‘aki';
+
+  @override
+  String get action_customize_uppercase => 'FEʻUNUʻAKI';
+
+  @override
+  String get action_decline => 'ʻIkai Tali';
+
+  @override
+  String get action_decline_uppercase => 'ʻIKAI TALI';
+
+  @override
+  String get action_define => 'Fakamatala‘i';
+
+  @override
+  String get action_define_uppercase => 'FAKAMATALA‘I';
+
+  @override
+  String get action_delete => 'Tāmate‘i';
+
+  @override
+  String get action_delete_all => 'Tāmate‘i Kotoa';
+
+  @override
+  String get action_delete_all_media => 'Mītia Kotoa';
+
+  @override
+  String get action_delete_all_media_uppercase => 'MĪTIA KOTOA';
+
+  @override
+  String get action_delete_audio => 'Tāmate‘i e Hiki-Le‘ó';
+
+  @override
+  String action_delete_item(Object name) {
+    return 'Tāmate‘i \"$name\"';
+  }
+
+  @override
+  String get action_delete_media_from_this_publication =>
+      'Mītia mei he Tohi ko Eni';
+
+  @override
+  String get action_delete_media_from_this_publication_uppercase =>
+      'MĪTIA MEI HE TOHI KO ENI';
+
+  @override
+  String get action_delete_note => 'Tāmate‘i e Noutí';
+
+  @override
+  String get action_delete_publication => 'Tāmate‘i Tohi';
+
+  @override
+  String get action_delete_publication_media => 'Tāmate‘i Tohí mo e Mītia';
+
+  @override
+  String get action_delete_publication_media_uppercase =>
+      'TĀMATE‘I TOHÍ MO E MĪTIA';
+
+  @override
+  String get action_delete_publication_only => 'Tāmate‘i e Tohí Pē';
+
+  @override
+  String get action_delete_publication_only_uppercase => 'TĀMATE‘I E TOHÍ PĒ';
+
+  @override
+  String action_delete_publications(Object count) {
+    return 'Tāmate‘i Meʻa ‘e $count';
+  }
+
+  @override
+  String get action_delete_uppercase => 'TĀMATE‘I';
+
+  @override
+  String get action_deselect_all => 'ʻOua ʻe Fili Kotoa';
+
+  @override
+  String get action_discard => 'Kaniseli';
+
+  @override
+  String get action_display_furigana => 'Fakaʻasi ʻa e Furigana';
+
+  @override
+  String get action_display_pinyin => 'Fakaʻasi ʻa e Pīnyīn';
+
+  @override
+  String get action_display_menu => 'Afficher le menu';
+
+  @override
+  String get action_display_yale => 'Fakaʻasi ʻa e Yale Romanization';
+
+  @override
+  String get action_do_not_show_again => '‘Oua toe ‘asi mai';
+
+  @override
+  String get action_done => '‘Osi';
+
+  @override
+  String get action_done_uppercase => 'TERMINÉ';
+
+  @override
+  String get action_download => 'Download';
+
+  @override
+  String get action_download_all => 'Download Kotoa';
+
+  @override
+  String get action_download_all_uppercase => 'DOWNLOAD KOTOA';
+
+  @override
+  String get action_download_audio => 'Download e Hiki-Le‘o';
+
+  @override
+  String action_download_audio_size(Object size) {
+    return 'Download e Hiki-Leʻo ($size)';
+  }
+
+  @override
+  String get action_download_bible => 'Télécharger une Bible';
+
+  @override
+  String get action_download_media => 'Download Mītia';
+
+  @override
+  String action_download_publication(Object title) {
+    return 'Download $title';
+  }
+
+  @override
+  String get action_download_supplemental_videos =>
+      'Download e ʻŪ Vitiō Tānaki';
+
+  @override
+  String get action_download_uppercase => 'DOWNLOAD';
+
+  @override
+  String action_download_video(Object option, Object size) {
+    return 'Download $option ($size)';
+  }
+
+  @override
+  String get action_download_videos => 'Download e ʻŪ Vitiō';
+
+  @override
+  String get action_duplicate => 'ʻAi Hano Tatau';
+
+  @override
+  String get action_edit => 'Fakatonutonu';
+
+  @override
+  String get action_edit_uppercase => 'FAKATONUTONU';
+
+  @override
+  String get action_enter => 'Fakahū';
+
+  @override
+  String get action_enter_uppercase => 'FAKAHŪ';
+
+  @override
+  String get action_expand => 'Fakalahiʻi';
+
+  @override
+  String get action_export => 'Export';
+
+  @override
+  String get action_favorites_add => 'Tānaki ki he Sai‘ia';
+
+  @override
+  String get action_favorites_remove => 'To‘o mei he Sai‘ia';
+
+  @override
+  String get action_full_screen => '‘Asi Kakato';
+
+  @override
+  String get action_full_screen_exit => 'Foki ki he ‘Ata ki Mu‘á';
+
+  @override
+  String get action_keep_system_bars => 'Conserver les barres système';
+
+  @override
+  String get action_go_to_playlist => '‘Alu ki he Lisí';
+
+  @override
+  String get action_go_to_publication => '‘Alu ki he Tohí';
+
+  @override
+  String get action_got_it => 'Ok';
+
+  @override
+  String get action_got_it_uppercase => 'OK';
+
+  @override
+  String get action_hide => 'Fakapuliki';
+
+  @override
+  String get action_highlight => 'Fakaʻilongaʻi';
+
+  @override
+  String get action_history => 'Hisitōlia';
+
+  @override
+  String get action_import_anyway => 'Fakahū Pē Ia';
+
+  @override
+  String get action_import_file => 'Fakahū Mai e Failé';
+
+  @override
+  String get action_import_publication => 'Importer une publication';
+
+  @override
+  String get action_import_playlist => 'Fakahū Mai e Lisí';
+
+  @override
+  String get action_just_once => 'Tu‘o Taha Pē';
+
+  @override
+  String get action_just_once_uppercase => 'TU‘O TAHA PĒ';
+
+  @override
+  String get action_keep_editing => 'Hoko Atu e Fakatonutonú';
+
+  @override
+  String get action_languages => 'Lea';
+
+  @override
+  String get action_later => '‘Amui Ange';
+
+  @override
+  String get action_learn_more => 'Ako Lahi Ange';
+
+  @override
+  String get action_make_available_offline =>
+      '‘Ai ke Ala Ma‘u ‘i he ‘Ikai Mo‘ui e ‘Initanetí';
+
+  @override
+  String get action_media_minimize => 'Fakasi‘isi‘i';
+
+  @override
+  String get action_media_restore => 'Fakalahi';
+
+  @override
+  String get action_more_songs => 'Hiva Lahi Ange';
+
+  @override
+  String get action_navigation_menu_close => 'Tāpuni e Navigation Menu';
+
+  @override
+  String get action_navigation_menu_open => 'Fakaava e Navigation Menu';
+
+  @override
+  String get action_new_note_in_this_tag => 'Nouti Fo‘ou ‘i he Leipoló Ni';
+
+  @override
+  String get action_new_tag => 'Leipolo Fo‘ou';
+
+  @override
+  String get action_next => 'Hoko';
+
+  @override
+  String get action_no => '\'Ikai';
+
+  @override
+  String get action_note_minimize => 'Tuku hifo ‘a e noutí';
+
+  @override
+  String get action_note_restore => 'Fakafoki hake ‘a e noutí';
+
+  @override
+  String get action_ok => 'OK';
+
+  @override
+  String get action_open => 'Fakaava';
+
+  @override
+  String get action_open_in => 'Fakaava ‘i he...';
+
+  @override
+  String get action_open_in_jworg => 'Fakaava ‘i he JW.ORG';
+
+  @override
+  String get action_open_in_online_library =>
+      'Fakaava ‘i he Laipeli ‘i he ‘Initanetí';
+
+  @override
+  String get action_open_in_share => 'Vahevahe e Link';
+
+  @override
+  String get action_open_in_share_file => 'Vahevahe e Failé';
+
+  @override
+  String get action_open_uppercase => 'FAKAAVA';
+
+  @override
+  String get action_outline_of_contents => 'Fakanounou';
+
+  @override
+  String get action_outline_of_contents_uppercase => 'FAKANOUNOU';
+
+  @override
+  String get action_pause => 'Tu‘u';
+
+  @override
+  String get action_personal_data_backup => 'Fa‘u ha Tatau ‘o Seivi';
+
+  @override
+  String get action_personal_data_backup_internal =>
+      'Tatau ‘o e Me‘a Na‘e Seiví mei he Update ki Mui Ní';
+
+  @override
+  String get action_personal_data_backup_internal_uppercase =>
+      'TATAU ‘O E ME‘A NA‘E SEIVÍ MEI HE UPDATE KI MUI NÍ';
+
+  @override
+  String get action_personal_data_backup_uppercase => 'FA‘U HA TATAU ‘O SEIVI';
+
+  @override
+  String get action_personal_data_backup_what_i_have_now =>
+      'Tatau ‘o e Me‘a Na‘e Seivi ‘Oku Ou Ma‘u he Taimi Ní';
+
+  @override
+  String get action_personal_data_backup_what_i_have_now_uppercase =>
+      'TATAU ‘O E ME‘A NA‘E SEIVI ‘OKU OU MA‘U HE TAIMI NÍ';
+
+  @override
+  String get action_personal_data_delete_backup =>
+      'Tāmate‘i ‘a e Tatau Na‘e Seiví';
+
+  @override
+  String get action_personal_data_delete_backup_uppercase =>
+      'TĀMATE‘I ‘A E TATAU NA‘E SEIVÍ';
+
+  @override
+  String get action_personal_data_do_not_backup =>
+      '‘Oua ‘e Fa‘u ha Tatau ‘o Seivi';
+
+  @override
+  String get action_personal_data_do_not_backup_uppercase =>
+      '‘OUA ‘E FA‘U HA TATAU ‘O SEIVI';
+
+  @override
+  String get action_personal_data_keep_current =>
+      'Tauhi ‘a e Tatau ‘Oku Ou Ma‘u he Taimi Ní';
+
+  @override
+  String get action_personal_data_keep_current_uppercase =>
+      'TAUHI ‘A E TATAU ‘OKU OU MA‘U HE TAIMI NÍ';
+
+  @override
+  String get action_personal_data_restore_internal_backup =>
+      'Fakafoki Mai ‘a e Tatau Na‘e Seiví';
+
+  @override
+  String get action_personal_data_restore_internal_backup_uppercase =>
+      'FAKAFOKI MAI ‘A E TATAU NA‘E SEIVÍ';
+
+  @override
+  String get action_play => 'Play';
+
+  @override
+  String get action_play_all => 'Play Kotoa';
+
+  @override
+  String get action_play_audio => 'Play Hiki-Le‘o';
+
+  @override
+  String get action_play_downloaded => 'Tā ‘a e Faile Kuo Download';
+
+  @override
+  String get action_play_this_track_only => 'Tā Tu‘o Taha';
+
+  @override
+  String get action_playlist_end_continue => 'Hoko Atu';
+
+  @override
+  String get action_playlist_end_freeze => 'Ki‘i Tu‘u';
+
+  @override
+  String get action_playlist_end_stop => 'Ta‘ofi';
+
+  @override
+  String get action_previous => 'Ki Mu‘a';
+
+  @override
+  String get action_reading_mode => 'Mode lecture';
+
+  @override
+  String get action_refresh => 'Fakafo‘ou';
+
+  @override
+  String get action_refresh_uppercase => 'FAKAFO‘OU';
+
+  @override
+  String get action_remove => 'To‘o';
+
+  @override
+  String action_remove_audio_size(Object size) {
+    return 'Toʻo e Hiki-Leʻo ($size)';
+  }
+
+  @override
+  String get action_remove_from_device => 'Tāmate‘i ‘a e Failé';
+
+  @override
+  String get action_remove_supplemental_videos => 'Toʻo e ʻŪ Vitiō Tānaki';
+
+  @override
+  String get action_remove_tag => 'To‘o ‘a e Leipolo';
+
+  @override
+  String get action_remove_uppercase => 'TO‘O';
+
+  @override
+  String action_remove_video_size(Object size) {
+    return 'Toʻo e Vitiō ($size)';
+  }
+
+  @override
+  String get action_remove_videos => 'Toʻo e ʻŪ Vitiō';
+
+  @override
+  String get action_rename => 'Toe Fakahingoa';
+
+  @override
+  String get action_rename_uppercase => 'TOE FAKAHINGOA';
+
+  @override
+  String get action_reopen_second_window => 'Toe Fakaava';
+
+  @override
+  String get action_replace => 'Fetongi';
+
+  @override
+  String get action_reset => 'Fakatonutonu';
+
+  @override
+  String get action_reset_uppercase => 'FAKATONUTONU';
+
+  @override
+  String get action_reset_today_uppercase => 'AUJOURD\'HUI';
+
+  @override
+  String get action_restore => 'Toe Fakafoki';
+
+  @override
+  String get action_restore_a_backup => 'Fakafoki ha Me‘a Na‘e Seiví';
+
+  @override
+  String get action_restore_uppercase => 'TOE FAKAFOKI';
+
+  @override
+  String get action_retry => 'Toe Feinga';
+
+  @override
+  String get action_retry_uppercase => 'TOE FEINGA';
+
+  @override
+  String get action_save_image => 'Enregistrer l\'image';
+
+  @override
+  String get action_search => 'Fekumi';
+
+  @override
+  String get action_search_uppercase => 'FEKUMI';
+
+  @override
+  String get action_see_all => 'Sio ki he Me‘a Kotoa';
+
+  @override
+  String get action_select => 'Fili';
+
+  @override
+  String get action_select_all => 'Fili Kotoa';
+
+  @override
+  String get action_settings => 'Setting';
+
+  @override
+  String get action_settings_uppercase => 'SETTING';
+
+  @override
+  String get action_share => 'Vahevahe';
+
+  @override
+  String get action_share_uppercase => 'VAHEVAHE';
+
+  @override
+  String get action_share_image => 'Partager l\'image';
+
+  @override
+  String get action_shuffle => 'Shuffle';
+
+  @override
+  String get action_show_lyrics => 'Voir les paroles';
+
+  @override
+  String get action_show_subtitles => 'Voir les sous-titres';
+
+  @override
+  String get action_sort_by => 'Fakahokohoko ‘Aki';
+
+  @override
+  String get action_stop_download => 'Ta‘ofi e Download';
+
+  @override
+  String get action_stop_trying => '‘Ikai ke Toe ‘Ai';
+
+  @override
+  String get action_stop_trying_uppercase => '‘IKAI KE TOE ‘AI';
+
+  @override
+  String get action_stream => 'Hiki Mai';
+
+  @override
+  String get action_text_settings => 'Saisi ‘o e Leá';
+
+  @override
+  String get action_translations => 'Liliu';
+
+  @override
+  String get action_trim => 'Tu‘usi';
+
+  @override
+  String get action_try_again => 'Toe ʻAi';
+
+  @override
+  String get action_try_again_uppercase => 'TOE ʻAI';
+
+  @override
+  String get action_ungroup => 'Fakamavaheʻi';
+
+  @override
+  String get action_update => 'Update';
+
+  @override
+  String get action_update_all => 'Update Kotoa';
+
+  @override
+  String action_update_audio_size(Object size) {
+    return 'Update e Hiki-Leʻo ($size)';
+  }
+
+  @override
+  String action_update_video_size(Object size) {
+    return 'Update e Vitiō ($size)';
+  }
+
+  @override
+  String get action_view_mode_image => 'Tatau Kuo Pulusí';
+
+  @override
+  String get action_view_mode_text => 'Tatau Fakaʻilekitulōnika';
+
+  @override
+  String get action_view_picture => 'Vakai ki he Fakatātaá';
+
+  @override
+  String get action_view_source => 'Vakai ki he Vitiō Kakató';
+
+  @override
+  String get action_view_text => 'Vakai ki he Leá';
+
+  @override
+  String get action_volume_adjust => 'Fe‘unu‘aki ‘a e le‘o-lahí';
+
+  @override
+  String get action_volume_mute => 'Mute';
+
+  @override
+  String get action_volume_unmute => 'Unmute';
+
+  @override
+  String get action_yes => '‘Io';
+
+  @override
+  String get label_additional_reading => 'Lau Lahi Ange';
+
+  @override
+  String label_all_notes(Object count) {
+    return 'Nouti Fakakātoa ‘e $count';
+  }
+
+  @override
+  String label_all_tags(Object count) {
+    return 'Leipolo Fakakātoa ‘e $count';
+  }
+
+  @override
+  String get label_all_types => 'Me‘a Kotoa';
+
+  @override
+  String get label_audio_available => 'Ala ma‘u ‘a e hiki-le‘o';
+
+  @override
+  String get label_breaking_news => 'Ongoongo';
+
+  @override
+  String label_breaking_news_count(Object count, Object total) {
+    return '$count ‘o e $total';
+  }
+
+  @override
+  String get label_color_blue => 'Pulū';
+
+  @override
+  String get label_color_green => 'Mata';
+
+  @override
+  String get label_color_orange => 'Moli';
+
+  @override
+  String get label_color_pink => 'Pingikī';
+
+  @override
+  String get label_color_purple => 'Vāleti';
+
+  @override
+  String get label_color_yellow => 'Engeenga';
+
+  @override
+  String label_convention_day(Object number) {
+    return '‘Aho $number';
+  }
+
+  @override
+  String get label_convention_releases => 'Tuku Ange ‘i he Fakataha-Lahí';
+
+  @override
+  String label_date_range_one_month(Object day1, Object day2, Object month) {
+    return '$month $day1-$day2';
+  }
+
+  @override
+  String label_date_range_two_months(
+    Object day1,
+    Object day2,
+    Object month1,
+    Object month2,
+  ) {
+    return '$month1 $day1-$month2 $day2';
+  }
+
+  @override
+  String label_document_pub_title(Object doc, Object pub) {
+    return '$doc - $pub';
+  }
+
+  @override
+  String get label_download_all_cloud_uppercase => '‘I HE CLOUD';
+
+  @override
+  String get label_download_all_device_uppercase => '‘I HO‘O ME‘ANGĀUE';
+
+  @override
+  String label_download_all_files(Object count) {
+    return 'Faile ‘e $count';
+  }
+
+  @override
+  String get label_download_all_one_file => 'faile ʻe 1';
+
+  @override
+  String get label_download_all_up_to_date => 'Ko e fakamuimui tahá eni.';
+
+  @override
+  String get label_download_video => 'Download e Vitiō';
+
+  @override
+  String get label_downloaded => '‘Osi Download';
+
+  @override
+  String get label_downloaded_uppercase => '‘OSI DOWNLOAD';
+
+  @override
+  String label_duration(Object time) {
+    return 'Lōloá $time';
+  }
+
+  @override
+  String get label_entire_video => 'Vitiō Kakato';
+
+  @override
+  String get label_home_frequently_used => 'Fa‘a Ngāue‘aki';
+
+  @override
+  String get label_icon_bookmark => 'Me‘a faka‘ilonga';
+
+  @override
+  String get label_icon_bookmark_actions => 'Faka‘asi ‘a e faka‘ilongá';
+
+  @override
+  String get label_icon_bookmark_delete => 'Tāmate‘i ‘a e faka‘ilongá';
+
+  @override
+  String get label_icon_download_publication => 'Download ha tohi';
+
+  @override
+  String get label_icon_extracted_content =>
+      'Maʻuʻanga Fakamatala mei he ʻŪ Tohi';
+
+  @override
+  String get label_icon_footnotes => 'Fakamatala ‘i Lalo';
+
+  @override
+  String get label_icon_marginal_references =>
+      'Ma‘u‘anga Fakamatala he Tafa‘aki';
+
+  @override
+  String get label_icon_parallel_translations => 'Liliu Meimei Tatau';
+
+  @override
+  String get label_icon_scroll_down => 'Pae ki lalo';
+
+  @override
+  String get label_icon_search_suggestion => 'Fokotu‘u ki he fekumí';
+
+  @override
+  String get label_icon_supplementary_hide => 'Fakapuliki';
+
+  @override
+  String get label_icon_supplementary_show => 'Faka‘asi';
+
+  @override
+  String get label_import => 'Fakahū';
+
+  @override
+  String get label_import_jwpub => 'Importer JWPUB';
+
+  @override
+  String get label_import_playlists => 'Fakahū ʻa e Lisí';
+
+  @override
+  String get label_import_uppercase => 'FAKAHŪ';
+
+  @override
+  String label_languages_2(Object language1, Object language2) {
+    return '$language1 mo e $language2';
+  }
+
+  @override
+  String label_languages_3_or_more(Object count, Object language) {
+    return '$language mo e $count kehe';
+  }
+
+  @override
+  String get label_languages_more => 'Lea Lahi Ange';
+
+  @override
+  String get label_languages_more_uppercase => 'LEA LAHI ANGE';
+
+  @override
+  String get label_languages_recommended => 'Fokotu‘u';
+
+  @override
+  String get label_languages_recommended_uppercase => 'FOKOTU‘U';
+
+  @override
+  String label_last_updated(Object datetime) {
+    return 'Fakafo‘ou fakamuimui tahá $datetime';
+  }
+
+  @override
+  String get label_marginal_general => 'Fakalūkufua';
+
+  @override
+  String get label_marginal_parallel_account => 'Fakamatala Hoatatau';
+
+  @override
+  String get label_marginal_quotation => 'To‘o-Lea';
+
+  @override
+  String get label_markers => 'Maaka';
+
+  @override
+  String get label_media_gallery => 'Ngaahi ‘Ata';
+
+  @override
+  String get label_memorial => 'Mémorial';
+
+  @override
+  String get label_more => 'Meʻa Lahi Ange';
+
+  @override
+  String get label_not_included => '‘Ikai Fakakau';
+
+  @override
+  String get label_not_included_uppercase => '‘IKAI FAKAKAU';
+
+  @override
+  String get label_note => 'Nouti';
+
+  @override
+  String get label_note_title => 'Kaveinga';
+
+  @override
+  String get label_notes => 'Nouti';
+
+  @override
+  String get label_notes_uppercase => 'NOUTI';
+
+  @override
+  String get label_off => 'Tāmate‘i';
+
+  @override
+  String get label_on => 'Fakamoʻui';
+
+  @override
+  String get label_other_articles => 'Kupu kehe ʻi he ʻīsiu ko ení';
+
+  @override
+  String get label_other_meeting_publications => 'ʻŪ Tohi Kehe ki he Fakatahá';
+
+  @override
+  String get label_overview => 'Vakai Fakalūkufua';
+
+  @override
+  String get label_paused => 'Taʻofi';
+
+  @override
+  String get label_pending_updates => 'Fakafo‘ou ‘Amui';
+
+  @override
+  String get label_pending_updates_uppercase => 'FAKAFO‘OU ‘AMUI';
+
+  @override
+  String get label_picture => 'Fakatātā';
+
+  @override
+  String get label_pictures => 'Fakatātā';
+
+  @override
+  String get label_pictures_videos_uppercase => 'FAKATĀTĀ MO E VITIŌ';
+
+  @override
+  String get label_playback_position => 'Tu‘u‘anga ‘o e Playback';
+
+  @override
+  String get label_playback_speed => 'Vave';
+
+  @override
+  String label_playback_speed_colon(Object speed) {
+    return 'Vave: $speed';
+  }
+
+  @override
+  String label_playback_speed_normal(Object speed) {
+    return '$speed · Nōmolo';
+  }
+
+  @override
+  String get label_playing => 'Tā';
+
+  @override
+  String get label_playing_pip => 'Tā ʻi he picture-in-picture';
+
+  @override
+  String label_playlist_duration(Object number) {
+    return 'Miniti ‘e $number';
+  }
+
+  @override
+  String label_playlist_items(Object count) {
+    return 'Me‘a ‘e $count';
+  }
+
+  @override
+  String label_playlist_midweek_meeting(Object date) {
+    return 'Moʻuí mo e Ngāue Fakafaifekaú · $date';
+  }
+
+  @override
+  String get label_playlist_name => 'Hingoa ‘o e Lisi';
+
+  @override
+  String label_playlist_watchtower_study(Object date) {
+    return 'Ako Taua Leʻo · $date';
+  }
+
+  @override
+  String get label_playlist_when_done => '‘I he ‘osí...';
+
+  @override
+  String get label_reference_works => 'Ngaahi Ma‘u‘anga Fakamatala';
+
+  @override
+  String get label_related_scriptures => 'Konga Tohi Tapu Felāveʻi';
+
+  @override
+  String get label_repeat => 'Toutou Tā';
+
+  @override
+  String get label_repeat_all => 'Toutou Tā Kotoa';
+
+  @override
+  String get label_repeat_all_short => 'Kotoa';
+
+  @override
+  String get label_repeat_off => '‘Oua Toutou Tā';
+
+  @override
+  String get label_repeat_one => 'Toe Tā';
+
+  @override
+  String get label_repeat_one_short => 'Taha';
+
+  @override
+  String get label_research_guide => 'Tataki Fakaefekumi';
+
+  @override
+  String get label_search_jworg => 'Fekumi ʻi he JW.ORG';
+
+  @override
+  String get label_search_playlists => 'Fekumi ʻi he lisí';
+
+  @override
+  String get label_seek_back_5 => 'Foki ki mui ‘aki ‘a e sekoni ‘e 5';
+
+  @override
+  String get label_seek_forward_15 => 'Lele ki mu‘a ‘aki ‘a e sekoni ‘e 15';
+
+  @override
+  String get label_select_a_week => 'Fili ha Uike';
+
+  @override
+  String get label_select_markers => 'Fili ʻa e Maaká';
+
+  @override
+  String get label_settings => 'Settings';
+
+  @override
+  String get label_settings_airplay => 'AirPlay';
+
+  @override
+  String get label_settings_airplay_disconnect => 'Tāmateʻi ʻa e AirPlay';
+
+  @override
+  String get label_settings_cast => 'Cast';
+
+  @override
+  String get label_settings_cast_disconnect => 'Tāmateʻi ʻa e Cast';
+
+  @override
+  String label_share_start_at(Object marker) {
+    return 'Kamata ʻi he $marker';
+  }
+
+  @override
+  String get label_shuffle_off => '‘Oua Tā Filifili';
+
+  @override
+  String get label_shuffle_on => 'Tā Filifili';
+
+  @override
+  String get label_sort_frequently_used => 'Fa‘a Ngāue‘aki';
+
+  @override
+  String get label_sort_largest_size => 'Saisi Lahi Tahá';
+
+  @override
+  String get label_sort_publication_symbol => 'Fakanounou ʻo e Tohí';
+
+  @override
+  String get label_sort_rarely_used => '‘Ikai Fa‘a Ngāue‘aki';
+
+  @override
+  String get label_sort_title => 'Kaveinga';
+
+  @override
+  String get label_sort_year => 'Ta‘u';
+
+  @override
+  String label_streaming_media(Object title) {
+    return 'Tā ‘a e $title ‘i he ‘initaneti';
+  }
+
+  @override
+  String get label_study_bible_content_available => 'Ala ma‘u ‘a e Study Bible';
+
+  @override
+  String get label_study_content => 'Fakamatala Tānaki';
+
+  @override
+  String get label_supplemental_videos => 'ʻŪ Vitiō Tānaki';
+
+  @override
+  String get label_support_code => 'Fika';
+
+  @override
+  String get label_support_code_uppercase => 'FIKA';
+
+  @override
+  String get label_tags => 'Leipolo';
+
+  @override
+  String get label_tags_uppercase => 'LEIPOLO';
+
+  @override
+  String get label_text_size_slider => 'Liliu e saisi ‘o e leá';
+
+  @override
+  String get label_thumbnail_publication => 'Ki‘i fakatātā';
+
+  @override
+  String get label_topics_publications_media => 'Kaveinga, ʻū tohi mo e mītia';
+
+  @override
+  String label_trim_current(Object timecode) {
+    return 'Lolotongá $timecode';
+  }
+
+  @override
+  String label_trim_end(Object timecode) {
+    return 'Ngataʻangá $timecode';
+  }
+
+  @override
+  String label_trim_start(Object timecode) {
+    return 'Kamatá $timecode';
+  }
+
+  @override
+  String label_units_storage_bytes(Object number) {
+    return '$number byte';
+  }
+
+  @override
+  String label_units_storage_gb(Object number) {
+    return '$number GB';
+  }
+
+  @override
+  String label_units_storage_kb(Object number) {
+    return '$number KB';
+  }
+
+  @override
+  String label_units_storage_mb(Object number) {
+    return '$number MB';
+  }
+
+  @override
+  String label_units_storage_tb(Object number) {
+    return '$number TB';
+  }
+
+  @override
+  String get label_untagged => '‘Ikai leipolo';
+
+  @override
+  String get label_unused_bookmark => 'Faka‘ilonga Te‘eki Ngāue‘aki';
+
+  @override
+  String get label_update_available => 'Ala Maʻu e Update';
+
+  @override
+  String get label_videos => 'ʻŪ Vitiō';
+
+  @override
+  String get label_view_original => 'Sio ʻi he Original';
+
+  @override
+  String get label_volume_level => 'Leʻo-lahi';
+
+  @override
+  String label_volume_percent(Object value) {
+    return 'pēseti $value';
+  }
+
+  @override
+  String get label_weeks => 'Uike';
+
+  @override
+  String get label_whats_new_1_day_ago => '‘osi e ‘aho ‘e 1';
+
+  @override
+  String get label_whats_new_1_hour_ago => '‘osi e houa ‘e 1';
+
+  @override
+  String get label_whats_new_1_minute_ago => '‘osi e miniti ‘e 1';
+
+  @override
+  String get label_whats_new_1_month_ago => 'Il y a 1 mois';
+
+  @override
+  String get label_whats_new_1_year_ago => 'Il y a 1 an';
+
+  @override
+  String get label_whats_new_earlier => 'KI MU‘A ANGE';
+
+  @override
+  String get label_whats_new_last_month => 'MĀHINA KUO ‘OSÍ';
+
+  @override
+  String label_whats_new_multiple_days_ago(Object count) {
+    return '‘osi e ‘aho ‘e $count';
+  }
+
+  @override
+  String label_whats_new_multiple_hours_ago(Object count) {
+    return '‘osi e houa ‘e $count';
+  }
+
+  @override
+  String label_whats_new_multiple_minutes_ago(Object count) {
+    return '‘osi e miniti ‘e $count';
+  }
+
+  @override
+  String label_whats_new_multiple_months_ago(Object count) {
+    return 'Il y a $count mois';
+  }
+
+  @override
+  String label_whats_new_multiple_year_ago(Object count) {
+    return 'Il y a $count ans';
+  }
+
+  @override
+  String get label_whats_new_multiple_seconds_ago => 'Il y a quelques secondes';
+
+  @override
+  String get label_whats_new_this_month => 'MĀHINÁ NI';
+
+  @override
+  String get label_whats_new_this_week => 'UIKÉ NI';
+
+  @override
+  String get label_whats_new_today => '‘Ahó Ni';
+
+  @override
+  String label_yeartext_currently(Object language) {
+    return 'Taimi ní: $language';
+  }
+
+  @override
+  String get label_yeartext_language => 'Lea ‘o e konga tohi fakata‘u';
+
+  @override
+  String get label_yeartext_meetings_tab => 'Tatau pē mo e Fakatahá';
+
+  @override
+  String get label_yeartext_off => 'He‘ikai ‘asi ‘a e konga tohi fakata‘ú';
+
+  @override
+  String labels_media_player_elapsed_time(
+    Object time_elapsed,
+    Object total_duration,
+  ) {
+    return '$time_elapsed ʻʻo e $total_duration';
+  }
+
+  @override
+  String get labels_pip_exit => 'Exit Picture-in-Picture';
+
+  @override
+  String get labels_pip_play => 'Picture-in-Picture';
+
+  @override
+  String get labels_this_week => 'Uiké Ni';
+
+  @override
+  String get message_access_file_permission_rationale_description =>
+      'ʻE fakaʻatā heni koe ke ke fakahū mai ha tohi, mītia mo ha tatau naʻe seivi ki he app. Lomi ʻi he Fakaʻatā ʻi he pōpoaki hokó ke lava ʻo fai eni.';
+
+  @override
+  String get message_access_file_permission_rationale_title =>
+      'ʻOku Loto ʻa e Everary ke Hū ki Hoʻo Ngaahi Failé';
+
+  @override
+  String get message_accessibility_narrator_enabled =>
+      '‘Ikai lava ‘o laine‘i ‘i he mo‘ui ‘a e Narrator.';
+
+  @override
+  String get message_accessibility_talkback_enabled =>
+      '‘Ikai lava ‘o laine‘i ‘i he mo‘ui ‘a e TalkBack.';
+
+  @override
+  String get message_accessibility_voiceover_enabled =>
+      '‘Ikai lava ‘o laine‘i ‘i he mo‘ui ‘a e VoiceOver.';
+
+  @override
+  String get message_added_to_playlist => '‘Osi tānaki ki he lisi';
+
+  @override
+  String message_added_to_playlist_name(Object playlistItem) {
+    return 'Ajouté à la liste de lecture « \'$playlistItem »';
+  }
+
+  @override
+  String get message_auto_update_pubs =>
+      '‘I he kaha‘ú, te ke sa‘i‘ia ke ‘otomētiki pē hono fakafo‘ou ‘a e ‘ū tohí?';
+
+  @override
+  String get message_backup_create_explanation =>
+      'Seivi ho‘o noutí, leipoló, lainé, sai‘iá, mo e faka‘ilongá ki ha faile ke tauhi';
+
+  @override
+  String get message_clear_cache => 'Suppression du cache en cours...';
+
+  @override
+  String get message_catalog_downloading => 'Vakai ki ha ‘ū tohi fo‘ou...';
+
+  @override
+  String get message_catalog_fail => '‘Ikai lava ‘o vakai ki ai';
+
+  @override
+  String get message_catalog_new => 'Ala ma‘u ‘a e ‘ū tohi fo‘ou';
+
+  @override
+  String get message_catalog_success =>
+      'Lava lelei e vakai ki he ‘ū tohi fo‘oú';
+
+  @override
+  String get message_catalog_up_to_date => '‘Ikai ala ma‘u ha ‘ū tohi fo‘ou';
+
+  @override
+  String get message_checking => 'Vakaiʻi...';
+
+  @override
+  String get message_choose_playlist => 'Fili ha Lisi';
+
+  @override
+  String get message_coaching_change_speed => 'Liliu e vavé';
+
+  @override
+  String get message_coaching_change_speed_description =>
+      'Toho‘i ki ‘olunga pe lalo';
+
+  @override
+  String get message_coaching_more_button => 'Fili ha me‘a lahi ange';
+
+  @override
+  String get message_coaching_more_button_description =>
+      'Lomi ke sio ki ha me‘a lahi ange, hangé ko e “Tāmate‘i\"';
+
+  @override
+  String get message_coaching_next_prev_marker => 'Faka\'ilonga hokó/ki mu‘á';
+
+  @override
+  String get message_coaching_next_prev_marker_description =>
+      'Toho‘i ki hema pe mata‘u';
+
+  @override
+  String get message_coaching_play_pause => 'Ta‘ofi/Lele';
+
+  @override
+  String get message_coaching_play_pause_description =>
+      'Lomi ‘aki e fo‘i tuhu ‘e ua';
+
+  @override
+  String get message_coaching_playlists =>
+      'Faʻu ha lisi ʻo e ngaahi vitiō, hiki-leʻo mo e fakatātā. Ngāueʻaki pe fakatonutonu ia ʻi he Ako Fakafoʻituituí.';
+
+  @override
+  String get message_coaching_publications_download =>
+      'Ke ma‘u e vitioó, fiema‘u ke ke ‘uluaki download ‘a e tohi taki taha.';
+
+  @override
+  String get message_confirm_delete => '‘Okú ke loto ke tāmate‘i?';
+
+  @override
+  String get message_confirm_stop_download =>
+      '‘Okú ke loto ke ta‘ofi ‘a e download?';
+
+  @override
+  String get message_content_not_available => '‘Ikai ala ma‘u ‘a e me‘a ko ení';
+
+  @override
+  String get message_content_not_available_in_selected_language =>
+      'ʻOku ʻikai ala maʻu ʻi he lea ʻokú ke filí ʻa e meʻa ʻe niʻihi.';
+
+  @override
+  String get message_delete_failure_title => '‘Ikai Lava ‘o Tāmate‘i';
+
+  @override
+  String get message_delete_publication_media =>
+      'Ko e tohi ko ení ‘oku ‘i ai foki ha me‘a ‘e taha mei he mītia. Ko e hā te ke loto ke tāmate‘í?';
+
+  @override
+  String message_delete_publication_media_multiple(Object count) {
+    return 'Ko e tohi ko ení ‘oku ‘i ai foki mo e me‘a ‘e $count mei he mītia. Ko e hā te ke loto ke tāmate‘í?';
+  }
+
+  @override
+  String get message_delete_publication_videos =>
+      '‘E tāmate‘i foki ‘a e vitiō ki he tohí ni.';
+
+  @override
+  String get message_discard_changes => '‘Ikai seivi ‘a e liliú.';
+
+  @override
+  String get message_discard_changes_title => 'Tāmate‘i ‘a e Liliú?';
+
+  @override
+  String get message_do_not_close_app => 'Kātaki ʻoua ʻe tāmateʻi ʻa e app.';
+
+  @override
+  String get message_download_complete => 'Kakato ‘a e Download';
+
+  @override
+  String get message_download_from_jworg =>
+      'ʻAlu ki he peesi ko ení ʻi he jw.org ke download ʻa e failé.';
+
+  @override
+  String get message_download_from_jworg_title =>
+      'Download ʻa e Failé mei he JW.ORG';
+
+  @override
+  String get message_download_publications_for_meeting =>
+      'Download \'a e tohi ki he fakatahá ‘i ‘olunga.';
+
+  @override
+  String get message_download_research_guide =>
+      'Download ʻa e Tataki Fakaefekumi fakamuimui tahá ke sio ki he ngaahi maʻuʻanga fakamatala ʻaonga.';
+
+  @override
+  String get message_download_will_close_item =>
+      'Ko e Download te ne tāpuni ʻa e meʻá ni.';
+
+  @override
+  String get message_empty_audio => '‘Ikai ala ma‘u ha hiki-le‘o.';
+
+  @override
+  String get message_empty_pictures_videos =>
+      '‘Ikai ala ma‘u ha fakatātā pe vitiō.';
+
+  @override
+  String get message_file_cannot_open =>
+      '‘Oku ‘ikai lava ke fakaava ‘a e faile ko ení ‘i he Everary.';
+
+  @override
+  String message_file_corrupted(Object filename) {
+    return '\"$filename\" ‘oku ‘ikai lava ‘o fakahū mai ki he Everary koe‘uhi ‘oku ‘i ai e me‘a ‘oku fehālaaki he failé. Kātaki ‘o toe download.';
+  }
+
+  @override
+  String get message_file_corrupted_title => 'Maumau ‘a e Faile';
+
+  @override
+  String message_file_fail_multiple(Object number) {
+    return 'Faile ‘e $number na‘e ‘ikai lava ‘o fakahū maí';
+  }
+
+  @override
+  String get message_file_failed => 'Faile ‘e 1 na‘e ‘ikai lava ‘o fakahū mai';
+
+  @override
+  String get message_file_found =>
+      '‘Oku ‘i ai ha faile ‘e taha heni ‘e lava ke fakahū mai ki he Everary. Te ke loto ke fakahū mai he taimí ni?';
+
+  @override
+  String message_file_found_multiple(Object number) {
+    return '‘Oku ‘i ai ‘a e faile ‘e $number ‘i heni ‘e lava ke fakahū mai ki he Everary. Te ke loto ke fakahū mai he taimí ni?';
+  }
+
+  @override
+  String get message_file_found_title => 'Kei Toe e Ngaahi Faile';
+
+  @override
+  String get message_file_import_complete => 'Kakato e Fakahū';
+
+  @override
+  String get message_file_import_fail =>
+      'Ko e faile ko ení ʻoku ʻikai lava ia ʻo fakahū.';
+
+  @override
+  String get message_file_importing => 'Toe faile ‘e 1';
+
+  @override
+  String message_file_importing_multiple(Object number) {
+    return 'Toe faile ‘e $number';
+  }
+
+  @override
+  String get message_file_importing_title => 'Fakahū Mai e Failé';
+
+  @override
+  String message_file_importing_name(Object fileName) {
+    return 'Importation du fichier $fileName en cours…';
+  }
+
+  @override
+  String message_file_missing_pub(Object symbol) {
+    return 'Ko e tohi ʻoku fekauʻaki mo e faile ko ení ʻoku ʻikai lava ke maʻu. Hiki ʻa e tohi \"$symbol\" pea toe feinga, pe kapau ʻoku ʻi ai ha tohi kehe ʻoku fekauʻaki mo e faile ko ení, ngāueʻaki ʻa e Fakahū ke fili hangatonu ʻa e failé.';
+  }
+
+  @override
+  String get message_file_missing_pub_title => 'Te‘eki Hiki ‘a e Tohí';
+
+  @override
+  String get message_file_not_recognized =>
+      '‘Oku ‘ikai fehoanaki e faile ko ení mo ha me‘a ‘i he Everary. Kātaki ‘o ‘uluaki download ha tohi ‘oku fehoanaki mo ia pe fili ha faile ‘e taha.';
+
+  @override
+  String get message_file_not_recognized_title => '‘Ikai Tali ‘a e Failé';
+
+  @override
+  String get message_file_not_supported_title => 'ʻIkai Lava Fakahū ʻa e Failé';
+
+  @override
+  String get message_file_success =>
+      'Faile ‘e 1 kuo vakai‘i pea fakahū mai ki he Everary';
+
+  @override
+  String message_file_success_multiple(Object number) {
+    return 'Faile ‘e $number kuo vakai‘i pea fakahū mai ki he Everary';
+  }
+
+  @override
+  String get message_file_unknown_type => 'ʻIkai lava ke fakaava ‘a e faile.';
+
+  @override
+  String get message_file_wrong => 'Hala ‘a e hingoa ‘o e failé.';
+
+  @override
+  String get message_file_wrong_title => 'Faile Hala';
+
+  @override
+  String get message_full_screen_left_swipe =>
+      'Ke hū ki aí, toho‘i mei to‘ohema.';
+
+  @override
+  String get message_full_screen_title => 'Kuó ke sio kakato ki ai';
+
+  @override
+  String get message_full_screen_top_swipe =>
+      'Ke ‘oua toe ‘asi kakató, toho‘i mei ‘olunga.';
+
+  @override
+  String get message_help_us_improve =>
+      'Naʻe toki mate ʻa e Everary. Te ke saiʻia ke ʻomai ha līpooti? Ko e fakamatala ko ení ʻoku tokoni ia kiate kimautolu ke tauhi ʻa e app ke ngāue lelei.';
+
+  @override
+  String get message_help_us_improve_title => 'Tokoni Mai ke Fakaleleiʻi';
+
+  @override
+  String get message_import_jwlsl_playlist =>
+      'Ko e tatau ko eni na‘e seiví ʻoku maʻu ai ʻa e lisi ʻi he Everary Sign Language app. Fakahū mai ʻa e lisí?';
+
+  @override
+  String get message_install_failure =>
+      'Na‘e ‘ikai lava ‘o fakahū e polokalamá.';
+
+  @override
+  String get message_install_failure_description =>
+      'ʻOku ʻikai lava ʻe he Everary ke hiki ʻa e tohi ko ení. Kātaki ʻo download pea toe hiki ia.';
+
+  @override
+  String get message_install_failure_title => '‘Ikai Lava ‘o Fakahū';
+
+  @override
+  String get message_install_latest =>
+      'Update ki he tatau fakamuimui taha ʻo e Everary ke hiki ʻa e tohi ko ení.';
+
+  @override
+  String get message_install_media_extensions =>
+      'ʻOku fiemaʻu ki he faile ko ení ke ke fakahū ʻa e HEIF Image mo e HEVC Video Extension mei he Microsoft Store.';
+
+  @override
+  String get message_install_study_edition =>
+      'Ko hono fakahū ‘a e Pulusinga Akó ‘e to‘o ai ha bookmark, faka‘ilonga mo ha nouti pē mei he Liliu Tohi Tapu Māmani Fo‘oú.';
+
+  @override
+  String get message_install_study_edition_title => 'Fakahū ‘a e Pulusinga Ako';
+
+  @override
+  String get message_install_success_study_edition =>
+      'Ko e ‘ū nouti mo e faka‘ilonga mei he Liliu Tohi Tapu Māmani Fo‘oú kuo hiki ki he Pulusinga Akó.';
+
+  @override
+  String get message_install_success_title => 'Lava Hono Fakahuú';
+
+  @override
+  String get message_installing => 'Hiki...';
+
+  @override
+  String get message_item_unavailable =>
+      '‘Oku ‘ikai ala ma\'u ‘a e failé he taimí ni. Kātaki toe feinga ‘amui ange, pe fakahū mai ‘a e failé kapau ‘oku ‘i ho‘o me‘angāué.';
+
+  @override
+  String get message_item_unavailable_title => '‘Ikai Ala Ma‘u';
+
+  @override
+  String message_large_file_warning(Object size) {
+    return 'Ko e faile ko ení ko hono saisí ko e $size pea te ne toʻo ʻa e sipeisi lahi ʻi hoʻo meʻangāué. Te ke saiʻia ke fakahū ʻa e failé?';
+  }
+
+  @override
+  String get message_large_file_warning_title => 'Faile Lahi';
+
+  @override
+  String get message_media_starting_may_2016 =>
+      '‘E fakakau ‘i he ‘ū tohi ki he fakatahá ‘a e mītiá ‘o kamata ‘i Mē 2016 pe ‘amui ange';
+
+  @override
+  String message_media_up_next(Object title) {
+    return 'Me‘a Hokó: $title';
+  }
+
+  @override
+  String get message_migration_failure_study_edition =>
+      'Ko e ‘ū nouti mo e faka‘ilonga mei he Liliu Tohi Tapu Māmani Fo‘oú na‘e ‘ikai hiki ki he Pulusinga Akó. Ke toe feingá, tāmate‘i ‘a e Pulusinga Akó pea toe download.';
+
+  @override
+  String get message_migration_failure_title => '‘Ikai Lava Hono Hikí';
+
+  @override
+  String get message_migration_study_edition =>
+      'Kātaki tatali kae hiki ho‘o noutí mo e faka‘ilongá ki he Pulusinga Akó. ‘E ki‘i fuoloa nai.';
+
+  @override
+  String get message_missing_download_location =>
+      'Kātaki ‘alu ki he Settings ‘o fili ha feitu‘u ke download ki ai';
+
+  @override
+  String get message_missing_download_location_title =>
+      '‘Ikai Lava ke Download';
+
+  @override
+  String get message_missing_download_location_windows_n =>
+      '‘Ikai ha feitu‘u ke download ki ai.';
+
+  @override
+  String get message_name_taken => '‘Osi ngāue‘aki ‘a e hingoa ko ení.';
+
+  @override
+  String get message_no_audio_programs =>
+      '‘Oku ‘ikai ha polokalama hiki-le‘o ‘i he lea ko eni.';
+
+  @override
+  String get message_no_content => 'ʻIkai ala maʻu ha meʻa';
+
+  @override
+  String get message_no_lyrics => 'Aucune parole disponible';
+
+  @override
+  String get message_no_footnotes => '‘Ikai ha fakamatala ‘i lalo.';
+
+  @override
+  String get message_no_internet_audio =>
+      'Kātaki hū ki he ‘Initanetí ke sio pe ‘oku ala ma‘u ha hiki-le‘o.';
+
+  @override
+  String get message_no_internet_audio_programs =>
+      'Hū ki he ‘Initanetí ke vakai ki ha polokalama hiki-le‘o ‘oku ala ma‘u.';
+
+  @override
+  String get message_no_internet_connection => 'Kātaki hū ki he ‘Initanetí.';
+
+  @override
+  String get message_no_internet_connection_title =>
+      'Te‘eki fakahoko ki he \'Initaneti';
+
+  @override
+  String get message_no_internet_language =>
+      'Hū ki he ‘Initanetí ke vakai ki he lea kotoa ‘oku ala ma‘u aí.';
+
+  @override
+  String get message_no_internet_media =>
+      'Hū ki he ‘Initanetí ke vakai ki he mītia ‘oku ala ma‘ú.';
+
+  @override
+  String get message_no_internet_meeting =>
+      'Hū ki he ʻInitanetí ke sio ki he polokalama ki he fakatahá ʻoku ala maʻú.';
+
+  @override
+  String get message_no_internet_publications =>
+      'Hū ki he ʻInitanetí ke sio ki he ʻū tohi ʻoku ala maʻú.';
+
+  @override
+  String get message_no_internet_videos_media =>
+      'Hū ki he ‘Initanetí ke vakai ki he vitiō ‘oku ala ma‘ú.';
+
+  @override
+  String get message_no_items_audios =>
+      'Il n\'y a pas d\'audios disponibles dans cette langue.';
+
+  @override
+  String get message_no_items_publications =>
+      'Il n\'y a pas de publications disponibles dans cette langue.';
+
+  @override
+  String get message_no_items_videos =>
+      'Il n\'y a pas de vidéos disponibles dans cette langue.';
+
+  @override
+  String get message_no_marginal_references =>
+      '‘Ikai ha ma‘u‘anga fakamatala he tafa‘akí.';
+
+  @override
+  String get message_no_media =>
+      'Kātaki download ha polokalama hiki-le‘o pe vitiō.';
+
+  @override
+  String get message_no_media_items =>
+      '‘Oku ‘ikai ha mītia fo‘ou ‘i he lea ko ení.';
+
+  @override
+  String get message_no_media_title => '‘Ikai ha Mītia';
+
+  @override
+  String get message_no_midweek_meeting_content =>
+      'Aucun contenu pour la réunion de semaine pour cette date.';
+
+  @override
+  String get message_no_weekend_meeting_content =>
+      'Aucun contenu pour pour la réunions du weekend pour cette date.';
+
+  @override
+  String get message_no_ministry_publications =>
+      '‘Oku ‘ikai ha \'ū tohi ki he ngāue fakafaifekau ‘i he lea ko ení.';
+
+  @override
+  String get message_no_notes => 'Faʻu ha nouti ki he ako fakafoʻituituí';
+
+  @override
+  String get message_no_other_bibles =>
+      '‘Ikai ha Tohi Tapu kehe ‘oku ‘i ai ha fakamatala ki he vahe ko ení.';
+
+  @override
+  String get message_no_playlist_items =>
+      'Tānaki ha me‘a ke fanongo pe ke sio ai';
+
+  @override
+  String get message_no_playlists =>
+      'Faʻu ha lisi ʻo e ʻū vitioó, hiki-leʻó mo e ngaahi fakatātaá';
+
+  @override
+  String get message_no_study_content => '‘Ikai ha fakamatala tānaki';
+
+  @override
+  String message_no_tags(Object name) {
+    return 'Me‘a ‘okú ke leipolo‘i ko e \"$name\" ‘e ‘asi heni.';
+  }
+
+  @override
+  String get message_no_topics_found => '‘Ikai ma‘u ha kaveinga.';
+
+  @override
+  String get message_no_verses_available =>
+      '‘Ikai ha veesi ki he tohi Fakatohitapu ko ení';
+
+  @override
+  String get message_no_videos => '‘Oku ‘ikai ha vitiō ‘i he lea ko ení.';
+
+  @override
+  String get message_no_wifi_connection =>
+      'ʻE totongi nai eni.‘E lava ke ke fili ke fakamo‘ui ma‘u pē ho‘o cellular data ‘i he Settings. Te ke loto pē ke kei hoko atu?';
+
+  @override
+  String get message_no_wifi_connection_missing_items =>
+      'Ke tā ʻa e meʻa kotoa, ko e niʻihi ʻe pau ke stream. ʻE totongi nai eni. Te ke loto pē ke kei hoko atu?';
+
+  @override
+  String get message_not_enough_storage =>
+      'ʻOku siʻisiʻi ʻa e memory ke download ʻa e tohí. ‘E lava ke ke seti ia ke hao \'i he Settings.';
+
+  @override
+  String get message_not_enough_storage_title => 'Siʻisiʻi ʻa e Memory';
+
+  @override
+  String get message_offline_mode_enabled => 'Mode hors ligne activé';
+
+  @override
+  String get message_offline_mode =>
+      '‘Ikai mo‘ui ‘a e ‘Initanetí ‘i he Everary. Te ke loto pē ke kei hoko atu?';
+
+  @override
+  String get message_offline_mode_multiple_items =>
+      '‘Ikai mo‘ui ‘a e ‘Initanetí ‘i he Everary. Ke tā ʻa e meʻa kotoa, ko e niʻihi ʻe pau ke stream. Te ke loto pē ke kei hoko atu?';
+
+  @override
+  String message_offline_terms(Object url) {
+    return 'Naʻe ʻikai malava ke fakaʻasi ʻa e fakamatala ko ení. Kātaki lau ʻa e Makatu‘unga Hono Ngāue‘akí ʻi he $url ʻi ha meʻangāue ʻoku ʻi ai ha ʻInitaneti ki muʻa ke ke tali ʻa e Makatuʻunga Hono Ngāueʻakí.';
+  }
+
+  @override
+  String get message_permission_files =>
+      'Ke fakaava ‘a e faile mei he ngaahi polokalama kehé, ‘oku fiema‘u ke mau hū ki he ngaahi faile ‘i ho‘o me‘angāué.';
+
+  @override
+  String get message_permission_photos =>
+      'ʻOku fakaʻatā heni ke ke seivi ʻa e fakatātā mei he tohí.';
+
+  @override
+  String get message_permission_title => 'Fiema‘u ha Ngofua';
+
+  @override
+  String get message_personal_data_backup_confirmation =>
+      '‘Okú ke loto ki ai? ‘Oku mau fokotu‘u atu ke ke fa‘u ha tatau ‘o seivi ke lava ‘o ke fakafoki mai ho‘o ngaahi noutí mo e faka‘ilongá ‘amui ange.';
+
+  @override
+  String get message_personal_data_backup_found_description =>
+      'Na‘e mole ho‘o ngaahi noutí mo e faka‘ilongá lolotonga ‘a e update. Ka ‘oku kei ma‘u ‘i he Everary ha tatau. Ko fē ‘a e tatau ‘okú ke loto ke seiví?';
+
+  @override
+  String get message_personal_data_backup_found_title => 'Tatau Na‘e Seiví';
+
+  @override
+  String get message_personal_data_delete_backup =>
+      'Kapau kuó ke ‘osi ma‘u ‘a e me‘a ‘okú ke fiema‘ú, ‘e lava ke ke tāmate‘i ‘a e tatau ho‘o ngaahi nouti mo e faka‘ilonga na‘e seiví. He‘ikai lava ke ke toe fakafoki mai ‘a e ngaahi nouti mo e faka‘ilonga ko ení ‘amui ange. Te ke loto ke tāmate‘i ‘a e tatau na‘e seiví?';
+
+  @override
+  String get message_personal_data_not_enough_storage =>
+      'Na‘e ‘i ai ‘a e fehālaaki pea ‘oku ‘ikai lava ke ngāue ‘a e Everary. Mahalo pē ‘oku si‘isi‘i ‘a e memory.';
+
+  @override
+  String get message_personal_data_restore_internal_backup_description =>
+      'Na‘e mole ho‘o ngaahi noutí mo e faka‘ilongá lolotonga ‘a e update. Ka ‘oku kei ma‘u ‘i he Everary ha tatau. Te ke loto ke fakafoki mai iá?';
+
+  @override
+  String get message_personal_data_update_fail_description =>
+      'Na‘e mole ho‘o ngaahi noutí mo e faka‘ilongá lolotonga ‘a e update. Kātaki ‘o fa‘u ha tatau ho‘o noutí mo e faka‘ilongá ‘o seivi. ‘E lava nai ke fakafoki mai ‘a e tatau ko ení ‘i ha update ‘o e Everary ‘i he kaha‘ú.';
+
+  @override
+  String get message_personal_data_update_fail_title =>
+      'Na‘e ‘i Ai ‘a e Fehālaaki...';
+
+  @override
+  String get message_playing_pip => 'Play ʻi he picture-in-picture';
+
+  @override
+  String get message_please_select_a_bible =>
+      'Download ha Tohi Tapu ke kamata‘aki';
+
+  @override
+  String get message_privacy_settings =>
+      'Ko e ngaahi fakamatala mahuʻinga ʻe niʻihi kuo pau ke ʻfeʻaveʻaki ia ʻiate kimautolu mo hoʻo meʻangāué ke ʻai ʻa e app ke ngāue. Tānaki atu ki aí, ki he lelei taha hoʻo ngāueʻaki ʻa e app ko ení, ʻoku mau tānaki ʻa e fakamatala ki hoʻo ngāueʻaki ʻa e app. ʻE lava ke ke tali pe ʻikai tali ʻemau toe tānaki ko eni ʻa e fakamatala fekauʻaki mo e palopalema ʻoku hokó pea mo e fakamatala ki hoʻo ngāueʻakí. ʻI he lomi ʻi he “Tali,” ʻokú ke loto ai ke mau ngāueʻaki ʻa e fakamatala ko ení ke fakaleleiʻi mo tauhi ke ngāue lelei ʻa e app. Heʻikai ʻaupito ke fakatau atu ʻa e fakamatala ko ení pe ngāueʻaki ki ha tuʻuaki. ʻE lava ke ke lau ʻa e fakaikiiki lahi ange fekauʻaki mo ʻemau ngāueʻaki ʻa e fakamatalá pea feʻunuʻaki hoʻo setting ʻi ha faʻahinga taimi pē ʻaki ʻa e lomi ʻi lalo ʻi he “Customize” pe ʻaʻahi ki he peesi ʻo e Setting ʻi he app ko ení.';
+
+  @override
+  String get message_privacy_settings_title => 'Privacy Settings';
+
+  @override
+  String get message_publication_no_videos =>
+      'ʻOku ʻikai ha vitiō ʻi he tohi ko ení. ʻE ngāueʻaki nai ke poupou ki ha tafaʻaki ʻi he app.';
+
+  @override
+  String get message_publication_unavailable =>
+      '‘Ikai ala ma‘u ‘a e tohí he taimí ni. Kātaki toe feinga ‘amui ange.';
+
+  @override
+  String get message_publication_unavailable_title => '‘Ikai Ala Ma‘u e Tohí';
+
+  @override
+  String message_remove_tag(Object name) {
+    return '‘E to‘o ‘a e leipolo \"$name\" mei he me‘a kotoa. He‘ikai tāmate‘i ‘a e noutí.';
+  }
+
+  @override
+  String get message_request_timed_out_title => '‘Ikai Lava e Kolé';
+
+  @override
+  String get message_restore_a_backup_explanation =>
+      '‘E fakafo‘ou ‘a e fakamatala ‘i ho‘o me‘angāué';
+
+  @override
+  String get message_restore_confirm_explanation =>
+      'Ko e nouti, leipolo, laine, sai‘ia, faka‘ilonga mo e lisi ‘i he me‘angāué ni ‘e fakafo‘ou.';
+
+  @override
+  String get message_restore_confirm_explanation_playlists =>
+      'Ngaahi lisi ‘i heni ‘e fetongi';
+
+  @override
+  String get message_restore_confirm_explanation_updated =>
+      'Ko e nouti, leipolo, laine, sai‘ia, faka‘ilonga mo e lisi ‘i he me‘angāué ni ‘e fakafo‘ou ia ʻaki ʻa e tatau naʻe seivi ko ení:';
+
+  @override
+  String get message_restore_failed => '‘Ikai lava ke fakafoki';
+
+  @override
+  String get message_restore_failed_explanation =>
+      '‘I ai e fehālaaki ‘i he faile na‘e seiví.';
+
+  @override
+  String get message_restore_in_progress => 'Toe fakafoki';
+
+  @override
+  String get message_restore_successful => 'Lava ‘o toe fakafoki';
+
+  @override
+  String get message_ruby_coaching_tip =>
+      'Fakaʻasi ʻa e tataki ki hono puʻaki ʻo e lea faka-Siainá mo e faka-Siapaní, ʻi heʻene ala maʻú.';
+
+  @override
+  String get message_search_topics_publications =>
+      'Fekumi ki ha kaveinga pe tohi';
+
+  @override
+  String get message_second_window_closed =>
+      'Kuo tāmateʻi ʻa e ʻata ʻi he TV hono uá.';
+
+  @override
+  String get message_select_a_bible => 'Fili ha Tohi Tapu';
+
+  @override
+  String get message_select_video_size_title => 'Tu‘unga ‘o e ‘Atá';
+
+  @override
+  String message_selection_count(Object count) {
+    return 'Fili \'e $count';
+  }
+
+  @override
+  String get message_setting_up => 'Fokotu‘utu‘u ‘a e ngaahi me‘á ma‘au';
+
+  @override
+  String get message_sideload_older_than_current =>
+      'Naʻe ʻikai hiki ʻa e failé. Kuó ke ʻosi maʻu ʻa e faile tatau pe ko ha tatau foʻou ange ʻo e tohi ko ení.';
+
+  @override
+  String message_sideload_overwrite(Object title) {
+    return 'Ko e faile ko ení kuo update ai ‘a e tatau motu‘a ange ‘o e \"$title.\"';
+  }
+
+  @override
+  String get message_sideload_unsupported_version =>
+      'Ko e faile ko ení ‘oku ‘ikai lava ‘o fakahū ‘i he tatau ko eni ‘o e Everary.';
+
+  @override
+  String get message_still_watching =>
+      '‘E mate ‘a e stream e vitioó ‘i he ‘ikai sio ai ha tahá.';
+
+  @override
+  String get message_still_watching_title => '‘Okú ke kei sio pē?';
+
+  @override
+  String get message_support_code_invalid =>
+      'Kātaki vakaiʻi hoʻo fiká pea toe feinga.';
+
+  @override
+  String get message_support_code_invalid_title => 'Fika Hala';
+
+  @override
+  String get message_support_enter_code =>
+      'Kapau ʻokú ke maʻu ha fika, fakahū ia heni ke malava ke ke fakamoʻui ʻa e tokoní.';
+
+  @override
+  String get message_support_read_help =>
+      'Maʻu ʻa e tali ki he ngaahi fehuʻi anga-maheni fekauʻaki mo e Everary ʻi he jw.org.';
+
+  @override
+  String get message_support_reset_confirmation =>
+      'ʻOkú ke loto ke tāmateʻi ʻa e tokoní?';
+
+  @override
+  String get message_support_reset_confirmation_title => 'Tokoni';
+
+  @override
+  String get message_tap_link => 'Kātaki lomi‘i ha me‘a.';
+
+  @override
+  String get message_tap_verse_number => 'Kātaki lomi‘i ha veesi.';
+
+  @override
+  String get message_terms_accept =>
+      'ʻI he lomi ʻi he “Tali,” ʻokú ke tali ai ʻemau Makatu‘unga Hono Ngāue‘akí. ʻE lava ke ke lau ʻemau Makatu‘unga Hono Ngāue‘akí mo e Polisī Fakafoʻituituí ʻi ha faʻahinga taimi pē ʻi he peesi ʻo e Setting ʻi he app ko ení.';
+
+  @override
+  String get message_terms_of_use =>
+      'Kātaki vakaiʻi ʻemau Makatuʻunga Hono Ngāueʻakí. Kuo pau ke ke lau ia ke ʻosi ki muʻa ke ke tali:';
+
+  @override
+  String get message_this_cannot_be_undone => '‘Ikai ke lava ‘o toe fakafoki';
+
+  @override
+  String get message_try_again_later => 'Kātaki toe feinga ‘amui ange.';
+
+  @override
+  String message_unavailable_playlist_media(Object title) {
+    return 'Kātaki download ʻa e “$title” pea toe feinga.';
+  }
+
+  @override
+  String get message_uninstall_deletes_media =>
+      '‘E mate ‘a e mītiá kapau te ke to‘o ‘a e app.';
+
+  @override
+  String message_unrecognized_language_title(Object languageid) {
+    return 'Lea ʻOku ʻIkai Fakaʻasi ($languageid)';
+  }
+
+  @override
+  String get message_update_android_webview =>
+      'Ke fakapapauʻi ʻoku fakahaaʻi tonu eni, fakahū ʻa e tatau fakamuimui taha ʻo e \"Android System WebView\" pe ko e \"Google Chrome\" mei he Google Play.';
+
+  @override
+  String get message_update_app =>
+      'Fiema‘u ha Everary fo‘ou ke ma‘u ai ‘a e ‘ū tohi fo‘oú.';
+
+  @override
+  String get message_update_in_progress_title => 'Lolotonga Update';
+
+  @override
+  String message_update_os(Object version) {
+    return 'Ko e update hoko \'o e Everary \'e fiema\'u \'a e $version pe ʻamui ange.';
+  }
+
+  @override
+  String get message_update_os_description =>
+      'Ke tauhi ke malu mo pau ʻa e Everary, ʻoku fiemaʻu ke mau fakafoʻou maʻu pē ʻa e fiemaʻu ke fakaleleʻaki ʻa e app. Kapau ʻe malava, update hoʻo meʻangāué ki he tatau fakamuimui tahá. Kapau ʻoku ʻikai lava ke update hoʻo meʻangāué ki he tatau fakamuimui tahá, ʻe kei lava pē hoʻo app ʻo ngāue ʻi ha vahaʻa taimi. Ka heʻikai ke ke toe maʻu ha update.';
+
+  @override
+  String get message_update_os_title => 'Fiema‘u ke Update ‘a e Sisitemi';
+
+  @override
+  String get message_updated_item => 'ʻOku ala maʻu ha update ki he meʻá ni.';
+
+  @override
+  String get message_updated_publication =>
+      'ʻOku ala maʻu ha update ki he tohi ko ení.';
+
+  @override
+  String get message_updated_video =>
+      'ʻOku ala maʻu ha update ki he vitiō ko ení.';
+
+  @override
+  String get message_updated_video_trim =>
+      'Te ke fiemaʻu nai ke toe tuʻusi ʻa e vitiō.';
+
+  @override
+  String get message_updated_video_trim_title => 'Kuo update ʻa e vitiō';
+
+  @override
+  String get message_verse_not_present =>
+      '‘Ikai ‘asi ‘a e vēsí ‘i he Tohi Tapu ko ení';
+
+  @override
+  String get message_verses_not_present =>
+      '‘Ikai ‘asi ‘a e ngaahi vēsí ‘i he Tohi Tapu ko ení';
+
+  @override
+  String get message_video_import_incomplete =>
+      '‘Ikai lava ke download kotoa ho‘o vitioó.';
+
+  @override
+  String get message_video_import_incomplete_titel =>
+      '‘Ikai kakato e vitiō na‘e fakahuú';
+
+  @override
+  String get message_video_playback_failed =>
+      '‘Ikai ngāue ‘a e fōmeti ko ení ‘i ho‘o me‘angāué.';
+
+  @override
+  String get message_video_playback_failed_title => '‘Ikai lava Hulu e Vitiō';
+
+  @override
+  String get message_welcome_to_everary => 'Bienvenue sur Everary';
+
+  @override
+  String get message_app_for_jehovah_witnesses =>
+      'Une application pour la vie d\'un Témoin de Jéhovah';
+
+  @override
+  String message_download_daily_text(Object year) {
+    return 'Télécharger le Texte du jour de l\'année $year';
+  }
+
+  @override
+  String get message_whatsnew_add_favorites =>
+      'Lomiʻi e Meʻa Lahi Ange ke tānaki ki he sai‘iá';
+
+  @override
+  String get message_whatsnew_audio_recordings =>
+      'Fanongo ki he hiki-le‘o ‘o e Tohi Tapú mo e ‘ū tohi kehé';
+
+  @override
+  String get message_whatsnew_bible_gem =>
+      'ʻI he Tohi Tapú, ngāueʻaki ʻa e kiʻi fakatātā hangē ha makakoloá ʻi he menu ke vakai ki he fakamatala tānaki kotoa ki ha foʻi veesi, kau ai ʻa e ngaahi maʻuʻanga fakamatala ʻi he Tataki Fakaefekumí.';
+
+  @override
+  String get message_whatsnew_bookmarks => 'Faka‘ilonga‘i ha konga pau';
+
+  @override
+  String get message_whatsnew_create_tags =>
+      'Fa‘u ha leipolo ke ne fokotu‘utu‘u ho‘o noutí';
+
+  @override
+  String get message_whatsnew_download_media =>
+      'Download ‘a e hiki-le‘o mo e vitiō mei ha tohi.';
+
+  @override
+  String get message_whatsnew_download_sorting =>
+      'Fokotu‘utu‘u ho‘o ‘ū tohi ne download ‘i he founga kehekehe';
+
+  @override
+  String get message_whatsnew_highlight => 'Lomi‘i ‘o toho‘i ke laine‘i';
+
+  @override
+  String get message_whatsnew_highlight_textselection =>
+      'Laine‘i ia ‘i ho‘o akó';
+
+  @override
+  String get message_whatsnew_home =>
+      'Ko e Peesi Tefitó ‘oku hā ai ‘a e me‘a ‘okú ke ngāue‘aki lahi tahá';
+
+  @override
+  String get message_whatsnew_many_sign_languages =>
+      'Lava he taimí ni ke ke download ha ‘ū vitiō ‘i he lea faka‘ilonga lahi!';
+
+  @override
+  String get message_whatsnew_media =>
+      'Ko e Mītiá ke sio ai ‘i he polokalama vitioó mo e hiki-le‘o';
+
+  @override
+  String get message_whatsnew_meetings =>
+      'Sio ki he ‘ū tohi ‘oku fiema‘u ki he fakatahá';
+
+  @override
+  String get message_whatsnew_noversion_title => 'Meʻa Foʻou ʻi he Everary';
+
+  @override
+  String get message_whatsnew_playlists => '‘Ai ha lisi ho‘o vitiō manakó.';
+
+  @override
+  String get message_whatsnew_research_guide =>
+      'Download ‘a e Tataki Fakaefekumi ke vakai ki he ma‘u‘anga fakamatala ‘aonga ‘i he Tohi Tapú.';
+
+  @override
+  String get message_whatsnew_sign_language =>
+      'ʻOku ala maʻu ʻa e ʻū tohi ʻi he lea fakanoá.';
+
+  @override
+  String get message_whatsnew_sign_language_migration =>
+      'Kātaki ‘o tatali ke ‘omai ho‘o ‘ū vitiō ne download mei he me‘a motu‘á. ‘E fiema‘u ki heni ha taimi.';
+
+  @override
+  String get message_whatsnew_stream =>
+      'Hiki mai pe download ha vitiō pe hiva.';
+
+  @override
+  String get message_whatsnew_stream_video => 'Stream pe download ha vitiō.';
+
+  @override
+  String get message_whatsnew_study_edition =>
+      'Ko e Pulusinga Ako ‘o e Liliu Tohi Tapu Māmani Fo‘oú ‘oku ala ma‘u he taimí ni!';
+
+  @override
+  String get message_whatsnew_take_notes => 'Hiki nouti ‘i ho‘o akó';
+
+  @override
+  String get message_whatsnew_tap_longpress =>
+      'Lomi ke stream. Lomi‘i tu‘uma‘u pe lomi mata‘u ke download.';
+
+  @override
+  String message_whatsnew_title(Object version) {
+    return 'Me‘a Fo‘ou ‘i he Everary $version';
+  }
+
+  @override
+  String get messages_coaching_appearance_setting_description =>
+      'Ko e fōtungá ʻe lava ke seti ia ke maama pe fakapoʻuli ʻi he Setting.';
+
+  @override
+  String get messages_coaching_library_tab_description =>
+      'Ko e ʻŪ Tohí mo e Mītia kuo fakatahaʻi ki he tab foʻou ko e Laipeli.';
+
+  @override
+  String get messages_convention_releases_prompt =>
+      'Kuó ke ‘osi ma‘u ‘a e fakataha-lahi ‘o e ta‘u ní?';
+
+  @override
+  String get messages_convention_releases_prompt_watched =>
+      'Kuó ke ‘osi sio ‘i he fakataha-lahi ki he ta‘u ní?';
+
+  @override
+  String get messages_convention_theme_2015 => 'Fa‘ifa‘itaki kia Sīsū!';
+
+  @override
+  String get messages_convention_theme_2016 => 'Hanganaki Mateaki kia Sihova!';
+
+  @override
+  String get messages_convention_theme_2017 => '‘Oua ‘e Fo‘i!';
+
+  @override
+  String get messages_convention_theme_2018 => '“Ke Ke Loto-Toʻa”!';
+
+  @override
+  String get messages_empty_downloads =>
+      '‘Asi mai heni e tohi ‘okú ke download.';
+
+  @override
+  String get messages_empty_favorites =>
+      'Tānaki ki heni ʻa e ʻū meʻa ʻokú ke saiʻia aí ke faingofua hoʻo sio ki aí';
+
+  @override
+  String get messages_help_download_bibles =>
+      'Ke download ha liliu kehe, \'alu ki he Tohi Tapu \'o fili pe ko e Lea fē.';
+
+  @override
+  String get messages_internal_publication =>
+      'Ko e tohi eni ‘oku tokonaki pē ke ngāue‘aki ‘e he fakataha‘anga ‘a e Kau Fakamo‘oni ‘a Sihová, pea ‘oku ‘ikai fakataumu‘a ke tufaki ki he kakaí.';
+
+  @override
+  String get messages_internal_publication_title => 'Hoko atu ‘a e download?';
+
+  @override
+  String get messages_locked_sd_card =>
+      '‘Oku ‘ikai lava ho‘o me‘angāué ‘o faka‘atā ‘a e Everary ke hiki ki he kaati SD.';
+
+  @override
+  String get messages_no_new_publications =>
+      '‘Ikai ha tohi fo‘ou ‘i he lea ko ení.';
+
+  @override
+  String get messages_no_pending_updates =>
+      '‘Osi download kotoa ‘a e tohi fakamuimui tahá.';
+
+  @override
+  String get messages_tap_publication_type =>
+      'Fili ‘a e fa\'ahinga tohi ke sio aí.';
+
+  @override
+  String get messages_turn_on_pip =>
+      'Ke play ʻa e vitiō ko ení ʻi he picture-in-picture window, fakamoʻui ʻa e setting ki he app ko ení.';
+
+  @override
+  String get navigation_home => 'Peesi Tefito';
+
+  @override
+  String get navigation_bible => 'Tohi Tapu';
+
+  @override
+  String get navigation_library => 'Laipeli';
+
+  @override
+  String get navigation_workship => 'Culte';
+
+  @override
+  String get navigation_predication => 'Prédication';
+
+  @override
+  String get navigation_personal => 'Personnel';
+
+  @override
+  String get navigation_settings => 'Paramètres';
+
+  @override
+  String get navigation_favorites => 'Sai‘ia';
+
+  @override
+  String get navigation_frequently_used => 'Souvent Utilisé';
+
+  @override
+  String get navigation_ministry => 'Puha Me‘angāue Fakafaiako';
+
+  @override
+  String get navigation_whats_new => 'Me‘a Fo‘ou';
+
+  @override
+  String get navigation_online => '‘Initaneti';
+
+  @override
+  String get navigation_official_website => 'Uepisaiti Faka‘ofisiale';
+
+  @override
+  String get navigation_online_broadcasting => 'Broadcasting';
+
+  @override
+  String get navigation_online_library => 'Laipeli ‘i he ‘Initaneti';
+
+  @override
+  String get navigation_online_donation => 'Tokoni';
+
+  @override
+  String get navigation_online_gitub => 'GitHub de Everary';
+
+  @override
+  String get navigation_bible_reading => 'Ma lecture de la Bible';
+
+  @override
+  String get navigation_workship_assembly_br =>
+      'Assemblées de circonscription avec un représentant de la filiale';
+
+  @override
+  String get navigation_workship_assembly_co =>
+      'Assemblées de circonscription avec le responsable de circonscription';
+
+  @override
+  String get navigation_workship_convention => 'Assemblée régionale';
+
+  @override
+  String get navigation_workship_life_and_ministry => 'Réunion de semaine';
+
+  @override
+  String get navigation_workship_watchtower_study => 'Réunion du weekend';
+
+  @override
+  String get navigation_workship_meetings => 'RÉUNIONS';
+
+  @override
+  String get navigation_workship_conventions => 'ASSEMBLÉES';
+
+  @override
+  String get navigation_drawer_content_description => 'Panneau de navigation';
+
+  @override
+  String get navigation_meetings_assembly => '‘Asemipilī';
+
+  @override
+  String get navigation_meetings_assembly_uppercase => '‘ASEMIPILĪ';
+
+  @override
+  String get navigation_meetings_convention => 'Fakataha-Lahi';
+
+  @override
+  String get navigation_meetings_convention_uppercase => 'FAKATAHA-LAHI';
+
+  @override
+  String get navigation_meetings_life_and_ministry =>
+      'Mo‘ui mo e Ngāue Fakafaifekaú';
+
+  @override
+  String get navigation_meetings_life_and_ministry_uppercase =>
+      'MO‘UI MO E NGĀUE FAKAFAIFEKAÚ';
+
+  @override
+  String get navigation_meetings_show_media => 'Faka‘asi ‘a e Mītia';
+
+  @override
+  String get navigation_meetings_watchtower_study => 'Ako Taua Le‘o';
+
+  @override
+  String get navigation_meetings_watchtower_study_uppercase => 'AKO TAUA LE‘O';
+
+  @override
+  String get navigation_menu => 'Menu de navigation';
+
+  @override
+  String get navigation_notes_and_tag => 'Nouti mo e Leipolo';
+
+  @override
+  String get navigation_personal_study => 'Ako Fakafo\'ituitui';
+
+  @override
+  String get navigation_playlists => 'Lisi';
+
+  @override
+  String get navigation_publications => '‘Ū Tohi';
+
+  @override
+  String get navigation_publications_uppercase => '‘Ū TOHI';
+
+  @override
+  String get navigation_pubs_by_type => 'Fakafa‘ahinga';
+
+  @override
+  String get navigation_pubs_by_type_uppercase => 'FAKAFA‘AHINGA';
+
+  @override
+  String get pub_attributes_archive => '‘Ū TOHI MOTU‘A';
+
+  @override
+  String get pub_attributes_ao_form => 'FORMULAIRE AO';
+
+  @override
+  String get pub_attributes_assembly_hall => 'SALLE D’ASSEMBLÉE';
+
+  @override
+  String get pub_attributes_assembly_convention =>
+      '‘ASEMIPILĪ MO E FAKATAHA-LAHI';
+
+  @override
+  String get pub_attributes_b_form => 'FORMULAIRE B';
+
+  @override
+  String get pub_attributes_bethel => 'PĒTELI';
+
+  @override
+  String get pub_attributes_circuit_assembly => '‘ASEMIPILĪ FAKASĒKETI';
+
+  @override
+  String get pub_attributes_circuit_overseer => '‘OVASIA SĒKETI';
+
+  @override
+  String get pub_attributes_congregation => 'FAKATAHA‘ANGA';
+
+  @override
+  String get pub_attributes_congregation_circuit_overseer =>
+      'FAKATAHA‘ANGA MO E ‘OVASIA SĒKETI';
+
+  @override
+  String get pub_attributes_convention => 'FAKATAHA-LAHI';
+
+  @override
+  String get pub_attributes_convention_invitation =>
+      'TOHI FAKAAFE KI HE FAKATAHA-LAHÍ';
+
+  @override
+  String get pub_attributes_ca_form => 'FORMULAIRE CA';
+
+  @override
+  String get pub_attributes_cn_form => 'FORMULAIRE CN';
+
+  @override
+  String get pub_attributes_co_form => 'FORMULAIRE CO';
+
+  @override
+  String get pub_attributes_dc_form => 'FORMULAIRE DC';
+
+  @override
+  String get pub_attributes_design_construction => 'TISAINI / LANGA';
+
+  @override
+  String get pub_attributes_drama => 'TULAMA';
+
+  @override
+  String get pub_attributes_dramatic_bible_reading =>
+      'TULAMA HIKI-LE‘O ‘O E LAU TOHI TAPU';
+
+  @override
+  String get pub_attributes_envelope => 'ENVELOPPE';
+
+  @override
+  String get pub_attributes_examining_the_scriptures =>
+      'VAKAI‘I ‘A E TOHI TAPÚ';
+
+  @override
+  String get pub_attributes_f_form => 'FORMULAIRE F';
+
+  @override
+  String get pub_attributes_financial => 'ME‘A FAKAPA‘ANGA';
+
+  @override
+  String get pub_attributes_invitation => 'TOHI FAKAAFE';
+
+  @override
+  String get pub_attributes_h_form => 'FORMULAIRE H';
+
+  @override
+  String get pub_attributes_insert => 'ENCART';
+
+  @override
+  String get pub_attributes_kingdom_news => 'ONGOONGO ‘O E PULE‘ANGÁ';
+
+  @override
+  String get pub_attributes_large_print => 'GROS CARACTÈRES';
+
+  @override
+  String get pub_attributes_m_form => 'FORMULAIRE M';
+
+  @override
+  String get pub_attributes_medical => 'ME‘A FAKAFAITO‘O';
+
+  @override
+  String get pub_attributes_meetings => 'FAKATAHA';
+
+  @override
+  String get pub_attributes_ministry => 'MALANGA';
+
+  @override
+  String get pub_attributes_music => 'FASI';
+
+  @override
+  String get pub_attributes_ost => 'BANDE ORIGINALE';
+
+  @override
+  String get pub_attributes_outline => 'PLAN';
+
+  @override
+  String get pub_attributes_pd_form => 'FORMULAIRE PD';
+
+  @override
+  String get pub_attributes_poster => 'AFFICHE';
+
+  @override
+  String get pub_attributes_public => 'PULUSINGA MA‘Á E KAKAI';
+
+  @override
+  String get pub_attributes_reprint => 'RÉIMPRESSION';
+
+  @override
+  String get pub_attributes_purchasing => 'FAKATAU MAI';
+
+  @override
+  String get pub_attributes_safety => 'MALU';
+
+  @override
+  String get pub_attributes_s_form => 'FORMULAIRE S';
+
+  @override
+  String get pub_attributes_sad => 'ASSEMBLÉE SPÉCIALE';
+
+  @override
+  String get pub_attributes_script => 'SCRIPT';
+
+  @override
+  String get pub_attributes_schools => 'AKO';
+
+  @override
+  String get pub_attributes_sign_language => 'LANGUE DES SIGNES';
+
+  @override
+  String get pub_attributes_simplified => 'PULUSINGA FAINGOFUA';
+
+  @override
+  String get pub_attributes_study => 'PULUSINGA AKO';
+
+  @override
+  String get pub_attributes_study_questions => 'FEHU‘I KI HE AKO';
+
+  @override
+  String get pub_attributes_study_simplified => 'PULUSINGA AKO (FAINGOFUA)';
+
+  @override
+  String get pub_attributes_t_form => 'FORMULAIRE T';
+
+  @override
+  String get pub_attributes_to_form => 'FORMULAIRE TO';
+
+  @override
+  String get pub_attributes_transcript => 'TRANSCRIPTION';
+
+  @override
+  String get pub_attributes_vocal_rendition => 'LE‘O';
+
+  @override
+  String get pub_attributes_web => 'WEB';
+
+  @override
+  String get pub_attributes_writing_translation => 'HIKI-TOHI / LILIU-LEA';
+
+  @override
+  String get pub_attributes_yearbook => 'YEARBOOK MO E LĪPOOTI TAʻU FAKANGĀUE';
+
+  @override
+  String get pub_type_audio_programs => 'Hiki-Le‘o';
+
+  @override
+  String get pub_type_audio_programs_sign_language =>
+      'Ngaahi Hiva mo e Ngaahi Tulama';
+
+  @override
+  String get pub_type_audio_programs_uppercase => 'HIKI-LE‘O';
+
+  @override
+  String get pub_type_audio_programs_uppercase_sign_language =>
+      'NGAAHI HIVA MO E NGAAHI TULAMA';
+
+  @override
+  String get pub_type_awake => '‘Ā Hake!';
+
+  @override
+  String get pub_type_bibles => 'Bibles';
+
+  @override
+  String get pub_type_books => '‘Ū Tohi';
+
+  @override
+  String get pub_type_broadcast_programs => 'Polokalama Broadcast';
+
+  @override
+  String get pub_type_brochures_booklets => 'Polosiua mo e Ki‘i Tohi';
+
+  @override
+  String get pub_type_calendars => 'Tohimāhina';
+
+  @override
+  String get pub_type_curriculums => 'Koosi Ako';
+
+  @override
+  String get pub_type_forms => 'Foomu';
+
+  @override
+  String get pub_type_index => 'Tataki Fakaefekumi';
+
+  @override
+  String get pub_type_information_packets => 'Ma‘u‘anga Fakamatala';
+
+  @override
+  String get pub_type_kingdom_ministry => 'Ngāue Fakafaifekau';
+
+  @override
+  String get pub_type_letters => 'Faitohi';
+
+  @override
+  String get pub_type_manuals_guidelines => 'Tohi Fakahinohino';
+
+  @override
+  String get pub_type_meeting_workbook => 'Polokalama Ngāue ki he Fakatahá';
+
+  @override
+  String get pub_type_other => 'Me‘a Kehe';
+
+  @override
+  String get pub_type_programs => 'Polokalama';
+
+  @override
+  String get pub_type_talks => '‘Autilaine Malanga';
+
+  @override
+  String get pub_type_tour_items => 'Polosiua ki he ‘A‘ahí';
+
+  @override
+  String get pub_type_tracts => 'Tuleki mo e Tohi Fakaafe';
+
+  @override
+  String get pub_type_videos => 'Vitiō';
+
+  @override
+  String get pub_type_videos_uppercase => 'VITIŌ';
+
+  @override
+  String get pub_type_watchtower => 'Taua Le‘o';
+
+  @override
+  String get pub_type_web => 'Kupu Hokohoko';
+
+  @override
+  String get search_all_results => 'Olá Kotoa';
+
+  @override
+  String get search_bar_search => 'Rechercher';
+
+  @override
+  String get search_commonly_used => 'Ngāue‘aki Lahi Tahá';
+
+  @override
+  String get search_match_exact_phrase => 'Fehoanaki mo e kupu‘i leá tonu';
+
+  @override
+  String get search_menu_title => 'Rechercher';
+
+  @override
+  String get search_prompt => 'Taipe‘i ‘a e lea pe fika ‘o e pēsí';
+
+  @override
+  String search_prompt_languages(Object count) {
+    return 'Ngaahi lea \'e ($count) ke kumi ai';
+  }
+
+  @override
+  String search_prompt_playlists(Object count) {
+    return 'Fekumi e lisi ($count)';
+  }
+
+  @override
+  String get search_results_articles => 'Kupu';
+
+  @override
+  String get search_results_none => '‘Ikai ma‘u e olá';
+
+  @override
+  String get search_results_occurence => '‘Asi tu‘o 1';
+
+  @override
+  String search_results_occurences(Object count) {
+    return '‘Asi tu‘o $count';
+  }
+
+  @override
+  String get search_results_title => 'Ola e Fekumí';
+
+  @override
+  String search_results_title_with_query(Object query) {
+    return 'Ola ki he \"$query\"';
+  }
+
+  @override
+  String search_suggestion_page_number_title(Object number, Object title) {
+    return 'Peesi $number, $title';
+  }
+
+  @override
+  String get search_suggestions => 'Fokotu‘u';
+
+  @override
+  String get search_suggestions_page_number => 'Fika ‘o e Peesi';
+
+  @override
+  String get search_results_per_chronological => 'CHRONOLOGIQUE';
+
+  @override
+  String get search_results_per_top_verses => 'LES PLUS CITÉS';
+
+  @override
+  String get search_results_per_occurences => 'OCCURENCES';
+
+  @override
+  String get search_show_less => 'VOIR MOINS';
+
+  @override
+  String get search_show_more => 'VOIR PLUS';
+
+  @override
+  String get search_suggestions_recent => 'Ki Muí Ni';
+
+  @override
+  String get search_suggestions_topics => 'Kaveinga';
+
+  @override
+  String get search_suggestions_topics_uppercase => 'KAVEINGA';
+
+  @override
+  String get searchview_clear_text_content_description => 'Effacer le texte';
+
+  @override
+  String get searchview_navigation_content_description => 'Retour';
+
+  @override
+  String get selected => 'Sélectionné';
+
+  @override
+  String get settings_about => 'Fekau‘aki';
+
+  @override
+  String get settings_about_uppercase => 'FEKAUʻAKI';
+
+  @override
+  String get settings_acknowledgements => 'Fakamālō';
+
+  @override
+  String get settings_always => 'Ma‘u Pē';
+
+  @override
+  String get settings_always_uppercase => 'MAʻU PĒ';
+
+  @override
+  String get settings_appearance => 'Hā Mai';
+
+  @override
+  String get settings_appearance_dark => 'Fakapoʻuli';
+
+  @override
+  String get settings_appearance_display => 'Fōtunga';
+
+  @override
+  String get settings_appearance_display_upper => 'FŌTUNGA';
+
+  @override
+  String get settings_transparent_system_bars => 'Barres système transparentes';
+
+  @override
+  String get settings_transparent_system_bars_subtitle =>
+      'Rendre transparentes les barres système en haut et en bas.';
+
+  @override
+  String get settings_appearance_light => 'Maama';
+
+  @override
+  String get settings_appearance_system => 'Nōmolo';
+
+  @override
+  String get settings_application_version => 'Fakaikiiki';
+
+  @override
+  String get settings_ask_every_time => 'ʻUluaki ʻEke Maʻu Pē';
+
+  @override
+  String get settings_ask_every_time_uppercase => 'ʻULUAKI ʻEKE MAʻU PĒ';
+
+  @override
+  String get settings_audio_player_controls => 'Puleʻi ʻa e tā ʻo e hiki-leʻó';
+
+  @override
+  String get settings_auto_update_pubs => 'Update ‘otomētiki ‘a e tohí';
+
+  @override
+  String get settings_auto_update_pubs_wifi_only => 'Wi-Fi pē';
+
+  @override
+  String get settings_bad_windows_music_library =>
+      '‘Oku ‘ikai ha feitu‘u ‘o e laipeli Windows Music. ‘I he File Explorer, fakaava ‘a e Properties ki he Libraries\\Music pea ‘ai ha Save Location.';
+
+  @override
+  String get settings_bad_windows_video_library =>
+      '‘Oku ‘ikai ha feitu‘u ‘o e laipeli Windows Videos. ‘I he File Explorer, fakaava ‘a e Properties ki he Libraries\\Videos pea ‘ai ha Save Location.';
+
+  @override
+  String get settings_cache => 'Cache';
+
+  @override
+  String get settings_cache_upper => 'CACHE';
+
+  @override
+  String get settings_catalog_date => '‘Aho ne fa‘u ai e tānekina ‘o e ‘ū tohí';
+
+  @override
+  String get settings_library_date => 'Date de la bibliothèque';
+
+  @override
+  String get settings_category_app_uppercase => 'APP';
+
+  @override
+  String get settings_category_download => 'Hiki Mai mo e Download';
+
+  @override
+  String get settings_category_download_uppercase => 'HIKI MAI MO E DOWNLOAD';
+
+  @override
+  String get settings_category_legal => 'Fakalao';
+
+  @override
+  String get settings_category_legal_uppercase => 'FAKALAO';
+
+  @override
+  String get settings_category_playlists_uppercase => 'LISI';
+
+  @override
+  String settings_category_privacy_subtitle(
+    Object settings_how_jwl_uses_your_data,
+  ) {
+    return 'Ko e ngaahi fakamatala mahuʻinga ʻe niʻihi kuo pau ke ʻfeʻaveʻaki ia ʻiate kimautolu mo hoʻo meʻangāué ke ʻai ʻa e app ke ngāue. Heʻikai ʻaupito ke fakatau atu ʻa e fakamatala ko ení pe ngāueʻaki ki ha tuʻuaki. Ki ha fakamatala lahi ange, kātaki lau ʻa e $settings_how_jwl_uses_your_data.';
+  }
+
+  @override
+  String get settings_default_end_action =>
+      'Me‘a ‘e hoko ‘i he ‘osi ‘a e tā ‘a e mītiá';
+
+  @override
+  String get settings_download_over_cellular => 'Download ‘aki ‘a e cellular';
+
+  @override
+  String get settings_download_over_cellular_subtitle => '‘E totongi nai eni.';
+
+  @override
+  String get settings_how_jwl_uses_your_data =>
+      'Founga ʻOku Ngāueʻaki ʻe he Everary Hoʻo Fakamatalá';
+
+  @override
+  String get settings_languages => 'Langue';
+
+  @override
+  String get settings_languages_upper => 'LANGUES';
+
+  @override
+  String get settings_language_app => 'Langue de l\'Application';
+
+  @override
+  String get settings_language_library => 'Langue de la Bibliothèque';
+
+  @override
+  String get settings_license => 'Contrat de licence';
+
+  @override
+  String get settings_license_agreement => 'Felotoi ‘i he Laisení';
+
+  @override
+  String get settings_main_color => 'Couleur principale';
+
+  @override
+  String get settings_main_books_color => 'Couleur des livres de la Bible';
+
+  @override
+  String get settings_never => '‘Oua ‘Aupito';
+
+  @override
+  String get settings_never_uppercase => 'ʻʻOUA ʻAUPITO';
+
+  @override
+  String get settings_notifications => 'Notifications et rappels';
+
+  @override
+  String get settings_notifications_upper => 'NOTIFICATIONS & RAPPELS';
+
+  @override
+  String get settings_notifications_daily_text => 'Rappel du text du jour';
+
+  @override
+  String settings_notifications_hour(Object hour) {
+    return 'Heure du rappel: $hour';
+  }
+
+  @override
+  String get settings_notifications_bible_reading =>
+      'Rappel de la lecture de la bible';
+
+  @override
+  String get settings_notifications_download_file =>
+      'Notifications de fichiers téléchargés';
+
+  @override
+  String get settings_notifications_download_file_subtitle =>
+      'Une notification est envoyée chaque fois qu’un fichier est téléchargé.';
+
+  @override
+  String get settings_offline_mode => 'Offline mode';
+
+  @override
+  String get settings_offline_mode_subtitle =>
+      'Seivi e data ‘aki hono tāmate‘i ‘a e ‘Initaneti ‘i he Everary.';
+
+  @override
+  String get settings_open_source_licenses =>
+      'Laiseni ki he Polokalama Ta\'etotongi';
+
+  @override
+  String get settings_play_video_second_display =>
+      'Hulu ‘a e vitiō ‘i he TV hono uá';
+
+  @override
+  String get settings_privacy => 'Privacy';
+
+  @override
+  String get settings_privacy_policy => 'Polisī Fakafoʻituitui';
+
+  @override
+  String get settings_privacy_uppercase => 'PRIVACY';
+
+  @override
+  String get settings_send_diagnostic_data =>
+      'ʻAve ʻa e fakamatala ki he palopalemá';
+
+  @override
+  String get settings_send_diagnostic_data_subtitle =>
+      'ʻOku mau loto ke tānaki ʻa e fakamatala ʻi he taimi ʻoku maumau ai ʻa e app pe ʻi ai ha palopalemá. ʻOku mau ngāueʻaki pē ʻa e fakamatala ko ení ke tokangaʻi ʻa e app ke ngāue lelei.';
+
+  @override
+  String get settings_send_usage_data =>
+      'ʻAve ʻa e fakamatala ki hono ngāueʻakí';
+
+  @override
+  String get settings_send_usage_data_subtitle =>
+      'ʻOku mau loto ke tānaki ʻa e fakamatala fekauʻaki mo e founga ʻokú ke ngāueʻaki ai ʻa e app. ʻOku mau ngāueʻaki pē ʻa e fakamatala ko ení ke fakaleleiʻi ʻa e app, kau ai hono tisaini, ko ʻene ngāué mo e lele leleí.';
+
+  @override
+  String get settings_start_action => 'Meʻa ke fai he kamatá';
+
+  @override
+  String get settings_stop_all_downloads => 'Ta‘ofi Kotoa e Download';
+
+  @override
+  String get settings_storage_device => 'Me‘angāue';
+
+  @override
+  String get settings_storage_external => 'Memo';
+
+  @override
+  String get settings_storage_folder_title_audio_programs =>
+      'Download ‘a e polokalama hiki-le‘ó ki he';
+
+  @override
+  String get settings_storage_folder_title_media => 'Download mītiá ki he';
+
+  @override
+  String get settings_storage_folder_title_videos => 'Download vitioó ki he';
+
+  @override
+  String settings_storage_free_space(Object free, Object total) {
+    return 'Kei \'atā pē $free \'o e $total';
+  }
+
+  @override
+  String get settings_stream_over_cellular => 'Hiki mai ‘aki ‘a e cellular';
+
+  @override
+  String get settings_subtitles => 'Subtitle';
+
+  @override
+  String get settings_subtitles_not_available => 'ʻIkai Ala Maʻu';
+
+  @override
+  String get settings_suggestions => 'Suggestions & Bugs';
+
+  @override
+  String get settings_suggestions_upper => 'SUGGESTIONS & BUGS';
+
+  @override
+  String get settings_suggestions_send => 'Envoyer une suggestion';
+
+  @override
+  String get settings_suggestions_subtitle =>
+      'Écrivez votre suggestion dans un champ qui sera automatiquement envoyé au développeur.';
+
+  @override
+  String get settings_bugs_send => 'Décrire un bug rencontré';
+
+  @override
+  String get settings_bugs_subtitle =>
+      'Décrivez votre bug dans un champ qui sera automatiquement envoyé au développeur.';
+
+  @override
+  String get settings_support => 'Tokoni';
+
+  @override
+  String get settings_terms_of_use => 'Makatu‘unga Hono Ngāue‘akí';
+
+  @override
+  String get settings_userdata => 'Sauvegarde';
+
+  @override
+  String get settings_userdata_upper => 'SAUVEGARDE';
+
+  @override
+  String get settings_userdata_import => 'Importer une sauvegarde';
+
+  @override
+  String get settings_userdata_export => 'Exporter la sauvegarde';
+
+  @override
+  String get settings_userdata_reset => 'Réinitialiser cette sauvegarde';
+
+  @override
+  String get settings_userdata_export_jwlibrary =>
+      'Exporter les données utilisateur vers JW Library';
+
+  @override
+  String get settings_video_display => 'Playback ‘a e Vitiō';
+
+  @override
+  String get settings_video_display_uppercase => 'PLAYBACK ‘A E VITIŌ';
+
+  @override
+  String message_download_publication(Object publicationTitle) {
+    return 'Souhaitez-vous télécharger « $publicationTitle » ?';
+  }
+
+  @override
+  String get message_import_data =>
+      'Importation des données de l\'app en cours…';
+
+  @override
+  String get label_sort_title_asc => 'Titre (A-Z)';
+
+  @override
+  String get label_sort_title_desc => 'Titre (Z-A)';
+
+  @override
+  String get label_sort_year_asc => 'Année (Plus ancien)';
+
+  @override
+  String get label_sort_year_desc => 'Année (Plus récent)';
+
+  @override
+  String get label_sort_symbol_asc => 'Symbole (A-Z)';
+
+  @override
+  String get label_sort_symbol_desc => 'Symbole (Z-A)';
+
+  @override
+  String get message_delete_publication => 'Publication supprimée';
+
+  @override
+  String get message_update_cancel => 'Mis à jour annulée';
+
+  @override
+  String get message_download_cancel => 'Téléchargement annulé';
+
+  @override
+  String message_item_download_title(Object title) {
+    return '« $title » n\'est pas téléchargé';
+  }
+
+  @override
+  String message_item_download(Object title) {
+    return 'Souhaitez-vous télécharger « $title » ?';
+  }
+
+  @override
+  String message_item_downloading(Object title) {
+    return 'Téléchargement de « $title »';
+  }
+
+  @override
+  String get message_confirm_userdata_reset_title =>
+      'Confirmer la réinitialisation';
+
+  @override
+  String get message_confirm_userdata_reset =>
+      'Voulez-vous vraiment réinitialiser cette sauvegarde ? Vous perdrez toutes vos données de votre étude individuelle. Cette action est irréversible.';
+
+  @override
+  String get message_exporting_userdata =>
+      'Exportation des données en cours...';
+
+  @override
+  String get message_delete_userdata_title => 'Sauvegarde supprimée';
+
+  @override
+  String get message_delete_userdata => 'La sauvegarde a bien été supprimée.';
+
+  @override
+  String message_file_not_supported_1_extension(Object extention) {
+    return 'Le fichier doit avoir une extension $extention.';
+  }
+
+  @override
+  String message_file_not_supported_2_extensions(
+    Object exention1,
+    Object extention2,
+  ) {
+    return 'Le fichier doit avoir une extension $exention1 ou $extention2.';
+  }
+
+  @override
+  String message_file_not_supported_multiple_extensions(Object extensions) {
+    return 'Le fichier doit avoir l\'une des extensions suivantes : $extensions.';
+  }
+
+  @override
+  String get message_file_error_title => 'Erreur avec le fichier';
+
+  @override
+  String message_file_error(Object extension) {
+    return 'Le fichier $extension sélectionné est corrompu ou invalide. Veuillez vérifier le fichier et réessayer.';
+  }
+
+  @override
+  String get message_publication_invalid_title => 'Mauvaise publication';
+
+  @override
+  String message_publication_invalid(Object symbol) {
+    return 'Le fichier .jwpub sélectionné ne correspond pas à la publication requise. Veuillez choisir une publication avec pour symbol « $symbol ».';
+  }
+
+  @override
+  String get message_import_playlist_successful =>
+      'Importation de la liste de lecture réussi.';
+
+  @override
+  String get message_userdata_reseting =>
+      'Réinitialisation de la sauvegarde en cours…';
+
+  @override
+  String get message_download_in_progress => 'Téléchargement en cours...';
+
+  @override
+  String label_tag_notes(Object count) {
+    return '$count notes';
+  }
+
+  @override
+  String label_tags_and_notes(Object count1, Object count2) {
+    return '$count1 catégories et $count2 notes';
+  }
+
+  @override
+  String get message_delete_playlist_title => 'Supprimer la liste de lecture';
+
+  @override
+  String message_delete_playlist(Object name) {
+    return 'Cette action supprimera définitivement la liste de lecture « $name ».';
+  }
+
+  @override
+  String message_delete_item(Object item) {
+    return '« $item » a été supprimé';
+  }
+
+  @override
+  String message_app_up_to_date(Object currentVersion) {
+    return ' Aucune mise à jour disponible (version actuelle: $currentVersion)';
+  }
+
+  @override
+  String get message_app_update_available => 'Nouvelle version disponible';
+
+  @override
+  String message_whats_new(Object version) {
+    return 'Nouveautés de la version $version';
+  }
+
+  @override
+  String get label_next_meeting => 'PROCHAINE RÉUNION';
+
+  @override
+  String label_date_next_meeting(Object date, Object hour, Object minute) {
+    return '$date à $hour:$minute';
+  }
+
+  @override
+  String get label_workship_public_talk_choosing =>
+      'Choisir le numéro de discours ici...';
+
+  @override
+  String get action_public_talk_replace => 'Remplacer le discours';
+
+  @override
+  String get action_public_talk_choose => 'Choisir un discours';
+
+  @override
+  String get action_public_talk_remove => 'Supprimer le discours';
+
+  @override
+  String get action_congregations => 'Assemblées Locales';
+
+  @override
+  String get congregations_edit_title => 'Modifier l\'assemblée locale';
+
+  @override
+  String get congregations_name => 'Nom';
+
+  @override
+  String congregations_midweek(Object day, Object time) {
+    return 'Semaine : $day à $time';
+  }
+
+  @override
+  String congregations_weekend(Object day, Object time) {
+    return 'Week-end : $day à $time';
+  }
+
+  @override
+  String get congregations_go_there => 'Y aller';
+
+  @override
+  String get congregations_all_updated =>
+      'Toutes les assemblées ont été mises à jour.';
+
+  @override
+  String get action_meeting_management => 'Planning des Réunions';
+
+  @override
+  String get action_brothers_and_sisters => 'Frères et Sœurs';
+
+  @override
+  String get action_blocking_horizontally_mode => 'Blocage Horizontal';
+
+  @override
+  String get action_qr_code => 'Générer un code QR';
+
+  @override
+  String get action_scan_qr_code => 'Scanner un Code QR';
+
+  @override
+  String get settings_page_transition => 'Transition des pages';
+
+  @override
+  String get settings_page_transition_bottom => 'Transition par le bas';
+
+  @override
+  String get settings_page_transition_right => 'Transition par la droite';
+
+  @override
+  String get label_research_all => 'TOUT';
+
+  @override
+  String get label_research_wol => 'WOL';
+
+  @override
+  String get label_research_bible => 'BIBLE';
+
+  @override
+  String get label_research_verses => 'VERSETS';
+
+  @override
+  String get label_research_images => 'IMAGES';
+
+  @override
+  String get label_research_notes => 'NOTES';
+
+  @override
+  String get label_research_inputs_fields => 'CHAMPS';
+
+  @override
+  String get label_research_wikipedia => 'WIKIPÉDIA';
+
+  @override
+  String get meps_language => 'TO';
+
+  @override
+  String get label_icon_commentary => 'Note d\'étude';
+
+  @override
+  String get label_verses_side_by_side => 'Versets côte à côte';
+
+  @override
+  String get message_verses_side_by_side =>
+      'Afficher les deux premières traductions côte à côte';
+
+  @override
+  String get settings_menu_display_upper => 'MENU';
+
+  @override
+  String get settings_show_publication_description =>
+      'Afficher la description des publications';
+
+  @override
+  String get settings_show_publication_description_subtitle =>
+      'Afficher la description qui a sur le site internet en dessous du titre.';
+
+  @override
+  String get settings_show_document_description =>
+      'Afficher la description pour les documents';
+
+  @override
+  String get settings_show_document_description_subtitle =>
+      'Afficher la description qui a sur le site internet en dessous des documents';
+
+  @override
+  String get settings_menu_auto_open_single_document =>
+      'Ouvrir directement le document';
+
+  @override
+  String get settings_menu_auto_open_single_document_subtitle =>
+      'Si un seul document est présent, l\'ouvrir sans afficher le menu.';
+
+  @override
+  String get settings_display_preferences_upper => 'AFFICHAGE';
+
+  @override
+  String get settings_show_preaching_tab => 'Afficher l\'onglet Prédication';
+
+  @override
+  String get settings_show_preaching_tab_subtitle =>
+      'Afficher ou masquer l\'onglet Prédication dans la barre de navigation.';
+
+  @override
+  String get settings_first_dialog_docked => 'Première fenêtre bloquée en bas';
+
+  @override
+  String get settings_first_dialog_docked_subtitle =>
+      'En portrait, la première fenêtre (versets, notes…) est ancrée en bas de l\'écran et se déploie vers le haut. Sinon, elle reste une fenêtre flottante. À rouvrir pour appliquer.';
+
+  @override
+  String get settings_new_design => 'Nouveau design (bêta)';
+
+  @override
+  String get settings_new_design_subtitle =>
+      'Essayer le nouvel affichage de l\'application. Il sera activé par défaut en janvier.';
+
+  @override
+  String get settings_appearance_frequently_used =>
+      'Publications souvent utilisées';
+
+  @override
+  String get settings_appearance_frequently_used_subtitle =>
+      'Afficher les publications les plus utilisées sur la page d\'accueil en dessous de la section « Favoris »';
+
+  @override
+  String get action_all_selection => 'Tout sélectionner';
+
+  @override
+  String get action_translate => 'Traduire';
+
+  @override
+  String get action_open_in_everary => 'Ouvrir dans Everary';
+
+  @override
+  String get action_open_document => 'Ouvrir le document';
+
+  @override
+  String get search_scope_article => 'Dans un même article';
+
+  @override
+  String get search_scope_paragraph => 'Dans un même paragraphe';
+
+  @override
+  String get search_scope_sentence => 'Dans une même phrase';
+
+  @override
+  String get forebears_subtitle => 'Origine des noms';
+
+  @override
+  String get forebears_search_hint => 'Rechercher un nom ou prénom...';
+
+  @override
+  String forebears_count_description(Object count) {
+    return 'Environ $count personnes portent ce nom';
+  }
+
+  @override
+  String get forebears_prevalent_label => 'Le plus répandu :';
+
+  @override
+  String get forebears_density_label => 'Densité la plus élevée :';
+
+  @override
+  String get forebears_map_title => 'Carte de répartition';
+
+  @override
+  String get forebears_table_title => 'Répartition par pays';
+
+  @override
+  String get forebears_external_link =>
+      'Voir plus d\'informations sur Forebears';
+
+  @override
+  String get forebears_incidence_label => 'Incidence :';
+
+  @override
+  String get forebears_frequency_label => 'Fréquence :';
+
+  @override
+  String get forebears_rank_label => 'Rang :';
+
+  @override
+  String get forebears_gender_stats_title => 'Répartition par genre';
+
+  @override
+  String get forebears_table_header_place => 'Lieu';
+
+  @override
+  String get forebears_table_header_incidence => 'Incidence';
+
+  @override
+  String get forebears_table_header_rank => 'Rang';
+
+  @override
+  String get forebears_empty_state_text =>
+      'Rechercher un nom ou prénom sur Forebears pour connaître sa répartition mondiale.';
+
+  @override
+  String get forebears_type_surname => 'Nom de famille';
+
+  @override
+  String get forebears_type_firstname => 'Prénom';
+
+  @override
+  String forebears_frequency_format(Object ratio, Object total) {
+    return '$ratio sur $total';
+  }
+
+  @override
+  String get forebears_unknown => 'Inconnu';
+
+  @override
+  String get action_quit => 'Quitter';
+
+  @override
+  String get message_quit_app =>
+      'Voulez-vous vraiment quitter l\'application Everary ?';
+
+  @override
+  String get sort_relevance => 'Pertinence';
+
+  @override
+  String get sort_newest => 'Les + récents';
+
+  @override
+  String get sort_oldest => 'Les - récents';
+
+  @override
+  String get settings_cloud_userdata_import => 'Récupérer les données du Cloud';
+
+  @override
+  String get settings_cloud_userdata_export => 'Sauvegarder vers le Cloud';
+
+  @override
+  String get settings_cloud_userdata => 'Cloud';
+
+  @override
+  String get settings_cloud_userdata_upper => 'CLOUD';
+
+  @override
+  String get message_file_format_title => 'Format de fichier invalide';
+
+  @override
+  String message_file_format_error(Object wrongExtension) {
+    return 'Le fichier sélectionné ($wrongExtension) n’est pas au bon format.';
+  }
+
+  @override
+  String message_file_format_expected(Object expectedFormatsText) {
+    return 'Formats attendus : $expectedFormatsText';
+  }
+
+  @override
+  String message_export_playlist_failed_content(Object playlistName) {
+    return 'Impossible d’exporter la playlist « $playlistName ».';
+  }
+
+  @override
+  String action_download_videos_label(Object label) {
+    return 'Télécharger les vidéos en $label';
+  }
+
+  @override
+  String get message_tag_already_exist_title => 'Catégorie déjà existante';
+
+  @override
+  String message_tag_already_exist_content(Object tagName) {
+    return '\"La catégorie « $tagName » existe déjà.';
+  }
+
+  @override
+  String message_file_format_error_multiple(Object invalidFilesList) {
+    return 'Les fichiers suivants n\'ont pas une extension autorisée :\\n- $invalidFilesList';
+  }
+
+  @override
+  String get label_research_dictionary => 'DICTIONNAIRE';
+
+  @override
+  String get terms_title => 'Conditions générales d\'utilisation';
+
+  @override
+  String get terms_last_update => 'Dernière mise à jour : 13 octobre 2026';
+
+  @override
+  String get terms_intro =>
+      'Bienvenue sur l\'application Everary. En téléchargeant, en installant ou en utilisant cette application, vous acceptez sans réserve les présentes Conditions générales d\'utilisation (CGU). Si vous n\'acceptez pas ces conditions, veuillez ne pas utiliser l\'application.';
+
+  @override
+  String get terms_scroll_to_accept =>
+      'Faites défiler jusqu\'à la fin du document pour pouvoir accepter.';
+
+  @override
+  String get terms_must_accept =>
+      'Vous devez accepter ces conditions pour pouvoir utiliser l\'application.';
+
+  @override
+  String get terms_article_1_title =>
+      'Article 1 – Objet et description du service';
+
+  @override
+  String get terms_article_1_p1 =>
+      'Everary est une application tierce et indépendante, destinée à aider ses utilisateurs à gérer, consulter et organiser leurs données et contenus personnels liés à leur vie chrétienne.';
+
+  @override
+  String get terms_article_1_notice_title =>
+      'Avis important de non-affiliation';
+
+  @override
+  String get terms_article_1_notice_text =>
+      'Everary est une application strictement indépendante. Elle n\'est en aucun cas affiliée, associée, autorisée, soutenue, commanditée ou liée officiellement à la Watch Tower Bible and Tract Society of Pennsylvania, au site JW.ORG, ni à toute autre entité ou marque officielle liée à l\'application Everary.';
+
+  @override
+  String get terms_article_2_title =>
+      'Article 2 – Accessibilité et maintien du service';
+
+  @override
+  String get terms_article_2_p1 =>
+      'L\'éditeur s\'efforce de maintenir l\'application disponible et fonctionnelle. Toutefois,';
+
+  @override
+  String get terms_article_2_p1_highlight =>
+      'l\'éditeur ne garantit en aucun cas le maintien à vie, la continuité ou la disponibilité ininterrompue de l\'application.';
+
+  @override
+  String get terms_article_2_p2_intro =>
+      'L\'éditeur se réserve le droit, à tout moment, sans préavis et sans indemnité :';
+
+  @override
+  String get terms_article_2_p2_item1 =>
+      'de modifier, suspendre, interrompre ou arrêter définitivement l\'accès à tout ou partie de l\'application ;';
+
+  @override
+  String get terms_article_2_p2_item2 =>
+      'de procéder à des mises à jour, des corrections de bugs ou des interventions de maintenance.';
+
+  @override
+  String get terms_article_3_title =>
+      'Article 3 – Interdiction de redistribution et de partage (fichier d\'installation)';
+
+  @override
+  String get terms_article_3_p1_label => 'Licence d\'utilisation personnelle :';
+
+  @override
+  String get terms_article_3_p1_text =>
+      'l\'application est mise à disposition pour un usage strictement personnel, privé et non commercial.';
+
+  @override
+  String get terms_article_3_p2_label => 'Interdiction de partage :';
+
+  @override
+  String get terms_article_3_p2_text =>
+      'il est formellement interdit de redistribuer, partager, réhéberger, vendre, louer, sous-licencier ou diffuser le fichier d\'installation (APK ou tout autre format) de l\'application Everary à un tiers, sous quelque forme que ce soit, sans l\'autorisation écrite préalable et expresse de l\'éditeur.';
+
+  @override
+  String get terms_article_3_p3 =>
+      'Tout partage ou diffusion non autorisé du fichier d\'installation constitue une violation des présentes CGU et peut entraîner la révocation immédiate du droit d\'utiliser l\'application.';
+
+  @override
+  String get terms_article_4_title =>
+      'Article 4 – Gestion et sauvegarde des données de l\'utilisateur';
+
+  @override
+  String get terms_article_4_p1_label => 'Responsabilité de l\'utilisateur :';
+
+  @override
+  String get terms_article_4_p1_text =>
+      'l\'utilisateur est seul responsable des données, fichiers et contenus qu\'il saisit, importe, sauvegarde, modifie ou manipule dans l\'application (notamment le fichier .jwlibrary).';
+
+  @override
+  String get terms_article_4_p2_intro =>
+      'Exclusion de responsabilité : l\'éditeur ne saurait en aucun cas être tenu responsable en cas de :';
+
+  @override
+  String get terms_article_4_p2_item1 =>
+      'perte, corruption, altération, effacement ou détérioration, partielle ou totale, de la base de données ou des fichiers personnels ;';
+
+  @override
+  String get terms_article_4_p2_item2 =>
+      'dysfonctionnement ou erreur lors de l\'importation ou de l\'exportation de fichiers de sauvegarde ;';
+
+  @override
+  String get terms_article_4_p2_item3 =>
+      'incompatibilité ou corruption de la base de données survenant à la suite d\'une mise à jour du système d\'exploitation, du matériel de l\'utilisateur ou de l\'application.';
+
+  @override
+  String get terms_article_4_p3 =>
+      'Il est fortement recommandé à l\'utilisateur d\'effectuer des sauvegardes régulières et indépendantes de ses données sur un support externe sécurisé.';
+
+  @override
+  String get terms_article_5_title =>
+      'Article 5 – Données personnelles et confidentialité';
+
+  @override
+  String get terms_article_5_p1 =>
+      'L\'éditeur ne collecte aucune donnée d\'utilisation : l\'application n\'intègre ni outil de mesure d\'audience, ni publicité, ni suivi. Vos données personnelles (fichier .jwlibrary, notes, etc.) restent sur votre appareil et ne sont pas transmises à l\'éditeur.';
+
+  @override
+  String get terms_article_5_p2_intro =>
+      'Seules les informations suivantes sont traitées, et uniquement si vous utilisez la fonctionnalité de feedback :';
+
+  @override
+  String get terms_article_5_p2_item1 =>
+      'votre prénom, votre nom et votre date de naissance ;';
+
+  @override
+  String get terms_article_5_p2_item2 =>
+      'le contenu des feedbacks que vous rédigez.';
+
+  @override
+  String get terms_article_5_p3 =>
+      'Ces informations servent uniquement à retrouver votre « compte » afin que vous puissiez envoyer des feedbacks et les consulter. Elles ne sont ni vendues, ni louées, ni utilisées à des fins publicitaires ou commerciales.';
+
+  @override
+  String get terms_article_5_p4 =>
+      'Ce traitement repose sur votre consentement, que vous donnez en saisissant volontairement ces informations. La fonctionnalité de feedback est facultative : l\'application reste utilisable sans elle. Les données sont conservées le temps nécessaire au fonctionnement de ce service, puis supprimées sur simple demande.';
+
+  @override
+  String get terms_article_5_p5 =>
+      'Conformément au RGPD et à la loi Informatique et Libertés, vous disposez d\'un droit d\'accès, de rectification, d\'effacement, d\'opposition, de limitation et de portabilité de vos données. Pour l\'exercer, contactez l\'éditeur à l\'adresse suivante : nodemse.bourmault@gmail.com. Vous pouvez également introduire une réclamation auprès de la CNIL (www.cnil.fr).';
+
+  @override
+  String get terms_article_6_title => 'Article 6 – Contenus de tiers';
+
+  @override
+  String get terms_article_6_p1 =>
+      'L\'application peut afficher ou donner accès à des contenus appartenant à des tiers (textes, publications, médias, etc.). Ces contenus restent la propriété exclusive de leurs détenteurs et demeurent soumis à leurs propres conditions d\'utilisation. L\'éditeur n\'est pas responsable de leur disponibilité, de leur exactitude ni de leur contenu.';
+
+  @override
+  String get terms_article_7_title => 'Article 7 – Propriété intellectuelle';
+
+  @override
+  String get terms_article_7_p1 =>
+      'L\'architecture, la structure, le design, l\'interface graphique et le code source de l\'application Everary sont la propriété exclusive de son éditeur, à l\'exception des éléments sous licence libre et des composants tiers.';
+
+  @override
+  String get terms_article_7_p2 =>
+      'Toutes les marques, logos, noms de domaine et autres éléments de propriété intellectuelle appartenant à des tiers (y compris Everary et JW.ORG) restent la propriété exclusive de leurs détenteurs respectifs.';
+
+  @override
+  String get terms_article_8_title =>
+      'Article 8 – Limitation de responsabilité';
+
+  @override
+  String get terms_article_8_p1 =>
+      'L\'application est fournie « en l\'état » (« as is ») et « selon disponibilité », sans garantie d\'aucune sorte, expresse ou implicite.';
+
+  @override
+  String get terms_article_8_p2 =>
+      'Dans les limites autorisées par la loi, l\'éditeur ne pourra en aucun cas être tenu responsable de tout dommage direct, indirect, accessoire, spécial ou consécutif (y compris, sans s\'y limiter, la perte de données, la perte de temps, l\'interruption d\'activité ou les dysfonctionnements de l\'appareil) découlant de l\'utilisation ou de l\'impossibilité d\'utiliser l\'application.';
+
+  @override
+  String get terms_article_9_title => 'Article 9 – Modification des CGU';
+
+  @override
+  String get terms_article_9_p1 =>
+      'L\'éditeur se réserve le droit de modifier les présentes CGU à tout moment. Les modifications prennent effet dès leur publication dans l\'application ou sur le support officiel du service. Il pourra vous être demandé d\'accepter à nouveau les CGU après une modification importante. L\'utilisation continue de l\'application après la publication des modifications vaut acceptation pleine et entière des nouvelles conditions.';
+
+  @override
+  String get terms_article_10_title =>
+      'Article 10 – Droit applicable et juridiction compétente';
+
+  @override
+  String get terms_article_10_p1 =>
+      'Les présentes CGU sont régies par le droit français. Tout litige relatif à leur interprétation, leur validité ou leur exécution relève des tribunaux français compétents, sous réserve des règles impératives de compétence applicables aux consommateurs.';
+
+  @override
+  String get feedback_title => 'Retours Utilisateurs';
+
+  @override
+  String get feedback_empty_matching =>
+      'Aucun retour ne correspond à vos critères.';
+
+  @override
+  String get feedback_empty => 'Aucun retour pour le moment';
+
+  @override
+  String get feedback_comment_hint => 'Ajouter un commentaire...';
+
+  @override
+  String get feedback_edit => 'Modifier mon retour';
+
+  @override
+  String get feedback_new => 'Nouveau retour';
+
+  @override
+  String get feedback_add_image => 'Ajouter une image';
+
+  @override
+  String get feedback_sort => 'Trier';
+
+  @override
+  String get feedback_sort_popular => 'Les plus populaires';
+
+  @override
+  String get feedback_sort_recent => 'Les plus récents';
+
+  @override
+  String get feedback_sort_updated => 'Dernière activité';
+
+  @override
+  String get feedback_sort_comments => 'Les plus commentés';
+
+  @override
+  String get feedback_admin_banner =>
+      'Mode administrateur — tu peux tout modifier, supprimer et changer les statuts.';
+
+  @override
+  String feedback_admin_banner_named(Object name) {
+    return 'Mode administrateur · $name — tu peux tout modifier, supprimer et changer les statuts.';
+  }
+
+  @override
+  String get feedback_stat_feedbacks => 'Retours';
+
+  @override
+  String get feedback_stat_in_progress => 'En cours';
+
+  @override
+  String get feedback_stat_resolved => 'Résolus';
+
+  @override
+  String get feedback_stat_mine => 'Les miens';
+
+  @override
+  String get feedback_filter_all => 'Tout';
+
+  @override
+  String get feedback_filter_mine => 'Mes retours';
+
+  @override
+  String get feedback_filter_all_statuses => 'Tous statuts';
+
+  @override
+  String get feedback_answered_uppercase => 'RÉPONDU';
+
+  @override
+  String get feedback_admin_actions => 'Actions administrateur';
+
+  @override
+  String get feedback_change_status => 'Changer le statut';
+
+  @override
+  String get feedback_change_priority => 'Changer la priorité';
+
+  @override
+  String get feedback_official_response => 'Réponse officielle';
+
+  @override
+  String get feedback_pin => 'Épingler';
+
+  @override
+  String get feedback_unpin => 'Désépingler';
+
+  @override
+  String get feedback_lock_comments => 'Verrouiller les commentaires';
+
+  @override
+  String get feedback_unlock_comments => 'Déverrouiller';
+
+  @override
+  String get feedback_detail_title => 'Détail';
+
+  @override
+  String get feedback_not_found => 'Ce retour n\'existe plus.';
+
+  @override
+  String get feedback_pinned_uppercase => 'ÉPINGLÉ';
+
+  @override
+  String feedback_edited_suffix(Object date) {
+    return ' · modifié $date';
+  }
+
+  @override
+  String get feedback_no_description => 'Aucune description.';
+
+  @override
+  String get feedback_copied => 'Copié';
+
+  @override
+  String get feedback_admin_panel => 'Panneau administrateur';
+
+  @override
+  String get feedback_status => 'Statut';
+
+  @override
+  String get feedback_priority => 'Priorité';
+
+  @override
+  String get feedback_pin_to_top => 'Épingler en haut de la liste';
+
+  @override
+  String get feedback_team_response => 'Réponse de l\'équipe';
+
+  @override
+  String get feedback_technical_info => 'Informations techniques';
+
+  @override
+  String get feedback_system => 'Système';
+
+  @override
+  String get feedback_device => 'Appareil';
+
+  @override
+  String get feedback_created_on => 'Créé le';
+
+  @override
+  String get feedback_updated_on => 'Mis à jour le';
+
+  @override
+  String get feedback_history => 'Historique';
+
+  @override
+  String feedback_created_by(Object name) {
+    return 'Créé par $name';
+  }
+
+  @override
+  String feedback_status_changed(Object status) {
+    return 'Statut → $status';
+  }
+
+  @override
+  String feedback_status_changed_by(Object name, Object status) {
+    return 'Statut → $status par $name';
+  }
+
+  @override
+  String feedback_comments_count(Object count) {
+    return 'Commentaires ($count)';
+  }
+
+  @override
+  String get feedback_sort_comments_tooltip => 'Trier les commentaires';
+
+  @override
+  String get feedback_comments_oldest => 'Plus anciens';
+
+  @override
+  String get feedback_comments_newest => 'Plus récents';
+
+  @override
+  String get feedback_comments_top => 'Plus aimés';
+
+  @override
+  String get feedback_no_comments =>
+      'Aucun commentaire. Sois le premier à réagir !';
+
+  @override
+  String get feedback_official_uppercase => 'OFFICIEL';
+
+  @override
+  String get feedback_edited => '(modifié)';
+
+  @override
+  String get feedback_reply => 'Répondre';
+
+  @override
+  String get feedback_edit_comment => 'Modifier le commentaire';
+
+  @override
+  String get feedback_comment => 'Commentaire';
+
+  @override
+  String get feedback_delete_confirm_title => 'Supprimer ?';
+
+  @override
+  String get feedback_delete_reply_confirm => 'Supprimer ce commentaire ?';
+
+  @override
+  String get feedback_delete_comment_confirm =>
+      'Supprimer ce commentaire ? Ses réponses seront aussi supprimées.';
+
+  @override
+  String get feedback_comments_locked => 'Les commentaires sont verrouillés.';
+
+  @override
+  String feedback_reply_to(Object name) {
+    return 'Réponse à $name';
+  }
+
+  @override
+  String get feedback_post_as_official =>
+      'Poster en tant que réponse officielle';
+
+  @override
+  String get transfer_title => 'Transfert Rapide';
+
+  @override
+  String get transfer_ready => 'Prêt pour le transfert';
+
+  @override
+  String get transfer_unknown_device => 'Appareil inconnu';
+
+  @override
+  String get transfer_receive => 'Recevoir';
+
+  @override
+  String get transfer_waiting_for_send => 'Attendre un envoi';
+
+  @override
+  String get transfer_send => 'Envoyer';
+
+  @override
+  String get transfer_search_for_device => 'Chercher un appareil';
+
+  @override
+  String get transfer_searching_devices =>
+      'Recherche d\'appareils à proximité...';
+
+  @override
+  String get transfer_waiting_for_connection =>
+      'En attente d\'une connexion...';
+
+  @override
+  String get transfer_tap_receive_or_send => 'Appuyez sur Recevoir ou Envoyer';
+
+  @override
+  String transfer_devices_detected(Object count) {
+    return 'Appareils détectés ($count)';
+  }
+
+  @override
+  String get transfer_device => 'Appareil';
+
+  @override
+  String get transfer_waiting_for_send_status => 'En attente d\'un envoi...';
+
+  @override
+  String get transfer_searching_devices_status => 'Recherche d\'appareils...';
+
+  @override
+  String get transfer_receiving => 'Réception en cours...';
+
+  @override
+  String get transfer_file_sent => 'Fichier envoyé avec succès !';
+
+  @override
+  String get transfer_preparing_file => 'Préparation du fichier...';
+
+  @override
+  String get transfer_imported_successfully =>
+      'Sauvegarde importée avec succès !';
+
+  @override
+  String get transfer_finished => 'Transfert terminé';
+
+  @override
+  String get transfer_backup_installed =>
+      'La sauvegarde a été installée avec succès sur cet appareil.';
+
+  @override
+  String get transfer_receiving_status => 'Réception en cours';
+
+  @override
+  String get transfer_stopped => 'Transfert arrêté';
+
+  @override
+  String get predication_choose_existing_contact =>
+      'Choisir un contact existant';
+
+  @override
+  String get predication_new_contact => 'Nouveau contact';
+
+  @override
+  String get predication_bible_studies => 'Cours bibliques';
+
+  @override
+  String get predication_no_bible_studies => 'Aucun cours biblique';
+
+  @override
+  String get predication_no_sessions_recorded => 'Aucune séance enregistrée';
+
+  @override
+  String get predication_last_study => 'Dernier cours :';
+
+  @override
+  String get predication_next_study => 'Prochain cours :';
+
+  @override
+  String get predication_edit_session => 'Modifier la séance';
+
+  @override
+  String get predication_add_session_manually =>
+      'Ajouter une séance manuellement';
+
+  @override
+  String get predication_date_and_time => 'Date et heure';
+
+  @override
+  String get predication_no_session => 'Aucune séance';
+
+  @override
+  String get predication_new_visits => 'Nouvelles visites';
+
+  @override
+  String get predication_no_visits => 'Aucune visite';
+
+  @override
+  String get predication_no_visits_recorded => 'Aucune visite enregistrée';
+
+  @override
+  String get predication_edit_visit => 'Modifier la visite';
+
+  @override
+  String get predication_add_visit_manually =>
+      'Ajouter une visite manuellement';
+
+  @override
+  String get predication_choose_contact => 'Choisir un contact';
+
+  @override
+  String get predication_no_contact_found => 'Aucun contact trouvé.';
+
+  @override
+  String get predication_search_name => 'Rechercher un nom';
+
+  @override
+  String get predication_future_statuses => 'STATUTS FUTURS';
+
+  @override
+  String get predication_auxiliary_pioneer => 'Pionnier Auxiliaire';
+
+  @override
+  String get predication_permanent_pioneer => 'Pionnier Permanent';
+
+  @override
+  String get predication_special_pioneer => 'Pionnier Spécial';
+
+  @override
+  String get predication_start_month => 'Mois de début';
+
+  @override
+  String get predication_keep_status => 'Conserver le statut les mois suivants';
+
+  @override
+  String get predication_calculate_prorata => 'Calculer au prorata';
+
+  @override
+  String get predication_no_service_scheduled =>
+      'Aucun service programmé pour le moment.';
+
+  @override
+  String get predication_no_visits_in_progress => 'Aucune visite en cours';
+
+  @override
+  String get predication_service_year => 'ANNÉE DE SERVICE';
+
+  @override
+  String get predication_cancel_service => 'Annuler ce service';
+
+  @override
+  String get predication_add_or_edit_territories =>
+      'Ajouter ou modifier mes territoires';
+
+  @override
+  String get predication_territories => 'Territoires';
+
+  @override
+  String get predication_no_territory_created => 'Aucun territoire créé';
+
+  @override
+  String get predication_letters_and_qr => 'Courriers & QR';
+
+  @override
+  String get predication_no_letters_created => 'Aucun courrier créé';
+
+  @override
+  String get predication_delete_letter_qr_title =>
+      'Supprimer ce courrier ou ce QR code ?';
+
+  @override
+  String predication_delete_letter_qr_content(
+    Object firstName,
+    Object lastName,
+  ) {
+    return 'Le courrier ou le QR code avec $firstName $lastName et toutes ses séances seront supprimés. Cette action est irréversible.';
+  }
+
+  @override
+  String get predication_choose_publication => 'Choisir une publication';
+
+  @override
+  String get predication_document_chapter => 'Document / chapitre';
+
+  @override
+  String get predication_activity_title => 'Activités de prédication';
+
+  @override
+  String get predication_no_activity_today => 'Aucune activité ce jour';
+
+  @override
+  String get predication_no_period_today =>
+      'Aucune période enregistrée pour cette journée.';
+
+  @override
+  String get predication_select_student_hint => 'Sélectionner l\'étudiant...';
+
+  @override
+  String get predication_no_student_selected => 'Aucun étudiant sélectionné';
+
+  @override
+  String get predication_companions_uppercase => 'COMPAGNONS DE PRÉDICATION';
+
+  @override
+  String get predication_add_companion => 'Ajouter un compagnon...';
+
+  @override
+  String get predication_no_companion_selected => 'Aucun compagnon sélectionné';
+
+  @override
+  String get predication_notes_remarks => 'Notes / Remarques';
+
+  @override
+  String get transfer_local_between_devices =>
+      'Transférer localement entre appareils';
+
+  @override
+  String get playlist_no_downloaded_items =>
+      'Aucun élément téléchargé dans cette liste de lecture.';
+
+  @override
+  String get predication_select_student => 'Sélectionner un étudiant';
+
+  @override
+  String get predication_no_student_found => 'Aucun étudiant trouvé';
+
+  @override
+  String get predication_select_people => 'Sélectionner des personnes';
+
+  @override
+  String get predication_add_from_contacts => 'Ajouter depuis mes contacts';
+
+  @override
+  String get predication_no_person_found => 'Aucune personne trouvée';
+
+  @override
+  String predication_bible_study_with(Object name) {
+    return 'Cours biblique avec : $name';
+  }
+
+  @override
+  String get predication_bible_study_with_prefix => 'Cours biblique avec';
+
+  @override
+  String get predication_preaching_with => 'Prédication avec';
+
+  @override
+  String get predication_activity_comments =>
+      'Commentaires ou notes de prédication';
+
+  @override
+  String get predication_edit_activity => 'Modifier l\'activité';
+
+  @override
+  String get predication_new_activity => 'Nouvelle activité';
+
+  @override
+  String get predication_activity_date => 'Date de l\'activité';
+
+  @override
+  String get predication_ministry_time => 'TEMPS DANS LE MINISTÈRE';
+
+  @override
+  String get predication_bible_studies_given => 'Cours bibliques donnés';
+
+  @override
+  String get predication_duration_minutes => 'Durée (minutes)';
+
+  @override
+  String get predication_notes_optional => 'Notes (optionnel)';
+
+  @override
+  String get predication_visit_notes_hint =>
+      'Notes (sujet abordé, ressenti...)';
+
+  @override
+  String get predication_delete_session_title => 'Supprimer cette séance ?';
+
+  @override
+  String get predication_delete_session_content =>
+      'Cette action supprimera cette séance pour cet étudiant. Cette action est irréversible.';
+
+  @override
+  String get predication_delete_bible_study_title =>
+      'Supprimer ce cours biblique ?';
+
+  @override
+  String predication_delete_bible_study_with_name_content(Object name) {
+    return 'Le cours avec $name et toutes ses séances seront définitivement supprimés.';
+  }
+
+  @override
+  String predication_delete_bible_study_content(
+    Object firstName,
+    Object lastName,
+  ) {
+    return 'Le cours biblique avec $firstName $lastName et toutes ses séances seront supprimés. Cette action est irréversible.';
+  }
+
+  @override
+  String get predication_delete_visit_title => 'Supprimer cette visite ?';
+
+  @override
+  String get predication_delete_visit_file_title =>
+      'Supprimer ce dossier de visite ?';
+
+  @override
+  String predication_delete_visit_file_with_name_content(Object name) {
+    return 'Le dossier de $name et tout son historique seront définitivement supprimés.';
+  }
+
+  @override
+  String predication_delete_visit_content(Object firstName, Object lastName) {
+    return 'Le dossier de $firstName $lastName et tout son historique seront supprimés.';
+  }
+
+  @override
+  String predication_last_visit(Object count, Object date) {
+    return 'Dernière visite : $date ($count)';
+  }
+
+  @override
+  String predication_sessions_total_one(Object duration) {
+    return 'Total : $duration en 1 séance';
+  }
+
+  @override
+  String predication_sessions_total_other(Object count, Object duration) {
+    return 'Total : $duration en $count séances';
+  }
+
+  @override
+  String predication_marker_paragraph(Object number) {
+    return 'Paragraphe $number';
+  }
+
+  @override
+  String predication_marker_verse(Object number) {
+    return 'Verset $number';
+  }
+
+  @override
+  String predication_marker_paragraphs_range(Object end, Object start) {
+    return 'Paragraphes $start à $end';
+  }
+
+  @override
+  String predication_marker_verses_range(Object end, Object start) {
+    return 'Versets $start à $end';
+  }
+
+  @override
+  String predication_marker_todo(Object marker) {
+    return 'À faire : $marker';
+  }
+
+  @override
+  String get predication_publication => 'Publication';
+
+  @override
+  String get predication_publication_not_downloaded =>
+      'Cette publication n\'est pas téléchargée, ou ne contient aucun document.';
+
+  @override
+  String predication_start_date_label(Object date) {
+    return 'Début : $date';
+  }
+
+  @override
+  String predication_goal_remaining(Object remaining, Object target) {
+    return 'Objectif : $target — reste $remaining';
+  }
+
+  @override
+  String predication_monthly_goal_remaining(Object remaining, Object target) {
+    return 'Objectif du mois : $target — reste $remaining';
+  }
+
+  @override
+  String predication_annual_goal_remaining(Object remaining, Object target) {
+    return 'Objectif annuel : $target — reste $remaining';
+  }
+
+  @override
+  String get predication_people_to_revisit_count_one => '1 personne à revoir';
+
+  @override
+  String predication_people_to_revisit_count_other(Object count) {
+    return '$count personnes à revoir';
+  }
+
+  @override
+  String get predication_active_bible_studies_count_one =>
+      '1 cours biblique actif';
+
+  @override
+  String predication_active_bible_studies_count_other(Object count) {
+    return '$count cours bibliques actifs';
+  }
+
+  @override
+  String get predication_status => 'Statut';
+
+  @override
+  String get predication_this_month => 'Ce mois-ci';
+
+  @override
+  String get predication_no_hours_goal =>
+      'Aucun objectif d\'heures pour ce statut.';
+
+  @override
+  String get predication_goal => 'Objectif';
+
+  @override
+  String get predication_achieved => 'Réalisé';
+
+  @override
+  String get predication_exceeded => 'Dépassement';
+
+  @override
+  String get predication_remaining_for_me => 'Il me reste';
+
+  @override
+  String get predication_days_left => 'Jours restants';
+
+  @override
+  String get predication_per_day => 'À faire par jour';
+
+  @override
+  String get predication_per_month => 'À faire par mois';
+
+  @override
+  String get predication_no_name => 'Sans nom';
+
+  @override
+  String get predication_outing_count_one => '1 sortie';
+
+  @override
+  String predication_outing_count_other(Object count) {
+    return '$count sorties';
+  }
+
+  @override
+  String predication_last_outing_suffix(Object date) {
+    return ' · dernière : $date';
+  }
+
+  @override
+  String get predication_delete_activity_title => 'Supprimer cette activité ?';
+
+  @override
+  String get predication_delete_activity_content =>
+      'Cette action supprimera cette activité. Cette action est irréversible.';
+
+  @override
+  String predication_month_total(Object month, Object total) {
+    return '$month - Total : $total';
+  }
+
+  @override
+  String get predication_week_short => 'Sem.';
+
+  @override
+  String predication_total_value(Object value) {
+    return 'Total : $value';
+  }
+
+  @override
+  String predication_entry_summary(Object credit, Object preaching) {
+    return 'Prédication : $preaching | Crédit : $credit';
+  }
+
+  @override
+  String predication_period_title(Object hours, Object number) {
+    return 'Période $number : $hours';
+  }
+
+  @override
+  String predication_credit_line(Object credit) {
+    return 'Crédit : $credit';
+  }
+
+  @override
+  String predication_credit_line_with_notes(Object credit, Object notes) {
+    return 'Crédit : $credit | Notes : $notes';
+  }
+
+  @override
+  String get predication_start_time => 'Heure de début';
+
+  @override
+  String get predication_start_time_optional_uppercase =>
+      'HEURE DE DÉBUT (OPTIONNEL)';
+
+  @override
+  String get predication_all_day => 'Toute la journée';
+
+  @override
+  String get predication_remove_time => 'Retirer l\'heure';
+
+  @override
+  String get predication_preaching_time_uppercase => 'TEMPS DE PRÉDICATION';
+
+  @override
+  String get predication_hours => 'Heures';
+
+  @override
+  String get predication_minutes_short => 'Min';
+
+  @override
+  String get predication_credit_uppercase => 'CRÉDIT D\'HEURES';
+
+  @override
+  String get predication_credit_hours => 'Crédit (h)';
+
+  @override
+  String get predication_credit_minutes => 'Crédit (min)';
+
+  @override
+  String get predication_unknown => 'Inconnu';
+
+  @override
+  String predication_create_named(Object name) {
+    return 'Créer « $name »';
+  }
+
+  @override
+  String get people_search_contact => 'Rechercher un contact';
+
+  @override
+  String get people_import_contacts => 'Importer des contacts';
+
+  @override
+  String get people_import_from_contacts => 'Importer depuis mes contacts';
+
+  @override
+  String get people_edit_contact => 'Modifier le contact';
+
+  @override
+  String get people_no_contact_matches =>
+      'Aucun contact ne correspond à cette recherche.';
+
+  @override
+  String get people_new_manual_contact => 'Nouveau contact manuel';
+
+  @override
+  String get people_search_name_hint => 'Rechercher un nom...';
+
+  @override
+  String get people_last_name => 'Nom';
+
+  @override
+  String get people_phone => 'Téléphone';
+
+  @override
+  String get people_email_optional => 'Email (optionnel)';
+
+  @override
+  String get people_address_optional => 'Adresse (optionnel)';
+
+  @override
+  String get people_linked_contact => 'Contact lié ✓';
+
+  @override
+  String get debug_page_title => 'Page Debug';
+
+  @override
+  String get debug_databases => 'BASES DE DONNÉES';
+
+  @override
+  String get debug_detach_databases => 'Détacher toutes les bases de données';
+
+  @override
+  String get debug_delete_catalog_mediator => 'Supprimer Catalog & Mediator';
+
+  @override
+  String get debug_logs_diagnostics => 'LOGS & DIAGNOSTIC';
+
+  @override
+  String get debug_send_log_file => 'Envoyer le fichier de logs';
+
+  @override
+  String get debug_share_log_description =>
+      'Partager ou envoyer les logs de l\'application';
+
+  @override
+  String get debug_copy_logs => 'Copier les logs';
+
+  @override
+  String get debug_copy_log_description =>
+      'Copier le texte des logs dans le presse-papier';
+
+  @override
+  String get debug_backup_drive => 'SAUVEGARDE & DRIVE';
+
+  @override
+  String get debug_export_backup_description =>
+      'Générer et exporter le fichier de sauvegarde utilisateur';
+
+  @override
+  String get debug_sync_drive => 'Synchroniser / Mettre sur le Drive';
+
+  @override
+  String get debug_send_backup_cloud =>
+      'Envoyer directement la sauvegarde sur le Cloud';
+
+  @override
+  String get debug_databases_detached =>
+      'Toutes les bases de données ont été détachées et fermées.';
+
+  @override
+  String get debug_databases_deleted =>
+      'Bases Catalog et Mediator supprimées avec succès !';
+
+  @override
+  String get debug_logs_copied => 'Logs copiés dans le presse-papier.';
+
+  @override
+  String get person_status_bible_student => 'Étudiant biblique';
+
+  @override
+  String get person_status_unbaptized_publisher => 'Proclamateur non baptisé';
+
+  @override
+  String get person_status_baptized_publisher => 'Proclamateur baptisé';
+
+  @override
+  String person_status_other(Object statusType) {
+    return 'Statut #$statusType';
+  }
+
+  @override
+  String get person_role_ministerial_servant => 'Assistant ministériel';
+
+  @override
+  String get person_role_elder => 'Ancien';
+
+  @override
+  String person_role_other(Object roleType) {
+    return 'Rôle #$roleType';
+  }
+
+  @override
+  String person_period_from_to(Object end, Object start) {
+    return 'Du $start au $end';
+  }
+
+  @override
+  String person_period_since(Object date) {
+    return 'Depuis le $date';
+  }
+
+  @override
+  String person_period_until(Object date) {
+    return 'Jusqu\'au $date';
+  }
+
+  @override
+  String get person_dates_not_provided => 'Dates non renseignées';
+
+  @override
+  String get person_edit_role => 'Modifier le rôle';
+
+  @override
+  String get person_edit_status => 'Modifier le statut';
+
+  @override
+  String get person_add_role => 'Ajouter un rôle';
+
+  @override
+  String get person_add_status => 'Ajouter un statut';
+
+  @override
+  String get person_start_date => 'Date de début';
+
+  @override
+  String get person_end_date => 'Date de fin';
+
+  @override
+  String get person_leave_empty_hint =>
+      'Laisse vide si tu ne connais pas la date.';
+
+  @override
+  String get person_delete_role_title => 'Supprimer ce rôle ?';
+
+  @override
+  String get person_delete_status_title => 'Supprimer ce statut ?';
+
+  @override
+  String get person_delete_contact_title => 'Supprimer ce contact ?';
+
+  @override
+  String get person_delete_contact_content =>
+      'Cette action est irréversible (cours bibliques et visites associés resteront mais ne seront plus reliés à personne).';
+
+  @override
+  String get person_call => 'Appeler';
+
+  @override
+  String get person_message => 'Message';
+
+  @override
+  String get person_contact_details => 'Coordonnées';
+
+  @override
+  String get person_congregation => 'Assemblée';
+
+  @override
+  String get congregations_none => 'Aucune assemblée locale';
+
+  @override
+  String get person_no_congregation => 'Aucune assemblée';
+
+  @override
+  String get person_preaching_together => 'Prédication ensemble';
+
+  @override
+  String get person_no_outings_together => 'Aucune sortie ensemble';
+
+  @override
+  String get person_add_as_companion_hint =>
+      'Ajoute cette personne comme compagnon dans ton rapport';
+
+  @override
+  String get person_hours_together_outings_one =>
+      'prêchées ensemble • 1 sortie';
+
+  @override
+  String person_hours_together_outings_other(Object count) {
+    return 'prêchées ensemble • $count sorties';
+  }
+
+  @override
+  String get person_statuses => 'Statuts';
+
+  @override
+  String get person_no_status => 'Aucun statut';
+
+  @override
+  String get person_roles => 'Rôles';
+
+  @override
+  String get person_no_role => 'Aucun rôle';
+
+  @override
+  String get person_end_today => 'Terminer aujourd\'hui';
+
+  @override
+  String get profile_title => 'Mon Profil';
+
+  @override
+  String get profile_myself => 'Moi';
+
+  @override
+  String get profile_prompt =>
+      'Cliquez ci-dessous pour renseigner vos informations';
+
+  @override
+  String get profile_birth_date => 'Date de Naissance';
+
+  @override
+  String get profile_baptism_date => 'Date de Baptême';
+
+  @override
+  String get profile_not_provided => 'Non renseignée';
+
+  @override
+  String get profile_notes => 'Remarques / Notes';
+
+  @override
+  String get profile_email => 'E-mail';
+
+  @override
+  String get profile_address => 'Adresse';
+
+  @override
+  String profile_baptism_info(Object date) {
+    return 'Baptême : $date';
+  }
+
+  @override
+  String get action_default_uppercase => 'PAR DÉFAUT';
+
+  @override
+  String get settings_choose_display => 'Choisir l\'écran d\'affichage';
+
+  @override
+  String get settings_open_source_licenses_description =>
+      'Afficher les licences open source des plugins de l\'application';
+
+  @override
+  String get settings_log_file => 'Fichier log';
+
+  @override
+  String get settings_log_file_subtitle => 'Envoyer le fichier log';
+
+  @override
+  String get settings_webview_fast_subtitle =>
+      'Utilise le WebView Fast pour améliorer les performances du Webview mais peut causer des problèmes de rapidité sur l\'application.';
+
+  @override
+  String get settings_display_default_name => 'Écran';
+
+  @override
+  String get settings_display_selected => 'Sélectionné';
+
+  @override
+  String get settings_cloud_send_delta => 'Envoyer mon delta (Drive)';
+
+  @override
+  String get settings_cloud_receive_deltas => 'Récupérer les deltas (Drive)';
+
+  @override
+  String get settings_import_delta_file => 'Importer un delta (fichier)';
+
+  @override
+  String get settings_export_delta_file => 'Exporter mon delta (fichier)';
+
+  @override
+  String get settings_userdata_export_to_jw_library =>
+      'Exporter vers JW Library';
+
+  @override
+  String get settings_notifications_preaching_report =>
+      'Rapport de prédication';
+
+  @override
+  String settings_notifications_preaching_report_subtitle(Object hour) {
+    return 'Le 1er de chaque mois, $hour';
+  }
+
+  @override
+  String get notification_daily_text_title => 'Texte du jour';
+
+  @override
+  String get notification_read_text => 'Lire le texte';
+
+  @override
+  String get notification_read_bible => 'Lire la Bible';
+
+  @override
+  String get notification_daily_text_body =>
+      'Cliquez ici pour lire le texte du jour';
+
+  @override
+  String get notification_bible_reading_title => 'Lecture de la Bible';
+
+  @override
+  String get notification_bible_reading_body =>
+      'Cliquez ici pour ouvrir la Bible';
+
+  @override
+  String get notification_downloads_channel => 'Téléchargements';
+
+  @override
+  String get notification_download_progress_description =>
+      'Notifications de téléchargement avec progression';
+
+  @override
+  String get notification_downloads_complete_channel =>
+      'Téléchargements terminés';
+
+  @override
+  String get notification_download_complete_description =>
+      'Notifications de fin de téléchargement';
+
+  @override
+  String get cloud_update_from_cloud => 'Mise à jour depuis le cloud';
+
+  @override
+  String get cloud_less_recent_warning =>
+      'Le cloud est moins récent que votre appareil.';
+
+  @override
+  String get cloud_this_device => 'Cet appareil';
+
+  @override
+  String get cloud_importing_backup =>
+      'Importation de la sauvegarde depuis Google Drive';
+
+  @override
+  String get cloud_sync_success => 'Synchronisation réussie !';
+
+  @override
+  String get action_save_backup => 'Enregistrer la sauvegarde';
+
+  @override
+  String get releases_all_versions => 'Toutes les versions';
+
+  @override
+  String get releases_title => 'Les mises à jour de l\'application';
+
+  @override
+  String get releases_filter_version => 'Filtrer par version:';
+
+  @override
+  String get label_commentary => 'Commentaires';
+
+  @override
+  String get label_medias => 'Médias';
+
+  @override
+  String get label_guide => 'Guide de recherche';
+
+  @override
+  String get label_footnotes => 'Notes en bas de page';
+
+  @override
+  String get label_versions => 'Versions de la Bible';
+
+  @override
+  String get predication_stats_title => 'Statistiques';
+
+  @override
+  String get predication_program_tab => 'PROGRAMMER';
+
+  @override
+  String get predication_status_stop_service =>
+      'Proclamateur (Arrêter le service)';
+
+  @override
+  String get predication_hours_goal => 'Objectif d\'heures';
+
+  @override
+  String get predication_goal_15h => '15 heures';
+
+  @override
+  String get predication_goal_30h => '30 heures';
+
+  @override
+  String get predication_until_further_notice => 'Jusqu\'à nouvel ordre';
+
+  @override
+  String get predication_proportional_adjustment =>
+      'Ajuste les heures pour l\'année en cours';
+
+  @override
+  String get predication_full_year_600h => 'Année complète (600h)';
+
+  @override
+  String get predication_goal_monthly => 'Objectif du mois';
+
+  @override
+  String get predication_goal_annual => 'Objectif annuel';
+
+  @override
+  String get predication_goal_reached => 'Objectif atteint, bravo !';
+
+  @override
+  String get predication_goal_annual_reached =>
+      'Objectif annuel atteint, bravo !';
+
+  @override
+  String predication_service_year_title(Object end, Object start) {
+    return 'Année de service $start-$end';
+  }
+
+  @override
+  String get predication_total_preaching_credit =>
+      'Total (prédication + crédit)';
+
+  @override
+  String get predication_monthly_average => 'Moyenne par mois';
+
+  @override
+  String get predication_outing_average => 'Moyenne par sortie';
+
+  @override
+  String get predication_outings_count => 'Sorties';
+
+  @override
+  String get predication_preaching_days_count => 'Jours de prédication';
+
+  @override
+  String get predication_annual_projection => 'Projection sur l\'année';
+
+  @override
+  String get predication_required_monthly_average =>
+      'Moyenne mensuelle requise';
+
+  @override
+  String get predication_monthly_hours_title => 'Heures par mois';
+
+  @override
+  String get predication_companions_tab_year => 'Année';
+
+  @override
+  String get predication_companions_tab_total => 'Total';
+
+  @override
+  String get predication_no_companions_recorded =>
+      'Aucune prédication avec un compagnon enregistrée.';
+
+  @override
+  String get predication_companions_title => 'Avec qui j\'ai prêché';
+
+  @override
+  String get predication_bible_studies_and_visits_title =>
+      'Cours bibliques et nouvelles visites';
+
+  @override
+  String get predication_active_bible_studies => 'Cours bibliques actifs';
+
+  @override
+  String get predication_people_to_revisit => 'Personnes à revoir';
+
+  @override
+  String get predication_study_hours_annual =>
+      'Heures avec un étudiant (année)';
+
+  @override
+  String get predication_stats_menu_title => 'Statistiques';
+
+  @override
+  String get predication_stats_menu_subtitle =>
+      'Heures, moyennes, compagnons de prédication';
+
+  @override
+  String get predication_territories_menu_title => 'Territoires';
+
+  @override
+  String get predication_letters_menu_title => 'Courriers & QR';
+
+  @override
+  String get predication_letters_menu_subtitle =>
+      'Prédication par lettre et liens JW.ORG';
+
+  @override
+  String get predication_forebears_menu_title => 'Forebears';
+
+  @override
+  String chronometer_lap(Object number) {
+    return 'Tour $number';
+  }
+
+  @override
+  String get chronometer_lap_button => 'Tour';
+
+  @override
+  String get chronometer_start => 'Démarrer';
+
+  @override
+  String get attendants_title => 'Assistance Réunion';
+
+  @override
+  String get attendants_count_label => 'Nombre de présents';
+
+  @override
+  String get action_attendants => 'Accueil';
+
+  @override
+  String get workship_no_program_convention =>
+      'Pas de programme pour l\'Assemblée Régionale';
+
+  @override
+  String get workship_no_program_circuit_br =>
+      'Pas de programme pour l\'Assemblée de circonscription avec un représentant de la filiale';
+
+  @override
+  String get workship_no_program_circuit_co =>
+      'Pas de programme pour l\'Assemblée de circonscription avec le responsable de circonscription';
+
+  @override
+  String get people_sort_and_filter => 'Trier et filtrer';
+
+  @override
+  String get people_sort_name => 'Nom';
+
+  @override
+  String get people_congregation => 'Assemblée';
+
+  @override
+  String get people_status => 'Statut';
+
+  @override
+  String get people_role => 'Rôle';
+
+  @override
+  String get people_sort_status_pioneers_first =>
+      'Statut (pionniers en premier)';
+
+  @override
+  String get people_sort_role_elders_first => 'Rôle (anciens, assistants…)';
+
+  @override
+  String get people_all_congregations => 'Toutes les assemblées';
+
+  @override
+  String get people_all_statuses => 'Tous les statuts';
+
+  @override
+  String get people_all_pioneers => 'Tous les pionniers';
+
+  @override
+  String get people_all_roles => 'Tous les rôles';
+
+  @override
+  String get people_pioneers => 'Pionniers';
+
+  @override
+  String get people_no_congregation => 'Sans assemblée';
+
+  @override
+  String get people_no_status => 'Sans statut';
+
+  @override
+  String get people_no_role => 'Sans rôle';
+
+  @override
+  String get people_with_role => 'Avec un rôle';
+
+  @override
+  String get people_delete_contact => 'Supprimer le contact';
+
+  @override
+  String people_delete_contact_confirm(Object name) {
+    return 'Voulez-vous vraiment supprimer $name ?';
+  }
+
+  @override
+  String get people_contact_deleted => 'Contact supprimé.';
+
+  @override
+  String get people_delete_multiple => 'Suppression multiple';
+
+  @override
+  String people_delete_multiple_confirm(Object count) {
+    return 'Voulez-vous supprimer ces $count contact(s) sélectionné(s) ?';
+  }
+
+  @override
+  String people_contacts_deleted(Object count) {
+    return '$count contact(s) supprimé(s).';
+  }
+
+  @override
+  String people_congregation_of_contacts(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Assemblée des $count contacts',
+      one: 'Assemblée du contact',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String people_contacts_imported(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contacts importés.',
+      one: '1 contact importé.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String people_selected_count(Object count) {
+    return '$count sélectionné(s)';
+  }
+
+  @override
+  String get people_no_contact_matches_filters =>
+      'Aucun contact ne correspond à ces filtres.';
+
+  @override
+  String get people_empty_list =>
+      'Aucun contact. Ajoute un frère ou une sœur manuellement,\nou importe-les depuis les contacts de ton téléphone.';
+
+  @override
+  String get pdf_import_title => 'Importer un PDF';
+
+  @override
+  String get pdf_import_replace_title => 'Remplacer le PDF';
+
+  @override
+  String get pdf_import_label_title => 'Titre';
+
+  @override
+  String get pdf_import_label_language => 'Langue';
+
+  @override
+  String get pdf_import_label_category => 'Catégorie';
+
+  @override
+  String get pdf_import_label_subcategory => 'Sous-catégorie';
+
+  @override
+  String get pdf_import_subcategory_none => 'Aucune';
+
+  @override
+  String get pdf_import_label_year => 'Année';
+
+  @override
+  String get pdf_import_year_helper => 'Utilisé pour le tri par année';
+
+  @override
+  String get pdf_import_choose_language => 'Choisir une langue';
+
+  @override
+  String get pdf_import_error => 'Erreur lors de l\'import du PDF';
+
+  @override
+  String get pdf_file_not_found => 'Fichier PDF introuvable';
+
+  @override
+  String get pdf_delete_title => 'Supprimer le PDF';
+
+  @override
+  String pdf_delete_confirm(Object title) {
+    return 'Voulez-vous supprimer « $title » ?';
+  }
+
+  @override
+  String get note_editor_bold => 'Gras';
+
+  @override
+  String get note_editor_italic => 'Italique';
+
+  @override
+  String get note_editor_underline => 'Souligné';
+
+  @override
+  String get note_editor_spell => 'Correction orthographique';
+
+  @override
+  String get note_editor_color => 'Couleur du texte';
+
+  @override
+  String get note_editor_default_color => 'Couleur par défaut';
+
+  @override
+  String get note_editor_left => 'Aligner à gauche';
+
+  @override
+  String get note_editor_center => 'Centrer';
+
+  @override
+  String get note_editor_right => 'Aligner à droite';
+
+  @override
+  String get note_editor_ul => 'Liste à puces';
+
+  @override
+  String get note_editor_ol => 'Liste numérotée';
+
+  @override
+  String get note_editor_checklist => 'Liste à cocher';
+
+  @override
+  String get note_editor_quote => 'Citation';
+
+  @override
+  String get note_editor_undo => 'Annuler';
+
+  @override
+  String get note_editor_redo => 'Rétablir';
+
+  @override
+  String get note_editor_caps => 'Majuscules (Aa → AA → aa)';
+
+  @override
+  String get note_editor_clear => 'Effacer la mise en forme';
+
+  @override
+  String get note_editor_outdent => 'Décaler vers la gauche';
+
+  @override
+  String get note_editor_indent => 'Décaler vers la droite';
+
+  @override
+  String get note_editor_link => 'Lien';
+
+  @override
+  String get note_editor_link_url => 'Adresse du lien (https://…)';
+
+  @override
+  String get note_editor_remove_link => 'Supprimer le lien';
+
+  @override
+  String get note_editor_unlink => 'Retirer le lien';
+
+  @override
+  String get note_editor_article => 'Insérer un document';
+
+  @override
+  String get note_editor_publication => 'Insérer une publication';
+
+  @override
+  String get note_editor_media => 'Insérer une vidéo ou un audio';
+
+  @override
+  String get note_editor_image => 'Image';
+
+  @override
+  String get note_editor_grid => 'Tableau';
+
+  @override
+  String get note_editor_columns => 'Colonnes';
+
+  @override
+  String get note_editor_rows => 'Lignes';
+
+  @override
+  String get note_editor_insert => 'Insérer';
+
+  @override
+  String get note_editor_date => 'Date';
+
+  @override
+  String get note_editor_today => 'Aujourd\'hui';
+
+  @override
+  String get note_editor_icon => 'Insérer une icône';
+
+  @override
+  String get note_editor_icon_name => 'Nom de l\'icône (ex. puzzle-pieces)';
+
+  @override
+  String get note_editor_icon_none => 'Aucune icône';
+
+  @override
+  String get dialog_identification_title => 'Identification';
+
+  @override
+  String get dialog_identification_desc =>
+      'Cette identification te permet de retrouver tes retours sur un autre appareil.';
+
+  @override
+  String get dialog_identification_error_fields =>
+      'Merci de remplir le prénom, le nom et la date de naissance.';
+
+  @override
+  String get dialog_identification_error_save =>
+      'Impossible d\'enregistrer le profil. Vérifie ta connexion et réessaie.';
+
+  @override
+  String get delta_apply_title_one => 'Appliquer le delta';
+
+  @override
+  String delta_apply_title_many(Object count) {
+    return 'Appliquer $count deltas';
+  }
+
+  @override
+  String get delta_device_default => 'Appareil';
+
+  @override
+  String get delta_full_label => '(complet)';
+
+  @override
+  String get delta_conflict_title => 'En cas de conflit :';
+
+  @override
+  String get delta_conflict_newest => 'Garder le plus récent';
+
+  @override
+  String get delta_conflict_mine => 'Garder ma version';
+
+  @override
+  String get delta_conflict_theirs => 'Prendre la version reçue';
+
+  @override
+  String get delta_apply_button => 'APPLIQUER';
+
+  @override
+  String get delta_applying => 'Application des modifications…';
+
+  @override
+  String get delta_applied_title => 'Delta appliqué';
+
+  @override
+  String get delta_error_apply => 'Impossible d\'appliquer le delta';
+
+  @override
+  String get pitch_plus_2 => '+2 demi-tons au-dessus';
+
+  @override
+  String get pitch_plus_1 => '+1 demi-ton au-dessus';
+
+  @override
+  String get pitch_normal => 'Pitch normal';
+
+  @override
+  String get pitch_minus_1 => '-1 demi-ton en dessous';
+
+  @override
+  String get pitch_minus_2 => '-2 demi-tons en dessous';
+
+  @override
+  String get territory_delete_confirm_title => 'Supprimer ce territoire ?';
+
+  @override
+  String get territory_delete_confirm_message =>
+      'Ce territoire sera supprimé. Cette action est irréversible.';
+
+  @override
+  String get html_editor_title => 'Éditeur HTML';
+
+  @override
+  String get html_editor_placeholder => 'Éditez le HTML ici';
+
+  @override
+  String get rear_display_tooltip => 'Afficher sur l\'écran arrière';
+
+  @override
+  String get rear_display_sent => 'Envoyé à l\'écran arrière';
+
+  @override
+  String get rear_display_test_title => 'Tester l\'écran arrière';
+
+  @override
+  String get rear_display_test_subtitle =>
+      'Afficher l\'horloge sur l\'écran arrière';
+
+  @override
+  String get rear_display_clock_shown =>
+      'Horloge affichée sur l\'écran arrière';
+
+  @override
+  String get congregation_optional => 'Assemblée (optionnel)';
+
+  @override
+  String get congregation_none => 'Aucune';
+
+  @override
+  String get attribution_no_studies =>
+      'Aucun cours/visite en cours pour l\'instant.';
+
+  @override
+  String get congregation_not_found => 'Aucune assemblée trouvée';
+
+  @override
+  String get bible_chapters_unavailable => 'Chapitres non disponibles.';
+
+  @override
+  String get feedback_priority_label => 'Priorité';
+
+  @override
+  String get error_generic => 'Erreur';
+
+  @override
+  String get error_loading => 'Erreur de chargement';
+
+  @override
+  String get no_results => 'Aucun résultat';
+
+  @override
+  String no_definition_found(Object query) {
+    return 'Aucune définition trouvée pour « $query ».';
+  }
+
+  @override
+  String no_wikipedia_found(Object query) {
+    return 'Aucun article Wikipédia trouvé pour « $query ».';
+  }
+
+  @override
+  String publication_filename(Object name) {
+    return 'Nom du fichier : $name';
+  }
+
+  @override
+  String publication_filesize(Object size) {
+    return 'Taille : $size';
+  }
+
+  @override
+  String publication_fileformat(Object format) {
+    return 'Format(s) : $format';
+  }
+
+  @override
+  String get widget_publication => 'Publication';
+
+  @override
+  String get widget_publication_desc =>
+      'Affiche une publication sur votre écran d\'accueil';
+
+  @override
+  String get widget_daily_text => 'Texte du jour';
+
+  @override
+  String get widget_daily_text_desc =>
+      'Le texte du jour avec le verset biblique';
+
+  @override
+  String get widget_meeting => 'Réunions';
+
+  @override
+  String get widget_meeting_desc => 'Prochaine réunion et compte à rebours';
+
+  @override
+  String get widget_meeting_next => 'Prochaine réunion';
+
+  @override
+  String get widget_meeting_midweek => 'Réunion de semaine';
+
+  @override
+  String get widget_meeting_weekend => 'Réunion du week-end';
+
+  @override
+  String widget_meeting_countdown(Object days) {
+    return 'Dans $days jour(s)';
+  }
+
+  @override
+  String get widget_meeting_today => 'Aujourd\'hui';
+
+  @override
+  String get widget_visits_desc =>
+      'Les personnes à revoir et leur dernière visite';
+
+  @override
+  String get widget_studies_desc => 'Vos cours bibliques en cours';
+
+  @override
+  String get widget_reading_desc => 'Votre progression de lecture biblique';
+
+  @override
+  String get widget_ministry => 'Service';
+
+  @override
+  String get widget_ministry_desc => 'Vos statistiques de service';
+
+  @override
+  String get widget_ministry_hours => 'heures';
+
+  @override
+  String get widget_ministry_studies => 'études';
+
+  @override
+  String get widget_ministry_add_time => '+ Ajouter du temps';
+
+  @override
+  String get widget_memorial => 'Mémorial';
+
+  @override
+  String get widget_memorial_desc => 'Compte à rebours vers le Mémorial';
+
+  @override
+  String widget_memorial_countdown(Object days) {
+    return 'Dans $days jour(s)';
+  }
+
+  @override
+  String get widget_memorial_today => 'C\'est aujourd\'hui !';
+
+  @override
+  String get widget_yeartext => 'Texte de l\'année';
+
+  @override
+  String get widget_yeartext_desc => 'Le texte de l\'année en cours';
+
+  @override
+  String get widget_quick_open => 'Accès rapide';
+
+  @override
+  String get widget_quick_open_desc => 'Accès rapide aux fonctions principales';
+
+  @override
+  String get widget_quick_bible => 'Bible';
+
+  @override
+  String get widget_quick_meetings => 'Réunions';
+
+  @override
+  String get widget_quick_media => 'Médias';
+
+  @override
+  String get widget_quick_search => 'Rechercher';
+
+  @override
+  String get widget_add_to_home => 'Ajouter à l\'écran d\'accueil';
+
+  @override
+  String get widget_loading => 'Chargement...';
+
+  @override
+  String get widget_page_title => 'Widgets';
+
+  @override
+  String get widget_settings_subtitle =>
+      'Texte du jour, réunions, verset, Mémorial…';
+
+  @override
+  String get widget_help_manual =>
+      'Vous pouvez aussi maintenir le doigt sur l\'écran d\'accueil, puis appuyer sur « Widgets ».';
+
+  @override
+  String get widget_unsupported =>
+      'Les widgets ne sont disponibles que sur mobile.';
+
+  @override
+  String get widget_pin_failed => 'Impossible d\'ajouter le widget.';
+
+  @override
+  String get widget_memorial_unknown => 'Date non encore annoncée';
+
+  @override
+  String get widget_meeting_none => 'Aucune réunion planifiée';
+
+  @override
+  String get widget_meeting_none_hint =>
+      'Ajoutez votre assemblée dans l\'onglet Réunions';
+
+  @override
+  String get widget_reading_none => 'Téléchargez le cahier de la réunion';
+
+  @override
+  String get widget_yeartext_none => 'Texte de l\'année indisponible';
+}

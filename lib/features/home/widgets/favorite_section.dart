@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+
+import 'package:everary/features/home/widgets/home_section_title.dart';
 import 'package:flutter/services.dart';
 
 import 'package:everary/core/ui/app_colors.dart';
@@ -58,20 +60,7 @@ class FavoritesSection extends StatelessWidget {
       onTap: () => showPage(const FavoritesPage()),
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: contentPadding),
-        child: Row(
-          children: [
-            Text(
-              i18n().navigation_favorites,
-              style: context.appStyles.labelTitle,
-            ),
-            const SizedBox(width: kSpacingTitle),
-            Icon(
-              JwIcons.chevron_right,
-              color: Theme.of(context).secondaryHeaderColor,
-              size: 24,
-            ),
-          ],
-        ),
+        child: HomeSectionTitleRow(text: i18n().navigation_favorites),
       ),
     );
   }
@@ -106,9 +95,9 @@ class FavoritesSection extends StatelessWidget {
         _buildHeader(context, contentPadding),
         const SizedBox(height: kSpacingTitle),
         SizedBox(
-          height: itemHeight + 40,
+          height: AppDimensions.rowHeight(40),
           child: DesktopScrollArrows(
-            arrowAreaHeight: itemHeight, // flèches centrées sur l'image
+            arrowAreaHeight: AppDimensions.itemImageHeight(), // flèches centrées sur l'image
             builder: (context, controller) => _EdgeAutoScroll(
               controller: controller,
               builder: (onDragStart, onDragEnd) => ReorderableListView.builder(
@@ -282,7 +271,7 @@ class HomeFavoriteItemWidget extends StatelessWidget {
           }
         },
         child: SizedBox(
-          width: itemHeight,
+          width: AppDimensions.itemWidth(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -292,8 +281,8 @@ class HomeFavoriteItemWidget extends StatelessWidget {
                     borderRadius: BorderRadius.circular(AppRadius.r2),
                     child: Container(
                       color: backgroundColor,
-                      height: itemHeight,
-                      width: itemHeight,
+                      height: AppDimensions.itemImageHeight(),
+                      width: AppDimensions.itemWidth(),
                       child: const Center(
                         child: Icon(
                           JwIcons.publication_video_music,
@@ -332,7 +321,7 @@ class HomeFavoriteItemWidget extends StatelessWidget {
               const SizedBox(height: AppSpacing.s4),
 
               SizedBox(
-                width: itemHeight,
+                width: AppDimensions.itemWidth(),
                 child: Padding(
                   padding: const EdgeInsetsDirectional.only(start: 2.0, end: 4.0),
                   child: Text(

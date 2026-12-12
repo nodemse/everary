@@ -3,11 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/fluent_theme.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/core/ui/text_styles.dart';
 import 'package:everary/core/utils/platform_utils.dart';
 
 class AppTheme {
-  static ThemeData getLightTheme(Color primaryColor) {
+  static ThemeData getLightTheme(Color primaryColor, {bool newDesign = false}) {
     // Desktop : seuls les widgets de base (boutons, dialogues, menus...) passent en Fluent,
     // via FluentDesktopTheme.apply() en bas. Les couleurs de l'app ne changent pas.
     final bool desktop = isDesktop();
@@ -125,13 +126,6 @@ class AppTheme {
       progressIndicatorTheme: ProgressIndicatorThemeData(
         color: primaryColor,
         linearTrackColor: AppColors.greyD8D8D8,
-      ),
-      popupMenuTheme: PopupMenuThemeData(
-        iconColor: primaryColor,
-        color: containerColor,
-        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(0.0))),
-        labelTextStyle: const WidgetStatePropertyAll(TextStyle(color: AppColors.grey212121, fontSize: 15)),
-        menuPadding: const EdgeInsets.all(AppSpacing.s2),
       ),
       dropdownMenuTheme: DropdownMenuThemeData(
         menuStyle: MenuStyle(
@@ -251,10 +245,14 @@ class AppTheme {
       useMaterial3: true,
     );
 
-    return desktop ? FluentDesktopTheme.apply(theme, primary: primaryColor) : theme;
+    // Nouveau design (option Paramètres > Affichage) : remplace aussi la couche Fluent.
+    if (newDesign) return JwDesignTheme.apply(theme, primary: primaryColor);
+    // Les menus contextuels gardent toujours le style du nouveau design (même option désactivée).
+    final ThemeData legacy = desktop ? FluentDesktopTheme.apply(theme, primary: primaryColor) : theme;
+    return legacy.copyWith(popupMenuTheme: JwDesignTheme.popupMenuThemeFor(legacy));
   }
 
-  static ThemeData getDarkTheme(Color primaryColor) {
+  static ThemeData getDarkTheme(Color primaryColor, {bool newDesign = false}) {
     final bool desktop = isDesktop();
     Color subTitleColor = AppColors.greyC0C0C0;
     Color containerColor = AppColors.grey282828;
@@ -268,7 +266,7 @@ class AppTheme {
         brightness: Brightness.dark,
         primaryColor: primaryColor,
         secondaryHeaderColor: AppColors.white,
-        scaffoldBackgroundColor: AppColors.grey111111,
+        scaffoldBackgroundColor: AppColors.grey121212,
         extensions: <ThemeExtension<dynamic>>[
           EveraryThemeStyles(
             appBarTitle: TextStyle(fontSize: isDesktop() ? 15.0 : 19.0, fontWeight: FontWeight.bold, color: AppColors.white),
@@ -378,15 +376,6 @@ class AppTheme {
         progressIndicatorTheme: ProgressIndicatorThemeData(
           color: primaryColor,
           linearTrackColor: otherColor,
-        ),
-        popupMenuTheme: PopupMenuThemeData(
-          position: PopupMenuPosition.under,
-          iconColor: primaryColor,
-          elevation: 0,
-          color: otherColor,
-          shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(0.0))),
-          labelTextStyle: const WidgetStatePropertyAll(TextStyle(color: AppColors.white, fontSize: 15)),
-          menuPadding: const EdgeInsets.all(AppSpacing.s2),
         ),
         dropdownMenuTheme: DropdownMenuThemeData(
           menuStyle: MenuStyle(
@@ -510,7 +499,11 @@ class AppTheme {
         useMaterial3: true,
     );
 
-    return desktop ? FluentDesktopTheme.apply(theme, primary: primaryColor) : theme;
+    // Nouveau design (option Paramètres > Affichage) : remplace aussi la couche Fluent.
+    if (newDesign) return JwDesignTheme.apply(theme, primary: primaryColor);
+    // Les menus contextuels gardent toujours le style du nouveau design (même option désactivée).
+    final ThemeData legacy = desktop ? FluentDesktopTheme.apply(theme, primary: primaryColor) : theme;
+    return legacy.copyWith(popupMenuTheme: JwDesignTheme.popupMenuThemeFor(legacy));
   }
 
   static Color getWebviewBackgroundColor(bool isDark, {bool isWhite = true}) {

@@ -332,6 +332,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get action_full_screen_exit => 'Vollbildansicht verlassen';
 
   @override
+  String get action_keep_system_bars => 'Conserver les barres système';
+
+  @override
   String get action_go_to_playlist => 'Zur Playlist';
 
   @override
@@ -918,6 +921,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get label_media_gallery => 'Mediengalerie';
+
+  @override
+  String get label_memorial => 'Gedächtnismahl';
 
   @override
   String get label_more => 'Mehr';
@@ -3334,6 +3340,30 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wenn nur ein Dokument vorhanden ist, öffnen Sie es, ohne das Menü anzuzeigen.';
 
   @override
+  String get settings_display_preferences_upper => 'ANZEIGE';
+
+  @override
+  String get settings_show_preaching_tab => 'Tab „Predigtdienst“ anzeigen';
+
+  @override
+  String get settings_show_preaching_tab_subtitle =>
+      'Den Tab „Predigtdienst“ in der Navigationsleiste ein- oder ausblenden.';
+
+  @override
+  String get settings_first_dialog_docked => 'Erstes Fenster unten fixiert';
+
+  @override
+  String get settings_first_dialog_docked_subtitle =>
+      'Im Hochformat wird das erste Fenster (Verse, Notizen …) am unteren Bildschirmrand verankert und nach oben aufgeklappt. Andernfalls bleibt es ein schwebendes Fenster. Zum Übernehmen erneut öffnen.';
+
+  @override
+  String get settings_new_design => 'Neues Design (Beta)';
+
+  @override
+  String get settings_new_design_subtitle =>
+      'Teste die neue Darstellung der App. Sie wird im Januar standardmäßig aktiviert.';
+
+  @override
   String get settings_appearance_frequently_used =>
       'Häufig verwendete Publikationen';
 
@@ -5382,4 +5412,145 @@ class AppLocalizationsDe extends AppLocalizations {
   String publication_fileformat(Object format) {
     return 'Format(e): $format';
   }
+
+  @override
+  String get widget_publication => 'Publikation';
+
+  @override
+  String get widget_publication_desc =>
+      'Zeigt eine Publikation auf dem Startbildschirm an';
+
+  @override
+  String get widget_daily_text => 'Tagestext';
+
+  @override
+  String get widget_daily_text_desc => 'Der Tagestext mit dem Bibelvers';
+
+  @override
+  String get widget_meeting => 'Zusammenkünfte';
+
+  @override
+  String get widget_meeting_desc => 'Nächste Zusammenkunft und Countdown';
+
+  @override
+  String get widget_meeting_next => 'Nächste Zusammenkunft';
+
+  @override
+  String get widget_meeting_midweek => 'Zusammenkunft unter der Woche';
+
+  @override
+  String get widget_meeting_weekend => 'Zusammenkunft am Wochenende';
+
+  @override
+  String widget_meeting_countdown(Object days) {
+    return 'In $days Tag(en)';
+  }
+
+  @override
+  String get widget_meeting_today => 'Heute';
+
+  @override
+  String get widget_visits_desc =>
+      'Les personnes à revoir et leur dernière visite';
+
+  @override
+  String get widget_studies_desc => 'Vos cours bibliques en cours';
+
+  @override
+  String get widget_reading_desc => 'Dein Fortschritt beim Bibellesen';
+
+  @override
+  String get widget_ministry => 'Predigtdienst';
+
+  @override
+  String get widget_ministry_desc => 'Deine Predigtdienst-Statistiken';
+
+  @override
+  String get widget_ministry_hours => 'Stunden';
+
+  @override
+  String get widget_ministry_studies => 'Studien';
+
+  @override
+  String get widget_ministry_add_time => '+ Zeit hinzufügen';
+
+  @override
+  String get widget_memorial => 'Gedächtnismahl';
+
+  @override
+  String get widget_memorial_desc => 'Countdown bis zum Gedächtnismahl';
+
+  @override
+  String widget_memorial_countdown(Object days) {
+    return 'In $days Tag(en)';
+  }
+
+  @override
+  String get widget_memorial_today => 'Es ist heute!';
+
+  @override
+  String get widget_yeartext => 'Jahrestext';
+
+  @override
+  String get widget_yeartext_desc => 'Der aktuelle Jahrestext';
+
+  @override
+  String get widget_quick_open => 'Schnellzugriff';
+
+  @override
+  String get widget_quick_open_desc =>
+      'Schnellzugriff auf die wichtigsten Funktionen';
+
+  @override
+  String get widget_quick_bible => 'Bibel';
+
+  @override
+  String get widget_quick_meetings => 'Zusammenkünfte';
+
+  @override
+  String get widget_quick_media => 'Medien';
+
+  @override
+  String get widget_quick_search => 'Suchen';
+
+  @override
+  String get widget_add_to_home => 'Zum Startbildschirm hinzufügen';
+
+  @override
+  String get widget_loading => 'Wird geladen ...';
+
+  @override
+  String get widget_page_title => 'Widgets';
+
+  @override
+  String get widget_settings_subtitle =>
+      'Tagestext, Zusammenkünfte, Vers, Gedächtnismahl …';
+
+  @override
+  String get widget_help_manual =>
+      'Du kannst auch den Startbildschirm lange gedrückt halten und dann auf „Widgets“ tippen.';
+
+  @override
+  String get widget_unsupported =>
+      'Widgets sind nur auf Mobilgeräten verfügbar.';
+
+  @override
+  String get widget_pin_failed => 'Das Widget konnte nicht hinzugefügt werden.';
+
+  @override
+  String get widget_memorial_unknown => 'Datum noch nicht bekannt gegeben';
+
+  @override
+  String get widget_meeting_none => 'Keine Zusammenkunft geplant';
+
+  @override
+  String get widget_meeting_none_hint =>
+      'Füge deine Versammlung im Tab „Zusammenkünfte“ hinzu';
+
+  @override
+  String get widget_reading_none =>
+      'Lade das Arbeitsheft für die Zusammenkunft herunter';
+
+  @override
+  String get widget_yeartext_none => 'Jahrestext nicht verfügbar';
 }

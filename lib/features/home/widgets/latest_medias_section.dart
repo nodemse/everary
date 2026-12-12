@@ -57,10 +57,10 @@ class LatestMediasSection extends StatelessWidget {
         }
 
         return SizedBox(
-          height: itemHeight + 50,
+          height: AppDimensions.rowHeight(50),
           // Desktop : flèches pour se déplacer dans la liste (pas de glisser à la souris)
           child: DesktopScrollArrows(
-            arrowAreaHeight: itemHeight, // flèches centrées sur l'image, pas sur le texte dessous
+            arrowAreaHeight: AppDimensions.itemImageHeight(), // flèches centrées sur l'image, pas sur le texte dessous
             builder: (context, controller) => ListView.separated(
               controller: controller,
               padding: EdgeInsets.symmetric(horizontal: contentPadding),

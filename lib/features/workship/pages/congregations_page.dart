@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/core/ui/theme_extensions.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -331,7 +332,7 @@ class _CongregationsPageState extends State<CongregationsPage> {
 
     return PopupMenuButton<String>(
       useRootNavigator: true,
-      icon: Icon(JwIcons.three_dots_horizontal, color: AppColors.greyC0C0C0),
+      icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, AppColors.greyC0C0C0)),
       onSelected: (value) async {
         switch (value) {
           case 'go':

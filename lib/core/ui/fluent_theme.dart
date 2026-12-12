@@ -436,16 +436,7 @@ class FluentDesktopTheme {
         shape: flyoutShape,
       ),
 
-      // Menus
-      popupMenuTheme: base.popupMenuTheme.copyWith(
-        color: c.flyout,
-        surfaceTintColor: Colors.transparent,
-        shadowColor: shadow,
-        elevation: 8,
-        shape: flyoutShape,
-        menuPadding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
-        labelTextStyle: WidgetStatePropertyAll(TextStyle(color: c.text, fontSize: 14)),
-      ),
+      // Menus contextuels : style unique défini dans JwDesignTheme.popupMenuThemeFor
       menuTheme: MenuThemeData(style: flyoutMenuStyle),
       menuButtonTheme: MenuButtonThemeData(
         style: ButtonStyle(

@@ -334,6 +334,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get action_full_screen_exit => 'Kilépés a teljes képernyős módból';
 
   @override
+  String get action_keep_system_bars => 'Conserver les barres système';
+
+  @override
   String get action_go_to_playlist => 'Lejátszási lista megnyitása';
 
   @override
@@ -926,6 +929,9 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get label_media_gallery => 'Médiatár';
+
+  @override
+  String get label_memorial => 'Emlékünnep';
 
   @override
   String get label_more => 'Továbbiak';
@@ -3335,6 +3341,30 @@ class AppLocalizationsHu extends AppLocalizations {
       'Ha csak egy dokumentum van jelen, nyissa meg a menü megjelenítése nélkül.';
 
   @override
+  String get settings_display_preferences_upper => 'MEGJELENÉS';
+
+  @override
+  String get settings_show_preaching_tab => 'Szolgálat fül megjelenítése';
+
+  @override
+  String get settings_show_preaching_tab_subtitle =>
+      'A Szolgálat fül megjelenítése vagy elrejtése a navigációs sávban.';
+
+  @override
+  String get settings_first_dialog_docked => 'Az első ablak lent rögzítve';
+
+  @override
+  String get settings_first_dialog_docked_subtitle =>
+      'Álló tájolásban az első ablak (versek, jegyzetek…) a képernyő aljához rögzül, és felfelé nyílik ki. Egyébként lebegő ablak marad. A módosítás érvényesítéséhez nyisd meg újra.';
+
+  @override
+  String get settings_new_design => 'Új kialakítás (béta)';
+
+  @override
+  String get settings_new_design_subtitle =>
+      'Próbáld ki az alkalmazás új megjelenését. Januárban alapértelmezetten be lesz kapcsolva.';
+
+  @override
   String get settings_appearance_frequently_used =>
       'Gyakran használt kiadványok';
 
@@ -5380,4 +5410,142 @@ class AppLocalizationsHu extends AppLocalizations {
   String publication_fileformat(Object format) {
     return 'Formátum(ok): $format';
   }
+
+  @override
+  String get widget_publication => 'Kiadvány';
+
+  @override
+  String get widget_publication_desc =>
+      'Kiadványt jelenít meg a kezdőképernyőn';
+
+  @override
+  String get widget_daily_text => 'Napi szöveg';
+
+  @override
+  String get widget_daily_text_desc => 'A napi szöveg a bibliavers';
+
+  @override
+  String get widget_meeting => 'Összejövetelek';
+
+  @override
+  String get widget_meeting_desc => 'Következő összejövetel és visszaszámlálás';
+
+  @override
+  String get widget_meeting_next => 'Következő összejövetel';
+
+  @override
+  String get widget_meeting_midweek => 'Hétközi összejövetel';
+
+  @override
+  String get widget_meeting_weekend => 'Hétvégi összejövetel';
+
+  @override
+  String widget_meeting_countdown(Object days) {
+    return '$days nap múlva';
+  }
+
+  @override
+  String get widget_meeting_today => 'Ma';
+
+  @override
+  String get widget_visits_desc =>
+      'Les personnes à revoir et leur dernière visite';
+
+  @override
+  String get widget_studies_desc => 'Vos cours bibliques en cours';
+
+  @override
+  String get widget_reading_desc => 'Bibliaolvasási előrehaladásod';
+
+  @override
+  String get widget_ministry => 'Szolgálat';
+
+  @override
+  String get widget_ministry_desc => 'Szolgálati statisztikáid';
+
+  @override
+  String get widget_ministry_hours => 'óra';
+
+  @override
+  String get widget_ministry_studies => 'tanulmány';
+
+  @override
+  String get widget_ministry_add_time => '+ Idő hozzáadása';
+
+  @override
+  String get widget_memorial => 'Emlékünnep';
+
+  @override
+  String get widget_memorial_desc => 'Visszaszámlálás az Emlékünnepig';
+
+  @override
+  String widget_memorial_countdown(Object days) {
+    return '$days nap múlva';
+  }
+
+  @override
+  String get widget_memorial_today => 'Ma van!';
+
+  @override
+  String get widget_yeartext => 'Évszöveg';
+
+  @override
+  String get widget_yeartext_desc => 'Az idei évszöveg';
+
+  @override
+  String get widget_quick_open => 'Gyors elérés';
+
+  @override
+  String get widget_quick_open_desc => 'Gyors hozzáférés a fő funkciókhoz';
+
+  @override
+  String get widget_quick_bible => 'Biblia';
+
+  @override
+  String get widget_quick_meetings => 'Összejövetelek';
+
+  @override
+  String get widget_quick_media => 'Média';
+
+  @override
+  String get widget_quick_search => 'Keresés';
+
+  @override
+  String get widget_add_to_home => 'Hozzáadás a kezdőképernyőhöz';
+
+  @override
+  String get widget_loading => 'Betöltés...';
+
+  @override
+  String get widget_page_title => 'Widgetek';
+
+  @override
+  String get widget_settings_subtitle =>
+      'Napi szöveg, összejövetelek, vers, Emlékünnep…';
+
+  @override
+  String get widget_help_manual =>
+      'A kezdőképernyő hosszú megnyomása után a „Widgetek” elemre is koppinthatsz.';
+
+  @override
+  String get widget_unsupported => 'A widgetek csak mobilon érhetők el.';
+
+  @override
+  String get widget_pin_failed => 'A widget nem adható hozzá.';
+
+  @override
+  String get widget_memorial_unknown => 'A dátumot még nem hirdették ki';
+
+  @override
+  String get widget_meeting_none => 'Nincs tervezett összejövetel';
+
+  @override
+  String get widget_meeting_none_hint =>
+      'Add hozzá a gyülekezetedet az Összejövetelek fülön';
+
+  @override
+  String get widget_reading_none => 'Töltsd le az összejövetel füzetét';
+
+  @override
+  String get widget_yeartext_none => 'Az évszöveg nem érhető el';
 }

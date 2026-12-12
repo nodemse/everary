@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/app/services/config/settings_service.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
@@ -124,6 +126,7 @@ class HomeRectanglePublicationItem extends StatelessWidget {
             getPubDownloadItem(context, publication),
             getPubLanguagesItem(context, i18n().label_languages_more, publication),
             getPubShareItem(context, publication),
+            getPubAddToHomeItem(context, publication),
           ],
         ),
       ),
@@ -168,8 +171,11 @@ class HomeRectanglePublicationItem extends StatelessWidget {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final Color greyColor = isDark ? AppColors.grey8E8E8E : AppColors.grey757575;
     
+    final bool jw = EverarySettings().isNewDesign;
+    final Color jwTitleColor = isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight;
+
     return Material(
-      color: context.appStyles.containerColor,
+      color: jw ? Colors.transparent : context.appStyles.containerColor,
       child: InkWell(
         onTap: () => pub.showMenu(context, showDownloadDialog: false),
         child: SizedBox(
@@ -180,12 +186,16 @@ class HomeRectanglePublicationItem extends StatelessWidget {
               Row(
                 // La Row gère la direction (Image à gauche en LTR, à droite en RTL) par défaut.
                 children: [
-                  ClipRRect(
-                    child: ImageCachedWidget(
-                      imageUrl: pub.imageSqr,
-                      icon: pub.category.icon,
-                      height: itemHeight,
-                      width: itemHeight,
+                  Padding(
+                    padding: EdgeInsets.all(jw ? 4 : 0),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(jw ? kRoundedBorderRadius : 0),
+                      child: ImageCachedWidget(
+                        imageUrl: pub.imageSqr,
+                        icon: pub.category.icon,
+                        height: jw ? itemHeight - 8 : itemHeight,
+                        width: jw ? itemHeight - 8 : itemHeight,
+                      ),
                     ),
                   ),
                   Expanded(
@@ -205,7 +215,9 @@ class HomeRectanglePublicationItem extends StatelessWidget {
                           ),
                           Text(
                             pub.issueTagNumber == 0 ? pub.title : pub.coverTitle,
-                            style: context.appStyles.rectanglePublicationTitle,
+                            style: jw
+                                ? context.appStyles.rectanglePublicationTitle.copyWith(color: jwTitleColor)
+                                : context.appStyles.rectanglePublicationTitle,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             textAlign: TextAlign.start,

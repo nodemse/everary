@@ -1,6 +1,6 @@
 name: everary
 description: "Everary est une application pour enrichir sa spiritualité au quotidien. Grâce à une interface moderne, une navigation rapide et des fonctionnalités spécialement conçues pour les besoins des Témoins de Jéhovah, Everary facilite l'étude personnelle, la consultation des publications et l'organisation de ses activités spirituelles."
-version: 2.0.0
+version: 2.1.0+5001
 publish_to: "none"
 
 environment:
@@ -31,9 +31,9 @@ dependencies:
 
   # --- Storage & DB ---
   shared_preferences: ^2.5.6
-  sqflite: ^2.4.6
-  sqflite_common: ^2.5.17
-  sqflite_common_ffi: ^2.4.7
+  sqflite: ^2.4.7
+  sqflite_common: ^2.5.18
+  sqflite_common_ffi: ^2.4.8
 
   go_router: ^18.2.0
 
@@ -58,16 +58,16 @@ dependencies:
 
   # --- Web & Network ---
   dio: ^5.11.1
-  background_downloader: ^9.7.1
+  background_downloader: ^9.8.0
   native_dio_adapter: ^1.8.0
   dio_http2_adapter: ^2.9.0
   
-  webview_plus: ^0.9.7
+  webview_plus: ^1.0.1
   url_launcher: ^6.3.3
   html: ^0.15.8
 
   # --- UI / Widgets ---
-  mobile_scanner: ^7.5.0
+  mobile_scanner: ^7.5.1
   qr_flutter: ^4.1.0
   share_plus: ^13.3.1
   flutter_contacts: ^2.6.4
@@ -80,10 +80,10 @@ dependencies:
   image: ^4.13.1
 
   # --- Markdown ---
-  gpt_markdown: ^1.4.1
+  gpt_markdown: ^1.4.2
 
   # --- State management ---
-  provider: ^6.1.5+1
+  provider: ^6.1.6
 
   countries_world_map: ^1.3.0
 
@@ -96,7 +96,7 @@ dependencies:
 
   logger: ^2.8.0
 
-  supabase_flutter: ^2.18.4
+  supabase_flutter: ^2.18.5
 
   # google drive
   google_sign_in_all_platforms: ^2.0.3
@@ -121,19 +121,22 @@ dependencies:
   timezone: any
   async: any
   synchronized: ^3.6.1
-  pdfrx: ^3.6.0
+  pdfrx: ^3.7.0
 
 dependency_overrides:
+  # PR media-kit/media-kit#1466 (fork freeKC) : rendu H/W sur Linux avec
+  # Flutter >= 3.38 (sinon retombe en S/W et rame). À remettre sur
+  # media-kit/media-kit dès que le correctif est fusionné et publié.
   media_kit:
     git:
-      url: https://github.com/media-kit/media-kit.git
+      url: https://github.com/freeKC/media-kit.git
       path: media_kit
-      ref: 16ea55
+      ref: 5c533691f0f1d75747b5cdad2456cc09de91ec9b
   media_kit_video:
     git:
-      url: https://github.com/media-kit/media-kit.git
+      url: https://github.com/freeKC/media-kit.git
       path: media_kit_video
-      ref: 16ea55
+      ref: 5c533691f0f1d75747b5cdad2456cc09de91ec9b
   # Fix file_picker_darwin compatibility
   file_picker_darwin: ^2.7.0
 
@@ -146,10 +149,14 @@ dev_dependencies:
 
 msix_config:
   display_name: Everary
+  publisher: CN=Noam
   publisher_display_name: Noam
   identity_name: app.nodemse.everary
   logo_path: assets/icons/everary_desktop.png
   msix_version: 2.0.0.0
+  # Capacités Windows : seul l'accès Internet est utilisé (le scanner QR et le
+  # transfert local ne fonctionnent pas sur Windows ; aucun micro utilisé)
+  capabilities: internetClient
 
 flutter:
   uses-material-design: true

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
@@ -96,7 +97,7 @@ class FavoriteMissingItem extends StatelessWidget {
                   top: -5,
                   end: -8,
                   child: PopupMenuButton(
-                    icon: Icon(JwIcons.three_dots_horizontal, color: isDark ? AppColors.grey8E8E8E : AppColors.grey757575),
+                    icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, isDark ? AppColors.grey8E8E8E : AppColors.grey757575)),
                     itemBuilder: (context) => [
                       AppPopupMenuItem(
                         onTap: () => _import(context),

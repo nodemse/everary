@@ -66,3 +66,12 @@ while queue:
 
 print(f"{len(copied)} bibliothèques ajoutées à {libdir}")
 print("libmpv présente :", any(n.startswith("libmpv") for n in copied) or any(p.name.startswith("libmpv") for p in libdir.iterdir()))
+
+# media_kit ouvre d'abord « libmpv.so » (nom sans version). Si seul libmpv.so.2 est embarqué,
+# les machines qui ont libmpv-dev chargent AUSSI la copie du système : deux libmpv dans le même
+# processus, ce qui fait planter mpv (assertion m_config_cache_from_shadow). On expose donc la
+# copie embarquée sous ce nom pour qu'une seule libmpv soit chargée.
+mpv_so = libdir / "libmpv.so"
+if (libdir / "libmpv.so.2").exists() and not mpv_so.exists():
+    mpv_so.symlink_to("libmpv.so.2")
+    print("lien créé : libmpv.so -> libmpv.so.2")

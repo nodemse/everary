@@ -66,7 +66,7 @@ Color feedbackCardColor(BuildContext context) =>
     isDarkMode(context) ? AppColors.grey292929 : AppColors.white;
 
 Color feedbackBackgroundColor(BuildContext context) =>
-    isDarkMode(context) ? AppColors.grey111111 : Colors.grey.shade100;
+    isDarkMode(context) ? AppColors.grey121212 : Colors.grey.shade100;
 
 Color feedbackIconColor(BuildContext context) =>
     isDarkMode(context) ? AppColors.white : AppColors.grey111111;
