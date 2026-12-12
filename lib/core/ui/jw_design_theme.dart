@@ -313,7 +313,14 @@ class JwDesignTheme {
         disabledElevation: 0,
       ),
       iconTheme: IconThemeData(color: c.text),
-      progressIndicatorTheme: ProgressIndicatorThemeData(color: primary),
+      // Barre de progression : couleur d'accent sur une piste grise visible en clair comme en sombre
+      // (sans piste explicite, Flutter dessine sa piste rose / lavande par défaut ; sans couleur, la barre
+      // pouvait être blanche sur fond quasi blanc).
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: accent,
+        linearTrackColor: isDark ? const Color(0xFF3C3C3C) : const Color(0xFFD8D8D8),
+        circularTrackColor: Colors.transparent,
+      ),
     );
   }
 }

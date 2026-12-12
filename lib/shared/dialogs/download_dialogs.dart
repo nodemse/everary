@@ -174,10 +174,7 @@ class __DownloadDialogContentState extends State<_DownloadDialogContent> {
             builder: (context, progress, _) {
               return LinearProgressIndicator(
                 value: progress == -1 ? null : progress,
-                valueColor: AlwaysStoppedAnimation<Color>(
-                  Theme.of(context).primaryColor,
-                ),
-                backgroundColor: Colors.grey.shade300,
+                // Couleurs : thème de l'app (progressIndicatorTheme)
                 minHeight: 4,
               );
             },

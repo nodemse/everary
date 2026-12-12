@@ -7,6 +7,7 @@ import 'package:everary/data/models/media/video.dart' as v;
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
+import 'package:everary/core/webview/webview_settings_service.dart';
 import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/core/api/jw_api.dart';
 import 'package:everary/core/logging/app_logger.dart';
@@ -1692,7 +1693,19 @@ Future<T?> showPage<T>(Widget page) async {
   final mainPageState = GlobalKeyService.mainPageKey.currentState;
   bool isControlsVisible = true;
   bool isTransparent = false;
+  // La page quittée est-elle un document / le texte du jour avec « Conserver les barres système » ?
+  // Si oui, au retour on ne doit pas passer en plein écran immersif (les barres système doivent rester).
+  bool previousKeepsSystemBars = false;
   if (mainPageState != null) {
+    final previousPages = mainPageState
+        .pagesByNavigator[mainPageState.currentNavigationBottomBarIndex.value];
+    final Widget? previousPage =
+        (previousPages == null || previousPages.isEmpty)
+        ? null
+        : previousPages.last;
+    previousKeepsSystemBars =
+        (previousPage is DocumentPage || previousPage is DailyTextPage) &&
+        WebViewSettingsService().keepSystemBars.value;
     isControlsVisible = mainPageState.controlsVisible.value;
     isTransparent = mainPageState
         .navBarIsTransparentNotifier
@@ -1748,7 +1761,11 @@ Future<T?> showPage<T>(Widget page) async {
 
   // 3. Après le retour en arrière (pop de l'utilisateur) : Restaurer l'état de la barre
   if (mainPageState != null) {
-    mainPageState.toggleNavBarVisibility(isControlsVisible);
+    mainPageState.toggleNavBarVisibility(
+      isControlsVisible,
+      isWebview: previousKeepsSystemBars,
+      keepSystemBars: previousKeepsSystemBars,
+    );
     mainPageState.toggleNavBarTransparent(isTransparent);
   }
 

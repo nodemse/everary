@@ -4742,6 +4742,15 @@ class DialogWindows {
         if (this.isDockedMode() && el.classList.contains('is-docked')) {
             this._resetKeyboardShift();
             this.followBarsProgress();
+            // Saisie dans la feuille : on (ré)impose la grande marge basse (barres + clavier). Les changements de
+            // géométrie de la feuille (clavier, barres) la remettaient à la valeur normale et le texte de la note
+            // se retrouvait sous la zone visible.
+            const cc = el._zones?.contentContainer;
+            if (cc && isEditingText() && cc.contains(document.activeElement)) {
+                const pad = `${getDynamicBottomPadding(350)}px`;
+                if (cc.style.paddingBottom !== pad) cc.style.paddingBottom = pad;
+                requestEnsureCaretVisible();
+            }
             return;
         }
         // Barre latérale / plein écran : leur contenu défile, ensureCaretVisible() amène le curseur au-dessus du clavier

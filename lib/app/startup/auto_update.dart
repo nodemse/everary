@@ -537,8 +537,7 @@ class AppProgressDialog {
                 const SizedBox(height: AppSpacing.s20),
                 LinearProgressIndicator(
                   value: progress,
-                  valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).primaryColor),
-                  backgroundColor: Colors.grey.shade300,
+                  // Couleurs : thème de l'app (progressIndicatorTheme), lisibles en clair / sombre / nouveau design
                   minHeight: 4,
                 ),
                 const SizedBox(height: AppSpacing.s10),

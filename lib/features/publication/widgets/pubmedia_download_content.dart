@@ -411,8 +411,7 @@ class _PubMediaDownloadContentState extends State<PubMediaDownloadContent> {
       padding: const EdgeInsets.only(top: AppSpacing.s4, bottom: AppSpacing.s8),
       child: LinearProgressIndicator(
         value: value > 0 ? value : null,
-        backgroundColor: Colors.grey.shade300,
-        valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).primaryColor),
+        // Couleurs : thème de l'app (progressIndicatorTheme)
       ),
     );
   }
