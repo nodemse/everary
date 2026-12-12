@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.1.2 (12/12/2026)](#v212-12122026)
 - [v2.1.1 (12/12/2026)](#v211-12122026)
 - [v2.1.0 (12/12/2026)](#v210-12122026)
 - [v2.0.0 (10/12/2026)](#v200-10122026)
@@ -55,6 +56,14 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.1.2 (12/12/2026)
+
+### 🐞 Corrections & Stabilité
+
+- **Linux – AppImage** – L’AppImage ne démarrait pas sur certaines distributions (`libpulsecommon-15.99.so` introuvable) : elle embarquait une copie de PulseAudio incompatible avec celle du système. L’AppImage utilise désormais le son (PulseAudio / PipeWire) du système.
 
 ---
 

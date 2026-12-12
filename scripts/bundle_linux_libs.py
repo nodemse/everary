@@ -27,7 +27,10 @@ for line in urllib.request.urlopen(EXCLUDELIST).read().decode().splitlines():
         excluded.add(line.split()[0])
 # Pile graphique / WebKit : on garde celle du système
 SYSTEM_PREFIXES = ("libwebkit2gtk", "libjavascriptcoregtk", "libgtk-3", "libgdk-3", "libpango", "libcairo",
-                   "libatk", "libgdk_pixbuf", "libsoup", "libwpe", "libmanette", "libgraphene", "libepoxy")
+                   "libatk", "libgdk_pixbuf", "libsoup", "libwpe", "libmanette", "libgraphene", "libepoxy",
+                   # Son : libpulse charge libpulsecommon-<version> (privée, hors ldconfig) qui doit être de la même version
+                   # que libpulse ; on garde donc toute la pile PulseAudio / PipeWire du système.
+                   "libpulse", "libpipewire", "libspa", "libjack")
 
 # nom de bibliothèque -> chemin, d'après ldconfig
 paths = {}
