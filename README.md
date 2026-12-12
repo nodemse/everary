@@ -166,14 +166,14 @@ Everary est **adaptatif** : l'interface s'ajuste automatiquement à la taille de
 ## 📥 Installation
 
 <!-- DOWNLOADS:START (généré par scripts/sync_version_refs.py, ne pas modifier à la main) -->
-Dernière version : **2.0.0** — toutes les versions sont sur la page [**Releases**](https://github.com/nodemse/everary/releases).
+Dernière version : **2.1.0** — toutes les versions sont sur la page [**Releases**](https://github.com/nodemse/everary/releases).
 
 | Plateforme | Fichier | Téléchargement |
 |---|---|---|
-| 🤖 Android (téléphone / tablette) | `everary-2-0-0-arm64-v8a.apk` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.0.0/everary-2-0-0-arm64-v8a.apk) |
-| 🪟 Windows | `everary-2-0-0.msix` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.0.0/everary-2-0-0.msix) |
-| 🍎 macOS | `everary-2-0-0.dmg` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.0.0/everary-2-0-0.dmg) |
-| 🐧 Linux | `everary-2-0-0.AppImage` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.0.0/everary-2-0-0.AppImage) |
+| 🤖 Android (téléphone / tablette) | `everary-2-1-0-arm64-v8a.apk` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.1.0/everary-2-1-0-arm64-v8a.apk) |
+| 🪟 Windows | `everary-2-1-0.msix` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.1.0/everary-2-1-0.msix) |
+| 🍎 macOS | `everary-2-1-0.dmg` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.1.0/everary-2-1-0.dmg) |
+| 🐧 Linux | `everary-2-1-0.AppImage` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.1.0/everary-2-1-0.AppImage) |
 <!-- DOWNLOADS:END -->
 
 ### Android
@@ -197,8 +197,8 @@ Dernière version : **2.0.0** — toutes les versions sont sur la page [**Releas
 Prérequis : un environnement GTK 3 et **WebKitGTK 4.1** (paquet `libwebkit2gtk-4.1-0` sous Debian/Ubuntu, `webkit2gtk4.1` sous Fedora). `libmpv` est déjà inclus dans l'AppImage.
 
 ```bash
-chmod +x everary-2-0-0.AppImage
-./everary-2-0-0.AppImage
+chmod +x everary-2-1-0.AppImage
+./everary-2-1-0.AppImage
 ```
 
 Au premier lancement, Everary s'ajoute tout seul au menu des applications (icône et lanceur dans `~/.local/share`) et se met ensuite à jour automatiquement. Range l'AppImage dans un dossier modifiable (par exemple `~/Applications`, pas `/opt`) pour que la mise à jour puisse le remplacer.
