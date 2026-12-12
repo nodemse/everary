@@ -22,6 +22,8 @@ else
 fi
 # Diagnostic (CI) : liste TOUTES les bibliothèques introuvables d'un coup, sans lancer l'application
 if [ -n "$EVERARY_LIBCHECK" ]; then
+  # Les libs des plugins se résolvent via le dossier lib/ (RUNPATH de l'exécutable) : on l'ajoute pour ldd
+  export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$HERE/usr/bin/lib"
   for f in "$HERE/usr/bin/everary" "$HERE"/usr/bin/lib/*.so* "$LIBS"/*.so*; do ldd "$f" 2>/dev/null | grep 'not found'; done | sort -u
   exit 0
 fi
