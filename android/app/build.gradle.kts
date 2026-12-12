@@ -53,6 +53,14 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Même clé que la release (si key.properties existe) : un build de debug et la version publiée
+            // sont alors interchangeables, on peut les installer l'un par-dessus l'autre sans désinstaller
+            // (donc sans perdre les données).
+            if (keystorePropertiesFile.exists()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
+        }
         release {
             // Utilise la clé release si key.properties existe, sinon la clé debug.
             signingConfig = if (keystorePropertiesFile.exists()) {
