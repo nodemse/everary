@@ -28,9 +28,6 @@ for line in urllib.request.urlopen(EXCLUDELIST).read().decode().splitlines():
 # Pile graphique / WebKit : on garde celle du système
 SYSTEM_PREFIXES = ("libwebkit2gtk", "libjavascriptcoregtk", "libgtk-3", "libgdk-3", "libpango", "libcairo",
                    "libatk", "libgdk_pixbuf", "libsoup", "libwpe", "libmanette", "libgraphene", "libepoxy",
-                   # Son : libpulse charge libpulsecommon-<version> (privée, hors ldconfig) qui doit être de la même version
-                   # que libpulse ; on garde donc toute la pile PulseAudio / PipeWire du système.
-                   "libpulse", "libpipewire", "libspa", "libjack",
                    # GLib et ses dérivés : la pile GTK / WebKit du système (libgudev, libmanette...) utilise
                    # la glib du système ; en embarquer une plus ancienne (celle du CI) provoque
                    # « undefined symbol: g_once_init_enter_pointer » sur les distributions récentes.
@@ -43,6 +40,10 @@ for l in subprocess.run(["ldconfig", "-p"], capture_output=True, text=True, chec
     m = re.match(r"\s*(\S+) \(.*\) => (\S+)", l)
     if m:
         paths.setdefault(m.group(1), m.group(2))
+
+# libpulse dépend de libpulsecommon-<version>, rangée dans un sous-dossier « pulseaudio » absent de ldconfig
+for extra in Path("/usr/lib").glob("*/pulseaudio/libpulsecommon-*.so"):
+    paths.setdefault(extra.name, str(extra))
 
 
 def needed(path):
