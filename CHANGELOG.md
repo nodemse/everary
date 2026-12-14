@@ -67,7 +67,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 
 ### ✨ Nouveautés
 
-- **Version portable pour Windows** – Un fichier `everary-X-Y-Z-windows-portable.zip` est maintenant publié avec chaque release : extrais-le où tu veux et lance `everary.exe`, sans installation ni certificat.
+- **Version portable pour Windows** – Chaque release publie maintenant `everary-X-Y-Z-windows-portable.exe` (un seul fichier : double-clic, il s’extrait dans `%LOCALAPPDATA%\Everary-Portable` et lance l’app, sans droits administrateur ni certificat) ainsi qu’un `.zip` portable à extraire où tu veux.
 - **Nouveautés cumulées** – Quand tu installes une version en sautant des versions intermédiaires (ex. 2.1.4 → 2.1.6), la fenêtre de mise à jour et celle « Quoi de neuf » affichent les changements de **toutes** les versions manquantes (2.1.5 et 2.1.6), de la plus récente à la plus ancienne.
 
 ### 🐞 Corrections & Stabilité
