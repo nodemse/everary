@@ -247,8 +247,19 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
   RouteBase _buildSubRoute() {
     return GoRoute(
       path: 'sub-page',
+      // Après une rotation (ou une restauration de la route), `extra` (la page à afficher) est perdu :
+      // `state.extra as Widget` levait « type 'Null' is not a subtype of type 'Widget' » et vidait
+      // tout l'écran. Sans page à afficher, on revient à la page parente.
+      redirect: (context, state) {
+        if (state.extra is! Widget) {
+          final String loc = state.matchedLocation;
+          final int i = loc.lastIndexOf('/sub-page');
+          return i > 0 ? loc.substring(0, i) : '/';
+        }
+        return null;
+      },
       pageBuilder: (context, state) {
-        final Widget page = state.extra as Widget;
+        final Widget page = (state.extra as Widget?) ?? const SizedBox.shrink();
 
         final Widget wrappedPage = PopScope(
           canPop: false,

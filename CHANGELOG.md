@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.1.8 (14/12/2026)](#v218-14122026)
 - [v2.1.7 (14/12/2026)](#v217-14122026)
 - [v2.1.6 (14/12/2026)](#v216-14122026)
 - [v2.1.5 (14/12/2026)](#v215-14122026)
@@ -63,11 +64,23 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 
 ---
 
+## v2.1.8 (14/12/2026)
+
+### ✨ Nouveautés
+
+- **Installeur Windows (.exe)** – `everary-X-Y-Z-windows-setup.exe` installe l’app (elle apparaît dans « Applications installées », désinstallation possible) et propose un raccourci menu Démarrer et/ou bureau. La version portable `.exe` (un seul fichier, aucune installation) reste disponible.
+
+### 🐞 Corrections & Stabilité
+
+- **Rotation : écran vide avec « type 'Null' is not a subtype of type 'Widget' »** – Une page ouverte par-dessus l’écran principal perdait son contenu après un changement d’orientation et vidait l’écran. L’app revient maintenant à la page précédente au lieu de planter.
+
+---
+
 ## v2.1.7 (14/12/2026)
 
 ### ✨ Nouveautés
 
-- **Version portable pour Windows** – Chaque release publie maintenant `everary-X-Y-Z-windows-portable.exe` (un seul fichier : double-clic, il s’extrait dans `%LOCALAPPDATA%\Everary-Portable` et lance l’app, sans droits administrateur ni certificat) ainsi qu’un `.zip` portable à extraire où tu veux.
+- **Version portable pour Windows** – Chaque release publie maintenant `everary-X-Y-Z-windows-portable.exe` (un seul fichier : double-clic, il s’extrait dans `%LOCALAPPDATA%\Everary-Portable` et lance l’app, sans droits administrateur ni certificat) ainsi qu’un `.zip` portable. à extraire où tu veux.
 - **Nouveautés cumulées** – Quand tu installes une version en sautant des versions intermédiaires (ex. 2.1.4 → 2.1.6), la fenêtre de mise à jour et celle « Quoi de neuf » affichent les changements de **toutes** les versions manquantes (2.1.5 et 2.1.6), de la plus récente à la plus ancienne.
 
 ### 🐞 Corrections & Stabilité

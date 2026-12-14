@@ -130,7 +130,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path "stage/$name" | Out-Null
           Copy-Item "$rel/*" "stage/$name" -Recurse
           Compress-Archive -Path "stage/$name" -DestinationPath "out/$name.zip"
-      - name: Version portable .exe unique (auto-extractible, Inno Setup)
+      - name: Installeur .exe + portable .exe (Inno Setup)
         shell: pwsh
         run: |
           $iscc = (Get-Command ISCC.exe -ErrorAction SilentlyContinue).Source
@@ -139,8 +139,10 @@ jobs:
           $rel = (Get-ChildItem -Path build/windows -Recurse -Filter everary.exe | Select-Object -First 1).Directory.FullName
           & $iscc "/DAppVersion=${{ needs.prepare.outputs.version }}" "/DSourceDir=$rel" "/DOutDir=$PWD\out" "/DOutName=everary-${{ needs.prepare.outputs.dash }}-windows-portable" windows/installer/everary_portable.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup a échoué" }
+          & $iscc "/DAppVersion=${{ needs.prepare.outputs.version }}" "/DSourceDir=$rel" "/DOutDir=$PWD\out" "/DOutName=everary-${{ needs.prepare.outputs.dash }}-windows-setup" windows/installer/everary_setup.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup (installeur) a échoué" }
       - uses: actions/upload-artifact@v4
-        with: { name: windows, path: "out/*.msix\nout/*.zip\nout/*-portable.exe" }
+        with: { name: windows, path: "out/*.msix\nout/*.zip\nout/*-portable.exe\nout/*-setup.exe" }
 
   linux:
     needs: prepare

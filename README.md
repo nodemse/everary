@@ -190,6 +190,8 @@ Dernière version : **2.1.7** — toutes les versions sont sur la page [**Releas
 3. Double-clique sur le fichier `.msix`, puis **Installer**.
 4. Ouvre Everary depuis le menu Démarrer. Les mises à jour suivantes se font depuis l'application.
 
+**Installeur `.exe`** : `everary-X-Y-Z-windows-setup.exe` installe l'app (elle apparaît dans « Applications installées ») et propose un raccourci menu Démarrer et/ou bureau.
+
 **Version portable** : télécharge `everary-X-Y-Z-windows-portable.exe` et double-clique : il s'extrait dans `%LOCALAPPDATA%\Everary-Portable` puis lance l'appli (sans droits administrateur). Variante : le `.zip` portable, à extraire où tu veux puis lancer `everary.exe`. Aucune installation ni certificat requis.
 
 
