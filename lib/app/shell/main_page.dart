@@ -6,6 +6,7 @@ import 'dart:math';
 
 import 'package:desktop_drop/desktop_drop.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:everary/app/shell/back_interceptors.dart';
@@ -861,12 +862,32 @@ class MainPageState extends State<MainPage> {
   }
 
   void _rebuildEntireTree() {
+    if (!mounted) return;
+    // Jamais pendant une phase de construction / de mise en page : une rotation déclenche
+    // plusieurs recalculs et un markNeedsBuild() à ce moment-là lève une assertion (écran rouge
+    // en debug, arbre vide). On reporte à la fin du frame courant.
+    final phase = SchedulerBinding.instance.schedulerPhase;
+    if (phase == SchedulerPhase.persistentCallbacks ||
+        phase == SchedulerPhase.midFrameMicrotasks ||
+        phase == SchedulerPhase.transientCallbacks) {
+      SchedulerBinding.instance.addPostFrameCallback((_) => _rebuildEntireTree());
+      return;
+    }
+
     void rebuild(Element element) {
-      element.markNeedsBuild();
+      // Éléments détachés / en cours de démontage pendant la rotation : on les ignore
+      if (!element.mounted) return;
+      try {
+        element.markNeedsBuild();
+      } catch (_) {
+        return;
+      }
       element.visitChildren(rebuild);
     }
 
-    WidgetsBinding.instance.rootElement?.visitChildren(rebuild);
+    try {
+      WidgetsBinding.instance.rootElement?.visitChildren(rebuild);
+    } catch (_) {}
   }
 
   // --- 1. LE CONTENU (INDEXEDSTACK) ---

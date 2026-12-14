@@ -775,7 +775,7 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
         _initDbWithRetry(() => TilesCacheDatabase().initialize()),
         _initDbWithRetry(() => PdfPublicationsDatabase().initialize()),
         _initDbWithRetry(() => UserdataDatabase().ensureInitialized()),
-        _initDbWithRetry(() => MediatorDatabase().initialize()),
+        _initDbWithRetry(() => MediatorDatabase().ensureInitialized()),
       ]);
     } catch (e, stackTrace) {
       AppLogger.logger.e(

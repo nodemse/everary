@@ -38,9 +38,20 @@ class MediatorDatabase {
   // Initialisation
   // ──────────────────────────────────────────────────────────────────────────
 
+  bool _ready = false;
+  Future<void>? _initFuture;
+
+  /// Ouvre la base si ce n'est pas déjà fait (partage l'ouverture en cours, réessaie après un échec).
+  Future<void> ensureInitialized() async {
+    if (_ready) return;
+    final running = _initFuture ??= initialize().whenComplete(() => _initFuture = null);
+    await running;
+  }
+
   Future<void> initialize() async {
     final mediatorDbPath = getMediatorDatabasePath();
 
+    _ready = false;
     database = await openDatabase(
       mediatorDbPath,
       version: _version,
@@ -48,6 +59,7 @@ class MediatorDatabase {
     );
 
     await _ensureIndexes();
+    _ready = true;
   }
 
   /// Crée les index manquants sur les bases DÉJÀ existantes (onCreate ne

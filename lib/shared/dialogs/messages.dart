@@ -7,6 +7,9 @@ import 'package:everary/core/utils/platform_utils.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/dialogs/app_dialogs.dart';
 
+/// Hauteur du contenu d'un message du bas (texte ou texte + action).
+const double _kBottomMessageContentHeight = 24;
+
 void showBottomMessageWithAction(String message, SnackBarAction? action) {
   final snackBarContext = GlobalKeyService.mainPageKey.currentContext!;
 
@@ -70,35 +73,49 @@ void showBottomMessageWithAction(String message, SnackBarAction? action) {
                   ],
                 )
               : null,
-          child: Row(
-            mainAxisSize: MainAxisSize.max,
-            children: [
-              Expanded(
-                child: Text(
-                  message,
-                  style: TextStyle(
-                    color: isDark ? AppColors.black : AppColors.white,
-                    fontSize: 15,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              if (action != null)
-                TextButton(
-                  onPressed: () {
-                    action.onPressed();
-                    messenger.hideCurrentSnackBar();
-                  },
+          // Hauteur fixe : tous les messages font la même hauteur, avec ou sans action (« Ouvrir »...),
+          // y compris avec le nouveau design (dont le TextButton est plus haut que le texte).
+          child: SizedBox(
+            height: _kBottomMessageContentHeight,
+            child: Row(
+              mainAxisSize: MainAxisSize.max,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Expanded(
                   child: Text(
-                    action.label,
+                    message,
                     style: TextStyle(
-                      color: action.textColor ?? Theme.of(snackBarContext).primaryColor,
-                      fontWeight: FontWeight.bold,
+                      color: isDark ? AppColors.black : AppColors.white,
+                      fontSize: 15,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                if (action != null)
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(0, _kBottomMessageContentHeight),
+                      maximumSize: const Size(double.infinity, _kBottomMessageContentHeight),
+                      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s8),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      visualDensity: VisualDensity.compact,
+                    ),
+                    onPressed: () {
+                      action.onPressed();
+                      messenger.hideCurrentSnackBar();
+                    },
+                    child: Text(
+                      action.label,
+                      style: TextStyle(
+                        color: action.textColor ?? Theme.of(snackBarContext).primaryColor,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 15,
+                      ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.1.4 (14/12/2026)](#v214-14122026)
 - [v2.1.3 (12/12/2026)](#v213-12122026)
 - [v2.1.2 (12/12/2026)](#v212-12122026)
 - [v2.1.0 (12/12/2026)](#v210-12122026)
@@ -56,6 +57,24 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.1.4 (14/12/2026)
+
+### 🐞 Corrections & Stabilité
+
+- **Rotation portrait / paysage** – Durcissement contre l’écran rouge géant (erreur) qui faisait tout disparaître lors du changement d’orientation : la reconstruction de l’interface après redimensionnement ne se fait plus pendant une phase de construction ni sur des éléments en cours de démontage, et une erreur isolée ne peut plus vider l’écran.
+- **Barres (app bar et barre du bas) – stabilité** – Elles ne se bloquent plus « masquées » après de nombreux défilements : les verrous internes du suivi du scroll (changement de page, saut de paragraphe, glissement de la scrollbar) sont libérés automatiquement s’ils restent coincés, un message de calage perdu est rattrapé par un chien de garde côté Flutter, et un message périmé ne peut plus arriver après le calage.
+- **Barres – suivi du scroll plus fluide** – La position des barres est envoyée dans la même image que le scroll (une image de retard en moins) et le calage final (« tout visible » / « tout masqué ») est animé par la page : barres, barre latérale, bouton flottant et fenêtre du bas glissent exactement ensemble, sans à-coup ni décalage au relâchement du doigt.
+- **Fenêtre du bas (portrait)** – Elle suit désormais les barres avec le même décalage que la barre de navigation, y compris pendant le calage, au lieu de sauter d’un coup pendant que les barres finissaient leur animation.
+- **Surlignage – dialogue de base ouvert tout seul** – Le bouton flottant ne réagit plus qu’à un appui qui a commencé sur lui : un « clic fantôme » en fin de surlignage (bouton qui apparaît ou se déplace sous le doigt avec les barres) n’ouvre plus le dialogue de base.
+- **Messages du bas avec action (« Ouvrir »…)** – Tous les messages ont maintenant la même hauteur, avec ou sans bouton d’action, y compris avec le nouveau design (le bouton ne les agrandit plus).
+- **Création d’une note en portrait** – Quand le clavier s’ouvre dans la fenêtre ancrée en bas, elle s’agrandit jusqu’au-dessus du clavier si elle était petite : la note n’est plus cachée sous le clavier. Sa taille normale revient à la fermeture du clavier.
+- **Guide de recherche** – Le chevron est maintenant orienté vers la droite quand l’élément est replié, et vers le bas quand il est déplié (le texte se déroule en dessous), comme dans le reste de l’application.
+- **Favoris** – Sur certains appareils rapides, le message « base de données userdata non chargée » apparaissait parce que les favoris étaient demandés avant l’ouverture des bases : l’ouverture de `userdata.db` et de `mediator.db` est désormais garantie (avec une 2ᵉ tentative) avant la lecture, et si le catalogue n’est pas encore prêt les favoris sont rechargés dès qu’il l’est, au lieu de s’afficher vides.
+- **PDF – défilement impossible** – Un verrou de défilement (`overflow: hidden` / `touch-action: none`) posé pendant un pincement pouvait rester actif après le dézoom et empêcher tout défilement. Il est maintenant levé automatiquement dès qu’aucun geste n’est en cours, et le geste suivant fait défiler la page immédiatement.
+- **Mode image – plus de défilement après un dézoom complet** – Même correction pour les pages image : après avoir tout dézoomé, la page redevient toujours défilable.
 
 ---
 

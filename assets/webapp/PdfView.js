@@ -320,6 +320,7 @@ function setupEventListeners() {
     if (touchPan && !liveIds.has(touchPan.id)) touchPan = null;
     manualScroll = null;
     stopPanInertia();
+    const healedLock = !pinch && tl.length === 1 && healScrollLock();
     plog(`TS touches=${e.touches.length} live=${tl.length} ghost=${ignoredTouches.size} zoom=${userZoom.toFixed(2)} locked=${zoomLocked} anim=${!!zoomAnimFrame} pinch=${!!pinch}`);
     if (tl.length === 0) return;
 
@@ -356,6 +357,8 @@ function setupEventListeners() {
       finishZoomAnimation();
       if (wasLocked && !zoomLocked) { startManualScroll(tl[0], 'fin de dezoom'); return; }
     }
+    // Verrou résiduel levé à l'instant : le navigateur ne défilera pas CE geste, le code s'en charge
+    if (healedLock && !zoomLocked) { startManualScroll(tl[0], 'verrou résiduel'); return; }
     // MODE ZOOM : le doigt déplace la page
     if (zoomLocked) { startPan(tl[0]); return; }
     // MODE SCROLL avec un doigt fantôme encore posé : défilement fait par le code
@@ -408,6 +411,11 @@ function setupEventListeners() {
 
   // --- TOUCHEND / TOUCHCANCEL (passifs) ---
   const onTouchEnd = (e) => {
+    if (e.touches.length === 0) {
+      // Tous les doigts levés : le prochain geste doit pouvoir défiler (voir healScrollLock)
+      setTimeout(healScrollLock, 90);
+      setTimeout(healScrollLock, 400);
+    }
     for (const t of e.changedTouches) touchLastSeen.delete(t.identifier);
     const ch = Array.from(e.changedTouches).filter(t => !ignoredTouches.has(t.identifier));
     for (const t of e.changedTouches) ignoredTouches.delete(t.identifier);
@@ -1174,6 +1182,22 @@ function syncZoomLock() {
   container.style.touchAction = want ? 'none' : '';
   container.classList.toggle('is-zoom-locked', want);
   if (!want) stopPanInertia();
+}
+
+/**
+ * Filet de sécurité : zoom minimum, aucun geste ni animation en cours -> jamais de verrou résiduel
+ * (overflow hidden / touch-action none posés pendant un pincement dont la fin a été perdue). Sans lui le PDF
+ * ne défilait plus du tout. Retourne true si un verrou résiduel vient d'être levé.
+ */
+function healScrollLock() {
+  if (!container || isPinching || zoomAnimFrame) return false;
+  if (userZoom > MIN_ZOOM + 0.001) return false;
+  const stuck = zoomLocked || container.style.overflow === 'hidden' || container.style.touchAction === 'none' ||
+    container.classList.contains('is-zoom-locked');
+  if (!stuck) return false;
+  plog('HEAL: verrou résiduel levé');
+  syncZoomLock();
+  return true;
 }
 
 function stopPanInertia() {

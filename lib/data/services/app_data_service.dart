@@ -691,6 +691,14 @@ class AppDataService {
 
     final Database db = CatalogDatabase().database;
 
+    // Les favoris ont pu être demandés avant l'ouverture du catalogue (appareil rapide) : les publications
+    // restées « brutes » (Map) sont alors rechargées maintenant que catalog.db est prête.
+    if (isFirst && favoritesLoaded.value && favorites.value.any((f) => f is Map)) {
+      unawaited(_guard('favoris (rechargement)', () async {
+        favorites.value = await UserdataDatabase().fetchFavorites();
+      }));
+    }
+
     // ② PRIORITÉ ABSOLUE : texte du jour (tout en haut de la Home) + réunions.
     // Cette requête n'a besoin ni de history : on la lance avant l'ATTACH et avant les
     // favoris, pour qu'elle s'affiche le plus tôt possible.
