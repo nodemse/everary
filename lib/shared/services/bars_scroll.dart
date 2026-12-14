@@ -22,9 +22,17 @@ class BarsScroll {
   bool get driving => _driving;
 
   Timer? _settleTimer;
+  Timer? _watchdog;
 
-  static const Duration _settleDuration = Duration(milliseconds: 160);
+  static const Duration _settleDuration = Duration(milliseconds: 120);
   static const Duration _frame = Duration(milliseconds: 16);
+
+  /// Si plus aucun message n'arrive de la page (message de calage perdu, page quittée en plein geste),
+  /// on cale nous-mêmes les barres : elles ne restent jamais bloquées à mi-course ni masquées à tort.
+  static const Duration _watchdogDelay = Duration(milliseconds: 450);
+
+  VoidCallback? _lastOnShow;
+  VoidCallback? _lastOnHidden;
 
   /// Reçoit la position envoyée par la page web.
   /// [onShow] : réaffiche les barres (état Flutter) si elles étaient masquées.
@@ -37,6 +45,8 @@ class BarsScroll {
   }) {
     final target = value.clamp(0.0, 1.0);
     _driving = true;
+    _lastOnShow = onShow;
+    _lastOnHidden = onHidden;
 
     final main = GlobalKeyService.mainPageKey.currentState;
     final bool hiddenState = main != null && !main.controlsVisible.value;
@@ -45,12 +55,38 @@ class BarsScroll {
     if (!settle) {
       _settleTimer?.cancel();
       progress.value = target;
+      _armWatchdog();
       return;
     }
 
+    _watchdog?.cancel();
     _animateTo(target, () {
       _driving = false;
-      if (target <= 0) onHidden();
+      if (target <= 0) {
+        onHidden();
+      } else {
+        // Barres entièrement revenues : l'état Flutter doit être « visible » même si un onShow a été manqué
+        final m = GlobalKeyService.mainPageKey.currentState;
+        if (m != null && !m.controlsVisible.value) onShow();
+      }
+    });
+  }
+
+  void _armWatchdog() {
+    _watchdog?.cancel();
+    _watchdog = Timer(_watchdogDelay, () {
+      if (!_driving) return;
+      final double target = progress.value >= 0.5 ? 1.0 : 0.0;
+      final onShow = _lastOnShow;
+      final onHidden = _lastOnHidden;
+      _animateTo(target, () {
+        _driving = false;
+        if (target <= 0) {
+          onHidden?.call();
+        } else {
+          onShow?.call();
+        }
+      });
     });
   }
 
@@ -65,6 +101,7 @@ class BarsScroll {
   /// Retour immédiat à « visible » (quitter la page, nouvelle page...).
   void reset() {
     _settleTimer?.cancel();
+    _watchdog?.cancel();
     _driving = false;
     progress.value = 1.0;
   }
@@ -72,7 +109,8 @@ class BarsScroll {
   void _animateTo(double target, VoidCallback onDone) {
     _settleTimer?.cancel();
     final double from = progress.value;
-    if ((from - target).abs() < 0.001) {
+    // Le calage est déjà animé côté page : un petit écart se rattrape tout de suite
+    if ((from - target).abs() < 0.06) {
       progress.value = target;
       onDone();
       return;

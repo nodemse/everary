@@ -87,6 +87,17 @@ class UserdataDatabase {
     await running;
   }
 
+  /// [ensureInitialized] avec une 2e tentative : sur certains appareils la base n'est pas encore
+  /// prête (ou son ouverture vient d'échouer) quand la Home demande les favoris.
+  Future<void> _ensureInitializedWithRetry() async {
+    try {
+      await ensureInitialized();
+    } catch (_) {
+      await Future.delayed(const Duration(milliseconds: 600));
+      await ensureInitialized();
+    }
+  }
+
   Future<void> initialize() async {
     final userdataFilePath = getUserdataDatabasePath();
 
@@ -360,7 +371,13 @@ class UserdataDatabase {
     try {
       // Sur certains téléphones (ex. Samsung rapide) la Home demande les favoris avant que
       // userData.db soit ouverte (ou après un échec d'ouverture) : on garantit l'ouverture.
-      await ensureInitialized();
+      await _ensureInitializedWithRetry();
+      // Les médias favoris sont lus dans mediator.db : même garantie d'ouverture
+      try {
+        await MediatorDatabase().ensureInitialized();
+      } catch (e) {
+        AppLogger.logger.w('Mediator.db indisponible pour les favoris : $e');
+      }
       final rows = await database.rawQuery('''
         SELECT DISTINCT
           loc.BookNumber,
@@ -491,8 +508,13 @@ class UserdataDatabase {
           });
         }
         catch (e) {
-          AppLogger.logger.e('Erreur lors du chargement des favoris', error: e);
-          throw Exception('Échec de chargement des favoris.');
+          // catalog.db pas encore ouverte (la Home demande les favoris avant) : on garde les lignes brutes,
+          // les favoris sont rechargés dès que le catalogue est prêt (voir AppDataService).
+          AppLogger.logger.w('Catalogue indisponible pour les favoris (rechargement ultérieur) : $e');
+          for (final row in publicationsToLoad) {
+            final index = row['index'] as int;
+            orderedFavorites[index] ??= row;
+          }
         }
       }
 

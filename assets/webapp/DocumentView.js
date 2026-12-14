@@ -21,6 +21,7 @@ let progressiveBars = false;
 let keepSystemBars = false; // barres système conservées : leur place reste réservée quand app bar / bottom nav sont masquées
 let barsProgress = 1;
 let barsSettleTimer = null;
+let barsAnimRaf = null;   // calage animé des barres, piloté ici (barres Flutter, sidebar, bouton et feuille du bas bougent ensemble)
 let barsSendPending = false;
 
 let PUBLICATION_SHORT_TITLE, PUBLICATION_PATH;
@@ -708,7 +709,7 @@ function updateSystemInsets(data) {
     if (data.audioPlayerHeight !== undefined)   AUDIO_PLAYER_FIXED_HEIGHT = data.audioPlayerHeight;
     if (data.noteWidgetHeight !== undefined)    NOTE_WIDGET_FIXED_HEIGHT = data.noteWidgetHeight;
     if (data.controlsVisible !== undefined)     controlsVisible = !!data.controlsVisible;
-    if (data.controlsVisible !== undefined && !barsSettleTimer) barsProgress = controlsVisible ? 1 : 0;
+    if (data.controlsVisible !== undefined && !barsSettleTimer && barsAnimRaf === null) barsProgress = controlsVisible ? 1 : 0;
 
     appBarHeight = barsInsetTop(controlsVisible ? 1 : 0);
     bottomNavBarHeight = barsInsetBottom(controlsVisible ? 1 : 0);
@@ -3346,10 +3347,15 @@ async function scrollToWhenStable(scroller, computeY) {
         if (Math.abs(scroller.scrollTop - y) > 1) scroller.scrollTop = y;
     };
 
-    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-    apply();
-    await waitForLayoutReady(scroller, 400);
-    apply();
+    try {
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        apply();
+        await waitForLayoutReady(scroller, 400);
+        apply();
+    } catch (err) {
+        isChangingParagraph = false;   // jamais bloqué si le calage échoue (le scroll des barres en dépend)
+        throw err;
+    }
 
     // Phase de stabilisation en arrière-plan (ne bloque pas l'appelant)
     (async () => {
@@ -4799,8 +4805,13 @@ class DialogWindows {
         const available = Math.max(120, window.innerHeight - top - bottom);
         el.style.bottom = `${bottom}px`;
         el.style.maxHeight = `${available}px`;
-        if (this.dockedHeight > available) el.style.height = `${available}px`;
-        else if (el.style.height !== `${this.dockedHeight}px`) el.style.height = `${this.dockedHeight}px`;
+        // Saisie (clavier ouvert) : la feuille s'agrandit jusqu'au clavier, même si elle était petite, pour que la
+        // note en cours d'écriture ne soit jamais sous le clavier. Sa hauteur « normale » (dockedHeight) est conservée
+        // et revient à la fermeture du clavier.
+        const typing = keyboardInsetFor(el) > 0;
+        const wanted = typing ? available : this.dockedHeight;
+        if (wanted > available) el.style.height = `${available}px`;
+        else if (el.style.height !== `${wanted}px`) el.style.height = `${wanted}px`;
     }
 
     // Hauteur minimale du bottom sheet : la poignée + l'en-tête de la fenêtre (le contenu peut être entièrement replié)
@@ -6454,11 +6465,24 @@ function syncWindowZeroSidebarPlacement() {
     updateDialogTitleContent(dialogElement, winZero.getCurrentTab());
 }
 
+let floatingButtonPressedAt = -1e9;
+function guardedFloatingClick(fn) {
+    return (e) => {
+        if (performance.now() - floatingButtonPressedAt > 1200) return;   // pas d'appui sur le bouton : clic fantôme
+        floatingButtonPressedAt = -1e9;
+        return fn(e);
+    };
+}
+
 function createOrGetFloatingButton() {
     if (floatingButton !== null) return floatingButton;
     floatingButton = document.createElement('div');
 
     floatingButton.classList.add('floating-button', 'jwf-jw-icons-all');
+
+    // Le bouton ne réagit qu'à un appui qui a COMMENCÉ sur lui. Un « click » fantôme (fin d'un surlignage,
+    // bouton qui apparaît / se déplace sous le doigt avec les barres) ouvrait le dialog de base sans appui.
+    floatingButton.addEventListener('pointerdown', () => { floatingButtonPressedAt = performance.now(); }, true);
 
     updateButtonIcon(floatingButton, DIALOG_ICONS['default']);
 
@@ -6499,14 +6523,14 @@ function updateFloatingButtonIconAndAction(btn) {
         if (dialogWindowsHistory.length > 0) {
             const tab = currentDialogWindow?.getCurrentTab();
             updateButtonIcon(btn, DIALOG_ICONS[tab?.type] || DIALOG_ICONS['default']);
-            btn.onclick = () => showBackAllDialogs(true);
+            btn.onclick = guardedFloatingClick(() => showBackAllDialogs(true));
         } else {
             updateButtonIcon(btn, DIALOG_ICONS['default']);
-            btn.onclick = showBaseDialog;
+            btn.onclick = guardedFloatingClick(() => showBaseDialog());
         }
     } else {
         updateButtonIcon(btn, ARROW_BACK);
-        btn.onclick = hideAllDialogs;
+        btn.onclick = guardedFloatingClick(() => hideAllDialogs());
     }
 }
 
@@ -9651,8 +9675,10 @@ function buildVerseInfoDialogOptions(article, verseInfo, href, pid, replace, opt
 
     const setExpandButtonState = (btn, expanded) => {
         if (!btn) return;
-        btn.classList.toggle('jwi-chevron-left', !expanded);
+        // Replié : chevron vers la droite ; déplié : chevron vers le bas (texte déroulé en dessous)
+        btn.classList.toggle('jwi-chevron-right', !expanded);
         btn.classList.toggle('jwi-chevron-down', expanded);
+        btn.classList.remove('jwi-chevron-left');
     };
 
     // Met à jour EN PLACE les surlignages / notes des données déjà affichées (sans redessiner).
@@ -10402,7 +10428,7 @@ function handleExpand(expandArea, contentHtml, expandBtn) {
         expandArea.style.display = 'block';
         repositionAllNotes(expandArea);
         if (expandBtn) {
-            expandBtn.classList.remove('jwi-chevron-left');
+            expandBtn.classList.remove('jwi-chevron-left', 'jwi-chevron-right');
             expandBtn.classList.add('jwi-chevron-down');
         }
     } 
@@ -10411,8 +10437,8 @@ function handleExpand(expandArea, contentHtml, expandBtn) {
         // optionnel : retirer contentHtml et le stocker ailleurs si tu en as encore besoin
         expandArea.innerHTML = ''; 
         if (expandBtn) {
-            expandBtn.classList.remove('jwi-chevron-down');
-            expandBtn.classList.add('jwi-chevron-left');
+            expandBtn.classList.remove('jwi-chevron-down', 'jwi-chevron-left');
+            expandBtn.classList.add('jwi-chevron-right');
         }
     }
 }
@@ -12745,6 +12771,15 @@ function setupScrollBar() {
         isTouchDragging = false;
     });
 
+    // Filet de sécurité : si le touchend de la scrollbar est perdu (scrollbar masquée / retirée pendant le geste),
+    // isTouchDragging restait vrai et les barres ne suivaient plus jamais le scroll.
+    if (!window._touchDraggingSafetyNet) {
+        window._touchDraggingSafetyNet = true;
+        const release = (e) => { if (!e.touches || e.touches.length === 0) isTouchDragging = false; };
+        document.addEventListener('touchend', release, { passive: true, capture: true });
+        document.addEventListener('touchcancel', release, { passive: true, capture: true });
+    }
+
     document.body.appendChild(scrollBar);
 
     showScrollBar(true);
@@ -12771,12 +12806,30 @@ function handleScroll(pageElement) {
     });
 }
 
+// États transitoires qui suspendent le suivi du scroll (changement de page, saut de paragraphe, appui long).
+// Si l'un d'eux reste « vrai » sans jamais être relâché (exception pendant un chargement...), les barres ne
+// bougeaient plus du tout au scroll : au-delà de 4 s de scroll continu bloqué, on les libère.
+let _scrollGuardSince = 0;
+function scrollGuardsBlocking() {
+    if (!(isNavigating || isLongPressing || isChangingParagraph)) { _scrollGuardSince = 0; return false; }
+    const now = performance.now();
+    if (!_scrollGuardSince) _scrollGuardSince = now;
+    if (now - _scrollGuardSince > 4000) {
+        _scrollGuardSince = 0;
+        isNavigating = false;
+        isChangingParagraph = false;
+        if (isLongPressing && !selTouchActive) setLongPressing(false);
+        return false;
+    }
+    return true;
+}
+
 /**
  * Traitement effectif de la logique de scroll (exécuté au maximum 1 fois par frame)
  */
 function processScroll(pageElement) {
     // 1. Sortie immédiate si l'application est dans un état transitoire
-    if (isNavigating || isLongPressing || isChangingParagraph) return;
+    if (scrollGuardsBlocking()) return;
 
     const scrollHeight = pageElement.scrollHeight;
     const clientHeight = pageElement.clientHeight;
@@ -12920,20 +12973,21 @@ function processScroll(pageElement) {
 let lastScrollTop = 0;
 
 // ── Barres qui suivent le scroll (app bar + bottom nav, dessinées par Flutter) ─────────────────────
+function cancelBarsAnim() {
+    if (barsAnimRaf !== null) { cancelAnimationFrame(barsAnimRaf); barsAnimRaf = null; }
+}
+
 function sendBarsProgress(settle) {
-    const send = () => {
-        barsSendPending = false;
-        window.webview_plus.callHandler('onBarsProgress', barsProgress, settle);
-        // La barre latérale suit la même position, dans la même frame que les barres de Flutter
-        updateSidebarTopAndBottomPosition();
-        // Le bouton flottant et la feuille ancrée en bas suivent aussi les barres
-        updateFloatingButtonFollowBars();
-        dialogWindowsHistory.forEach(win => win.followBarsProgress?.());
-    };
-    if (settle) { send(); return; }
-    if (barsSendPending) return;           // une seule mise à jour par frame
-    barsSendPending = true;
-    requestAnimationFrame(send);
+    // Toujours envoyé tout de suite : processScroll() et l'animation de calage tournent déjà dans un
+    // requestAnimationFrame. Un 2e rAF retardait les barres d'une image et pouvait livrer un message
+    // périmé APRÈS le message de calage (barres bloquées à mi-course).
+    barsSendPending = false;
+    try { window.webview_plus.callHandler('onBarsProgress', barsProgress, settle); } catch (_) {}
+    // La barre latérale suit la même position, dans la même frame que les barres de Flutter
+    updateSidebarTopAndBottomPosition();
+    // Le bouton flottant et la feuille ancrée en bas suivent aussi les barres
+    updateFloatingButtonFollowBars();
+    dialogWindowsHistory.forEach(win => win.followBarsProgress?.());
 }
 
 // Le même changement d'état que l'ancien déclenchement « sens du scroll », mais décidé par la position des barres
@@ -12954,6 +13008,7 @@ function commitBarsState(visible) {
 
 function updateBarsFromScroll(delta, scrollTop) {
     const previous = barsProgress;
+    if (barsAnimRaf !== null && (scrollTop <= 0 || Math.abs(delta) >= 1)) cancelBarsAnim(); // nouveau geste : il reprend la main
     if (scrollTop <= 0) {
         barsProgress = 1;
     } else {
@@ -12974,9 +13029,28 @@ function settleBars() {
     barsSettleTimer = null;
     if (!progressiveBars) return;
     if (barsProgress > 0 && barsProgress < 1) {
-        barsProgress = barsProgress >= 0.5 ? 1 : 0;
-        sendBarsProgress(true);
-        commitBarsState(barsProgress === 1);
+        // Calage animé ICI (et non dans Flutter) : barres, sidebar, bouton flottant et feuille du bas
+        // glissent exactement ensemble, image après image.
+        cancelBarsAnim();
+        const from = barsProgress;
+        const to = from >= 0.5 ? 1 : 0;
+        const startTime = performance.now();
+        const DURATION = 160;
+        const step = (now) => {
+            const t = Math.min(1, (now - startTime) / DURATION);
+            if (t >= 1) {
+                barsAnimRaf = null;
+                barsProgress = to;
+                sendBarsProgress(true);
+                commitBarsState(to === 1);
+                return;
+            }
+            const eased = 1 - (1 - t) * (1 - t);
+            barsProgress = from + (to - from) * eased;
+            sendBarsProgress(false);
+            barsAnimRaf = requestAnimationFrame(step);
+        };
+        barsAnimRaf = requestAnimationFrame(step);
     } else {
         sendBarsProgress(true);
     }
@@ -15123,7 +15197,7 @@ async function changePage(direction) {
                 currentIndex++;
                 // 1. Recharger le DOM (la page de droite devient la page centrale)
                 skipPageFade = true;
-                try { await loadPages(currentIndex); } finally { skipPageFade = false; } 
+                try { await loadPages(currentIndex); } catch (err) { console.error('loadPages:', err); } finally { skipPageFade = false; } 
                 
                 // 2. Remettre instantanément le conteneur au centre (-100%) sans animation
                 container.style.transition = "none";
@@ -15142,7 +15216,7 @@ async function changePage(direction) {
                 currentIndex--;
                 // 1. Recharger le DOM (la page de gauche devient la page centrale)
                 skipPageFade = true;
-                try { await loadPages(currentIndex); } finally { skipPageFade = false; }
+                try { await loadPages(currentIndex); } catch (err) { console.error('loadPages:', err); } finally { skipPageFade = false; }
                 
                 // 2. Remettre instantanément le conteneur au centre (-100%) sans animation
                 container.style.transition = "none";
@@ -15252,6 +15326,22 @@ function syncZoomLock() {
         pageCenter.style.touchAction = '';
         stopPanInertia();
     }
+}
+
+/**
+ * Filet de sécurité : image au zoom minimum, aucun geste en cours -> jamais de verrou résiduel (overflow hidden /
+ * touch-action none posés pendant un pincement dont la fin a été perdue). Sans lui la page ne défilait plus du tout
+ * après un dézoom complet. Retourne true si un verrou résiduel vient d'être levé.
+ */
+function healPageScrollLock() {
+    if (isDesktop || typeof pageCenter === 'undefined' || !pageCenter) return false;
+    if (zoomAnimFrame || isZooming || isLongPressing || isSelecting) return false;
+    if (imageZoom > MIN_IMAGE_ZOOM + 0.001) return false;
+    const stuck = zoomLocked || pageCenter.style.overflow === 'hidden' || pageCenter.style.touchAction === 'none';
+    if (!stuck) return false;
+    zoomedEl = null;
+    syncZoomLock();
+    return true;
 }
 
 /** Point de l'image (fractions 0..1) sous (cx, cy) : valable avant ET après un changement d'échelle. */
@@ -15538,6 +15628,10 @@ function setupContainerListeners() {
         stopPanInertia();
         if (tl.length === 0) return;
 
+        // Verrou de défilement resté posé alors que l'image est dézoomée : on le lève, et CE geste (que le navigateur
+        // ne défilera pas, le verrou étant décidé au toucher) est défilé par le code.
+        const healedLock = !pinch && tl.length === 1 && healPageScrollLock();
+
         const zoomTarget = getCurrentZoomableContent();
         // Pointeurs confondus (doublon) : un seul doigt
         if (tl.length >= 2 && !pinch && !pickPinchPair(tl)) tl = [tl[0]];
@@ -15574,6 +15668,8 @@ function setupContainerListeners() {
             finishZoomAnimation();
             if (wasLocked && !zoomLocked) { startManualScroll(tl[0]); isDragging = false; return; }
         }
+
+        if (healedLock && !zoomLocked) { startManualScroll(tl[0]); isDragging = false; return; }
 
         // ── MODE ZOOM : le doigt fait défiler l'image ──
         if (zoomLocked) {
@@ -15698,6 +15794,11 @@ function setupContainerListeners() {
     // --- TOUCH END / CANCEL ---
     const onTouchEnd = (e) => {
         lastTouchTime = Date.now();
+        if (e.touches.length === 0) {
+            // Tous les doigts levés : le prochain geste doit pouvoir défiler (voir healPageScrollLock)
+            setTimeout(healPageScrollLock, 90);
+            setTimeout(healPageScrollLock, 400);
+        }
         for (const t of e.changedTouches) touchLastSeen.delete(t.identifier);
         const ch = touchesWithin(e.changedTouches, container).filter(t => !ignoredTouches.has(t.identifier));
         for (const t of e.changedTouches) ignoredTouches.delete(t.identifier);
