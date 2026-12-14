@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:everary/shared/services/bars_scroll.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:everary/data/models/media/audio.dart';
@@ -1767,6 +1768,8 @@ Future<T?> showPage<T>(Widget page) async {
       keepSystemBars: previousKeepsSystemBars,
     );
     mainPageState.toggleNavBarTransparent(isTransparent);
+    // La page précédente retrouve ses barres exactement comme avant (aucun pilotage de scroll resté en cours)
+    BarsScroll.instance.forceState(isControlsVisible);
   }
 
   GlobalKeyService.mainPageKey.currentState!.removePageFromTab();

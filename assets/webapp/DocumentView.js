@@ -21,6 +21,7 @@ let progressiveBars = false;
 let keepSystemBars = false; // barres système conservées : leur place reste réservée quand app bar / bottom nav sont masquées
 let barsProgress = 1;
 let barsSettleTimer = null;
+let _barsAckAt = 0;
 let barsAnimRaf = null;   // calage animé des barres, piloté ici (barres Flutter, sidebar, bouton et feuille du bas bougent ensemble)
 let barsSendPending = false;
 
@@ -13034,7 +13035,17 @@ function updateBarsFromScroll(delta, scrollTop) {
         const travel = Math.max(getDynamicTopPadding(), 56);   // distance de scroll pour masquer entièrement les barres
         barsProgress = Math.min(1, Math.max(0, barsProgress - delta / travel));
     }
-    if (barsProgress === previous) return;   // rien n'a bougé (barres déjà entièrement visibles ou masquées)
+    if (barsProgress === previous) {
+        // Rien n'a bougé (barres déjà entièrement visibles ou masquées selon la page). Mais Flutter a pu être déréglé
+        // (autre page / fenêtre ouverte puis retour : barres masquées chez lui, « visibles » chez nous) : au plus toutes les
+        // 250 ms de scroll, on lui rappelle l'état d'arrivée, qui réaligne les barres.
+        const t = performance.now();
+        if (t - _barsAckAt > 250 && (barsProgress >= 1 || barsProgress <= 0)) {
+            _barsAckAt = t;
+            sendBarsProgress(true);
+        }
+        return;
+    }
     sendBarsProgress(false);
     if (barsProgress <= 0) commitBarsState(false);
     else if (barsProgress >= 1) commitBarsState(true);

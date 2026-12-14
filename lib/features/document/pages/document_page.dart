@@ -1880,8 +1880,14 @@ class DocumentPageState extends State<DocumentPage>
   Future<void> _syncAfterNavigation() async {
     if (!mounted) return;
     _lastSentNotes = null; // force le renvoi des notes même si la liste de la page n'a pas changé
-    await _sendNotesToWebView();
-    await _refreshDialogsUserdata(rerenderBase: true);
+    // Jamais bloquant : si la WebView ne répond pas tout de suite au retour (page reprise), le handler qui a ouvert
+    // le lien se termine quand même et le suivant (autre lien, autre extrait) reste utilisable.
+    try {
+      await _sendNotesToWebView().timeout(const Duration(seconds: 4));
+      await _refreshDialogsUserdata(rerenderBase: true).timeout(const Duration(seconds: 4));
+    } catch (e) {
+      AppLogger.logger.w('Synchronisation après navigation incomplète : $e');
+    }
   }
 
   /// Saut de page depuis un dialogue : si on arrive sur la page principale (même publication),

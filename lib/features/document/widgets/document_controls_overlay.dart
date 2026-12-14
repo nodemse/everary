@@ -157,7 +157,10 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
   @override
   void dispose() {
     // Les barres reviennent à leur place si la page quitte l'écran pendant un scroll
-    BarsScroll.instance.reset();
+    // Le démontage (page fermée) arrive APRÈS la restauration de la page précédente : on ne remet pas « visible »
+    // à l'aveugle, on s'aligne sur l'état réel des barres globales.
+    final main = GlobalKeyService.mainPageKey.currentState;
+    BarsScroll.instance.forceState(main?.controlsVisible.value ?? true);
     super.dispose();
   }
 
@@ -170,7 +173,13 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
   }
 
   void toggleOnScroll(bool visible) {
-    if (_controlsVisible == visible) return;
+    if (_controlsVisible == visible) {
+      // L'état de cette page est déjà le bon, mais les barres globales ont pu être changées par une autre page
+      // (fenêtre / lien ouvert puis retour) : on les réaligne, sinon elles restaient masquées malgré le scroll.
+      final main = GlobalKeyService.mainPageKey.currentState;
+      if (main != null && main.controlsVisible.value != visible) _updateGlobalNavBarVisibility();
+      return;
+    }
     setState(() {
       _controlsVisible = visible;
       _controlsVisibleSave = visible;

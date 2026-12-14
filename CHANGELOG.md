@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.1.6 (14/12/2026)](#v216-14122026)
 - [v2.1.5 (14/12/2026)](#v215-14122026)
 - [v2.1.4 (14/12/2026)](#v214-14122026)
 - [v2.1.3 (12/12/2026)](#v213-12122026)
@@ -58,6 +59,16 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.1.6 (14/12/2026)
+
+### 🐞 Corrections & Stabilité
+
+- **Barres bloquées après avoir ouvert une autre page** – Après l’ouverture d’un lien ou d’un extrait dans une autre page puis le retour, l’app bar et la barre du bas ne réapparaissaient plus au défilement. La page précédente retrouve maintenant ses barres exactement comme avant l’ouverture (plus de pilotage de scroll resté « en cours »), la fermeture d’une page s’aligne sur l’état réel des barres au lieu de les forcer visibles, et la page rappelle régulièrement leur état à Flutter pendant le défilement pour rattraper tout décalage.
+- **Retour d’un lien ou d’un document** – La synchronisation faite au retour (notes, surlignages, fenêtres) ne peut plus bloquer : elle est limitée dans le temps et ses erreurs sont journalisées, pour que l’ouverture suivante d’un extrait ou d’un document reste possible.
+- **Chevrons du guide de recherche** – Toujours alignés au bord droit de la ligne (jamais collés au texte), tous à la même position.
 
 ---
 

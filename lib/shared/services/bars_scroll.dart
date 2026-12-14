@@ -108,6 +108,15 @@ class BarsScroll {
     progress.value = visible ? 1.0 : 0.0;
   }
 
+  /// Impose l'état des barres, même si la page web les pilotait (retour d'une autre page : l'état d'avant
+  /// l'ouverture est restauré, un pilotage resté « en cours » ne doit plus bloquer les barres).
+  void forceState(bool visible) {
+    _settleTimer?.cancel();
+    _watchdog?.cancel();
+    _driving = false;
+    progress.value = visible ? 1.0 : 0.0;
+  }
+
   /// Retour immédiat à « visible » (quitter la page, nouvelle page...).
   void reset() {
     _settleTimer?.cancel();

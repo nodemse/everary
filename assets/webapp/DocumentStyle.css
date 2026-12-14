@@ -2113,7 +2113,7 @@ body.jw-new-design .article-header-bar-arrow:not([data-expansion-button]) {
 body.jw-new-design .article-header-bar-arrow[data-expansion-button] {
     display: inline-block;
     padding: 10px 6px;
-    margin-inline-start: 4px;
+    margin-inline-start: auto;
     margin-inline-end: 0;
     color: var(--title-color);
     cursor: pointer;
@@ -2279,4 +2279,16 @@ body.cc-theme--dark * {
 html:has(body:not(.cc-theme--dark)),
 body:not(.cc-theme--dark) {
     color-scheme: light;
+}
+
+/* Chevrons toujours collés au bord droit (gauche en RTL) de la ligne, tous alignés verticalement : jamais collés au texte. */
+.article-header-bar > .article-header-bar-arrow,
+.article-header-bar > div > .article-header-bar-arrow {
+    margin-inline-start: auto !important;
+    margin-inline-end: 0 !important;
+    flex-shrink: 0;
+}
+.article-header-bar > div:has(> .article-header-bar-arrow) {
+    flex: 1 1 auto;
+    min-width: 0;
 }
