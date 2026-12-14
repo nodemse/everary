@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.1.7 (14/12/2026)](#v217-14122026)
 - [v2.1.6 (14/12/2026)](#v216-14122026)
 - [v2.1.5 (14/12/2026)](#v215-14122026)
 - [v2.1.4 (14/12/2026)](#v214-14122026)
@@ -59,6 +60,19 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.1.7 (14/12/2026)
+
+### ✨ Nouveautés
+
+- **Version portable pour Windows** – Un fichier `everary-X-Y-Z-windows-portable.zip` est maintenant publié avec chaque release : extrais-le où tu veux et lance `everary.exe`, sans installation ni certificat.
+- **Nouveautés cumulées** – Quand tu installes une version en sautant des versions intermédiaires (ex. 2.1.4 → 2.1.6), la fenêtre de mise à jour et celle « Quoi de neuf » affichent les changements de **toutes** les versions manquantes (2.1.5 et 2.1.6), de la plus récente à la plus ancienne.
+
+### 🐞 Corrections & Stabilité
+
+- **Rotation portrait → paysage** – La reconstruction complète de l’interface après un changement d’orientation attend maintenant 350 ms (fin de la rotation) au lieu de se faire pendant la transition. En release, un widget en erreur n’affiche plus un rectangle gris muet : le début du message d’erreur est affiché et journalisé pour pouvoir le rapporter.
 
 ---
 

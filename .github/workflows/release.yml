@@ -121,8 +121,17 @@ jobs:
           sed -i "s/msix_version: .*/msix_version: $V.0/" pubspec.yaml
           flutter build windows --release
           dart run msix:create --build-windows false --install-certificate false --certificate-path signing/everary.pfx --certificate-password "$MSIX_PFX_PASSWORD" --output-path out --output-name everary-${{ needs.prepare.outputs.dash }}
+      - name: Version portable (dossier Release zippé, sans installation)
+        shell: pwsh
+        run: |
+          $rel = (Get-ChildItem -Path build/windows -Recurse -Filter everary.exe | Select-Object -First 1).Directory.FullName
+          Write-Host "Release dir: $rel"
+          $name = "everary-${{ needs.prepare.outputs.dash }}-windows-portable"
+          New-Item -ItemType Directory -Force -Path "stage/$name" | Out-Null
+          Copy-Item "$rel/*" "stage/$name" -Recurse
+          Compress-Archive -Path "stage/$name" -DestinationPath "out/$name.zip"
       - uses: actions/upload-artifact@v4
-        with: { name: windows, path: out/*.msix }
+        with: { name: windows, path: "out/*.msix\nout/*.zip" }
 
   linux:
     needs: prepare

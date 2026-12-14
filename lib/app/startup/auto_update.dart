@@ -63,7 +63,17 @@ class EveraryAutoUpdater {
         final bool forced = app.mandatory ||
             (app.minSupportedVersion.isNotEmpty && _isNewerVersion(app.minSupportedVersion, currentVersion));
 
-        final String changelog = _htmlToMarkdown(app.changelog);
+        // Toutes les nouveautés entre la version installée et la dernière (ex. 2.1.4 -> 2.1.6 :
+        // 2.1.5 ET 2.1.6). Repli sur le changelog de l'API si le CHANGELOG.md est injoignable.
+        String changelog = _htmlToMarkdown(app.changelog);
+        try {
+          final releases = await getAllReleases();
+          final merged = mergeChangelogs(releases, fromExclusive: currentVersion, toInclusive: app.lastVersion);
+          if (merged.isNotEmpty) changelog = merged;
+        }
+        catch (e) {
+          AppLogger.logger.w('Changelog cumulé indisponible : $e');
+        }
 
         bool done = false;
         do {
@@ -162,6 +172,28 @@ class EveraryAutoUpdater {
     }
     flush();
     return releases;
+  }
+
+  /// Concatène les changelogs des versions `fromExclusive < v <= toInclusive`, de la plus récente
+  /// à la plus ancienne. Sans `fromExclusive`, seule la version `toInclusive` est retournée.
+  static String mergeChangelogs(List<Map<String, dynamic>> releases, {String? fromExclusive, required String toInclusive}) {
+    final parts = <String>[];
+    for (final r in releases) {
+      final v = (r['version'] as String?) ?? '';
+      if (v.isEmpty) continue;
+      if (_isNewerVersion(v, toInclusive)) continue;
+      final inRange = (fromExclusive == null || fromExclusive.isEmpty)
+          ? v == toInclusive
+          : _isNewerVersion(v, fromExclusive);
+      if (!inRange) continue;
+      final ts = DateTime.tryParse((r['timestamp'] as String?) ?? '');
+      final date = ts == null
+          ? ''
+          : ' (${ts.day.toString().padLeft(2, '0')}/${ts.month.toString().padLeft(2, '0')}/${ts.year})';
+      final body = ((r['changelog'] as String?) ?? '').replaceAll(RegExp(r'^###\s', multiLine: true), '##### ');
+      parts.add('##### \u{1F4E2} v$v$date\n\n$body');
+    }
+    return parts.join('\n\n');
   }
 
   static bool _isNewerVersion(String newV, String oldV) {

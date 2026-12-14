@@ -41,6 +41,7 @@ def table_for(lab):
     rows = [
         (lab["android"], f"everary-{dash}-arm64-v8a.apk"),
         ("🪟 Windows", f"everary-{dash}.msix"),
+        ("🪟 Windows (portable, sans installation)", f"everary-{dash}-windows-portable.zip"),
         ("🍎 macOS", f"everary-{dash}.dmg"),
         ("🐧 Linux", f"everary-{dash}.AppImage"),
     ]

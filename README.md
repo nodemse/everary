@@ -188,6 +188,8 @@ Dernière version : **2.1.5** — toutes les versions sont sur la page [**Releas
 3. Double-clique sur le fichier `.msix`, puis **Installer**.
 4. Ouvre Everary depuis le menu Démarrer. Les mises à jour suivantes se font depuis l'application.
 
+**Version portable** : télécharge `everary-X-Y-Z-windows-portable.zip`, extrais-le où tu veux (clé USB, dossier…) puis lance `everary.exe`. Aucune installation ni certificat requis.
+
 
 ### macOS
 1. Ouvre le fichier `.dmg` et glisse **Everary** dans le dossier **Applications**.

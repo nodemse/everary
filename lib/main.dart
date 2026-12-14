@@ -177,6 +177,27 @@ Future<void> _initializeServices(bool isMainWindow) async {
   FlutterError.onError = (FlutterErrorDetails details) {
     AppLogger.logger.e('Flutter Error: ${details.exceptionAsString()}', error: details.exception, stackTrace: details.stack);
   };
+  // En release, Flutter remplace un widget en erreur par un rectangle gris sans aucune info.
+  // On affiche le texte de l'erreur (court) pour pouvoir la rapporter, et on la journalise.
+  if (!kDebugMode) {
+    ErrorWidget.builder = (FlutterErrorDetails details) {
+      final String msg = details.exceptionAsString();
+      final String where = (details.stack?.toString().split('\n').take(4).join('\n')) ?? '';
+      return Directionality(
+        textDirection: TextDirection.ltr,
+        child: ColoredBox(
+          color: const Color(0xFF202020),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(8),
+            child: Text(
+              '${msg.length > 400 ? msg.substring(0, 400) : msg}\n$where',
+              style: const TextStyle(color: Color(0xFFFF8A80), fontSize: 10, decoration: TextDecoration.none),
+            ),
+          ),
+        ),
+      );
+    };
+  }
   PlatformDispatcher.instance.onError = (error, stack) {
     AppLogger.logger.e('Platform Dispatcher:', error: error, stackTrace: stack);
     return true;

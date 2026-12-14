@@ -47,7 +47,13 @@ class WhatsNewDialogService {
         orElse: () => <String, dynamic>{},
       );
 
-      final String changelog = currentRelease['changelog'] as String? ?? '';
+      String changelog = currentRelease['changelog'] as String? ?? '';
+
+      // Plusieurs versions sautées (ex. 2.1.4 -> 2.1.6) : on affiche toutes les nouveautés.
+      if (lastSeenVersion.isNotEmpty) {
+        final merged = EveraryAutoUpdater.mergeChangelogs(releases, fromExclusive: lastSeenVersion, toInclusive: currentVersion);
+        if (merged.isNotEmpty) changelog = merged;
+      }
 
       if (changelog.isEmpty) {
         // Pas de changelog pour cette version : on enregistre quand même.

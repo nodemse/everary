@@ -854,11 +854,16 @@ class MainPageState extends State<MainPage> {
 
     if (previous == null || previous == signature) return;
 
-    // Changement de classe : reconstruction immédiate, hors phase de build (fin de frame).
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      _rebuildEntireTree();
-    });
+    // Changement de classe : reconstruction hors phase de build. Sur mobile (rotation) on attend
+    // que la rotation soit terminée (surfaces vidéo / WebView redimensionnées) avant de tout
+    // reconstruire : reconstruire pendant la transition laissait un écran gris.
+    _resizeDebounce?.cancel();
+    _resizeDebounce = Timer(
+      isDesktop() ? const Duration(milliseconds: 16) : const Duration(milliseconds: 350),
+      () {
+        if (mounted) _rebuildEntireTree();
+      },
+    );
   }
 
   void _rebuildEntireTree() {
