@@ -52,8 +52,7 @@ class TermsService {
 
       await showAppDialog<void>(
         context: context,
-        barrierDismissible:
-            false, // ni clic à côté, ni retour Android, ni Échap
+        barrierDismissible: false, // ni clic à côté, ni retour Android, ni Échap
         useHorizontalPadding: true,
         titleText: i18n().terms_title,
         content: DialogContentHtmlView(

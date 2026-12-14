@@ -86,17 +86,20 @@ String whatsNewLanguagesLabel(List<MepsLanguage> languages) =>
     languages.map((l) => l.vernacularName).join(' · ');
 
 /// Une ligne de la liste : vidéo → WhatsNewMediaItem, nouveauté jw.org → WhatsNewItemWidget.
+///
+/// Chaque ligne a sa propre couche de rendu (RepaintBoundary) : le défilement de l'accueil ne
+/// repeint pas toutes les lignes (images, nuages de téléchargement, progressions) à chaque frame.
 Widget buildWhatsNewRow(Object entry) {
   if (entry is Media) {
-    return WhatsNewMediaItem(
+    return RepaintBoundary(
       key: ValueKey('media_${entry.keySymbol}_${entry.mepsLanguageSymbol}'),
-      media: entry,
+      child: WhatsNewMediaItem(media: entry),
     );
   }
   final item = entry as WhatsNewItem;
-  return WhatsNewItemWidget(
+  return RepaintBoundary(
     key: ValueKey('news_${item.languageSymbol}_${item.link}'),
-    item: item,
+    child: WhatsNewItemWidget(item: item),
   );
 }
 

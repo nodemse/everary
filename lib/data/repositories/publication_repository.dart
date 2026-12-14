@@ -81,6 +81,11 @@ class PublicationRepository {
   }
 
   Publication? getPublicationWithMepsLanguageId(String keySymbol, int issueTagNumber, int mepsLanguageId) {
+    // Accès direct (O(1)) : la clé de la map est `keySymbol_issue_langue` (voir Publication.getUniqueKey).
+    // Appelé à chaque build des favoris de l'accueil ; le balayage de tout le catalogue (milliers de
+    // publications) n'est plus qu'un repli, pour les correspondances par `symbol`.
+    final direct = _publications['${keySymbol}_${issueTagNumber}_$mepsLanguageId'];
+    if (direct != null) return direct;
     return _publications.values.firstWhereOrNull((p) => (p.symbol == keySymbol || p.keySymbol == keySymbol) && p.issueTagNumber == issueTagNumber && p.mepsLanguage.languageId == mepsLanguageId);
   }
 

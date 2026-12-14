@@ -61,6 +61,59 @@ Future<Map<String, dynamic>?> getDatedDocumentForToday(Publication publication) 
   }
 }
 
+/// Textes des [days] prochains jours (aujourd'hui compris), tels que le widget de l'écran d'accueil les affiche :
+/// clé `yyyyMMdd` → texte. Les jours sans texte dans la publication sont simplement absents.
+///
+/// Sert à ce que le widget change tout seul à minuit, SANS ouvrir l'app (il choisit le texte de la date du jour dans
+/// ce lot). Lecture hors ligne dans la base de la publication, déchiffrement dans un isolate.
+Future<Map<String, String>> fetchDailyTextsAhead(Publication publication, {int days = 14}) async {
+  if (!publication.isDownloadedNotifier.value || publication.databasePath == null || publication.hash == null) {
+    return {};
+  }
+
+  final manager = publication.datedTextManager;
+  Database db;
+  bool shouldClose = false;
+  if (manager != null && manager.isReady) {
+    if (!manager.database.isOpen) {
+      manager.database = await openReadOnlyDatabase(publication.databasePath!);
+    }
+    db = manager.database;
+  } else {
+    db = await openReadOnlyDatabase(publication.databasePath!);
+    shouldClose = true;
+  }
+
+  try {
+    final DateTime now = DateTime.now();
+    final Map<String, List<Object>> jobs = {};
+    for (int i = 0; i < days; i++) {
+      final String day = DateFormat('yyyyMMdd').format(DateTime(now.year, now.month, now.day + i));
+      final rows = await db.rawQuery('''
+          SELECT D.Content, DP.BeginPosition, DP.EndPosition
+          FROM DatedText DT
+          JOIN DocumentParagraph DP
+              ON DP.DocumentId = DT.DocumentId
+              AND DP.ParagraphIndex = ((DT.BeginParagraphOrdinal + DT.EndParagraphOrdinal) / 2)
+          JOIN Document D
+              ON D.DocumentId = DT.DocumentId
+          WHERE DT.FirstDateOffset <= ? AND DT.LastDateOffset >= ?;
+          ''', [day, day]);
+      final row = rows.firstOrNull;
+      if (row == null || row['Content'] == null || row['BeginPosition'] == null || row['EndPosition'] == null) continue;
+      jobs[day] = <Object>[row['Content'] as Uint8List, publication.hash!, row['BeginPosition'] as int, row['EndPosition'] as int];
+    }
+    if (jobs.isEmpty) return {};
+    return await compute(_extractParagraphTexts, jobs);
+  } finally {
+    if (shouldClose) await db.close();
+  }
+}
+
+/// Exécuté dans un isolate : n'utilise aucun singleton de l'app.
+Map<String, String> _extractParagraphTexts(Map<String, List<Object>> jobs) =>
+    {for (final e in jobs.entries) e.key: _extractParagraphText(e.value)};
+
 Future<void> fetchVerseOfTheDay(Publication pub) async {
   // 2) Attendre la fin du téléchargement
   if (!pub.isDownloadedNotifier.value) {

@@ -82,12 +82,27 @@ class HomeWidgetService {
   }
 
   /// Texte du jour : [date] et [text] vont ensemble (le widget affiche la date du texte).
-  Future<void> updateDailyText({required String date, required String text, String reference = ''}) =>
+  ///
+  /// [dayKey] (`yyyyMMdd`) = le jour auquel appartient [text]. [ahead] = les textes des jours suivants
+  /// (`yyyyMMdd` → date affichée + texte) : le widget choisit tout seul celui de la date du jour, donc il change
+  /// à minuit même si l'app n'est pas ouverte. Sans ça, il affichait le texte d'hier jusqu'à la prochaine ouverture.
+  Future<void> updateDailyText({
+    required String date,
+    required String text,
+    String reference = '',
+    String dayKey = '',
+    Map<String, ({String date, String text})> ahead = const {},
+  }) =>
       _push(HomeWidgetType.dailyText, {
         'daily_text_label': i18n().widget_daily_text,
         'daily_text_date': date,
         'daily_text_text': text,
         'daily_text_reference': reference,
+        'daily_text_day': dayKey,
+        for (final e in ahead.entries) ...{
+          'daily_text_${e.key}_date': e.value.date,
+          'daily_text_${e.key}_text': e.value.text,
+        },
       });
 
   /// Prochaine réunion. [when] = null → état vide ([title] / [subtitle] expliquent pourquoi).

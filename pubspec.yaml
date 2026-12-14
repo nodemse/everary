@@ -1,10 +1,10 @@
 name: everary
 description: "Everary est une application pour enrichir sa spiritualité au quotidien. Grâce à une interface moderne, une navigation rapide et des fonctionnalités spécialement conçues pour les besoins des Témoins de Jéhovah, Everary facilite l'étude personnelle, la consultation des publications et l'organisation de ses activités spirituelles."
-version: 2.1.10+20110
+version: 2.1.11+20111
 publish_to: "none"
 
 environment:
-  sdk: ^3.14.2
+  sdk: ^3.14.3
 dependencies:
   flutter:
     sdk: flutter
@@ -16,7 +16,7 @@ dependencies:
   collection: ^1.19.1
   uuid: ^4.7.0
 
-  material_ui: ^1.13.0
+  material_ui: ^1.14.0
   cupertino_ui: ^1.1.8
 
   # --- System / Device ---
@@ -27,7 +27,7 @@ dependencies:
   connectivity_plus: ^7.3.1
   open_device_settings: ^1.0.1
   string_similarity: ^2.2.0
-  flutter_local_notifications: ^23.0.4
+  flutter_local_notifications: ^23.1.0
 
   # --- Storage & DB ---
   shared_preferences: ^2.5.6
@@ -35,10 +35,10 @@ dependencies:
   sqflite_common: ^2.5.18
   sqflite_common_ffi: ^2.4.8
 
-  go_router: ^18.2.0
+  go_router: ^18.2.1
 
   # --- File & Crypto ---
-  file_picker: ^13.6.1
+  file_picker: ^13.6.3
   open_file: ^4.0.0
   archive: ^4.7.1
   encrypt: ^5.0.3
@@ -62,7 +62,7 @@ dependencies:
   native_dio_adapter: ^1.8.0
   dio_http2_adapter: ^2.9.0
   
-  webview_plus: ^1.0.2
+  webview_plus: ^1.0.4
   url_launcher: ^6.3.3
   html: ^0.15.8
 
@@ -109,7 +109,7 @@ dependencies:
 
   nearby_connections: ^4.3.0
 
-  home_widget: ^0.10.0
+  home_widget: ^0.11.0
 
   # Rear display support (Xiaomi 18 Pro)
   flutter_presentation_display: ^2.0.9
@@ -153,9 +153,7 @@ msix_config:
   publisher_display_name: Noam
   identity_name: app.nodemse.everary
   logo_path: assets/icons/everary_desktop.png
-  msix_version: 2.1.10.0
-  # Capacités Windows : seul l'accès Internet est utilisé (le scanner QR et le
-  # transfert local ne fonctionnent pas sur Windows ; aucun micro utilisé)
+  msix_version: 2.1.11.0
   capabilities: internetClient
 
 flutter:

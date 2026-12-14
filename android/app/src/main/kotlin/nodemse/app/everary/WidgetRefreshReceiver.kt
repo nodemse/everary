@@ -11,6 +11,8 @@ import android.content.Intent
  */
 class WidgetRefreshReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        // Prochain minuit (l'alarme ne se répète pas toute seule)
+        WidgetUtils.scheduleMidnightRefresh(context)
         listOf<Class<*>>(
             HomeScreenWidgetProvider::class.java, DailyTextWidgetProvider::class.java,
             MeetingWidgetProvider::class.java, MinistryWidgetProvider::class.java,

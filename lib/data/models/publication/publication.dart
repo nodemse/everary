@@ -39,6 +39,10 @@ import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/dialogs/download_dialogs.dart';
 import 'package:everary/shared/dialogs/messages.dart';
 
+// Compilées une seule fois : `Publication.fromJson` est appelé pour chaque ligne du catalogue (milliers).
+final RegExp _windowsPathRegExp = RegExp(r'^[A-Za-z]:[\\/]');
+final RegExp _leadingSlashesRegExp = RegExp(r'^/+');
+
 class Publication {
   int id;
   MepsLanguage mepsLanguage;
@@ -226,7 +230,7 @@ class Publication {
           json['Hash'] != null &&
           json['DatabasePath'] != null &&
           json['Path'] != null;
-      final isWindowsPath = RegExp(r'^[A-Za-z]:[\\/]').hasMatch(val);
+      final isWindowsPath = _windowsPathRegExp.hasMatch(val);
       // Ligne de pub_collections : le chemin (absolu, reconstitué) est forcément local ; inutile
       // d'interroger le disque (I/O synchrone) pour chaque image.
       final isExistingUnixPath = val.startsWith('/') &&
@@ -241,14 +245,15 @@ class Publication {
       if (isDownloadedRecord && !isNetwork) return val;
 
       // Les NameFragment du catalogue sont des chemins relatifs, parfois préfixés par « / ».
-      final fragment = val.replaceFirst(RegExp(r'^/+'), '');
+      final fragment = val.replaceFirst(_leadingSlashesRegExp, '');
       return JwApi.catalogsPublications(fragment, useVersion: false);
     }
 
     PublicationCategory extractCategory() {
       final typeId = json['PublicationTypeId'];
-      if (typeId != null)
+      if (typeId != null) {
         return PublicationCategory.all.firstWhere((e) => e.id == typeId);
+      }
 
       final type = json['PublicationType'];
       if (type != null) {

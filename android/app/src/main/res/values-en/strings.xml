@@ -23,6 +23,7 @@
     <string name="widget_quick_open_desc">Quick access to main features</string>
 
     <string name="w_loading">Loading…</string>
+    <string name="w_daily_tap_to_open">Tap to read today\'s text</string>
     <string name="w_head_meeting">Next meeting</string>
     <string name="w_head_reading">Bible reading</string>
     <string name="w_head_ministry">Ministry</string>

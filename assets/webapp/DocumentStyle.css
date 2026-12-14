@@ -2292,3 +2292,20 @@ body:not(.cc-theme--dark) {
     flex: 1 1 auto;
     min-width: 0;
 }
+
+/* Guide de recherche (et toute ligne d'extrait avec chevron de dépliage) : le conteneur « texte + chevron » doit
+   occuper TOUTE la largeur restante, sinon le chevron se colle au texte quand celui-ci est court (titre qui tient
+   sans « … ») au lieu de rester au bord droit, comme sur les lignes des notes de bas de page.
+   Nécessaire car la règle `body.jw-new-design .article-header-bar > div:not(.publication-extract-cover)`
+   (flex-grow: 0 !important) l'emportait sur le `flex-grow: 1` posé en style en ligne. Plus spécifique : elle gagne. */
+body.jw-new-design .article-header-bar > div:has(> .article-header-bar-arrow[data-expansion-button]) {
+    flex-grow: 1 !important;
+    justify-content: space-between !important;
+    min-width: 0;
+}
+
+/* Même marge droite que les lignes des notes de bas de page (10px de bord + 6px de zone de toucher du chevron) :
+   les chevrons du guide tombent à la même distance du bord, ligne après ligne. */
+body.jw-new-design .article-header-bar:has(> div > .article-header-bar-arrow[data-expansion-button]) {
+    padding-inline-end: 10px;
+}

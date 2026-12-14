@@ -77,16 +77,20 @@ class DeeplinkService {
       GlobalKeyService.mainPageKey.currentState != null &&
       GlobalKeyService.mainPageKey.currentContext != null;
 
-  bool _isDuplicate(String key) {
+  /// Même clé reçue dans la fenêtre [window] = doublon. Les liens ordinaires gardent 5 s (app_links peut
+  /// émettre le lien initial deux fois) ; un clic de widget n'attend que ~1,2 s : sinon un 2e appui sur le même
+  /// widget (retour à l'accueil puis nouvel appui) était ignoré pendant 5 s et « ne faisait rien ».
+  bool _isDuplicate(String key, {Duration window = const Duration(seconds: 5)}) {
     final now = DateTime.now();
     _recent.removeWhere((_, t) => now.difference(t) > const Duration(seconds: 5));
-    if (_recent.containsKey(key)) return true;
+    final last = _recent[key];
+    if (last != null && now.difference(last) < window) return true;
     _recent[key] = now;
     return false;
   }
 
-  void _enqueue(String key, Future<void> Function() task) {
-    if (_isDuplicate(key)) {
+  void _enqueue(String key, Future<void> Function() task, {Duration dedupeWindow = const Duration(seconds: 5)}) {
+    if (_isDuplicate(key, window: dedupeWindow)) {
       debugPrint('Deeplink: doublon ignoré ($key)');
       return;
     }
@@ -180,7 +184,12 @@ class DeeplinkService {
   }
 
   void _onIncomingUri(Uri uri) {
-    _enqueue('uri:$uri', () => handleIncomingUri(uri));
+    final bool isWidgetClick = uri.scheme == 'everary' && uri.host == 'widget';
+    _enqueue(
+      'uri:$uri',
+      () => handleIncomingUri(uri),
+      dedupeWindow: isWidgetClick ? const Duration(milliseconds: 1200) : const Duration(seconds: 5),
+    );
   }
 
   void _onNativeShare(Map<dynamic, dynamic> args) {

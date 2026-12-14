@@ -134,12 +134,16 @@ void _startBackgroundWork() {
 /// instantanément ; la seconde instance reste en réserve pendant que le plugin
 /// en recharge une autre pour la page suivante.
 Future<void> _warmUpWebViews() async {
-  await CopyAssets.webAppReady;
-  // Après le texte du jour et la Home : créer des WebViews coûte cher sur le thread UI.
-  await Future.delayed(const Duration(milliseconds: 3000));
+  // Chromium est déjà démarré en arrière-plan par le plugin (startUpWebView) et le pool est
+  // construit une WebView par temps mort du thread UI : on peut donc commencer tôt, sans saccade.
+  // Le moteur (pool Android, contrôleur WebView2 de réserve, processus WebKit) n'a pas besoin de la
+  // webapp : on ne l'attend pas, pour qu'il soit prêt le plus tôt possible.
+  await Future.delayed(const Duration(milliseconds: 600));
   // Pas pendant que l'utilisateur fait défiler l'accueil (sinon le défilement saccade)
   await UserActivity.waitForScrollIdle();
   await WebviewPlusPreloader.warmUp(count: 2);
+  // Seul le préchargement de la page de lecture a besoin de la webapp copiée.
+  await CopyAssets.webAppReady;
   await UserActivity.waitForScrollIdle();
   await preloadDocumentWebview();
 }

@@ -48,7 +48,10 @@ class MeetingWidgetProvider : SizedWidgetProvider() {
                 // Ouvre directement le document de CETTE réunion (type + date), pas seulement la page Réunions
                 val type = widgetData.getString("meeting_type", "") ?: ""
                 val ts = widgetData.getString("meeting_ts", "") ?: ""
-                val action = if (type.isNotEmpty() && ts.isNotEmpty()) "meeting?type=$type&ts=$ts" else "meetings"
+                // Réunion déjà passée (l'app n'a pas encore recalculé la suivante) : on ouvre la page Réunions,
+                // jamais le document d'une réunion terminée.
+                val upcoming = (ts.toLongOrNull() ?: 0L) > System.currentTimeMillis() - 2 * 3_600_000L
+                val action = if (type.isNotEmpty() && ts.isNotEmpty() && upcoming) "meeting?type=$type&ts=$ts" else "meetings"
                 setOnClickPendingIntent(R.id.widget_container, WidgetUtils.openAction(context, action, id))
             }
             appWidgetManager.updateAppWidget(id, views)

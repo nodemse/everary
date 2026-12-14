@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
+import 'package:flutter/foundation.dart' show compute;
 
 /// XOR constant`getPubKeyIv`
 const List<int> xorKey = [
@@ -59,6 +60,38 @@ String decodeBlobContent(Uint8List contentBlob, String hashPublication) {
   final key = hexToBytes(hashPublication.substring(0, 32));
   final iv = hexToBytes(hashPublication.substring(32));
   return decryptContent(contentBlob, Uint8List.fromList(key), Uint8List.fromList(iv));
+}
+
+/// Taille (octets chiffrés) à partir de laquelle le décodage part dans un isolate : en dessous, le coût de
+/// création de l'isolate dépasserait celui du déchiffrement.
+const int _kDecodeIsolateThresholdBytes = 48 * 1024;
+
+List<String> _decodeBlobsInIsolate(List<Object> args) {
+  final blobs = args[0] as List<Uint8List>;
+  final hash = args[1] as String;
+  return [for (final blob in blobs) decodeBlobContent(blob, hash)];
+}
+
+/// Décode un ou plusieurs blobs (ex. un chapitre de Bible en plusieurs morceaux) et renvoie leur HTML concaténé.
+///
+/// AES-CBC + zlib + UTF-8 sont en Dart pur : le coût est proportionnel à la taille du document. Sur un gros
+/// document, le faire sur le thread UI gelait l'interface (spinner saccadé) pendant le chargement ; au-delà de
+/// [_kDecodeIsolateThresholdBytes], le décodage est donc fait dans un isolate. Résultat identique à
+/// `decodeBlobContent` appelé sur chaque blob.
+Future<String> decodeBlobContentsAsync(List<Uint8List> blobs, String hashPublication) async {
+  int total = 0;
+  for (final blob in blobs) {
+    total += blob.length;
+  }
+  if (total < _kDecodeIsolateThresholdBytes) {
+    final buffer = StringBuffer();
+    for (final blob in blobs) {
+      buffer.write(decodeBlobContent(blob, hashPublication));
+    }
+    return buffer.toString();
+  }
+  final parts = await compute(_decodeBlobsInIsolate, <Object>[blobs, hashPublication]);
+  return parts.join();
 }
 
 /// Décrypte et décompresse le contenu du blob en octets bruts (paragraphe)

@@ -830,15 +830,17 @@ class DocumentPageState extends State<DocumentPage>
 
     String html = '';
     if (!lite) {
+      // Déchiffrement + décompression : dans un isolate pour les gros documents (voir decodeBlobContentsAsync),
+      // pour ne pas figer l'interface pendant le chargement.
       if (doc.isBibleChapter()) {
-        final List<Uint8List> contentBlob = doc.getChapterContent();
-        final buffer = StringBuffer();
-        for (final content in contentBlob) {
-          buffer.write(decodeBlobContent(content, widget.publication.hash!));
-        }
-        html = buffer.toString();
+        html = await decodeBlobContentsAsync(
+          doc.getChapterContent(),
+          widget.publication.hash!,
+        );
       } else {
-        html = decodeBlobContent(doc.content!, widget.publication.hash!);
+        html = await decodeBlobContentsAsync([
+          doc.content!,
+        ], widget.publication.hash!);
       }
 
       html = processImagesHtmlWithPublication(widget.publication, html);

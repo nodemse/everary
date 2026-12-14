@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.1.11 (15/12/2026)](#v2111-15122026)
 - [v2.1.10 (14/12/2026)](#v2110-14122026)
 - [v2.1.9 (14/12/2026)](#v219-14122026)
 - [v2.1.8 (14/12/2026)](#v218-14122026)
@@ -63,6 +64,24 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.1.11 (15/12/2026)
+
+### ⚡ Performances
+
+- **Première WebView beaucoup plus rapide** – Android : le moteur Chromium démarre en arrière-plan dès le lancement (plus de 1 à 2 s à la première ouverture d’un document), et les WebView de réserve sont créées une par une pendant les temps morts, sans plus figer l’accueil. Windows : la WebView suivante est elle aussi instantanée (le contrôleur de réserve est recréé après chaque utilisation). Linux : le processus WebKit reste actif toute la session. Nécessite `webview_plus` 1.0.4.
+- **Gros documents : ouverture plus rapide** – Le découpage du texte en mots (surlignage, sélection) est environ proportionnel à la taille du document : il construit maintenant ses éléments en une fois au lieu d’un par un. Le déchiffrement et la décompression des gros documents se font hors du thread de l’interface, qui ne se fige plus pendant le chargement.
+- **Accueil et favoris plus fluides** – Les favoris retrouvent leur publication directement au lieu de parcourir tout le catalogue à chaque affichage, et chaque ligne de « Nouveautés » est repeinte séparément pendant le défilement. Le chargement du catalogue évite aussi de recompiler deux expressions par publication.
+- **Défilement dans la page document** – Les hauteurs de la barre de défilement et du bouton flottant ne sont plus relues à chaque image (un recalcul de mise en page par image pendant que les barres suivent le doigt).
+
+### 🐞 Corrections & Stabilité
+
+- **Widgets Android : le texte du jour change à minuit tout seul** – Avant, le widget gardait le texte (et la date) d’hier jusqu’à la prochaine ouverture de l’app. Les textes des 14 prochains jours sont maintenant envoyés au widget, qui affiche celui de la date du jour, et une alarme le rafraîchit juste après minuit (en plus du changement de date du système, que certains téléphones bloquent en arrière-plan). Si aucun texte n’est disponible pour le jour, il affiche « Touchez pour lire le texte du jour » au lieu de celui d’hier.
+- **Widgets Android : un 2e appui n’est plus ignoré** – Un appui sur un widget était écarté comme « doublon » s’il suivait le précédent de moins de 5 s (ex. Bible, retour à l’accueil, Bible à nouveau). La fenêtre n’est plus que de 1,2 s : le double envoi du lien au démarrage à froid reste filtré, mais plus vos vrais appuis.
+- **Widget Réunion** – Une fois la réunion passée (+2 h), l’appui ouvre la page Réunions et non plus le document de la réunion terminée.
+- **Guide de recherche : chevrons alignés** – Les chevrons de dépliage restent au bord droit, à la même distance du bord que ceux des notes de bas de page, quelle que soit la longueur du titre (ils se collaient au texte quand il était court).
 
 ---
 

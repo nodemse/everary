@@ -14,6 +14,7 @@ import 'package:everary/core/utils/format_utils.dart';
 import 'package:everary/core/utils/string_utils.dart';
 import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/data/repositories/predication_repository.dart';
+import 'package:everary/data/services/daily_text_service.dart';
 import 'package:everary/data/services/app_data_service.dart';
 import 'package:everary/data/services/meetings_pubs_service.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
@@ -123,13 +124,39 @@ class HomeWidgetSync with WidgetsBindingObserver {
   // ───────────────────────── Texte du jour ─────────────────────────
 
   Future<void> syncDailyText() async {
-    final text = AppDataService().dailyTextHtml.value;
-    if (text.isEmpty) return; // pas encore lu : le widget garde son dernier texte
-
     // Même langue et même format de date que l'en-tête de l'accueil
     final locale = EverarySettings().dailyTextLanguage.value.getSafeLocale().languageCode;
-    final date = capitalize(DateFormat('EEEE d MMMM', locale).format(DateTime.now()));
-    await _service.updateDailyText(date: date, text: text);
+    String label(DateTime d) => capitalize(DateFormat('EEEE d MMMM', locale).format(d));
+
+    final now = DateTime.now();
+    final todayKey = DateFormat('yyyyMMdd').format(now);
+
+    // Textes des 14 prochains jours (lecture hors ligne de la publication) : le widget change seul à minuit.
+    final pub = AppDataService().dailyTextPublication.value;
+    Map<String, String> upcoming = const {};
+    if (pub != null) {
+      try {
+        upcoming = await fetchDailyTextsAhead(pub);
+      } catch (e, s) {
+        AppLogger.logger.w('Widget texte du jour : textes à venir indisponibles', error: e, stackTrace: s);
+      }
+    }
+
+    final text = AppDataService().dailyTextHtml.value.isNotEmpty ? AppDataService().dailyTextHtml.value : (upcoming[todayKey] ?? '');
+    if (text.isEmpty) return; // pas encore lu : le widget garde son dernier texte
+
+    await _service.updateDailyText(
+      date: label(now),
+      text: text,
+      dayKey: todayKey,
+      ahead: {
+        for (final e in upcoming.entries)
+          e.key: (
+            date: label(DateTime(int.parse(e.key.substring(0, 4)), int.parse(e.key.substring(4, 6)), int.parse(e.key.substring(6, 8)))),
+            text: e.value,
+          ),
+      },
+    );
   }
 
   // ───────────────────────── Réunions ─────────────────────────

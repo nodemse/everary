@@ -92,6 +92,36 @@ object WidgetUtils {
         )
     }
 
+    /** Date du jour au format yyyyMMdd (clé des textes à venir envoyés par Flutter). */
+    fun todayKey(): String {
+        val c = Calendar.getInstance()
+        return String.format(java.util.Locale.ROOT, "%04d%02d%02d", c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH))
+    }
+
+    /**
+     * Programme un réaffichage de TOUS les widgets juste après le prochain minuit. Se ré-arme à chaque
+     * réaffichage. C'est le filet de sécurité de DATE_CHANGED (que certains constructeurs bloquent quand l'app
+     * est en arrière-plan) : sans app ouverte, le jour, le texte du jour et les compte à rebours changent quand même.
+     * Alarme inexacte (setAndAllowWhileIdle) : aucune permission « alarme exacte » nécessaire.
+     */
+    fun scheduleMidnightRefresh(context: Context) {
+        try {
+            val alarms = context.getSystemService(Context.ALARM_SERVICE) as android.app.AlarmManager
+            val next = Calendar.getInstance().apply {
+                add(Calendar.DAY_OF_YEAR, 1)
+                set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0)
+                set(Calendar.SECOND, 5); set(Calendar.MILLISECOND, 0)
+            }.timeInMillis
+            val intent = Intent(context, WidgetRefreshReceiver::class.java).setAction(WidgetRefreshReceiver.ACTION_REFRESH)
+            val pending = PendingIntent.getBroadcast(
+                context, 91000, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            alarms.setAndAllowWhileIdle(android.app.AlarmManager.RTC, next, pending)
+        } catch (e: Exception) {
+            // Best-effort : le rafraîchissement horaire (updatePeriodMillis) reste actif
+        }
+    }
+
     /** Nombre de jours (calendaires) entre aujourd'hui et [targetMillis]. Négatif = passé. */
     fun daysUntil(targetMillis: Long): Int {
         fun midnight(ms: Long): Long = Calendar.getInstance().apply {

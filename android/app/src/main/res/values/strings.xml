@@ -28,6 +28,7 @@
 
     <!-- Textes d'aperçu / par défaut -->
     <string name="w_loading">Chargement…</string>
+    <string name="w_daily_tap_to_open">Touchez pour lire le texte du jour</string>
     <string name="w_head_meeting">Prochaine réunion</string>
     <string name="w_head_reading">Lecture biblique</string>
     <string name="w_head_ministry">Service</string>

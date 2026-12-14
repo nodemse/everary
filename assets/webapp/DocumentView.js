@@ -2921,48 +2921,71 @@ function wrapWordsWithSpan(article, isBible) {
 // Les renvois Bible ne sont pas surlignables dans un chapitre ni dans un dialog de verset.
 const isBibleRefLink = el => !!el && el.tagName === 'A' && el.classList.contains('b');
 
+// Perf (chargement des gros documents) : ce découpage mot par mot est le coût dominant à l'ouverture d'une page
+// (proportionnel au nombre de mots). Même DOM produit qu'avant, mais :
+//  - les spans d'un nœud texte sont construits en UNE chaîne HTML parsée en une fois (au lieu de
+//    createElement + className + textContent + appendChild par mot : 3-4 appels DOM par mot) ;
+//  - le verdict « ce parent est-il à ignorer ? » est mémorisé par élément (au lieu de remonter tout l'arbre
+//    pour chaque nœud texte) ;
+//  - le type du token vient des groupes de capture de la regex (au lieu de 3 regex Unicode par token).
+const SKIP_CLASSES_SELECTOR = [...skipClasses].map(c => `.${c}`).join(',');
+const WORD_TOKEN_REGEX = /([\p{L}\p{N}]+(?:[^\p{L}\p{N}\s][\p{L}\p{N}]+)*)|(\s+)|([^\p{L}\p{N}\s])/gu;
+const ZERO_WIDTH_ONLY_REGEX = /^[​-‍⁠﻿]+$/;
+const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;' };
+const escapeTokenHtml = s => s.replace(/[&<>]/g, ch => HTML_ESCAPES[ch]);
+const _wrapTemplate = document.createElement('template');
+
 function processTextNodes(element, protectBibleRefLinks = false) {
-    if (!element || [...skipClasses].some(c => element.closest(`.${c}`)) ||
+    if (!element || element.closest(SKIP_CLASSES_SELECTOR) ||
         (protectBibleRefLinks && element.closest('a.b'))) return;
 
-    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, {
-        acceptNode: (node) => {
-            for (let p = node.parentElement; p && p !== element; p = p.parentElement) {
-                const tag = p.tagName.toLowerCase();
-                if (tag === 'sup' || tag === 'rt') return NodeFilter.FILTER_REJECT;
-                if (protectBibleRefLinks && isBibleRefLink(p)) return NodeFilter.FILTER_REJECT;
-                if ([...p.classList].some(c => skipClasses.has(c))) return NodeFilter.FILTER_REJECT;
+    // Verdict mémorisé par élément parent : « lui ou l'un de ses ancêtres (jusqu'à `element` exclu) est ignoré »
+    const rejected = new Map();
+    const isRejected = (p) => {
+        if (!p || p === element) return false;
+        const known = rejected.get(p);
+        if (known !== undefined) return known;
+        const tag = p.tagName.toLowerCase();
+        let verdict = tag === 'sup' || tag === 'rt' || (protectBibleRefLinks && isBibleRefLink(p));
+        if (!verdict) {
+            const cl = p.classList;
+            for (let i = 0; i < cl.length; i++) {
+                if (skipClasses.has(cl[i])) { verdict = true; break; }
             }
-            return NodeFilter.FILTER_ACCEPT;
         }
+        if (!verdict) verdict = isRejected(p.parentElement);
+        rejected.set(p, verdict);
+        return verdict;
+    };
+
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, {
+        acceptNode: (node) => isRejected(node.parentElement) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
     });
 
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
 
-    const combinedRegex = /[\p{L}\p{N}]+(?:[^\p{L}\p{N}\s][\p{L}\p{N}]+)*|\s+|[^\p{L}\p{N}\s]/gu;
-
     for (const node of nodes) {
-        const fragment = document.createDocumentFragment();
+        let html = '';
 
-        for (const match of node.textContent.matchAll(combinedRegex)) {
-            const token = match[0];
-
-            // espace ou caractère invisible (ex. &ZeroWidthSpace;) : wrappé dans <span class="escape">
-            // pour permettre la sélection continue (classe .selected) et le surlignage
-            if (!/\S/.test(token) || /^[\u200B-\u200D\u2060\uFEFF]+$/.test(token)) {
-                const escapeSpan = document.createElement('span');
-                escapeSpan.className = 'escape';
-                escapeSpan.textContent = token;
-                fragment.appendChild(escapeSpan);
+        for (const match of node.textContent.matchAll(WORD_TOKEN_REGEX)) {
+            if (match[1] !== undefined) {
+                html += `<span class="word">${escapeTokenHtml(match[1])}</span>`;
                 continue;
             }
-            const span = document.createElement('span');
-            span.className = /[\p{L}\p{N}]/u.test(token) ? 'word' : 'punctuation';
-            span.textContent = token;
-            fragment.appendChild(span);
+            const token = match[0];
+            // espace ou caractère invisible (ex. &ZeroWidthSpace;) : wrappé dans <span class="escape">
+            // pour permettre la sélection continue (classe .selected) et le surlignage
+            if (match[2] !== undefined || ZERO_WIDTH_ONLY_REGEX.test(token)) {
+                html += `<span class="escape">${escapeTokenHtml(token)}</span>`;
+                continue;
+            }
+            html += `<span class="punctuation">${escapeTokenHtml(token)}</span>`;
         }
-        node.parentNode.replaceChild(fragment, node);
+        if (!html) continue;
+
+        _wrapTemplate.innerHTML = html;
+        node.parentNode.replaceChild(_wrapTemplate.content, node);
     }
 }
 
@@ -6636,10 +6659,25 @@ function updateScrollBarAndArrows() {
 }
 
 // Le bouton flottant descend / monte avec la bottom nav pendant le scroll (même progression que les barres)
+// Hauteur d'un élément, relue au plus toutes les 300 ms. `offsetHeight` force un recalcul synchrone de la mise en
+// page quand des styles ont été écrits juste avant ; or, pendant le suivi des barres (une fois par frame), la barre
+// latérale et la feuille du bas viennent d'être modifiées : sans cache, chaque frame de scroll payait un layout forcé.
+// Une valeur à 0 (élément masqué) n'est jamais mémorisée.
+const _heightCache = new WeakMap();
+function cachedHeightOf(el) {
+    if (!el) return 0;
+    const now = performance.now();
+    const hit = _heightCache.get(el);
+    if (hit && now - hit.t < 300) return hit.h;
+    const h = el.offsetHeight;
+    if (h > 0) _heightCache.set(el, { h, t: now });
+    return h;
+}
+
 function updateFloatingButtonFollowBars() {
     if (!floatingButton) return;
     const r = progressiveBars ? barsProgress : 1;
-    const travel = (parseFloat(floatingButton.style.bottom) || 15) + (floatingButton.offsetHeight || 56) + 12;
+    const travel = (parseFloat(floatingButton.style.bottom) || 15) + (cachedHeightOf(floatingButton) || 56) + 12;
     const shift = (1 - r) * travel;
     floatingButton.style.transform = shift > 0.5 ? `translateY(${shift}px)` : '';
     if (presentationButton) presentationButton.style.transform = floatingButton.style.transform;
@@ -12975,7 +13013,7 @@ function processScroll(pageElement) {
     if (scrollableHeight > 0) {
         const scrollRatio = scrollTop / scrollableHeight;
         // On calcule la position Top théorique pour que l'image de la scrollbar suive le document
-        const scrollBarTop = currentAppBarHeight + (visibleHeight - scrollBar.offsetHeight) * scrollRatio;
+        const scrollBarTop = currentAppBarHeight + (visibleHeight - cachedHeightOf(scrollBar)) * scrollRatio;
 
         // Optimisation majeure : Modification en "transform: translateY" au lieu de "top"
         // Cela évite de recalculer l'arbre de rendu (Reflow / Layout Thrashing) en utilisant le GPU.
