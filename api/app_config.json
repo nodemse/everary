@@ -2,39 +2,39 @@
   "app": {
     "enabled": true,
     "mandatory": false,
-    "lastVersion": "2.1.5",
+    "lastVersion": "2.1.6",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-1-5-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.1.5/everary-2-1-5-arm64-v8a.apk"
+          "name": "everary-2-1-6-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.1.6/everary-2-1-6-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-1-5-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.1.5/everary-2-1-5-armeabi-v7a.apk"
+          "name": "everary-2-1-6-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.1.6/everary-2-1-6-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-1-5-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.1.5/everary-2-1-5-x86_64.apk"
+          "name": "everary-2-1-6-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.1.6/everary-2-1-6-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-1-5.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.1.5/everary-2-1-5.msix"
+        "name": "everary-2-1-6.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.1.6/everary-2-1-6.msix"
       },
       "linux": {
-        "name": "everary-2-1-5.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.1.5/everary-2-1-5.AppImage"
+        "name": "everary-2-1-6.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.1.6/everary-2-1-6.AppImage"
       },
       "macos": {
-        "name": "everary-2-1-5.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.1.5/everary-2-1-5.dmg"
+        "name": "everary-2-1-6.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.1.6/everary-2-1-6.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.1.5 (14/12/2026)\n\n##### 🐞 Corrections & Stabilité\n\n- **Rotation (pages document, texte du jour et lecteur vidéo)** – Les calculs de taille d’écran (`AppDimensions`) lisaient le contexte de la page principale avec `currentContext!` : pendant une rotation, ce contexte pouvait être absent ou en cours de reconstruction, ce qui levait une exception dans le `build` de ces trois pages (écran rouge, tout disparaît). Ils se rabattent maintenant sur la taille de la vue Flutter et ne peuvent plus échouer.\n- **Clavier et fenêtre du bas (création de note)** – L’application n’est jamais redimensionnée par le clavier (`adjustNothing`) : la page web ne voyait donc jamais le clavier et la note se retrouvait dessous. Flutter transmet désormais la hauteur du clavier à la page (document et texte du jour) : la fenêtre ancrée en bas est **agrandie jusqu’au-dessus du clavier**, même si elle était toute petite (c’est la taille de la fenêtre qui change, pas seulement l’onglet de la note), puis reprend sa taille à la fermeture du clavier. Même chose pour les fenêtres flottantes.\n- **Barres et fenêtres 100 % synchronisées** – La page envoie à Flutter la distance exacte (en pixels) que parcourent l’app bar et la barre du bas ; Flutter les translate de cette même distance, celle qui sert aussi à caler la barre latérale et la fenêtre du bas. Plus d’espace entre la fenêtre du bas et la barre de navigation pendant le défilement.\n- **Guide de recherche – chevron pour déplier** – Avec le nouveau design, le chevron des lignes du guide de recherche (et des notes de bas de page dépliables) était masqué : rien n’indiquait qu’on pouvait dérouler le texte. Il est de nouveau visible (vers la droite replié, vers le bas déplié) avec une zone de toucher plus grande."
+    "changelog": "##### 📢 Mise à jour – v2.1.6 (14/12/2026)\n\n##### 🐞 Corrections & Stabilité\n\n- **Barres bloquées après avoir ouvert une autre page** – Après l’ouverture d’un lien ou d’un extrait dans une autre page puis le retour, l’app bar et la barre du bas ne réapparaissaient plus au défilement. La page précédente retrouve maintenant ses barres exactement comme avant l’ouverture (plus de pilotage de scroll resté « en cours »), la fermeture d’une page s’aligne sur l’état réel des barres au lieu de les forcer visibles, et la page rappelle régulièrement leur état à Flutter pendant le défilement pour rattraper tout décalage.\n- **Retour d’un lien ou d’un document** – La synchronisation faite au retour (notes, surlignages, fenêtres) ne peut plus bloquer : elle est limitée dans le temps et ses erreurs sont journalisées, pour que l’ouverture suivante d’un extrait ou d’un document reste possible.\n- **Chevrons du guide de recherche** – Toujours alignés au bord droit de la ligne (jamais collés au texte), tous à la même position."
   },
   "resources": {
     "fonts": {
