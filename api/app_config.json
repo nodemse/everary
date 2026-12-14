@@ -2,39 +2,39 @@
   "app": {
     "enabled": true,
     "mandatory": false,
-    "lastVersion": "2.1.6",
+    "lastVersion": "2.1.7",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-1-6-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.1.6/everary-2-1-6-arm64-v8a.apk"
+          "name": "everary-2-1-7-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.1.7/everary-2-1-7-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-1-6-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.1.6/everary-2-1-6-armeabi-v7a.apk"
+          "name": "everary-2-1-7-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.1.7/everary-2-1-7-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-1-6-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.1.6/everary-2-1-6-x86_64.apk"
+          "name": "everary-2-1-7-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.1.7/everary-2-1-7-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-1-6.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.1.6/everary-2-1-6.msix"
+        "name": "everary-2-1-7.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.1.7/everary-2-1-7.msix"
       },
       "linux": {
-        "name": "everary-2-1-6.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.1.6/everary-2-1-6.AppImage"
+        "name": "everary-2-1-7.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.1.7/everary-2-1-7.AppImage"
       },
       "macos": {
-        "name": "everary-2-1-6.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.1.6/everary-2-1-6.dmg"
+        "name": "everary-2-1-7.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.1.7/everary-2-1-7.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.1.6 (14/12/2026)\n\n##### 🐞 Corrections & Stabilité\n\n- **Barres bloquées après avoir ouvert une autre page** – Après l’ouverture d’un lien ou d’un extrait dans une autre page puis le retour, l’app bar et la barre du bas ne réapparaissaient plus au défilement. La page précédente retrouve maintenant ses barres exactement comme avant l’ouverture (plus de pilotage de scroll resté « en cours »), la fermeture d’une page s’aligne sur l’état réel des barres au lieu de les forcer visibles, et la page rappelle régulièrement leur état à Flutter pendant le défilement pour rattraper tout décalage.\n- **Retour d’un lien ou d’un document** – La synchronisation faite au retour (notes, surlignages, fenêtres) ne peut plus bloquer : elle est limitée dans le temps et ses erreurs sont journalisées, pour que l’ouverture suivante d’un extrait ou d’un document reste possible.\n- **Chevrons du guide de recherche** – Toujours alignés au bord droit de la ligne (jamais collés au texte), tous à la même position."
+    "changelog": "##### 📢 Mise à jour – v2.1.7 (14/12/2026)\n\n##### ✨ Nouveautés\n\n- **Version portable pour Windows** – Chaque release publie maintenant `everary-X-Y-Z-windows-portable.exe` (un seul fichier : double-clic, il s’extrait dans `%LOCALAPPDATA%\\Everary-Portable` et lance l’app, sans droits administrateur ni certificat) ainsi qu’un `.zip` portable à extraire où tu veux.\n- **Nouveautés cumulées** – Quand tu installes une version en sautant des versions intermédiaires (ex. 2.1.4 → 2.1.6), la fenêtre de mise à jour et celle « Quoi de neuf » affichent les changements de **toutes** les versions manquantes (2.1.5 et 2.1.6), de la plus récente à la plus ancienne.\n\n##### 🐞 Corrections & Stabilité\n\n- **Rotation portrait → paysage** – La reconstruction complète de l’interface après un changement d’orientation attend maintenant 350 ms (fin de la rotation) au lieu de se faire pendant la transition. En release, un widget en erreur n’affiche plus un rectangle gris muet : le début du message d’erreur est affiché et journalisé pour pouvoir le rapporter."
   },
   "resources": {
     "fonts": {
