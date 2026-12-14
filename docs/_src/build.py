@@ -121,7 +121,7 @@ LANGS = {
         "dl_android": "Téléphone et tablette. Fichier .apk",
         "dl_android_more": f'Appareil ancien : <a href="{DL}/everary-{DASH}-armeabi-v7a.apk">version 32 bits</a>. Émulateur : <a href="{DL}/everary-{DASH}-x86_64.apk">x86_64</a>.',
         "dl_windows": "Windows 10 et 11. Installeur .exe",
-        "dl_windows_more": f'Sans installation : <a href="{DL}/everary-{DASH}-windows-portable.exe">version portable (.exe)</a> ou <a href="{DL}/everary-{DASH}-windows-portable.zip">.zip</a>. Paquet : <a href="{DL}/everary-{DASH}.msix">.msix</a> avec le <a href="{DL}/everary.cer">certificat everary.cer</a>.',
+        "dl_windows_more": f'Sans installation : <a href="{DL}/everary-{DASH}-windows-portable.exe">version portable (.exe)</a>. Paquet : <a href="{DL}/everary-{DASH}.msix">.msix</a> avec le <a href="{DL}/everary.cer">certificat everary.cer</a>.',
         "dl_macos": "Fichier .dmg",
         "dl_linux": "Fichier .AppImage",
         "dl_linux_more": f"Nécessite GTK 3 et WebKitGTK 4.1 (paquet <code>libwebkit2gtk-4.1-0</code> sous Debian/Ubuntu). <code>libmpv</code> est inclus. Mise à jour automatique. <a href=\"{DL}/everary-{DASH}-linux.tar.gz\">Archive .tar.gz</a> (conserve le droit d'exécution).",

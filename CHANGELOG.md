@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.1.9 (14/12/2026)](#v219-14122026)
 - [v2.1.8 (14/12/2026)](#v218-14122026)
 - [v2.1.7 (14/12/2026)](#v217-14122026)
 - [v2.1.6 (14/12/2026)](#v216-14122026)
@@ -61,6 +62,14 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.1.9 (14/12/2026)
+
+### ✨ Nouveautés
+
+- **Portable Windows plus fiable** – `everary-X-Y-Z-windows-portable.exe` est maintenant un petit lanceur gratuit et sans dépendance qui embarque l’app : un seul fichier, aucune installation ni droits administrateur. Au premier lancement (ou après une mise à jour) l’app est extraite une fois dans `%LOCALAPPDATA%\Everary-Portable`, puis les lancements suivants démarrent directement. Le zip portable est supprimé : l’installeur `.exe`, le portable `.exe` et le `.msix` restent disponibles.
 
 ---
 

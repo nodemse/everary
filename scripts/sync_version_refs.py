@@ -43,7 +43,6 @@ def table_for(lab):
         ("🪟 Windows", f"everary-{dash}.msix"),
         ("🪟 Windows (installeur .exe)", f"everary-{dash}-windows-setup.exe"),
         ("🪟 Windows (portable, .exe unique)", f"everary-{dash}-windows-portable.exe"),
-        ("🪟 Windows (portable, zip)", f"everary-{dash}-windows-portable.zip"),
         ("🍎 macOS", f"everary-{dash}.dmg"),
         ("🐧 Linux", f"everary-{dash}.AppImage"),
     ]

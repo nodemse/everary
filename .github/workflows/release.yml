@@ -121,28 +121,28 @@ jobs:
           sed -i "s/msix_version: .*/msix_version: $V.0/" pubspec.yaml
           flutter build windows --release
           dart run msix:create --build-windows false --install-certificate false --certificate-path signing/everary.pfx --certificate-password "$MSIX_PFX_PASSWORD" --output-path out --output-name everary-${{ needs.prepare.outputs.dash }}
-      - name: Version portable (dossier Release zippé, sans installation)
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.22" }
+      - name: Portable .exe unique (lanceur Go + zip embarqué) et installeur (Inno Setup)
         shell: pwsh
         run: |
           $rel = (Get-ChildItem -Path build/windows -Recurse -Filter everary.exe | Select-Object -First 1).Directory.FullName
-          Write-Host "Release dir: $rel"
-          $name = "everary-${{ needs.prepare.outputs.dash }}-windows-portable"
-          New-Item -ItemType Directory -Force -Path "stage/$name" | Out-Null
-          Copy-Item "$rel/*" "stage/$name" -Recurse
-          Compress-Archive -Path "stage/$name" -DestinationPath "out/$name.zip"
-      - name: Installeur .exe + portable .exe (Inno Setup)
-        shell: pwsh
-        run: |
+          $v = "${{ needs.prepare.outputs.version }}"
+          $dash = "${{ needs.prepare.outputs.dash }}"
+          # 1) Portable : le zip de l'app est embarqué dans un petit lanceur Go (un seul .exe, aucune dépendance)
+          Compress-Archive -Path "$rel/*" -DestinationPath windows/portable/payload.zip
+          Push-Location windows/portable
+          go build -ldflags "-H=windowsgui -s -w -X main.version=$v" -o "../../out/everary-$dash-windows-portable.exe" .
+          if ($LASTEXITCODE -ne 0) { throw "Build du lanceur portable échoué" }
+          Pop-Location
+          # 2) Installeur classique (menu Démarrer / bureau / programmes installés)
           $iscc = (Get-Command ISCC.exe -ErrorAction SilentlyContinue).Source
           if (-not $iscc) { $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" }
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" }
-          $rel = (Get-ChildItem -Path build/windows -Recurse -Filter everary.exe | Select-Object -First 1).Directory.FullName
-          & $iscc "/DAppVersion=${{ needs.prepare.outputs.version }}" "/DSourceDir=$rel" "/DOutDir=$PWD\out" "/DOutName=everary-${{ needs.prepare.outputs.dash }}-windows-portable" windows/installer/everary_portable.iss
-          if ($LASTEXITCODE -ne 0) { throw "Inno Setup a échoué" }
-          & $iscc "/DAppVersion=${{ needs.prepare.outputs.version }}" "/DSourceDir=$rel" "/DOutDir=$PWD\out" "/DOutName=everary-${{ needs.prepare.outputs.dash }}-windows-setup" windows/installer/everary_setup.iss
+          & $iscc "/DAppVersion=$v" "/DSourceDir=$rel" "/DOutDir=$PWD\out" "/DOutName=everary-$dash-windows-setup" windows/installer/everary_setup.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup (installeur) a échoué" }
       - uses: actions/upload-artifact@v4
-        with: { name: windows, path: "out/*.msix\nout/*.zip\nout/*-portable.exe\nout/*-setup.exe" }
+        with: { name: windows, path: "out/*.msix\nout/*-portable.exe\nout/*-setup.exe" }
 
   linux:
     needs: prepare

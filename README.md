@@ -173,7 +173,6 @@ Dernière version : **2.1.7** — toutes les versions sont sur la page [**Releas
 | 🤖 Android (téléphone / tablette) | `everary-2-1-7-arm64-v8a.apk` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.1.7/everary-2-1-7-arm64-v8a.apk) |
 | 🪟 Windows | `everary-2-1-7.msix` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.1.7/everary-2-1-7.msix) |
 | 🪟 Windows (portable, .exe unique) | `everary-2-1-7-windows-portable.exe` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.1.7/everary-2-1-7-windows-portable.exe) |
-| 🪟 Windows (portable, zip) | `everary-2-1-7-windows-portable.zip` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.1.7/everary-2-1-7-windows-portable.zip) |
 | 🍎 macOS | `everary-2-1-7.dmg` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.1.7/everary-2-1-7.dmg) |
 | 🐧 Linux | `everary-2-1-7.AppImage` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.1.7/everary-2-1-7.AppImage) |
 <!-- DOWNLOADS:END -->
@@ -192,7 +191,7 @@ Dernière version : **2.1.7** — toutes les versions sont sur la page [**Releas
 
 **Installeur `.exe`** : `everary-X-Y-Z-windows-setup.exe` installe l'app (elle apparaît dans « Applications installées ») et propose un raccourci menu Démarrer et/ou bureau.
 
-**Version portable** : télécharge `everary-X-Y-Z-windows-portable.exe` et double-clique : il s'extrait dans `%LOCALAPPDATA%\Everary-Portable` puis lance l'appli (sans droits administrateur). Variante : le `.zip` portable, à extraire où tu veux puis lancer `everary.exe`. Aucune installation ni certificat requis.
+**Version portable** : `everary-X-Y-Z-windows-portable.exe` est un seul fichier, sans installation ni droits administrateur : double-clique et l'app s'ouvre (au premier lancement elle est extraite une fois dans `%LOCALAPPDATA%\Everary-Portable`, les lancements suivants sont immédiats).
 
 
 ### macOS
@@ -602,7 +601,6 @@ Dernière version : **2.1.7** — toutes les versions sont sur la page [**Releas
 | 🤖 Android (téléphone / tablette) | `everary-2-1-7-arm64-v8a.apk` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.1.7/everary-2-1-7-arm64-v8a.apk) |
 | 🪟 Windows | `everary-2-1-7.msix` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.1.7/everary-2-1-7.msix) |
 | 🪟 Windows (portable, .exe unique) | `everary-2-1-7-windows-portable.exe` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.1.7/everary-2-1-7-windows-portable.exe) |
-| 🪟 Windows (portable, zip) | `everary-2-1-7-windows-portable.zip` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.1.7/everary-2-1-7-windows-portable.zip) |
 | 🍎 macOS | `everary-2-1-7.dmg` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.1.7/everary-2-1-7.dmg) |
 | 🐧 Linux | `everary-2-1-7.AppImage` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.1.7/everary-2-1-7.AppImage) |
 <!-- DOWNLOADS:END -->
