@@ -2,39 +2,39 @@
   "app": {
     "enabled": true,
     "mandatory": false,
-    "lastVersion": "2.1.10",
+    "lastVersion": "2.1.11",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-1-10-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.1.10/everary-2-1-10-arm64-v8a.apk"
+          "name": "everary-2-1-11-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.1.11/everary-2-1-11-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-1-10-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.1.10/everary-2-1-10-armeabi-v7a.apk"
+          "name": "everary-2-1-11-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.1.11/everary-2-1-11-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-1-10-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.1.10/everary-2-1-10-x86_64.apk"
+          "name": "everary-2-1-11-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.1.11/everary-2-1-11-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-1-10.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.1.10/everary-2-1-10.msix"
+        "name": "everary-2-1-11.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.1.11/everary-2-1-11.msix"
       },
       "linux": {
-        "name": "everary-2-1-10.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.1.10/everary-2-1-10.AppImage"
+        "name": "everary-2-1-11.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.1.11/everary-2-1-11.AppImage"
       },
       "macos": {
-        "name": "everary-2-1-10.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.1.10/everary-2-1-10.dmg"
+        "name": "everary-2-1-11.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.1.11/everary-2-1-11.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.1.10 (14/12/2026)\n\n##### 🐞 Corrections & Stabilité\n\n- **Linux : plantage à l’ouverture d’une vidéo** – L’application était tuée par libmpv (`mp_dispatch_queue_process: l’assertion « !queue->locked » a échoué`, « core dumped ») dès l’ouverture d’une vidéo. Sous Linux, la vidéo utilise maintenant le rendu logiciel, stable sur toutes les machines. Pour retenter l’accélération matérielle : lancer avec la variable d’environnement `EVERARY_HWDEC=1`.\n\n##### ✨ Nouveautés\n\n- **Linux : le fichier AppImage est renommé à la mise à jour** – Après une mise à jour automatique, `everary-2-1-7.AppImage` devient `everary-2-1-8.AppImage` (l’ancien fichier est supprimé). Un nom de fichier sans numéro de version est conservé tel quel."
+    "changelog": "##### 📢 Mise à jour – v2.1.11 (15/12/2026)\n\n##### ⚡ Performances\n\n- **Première WebView beaucoup plus rapide** – Android : le moteur Chromium démarre en arrière-plan dès le lancement (plus de 1 à 2 s à la première ouverture d’un document), et les WebView de réserve sont créées une par une pendant les temps morts, sans plus figer l’accueil. Windows : la WebView suivante est elle aussi instantanée (le contrôleur de réserve est recréé après chaque utilisation). Linux : le processus WebKit reste actif toute la session. Nécessite `webview_plus` 1.0.4.\n- **Gros documents : ouverture plus rapide** – Le découpage du texte en mots (surlignage, sélection) est environ proportionnel à la taille du document : il construit maintenant ses éléments en une fois au lieu d’un par un. Le déchiffrement et la décompression des gros documents se font hors du thread de l’interface, qui ne se fige plus pendant le chargement.\n- **Accueil et favoris plus fluides** – Les favoris retrouvent leur publication directement au lieu de parcourir tout le catalogue à chaque affichage, et chaque ligne de « Nouveautés » est repeinte séparément pendant le défilement. Le chargement du catalogue évite aussi de recompiler deux expressions par publication.\n- **Défilement dans la page document** – Les hauteurs de la barre de défilement et du bouton flottant ne sont plus relues à chaque image (un recalcul de mise en page par image pendant que les barres suivent le doigt).\n\n##### 🐞 Corrections & Stabilité\n\n- **Widgets Android : le texte du jour change à minuit tout seul** – Avant, le widget gardait le texte (et la date) d’hier jusqu’à la prochaine ouverture de l’app. Les textes des 14 prochains jours sont maintenant envoyés au widget, qui affiche celui de la date du jour, et une alarme le rafraîchit juste après minuit (en plus du changement de date du système, que certains téléphones bloquent en arrière-plan). Si aucun texte n’est disponible pour le jour, il affiche « Touchez pour lire le texte du jour » au lieu de celui d’hier.\n- **Widgets Android : un 2e appui n’est plus ignoré** – Un appui sur un widget était écarté comme « doublon » s’il suivait le précédent de moins de 5 s (ex. Bible, retour à l’accueil, Bible à nouveau). La fenêtre n’est plus que de 1,2 s : le double envoi du lien au démarrage à froid reste filtré, mais plus vos vrais appuis.\n- **Widget Réunion** – Une fois la réunion passée (+2 h), l’appui ouvre la page Réunions et non plus le document de la réunion terminée.\n- **Guide de recherche : chevrons alignés** – Les chevrons de dépliage restent au bord droit, à la même distance du bord que ceux des notes de bas de page, quelle que soit la longueur du titre (ils se collaient au texte quand il était court)."
   },
   "resources": {
     "fonts": {
