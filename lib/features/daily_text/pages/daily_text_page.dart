@@ -117,6 +117,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
 
     WidgetsBinding.instance.addObserver(this);
     WebViewSettingsService().keepSystemBars.addListener(_pushSystemInsets);
+    GlobalKeyService.everaryAppKey.currentState?.globalFixedKeyboardHeight.addListener(_pushKeyboardInset);
 
     init();
   }
@@ -128,6 +129,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
       leaveOnlineSession();
     }
     WebViewSettingsService().keepSystemBars.removeListener(_pushSystemInsets);
+    GlobalKeyService.everaryAppKey.currentState?.globalFixedKeyboardHeight.removeListener(_pushKeyboardInset);
     WidgetsBinding.instance.removeObserver(this);
     _notesDebounce?.cancel();
     _insetsTimer?.cancel();
@@ -148,6 +150,20 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
     //    l'app bar sans décalage visible ; 2) confirmation une fois la rotation terminée (envoi ignoré si rien n'a changé)
     WidgetsBinding.instance.addPostFrameCallback((_) => _pushSystemInsets());
     _insetsTimer2 = Timer(const Duration(milliseconds: 300), _pushSystemInsets);
+  }
+
+  // L'app est en `adjustNothing` : la WebView n'est jamais redimensionnée par le clavier et window.visualViewport ne
+  // bouge pas. Flutter (qui connaît la hauteur du clavier) la transmet donc à la page, qui y cale la fenêtre ancrée
+  // en bas, les fenêtres flottantes et le curseur de la note en cours de saisie.
+  double _sentKeyboardInset = -1;
+  Future<void> _pushKeyboardInset() async {
+    if (!mounted || !_controllerReady) return;
+    final double kb = GlobalKeyService.everaryAppKey.currentState?.globalFixedKeyboardHeight.value ?? 0.0;
+    if ((kb - _sentKeyboardInset).abs() < 1) return;
+    _sentKeyboardInset = kb;
+    try {
+      await _controller.evaluateJavascript('typeof setKeyboardInset === "function" && setKeyboardInset(${kb.round()});');
+    } catch (_) {}
   }
 
   Future<void> _pushSystemInsets() async {
@@ -851,6 +867,8 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
         BarsScroll.instance.onJsProgress(
           (args[0] as num).toDouble(),
           args[1] == true,
+          topTravel: args.length > 2 ? (args[2] as num?)?.toDouble() : null,
+          bottomTravel: args.length > 3 ? (args[3] as num?)?.toDouble() : null,
           onShow: () => controlsKey.currentState?.toggleOnScroll(true),
           onHidden: () => controlsKey.currentState?.toggleOnScroll(false),
         );

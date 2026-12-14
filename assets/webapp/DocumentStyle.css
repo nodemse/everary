@@ -2105,8 +2105,18 @@ body.jw-new-design .article-header-bar-subtitle {
 body.jw-new-design.cc-theme--dark .article-header-bar-subtitle {
     color: #c0c0c0;
 }
-body.jw-new-design .article-header-bar-arrow {
+/* La flèche décorative des en-têtes est masquée, mais PAS le chevron qui déplie (guide de recherche, notes de bas de page...) :
+   sinon rien n'indique qu'on peut dérouler le texte en dessous. */
+body.jw-new-design .article-header-bar-arrow:not([data-expansion-button]) {
     display: none;
+}
+body.jw-new-design .article-header-bar-arrow[data-expansion-button] {
+    display: inline-block;
+    padding: 10px 6px;
+    margin-inline-start: 4px;
+    margin-inline-end: 0;
+    color: var(--title-color);
+    cursor: pointer;
 }
 
 /* --- Nouveau design : en-tête d'article, vignette arrondie et texte collé à l'image --- */

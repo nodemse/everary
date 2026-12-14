@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.1.5 (14/12/2026)](#v215-14122026)
 - [v2.1.4 (14/12/2026)](#v214-14122026)
 - [v2.1.3 (12/12/2026)](#v213-12122026)
 - [v2.1.2 (12/12/2026)](#v212-12122026)
@@ -57,6 +58,17 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.1.5 (14/12/2026)
+
+### 🐞 Corrections & Stabilité
+
+- **Rotation (pages document, texte du jour et lecteur vidéo)** – Les calculs de taille d’écran (`AppDimensions`) lisaient le contexte de la page principale avec `currentContext!` : pendant une rotation, ce contexte pouvait être absent ou en cours de reconstruction, ce qui levait une exception dans le `build` de ces trois pages (écran rouge, tout disparaît). Ils se rabattent maintenant sur la taille de la vue Flutter et ne peuvent plus échouer.
+- **Clavier et fenêtre du bas (création de note)** – L’application n’est jamais redimensionnée par le clavier (`adjustNothing`) : la page web ne voyait donc jamais le clavier et la note se retrouvait dessous. Flutter transmet désormais la hauteur du clavier à la page (document et texte du jour) : la fenêtre ancrée en bas est **agrandie jusqu’au-dessus du clavier**, même si elle était toute petite (c’est la taille de la fenêtre qui change, pas seulement l’onglet de la note), puis reprend sa taille à la fermeture du clavier. Même chose pour les fenêtres flottantes.
+- **Barres et fenêtres 100 % synchronisées** – La page envoie à Flutter la distance exacte (en pixels) que parcourent l’app bar et la barre du bas ; Flutter les translate de cette même distance, celle qui sert aussi à caler la barre latérale et la fenêtre du bas. Plus d’espace entre la fenêtre du bas et la barre de navigation pendant le défilement.
+- **Guide de recherche – chevron pour déplier** – Avec le nouveau design, le chevron des lignes du guide de recherche (et des notes de bas de page dépliables) était masqué : rien n’indiquait qu’on pouvait dérouler le texte. Il est de nouveau visible (vers la droite replié, vers le bas déplié) avec une zone de toucher plus grande.
 
 ---
 

@@ -57,13 +57,28 @@ class AppDimensions {
     return view.physicalSize.width > view.physicalSize.height;
   }
 
-  static double getScreenWidth() {
-    return MediaQuery.of(GlobalKeyService.mainPageKey.currentContext!).size.width;
+  /// Taille logique de l'écran. Lue sur le contexte de la page principale quand il est utilisable ; sinon
+  /// (page principale en cours de reconstruction pendant une rotation, contexte démonté ou désactivé) sur la vue
+  /// Flutter. Avant : `currentContext!` + `MediaQuery.of` levaient une exception en pleine rotation, d'où l'écran rouge
+  /// sur les pages document / texte du jour / vidéo qui appellent ces méthodes dans leur build.
+  static Size _screenSize() {
+    final ctx = GlobalKeyService.mainPageKey.currentContext;
+    if (ctx != null && ctx.mounted) {
+      try {
+        final mq = MediaQuery.maybeOf(ctx);
+        if (mq != null) return mq.size;
+      } catch (_) {}
+    }
+    final view = _view() ?? ui.PlatformDispatcher.instance.views.firstOrNull;
+    if (view != null && view.devicePixelRatio > 0) {
+      return Size(view.physicalSize.width / view.devicePixelRatio, view.physicalSize.height / view.devicePixelRatio);
+    }
+    return const Size(400, 800);
   }
 
-  static double getScreenHeight() {
-    return MediaQuery.of(GlobalKeyService.mainPageKey.currentContext!).size.height;
-  }
+  static double getScreenWidth() => _screenSize().width;
+
+  static double getScreenHeight() => _screenSize().height;
 
   /// Hauteur de la barre de navigation du BAS réellement affichée.
   /// Sur desktop large (>= kLargeScreenWidth) la navigation est une barre latérale : aucune barre en bas.

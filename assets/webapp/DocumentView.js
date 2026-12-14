@@ -825,11 +825,25 @@ function visibleBottomY() {
 
 // Hauteur (px) recouverte par le clavier, 0 s'il est fermé.
 // Si la WebView est redimensionnée par Flutter, innerHeight rétrécit lui aussi => 0 (la mise en page suit déjà).
+// Hauteur du clavier donnée par Flutter (l'app est en `adjustNothing` : la WebView n'est pas redimensionnée et
+// visualViewport ne bouge pas, donc seule Flutter connaît le clavier).
+let flutterKeyboardInset = 0;
+function setKeyboardInset(px) {
+    const v = Math.max(0, Math.round(Number(px) || 0));
+    flutterKeyboardInset = v > 80 ? v : 0;
+    updateDialogsForKeyboard();
+    scheduleKeyboardFollow();
+}
+window.setKeyboardInset = setKeyboardInset;
+
 function keyboardInset() {
     const vv = window.visualViewport;
-    if (!vv) return 0;
-    const inset = window.innerHeight - (vv.offsetTop + vv.height);
-    return inset > 80 ? Math.round(inset) : 0;   // seuil : ignore arrondis / petites barres
+    let inset = 0;
+    if (vv) {
+        const i = window.innerHeight - (vv.offsetTop + vv.height);
+        inset = i > 80 ? Math.round(i) : 0;   // seuil : ignore arrondis / petites barres
+    }
+    return Math.max(inset, flutterKeyboardInset);
 }
 
 // Clavier à prendre en compte pour UNE fenêtre : seulement si l'on saisit dedans
@@ -12928,7 +12942,7 @@ function processScroll(pageElement) {
                 lastDirection = scrollDirection;
                 directionChangePending = false;
     
-                const isKeyboardCurrentlyOpen = window.visualViewport && (window.visualViewport.height < initialHeight - 150);
+                const isKeyboardCurrentlyOpen = keyboardInset() > 0 || (window.visualViewport && (window.visualViewport.height < initialHeight - 150));
     
                 if (scrollDirection === 'down') {
                     controlsVisible = false;
@@ -12982,7 +12996,11 @@ function sendBarsProgress(settle) {
     // requestAnimationFrame. Un 2e rAF retardait les barres d'une image et pouvait livrer un message
     // périmé APRÈS le message de calage (barres bloquées à mi-course).
     barsSendPending = false;
-    try { window.webview_plus.callHandler('onBarsProgress', barsProgress, settle); } catch (_) {}
+    // + distance (px) parcourue par la barre du haut / du bas entre « visible » et « masqué » : Flutter translate ses
+    // barres de EXACTEMENT ce que la page utilise pour caler la barre latérale et la fenêtre du bas (même calcul).
+    const topTravel = getDynamicTopPadding() - (keepSystemBars ? (TOP_PADDING || 0) : 0);
+    const bottomTravel = getDynamicBottomPadding() - (keepSystemBars ? (BOTTOM_PADDING || 0) : 0);
+    try { window.webview_plus.callHandler('onBarsProgress', barsProgress, settle, topTravel, bottomTravel); } catch (_) {}
     // La barre latérale suit la même position, dans la même frame que les barres de Flutter
     updateSidebarTopAndBottomPosition();
     // Le bouton flottant et la feuille ancrée en bas suivent aussi les barres
@@ -13000,7 +13018,7 @@ function commitBarsState(visible) {
         if (pageCenter.id === 'page-center') showFloatingButton();
     } else {
         restoreDockedDialogAfterScroll();
-        const isKeyboardCurrentlyOpen = window.visualViewport && (window.visualViewport.height < initialHeight - 150);
+        const isKeyboardCurrentlyOpen = keyboardInset() > 0 || (window.visualViewport && (window.visualViewport.height < initialHeight - 150));
         if (!isKeyboardCurrentlyOpen && pageCenter.id === 'page-center') showFloatingButton();
         else wasButtonVisibleBeforeKeyboard = true;
     }

@@ -17,6 +17,12 @@ class BarsScroll {
   /// 1 = barres visibles, 0 = barres masquées.
   final ValueNotifier<double> progress = ValueNotifier<double>(1.0);
 
+  /// Distance en pixels entre « visible » et « masqué » de l'app bar / de la zone du bas, telle que la page web
+  /// la calcule pour caler la barre latérale et la fenêtre du bas. Les barres Flutter se translatent de cette
+  /// même distance : plus aucun décalage entre elles et les fenêtres. 0 = inconnue (translation proportionnelle).
+  double topTravel = 0;
+  double bottomTravel = 0;
+
   /// Vrai tant que la page web pilote les barres (de la première valeur jusqu'à la fin du calage).
   bool _driving = false;
   bool get driving => _driving;
@@ -42,9 +48,13 @@ class BarsScroll {
     bool settle, {
     required VoidCallback onShow,
     required VoidCallback onHidden,
+    double? topTravel,
+    double? bottomTravel,
   }) {
     final target = value.clamp(0.0, 1.0);
     _driving = true;
+    if (topTravel != null && topTravel > 0) this.topTravel = topTravel;
+    if (bottomTravel != null && bottomTravel > 0) this.bottomTravel = bottomTravel;
     _lastOnShow = onShow;
     _lastOnHidden = onHidden;
 
@@ -146,8 +156,16 @@ class BarsScrollTranslate extends StatelessWidget {
       builder: (context, p, child) {
         if (p >= 1.0) return child!;
         final double hidden = 1.0 - p;
-        return FractionalTranslation(
-          translation: Offset(0, fromTop ? -hidden : hidden),
+        final double travel = fromTop ? BarsScroll.instance.topTravel : BarsScroll.instance.bottomTravel;
+        // Complètement masquée : toujours entièrement hors de l'écran (translation proportionnelle).
+        if (travel <= 0 || p <= 0.001) {
+          return FractionalTranslation(
+            translation: Offset(0, fromTop ? -hidden : hidden),
+            child: child,
+          );
+        }
+        return Transform.translate(
+          offset: Offset(0, (fromTop ? -hidden : hidden) * travel),
           child: child,
         );
       },
