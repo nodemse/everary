@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.1.10 (14/12/2026)](#v2110-14122026)
 - [v2.1.9 (14/12/2026)](#v219-14122026)
 - [v2.1.8 (14/12/2026)](#v218-14122026)
 - [v2.1.7 (14/12/2026)](#v217-14122026)
@@ -62,6 +63,18 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.1.10 (14/12/2026)
+
+### 🐞 Corrections & Stabilité
+
+- **Linux : plantage à l’ouverture d’une vidéo** – L’application était tuée par libmpv (`mp_dispatch_queue_process: l’assertion « !queue->locked » a échoué`, « core dumped ») dès l’ouverture d’une vidéo. Sous Linux, la vidéo utilise maintenant le rendu logiciel, stable sur toutes les machines. Pour retenter l’accélération matérielle : lancer avec la variable d’environnement `EVERARY_HWDEC=1`.
+
+### ✨ Nouveautés
+
+- **Linux : le fichier AppImage est renommé à la mise à jour** – Après une mise à jour automatique, `everary-2-1-7.AppImage` devient `everary-2-1-8.AppImage` (l’ancien fichier est supprimé). Un nom de fichier sans numéro de version est conservé tel quel.
 
 ---
 

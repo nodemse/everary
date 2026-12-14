@@ -1,5 +1,8 @@
 import 'package:audio_session/audio_session.dart';
+import 'dart:io';
+
 import 'package:media_kit/media_kit.dart';
+import 'package:media_kit_video/media_kit_video.dart';
 
 class MediaKitSetup {
   static Player createPlayer() {
@@ -10,6 +13,21 @@ class MediaKitSetup {
     _configureMpvBuffer(player);
 
     return player;
+  }
+
+  /// Contrôleur vidéo commun à toute l'app.
+  ///
+  /// Linux : le rendu matériel (OpenGL / VA-API) fait abandonner libmpv sur certaines machines
+  /// (`mp_dispatch_queue_process: l'assertion « !queue->locked » a échoué`, application tuée dès
+  /// l'ouverture d'une vidéo). On utilise donc le décodage et le rendu logiciels, stables partout.
+  /// Pour retenter l'accélération matérielle : variable d'environnement EVERARY_HWDEC=1.
+  static VideoController createVideoController(Player player) {
+    final bool software = Platform.isLinux && Platform.environment['EVERARY_HWDEC'] != '1';
+    if (!software) return VideoController(player);
+    return VideoController(
+      player,
+      configuration: const VideoControllerConfiguration(enableHardwareAcceleration: false),
+    );
   }
 
   static void _configureMpvBuffer(Player player) {

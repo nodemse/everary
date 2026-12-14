@@ -1,3 +1,4 @@
+import 'package:everary/app/services/media/media_kit_setup.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart' as mk;
 import 'package:media_kit_video/media_kit_video.dart' show VideoController;
@@ -54,7 +55,7 @@ Future<void> openVideoAsFloating(BuildContext context, Video video, Duration sta
 
   final prefs = AppSharedPreferences();
   final player = mk.Player();
-  final videoController = VideoController(player);
+  final videoController = MediaKitSetup.createVideoController(player);
   await player.setRate(prefs.getVideoPlaybackSpeed());
   await player.setVolume(prefs.getVideoVolume());
 

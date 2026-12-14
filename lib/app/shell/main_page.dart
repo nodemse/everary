@@ -1,3 +1,4 @@
+import 'package:everary/app/services/media/media_kit_setup.dart';
 import 'package:everary/shared/services/bars_scroll.dart';
 
 import 'dart:async';
@@ -129,7 +130,7 @@ class MainPageState extends State<MainPage> {
         // Même VideoController que le second écran quand il est connu
         _mediaKitVideoController =
             floatingController?.videoController ??
-            VideoController(floatingMediaController.value!);
+            MediaKitSetup.createVideoController(floatingMediaController.value!);
       } else {
         _mediaKitVideoController = null;
       }
@@ -1293,7 +1294,7 @@ class MainPageState extends State<MainPage> {
     final bool isNavigationBarVisible =
         AppDimensions.isLargeScreen() && isDesktop();
 
-    final controller = _mediaKitVideoController ?? VideoController(player);
+    final controller = _mediaKitVideoController ?? MediaKitSetup.createVideoController(player);
 
     return ValueListenableBuilder<double>(
       valueListenable: floatingWidth,

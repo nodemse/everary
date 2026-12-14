@@ -337,7 +337,7 @@ class EveraryAutoUpdater {
       );
 
       progressDialog.dismiss();
-      await _install(filePath, replaceRunningAppImage: linuxStaged != null);
+      await _install(filePath, replaceRunningAppImage: linuxStaged != null, newVersion: version);
       return true;
     }
     catch (e, stackTrace) {
@@ -353,7 +353,7 @@ class EveraryAutoUpdater {
 
   // ── Installation par plateforme ──────────────────────────────────────────
 
-  static Future<void> _install(String filePath, {required bool replaceRunningAppImage}) async {
+  static Future<void> _install(String filePath, {required bool replaceRunningAppImage, String? newVersion}) async {
     if (Platform.isWindows) {
       await _installWindows(filePath); // ne retourne pas si le script est lancé
       return;
@@ -365,7 +365,7 @@ class EveraryAutoUpdater {
       // Un AppImage doit être exécutable pour être lancé.
       await Process.run('chmod', ['+x', filePath]);
       if (replaceRunningAppImage) {
-        await _replaceAppImageAndRestart(filePath);
+        await _replaceAppImageAndRestart(filePath, newVersion: newVersion);
         return;
       }
     }
@@ -490,9 +490,34 @@ exit 1
   }
 
   /// Remplace l'AppImage en cours par la nouvelle version puis relance l'application.
-  static Future<void> _replaceAppImageAndRestart(String stagedPath) async {
-    final current = Platform.environment['APPIMAGE']!;
+  static Future<void> _replaceAppImageAndRestart(String stagedPath, {String? newVersion}) async {
+    final oldPath = Platform.environment['APPIMAGE']!;
+    String current = oldPath;
+
+    // Renomme le fichier avec la nouvelle version (everary-2-1-7.AppImage -> everary-2-1-8.AppImage,
+    // ou everary-2.1.7... -> everary-2.1.8...). Un nom sans numéro de version est conservé tel quel.
+    if (newVersion != null && newVersion.isNotEmpty) {
+      try {
+        final oldVersion = (await PackageInfo.fromPlatform()).version;
+        final String name = p.basename(oldPath);
+        String renamed = name
+            .replaceAll(oldVersion.replaceAll('.', '-'), newVersion.replaceAll('.', '-'))
+            .replaceAll(oldVersion, newVersion);
+        if (renamed != name) {
+          final candidate = p.join(p.dirname(oldPath), renamed);
+          if (!await File(candidate).exists()) current = candidate;
+        }
+      }
+      catch (e) {
+        AppLogger.logger.w('Renommage de l\'AppImage impossible : $e');
+      }
+    }
+
     await File(stagedPath).rename(current);
+    if (current != oldPath) {
+      // L'ancien fichier (ancienne version) est supprimé : l'AppImage en cours reste utilisable jusqu'à la fin du processus.
+      try { await File(oldPath).delete(); } catch (_) {}
+    }
 
     // On retire les variables posées par l'ancien AppImage pour que le nouveau démarre proprement.
     final appDir = Platform.environment['APPDIR'];

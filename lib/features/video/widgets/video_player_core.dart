@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:everary/app/services/media/media_kit_setup.dart';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:everary/features/widgets/services/home_widget_pin.dart';
@@ -267,7 +268,7 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
     super.initState();
     _player = widget.existingPlayer ?? Player();
     _videoController =
-        widget.existingVideoController ?? VideoController(_player);
+        widget.existingVideoController ?? MediaKitSetup.createVideoController(_player);
     _setupPlayerListeners();
 
     _currentCoreMedia = widget.initialMedia;

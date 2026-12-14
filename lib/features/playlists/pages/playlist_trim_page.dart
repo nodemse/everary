@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:everary/app/services/media/media_kit_setup.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
@@ -74,7 +75,7 @@ class _PlaylistTrimPageState extends State<PlaylistTrimPage> {
   void initState() {
     super.initState();
     _player = Player();
-    _controller = VideoController(_player);
+    _controller = MediaKitSetup.createVideoController(_player);
 
     _subs.addAll([
       _player.stream.duration.listen(_onDuration),
