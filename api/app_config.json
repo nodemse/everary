@@ -2,39 +2,39 @@
   "app": {
     "enabled": true,
     "mandatory": false,
-    "lastVersion": "2.1.9",
+    "lastVersion": "2.1.10",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-1-9-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.1.9/everary-2-1-9-arm64-v8a.apk"
+          "name": "everary-2-1-10-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.1.10/everary-2-1-10-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-1-9-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.1.9/everary-2-1-9-armeabi-v7a.apk"
+          "name": "everary-2-1-10-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.1.10/everary-2-1-10-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-1-9-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.1.9/everary-2-1-9-x86_64.apk"
+          "name": "everary-2-1-10-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.1.10/everary-2-1-10-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-1-9.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.1.9/everary-2-1-9.msix"
+        "name": "everary-2-1-10.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.1.10/everary-2-1-10.msix"
       },
       "linux": {
-        "name": "everary-2-1-9.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.1.9/everary-2-1-9.AppImage"
+        "name": "everary-2-1-10.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.1.10/everary-2-1-10.AppImage"
       },
       "macos": {
-        "name": "everary-2-1-9.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.1.9/everary-2-1-9.dmg"
+        "name": "everary-2-1-10.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.1.10/everary-2-1-10.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.1.9 (14/12/2026)\n\n##### ✨ Nouveautés\n\n- **Portable Windows plus fiable** – `everary-X-Y-Z-windows-portable.exe` est maintenant un petit lanceur gratuit et sans dépendance qui embarque l’app : un seul fichier, aucune installation ni droits administrateur. Au premier lancement (ou après une mise à jour) l’app est extraite une fois dans `%LOCALAPPDATA%\\Everary-Portable`, puis les lancements suivants démarrent directement. Le zip portable est supprimé : l’installeur `.exe`, le portable `.exe` et le `.msix` restent disponibles."
+    "changelog": "##### 📢 Mise à jour – v2.1.10 (14/12/2026)\n\n##### 🐞 Corrections & Stabilité\n\n- **Linux : plantage à l’ouverture d’une vidéo** – L’application était tuée par libmpv (`mp_dispatch_queue_process: l’assertion « !queue->locked » a échoué`, « core dumped ») dès l’ouverture d’une vidéo. Sous Linux, la vidéo utilise maintenant le rendu logiciel, stable sur toutes les machines. Pour retenter l’accélération matérielle : lancer avec la variable d’environnement `EVERARY_HWDEC=1`.\n\n##### ✨ Nouveautés\n\n- **Linux : le fichier AppImage est renommé à la mise à jour** – Après une mise à jour automatique, `everary-2-1-7.AppImage` devient `everary-2-1-8.AppImage` (l’ancien fichier est supprimé). Un nom de fichier sans numéro de version est conservé tel quel."
   },
   "resources": {
     "fonts": {
