@@ -2,39 +2,39 @@
   "app": {
     "enabled": true,
     "mandatory": false,
-    "lastVersion": "2.1.11",
+    "lastVersion": "2.2.0",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-1-11-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.1.11/everary-2-1-11-arm64-v8a.apk"
+          "name": "everary-2-2-0-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.0/everary-2-2-0-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-1-11-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.1.11/everary-2-1-11-armeabi-v7a.apk"
+          "name": "everary-2-2-0-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.0/everary-2-2-0-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-1-11-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.1.11/everary-2-1-11-x86_64.apk"
+          "name": "everary-2-2-0-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.0/everary-2-2-0-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-1-11.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.1.11/everary-2-1-11.msix"
+        "name": "everary-2-2-0.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.2.0/everary-2-2-0.msix"
       },
       "linux": {
-        "name": "everary-2-1-11.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.1.11/everary-2-1-11.AppImage"
+        "name": "everary-2-2-0.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.2.0/everary-2-2-0.AppImage"
       },
       "macos": {
-        "name": "everary-2-1-11.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.1.11/everary-2-1-11.dmg"
+        "name": "everary-2-2-0.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.2.0/everary-2-2-0.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.1.11 (15/12/2026)\n\n##### ⚡ Performances\n\n- **Première WebView beaucoup plus rapide** – Android : le moteur Chromium démarre en arrière-plan dès le lancement (plus de 1 à 2 s à la première ouverture d’un document), et les WebView de réserve sont créées une par une pendant les temps morts, sans plus figer l’accueil. Windows : la WebView suivante est elle aussi instantanée (le contrôleur de réserve est recréé après chaque utilisation). Linux : le processus WebKit reste actif toute la session. Nécessite `webview_plus` 1.0.4.\n- **Gros documents : ouverture plus rapide** – Le découpage du texte en mots (surlignage, sélection) est environ proportionnel à la taille du document : il construit maintenant ses éléments en une fois au lieu d’un par un. Le déchiffrement et la décompression des gros documents se font hors du thread de l’interface, qui ne se fige plus pendant le chargement.\n- **Accueil et favoris plus fluides** – Les favoris retrouvent leur publication directement au lieu de parcourir tout le catalogue à chaque affichage, et chaque ligne de « Nouveautés » est repeinte séparément pendant le défilement. Le chargement du catalogue évite aussi de recompiler deux expressions par publication.\n- **Défilement dans la page document** – Les hauteurs de la barre de défilement et du bouton flottant ne sont plus relues à chaque image (un recalcul de mise en page par image pendant que les barres suivent le doigt).\n\n##### 🐞 Corrections & Stabilité\n\n- **Widgets Android : le texte du jour change à minuit tout seul** – Avant, le widget gardait le texte (et la date) d’hier jusqu’à la prochaine ouverture de l’app. Les textes des 14 prochains jours sont maintenant envoyés au widget, qui affiche celui de la date du jour, et une alarme le rafraîchit juste après minuit (en plus du changement de date du système, que certains téléphones bloquent en arrière-plan). Si aucun texte n’est disponible pour le jour, il affiche « Touchez pour lire le texte du jour » au lieu de celui d’hier.\n- **Widgets Android : un 2e appui n’est plus ignoré** – Un appui sur un widget était écarté comme « doublon » s’il suivait le précédent de moins de 5 s (ex. Bible, retour à l’accueil, Bible à nouveau). La fenêtre n’est plus que de 1,2 s : le double envoi du lien au démarrage à froid reste filtré, mais plus vos vrais appuis.\n- **Widget Réunion** – Une fois la réunion passée (+2 h), l’appui ouvre la page Réunions et non plus le document de la réunion terminée.\n- **Guide de recherche : chevrons alignés** – Les chevrons de dépliage restent au bord droit, à la même distance du bord que ceux des notes de bas de page, quelle que soit la longueur du titre (ils se collaient au texte quand il était court)."
+    "changelog": "##### 📢 Mise à jour – v2.2.0 (15/12/2026)\n\n##### ✨ Nouveautés\n\n- **Documents en favoris** – Le menu d’un document (et d’un chapitre de la Bible) propose « Ajouter aux favoris » / « Supprimer des favoris ». Le favori est rangé dans la base de données de l’utilisateur comme les autres : une ligne `Location` (type 0, titre dans `Location.Title`) reliée au tag Favoris par `TagMap`, avec sa position. Il apparaît dans les favoris de l’accueil et dans la page Favoris, et s’ouvre directement à la bonne page.\n- **Mode « Masquer les surlignages »** – Nouveau réglage dans le menu du document et du texte du jour : les surlignages et soulignements ne s’affichent plus et il n’est plus possible d’en créer (lecture sans gêne). Les surlignages existants ne sont pas supprimés.\n- **Mise à jour toujours possible** – Si le démarrage reste bloqué (splash ou accueil qui n’apparaît pas, file de dialogs coincée), le dialog de mise à jour s’ouvre quand même au bout de 12 s, sans attendre la page principale.\n- **« Conserver les barres système » activé par défaut** pour les nouvelles installations.\n\n##### 🐞 Corrections & Stabilité\n\n- **Notes d’un verset en fin de chapitre** – Le dialog de base remonte maintenant le bloc du verset tout en haut, même pour les derniers versets (le vide nécessaire est ajouté en bas) au lieu de l’afficher au milieu.\n- **Widgets Android** – La publication s’ouvre maintenant aussi quand l’app était fermée (attente du catalogue au démarrage à froid), et les pages ouvertes depuis un widget ou un lien n’ont plus d’animation de page (démarrage plus fluide)."
   },
   "resources": {
     "fonts": {
