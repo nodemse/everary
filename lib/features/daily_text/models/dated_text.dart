@@ -34,6 +34,8 @@ class DatedText {
   List<Map<String, dynamic>> bookmarks = [];
 
   bool hasAlreadyBeenRead = false;
+  /// Surlignages déjà chargés (distinct de [hasAlreadyBeenRead], mis à true dès l'affichage de la page).
+  bool userdataLoaded = false;
 
   DatedText({
     required this.database,
@@ -77,7 +79,7 @@ class DatedText {
   }
 
   Future<void> loadUserdata() async {
-     if(hasAlreadyBeenRead) {
+    if (userdataLoaded) {
       return;
     }
 
@@ -95,6 +97,7 @@ class DatedText {
     bookmarks = results[1];
 
     context.read<BlockRangesController>().loadBlockRanges(blockRanges);
+    userdataLoaded = true;
   }
 
   String share({int? id, hide = false}) {

@@ -831,6 +831,9 @@ function visibleBottomY() {
 let flutterKeyboardInset = 0;
 function setKeyboardInset(px) {
     const v = Math.max(0, Math.round(Number(px) || 0));
+    // Un dialogue Flutter (choix de document / média / lien) est ouvert depuis la note : le clavier de SON champ de recherche
+    // fait passer l'inset par 0 puis le rétablit. On garde la dernière valeur, la fenêtre ne monte / descend plus.
+    if (window.__neHoldKeyboard && v <= 80) return;
     flutterKeyboardInset = v > 80 ? v : 0;
     updateDialogsForKeyboard();
     scheduleKeyboardFollow();
@@ -1057,6 +1060,7 @@ function updateNoteToolbarPins() {
     wrap.parentNode.insertBefore(sp, wrap);
     wrap._kbSpacer = sp;
     wrap._kbPinned = true;
+    wrap.classList.remove('ne-kb-wait');
     wrap.classList.add('ne-toolbar-pinned-bottom');
     document.body.appendChild(wrap);
     wrap.style.setProperty('--tb-bottom', Math.round(kb) + 'px');
@@ -1075,6 +1079,18 @@ function scheduleKeyboardFollow() {
 
 document.addEventListener('focusin', (e) => {
     if (!isTextEditable(e.target)) return;
+    // Mobile : la barre d'outils de la note va être épinglée au-dessus du clavier dès qu'il est ouvert. En attendant, on la masque
+    // (sinon elle s'affiche un instant en haut de la note, grisée, puis saute à sa vraie place).
+    try {
+        if (!isDesktop && !(flutterKeyboardInset || keyboardInset())) {
+            const w = e.target.closest && e.target.closest('.note-content-wrapper.ne-edit-mode');
+            const tbw = w && w.querySelector(':scope > .ne-toolbar-wrap');
+            if (tbw) {
+                tbw.classList.add('ne-kb-wait');
+                setTimeout(() => tbw.classList.remove('ne-kb-wait'), 900);
+            }
+        }
+    } catch (_) {}
     _kbLastEditable = e.target;
     _kbLastEditableAt = performance.now();
     _typingScrollLockUntil = performance.now() + 1500;
@@ -5044,6 +5060,7 @@ class DialogWindows {
             const available = Math.max(150, window.innerHeight - top - bottom);
             // Hauteur choisie par l'utilisateur : plus d'auto-ajustement, sauf s'il replie la feuille tout en bas
             this.dockedUserSized = this.dockedHeight > this._dockedMinHeight() + 4;
+            this._collapsedLinkTaps = 0;
             // Aimantation : presque en haut → tout en haut
             if (this.dockedHeight > available * 0.85) {
                 this.dockedHeight = available;
@@ -5114,6 +5131,20 @@ class DialogWindows {
         };
 
         dialogElement.addEventListener('pointerdown', () => { setDialogWindow(this.numWin); }, { passive: true });
+
+        // Position de défilement de CHAQUE onglet (guide de recherche, verset, note...) : enregistrée en continu, au fil du défilement,
+        // et pas seulement au moment de changer d'onglet (un changement par un lien, une fermeture ou un redessin la perdait).
+        // Pendant le (re)dessin le contenu est remplacé et le défilement remis à 0 : ces événements-là sont ignorés.
+        {
+            const cc = dialogElement._zones.contentContainer;
+            cc.addEventListener('scroll', () => {
+                if (performance.now() < (this._scrollQuietUntil || 0)) return;
+                const t = this._renderedTab;
+                if (!t || t !== this.getCurrentTab() || !isRendered(cc)) return;
+                t.savedScrollTop = cc.scrollTop;
+                t.savedScrollIndex = currentIndex;
+            }, { passive: true });
+        }
 
         // Toute variation de taille du contenu (rotation, sidebar, plein écran...) recalcule les hauteurs de notes
         observeLayoutRoot(dialogElement._zones.contentContainer);
@@ -5573,6 +5604,7 @@ class DialogWindows {
         this.ensureDialogElementCreated();
         const zones = this.dialogElement._zones;
         const renderId = this._renderSeq = (this._renderSeq || 0) + 1;
+        this._scrollQuietUntil = performance.now() + 900;   // le redessin remet le défilement à 0 : on ne l'enregistre pas
 
         // Position à retrouver après le redessin (même onglet redessiné, ou retour sur un onglet déjà visité).
         // Le dialog de base gère lui-même sa position (baseDialogViewState).
@@ -5746,7 +5778,30 @@ class DialogWindows {
                 // Feuille bloquée : à l'ouverture d'un contenu (verset...), elle prend la taille du contenu, max 1/2 de l'écran
                 // Retour après un scroll : on garde la hauteur qu'avait la feuille avant de se ranger
                 // Nouvel onglet dans une feuille déjà dimensionnée : même hauteur que l'onglet précédent
-                if (this._keepDockedHeightOnNextShow || this._dockedSizedOnce) {
+                const fromLink = !!this._linkOpenPending;      // un lien / un nouvel onglet vient d'être ouvert (et non un simple rafraîchissement)
+                this._linkOpenPending = false;
+                const collapsed = fromLink && !this._keepDockedHeightOnNextShow
+                    && this.dockedHeight <= this._dockedMinHeight() + 8;
+                if (!collapsed) this._collapsedLinkTaps = 0;
+                if (collapsed && this._dockedSizedOnce) {
+                    // Feuille repliée tout en bas (seule la poignée + l'en-tête sont visibles) : 1er lien = elle s'ouvre comme à la
+                    // toute première ouverture (taille du contenu) ; si elle reste repliée au lien suivant = taille par défaut (moitié).
+                    this._collapsedLinkTaps = (this._collapsedLinkTaps || 0) + 1;
+                    if (this._collapsedLinkTaps === 1) {
+                        this._lastAutoFitRender = renderId;
+                        this._autoFitDocked(false);
+                        setTimeout(() => {
+                            if (renderId === this._renderSeq && this._lastAutoFitRender === renderId) this._autoFitDocked(true);
+                        }, 250);
+                    } else {
+                        const ins = this._dockedInsets(true);
+                        const avail = Math.max(150, window.innerHeight - ins.top - ins.bottom);
+                        this.dockedHeight = Math.round(avail * 0.5);
+                        this.dockedUserSized = false;
+                        this._collapsedLinkTaps = 0;
+                        this._applyDockedStyles();
+                    }
+                } else if (this._keepDockedHeightOnNextShow || this._dockedSizedOnce) {
                     this._keepDockedHeightOnNextShow = false;
                     this._applyDockedStyles();
                 } else {
@@ -6208,7 +6263,7 @@ class DialogWindows {
     insertTab(newTab, numTab, isNewCurrent) {
         const t = Math.max(0, Math.min(numTab, this.tabs.length));
         // Position de l'onglet affiché, enregistrée AVANT de décaler les index
-        if (isNewCurrent) { this.saveScrollPosition(); this._skipSaveOnce = true; }
+        if (isNewCurrent) { this.saveScrollPosition(); this._skipSaveOnce = true; this._linkOpenPending = true; }
         this.tabs.splice(t, 0, newTab);
         
         this.tabs.forEach((tab, i) => { tab.numTab = i; tab.numWin = this.numWin; });
@@ -9625,6 +9680,17 @@ function createPubCover(item) {
         }
         
         imgElement.className = 'publication-extract-cover is-image';
+        // Image introuvable / illisible : même icône sur fond gris que pour une publication sans image
+        imgElement.addEventListener('error', () => {
+            const ph = document.createElement('div');
+            ph.className = 'publication-extract-cover is-icon jwf-jw-icons-all jwi-book-stack';
+            imgElement.replaceWith(ph);
+        }, { once: true });
+    }
+    else {
+        // Aucune image : icône (livres) sur fond gris, comme dans l'application
+        imgElement = document.createElement('div');
+        imgElement.className = 'publication-extract-cover is-icon jwf-jw-icons-all jwi-book-stack';
     }
 
     return imgElement; // Retourne l'élément créé

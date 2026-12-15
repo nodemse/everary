@@ -351,11 +351,13 @@ class UserdataDatabase {
         publication.documentsManager!.refreshAllBookmarks();
         for(Document document in publication.documentsManager!.documents) {
           document.hasAlreadyBeenRead = false;
+          document.userdataLoaded = false;
         }
       }
       else if(publication.datedTextManager != null) {
         for(DatedText datedText in publication.datedTextManager!.datedTexts) {
           datedText.hasAlreadyBeenRead = false;
+          datedText.userdataLoaded = false;
         }
       }
       if (++processed % 20 == 0) await Future.delayed(Duration.zero);

@@ -844,7 +844,13 @@ function buildToolbar(card) {
 
 /* ---------- popovers (couleur, lien) : un par carte, dans la barre ---------- */
 const POPOVER_ACTS = new Set(['color', 'link', 'date', 'grid', 'icon']);
-function closePopover(card) { card.popover.hidden = true; card.popover.innerHTML = ''; card.popoverKind = null; }
+function closePopover(card) {
+    const ae = document.activeElement;
+    // Le champ du popover (recherche d'icône, lien) a le focus : on rend d'abord le focus à l'éditeur, AVANT de retirer le champ du DOM,
+    // sinon Android voit le champ disparaître, referme le clavier puis le rouvre.
+    if (ae && card.popover.contains(ae) && card.editing !== false) { try { restoreRange(card); } catch (_) {} }
+    card.popover.hidden = true; card.popover.innerHTML = ''; card.popoverKind = null;
+}
 function togglePopover(card, kind, btn) {
     if (card.popoverKind === kind) { closePopover(card); return; }
     saveRange(card);
@@ -1062,8 +1068,11 @@ function removeLink(card) {
 
 async function pickRefLink(card, kind) {                                   // le dialogue (liste + recherche) est côté Flutter
     saveRange(card);
-    const res = await callFlutter('pickNoteLink', { kind });
-    if (!res || !res.href || !linkKind(res.href)) return;
+    window.__neHoldKeyboard = true;                                         // la fenêtre du bas garde sa position pendant le dialogue Flutter
+    let res = null;
+    try { res = await callFlutter('pickNoteLink', { kind }); }
+    finally { setTimeout(() => { window.__neHoldKeyboard = false; }, 500); }
+    if (!res || !res.href || !linkKind(res.href)) { try { restoreRange(card); } catch (_) {} return; }
     restoreRange(card);
     exec(card, 'insertHTML', `<a href="${esc(res.href)}" class="${linkKind(res.href) === 'b' ? 'jw-verse' : 'jw-ref'}">${iconHtml(linkKind(res.href))}${esc(res.label || res.href)}</a>&nbsp;`);
 }
@@ -1279,7 +1288,8 @@ function insertNoteImage(card, r) {
     if (!r || !r.file || !SAFE_FILE.test(r.file)) return;
     if (r.src) imgCache.set(r.file, Promise.resolve(r.src));
     restoreRange(card);
-    exec(card, 'insertHTML', `<img data-file="${esc(r.file)}"${r.src ? ` src="${r.src}"` : ''}>`);
+    // Une ligne vide après l'image : le curseur s'y place, on peut écrire juste en dessous (sinon l'image reste le dernier élément)
+    exec(card, 'insertHTML', `<img data-file="${esc(r.file)}"${r.src ? ` src="${r.src}"` : ''}><div><br></div>`);
     hydrateImages(card.editor);
 }
 async function pickImage(card) {

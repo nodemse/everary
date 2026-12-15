@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.2.9 (15/12/2026)](#v229-15122026)
 - [v2.2.8 (15/12/2026)](#v228-15122026)
 - [v2.2.7 (15/12/2026)](#v227-15122026)
 - [v2.2.6 (15/12/2026)](#v226-15122026)
@@ -75,6 +76,18 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.2.9 (15/12/2026)
+
+- **Surlignages d'un document en ligne** – Ouvert pour la première fois depuis l'historique (publication non téléchargée), un document n'affichait pas ses surlignages : leur chargement était sauté parce que la page était déjà marquée « lue ». Le chargement a maintenant son propre indicateur (documents et texte du jour).
+- **Clavier des notes** – Chercher une icône ou une date, ou fermer un menu de la barre d'outils, ne referme plus le clavier : le focus revient à la note avant que le champ du menu ne disparaisse.
+- **Image dans une note** – Une ligne vide est ajoutée sous l'image et le curseur s'y place, on peut écrire juste en dessous.
+- **Ajout d'un document / média / publication dans une note** – La fenêtre du bas ne monte plus et ne descend plus pendant le dialogue de choix : elle garde sa position tant que le dialogue est ouvert.
+- **Barre d'outils de la note** – Elle n'apparaît plus un instant en gris en haut de la note : elle reste masquée jusqu'à son épinglage au-dessus du clavier.
+- **En-têtes des dialogs** – Vignettes plus petites (40 px au lieu de 50), marges et titre plus compacts. Sans image (ou image illisible), l'icône sur fond gris est affichée comme dans l'application.
+- **Défilement de chaque onglet** – La position est maintenant enregistrée en continu pendant le défilement (guide de recherche, verset, note...), et plus seulement au changement d'onglet : elle est retrouvée au retour, y compris pour l'info verset.
+- **Lien dans une fenêtre du bas repliée** – Si la feuille du bas est repliée (seule la poignée et l'en-tête sont visibles), un lien l'ouvre comme à la première ouverture (taille du contenu). Si elle reste repliée au lien suivant, elle s'ouvre à la taille par défaut (moitié de l'écran).
+- **Barre du bas sur une image plein écran** – Après une rotation, elle est remise transparente par-dessus l'image (filet de sécurité qui rétablit aussi l'état attendu).
 
 ## v2.2.8 (15/12/2026)
 

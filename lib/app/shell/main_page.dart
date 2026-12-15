@@ -36,6 +36,7 @@ import 'package:everary/features/audio/controllers/media_player.dart';
 import 'package:everary/features/audio/widgets/audio_player_widget.dart';
 import 'package:everary/features/daily_text/pages/daily_text_page.dart';
 import 'package:everary/features/document/pages/document_page.dart';
+import 'package:everary/features/image/pages/full_screen_image_page.dart';
 import 'package:everary/features/notes/widgets/note_widget.dart';
 import 'package:everary/features/playlists/pages/playlist_player_page.dart';
 import 'package:everary/features/video/models/video_player_core_media.dart';
@@ -162,13 +163,25 @@ class MainPageState extends State<MainPage> {
   void _resetStaleTransparency() {
     if (!mounted) return;
     final List<bool> list = navBarIsTransparentNotifier.value;
-    if (!list.any((t) => t)) return;
     try {
       final String path = GoRouter.of(context).routerDelegate.currentConfiguration.uri.path;
-      if (path.contains('/sub-page')) return;
+      if (path.contains('/sub-page')) {
+        // Une image plein écran est affichée : la barre du bas DOIT être transparente (par-dessus l'image). Après une rotation
+        // portrait -> paysage -> portrait, la page est reconstruite et le drapeau pouvait être resté à « opaque ».
+        final int i = currentNavigationBottomBarIndex.value;
+        final pages = pagesByNavigator[i];
+        if (pages != null && pages.isNotEmpty && pages.last is FullScreenImagePage && i < list.length && !list[i]) {
+          final List<bool> newList = List<bool>.from(list);
+          newList[i] = true;
+          navBarIsTransparentNotifier.value = newList;
+          _updateSystemUiMode(controlsVisible.value, false);
+        }
+        return;
+      }
     } catch (_) {
       return;
     }
+    if (!list.any((t) => t)) return;
     navBarIsTransparentNotifier.value = List<bool>.filled(list.length, false);
     _updateSystemUiMode(controlsVisible.value, false);
   }

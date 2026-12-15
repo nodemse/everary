@@ -110,6 +110,7 @@ body.cc-theme--light .note-content-wrapper.ne-edit-mode .ne-toolbar-wrap, body.c
 body.cc-theme--dark .note-content-wrapper.ne-edit-mode .ne-toolbar-wrap, body.cc-theme--dark .ne-toolbar-wrap.ne-toolbar-pinned-bottom { background: var(--ne-tb-bg, #424242); }
 body.cc-theme--light .note-content-wrapper.ne-edit-mode .ne-btn, body.cc-theme--light .ne-toolbar-wrap.ne-toolbar-pinned-bottom .ne-btn { color: var(--ne-tb-fg, #4f4f4f); }
 body.cc-theme--dark .note-content-wrapper.ne-edit-mode .ne-btn, body.cc-theme--dark .ne-toolbar-wrap.ne-toolbar-pinned-bottom .ne-btn { color: var(--ne-tb-fg, #ffffff); }
+.ne-toolbar-wrap.ne-kb-wait:not(.ne-toolbar-pinned-bottom) { visibility: hidden; }
 .ne-toolbar-wrap.ne-toolbar-pinned-bottom { border-top: 1px solid var(--ne-border); }
 .note-content-wrapper.ne-edit-mode .ne-toolbar, .ne-toolbar-wrap.ne-toolbar-pinned-bottom .ne-toolbar { background: transparent; }
 /* Clavier ouvert : la barre est dans <body>, fixée juste au-dessus du clavier */

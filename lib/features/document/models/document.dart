@@ -68,6 +68,10 @@ class Document {
   List<Map<String, dynamic>> inputFields = [];
 
   bool hasAlreadyBeenRead = false;
+  /// Surlignages / champs de saisie déjà chargés. Distinct de [hasAlreadyBeenRead] : celui-ci passe à true dès que la page est
+  /// affichée (changePageAt), parfois AVANT la demande des surlignages (document en ligne ouvert depuis l'historique) ;
+  /// ils n'étaient alors jamais chargés la première fois.
+  bool userdataLoaded = false;
 
   String? imagePath;
 
@@ -334,7 +338,7 @@ class Document {
   }
 
   Future<void> loadUserdata() async {
-    if (hasAlreadyBeenRead) {
+    if (userdataLoaded) {
       return;
     }
 
@@ -369,6 +373,7 @@ class Document {
     }
 
     context.read<BlockRangesController>().loadBlockRanges(blockRanges);
+    userdataLoaded = true;
   }
 
   List<Uint8List> getChapterContent() {
