@@ -36,6 +36,8 @@ import 'package:everary/features/audio/controllers/media_player.dart';
 import 'package:everary/features/audio/widgets/audio_player_widget.dart';
 import 'package:everary/features/daily_text/pages/daily_text_page.dart';
 import 'package:everary/features/document/pages/document_page.dart';
+import 'package:everary/features/audio/pages/fullscreen_audio_page.dart';
+import 'package:everary/features/document/pages/sign_language_document_page.dart';
 import 'package:everary/features/image/pages/full_screen_image_page.dart';
 import 'package:everary/features/notes/widgets/note_widget.dart';
 import 'package:everary/features/playlists/pages/playlist_player_page.dart';
@@ -157,33 +159,72 @@ class MainPageState extends State<MainPage> {
     _staleTransparencyTimer = Timer(const Duration(milliseconds: 500), _resetStaleTransparency);
   }
 
+  /// Page qui passe sous les barres système (barre du bas transparente) : vidéo, image, audio plein écran…
+  static bool _isFullscreenPage(Widget? p) =>
+      p is VideoPlayerPage ||
+      p is SignLanguageDocumentPage ||
+      p is PlaylistPlayerPage ||
+      p is FullScreenImagePage ||
+      p is FullscreenAudioPage;
+
+  /// Restauration IMMÉDIATE de la barre du bas à la fermeture d'une page plein écran. Ne dépend ni du futur de
+  /// showPage() (jamais résolu si la page a été reconstruite par une rotation) ni d'un minuteur.
+  /// [remaining] : la page qui reste affichée sous celle qu'on quitte (null = racine de l'onglet).
+  void _restoreBarsAfterFullscreen(Widget? remaining) {
+    final bool remainingFullscreen = _isFullscreenPage(remaining);
+    final bool hideBar =
+        remaining is VideoPlayerPage || remaining is SignLanguageDocumentPage;
+    toggleNavBarVisibility(!hideBar);
+    toggleNavBarTransparent(remainingFullscreen);
+  }
+
   /// Plus aucune page plein écran (vidéo / image) sur la pile alors que la barre du bas est restée transparente :
   /// arrive quand la page a été reconstruite pendant une rotation (portrait -> paysage -> portrait), car le futur de
   /// showPage() qui devait tout restaurer ne revient alors jamais. On rétablit une barre du bas opaque.
   void _resetStaleTransparency() {
     if (!mounted) return;
     final List<bool> list = navBarIsTransparentNotifier.value;
+    // Source de vérité : le routeur (« une sous-page est-elle ouverte ? »), comme handleBack. Les pages
+    // enregistrées dans pagesByNavigator et les drapeaux de barre peuvent rester périmés après une rotation.
+    final bool subPageOpen;
     try {
-      final String path = GoRouter.of(context).routerDelegate.currentConfiguration.uri.path;
-      if (path.contains('/sub-page')) {
-        // Une image plein écran est affichée : la barre du bas DOIT être transparente (par-dessus l'image). Après une rotation
-        // portrait -> paysage -> portrait, la page est reconstruite et le drapeau pouvait être resté à « opaque ».
-        final int i = currentNavigationBottomBarIndex.value;
-        final pages = pagesByNavigator[i];
-        if (pages != null && pages.isNotEmpty && pages.last is FullScreenImagePage && i < list.length && !list[i]) {
-          final List<bool> newList = List<bool>.from(list);
-          newList[i] = true;
-          navBarIsTransparentNotifier.value = newList;
-          _updateSystemUiMode(controlsVisible.value, false);
-        }
-        return;
-      }
+      subPageOpen = GoRouter.of(context).canPop();
     } catch (_) {
       return;
     }
-    if (!list.any((t) => t)) return;
+
+    final isFullscreenPage = _isFullscreenPage;
+
+    final int i = currentNavigationBottomBarIndex.value;
+    final pages = pagesByNavigator[i];
+
+    if (subPageOpen) {
+      final Widget? top = (pages == null || pages.isEmpty) ? null : pages.last;
+      // Image plein écran : la barre du bas DOIT être transparente (par-dessus l'image). Après une rotation
+      // portrait -> paysage -> portrait, la page est reconstruite et le drapeau pouvait être resté à « opaque ».
+      // (Vidéo : gérée par le lecteur lui-même, layout empilé opaque inclus.)
+      if (top is FullScreenImagePage && i < list.length && !list[i]) {
+        final List<bool> newList = List<bool>.from(list);
+        newList[i] = true;
+        navBarIsTransparentNotifier.value = newList;
+        _updateSystemUiMode(controlsVisible.value, false);
+      }
+      return;
+    }
+
+    // Plus aucune sous-page : on retire les pages plein écran restées dans la pile (leur showPage() ne
+    // reviendra jamais) et on rétablit la barre du bas (visible et opaque).
+    bool stale = list.any((t) => t);
+    if (pages != null) {
+      while (pages.isNotEmpty && isFullscreenPage(pages.last)) {
+        pages.removeLast();
+        stale = true;
+      }
+    }
+    if (!stale) return;
     navBarIsTransparentNotifier.value = List<bool>.filled(list.length, false);
-    _updateSystemUiMode(controlsVisible.value, false);
+    toggleNavBarVisibility(true);
+    _updateSystemUiMode(true, false);
   }
 
   void _checkPendingNotification() {
@@ -502,8 +543,23 @@ class MainPageState extends State<MainPage> {
 
     // ✅ 1. Si nous sommes sur une vraie sous-route GoRouter globale (ex: /home/sub-page)
     if (router.canPop()) {
+      // Page quittée / page qui restera dessous (lues AVANT le pop : showPage() ne les retire qu'après coup)
+      final List<Widget>? stack =
+          pagesByNavigator[currentNavigationBottomBarIndex.value];
+      final Widget? leaving = (stack == null || stack.isEmpty) ? null : stack.last;
+      final Widget? remaining = (stack == null || stack.length < 2)
+          ? null
+          : stack[stack.length - 2];
+
       router.pop(result);
       _updateSystemUiMode(true, false);
+
+      if (_isFullscreenPage(leaving)) {
+        // Retirée tout de suite de la pile : sinon, si le futur de showPage() ne revient pas (rotation), le
+        // filet de sécurité croirait qu'une image est encore ouverte et remettrait la barre en transparent.
+        removePageFromTab(leaving);
+        _restoreBarsAfterFullscreen(remaining);
+      }
       return;
     }
 
@@ -636,10 +692,17 @@ class MainPageState extends State<MainPage> {
     pagesByNavigator[currentNavigationBottomBarIndex.value]!.add(page);
   }
 
-  void removePageFromTab() {
-    if (pagesByNavigator[currentNavigationBottomBarIndex.value]!.isNotEmpty) {
-      pagesByNavigator[currentNavigationBottomBarIndex.value]!.removeLast();
+  /// Retire [page] de la pile de l'onglet (par identité : sans effet si déjà retirée, ce qui permet à
+  /// handleBack ET à showPage() de l'appeler sans retirer une autre page). Sans argument : la dernière.
+  void removePageFromTab([Widget? page]) {
+    final list = pagesByNavigator[currentNavigationBottomBarIndex.value];
+    if (list == null || list.isEmpty) return;
+    if (page == null) {
+      list.removeLast();
+      return;
     }
+    final int idx = list.lastIndexWhere((p) => identical(p, page));
+    if (idx >= 0) list.removeAt(idx);
   }
 
   NavigatorState getCurrentState() {

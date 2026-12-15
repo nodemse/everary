@@ -286,6 +286,15 @@ class DocumentPageState extends State<DocumentPage>
         .catchError((Object e) => AppLogger.logger.w('updateDocumentList a échoué : $e'));
   }
 
+  /// Recharge la webview avec le contenu actuel du document (ex. alertes dans une autre langue).
+  /// Les données de la 1re page préparées au démarrage sont périmées : on les jette, sinon le
+  /// rechargement réinjecterait l'ancien contenu.
+  Future<void> reloadContent() async {
+    _firstPageDataFuture = null;
+    _firstPageDataIndex = -1;
+    await _controller.reload();
+  }
+
   void _prepareFirstPageData() {
     final dm = widget.publication.documentsManager;
     if (dm == null) return;
@@ -785,6 +794,7 @@ class DocumentPageState extends State<DocumentPage>
       await currentDocument.changePageAt(
         startBlockIdentifier,
         endBlockIdentifier,
+        recordHistory: !widget.isAlert, // les alertes d'info ne vont pas dans l'historique
       );
     }
   }
@@ -2452,6 +2462,7 @@ class DocumentPageState extends State<DocumentPage>
             followAudio: widget.followAudio,
             initialTitle: widget.initialTitle,
             isAlert: widget.isAlert,
+            reloadContent: reloadContent,
             firstVerseNumber: widget.firstVerseNumber,
             lastVerseNumber: widget.lastVerseNumber,
           ),

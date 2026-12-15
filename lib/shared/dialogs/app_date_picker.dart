@@ -509,9 +509,9 @@ class _AppDayGrid extends StatelessWidget {
     final DateTime month = controller.displayedMonth.value;
     final Color primary = Theme.of(context).primaryColor;
 
-    final int daysInMonth = DateTime(month.year, month.month + 1, 0).day;
     final int dayOffset = ((DateTime(month.year, month.month, 1).weekday % 7) - firstDayOfWeek + 7) % 7;
-    final int weeks = ((daysInMonth + dayOffset) / 7).ceil();
+    // Toujours 6 semaines : le dialogue garde la même taille quel que soit le mois
+    const int weeks = 6;
     // DateTime normalise les jours hors mois (et reste sûr vis-à-vis du DST)
     final List<DateTime> days = List.generate(
       weeks * 7,
@@ -540,19 +540,23 @@ class _AppDayGrid extends StatelessWidget {
           }),
         ),
         const SizedBox(height: AppSpacing.s8),
-        Flexible(
+        Expanded(
           child: ValueListenableBuilder<DateTime?>(
             valueListenable: controller.selectedDate,
             builder: (context, selected, _) {
+              return LayoutBuilder(builder: (context, constraints) {
+              // Hauteur de ligne fixe : l'espace disponible est réparti sur 6 lignes
+              const double spacing = 6;
+              final double rowExtent = ((constraints.maxHeight - spacing * (weeks - 1)) / weeks)
+                  .clamp(24.0, 60.0);
               return GridView.builder(
-                shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: days.length,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 7,
-                  mainAxisSpacing: 6,
-                  crossAxisSpacing: 6,
-                  childAspectRatio: 1,
+                  mainAxisSpacing: spacing,
+                  crossAxisSpacing: spacing,
+                  mainAxisExtent: rowExtent,
                 ),
                 itemBuilder: (context, index) {
                   final DateTime day = days[index];
@@ -612,6 +616,7 @@ class _AppDayGrid extends StatelessWidget {
                   );
                 },
               );
+              });
             },
           ),
         ),

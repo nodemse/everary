@@ -1298,11 +1298,12 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
   }
 
   /// Appelé quand on quitte complètement la page vidéo (retour, swipe...)
-  /// alors qu'on était en plein écran : contrairement à un simple
-  /// `toggleFullscreen`, on reverrouille explicitement le portrait, car
-  /// c'est l'orientation par défaut du reste de l'application.
+  /// alors qu'on était en plein écran : on relâche la contrainte d'orientation
+  /// (liste vide) au lieu de verrouiller le portrait. Rien d'autre dans l'app ne
+  /// force l'orientation : un verrou resté après la vidéo bloquait la rotation
+  /// (et le bouton de rotation du système n'apparaissait plus).
   Future<void> _restorePortraitOnLeave({bool restoreSystemUi = true, bool reshowBars = true}) async {
-    await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+    await SystemChrome.setPreferredOrientations([]);
     if (restoreSystemUi) {
       await SystemChrome.setEnabledSystemUIMode(
         SystemUiMode.manual,
@@ -2079,6 +2080,21 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
     });
   }
 
+  /// Hors layout empilé la barre du bas doit toujours être transparente par-dessus la vidéo.
+  /// Si le drapeau est retombé à « opaque » (rotation, reconstruction de la page, course avec
+  /// un retour de page…), on le rétablit au lieu de laisser un fond gris sous le lecteur.
+  void _ensureNavBarTransparent() {
+    final state = GlobalKeyService.mainPageKey.currentState;
+    if (state == null) return;
+    final list = state.navBarIsTransparentNotifier.value;
+    final i = state.currentNavigationBottomBarIndex.value;
+    if (i >= list.length || list[i]) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      GlobalKeyService.mainPageKey.currentState?.toggleNavBarTransparent(true);
+    });
+  }
+
   // ── Build ────────────────────────────────────────────────────────────────────
 
   @override
@@ -2090,6 +2106,7 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
     } else if (_navStacked == true) {
       _syncNavBarForLayout(false); // le média suivant n'a pas de panneau : la barre de navigation redevient transparente
     }
+    if (!stacked) _ensureNavBarTransparent();
     return Focus(
       autofocus: true,
       onKeyEvent: (FocusNode node, KeyEvent event) {

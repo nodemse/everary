@@ -788,8 +788,11 @@ Future<Map<String, dynamic>> noteVerseText(Map<String, dynamic> a) async {
   final m = RegExp(r'^jwpub://b/[^/]+/(.+)$').firstMatch(href);
   if (m == null) return {};
   final ranges = <List<int>>[];
-  for (final seg in m.group(1)!.split(',')) {
-    final n = seg.split(RegExp(r'[:-]')).map(int.tryParse).toList();
+  // Plages enchaînées par des tirets (« 1:3:15-1:3:15-1:3:16-1:3:16 » = deux plages) ; l'ancien format à virgules reste lu
+  final pts = m.group(1)!.split(RegExp(r'[-,]'));
+  if (pts.isEmpty || pts.length % 2 != 0) return {};
+  for (var i = 0; i < pts.length; i += 2) {
+    final n = '${pts[i]}:${pts[i + 1]}'.split(':').map(int.tryParse).toList();
     if (n.length != 6 || n.contains(null)) return {};
     ranges.add(n.cast<int>());
   }

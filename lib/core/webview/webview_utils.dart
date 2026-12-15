@@ -69,7 +69,7 @@ WebviewSettings getWebViewSettings({
     allowContentAccess: true,
     disableContextMenu: isDesktop() ? true : false,
     disableLongPressContextMenuOnLinks: isDesktop() ? true : false,
-    androidPlatformViewType: AndroidPlatformViewType.hybridComposition,
+    androidPlatformViewType: AndroidPlatformViewType.auto,
     allowsLinkPreview: false,
     // Peint par la vue native dès le 1er frame ET par un rideau Flutter
     // jusqu'au premier rendu (voir WebviewSettings.coverUntilFirstPaint).

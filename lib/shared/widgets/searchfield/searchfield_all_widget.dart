@@ -149,7 +149,7 @@ class _SearchFieldAllState extends State<SearchFieldAll> {
               itemHeight: isDesktop() ? 44 : 50,
               autofocus: widget.autofocus ?? true,
               offset: isDesktop() ? Offset(dx, 36) : const Offset(0, kSearchFieldHeight),
-              maxSuggestionsInViewPort: 10,
+              maxSuggestionsInViewPort: 8,
               suggestionState: Suggestion.expand,
               searchInputDecoration: buildSearchInputDecoration(
                 context,

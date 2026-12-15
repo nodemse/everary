@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart' show compute;
 import 'package:image/image.dart' as img;
@@ -319,6 +320,11 @@ Future<bool> showCustomizeVersesDialog(BuildContext context) async {
   final bool initialVersesInParallel = WebViewSettingsService().versesInParallel;
   final isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
+  // Vrai si le code IETF (ex. "fr", "zh-hans") correspond à la langue de l'appareil
+  final deviceLang = ui.PlatformDispatcher.instance.locale.languageCode.toLowerCase();
+  bool isDeviceLanguage(String? ietf) =>
+      ietf != null && ietf.toLowerCase().split(RegExp(r'[-_]')).first == deviceLang;
+
   List<Publication> currentOrderedBibles = List.from(initialOrderedBibles);
   bool versesInParallel = initialVersesInParallel;
 
@@ -334,6 +340,11 @@ Future<bool> showCustomizeVersesDialog(BuildContext context) async {
             .where((p) => !orderedBibleCodes.contains(p.getKey()))
             .toList()
           ..sort((a, b) {
+            // Les bibles dans la langue de l'appareil en premier
+            final aDevice = isDeviceLanguage(a.mepsLanguage.primaryIetfCode);
+            final bDevice = isDeviceLanguage(b.mepsLanguage.primaryIetfCode);
+            if (aDevice != bDevice) return aDevice ? -1 : 1;
+
             int langCompare = a.mepsLanguage.symbol.compareTo(b.mepsLanguage.symbol);
             if (langCompare != 0) return langCompare;
             return a.shortTitle.compareTo(b.shortTitle);

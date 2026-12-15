@@ -5468,4 +5468,83 @@ class AppLocalizationsKg extends AppLocalizations {
   String get widget_ministry_studies => 'études';
 
   @override
-  String get wid
+  String get widget_ministry_add_time => '+ Ajouter du temps';
+
+  @override
+  String get widget_memorial => 'Mémorial';
+
+  @override
+  String get widget_memorial_desc => 'Compte à rebours vers le Mémorial';
+
+  @override
+  String widget_memorial_countdown(Object days) {
+    return 'Dans $days jour(s)';
+  }
+
+  @override
+  String get widget_memorial_today => 'C\'est aujourd\'hui !';
+
+  @override
+  String get widget_yeartext => 'Texte de l\'année';
+
+  @override
+  String get widget_yeartext_desc => 'Le texte de l\'année en cours';
+
+  @override
+  String get widget_quick_open => 'Accès rapide';
+
+  @override
+  String get widget_quick_open_desc => 'Accès rapide aux fonctions principales';
+
+  @override
+  String get widget_quick_bible => 'Bible';
+
+  @override
+  String get widget_quick_meetings => 'Réunions';
+
+  @override
+  String get widget_quick_media => 'Médias';
+
+  @override
+  String get widget_quick_search => 'Rechercher';
+
+  @override
+  String get widget_add_to_home => 'Ajouter à l\'écran d\'accueil';
+
+  @override
+  String get widget_loading => 'Chargement...';
+
+  @override
+  String get widget_page_title => 'Widgets';
+
+  @override
+  String get widget_settings_subtitle =>
+      'Texte du jour, réunions, verset, Mémorial…';
+
+  @override
+  String get widget_help_manual =>
+      'Vous pouvez aussi maintenir le doigt sur l\'écran d\'accueil, puis appuyer sur « Widgets ».';
+
+  @override
+  String get widget_unsupported =>
+      'Les widgets ne sont disponibles que sur mobile.';
+
+  @override
+  String get widget_pin_failed => 'Impossible d\'ajouter le widget.';
+
+  @override
+  String get widget_memorial_unknown => 'Date non encore annoncée';
+
+  @override
+  String get widget_meeting_none => 'Aucune réunion planifiée';
+
+  @override
+  String get widget_meeting_none_hint =>
+      'Ajoutez votre assemblée dans l\'onglet Réunions';
+
+  @override
+  String get widget_reading_none => 'Téléchargez le cahier de la réunion';
+
+  @override
+  String get widget_yeartext_none => 'Texte de l\'année indisponible';
+}

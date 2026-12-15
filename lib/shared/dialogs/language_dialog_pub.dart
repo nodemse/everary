@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -275,15 +276,26 @@ class _LanguagesPubDialogContentState extends State<LanguagesPubDialogContent>
   // Tri (une fois) / Filtre (à chaque frappe)
   // ---------------------------------------------------------------------------
 
+  /// Vrai si la langue (id MEPS) est la langue sélectionnée sur la page d'accueil.
+  bool _isLibraryLanguage(dynamic languageId) =>
+      languageId == EverarySettings().libraryLanguage.value.languageId;
+
   /// Trie toute la liste. Appelé au chargement et quand l'état "téléchargé" change,
   /// plus à chaque frappe ni à chaque rebuild.
   void _sortAll() {
     for (final l in _allLanguagesList) {
-      l['_rec'] = _recommendedLanguageMepsIds.contains(l['MepsLanguageId']);
+      l['_lib'] = _isBibleMode && _isLibraryLanguage(l['MepsLanguageId']);
+      // La langue de la page d'accueil est toujours recommandée (donc en haut)
+      l['_rec'] = (l['_lib'] as bool) || _recommendedLanguageMepsIds.contains(l['MepsLanguageId']);
       l['_dl'] = _isBibleMode && (_findPub(l)?.isDownloadedNotifier.value ?? false);
     }
 
     _allLanguagesList.sort((a, b) {
+      // Bible : langue de la page d'accueil tout en haut
+      final aLib = a['_lib'] as bool;
+      final bLib = b['_lib'] as bool;
+      if (aLib != bLib) return aLib ? -1 : 1;
+
       final aRec = a['_rec'] as bool;
       final bRec = b['_rec'] as bool;
       if (aRec != bRec) return aRec ? -1 : 1;

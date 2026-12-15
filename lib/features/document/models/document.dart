@@ -212,8 +212,15 @@ class Document {
 
   Future<void> changePageAt(
     int? startBlockIdentifier,
-    int? endBlockIdentifier,
-  ) async {
+    int? endBlockIdentifier, {
+    // false pour les alertes d'information jw.org : elles ne doivent jamais apparaître dans l'historique.
+    bool recordHistory = true,
+  }) async {
+    if (!recordHistory) {
+      if (!hasAlreadyBeenRead && !isOnline) await fetchMedias();
+      hasAlreadyBeenRead = true;
+      return;
+    }
     if (isBibleChapter()) {
       if (!hasAlreadyBeenRead) {
         if (!isOnline) await fetchMedias();

@@ -5474,4 +5474,91 @@ class AppLocalizationsIt extends AppLocalizations {
   String get widget_ministry_desc => 'Le tue statistiche del ministero';
 
   @override
-  String get widget_ministry_hours => '
+  String get widget_ministry_hours => 'ore';
+
+  @override
+  String get widget_ministry_studies => 'studi';
+
+  @override
+  String get widget_ministry_add_time => '+ Aggiungi tempo';
+
+  @override
+  String get widget_memorial => 'Commemorazione';
+
+  @override
+  String get widget_memorial_desc =>
+      'Conto alla rovescia per la Commemorazione';
+
+  @override
+  String widget_memorial_countdown(Object days) {
+    return 'Tra $days giorno/i';
+  }
+
+  @override
+  String get widget_memorial_today => 'È oggi!';
+
+  @override
+  String get widget_yeartext => 'Testo dell\'anno';
+
+  @override
+  String get widget_yeartext_desc => 'Il testo dell\'anno in corso';
+
+  @override
+  String get widget_quick_open => 'Accesso rapido';
+
+  @override
+  String get widget_quick_open_desc =>
+      'Accesso rapido alle funzioni principali';
+
+  @override
+  String get widget_quick_bible => 'Bibbia';
+
+  @override
+  String get widget_quick_meetings => 'Adunanze';
+
+  @override
+  String get widget_quick_media => 'Media';
+
+  @override
+  String get widget_quick_search => 'Cerca';
+
+  @override
+  String get widget_add_to_home => 'Aggiungi alla schermata Home';
+
+  @override
+  String get widget_loading => 'Caricamento...';
+
+  @override
+  String get widget_page_title => 'Widget';
+
+  @override
+  String get widget_settings_subtitle =>
+      'Testo del giorno, adunanze, versetto, Commemorazione…';
+
+  @override
+  String get widget_help_manual =>
+      'Puoi anche tenere premuta la schermata Home e poi toccare «Widget».';
+
+  @override
+  String get widget_unsupported =>
+      'I widget sono disponibili solo su dispositivi mobili.';
+
+  @override
+  String get widget_pin_failed => 'Impossibile aggiungere il widget.';
+
+  @override
+  String get widget_memorial_unknown => 'Data non ancora annunciata';
+
+  @override
+  String get widget_meeting_none => 'Nessuna adunanza in programma';
+
+  @override
+  String get widget_meeting_none_hint =>
+      'Aggiungi la tua congregazione nella scheda Adunanze';
+
+  @override
+  String get widget_reading_none => 'Scarica la guida per l\'adunanza';
+
+  @override
+  String get widget_yeartext_none => 'Testo dell\'anno non disponibile';
+}

@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:material_ui/material_ui.dart';
 import 'package:gpt_markdown/gpt_markdown.dart';
 import 'package:everary/core/ui/app_colors.dart';
@@ -57,6 +58,9 @@ class EveraryAutoUpdater {
   /// que le téléchargement n'a pas réussi) si `app.mandatory` est vrai ou si la version
   /// installée est inférieure à `app.minSupportedVersion`.
   static Future<void> promptIfNewer(AppInfo app, {bool showBannerNoUpdate = false, bool urgent = false}) async {
+    // En debug : jamais de dialog de mise à jour automatique (vérification manuelle toujours possible)
+    if (kDebugMode && !showBannerNoUpdate) return;
+
     // Une seule invitation par session et par version (le filet de sécurité « urgent » ne double pas la normale).
     if (!showBannerNoUpdate && _promptedVersion == app.lastVersion) return;
     try {

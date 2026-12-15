@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
+import 'package:everary/features/home/widgets/favorite_document_cover.dart' show resolveDocumentImagePath;
 
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/api/jw_api.dart';
@@ -53,6 +56,7 @@ class _WolSearchTabState extends State<WolSearchTab> {
     final bool hasOnlineImage = article["documentImageUrl"] != null && article["documentImageUrl"].toString().isNotEmpty && await hasInternetConnection();
 
     String? imageUrl;
+    String? documentImagePath;
     Publication? pub;
     if (hasOnlineImage) {
       imageUrl = JwApi.wolAddPathUrl(article["documentImageUrl"]);
@@ -60,13 +64,21 @@ class _WolSearchTabState extends State<WolSearchTab> {
     else {
       // ---- Récupération Publication ----
       if (docId != -1) {
-        pub = await CatalogDatabase().searchPubNoMepsFromMepsDocumentId(docId, EverarySettings().libraryLanguage.value);
+        // Publication téléchargée en priorité, sinon celle du catalogue
+        pub = await getPublication(docId, EverarySettings().libraryLanguage.value.languageId);
+        pub ??= await CatalogDatabase().searchPubNoMepsFromMepsDocumentId(docId, EverarySettings().libraryLanguage.value);
       }
 
-      // ---- Image prioritaire : pub.imageSqr ----
-      if (pub?.imageSqr != null && pub!.imageSqr!.isNotEmpty) {
-        imageUrl = pub.imageSqr;
-      } 
+      // ---- 1) Image propre au document (publication téléchargée) ----
+      if (pub != null && docId != -1) {
+        documentImagePath = await resolveDocumentImagePath(pub, docId);
+      }
+
+      // ---- 2) Image de la publication ----
+      if (pub != null) {
+        final String? cover = pub.imageSqr ?? pub.networkImageSqr;
+        if (cover != null && cover.isNotEmpty) imageUrl = cover;
+      }
     }
 
     final double menuItemHeight = AppDimensions.menuItemHeight();
@@ -107,16 +119,31 @@ class _WolSearchTabState extends State<WolSearchTab> {
                         Image.network(imageUrl, width: menuItemHeight,
                                   height: menuItemHeight,
                                   fit: BoxFit.cover
-                          ) : imageUrl != null
+                          ) : documentImagePath != null
+                          ? Image.file(
+                        File(documentImagePath),
+                        width: menuItemHeight,
+                        height: menuItemHeight,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, _, _) => ImageCachedWidget(
+                          imageUrl: imageUrl,
+                          icon: pub?.category.icon ?? JwIcons.document_text,
+                          width: menuItemHeight,
+                          height: menuItemHeight,
+                          fit: BoxFit.cover,
+                        ),
+                      ) : pub != null
+                          // Image de la publication, sinon l'icône de sa catégorie
                           ? ImageCachedWidget(
                         imageUrl: imageUrl,
+                        icon: pub.category.icon,
                         width: menuItemHeight,
                         height: menuItemHeight,
                         fit: BoxFit.cover,
                       )
                           : Center(
                         child: Icon(
-                          JwIcons.article,
+                          JwIcons.document_text,
                           color: isDark ? AppColors.greyC0C0C0 : AppColors.greyD8D8D8,
                           size: 32,
                         ),
@@ -243,9 +270,9 @@ class _WolSearchTabState extends State<WolSearchTab> {
                             showShareDialog(
                               this.context, // contexte du State : celui du menu est déjà fermé au onTap
                               title: title,
-                              subtitle: pub!.getTitle(),
+                              subtitle: pub.getTitle(),
                               imageUrl: imageUrl ?? '', // image affichée à côté
-                              icon: pub!.category.icon,
+                              icon: pub.category.icon,
                               link: uri,
                             );
                           },

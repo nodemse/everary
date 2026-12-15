@@ -28,6 +28,54 @@ class FavoriteDocumentCover extends StatefulWidget {
 /// Chemins d'images de documents déjà résolus (clé : base + id du document). `null` = pas d'image de document.
 final Map<String, String?> _documentImageCache = {};
 
+/// Chemin complet de l'image propre au document [docId] (publication téléchargée), SANS ouvrir la publication.
+/// `null` si la publication n'est pas téléchargée ou si le document n'a pas d'image.
+Future<String?> resolveDocumentImagePath(Publication pub, int docId) async {
+  if (!pub.isDownloadedNotifier.value) return null;
+  final String? dbPath = pub.databasePath;
+  if (dbPath == null) return null;
+
+  String? relative;
+  final String key = '$dbPath|$docId';
+  if (_documentImageCache.containsKey(key)) {
+    relative = _documentImageCache[key];
+  } else {
+    // 1) La publication est déjà ouverte : on réutilise ses documents
+    try {
+      relative = pub.documentsManager?.getDocumentFromMepsDocumentId(docId).imagePath;
+    } catch (_) {/* pas encore chargé */}
+    // 2) Sinon : requête légère, en lecture seule, directement sur la base de la publication
+    if (relative == null) {
+      Database? db;
+      try {
+        db = await openReadOnlyDatabase(dbPath);
+        final rows = await db.rawQuery(
+          '''
+          SELECT MAX(m.FilePath) AS FilePath
+          FROM Document d
+          LEFT JOIN DocumentMultimedia dm
+            ON dm.DocumentId = d.DocumentId AND dm.BeginParagraphOrdinal IS NULL AND dm.EndParagraphOrdinal IS NULL
+          LEFT JOIN Multimedia m ON dm.MultimediaId = m.MultimediaId
+          WHERE d.MepsDocumentId = ?
+          ''',
+          [docId],
+        );
+        if (rows.isNotEmpty) relative = rows.first['FilePath'] as String?;
+      } catch (_) {
+        // base sans table Multimedia, etc.
+      } finally {
+        try { await db?.close(); } catch (_) {/* déjà fermée */}
+      }
+    }
+    _documentImageCache[key] = relative;
+  }
+
+  if (relative == null || relative.isEmpty) return null;
+  final String full = pub.getFullPath(relative);
+  if (full.isEmpty || !File(full).existsSync()) return null;
+  return full;
+}
+
 class _FavoriteDocumentCoverState extends State<FavoriteDocumentCover> {
   double get width => widget.width;
   double get height => widget.height;
@@ -63,51 +111,11 @@ class _FavoriteDocumentCoverState extends State<FavoriteDocumentCover> {
   Future<void> _resolveDocumentImage() async {
     final Publication? pub = _publication();
     final int? docId = item['DocumentId'] as int?;
-    if (pub == null || docId == null || !pub.isDownloadedNotifier.value) return;
+    if (pub == null || docId == null) return;
     // Chapitre de la Bible : pas d'image propre au chapitre, on garde la couverture
     if (item['BookNumber'] != null && item['ChapterNumber'] != null) return;
-
-    String? relative;
-    final String? dbPath = pub.databasePath;
-    if (dbPath == null) return;
-    final String key = '$dbPath|$docId';
-    if (_documentImageCache.containsKey(key)) {
-      relative = _documentImageCache[key];
-    } else {
-      // 1) La publication est déjà ouverte : on réutilise ses documents
-      try {
-        relative = pub.documentsManager?.getDocumentFromMepsDocumentId(docId).imagePath;
-      } catch (_) {/* pas encore chargé */}
-      // 2) Sinon : requête légère, en lecture seule, directement sur la base de la publication
-      if (relative == null) {
-        Database? db;
-        try {
-          db = await openReadOnlyDatabase(dbPath);
-          final rows = await db.rawQuery(
-            '''
-            SELECT MAX(m.FilePath) AS FilePath
-            FROM Document d
-            LEFT JOIN DocumentMultimedia dm
-              ON dm.DocumentId = d.DocumentId AND dm.BeginParagraphOrdinal IS NULL AND dm.EndParagraphOrdinal IS NULL
-            LEFT JOIN Multimedia m ON dm.MultimediaId = m.MultimediaId
-            WHERE d.MepsDocumentId = ?
-            ''',
-            [docId],
-          );
-          if (rows.isNotEmpty) relative = rows.first['FilePath'] as String?;
-        } catch (_) {
-          // base sans table Multimedia, etc. : couverture de la publication
-        } finally {
-          try { await db?.close(); } catch (_) {/* déjà fermée */}
-        }
-      }
-      _documentImageCache[key] = relative;
-    }
-
-    if (relative == null || relative.isEmpty) return;
-    final String full = pub.getFullPath(relative);
-    if (full.isEmpty || !File(full).existsSync()) return;
-    if (!mounted) return;
+    final String? full = await resolveDocumentImagePath(pub, docId);
+    if (full == null || !mounted) return;
     setState(() => _documentImage = full);
   }
 
@@ -118,7 +126,7 @@ class _FavoriteDocumentCoverState extends State<FavoriteDocumentCover> {
     // Image enregistrée à l'ajout (article de « Nouveautés »)
     final String? savedImage = favoriteImageUrl(item);
     if (savedImage != null && (pub == null || !pub.isDownloadedNotifier.value)) {
-      return ImageCachedWidget(imageUrl: savedImage, icon: JwIcons.article, width: width, height: height);
+      return ImageCachedWidget(imageUrl: savedImage, icon: JwIcons.document_text, width: width, height: height);
     }
 
     if (pub == null) {
@@ -127,7 +135,7 @@ class _FavoriteDocumentCoverState extends State<FavoriteDocumentCover> {
         width: width,
         height: height,
         color: isDark ? AppColors.grey4F4F4F : AppColors.grey8E8E8E,
-        child: const Center(child: Icon(JwIcons.article, size: 40, color: AppColors.white)),
+        child: const Center(child: Icon(JwIcons.document_text, size: 40, color: AppColors.white)),
       );
     }
 

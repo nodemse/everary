@@ -162,7 +162,7 @@ List<PopupMenuEntry> favoriteDocumentMenuItems(BuildContext context, Map item) {
           context,
           title: title,
           subtitle: keySymbol,
-          icon: JwIcons.article,
+          icon: JwIcons.document_text,
           link: JwOrgUri.document(wtlocale: languageSymbol, docid: docId, par: null).toString(),
         ),
         child: Row(children: [

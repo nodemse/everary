@@ -49,7 +49,9 @@ class HomeScreenWidgetProvider : SizedWidgetProvider() {
                 // Image à la taille du widget : paysage plein cadre, sinon carré centré sur fond flou
                 val bitmap = WidgetUtils.composeCover(context, wide, image, wDp, hDp)
                     ?: WidgetUtils.loadRoundedBitmap(context, image)
-                if (bitmap != null) setImageViewBitmap(R.id.widget_image, bitmap)
+                    // Pas d'image : fond gris + icône document au centre
+                    ?: WidgetUtils.placeholderCover(context, wDp, hDp)
+                setImageViewBitmap(R.id.widget_image, bitmap)
 
                 // Lien jw.org (finder) : déjà géré par l'app ; sinon on ouvre simplement l'app
                 val pending = if (link.isNotEmpty()) WidgetUtils.openUri(context, link, id)

@@ -345,6 +345,39 @@ Future<void> _showArticleOnlineWolFirst({
     return;
   }
 
+  // Numéro / publication entière hors catalogue (ex. Tour de Garde pas encore sur WOL) : on ouvre
+  // son MENU. Le sommaire vient de WOL, ou de jw.org si WOL ne le connaît pas (loadPublicationMenu).
+  if ((type == 'PublicationIssue' || type == 'Publication') &&
+      keySymbol != null &&
+      keySymbol.isNotEmpty) {
+    PublicationCategory.initialize();
+    PublicationAttribute.initialize();
+    final menuPublication = Publication(
+      id: -1,
+      mepsLanguage: language,
+      category: PublicationCategory.all.firstWhere((c) => c.type == 'Web'),
+      attributes: const [],
+      title: title,
+      issueTagNumber: issueTagNumber ?? 0,
+      symbol: keySymbol,
+      keySymbol: keySymbol,
+    );
+    if (type == 'PublicationIssue') {
+      // Numéro de revue : toujours le menu, jamais un document.
+      await showOnlinePublicationMenu(menuPublication);
+      return;
+    }
+    final data = await ensureOnlinePublication(menuPublication);
+    if (data != null &&
+        (data.docPaths.isNotEmpty ||
+            data.bookNames.isNotEmpty ||
+            data.tabs.length > 1)) {
+      await showOnlinePublicationMenu(menuPublication);
+      return;
+    }
+    // Aucun menu trouvé : repli sur la page jw.org ci-dessous.
+  }
+
   // Contenu de publication : on essaie d'abord WOL (comme showWhatsNewOnlineItem).
   if (mepsDocumentId != null && mepsDocumentId != 0) {
     try {
@@ -1037,6 +1070,13 @@ Future<void> showWhatsNewOnlineItem(
     return;
   }
 
+  // Numéro de revue : toujours son MENU (jamais un document), même si WOL ne le connaît pas
+  // encore (le sommaire est alors lu sur jw.org par loadPublicationMenu).
+  if (item.type == 'PublicationIssue' && item.keySymbol.isNotEmpty) {
+    await showOnlinePublicationMenu(onlinePublication);
+    return;
+  }
+
   if (item.keySymbol.isNotEmpty) {
     final data = await ensureOnlinePublication(onlinePublication);
     if (data != null) {
@@ -1180,6 +1220,10 @@ Future<bool> tryShowOnlineSingleDocument(Publication publication) async {
       'pub': publication.keySymbol,
     });
     try {
+      // Page de sommaire jw.org (plusieurs articles) : on affiche le menu, pas un article.
+      final jwMenu = await WolClient(publication.mepsLanguage)
+          .loadJwOrgMenu(publication.keySymbol, null);
+      if (jwMenu != null) return false;
       // Lève une exception si la redirection ne mène pas à un article (page de liste, etc.)
       await JwOrgClient(publication.mepsLanguage.symbol).loadArticleUrl(articleUrl);
     } catch (e) {
@@ -1794,7 +1838,7 @@ Future<T?> showPage<T>(Widget page) async {
     BarsScroll.instance.forceState(isControlsVisible);
   }
 
-  GlobalKeyService.mainPageKey.currentState!.removePageFromTab();
+  GlobalKeyService.mainPageKey.currentState!.removePageFromTab(page);
 
   // On retourne le résultat récupéré
   return result;

@@ -319,6 +319,30 @@ object WidgetUtils {
         return bmp
     }
 
+    /**
+     * Couverture de secours (document sans image) : fond gris à coins arrondis, avec l'icône
+     * JwIcons.document_text (0xE6F6) blanche au centre. Même taille/arrondi que [composeCover].
+     */
+    fun placeholderCover(context: Context, widthDp: Int, heightDp: Int): Bitmap {
+        val density = context.resources.displayMetrics.density
+        val k = minOf(1f, 700f / (maxOf(widthDp, heightDp) * density))
+        val w = (widthDp * density * k).toInt().coerceAtLeast(40)
+        val h = (heightDp * density * k).toInt().coerceAtLeast(40)
+        val radius = CORNER_DP * density * k
+        val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(out)
+        val bg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = if (isDark(context)) Color.rgb(0x4F, 0x4F, 0x4F) else Color.rgb(0x8E, 0x8E, 0x8E)
+        }
+        canvas.drawRoundRect(RectF(0f, 0f, w.toFloat(), h.toFloat()), radius, radius, bg)
+        // Icône centrée (~40 % du plus petit côté)
+        val iconPx = minOf(w, h) * 0.4f
+        jwIconBitmap(context, 0xE6F6, Color.WHITE, iconPx / density)?.let {
+            canvas.drawBitmap(it, (w - it.width) / 2f, (h - it.height) / 2f, Paint(Paint.FILTER_BITMAP_FLAG))
+        }
+        return out
+    }
+
     /** Remplace l'icône d'une ImageView par un glyphe JW (l'icône vectorielle reste en secours). */
     fun jwIcon(views: RemoteViews, context: Context, viewId: Int, codePoint: Int, color: Int, sizeDp: Float = 20f) {
         jwIconBitmap(context, codePoint, color, sizeDp)?.let { views.setImageViewBitmap(viewId, it) }

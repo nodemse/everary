@@ -276,7 +276,7 @@ class _SearchFieldWidgetState extends State<SearchFieldWidget> {
                 itemHeight: isDesktop() ? 40 : 50,
                 autofocus: widget.autofocus,
                 offset: isDesktop() ? const Offset(0, 36) : const Offset(0, kSearchFieldHeight),
-                maxSuggestionsInViewPort: 9,
+                maxSuggestionsInViewPort: 8,
                 searchInputDecoration: buildSearchInputDecoration(context, widget.totalMatches, widget.currentMatchIndex, widget.clearTextButton, widget.useNavigationArrows, widget.onNavigationArrowsNext, widget.onNavigationArrowsPrevious, onResetText, onSubmitText, widget.onMagnifyingGlassTap, desktopFill: _desktopFill(context)),
                 suggestionsDecoration: buildSuggestionsDecoration(context),
                 suggestions: searchFieldListItems,
@@ -329,12 +329,15 @@ SearchInputDecoration buildSearchInputDecoration(BuildContext context, ValueNoti
   return desktop ? _buildFluentSearchDecoration(context, totalMatches, currentMatchIndex, clearTextButton, useNavigationArrows, onNavigationArrowsNext, onNavigationArrowsPrevious, onResetText, onSubmitText, onMagnifyingGlassTap, desktopFill: desktopFill) : SearchInputDecoration(
     // Même apparence que le champ des dialogs (ex. Historique) : coins arrondis, 16 px, loupe à droite
     hint: Text(i18n().action_search, style: TextStyle(fontSize: 16, color: JwDesignColors.forBrightness(Theme.of(context).brightness).textSubdued)),
-    searchStyle: TextStyle(fontSize: 16, color: JwDesignColors.forBrightness(Theme.of(context).brightness).text),
+    // height: 1.25 → ligne de 20 px, pour que la hauteur du champ soit prévisible (voir contentPadding)
+    searchStyle: TextStyle(fontSize: 16, height: 1.25, color: JwDesignColors.forBrightness(Theme.of(context).brightness).text),
     fillColor: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF121212) : Colors.white,
     filled: true,
     isDense: true,
     visualDensity: VisualDensity.compact,
-    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+    // Le package SearchField ignore constraints.minHeight : la hauteur vient du texte (20 px) + ce padding.
+    // 16 + 20 + 16 = kSearchFieldHeight (52), le champ remplit donc toute sa case et reste centré dans la barre.
+    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: (kSearchFieldHeight - 20) / 2),
     border: _dialogLikeBorder(context),
     enabledBorder: _dialogLikeBorder(context),
     // Pas de contour de couleur primaire au focus : même bordure qu'au repos
@@ -405,7 +408,7 @@ SearchInputDecoration buildSearchInputDecoration(BuildContext context, ValueNoti
 }
 
 /// Hauteur minimale commune à tous les champs de recherche (barre de l'app et dialogs).
-const double kSearchFieldHeight = 48;
+const double kSearchFieldHeight = 52;
 
 OutlineInputBorder _dialogLikeBorder(BuildContext context) {
   final bool isDark = Theme.of(context).brightness == Brightness.dark;

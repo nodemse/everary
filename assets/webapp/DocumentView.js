@@ -135,8 +135,14 @@ function notifyFirstPageReady() {
             const p = window.webview_plus.callHandler('onFirstPageReady');
             if (p && p.catch) p.catch(() => {});
         } catch (e) { /* handler absent : le filet de sécurité Dart prend le relais */ }
+        // Le spinner Flutter part (avec un fondu) : à partir de là, les ouvertures de sidebar sont animées
+        setTimeout(() => { firstPageRevealed = true; }, 350);
     }));
 }
+
+// Affichage INITIAL de la sidebar (au chargement) : elle doit être directement en place, sans animation.
+// Les animations d'ouverture ne servent qu'aux ouvertures suivantes (bouton flottant, etc.).
+let firstPageRevealed = false;
 
 let cachedPages = {};
 let scrollTopPages = {};
@@ -857,8 +863,19 @@ function keyboardInsetFor(dialogEl) {
     if (!kb || !dialogEl) return 0;
     const a = document.activeElement;
     if (isTextEditable(a) && dialogEl.contains(a)) return kb;
+    // Champ d'un popover de la barre d'outils (nom d'icône, lien...) ou du sélecteur de lien : il est hors de la fenêtre
+    // (barre épinglée dans <body>), mais c'est la note de CETTE fenêtre qui est en cours de modification -> la fenêtre
+    // reste au-dessus du clavier (sinon elle redescendait derrière lui).
+    if (isTextEditable(a) && isNoteAuxField(a) && _kbLastEditable && dialogEl.contains(_kbLastEditable)) return kb;
     if (_kbLastEditable && dialogEl.contains(_kbLastEditable) && performance.now() - _kbLastEditableAt < 400) return kb;
+    // Dialogue Flutter (choix de document / média / lien) ouvert depuis la note : le clavier est celui de SON champ de recherche
+    if (window.__neHoldKeyboard && _kbLastEditable && dialogEl.contains(_kbLastEditable)) return kb;
     return 0;
+}
+
+// Champ annexe d'une note : popover de la barre d'outils, barre épinglée, sélecteur de lien
+function isNoteAuxField(el) {
+    return !!(el && el.closest && el.closest('.ne-popover, .ne-lp, .ne-toolbar-wrap'));
 }
 
 // Position (dans le viewport) de la ligne du curseur d'une <textarea> : copie invisible du champ jusqu'au curseur
@@ -1051,6 +1068,7 @@ function updateNoteToolbarPins() {
         else wrap.remove();
         wrap._kbSpacer = null;
         wrap._kbPinned = false;
+        keepNoteToolbarScroll(wrap);   // le déplacement dans le DOM remet le défilement horizontal à 0
     });
 
     if (!keyboardOpen || !editingCard) return;
@@ -1065,9 +1083,21 @@ function updateNoteToolbarPins() {
     wrap._kbPinned = true;
     wrap.classList.remove('ne-kb-wait');
     wrap.classList.add('ne-toolbar-pinned-bottom');
+    const barEl = wrap.querySelector('.ne-toolbar');
+    const keepSl = barEl ? barEl._sl : 0;   // lu AVANT le déplacement (qui le remet à 0)
     document.body.appendChild(wrap);
     wrap.style.setProperty('--tb-bottom', Math.round(kb) + 'px');
     try { applyNoteToolbarColors(wrap, editingCard); } catch (e) { /* couleurs par défaut */ }
+    if (barEl && keepSl > 0) { barEl._sl = keepSl; keepNoteToolbarScroll(wrap); }
+}
+
+// Restaure le défilement horizontal mémorisé de la barre d'outils d'une note après un déplacement dans le DOM
+function keepNoteToolbarScroll(wrap) {
+    const bar = wrap && wrap.querySelector ? wrap.querySelector('.ne-toolbar') : null;
+    if (!bar || !bar._restoreScroll) return;
+    bar._restoreScroll();
+    requestAnimationFrame(() => bar._restoreScroll());
+    [60, 200, 500].forEach(ms => setTimeout(() => bar._restoreScroll(), ms));
 }
 
 // Le clavier s'ouvre avec une animation (et le viewport bouge en plusieurs étapes) : on suit pendant ~1,2 s
@@ -1094,7 +1124,8 @@ document.addEventListener('focusin', (e) => {
             }
         }
     } catch (_) {}
-    _kbLastEditable = e.target;
+    // Un champ annexe (popover d'icône, lien) ne remplace pas la note éditée : c'est elle qui rattache le clavier à sa fenêtre
+    if (!(isNoteAuxField(e.target) && _kbLastEditable && _kbLastEditable.isConnected)) _kbLastEditable = e.target;
     _kbLastEditableAt = performance.now();
     _typingScrollLockUntil = performance.now() + 1500;
     scheduleKeyboardFollow();
@@ -1346,9 +1377,16 @@ function openNoteLink(href, el) {
         const article = pageCenter;
         const r = el?.getBoundingClientRect();
         const linkRect = { left: (r?.left ?? 0) + window.scrollX, top: (r?.top ?? 0) + window.scrollY, width: r?.width, height: r?.height };
-        // Lien de plusieurs plages (« Gn 3:15, 17-18 » : jwpub://b/NWTR/1:3:15-1:3:15,1:3:17-1:3:18) : une fenêtre pour tous
+        // Lien de plusieurs plages (« Gn 3:15, 17-18 » : jwpub://b/NWTR/1:3:15-1:3:15-1:3:17-1:3:18) : une fenêtre pour tous.
+        // Les plages sont enchaînées par des tirets (par paires début-fin) ; l'ancien format avec virgules reste lu.
         const hm = href.match(/^(jwpub:\/\/b\/[^/]+\/)(.+)$/);
-        const parts = hm ? hm[2].split(',').map(s => hm[1] + s) : [href];
+        let parts = [href];
+        if (hm) {
+            const pts = hm[2].split(/[-,]/);
+            parts = (pts.length > 2 && pts.length % 2 === 0)
+                ? Array.from({ length: pts.length / 2 }, (_, i) => `${hm[1]}${pts[2 * i]}-${pts[2 * i + 1]}`)
+                : [href];
+        }
         const payload = { clicked: parts[0], others: parts.slice(1) };
         showDialogLoadingDeferred({
             type: 'verse', title: '…', article, href, linkRect,
@@ -5674,7 +5712,7 @@ class DialogWindows {
                 // animer aussi la fenêtre dedans cumulait deux translations (saccade / animation incohérente).
                 const paneAnimating = !sidebarPane || sidebarPane.style.display === 'none' || sidebarPane._closing
                     || sidebarPane.getAnimations().length > 0;
-                if (!paneAnimating) playDialogOpenAnimation(this.dialogElement, 'sidebar');
+                if (!paneAnimating && firstPageRevealed) playDialogOpenAnimation(this.dialogElement, 'sidebar');
             }
         } else {
             this.dialogElement.classList.remove('is-sidebar');
@@ -6583,9 +6621,27 @@ function setSidebarPanelVisibility(visible) {
         const wasHidden = sidebarPane._closing || sidebarPane.style.display === 'none' || getComputedStyle(sidebarPane).display === 'none';
         sidebarPane._closing = false;
         sidebarPane._hideTok = (sidebarPane._hideTok || 0) + 1;
-        try { sidebarPane.getAnimations().forEach(a => a.cancel()); } catch (e) { /* pas d'animation */ }
+        // On n'annule que l'animation de FERMETURE : un 2e appel « visible » (ex. setDialogWindow juste après
+        // showBackAllDialogs) coupait l'animation d'ouverture qui venait de démarrer -> ouverture sans animation.
+        try { sidebarPane.getAnimations().filter(a => a.id === 'sidebar-close').forEach(a => a.cancel()); } catch (e) { /* pas d'animation */ }
         sidebarPane.style.display = 'flex';
-        if (wasHidden) playDialogOpenAnimation(sidebarPane, 'sidebar');   // ouverture animée de la barre latérale
+        if (wasHidden && firstPageRevealed) {
+            // Ouverture animée de la barre latérale. Le dialog de base se dessine de façon asynchrone : si on glisse
+            // pendant ce dessin, le contenu arrive en plein mouvement (décalage). On met donc l'animation en pause
+            // (sidebar hors écran) le temps que le dialog soit RÉELLEMENT dessiné, puis on la lance.
+            const openAnim = playDialogOpenAnimation(sidebarPane, 'sidebar');
+            if (openAnim) {
+                try { openAnim.pause(); } catch (e) { /* ignore */ }
+                // Microtâche : laisse showDialogWindow() (appelé juste après) lancer le dessin avant d'attendre sa promesse
+                Promise.resolve().then(() => Promise.race([
+                    waitBaseDialogRendered().catch(() => {}),
+                    new Promise(r => setTimeout(r, 700))   // garde-fou : jamais d'ouverture bloquée
+                ])).then(() => requestAnimationFrame(() => {
+                    // Annulée entre-temps (fermeture / réouverture) : on ne relance rien
+                    try { if (openAnim.playState === 'paused') openAnim.play(); } catch (e) { /* ignore */ }
+                }));
+            }
+        }
         // Marges des barres recalculées une fois la sidebar en place (rotation portrait -> paysage)
         requestAnimationFrame(() => updateSidebarTopAndBottomPosition());
 
@@ -6628,6 +6684,7 @@ function setSidebarPanelVisibility(visible) {
                 [{ transform: 'translate(0, 0)', opacity: 1 }, { transform: `translateX(${rtl ? '-' : ''}100%)`, opacity: 0.4 }],
                 { duration: 200, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }
             );
+            anim.id = 'sidebar-close';   // repérée pour être annulée à la réouverture sans toucher à l'animation d'ouverture
             const finish = () => {
                 if (sidebarPane._hideTok !== tok || sidebarContainerLayoutVisible) return;   // rouverte entre-temps
                 sidebarPane._closing = false;
@@ -6659,7 +6716,16 @@ function setSidebarPanelVisibility(visible) {
     updateSidebarTopAndBottomPosition();
     updateFloatingButtonForClose();
     updateScrollBarAndArrows();
-    resizeElements();
+    if (visible && sidebarPane.getAnimations().length > 0) {
+        // Ouverture animée : le recalcul des notes / zones de texte (lectures de layout en rafale) bloquait le thread
+        // principal pile quand l'animation démarre -> départ en retard puis saccade. On le fait une fois la 1re image
+        // de l'animation affichée.
+        requestAnimationFrame(() => setTimeout(() => {
+            if (sidebarContainerLayoutVisible) resizeElements();
+        }, 60));
+    } else {
+        resizeElements();
+    }
 }
 
 function getActiveSidebarWindow() {
@@ -9192,7 +9258,6 @@ async function updateNotesInBaseDialog(create) {
 
     if (dialogWindowsHistory.length === 0 || !dialogWindowsHistory[0]?.hasBaseNote) {
         if (!create) {
-            if (isDebugMode) console.log('📌 updateNotesInBaseDialog: Aucune fenêtre de dialog');
             return;
         }
         // showBaseDialog() renvoie maintenant la promesse d'ouverture : avant, `await` ne bloquait sur rien
@@ -9203,7 +9268,6 @@ async function updateNotesInBaseDialog(create) {
 
     const win0 = dialogWindowsHistory[0];
     if (!win0 || !win0.dialogElement || !win0.hasBaseNote) {
-        if (isDebugMode) console.log('📌 updateNotesInBaseDialog: Base tab ou dialog introuvable');
         return;
     }
 
@@ -9275,23 +9339,43 @@ function focusNoteContent(card) {
     const ta = NoteUI.contentElement(card);
     if (!ta || isReadingMode) return;   // NoteUI.focusContent passe la carte en mode édition (barre d'outils riche)
 
-    const startedAt = Date.now();
-    const tryFocus = () => {
-        if (!ta.isConnected) return true;
-        if (_lastUserTapAt > startedAt) return true; // l'utilisateur a touché ailleurs : on respecte son choix
-        if (document.activeElement !== ta) NoteUI.focusContent(card);   // curseur en fin de texte
-        return document.activeElement === ta;
-    };
+    // Le clavier se déploie en redimensionnant la WebView image par image : s'il apparaît PENDANT que la feuille
+    // (bottom sheet) glisse, elle saute / saccade. On attend donc la fin de l'animation d'ouverture avant de
+    // donner le focus (le clavier arrive alors une fois la feuille en place).
+    waitDialogOpenAnimation(card).then(() => {
+        const startedAt = Date.now();
+        const tryFocus = () => {
+            if (!ta.isConnected) return true;
+            if (_lastUserTapAt > startedAt) return true; // l'utilisateur a touché ailleurs : on respecte son choix
+            if (document.activeElement !== ta) NoteUI.focusContent(card);   // curseur en fin de texte
+            return document.activeElement === ta;
+        };
 
-    [0, 60, 160, 320, 600].forEach((delay, i, all) => setTimeout(() => {
-        const ok = tryFocus();
-        // Dernier passage : une fois le clavier ouvert, on remet le champ bien en vue
-        if (i === all.length - 1 && ok && ta.isConnected) {
-            const sc = card.closest('.dialog-dynamic-content-container');
-            if (sc) scrollDialogToTop(sc, card);
-            else ta.scrollIntoView({ block: 'start', behavior: 'instant' });
-        }
-    }, delay));
+        [0, 60, 160, 320, 600].forEach((delay, i, all) => setTimeout(() => {
+            const ok = tryFocus();
+            // Dernier passage : une fois le clavier ouvert, on remet le champ bien en vue
+            if (i === all.length - 1 && ok && ta.isConnected) {
+                const sc = card.closest('.dialog-dynamic-content-container');
+                if (sc) scrollDialogToTop(sc, card);
+                else ta.scrollIntoView({ block: 'start', behavior: 'instant' });
+            }
+        }, delay));
+    });
+}
+
+// Résolue quand l'animation d'ouverture du dialog (et de la sidebar qui le contient) est terminée.
+// Garde-fou de 450 ms : jamais de focus bloqué. Animations de fermeture ignorées.
+function waitDialogOpenAnimation(el) {
+    try {
+        const win = el && el.closest ? el.closest('.universal-dialog-window') : null;
+        const targets = [win, win && win.parentElement === sidebarPane ? sidebarPane : null].filter(Boolean);
+        const anims = targets.flatMap(t => t.getAnimations()).filter(a => a.id !== 'dlg-close' && a.id !== 'sidebar-close');
+        if (anims.length === 0) return Promise.resolve();
+        return Promise.race([
+            Promise.all(anims.map(a => a.finished.catch(() => {}))),
+            new Promise(r => setTimeout(r, 450))
+        ]);
+    } catch (e) { return Promise.resolve(); }
 }
 
 // Fait défiler le dialog de base jusqu'à la carte de la note (après rendu complet), la met en évidence
@@ -9565,7 +9649,7 @@ function playDialogOpenAnimation(el, kind) {
         const from = kind === 'sidebar'
             ? `translateX(${rtl ? '-' : ''}100%)`
             : 'translateY(100%)';
-        el.animate(
+        return el.animate(
             [{ transform: from, opacity: 0.4 }, { transform: 'translate(0, 0)', opacity: 1 }],
             { duration: 260, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' }
         );

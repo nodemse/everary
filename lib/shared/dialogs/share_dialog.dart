@@ -66,7 +66,7 @@ Future<void> showShareDialog(
   required String title,
   String? subtitle,
   String? imageUrl,
-  IconData icon = JwIcons.article,
+  IconData icon = JwIcons.document_text,
   required String link,
   String? qrImagePath,
   int? id,

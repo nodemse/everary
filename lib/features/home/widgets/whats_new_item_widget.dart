@@ -412,7 +412,7 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
               title: _item.title,
               subtitle: publication?.getTitle() ?? _item.contextTitle,
               imageUrl: _item.imageLink,
-              icon: publication?.category.icon ?? JwIcons.article,
+              icon: publication?.category.icon ?? JwIcons.document_text,
               link: link,
             );
           },
@@ -471,7 +471,7 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
       );
     } else {
       image = const Center(
-        child: Icon(JwIcons.article, color: AppColors.white, size: 32),
+        child: Icon(JwIcons.document_text, color: AppColors.white, size: 32),
       );
     }
 

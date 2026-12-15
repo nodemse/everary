@@ -84,6 +84,9 @@ class PublicationMenuController {
   /// Menu en ligne : seuls certains onglets sont chargés (voir [OnlineMenuData.ensureTab]).
   OnlineMenuData? _onlineData;
 
+  /// Texte alternatif de l'image d'en-tête (menu en ligne jw.org) ; vide sinon.
+  String headerImageAlt = '';
+
   /// true si l'onglet [index] est prêt à être affiché (toujours vrai hors ligne).
   bool isTabLoaded(int index) => _onlineData?.isTabLoaded(index) ?? true;
 
@@ -113,6 +116,15 @@ class PublicationMenuController {
       ..clear()
       ..addAll(data.tabs);
     initialTabIndex = data.initialTabIndex;
+    // Description du sommaire jw.org (adDesc), affichée sous le titre de la publication
+    if (publication.description.isEmpty && data.description.isNotEmpty) {
+      publication.description = data.description;
+    }
+    // Image d'en-tête : texte alternatif (accessibilité) et, à défaut de couverture, l'image jw.org
+    headerImageAlt = data.imageAlt;
+    if ((publication.networkImageLsr ?? '').isEmpty && data.imageUrl.startsWith('http')) {
+      publication.networkImageLsr = data.imageUrl;
+    }
 
     var manager = publication.documentsManager;
     if (manager == null || !manager.online) {

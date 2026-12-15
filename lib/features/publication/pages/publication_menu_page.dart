@@ -76,7 +76,7 @@ class PublicationMenuPage extends StatefulWidget {
 }
 
 class PublicationMenuPageState extends State<PublicationMenuPage>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late PublicationMenuController _model;
   bool _isLoading = true;
   TabController? _tabController;
@@ -621,7 +621,11 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
         if (onlineImage != null && onlineImage.startsWith('http'))
           ImageMenuRegion(
             source: onlineImage,
-            child: GestureDetector(
+            // Texte alternatif de jw.org (lecteurs d'écran / info-bulle)
+            child: Semantics(
+              image: true,
+              label: _model.headerImageAlt.isEmpty ? null : _model.headerImageAlt,
+              child: GestureDetector(
             onTap: () => _openHeaderImage(onlineImage),
             child: AspectRatio(
               aspectRatio: imageAspectRatio,
@@ -652,6 +656,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
               ),
             ),
           ),
+            ),
           ),
         if (hasImage)
           RightClickRegion(
@@ -727,7 +732,8 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
   }
 
   void _openHeaderImage(String path) {
-    final multimedia = Multimedia(filePath: path);
+    // Texte alternatif jw.org (articleTopRelatedImage) = libellé affiché en plein écran
+    final multimedia = Multimedia(filePath: path, label: _model.headerImageAlt);
     showPage(
       FullScreenImagePage(
         publication: widget.publication,

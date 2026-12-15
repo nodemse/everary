@@ -502,6 +502,19 @@ class DocumentsManager {
       doc.displayTitle = page.title;
       _apiTitledPaths.add(key);
     }
+
+    // Cantique (docClass-31) lu sur WOL : la partition (mode image) n'existe que sur jw.org
+    // (#docSubImg). On la récupère là-bas ; un échec laisse simplement le texte.
+    if (page.imageModeUrls.isEmpty &&
+        doc.mepsDocumentId > 0 &&
+        page.className.split(RegExp(r'\s+')).contains('docClass-31')) {
+      try {
+        final jwPage = await jwOrg.loadPage(doc.mepsDocumentId, path: key);
+        if (jwPage.imageModeUrls.isNotEmpty) {
+          page = page.withImageModeUrls(jwPage.imageModeUrls);
+        }
+      } catch (_) {}
+    }
     return page;
   }
 

@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
+import 'package:everary/features/home/widgets/favorite_document_cover.dart' show resolveDocumentImagePath;
 import 'package:everary/features/document/widgets/document_dialogs.dart';
 import 'package:everary/i18n/i18n.dart';
 
@@ -638,12 +641,58 @@ class AllSearchTab extends StatelessWidget {
                                   height: menuItemHeight,
                                   fit: BoxFit.cover,
                                 )
-                              : Center(
-                                  child: Icon(
-                                    JwIcons.article,
-                                    color: AppColors.white,
-                                    size: 32,
-                                  ),
+                              // Pas d'image : image du document (si téléchargé) > image de la
+                              // publication > icône de sa catégorie > icône document_text
+                              : FutureBuilder<Publication?>(
+                                  future: publicationFuture,
+                                  builder: (context, pubSnapshot) {
+                                    final Publication? pub = pubSnapshot.data;
+                                    Widget fallbackIcon() => Center(
+                                      child: Icon(
+                                        pub?.category.icon ??
+                                            JwIcons.document_text,
+                                        color: AppColors.white,
+                                        size: 32,
+                                      ),
+                                    );
+                                    if (pub == null) return fallbackIcon();
+
+                                    Widget publicationCover() =>
+                                        ImageCachedWidget(
+                                          imageUrl:
+                                              pub.imageSqr ??
+                                              pub.networkImageSqr,
+                                          icon: pub.category.icon,
+                                          width: menuItemHeight,
+                                          height: menuItemHeight,
+                                          fit: BoxFit.cover,
+                                        );
+
+                                    if (mepsDocumentId == null) {
+                                      return publicationCover();
+                                    }
+                                    return FutureBuilder<String?>(
+                                      future: resolveDocumentImagePath(
+                                        pub,
+                                        mepsDocumentId,
+                                      ),
+                                      builder: (context, imgSnapshot) {
+                                        final String? docImage =
+                                            imgSnapshot.data;
+                                        if (docImage == null) {
+                                          return publicationCover();
+                                        }
+                                        return Image.file(
+                                          File(docImage),
+                                          width: menuItemHeight,
+                                          height: menuItemHeight,
+                                          fit: BoxFit.cover,
+                                          errorBuilder: (_, _, _) =>
+                                              publicationCover(),
+                                        );
+                                      },
+                                    );
+                                  },
                                 ),
                         ),
                       ),
@@ -806,7 +855,7 @@ class AllSearchTab extends StatelessWidget {
                                               '',
                                           icon:
                                               publication?.category.icon ??
-                                              JwIcons.article,
+                                              JwIcons.document_text,
                                           link: shareLink,
                                         ),
                                       ),

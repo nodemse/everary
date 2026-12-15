@@ -43,6 +43,7 @@ import 'package:everary/main.dart';
 import 'package:everary/shared/actions/note_webview_actions.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
+import 'package:everary/core/utils/platform_utils.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
 
 /// Page d'une note. TOUTE l'interface de la note (titre, texte riche + barre d'outils, catégories et leurs
@@ -339,6 +340,29 @@ class _NotePageState extends State<NotePage> {
 
     // --- Images des notes (IndependentMedia) : pickNoteImage / saveNoteImage / getNoteImage ---
     registerNoteImageHandlers(controller);
+
+    // Redonne le focus natif à la WebView (après le sélecteur d'image, un menu, etc.) : sans lui, focus() JS reste sans
+    // effet et le clavier ne revient pas. NoteView.js l'appelle (focusBelowImage / refocusAfterPicker) : sans ce handler,
+    // après le choix d'une image le clavier disparaissait et le curseur n'était plus visible.
+    controller.addJavaScriptHandler(
+      handlerName: 'requestWebViewFocus',
+      callback: (args) async {
+        Future<void> give() async {
+          if (!mounted) return;
+          try {
+            FocusManager.instance.primaryFocus?.unfocus();
+            await _controller?.requestFocus();
+          } catch (_) {}
+        }
+
+        await give();
+        if (isDesktop()) {
+          for (final ms in const [150, 350, 700]) {
+            Future.delayed(Duration(milliseconds: ms), give);
+          }
+        }
+      },
+    );
 
     // La page a dessiné la note (double requestAnimationFrame côté JS) : on peut retirer le cache de couleur
     controller.addJavaScriptHandler(

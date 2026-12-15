@@ -686,11 +686,12 @@ function dropLinkIcon(card) {
 
 function openHref(href, el) {
     if (hooks.openLink) { hooks.openLink(href, el); return; }
-    // Lien de verset : une ou plusieurs plages séparées par des virgules ; on ouvre de la première à la dernière
-    const mm = href.match(/^jwpub:\/\/b\/([^/]+)\/(\d+:\d+:\d+-\d+:\d+:\d+(?:,\d+:\d+:\d+-\d+:\d+:\d+)*)$/);
-    if (mm) {
-        const segs = mm[2].split(',');
-        const f = segs[0].split(/[:-]/).map(Number), l = segs[segs.length - 1].split(/[:-]/).map(Number);
+    // Lien de verset : une ou plusieurs plages enchaînées par des tirets (anciennes virgules relues) ; on ouvre de la première à la dernière
+    const mm = href.match(/^jwpub:\/\/b\/([^/]+)\/(\d+:\d+:\d+(?:[-,]\d+:\d+:\d+)+)$/);
+    const pts = mm ? mm[2].split(/[-,]/) : [];
+    if (mm && pts.length % 2 === 0) {
+        const f = pts[0].split(':').concat(pts[1].split(':')).map(Number);
+        const l = pts[pts.length - 2].split(':').concat(pts[pts.length - 1].split(':')).map(Number);
         callFlutter('openVerse', { href, book: f[0], chapter: f[1], verse: f[2], lastBook: l[3], lastChapter: l[4], lastVerse: l[5] });
     }
     else if (/^jwpub:\/\/[dpm]\//i.test(href)) callFlutter('openJwLink', { href });
@@ -833,6 +834,22 @@ function buildToolbar(card) {
         bar.scrollLeft += d; e.preventDefault();
     }, { passive: false });
 
+    // Position de défilement de la barre mémorisée : déplacer la barre dans le DOM (épinglage au-dessus du clavier),
+    // la masquer / réafficher ou ouvrir un popover / dialogue la remettait au début.
+    bar._sl = 0; bar._lastUser = 0;
+    const markUser = () => { bar._lastUser = performance.now(); };
+    ['pointerdown', 'touchstart', 'wheel'].forEach(ev => bar.addEventListener(ev, markUser, { passive: true }));
+    bar.addEventListener('scroll', () => {
+        // Un retour à 0 sans geste de l'utilisateur = réinitialisation due au DOM : on ne l'enregistre pas
+        if (bar.scrollLeft === 0 && bar._sl > 0 && performance.now() - bar._lastUser > 700) return;
+        if (bar.clientWidth) bar._sl = bar.scrollLeft;
+    }, { passive: true });
+    bar._restoreScroll = () => {
+        if (!bar.clientWidth || !(bar._sl > 0)) return;
+        if (Math.abs(bar.scrollLeft - bar._sl) > 1) bar.scrollLeft = bar._sl;
+    };
+    try { new ResizeObserver(() => bar._restoreScroll()).observe(bar); } catch (_) { /* ignoré */ }
+
     pop.addEventListener('mousedown', e => { if (!e.target.closest('input')) e.preventDefault(); });
     bar.addEventListener('mousedown', e => e.preventDefault());       // ne vole pas le focus (sinon la sélection est perdue)
     wrap.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !e.target.closest('input')) e.preventDefault(); });   // tactile : ne vole pas le focus de l'éditeur
@@ -931,6 +948,13 @@ function closePopover(card) {
     if (ae && card.popover.contains(ae) && card.editing !== false) { try { restoreRange(card); } catch (_) {} }
     card.popover.hidden = true; card.popover.innerHTML = ''; card.popoverKind = null;
     restoreRevealPad(card);
+    keepToolbarScroll(card);
+}
+// Remet la barre là où l'utilisateur l'avait fait défiler (plusieurs passages : le DOM peut encore bouger)
+function keepToolbarScroll(card) {
+    const bar = card && card.toolbar;
+    if (!bar || !bar._restoreScroll) return;
+    [0, 60, 200, 500].forEach(ms => setTimeout(() => bar._restoreScroll(), ms));
 }
 function togglePopover(card, kind, btn) {
     if (card.popoverKind === kind) { closePopover(card); return; }
@@ -947,9 +971,10 @@ function togglePopover(card, kind, btn) {
     pop.style.top = (wr.height + 2) + 'px';
     pop.style.left = Math.max(0, Math.min(br.left - wr.left, wr.width - pop.offsetWidth)) + 'px';
     const inp = pop.querySelector('input');
-    if (inp) setTimeout(() => { inp.focus(); inp.select(); }, 0);
-    // La note défile pour que l'endroit où l'on écrit reste visible (au-dessus du popover) ; 2e passage après l'ouverture du clavier
-    [60, 350].forEach(ms => setTimeout(() => { if (card.popoverKind === kind && !pop.hidden) revealCaretFrom(card, pop.getBoundingClientRect()); }, ms));
+    // preventScroll : le focus du champ ne doit pas faire défiler la note (ni le dialog) située derrière le popover
+    if (inp) setTimeout(() => { inp.focus({ preventScroll: true }); inp.select(); }, 0);
+    // La note derrière ne défile plus à l'ouverture du popover (avant : revealCaretFrom la décalait, d'où un saut visible)
+    keepToolbarScroll(card);   // la barre garde sa position de défilement horizontal
 }
 
 function buildColorPopover(card) {
@@ -1171,7 +1196,7 @@ function openLinkPicker(kind, opts) {
         const closeBtn = box.querySelector('.ne-lp-close'), okBtn = box.querySelector('.ne-lp-ok'), btns = box.querySelector('.ne-lp-btns');
         okBtn.textContent = L('ok');
         document.body.appendChild(ov);
-        input.focus();                                                        // dans le geste de l'utilisateur : le clavier reste ouvert
+        input.focus({ preventScroll: true });                                 // dans le geste de l'utilisateur : le clavier reste ouvert
 
         let closed = false, mode = 'loading', items = [], picked = null;      // mode : loading | list | docid | label | url (adresse + texte)
         const kbNow = () => {
@@ -1195,11 +1220,7 @@ function openLinkPicker(kind, opts) {
             const avail = Math.max(160, window.innerHeight - top - bottom);
             box.style.maxHeight = (avail - 16) + 'px';
             box.style.top = Math.max(top, top + (avail - box.offsetHeight) / 2) + 'px';
-            // Le curseur de la note ne doit jamais rester caché derrière la boîte : la note défile au-dessus / au-dessous
-            if (card) {
-                const rc = box.getBoundingClientRect(), key = Math.round(rc.top) + ':' + Math.round(rc.height);
-                if (key !== box._rk) { box._rk = key; revealCaretFrom(card, rc); }
-            }
+            // La note derrière la boîte ne défile plus (un décalage visible apparaissait à l'ouverture)
         };
         place();
         const timer = setInterval(place, 250);
@@ -1536,7 +1557,10 @@ function buildIconPopover(card) {
     card.popover.appendChild(box);
 
     let first = null;
-    const pick = cp => { closePopover(card); restoreRange(card); exec(card, 'insertHTML', iconSpanHtml(cp) + '&nbsp;'); };
+    const pick = cp => {
+        closePopover(card); restoreRange(card);
+        if (!insertIconInline(card, cp)) { exec(card, 'insertHTML', iconSpanHtml(cp) + '&nbsp;'); caretAfterInsertedIcon(card); }
+    };
     const draw = () => {
         const key = iconKey(input.value);
         const list = [];
@@ -1577,8 +1601,61 @@ function tryColonIcon(card) {
     const r = document.createRange();
     r.setStart(node, m.index); r.setEnd(node, sel.anchorOffset);
     sel.removeAllRanges(); sel.addRange(r);
-    document.execCommand('insertHTML', false, iconSpanHtml(cp) + '&nbsp;');
+    if (!insertIconInline(card, cp)) {
+        document.execCommand('insertHTML', false, iconSpanHtml(cp) + '&nbsp;');
+        caretAfterInsertedIcon(card);
+    }
     return true;
+}
+
+// Insère « icône + espace insécable » À LA POSITION DU CURSEUR, directement dans le DOM, et place le curseur après l'espace.
+// (execCommand('insertHTML') autour d'un élément non éditable faisait passer le texte tapé ensuite à la ligne suivante.)
+function insertIconInline(card, cp) {
+    try {
+        const target = card.active || card.editor;
+        if (target !== card.editor) return false;
+        const sel = getSelection();
+        if (!sel.rangeCount) return false;
+        const r = sel.getRangeAt(0);
+        if (!card.editor.contains(r.startContainer)) return false;
+        r.deleteContents();
+        const tmp = document.createElement('div');
+        tmp.innerHTML = iconSpanHtml(cp);
+        const icon = tmp.firstChild;
+        const sp = document.createTextNode(' ');
+        r.insertNode(sp);       // d'abord l'espace, puis l'icône juste avant lui
+        r.insertNode(icon);
+        const c = document.createRange();
+        c.setStart(sp, 1); c.collapse(true);
+        sel.removeAllRanges(); sel.addRange(c);
+        onEditorChanged(card);
+        return true;
+    } catch (_) { return false; }
+}
+
+// Après l'insertion « icône + espace insécable », Chrome laisse parfois le curseur entre l'icône et l'espace (donc « devant »
+// ce qu'on tape ensuite) : on le replace explicitement APRÈS l'espace.
+function caretAfterInsertedIcon(card) {
+    try {
+        const sel = getSelection();
+        if (!sel.rangeCount || !sel.isCollapsed) return;
+        let node = sel.anchorNode, off = sel.anchorOffset;
+        if (!node || !card.editor.contains(node)) return;
+        // Position exprimée en (élément, index) -> nœud juste après le curseur / juste avant
+        let before = null, after = null;
+        if (node.nodeType === 3) {
+            if (off === 0) { before = node.previousSibling; after = node; }
+            else return;                                          // curseur déjà dans le texte
+        } else {
+            before = node.childNodes[off - 1] || null;
+            after = node.childNodes[off] || null;
+        }
+        if (!(before && before.nodeType === 1 && before.classList.contains('ne-icon'))) return;
+        if (after && after.nodeType === 3 && /^[  ]/.test(after.data)) {
+            const r = document.createRange(); r.setStart(after, 1); r.collapse(true);
+            sel.removeAllRanges(); sel.addRange(r);
+        }
+    } catch (_) { /* purement cosmétique */ }
 }
 
 /* ---------- tableau (colonnes x lignes) ---------- */
@@ -1629,11 +1706,65 @@ function insertNoteImage(card, r) {
     // Une ligne vide après l'image : le curseur s'y place, on peut écrire juste en dessous (sinon l'image reste le dernier élément)
     exec(card, 'insertHTML', `<img data-file="${esc(r.file)}"${r.src ? ` src="${r.src}"` : ''}><div><br></div>`);
     hydrateImages(card.editor);
+    focusBelowImage(card, r.file);
+}
+
+// Après l'import : curseur sur la ligne juste sous l'image ET clavier rouvert, prêt à écrire.
+// Le sélecteur d'image (Flutter) a pris le focus natif de la WebView : on le lui rend, puis on réessaie (le dialogue peut
+// encore se refermer / la WebView être redimensionnée juste après).
+function focusBelowImage(card, file) {
+    const place = () => {
+        if (!card.editor.isConnected) return false;
+        const imgs = Array.from(card.editor.querySelectorAll('img[data-file]')).filter(i => i.getAttribute('data-file') === file);
+        const img = imgs[imgs.length - 1];
+        if (!img) return false;
+        let line = img.nextSibling;
+        while (line && line.nodeType === 3 && !line.data.trim()) line = line.nextSibling;
+        if (!line || line.nodeType !== 1) { line = document.createElement('div'); line.appendChild(document.createElement('br')); img.after(line); }
+        try { callFlutter('requestWebViewFocus', {}); } catch (_) { /* hors Flutter */ }
+        if (document.activeElement !== card.editor) card.editor.focus({ preventScroll: true });
+        const sel = getSelection(), rg = document.createRange();
+        rg.setStart(line, 0); rg.collapse(true);
+        sel.removeAllRanges(); sel.addRange(rg);
+        // Le clavier (Flutter) arrive pendant que le focus n'est pas encore rendu à la note : la feuille du bas ne s'était
+        // pas relevée au-dessus de lui (restait derrière). On force un recalage maintenant que le focus est en place.
+        try { if (typeof scheduleKeyboardFollow === 'function') scheduleKeyboardFollow(); } catch (_) {}
+        try { if (typeof updateDialogsForKeyboard === 'function') updateDialogsForKeyboard(); } catch (_) {}
+        return true;
+    };
+    const startedAt = Date.now();
+    [0, 150, 400, 800].forEach(ms => setTimeout(() => {
+        // L'utilisateur a repris la main (saisie / déplacement du curseur ailleurs) : on ne le dérange plus
+        if (ms > 0 && card._imgFocusAbort) return;
+        place();
+        if (ms === 800) card._imgFocusAbort = false;
+    }, ms));
+    card._imgFocusAbort = false;
+    const stop = () => { if (Date.now() - startedAt > 100) card._imgFocusAbort = true; };
+    card.editor.addEventListener('input', stop, { once: true });
 }
 async function pickImage(card) {
     saveRange(card);
-    try { insertNoteImage(card, await callFlutter('pickNoteImage', { guid: card.model.guid })); }
-    catch (err) { console.error('image', err); }
+    try {
+        const r = await callFlutter('pickNoteImage', { guid: card.model.guid });
+        if (r && r.file) insertNoteImage(card, r);
+        else refocusAfterPicker(card);          // sélecteur annulé : on rend quand même le focus / le clavier à la note
+    }
+    catch (err) { console.error('image', err); refocusAfterPicker(card); }
+}
+
+// Retour d'un sélecteur natif (image annulée ou en erreur) : le focus natif de la WebView est perdu et le clavier revient
+// sans que la page sache qu'on écrit dans la note -> la feuille du bas restait derrière lui. On redonne le focus à la note
+// (à sa position précédente) et on force le recalage des fenêtres par rapport au clavier.
+function refocusAfterPicker(card) {
+    const run = () => {
+        if (!card.editor.isConnected) return;
+        try { callFlutter('requestWebViewFocus', {}); } catch (_) {}
+        try { restoreRange(card); } catch (_) {}
+        try { if (typeof scheduleKeyboardFollow === 'function') scheduleKeyboardFollow(); } catch (_) {}
+        try { if (typeof updateDialogsForKeyboard === 'function') updateDialogsForKeyboard(); } catch (_) {}
+    };
+    [0, 150, 400, 800].forEach(ms => setTimeout(run, ms));
 }
 function saveImageFile(card, file) {                          // image collée
     const fr = new FileReader();
@@ -1961,15 +2092,18 @@ function tryContinueVerseList(card, node, end, delimLen) {
     if (!prev || prev.nodeType !== 1 || !prev.matches('a.jw-verse')) return false;
     const m = /^([\s\u00a0]*[,;][\s\u00a0]*)(\d{1,3})(?:[-\u2013\u2014](\d{1,3}))?$/.exec(node.data.slice(0, end));
     if (!m) return false;
-    // Adresse : une ou plusieurs plages « livre:chap:verset-livre:chap:verset » séparées par des virgules (un seul lien)
+    // Adresse : une ou plusieurs plages « livre:chap:verset-livre:chap:verset » ENCHAÎNÉES par des tirets (un seul lien) :
+    // jwpub://b/NWTR/1:3:15-1:3:15-1:3:16-1:3:16. (L'ancien format avec virgules est encore relu, et converti ici.)
     const href = prev.getAttribute('href') || '';
-    const hm = /^(jwpub:\/\/b\/[^/]+\/)(\d+:\d+:\d+-\d+:\d+:\d+(?:,\d+:\d+:\d+-\d+:\d+:\d+)*)$/.exec(href);
+    const hm = /^(jwpub:\/\/b\/[^/]+\/)(\d+:\d+:\d+(?:[-,]\d+:\d+:\d+)+)$/.exec(href);
     if (!hm) return false;
-    const last = hm[2].split(',').pop().split(/[:-]/).map(Number);             // [b, c, v1, b, c, v2]
+    const pts = hm[2].split(/[-,]/);
+    if (pts.length % 2) return false;
+    const last = pts.slice(-2).join(':').split(':').map(Number);               // [b, c, v1, b, c, v2]
     if (last[0] !== last[3] || last[1] !== last[4]) return false;               // même livre et même chapitre
     const v1 = +m[2], v2 = m[3] ? +m[3] : v1;
     if (v1 < 1 || v2 < v1) return false;
-    prev.setAttribute('href', `${href},${last[0]}:${last[1]}:${v1}-${last[0]}:${last[1]}:${v2}`);
+    prev.setAttribute('href', `${hm[1]}${pts.join('-')}-${last[0]}:${last[1]}:${v1}-${last[0]}:${last[1]}:${v2}`);
     prev.textContent += node.data.slice(0, end);                               // le texte tapé (« , 16 ») rejoint le lien : « Gn 3:15, 16 »
     node.deleteData(0, end);
     const caret = document.createRange(), sel = getSelection();

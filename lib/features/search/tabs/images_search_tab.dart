@@ -81,7 +81,7 @@ class _ImagesSearchTabState extends State<ImagesSearchTab> {
             final extraItems = [
               (
                 label: i18n().action_open_document,
-                icon: JwIcons.document,
+                icon: JwIcons.document_text,
                 onTap: () => showDocumentPage(
                   context,
                   item['MepsDocumentId'],

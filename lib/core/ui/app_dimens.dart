@@ -52,6 +52,20 @@ class AppDimensions {
     return mainFlutterView();
   }
 
+  /// Vrai si la fenêtre de l'app couvre (presque) tout l'écran. Faux en écran partagé / fenêtre redimensionnée :
+  /// les insets système y sont alors ce qu'ils sont (0 en bas pour la fenêtre du haut, 0 en haut pour celle du bas),
+  /// et les valeurs mémorisées du plein écran ne doivent PAS être réutilisées.
+  static bool _isFullWindow(ui.FlutterView view) {
+    try {
+      final Size vs = view.physicalSize;
+      final Size ds = view.display.size;
+      if (ds.width <= 0 || ds.height <= 0) return true;
+      return (vs.width * vs.height) / (ds.width * ds.height) > 0.9;
+    } catch (_) {
+      return true;
+    }
+  }
+
   /// true = paysage (d'après la taille physique de la vue, donc valable dès le premier frame de la rotation)
   static bool _isLandscape(ui.FlutterView view) {
     return view.physicalSize.width > view.physicalSize.height;
@@ -224,6 +238,9 @@ class AppDimensions {
       return calculatedPadding;
     }
 
+    // Fenêtre réduite (écran partagé) : 0 est la vraie valeur, pas d'ancienne valeur plein écran
+    if (!_isFullWindow(view)) return 0.0;
+
     // 0 (mode plein écran immersif) : on garde la dernière valeur connue DANS CETTE ORIENTATION
     final double? saved = _fixedTopPadding[landscape];
     if (saved != null) return saved;
@@ -266,6 +283,9 @@ class AppDimensions {
       _fixedBottomPadding[landscape] = calculatedPadding;
       return calculatedPadding;
     }
+
+    // Fenêtre réduite (écran partagé) : 0 est la vraie valeur, pas d'ancienne valeur plein écran
+    if (!_isFullWindow(view) && currentInsets == 0) return calculatedPadding;
 
     final double? saved = _fixedBottomPadding[landscape];
     if (saved != null) return saved;

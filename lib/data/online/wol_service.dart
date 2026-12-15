@@ -7,6 +7,7 @@ import 'package:html/parser.dart' show parse, parseFragment;
 
 import 'package:everary/core/api/api_service.dart';
 import 'package:everary/core/api/jw_api.dart';
+import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/data/models/meps_language.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/features/document/models/video_marker.dart';
@@ -50,11 +51,15 @@ class WolCard extends WolItem {
   final String line1;
   final String line2;
   final String? thumb;
+
+  /// Description (sommaire jw.org uniquement ; vide sur WOL).
+  final String description;
   const WolCard({
     required this.path,
     required this.line1,
     required this.line2,
     this.thumb,
+    this.description = '',
   });
 }
 
@@ -144,6 +149,12 @@ class WolMenu {
   final String path;
   final String title;
   final String? cover;
+
+  /// Description de la publication (sommaire jw.org : `p.adDesc`) ; vide sur WOL.
+  final String description;
+
+  /// Texte alternatif de l'image d'en-tête (sommaire jw.org : `alt` de `#articleTopRelatedImage`).
+  final String imageAlt;
   final WolMenuKind kind;
   final List<WolTab> tabs;
   final List<WolSection> sections;
@@ -159,6 +170,8 @@ class WolMenu {
     required this.sections,
     required this.navSequence,
     this.cover,
+    this.description = '',
+    this.imageAlt = '',
   });
 }
 
@@ -284,6 +297,33 @@ class WolPage {
     this.otherLanguages = const [],
   });
 
+  /// Copie de la page avec le mode image (`#docSubImg` de jw.org) : WOL ne fournit pas ces images.
+  WolPage withImageModeUrls(List<String> urls) => WolPage(
+    path: path,
+    title: title,
+    html: html,
+    innerHtml: innerHtml,
+    className: className,
+    source: source,
+    imageUrl: imageUrl,
+    bibleHtmlApis: bibleHtmlApis,
+    caption: caption,
+    publicationTitle: publicationTitle,
+    breadcrumbTitle: breadcrumbTitle,
+    url: url,
+    book: book,
+    firstChapter: firstChapter,
+    firstVerse: firstVerse,
+    lastChapter: lastChapter,
+    lastVerse: lastVerse,
+    hasVideo: hasVideo,
+    videos: videos,
+    mepsDocumentId: mepsDocumentId,
+    englishSymbol: englishSymbol,
+    imageModeUrls: urls,
+    otherLanguages: otherLanguages,
+  );
+
   /// true : verset(s) (chemin /bc/ ou classe `bibleCitation`), pas un extrait de publication.
   bool get isVerse =>
       WolClient.isVersePath(path) ||
@@ -334,6 +374,13 @@ class OnlineMenuData {
 
   /// Bible : numéro du livre -> nom du livre.
   final Map<int, String> bookNames;
+
+  /// Description de la publication (sommaire jw.org) ; vide sinon.
+  String description = '';
+
+  /// Image d'en-tête et son texte alternatif (sommaire jw.org) ; vides sinon.
+  String imageUrl = '';
+  String imageAlt = '';
 
   final WolClient? _client;
   final List<WolTab> _tabDefs;
@@ -749,17 +796,25 @@ class WolClient {
 
     final uri = Uri.https(JwApi.wolHost, '/wol/finder', queryParams);
 
-    final r = await _get(uri.toString(), followRedirects: false);
-
-    // Chemin final via le header Location du finder ; à défaut, URL directe de la publication
-    final finalPath =
-        _finalPath(r) ??
-        (issueTagNumber == null || issueTagNumber == 0
-            ? publicationPath(pubParam)
-            : null);
+    // Chemin final via le header Location du finder ; à défaut, URL directe de la publication.
+    // Une erreur WOL (HTTP, réseau) ne doit pas empêcher le repli jw.org : finalPath reste null.
+    String? finalPath;
+    try {
+      final r = await _get(uri.toString(), followRedirects: false);
+      finalPath =
+          _finalPath(r) ??
+          (issueTagNumber == null || issueTagNumber == 0
+              ? publicationPath(pubParam)
+              : null);
+    } catch (e) {
+      AppLogger.logger.w('Finder WOL en échec pour $pubParam', error: e);
+    }
     // Le finder renvoie à l'accueil WOL (/wol/h/...) quand il ne connaît pas la publication
     // (ex. S-478) : ce n'est pas un menu, la publication est introuvable sur WOL.
     if (finalPath == null || finalPath.startsWith('/wol/h/')) {
+      // Repli : le sommaire existe peut-être sur jw.org (ex. numéro de La Tour de Garde à venir).
+      final jwMenu = await loadJwOrgMenu(effectiveKey, issueTagNumber);
+      if (jwMenu != null) return jwMenu;
       throw WolException('Publication introuvable en ligne : $pubParam');
     }
 
@@ -782,6 +837,89 @@ class WolClient {
     }
 
     return _parseByPath(raw, finalPath);
+  }
+
+  /// Sommaire d'une publication lu sur jw.org quand WOL ne la connaît pas.
+  /// Suit https://www.jw.org/finder?wtlocale=..&pub=..[&issue=AAAAMM] puis lit les `div.synopsis`.
+  /// Renvoie null si la page n'est pas un sommaire (article isolé, erreur réseau…).
+  Future<WolMenu?> loadJwOrgMenu(String keySymbol, int? issueTagNumber) async {
+    try {
+      final query = <String, String>{
+        'wtlocale': language.symbol,
+        'pub': keySymbol,
+      };
+      final raw = issueTagNumber?.toString() ?? '';
+      if (raw.length >= 6) query['issue'] = raw.substring(0, 6); // 20270300 -> 202703
+      final r = await _get(Uri.https('www.jw.org', '/finder', query).toString());
+      return parseJwOrgMenu((r.data ?? '').toString(), language);
+    } catch (e) {
+      AppLogger.logger.w('Sommaire jw.org indisponible pour $keySymbol', error: e);
+      return null;
+    }
+  }
+
+  /// Convertit la page de sommaire jw.org (`div.toc > div.synopsis`) en [WolMenu].
+  /// Chaque article devient une [WolCard] pointant sur son document WOL (`docId-XXXX`).
+  /// Renvoie null s'il n'y a aucun article lisible (la page n'est pas un sommaire).
+  static WolMenu? parseJwOrgMenu(String html, MepsLanguage language) {
+    final doc = parse(html);
+    final wol = WolClient(language);
+    final cards = <WolCard>[];
+    final nav = <String>[];
+
+    for (final s in doc.querySelectorAll('article .synopsis')) {
+      // Identifiant du document : classe « docId-2027322 » (sinon data-page-id="mid2027322")
+      final id =
+          RegExp(r'docId-(\d+)').firstMatch(s.className)?.group(1) ??
+          RegExp(r'mid(\d+)')
+              .firstMatch(
+                s.querySelector('[data-page-id]')?.attributes['data-page-id'] ?? '',
+              )
+              ?.group(1);
+      if (id == null) continue;
+      final title = _txt(s.querySelector('h2'));
+      if (title.isEmpty) continue;
+      final path = wol.documentPath(int.parse(id));
+      cards.add(WolCard(
+        path: path,
+        line1: _txt(s.querySelector('p.contextTitle')), // ex. « 3-9 MAI 2027 »
+        line2: title,
+        description: _txt(s.querySelector('p.desc')),
+        // Le HTML serveur utilise un <span class="jsRespImg" data-img-size-lg=…> (le <img> n'est
+        // créé que par le JS du navigateur) ; on accepte aussi <img data-largest / src>.
+        thumb: () {
+          final resp = s.querySelector('.syn-img [data-img-size-lg]')?.attributes;
+          final img = s.querySelector('.syn-img img')?.attributes;
+          return resp?['data-img-size-lg'] ??
+              resp?['data-img-size-md'] ??
+              img?['data-largest'] ??
+              img?['src'];
+        }(),
+      ));
+      nav.add(path);
+    }
+    if (cards.isEmpty) return null;
+
+    // Grande image d'en-tête (hors de l'article) : URL + texte alternatif
+    // Le HTML serveur utilise <span class="jsRespImg" data-img-att-alt=… data-img-size-lg=…> ;
+    // l'<img> (alt / data-largest / src) n'existe que dans un <noscript> ou après le JS du navigateur.
+    final topResp = doc.querySelector('#articleTopRelatedImage [data-img-size-lg]')?.attributes;
+    final topImg = doc.querySelector('#articleTopRelatedImage img')?.attributes;
+    final topAlt = (topResp?['data-img-att-alt'] ?? topImg?['alt'] ?? '').trim();
+    final topUrl =
+        topResp?['data-img-size-lg'] ?? topImg?['data-largest'] ?? topImg?['src'];
+
+    return WolMenu(
+      path: '',
+      cover: topUrl,
+      imageAlt: topAlt,
+      title: _txt(doc.querySelector('article h1')),
+      description: _txt(doc.querySelector('article p.adDesc')),
+      kind: WolMenuKind.publication,
+      tabs: const [],
+      sections: [WolSection('', [...cards])],
+      navSequence: nav,
+    );
   }
 
   Future<WolMenu> loadMenuAt(String path) async {
@@ -834,6 +972,9 @@ class WolClient {
       withThumbs: withThumbs,
       initialTabIndex: initial,
     );
+    data.description = first.description;
+    data.imageUrl = first.cover ?? '';
+    data.imageAlt = first.imageAlt;
     await _fillTab(data, initial, first, withThumbs: withThumbs);
 
     // Bible : les livres sont indispensables (liste des chapitres). S'ils ne sont pas dans l'onglet
@@ -903,6 +1044,7 @@ class WolClient {
             ListItem(
               title: shown,
               subTitle: it.line2.isNotEmpty ? it.line1 : '',
+              description: it.description,
               displayTitle: shown,
               imageFilePath: thumb ?? '',
               mepsDocumentId: ref.mepsDocumentId ?? -1,

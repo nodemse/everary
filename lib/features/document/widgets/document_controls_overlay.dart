@@ -61,12 +61,14 @@ class DocumentControlsOverlay extends StatefulWidget {
   final String? initialTitle;
   /// Alertes d'information : le menu se limite à langue, historique et taille du texte.
   final bool isAlert;
+  /// Recharge la webview avec le contenu actuel du document (changement de langue des alertes).
+  final Future<void> Function()? reloadContent;
   /// Numéro du premier verset à afficher dans le titre initial (ex. Jean 17:4).
   final int? firstVerseNumber;
   /// Numéro du dernier verset (si plage de versets).
   final int? lastVerseNumber;
 
-  const DocumentControlsOverlay({super.key, required this.publication, required this.notesController, required this.handleBackPress, required this.jumpToPage, required this.jumpToBlockId, required this.wordsSelected, this.followAudio, this.initialTitle, this.isAlert = false, this.firstVerseNumber, this.lastVerseNumber});
+  const DocumentControlsOverlay({super.key, required this.publication, required this.notesController, required this.handleBackPress, required this.jumpToPage, required this.jumpToBlockId, required this.wordsSelected, this.followAudio, this.initialTitle, this.isAlert = false, this.reloadContent, this.firstVerseNumber, this.lastVerseNumber});
 
   @override
   DocumentControlsOverlayState createState() => DocumentControlsOverlayState();
@@ -81,18 +83,32 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
         icon: const Icon(JwIcons.language),
         onPressed: (anchorContext) async {
           final language = await showLanguageDialog(context, firstSelectedLanguage: widget.publication.mepsLanguage.symbol);
-          if (language is! Map<String, dynamic>) return;
-          final mepsLanguage = MepsLanguages.fromJson(language);
-          if (mepsLanguage == null || !context.mounted) return;
-          // Même page : on remplace le contenu par les alertes de la nouvelle langue
-          final page = await loadAlertsPage(mepsLanguage);
-          final publication = widget.publication;
-          final dm = publication.documentsManager!;
-          publication.mepsLanguage = mepsLanguage;
-          dm.onlineSubtitles[page.path] = mepsLanguage.vernacularName ?? mepsLanguage.englishName ?? '';
-          dm.cacheOnlinePageFuture(page.path, Future.value(page));
-          await _controller.reload();
-          if (mounted) setState(() {});
+          AppLogger.logger.i('Alertes : langue choisie = $language');
+          if (language is! Map) return;
+          // Le dialogue renvoie la langue par sa clé 'Symbol' (fromJson ne la lit pas)
+          final symbol = language['Symbol']?.toString();
+          final mepsLanguage = (symbol != null ? MepsLanguages.fromSymbol(symbol) : null)
+              ?? MepsLanguages.fromJson(Map<String, dynamic>.from(language));
+          if (mepsLanguage == null) {
+            AppLogger.logger.w('Alertes : langue introuvable pour $language');
+            return;
+          }
+          if (!mounted) return;
+          try {
+            // Même page : on remplace le contenu par les alertes de la nouvelle langue
+            final page = await loadAlertsPage(mepsLanguage);
+            if (!mounted) return;
+            final publication = widget.publication;
+            final dm = publication.documentsManager!;
+            publication.mepsLanguage = mepsLanguage;
+            dm.onlineSubtitles[page.path] = mepsLanguage.vernacularName ?? mepsLanguage.englishName ?? '';
+            dm.cacheOnlinePageFuture(page.path, Future.value(page));
+            // Recharge la webview (en jetant les données de 1re page périmées)
+            await (widget.reloadContent?.call() ?? _controller.reload());
+            if (mounted) setState(() {});
+          } catch (e, stack) {
+            AppLogger.logger.e('Alertes : changement de langue impossible', error: e, stackTrace: stack);
+          }
         },
       ),
       IconTextButton(
@@ -431,6 +447,8 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                 color: Theme.of(context).appBarTheme.backgroundColor,
                 child: AppSearchBar(
                   title: _title,
+                  // Alertes d'information : pas de recherche (loupe masquée)
+                  enableSearch: !widget.isAlert,
                   // En ligne : sous-titre du document (ex. « Réveillez-vous ! 2004 | 22 avril »), sinon titre court
                   subTitle: (dm?.online == true && _currentDocument != null ? dm!.onlineSubtitleFor(_currentDocument!) : null) ?? widget.publication.getShortTitle(),
                   //handleBackPress: widget.handleBackPress,

@@ -5317,4 +5317,26 @@ class AppLocalizationsJa extends AppLocalizations {
   String get widget_settings_subtitle => '今日のテキスト、集会、聖句、記念式…';
 
   @override
-  String get widget_help_manual => 'ホーム画面を長押しして「ウィジェット」を
+  String get widget_help_manual => 'ホーム画面を長押しして「ウィジェット」をタップすることもできます。';
+
+  @override
+  String get widget_unsupported => 'ウィジェットはモバイルでのみ利用できます。';
+
+  @override
+  String get widget_pin_failed => 'ウィジェットを追加できませんでした。';
+
+  @override
+  String get widget_memorial_unknown => '日付はまだ発表されていません';
+
+  @override
+  String get widget_meeting_none => '予定されている集会はありません';
+
+  @override
+  String get widget_meeting_none_hint => '「集会」タブで会衆を追加してください';
+
+  @override
+  String get widget_reading_none => '集会用のワークブックをダウンロードしてください';
+
+  @override
+  String get widget_yeartext_none => '年句は利用できません';
+}
