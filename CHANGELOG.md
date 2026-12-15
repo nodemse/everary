@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.2.6 (15/12/2026)](#v226-15122026)
 - [v2.2.5 (15/12/2026)](#v225-15122026)
 - [v2.2.4 (15/12/2026)](#v224-15122026)
 - [v2.2.3 (15/12/2026)](#v223-15122026)
@@ -72,6 +73,18 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.2.6 (15/12/2026)
+
+- **Favoris** – Le menu d'un document favori propose Marque-pages, Partager et Retirer des favoris. Sur les favoris de documents, seuls le titre et le symbole de la publication sont affichés (plus de langue).
+- **Étoile des favoris** – Une petite étoile apparaît sur les documents favoris du menu d'une publication et de la page Adoration (réunions) ; dans Nouveautés elle laisse la place au nuage de téléchargement quand la publication n'est pas téléchargée.
+- **Marque-pages** – Sur un article jw.org, le titre de la fenêtre affiche le titre de l'article et non le symbole.
+- **Barres de recherche** – Même apparence que le champ des dialogs (Historique) : coins arrondis, texte 16, loupe à droite.
+- **Dialogs** – Les boutons sont toujours côte à côte, à largeur égale. Le sélecteur de date n'a plus de grand vide sous les jours de la semaine.
+- **Animations** – La croix ferme maintenant la feuille du bas et la barre latérale avec l'animation de fermeture ; la barre latérale s'ouvre aussi avec une animation.
+- **Mon assemblée** – Nouveau champ dans « Modifier mon profil » : l'assemblée choisie s'affiche par défaut sur la page Adoration.
+- **Polices (Windows)** – Le téléchargement des polices réessaie jusqu'à 4 fois quand la connexion est coupée en cours de route.
+- **Vidéo en paysage** – Au retour de la vidéo, les barres de l'app sont réaffichées et l'UI système réappliquée (correctif probable, à confirmer).
 
 ## v2.2.5 (15/12/2026)
 
