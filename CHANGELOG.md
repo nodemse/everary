@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.2.3 (15/12/2026)](#v223-15122026)
 - [v2.2.2 (15/12/2026)](#v222-15122026)
 - [v2.2.1 (15/12/2026)](#v221-15122026)
 - [v2.2.0 (15/12/2026)](#v220-15122026)
@@ -69,6 +70,16 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.2.3 (15/12/2026)
+
+- **Mise à jour automatique sous Windows** – Elle fonctionne maintenant avec le même type de fichier que celui installé : l'installeur `.exe` se met à jour en silencieux (même dossier, mêmes raccourcis) et l'app est relancée ; la version portable télécharge le nouveau `.exe` à côté de l'ancien, le remplace et se relance ; le `.msix` reste géré comme avant.
+- **Favoris** – Un seul libellé « Ajouter aux favoris » partout : sur une publication il ajoute la publication, sur un document il ajoute le document. L'entrée est disponible sur tous les documents (page des réunions, menu d'une publication, Nouveautés…).
+- **Favoris – image** – Publication non téléchargée : image de la publication. Publication téléchargée : image du document.
+- **Favoris – ouverture** – Un document dont la publication n'est pas téléchargée s'ouvre dans l'app (lecteur en ligne) et non plus sur jw.org.
+- **Onglets** – Un onglet retrouve sa position de défilement quand on y revient (le dialog de base ne l'écrasait plus).
+- **Barre d'outils des notes** – Au-dessus du clavier (fond noir ou blanc selon le thème) quand il est ouvert ; sinon en haut de la note, en couleur, et elle reste visible au défilement.
+- **Publication des versions** – Le site et le README ne sont plus modifiés avant la fin du build : les liens de téléchargement restent valides pendant la compilation.
 
 ## v2.2.2 (15/12/2026)
 
