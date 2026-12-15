@@ -1,8 +1,12 @@
+import 'dart:convert';
+
 import 'package:everary/core/logging/app_logger.dart';
+import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/utils/network_utils.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/databases/userdata_database.dart';
+import 'package:everary/data/meps/meps_languages.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
@@ -74,6 +78,8 @@ Map<String, dynamic> favoriteRowForDocument({
       'Type': 0,
       'Title': title,
       'LanguageSymbol': languageSymbol,
+      'LanguageVernacularName': MepsLanguages.fromSymbol(languageSymbol)?.vernacularName,
+      'LanguagePrimaryIetfCode': MepsLanguages.fromSymbol(languageSymbol)?.primaryIetfCode,
     };
 
 /// Entrée de menu unique « Ajouter aux favoris » / « Supprimer des favoris » pour un DOCUMENT
@@ -90,7 +96,7 @@ AppPopupMenuItem getDocumentFavoriteItem(Publication publication, int mepsDocume
   return documentFavoriteMenuItem(row);
 }
 
-AppPopupMenuItem documentFavoriteMenuItem(Map<String, dynamic> row) {
+AppPopupMenuItem documentFavoriteMenuItem(Map<String, dynamic> row, {String? imageUrl}) {
   final bool isFavorite = UserdataDatabase().isDocumentRowFavorite(row);
   return AppPopupMenuItem(
     child: Row(
@@ -104,12 +110,55 @@ AppPopupMenuItem documentFavoriteMenuItem(Map<String, dynamic> row) {
       try {
         if (isFavorite) {
           await UserdataDatabase().removeAFavorite(row);
+          await setFavoriteImageUrl(row, null);
         } else {
           await UserdataDatabase().addInFavorite(row);
+          await setFavoriteImageUrl(row, imageUrl);
         }
       } catch (e) {
         AppLogger.logger.e('Favori document', error: e);
       }
     },
   );
+}
+
+/// « mwb • Français » : la langue n'est affichée que si elle est connue (jamais « null »).
+String favoriteSubtitle(Map item) {
+  final String symbol = '${item['KeySymbol'] ?? ''}';
+  final String language = '${item['LanguageVernacularName'] ?? ''}'.trim();
+  return language.isEmpty ? symbol : '$symbol • $language';
+}
+
+// ── Images des favoris « article » (Nouveautés) ─────────────────────────────
+// La table Location n'a pas de colonne image : l'URL de l'image est gardée à part, par clé de document.
+const String _favoriteImagesPref = 'favorite_document_images';
+
+String favoriteImageKey(Map item) =>
+    '${item['KeySymbol'] ?? ''}|${item['IssueTagNumber'] ?? 0}|${item['MepsLanguage'] ?? 0}|${item['DocumentId'] ?? ''}';
+
+Map<String, dynamic> _readFavoriteImages() {
+  try {
+    final String? raw = AppSharedPreferences().sharedPreferences.getString(_favoriteImagesPref);
+    if (raw != null && raw.isNotEmpty) return Map<String, dynamic>.from(jsonDecode(raw) as Map);
+  } catch (_) {}
+  return {};
+}
+
+String? favoriteImageUrl(Map item) {
+  final String? url = _readFavoriteImages()[favoriteImageKey(item)] as String?;
+  return (url == null || url.isEmpty) ? null : url;
+}
+
+Future<void> setFavoriteImageUrl(Map item, String? url) async {
+  try {
+    final map = _readFavoriteImages();
+    if (url == null || url.isEmpty) {
+      map.remove(favoriteImageKey(item));
+    } else {
+      map[favoriteImageKey(item)] = url;
+    }
+    await AppSharedPreferences().sharedPreferences.setString(_favoriteImagesPref, jsonEncode(map));
+  } catch (e) {
+    AppLogger.logger.w('Image du favori non enregistrée : $e');
+  }
 }

@@ -340,8 +340,8 @@ class HomeFavoriteItemWidget extends StatelessWidget {
                   padding: const EdgeInsetsDirectional.only(start: 2.0, end: 4.0),
                   child: Text(
                     isDocument
-                        ? '${favoriteDocumentTitle(item)}\n${item['KeySymbol']} • ${item['LanguageVernacularName']}'
-                        : '${item['KeySymbol']} • ${item['LanguageVernacularName']}',
+                        ? '${favoriteDocumentTitle(item)}\n${favoriteSubtitle(item)}'
+                        : favoriteSubtitle(item),
                     style: context.appStyles.squareTitle,
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,

@@ -9,6 +9,8 @@ import 'package:everary/core/uri/jworg_uri.dart';
 import 'package:everary/core/utils/format_utils.dart';
 import 'package:everary/core/utils/network_utils.dart';
 import 'package:everary/data/databases/catalog_database.dart';
+import 'package:everary/data/databases/userdata_database.dart';
+import 'package:everary/data/services/app_data_service.dart';
 import 'package:everary/data/meps/meps_languages.dart';
 import 'package:everary/data/models/media/audio.dart';
 import 'package:everary/data/models/media/media.dart';
@@ -360,7 +362,7 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
           languageSymbol: _item.languageSymbol,
           mepsDocumentId: docId,
           title: _item.title,
-        )));
+        ), imageUrl: _item.imageLink));
       }
 
       // Marque-page : il suffit d'un id de document, d'une clé de publication et d'une langue.
@@ -517,15 +519,36 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
         else
           _buildDocumentMenu(context, publication),
       ],
-      actions: hasPublication
-          ? [
-              PublicationDynamicButton(
-                publication: publication,
-                showSize: false,
-                greyColor: greyColor,
-              ),
-            ]
-          : const [],
+      actions: [
+        if (hasPublication)
+          PublicationDynamicButton(
+            publication: publication,
+            showSize: false,
+            greyColor: greyColor,
+          ),
+        // Petite étoile quand le DOCUMENT est dans les favoris (comme sur les rectangles de publications)
+        if (!isWholePublicationRow && _item.mepsDocumentId != null && _item.keySymbol.isNotEmpty)
+          ValueListenableBuilder<List<dynamic>>(
+            valueListenable: AppDataService().favorites,
+            builder: (context, _, _) {
+              final bool isFavorite = UserdataDatabase().isDocumentRowFavorite(favoriteRowForDocument(
+                keySymbol: _item.keySymbol,
+                issueTagNumber: _item.issueTagNumber,
+                mepsLanguageId: _languageId,
+                languageSymbol: _item.languageSymbol,
+                mepsDocumentId: _item.mepsDocumentId!,
+                title: _item.title,
+              ));
+              if (!isFavorite) return const SizedBox.shrink();
+              return PositionedDirectional(
+                bottom: -4,
+                end: 3,
+                height: 40,
+                child: Icon(JwIcons.star, color: greyColor, size: 22),
+              );
+            },
+          ),
+      ],
       bottomOverlays: hasPublication
           ? [
               PublicationProgressBar(

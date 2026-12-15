@@ -6,6 +6,7 @@ import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/data/repositories/publication_repository.dart';
+import 'package:everary/shared/actions/favorite_document_actions.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
 
 /// Vignette d'un document favori :
@@ -26,6 +27,12 @@ class FavoriteDocumentCover extends StatelessWidget {
       item['IssueTagNumber'] ?? 0,
       item['MepsLanguage'] ?? 0,
     );
+
+    // Image enregistrée à l'ajout (article de « Nouveautés »)
+    final String? savedImage = favoriteImageUrl(item);
+    if (savedImage != null && (pub == null || !pub.isDownloadedNotifier.value)) {
+      return ImageCachedWidget(imageUrl: savedImage, icon: JwIcons.article, width: width, height: height);
+    }
 
     if (pub == null) {
       final bool isDark = Theme.of(context).brightness == Brightness.dark;

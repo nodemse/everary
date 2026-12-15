@@ -1013,46 +1013,47 @@ function updateDialogsForKeyboard() {
     // La liste des catégories d'une note est positionnée à partir du champ : elle doit suivre la fenêtre qui a bougé
     try { NoteUI.repositionTagSuggestions(); } catch (e) { /* NoteUI absent */ }
     try { updateNoteToolbarPins(); } catch (e) { /* barre d'outils absente */ }
+    try {
+        const kbNow = flutterKeyboardInset || keyboardInset();
+        document.querySelectorAll('.ne-toolbar-wrap.ne-toolbar-pinned-bottom').forEach(w => w.style.setProperty('--tb-bottom', Math.round(kbNow) + 'px'));
+    } catch (e) { /* ignore */ }
 }
 
-// Barre d'outils d'une note (dialog) : clavier ouvert => collée juste au-dessus du clavier (bas de la fenêtre,
-// qui est elle-même remontée au-dessus du clavier) ; sinon elle reste collée en haut de la zone qui défile (CSS sticky).
+// Barre d'outils d'une note : clavier ouvert => la barre est DÉPLACÉE dans <body> (hors de la fenêtre, qui est translatée /
+// découpée : un position:fixed y serait relatif à elle) et posée juste au-dessus du clavier, quelle que soit la position de la note.
+// Clavier fermé => elle revient à sa place (en haut de la note, collée en haut au défilement).
 function updateNoteToolbarPins() {
-    const keyboardOpen = keyboardInset() > 0;
-    const wraps = document.querySelectorAll('.note-content-wrapper.ne-edit-mode .ne-toolbar-wrap');
-    wraps.forEach(wrap => {
-        const holder = wrap.closest('.dialog-dynamic-content-container');
-        const active = document.activeElement;
-        const editing = !!active && wrap.parentElement && wrap.parentElement.contains(active);
-        if (!holder || !(keyboardOpen && editing)) {
-            if (wrap._kbPinned) {
-                wrap._kbPinned = false;
-                wrap.classList.remove('ne-toolbar-pinned-bottom');
-                wrap.style.removeProperty('--tb-left'); wrap.style.removeProperty('--tb-width'); wrap.style.removeProperty('--tb-top');
-                if (wrap._kbSpacer) { wrap._kbSpacer.remove(); wrap._kbSpacer = null; }
-            }
-            return;
-        }
-        const r = holder.getBoundingClientRect();
-        if (!wrap._kbPinned) {
-            // Espace réservé : le contenu ne saute pas quand la barre sort du flux
-            const sp = document.createElement('div');
-            sp.style.height = wrap.offsetHeight + 'px';
-            wrap.parentNode.insertBefore(sp, wrap);
-            wrap._kbSpacer = sp;
-            wrap._kbPinned = true;
-            wrap.classList.add('ne-toolbar-pinned-bottom');
-        }
-        // position: fixed est relative à la fenêtre SAUF si un ancêtre est transformé / translaté (ce qui est le cas de la fenêtre
-        // remontée au-dessus du clavier) : on mesure donc l'origine réelle du bloc conteneur, puis on place la barre en conséquence.
-        wrap.style.setProperty('--tb-left', '0px');
-        wrap.style.setProperty('--tb-top', '0px');
-        wrap.style.setProperty('--tb-width', Math.round(r.width) + 'px');
-        const o0 = wrap.getBoundingClientRect();
-        const h = wrap.offsetHeight;
-        wrap.style.setProperty('--tb-left', Math.round(r.left - o0.left) + 'px');
-        wrap.style.setProperty('--tb-top', Math.round((r.bottom - h) - o0.top) + 'px');
+    const kb = flutterKeyboardInset || keyboardInset();
+    const keyboardOpen = kb > 0;
+    const active = document.activeElement;
+    const editingCard = active && active.closest ? active.closest('.note-content-wrapper.ne-edit-mode') : null;
+
+    // 1. Barres actuellement épinglées : on les replace si le clavier est fermé ou si on édite une autre note
+    document.querySelectorAll('.ne-toolbar-wrap.ne-toolbar-pinned-bottom').forEach(wrap => {
+        const sp = wrap._kbSpacer;
+        const stillEditing = keyboardOpen && editingCard && sp && sp.parentElement === editingCard;
+        if (stillEditing) return;
+        wrap.classList.remove('ne-toolbar-pinned-bottom');
+        wrap.style.removeProperty('--tb-bottom');
+        if (sp && sp.parentNode) { sp.parentNode.insertBefore(wrap, sp); sp.remove(); }
+        else wrap.remove();
+        wrap._kbSpacer = null;
+        wrap._kbPinned = false;
     });
+
+    if (!keyboardOpen || !editingCard) return;
+    const wrap = editingCard.querySelector(':scope > .ne-toolbar-wrap');
+    if (!wrap) return;   // déjà épinglée (déplacée dans body) : mise à jour plus bas
+
+    const sp = document.createElement('div');
+    sp.style.height = wrap.offsetHeight + 'px';
+    sp.className = 'ne-toolbar-spacer';
+    wrap.parentNode.insertBefore(sp, wrap);
+    wrap._kbSpacer = sp;
+    wrap._kbPinned = true;
+    wrap.classList.add('ne-toolbar-pinned-bottom');
+    document.body.appendChild(wrap);
+    wrap.style.setProperty('--tb-bottom', Math.round(kb) + 'px');
 }
 
 // Le clavier s'ouvre avec une animation (et le viewport bouge en plusieurs étapes) : on suit pendant ~1,2 s
@@ -5926,8 +5927,11 @@ class DialogWindows {
     }
 
     setCurrentTab(numTab) {
-        // On sauvegarde le scroll de l'onglet qu'on quitte, pour pouvoir le restaurer plus tard
-        this.saveScrollPosition();
+        // On sauvegarde le scroll de l'onglet qu'on quitte, pour pouvoir le restaurer plus tard.
+        // Sauf si la liste des onglets vient d'être modifiée (insertion / fermeture) : currentNumTab désigne alors un
+        // AUTRE onglet, et on lui écrirait le défilement de l'ancien (nouvel onglet qui n'ouvre pas en haut, ancien qui perd sa position).
+        if (this._skipSaveOnce) this._skipSaveOnce = false;
+        else this.saveScrollPosition();
 
         this.currentNumTab = numTab;
         currentDialogTabNum = numTab;
@@ -6004,14 +6008,43 @@ class DialogWindows {
     hideDialogWindow() {
         if (!this.dialogElement) return;
         this.saveScrollPosition();
-        this.dialogElement.style.display = 'none';
+        const el = this.dialogElement;
+        const wasShown = el.style.display !== 'none' && this.isVisible;
+        const kind = this.isSidebarMode() ? 'sidebar' : (this.isDockedMode() ? 'dock' : null);
         this.isVisible = false;
         this._openAnimated = false;
+        // Fermeture animée (feuille du bas / barre latérale) : même mouvement qu'à l'ouverture, en sens inverse
+        if (kind && wasShown && typeof el.animate === 'function'
+            && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+            try {
+                const rtl = document.body.classList.contains('rtl');
+                const to = kind === 'sidebar' ? `translateX(${rtl ? '-' : ''}100%)` : 'translateY(100%)';
+                const tok = el._hideTok = (el._hideTok || 0) + 1;
+                const anim = el.animate(
+                    [{ transform: 'translate(0, 0)', opacity: 1 }, { transform: to, opacity: 0.4 }],
+                    { duration: 200, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }
+                );
+                const finish = () => {
+                    // Rouverte entre-temps : on ne cache rien
+                    if (el._hideTok === tok && !this.isVisible) el.style.display = 'none';
+                    try { anim.cancel(); } catch (e) { /* déjà terminée */ }
+                };
+                anim.onfinish = finish;
+                setTimeout(finish, 320);   // garde-fou si l'événement de fin n'arrive pas
+            } catch (e) { el.style.display = 'none'; }
+        } else {
+            el._hideTok = (el._hideTok || 0) + 1;
+            el.style.display = 'none';
+        }
         refreshSingleDialogState();
     }
 
     showDialogWindow(restoreDialogFromIconified = false) {
         this.isVisible = true;
+        if (this.dialogElement) {
+            this.dialogElement._hideTok = (this.dialogElement._hideTok || 0) + 1;
+            try { this.dialogElement.getAnimations().forEach(a => a.cancel()); } catch (e) { /* pas d'animation */ }
+        }
         refreshSingleDialogState();
 
         // On s'assure d'abord que le conteneur de la barre des tâches est réaffiché
@@ -6098,6 +6131,7 @@ class DialogWindows {
     closeTab(numTab) {
         const t = Math.max(0, Math.min(numTab, this.tabs.length - 1));
         this.tabs.splice(t, 1);
+        this._skipSaveOnce = true;   // les index ont bougé : currentNumTab ne désigne plus l'onglet qu'on quitte
         queueMicrotask(syncOpenedLinkMarks);
 
         if (this.tabs.length === 0 && this.numWin !== 0) {
@@ -6112,6 +6146,8 @@ class DialogWindows {
 
     insertTab(newTab, numTab, isNewCurrent) {
         const t = Math.max(0, Math.min(numTab, this.tabs.length));
+        // Position de l'onglet affiché, enregistrée AVANT de décaler les index
+        if (isNewCurrent) { this.saveScrollPosition(); this._skipSaveOnce = true; }
         this.tabs.splice(t, 0, newTab);
         
         this.tabs.forEach((tab, i) => { tab.numTab = i; tab.numWin = this.numWin; });
@@ -13027,9 +13063,14 @@ function processScroll(pageElement) {
 
     // Barre d'outils fermée seulement par un VRAI défilement (>= 3 px), et pas dans les 400 ms qui suivent son
     // apparition : un micro-décalage dû à la mise en page (barres, clavier...) la faisait disparaître aussitôt.
-    if (Math.abs(scrollTop - lastScrollTop) >= 3) {
+    // Défilement LENT : chaque événement ne bouge que de 1-2 px, donc on mesure la distance depuis la position
+    // où la barre est apparue (et non depuis l'événement précédent) : elle disparaît dès les premiers pixels.
+    {
         const tb = document.querySelector('.toolbar:not([data-status="closing"])');
-        if (!tb || Date.now() - (tb.__createdAt || 0) >= 400) closeToolbar();
+        if (tb) {
+            if (tb.__scrollAnchor === undefined) tb.__scrollAnchor = lastScrollTop;
+            if (Math.abs(scrollTop - tb.__scrollAnchor) >= 3 && Date.now() - (tb.__createdAt || 0) >= 400) closeToolbar();
+        }
     }
     
     if (isDesktop) {

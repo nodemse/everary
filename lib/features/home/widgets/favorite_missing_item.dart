@@ -54,7 +54,7 @@ class FavoriteMissingItem extends StatelessWidget {
     final bool isDocument = isFavoriteDocumentRow(item);
     final String symbol = isDocument ? favoriteDocumentTitle(item) : '${item['KeySymbol'] ?? ''}';
     final String language = isDocument
-        ? '${item['KeySymbol'] ?? ''} • ${item['LanguageVernacularName'] ?? ''}'
+        ? favoriteSubtitle(item)
         : '${item['LanguageVernacularName'] ?? ''}';
 
     return RepaintBoundary(
