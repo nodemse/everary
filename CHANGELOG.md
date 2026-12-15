@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.2.5 (15/12/2026)](#v225-15122026)
 - [v2.2.4 (15/12/2026)](#v224-15122026)
 - [v2.2.3 (15/12/2026)](#v223-15122026)
 - [v2.2.2 (15/12/2026)](#v222-15122026)
@@ -71,6 +72,15 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.2.5 (15/12/2026)
+
+- **Barre d'outils des notes** – Clavier ouvert, elle se place maintenant toujours juste au-dessus du clavier, où que soit la note (elle est sortie de la fenêtre pour ne plus dépendre de sa position). Mêmes couleurs que la barre d'outils du document.
+- **Barre d'outils du document** – Elle disparaît dès les premiers pixels de défilement, même en défilant lentement avec les barres affichées.
+- **Fermeture animée** – La feuille du bas (portrait) et la barre latérale se ferment avec la même animation qu'à l'ouverture.
+- **Onglets** – Correction de la position de défilement : un nouvel onglet insère ses index avant d'enregistrer l'ancien, ce qui écrasait la position de l'onglet quitté. Chaque onglet retrouve sa position, un nouvel onglet démarre en haut.
+- **Nouveautés** – Une petite étoile s'affiche sur les documents ajoutés aux favoris, comme sur les publications.
+- **Favoris** – Les articles de Nouveautés gardent leur image dans les favoris. Fin du « null » à côté du symbole de la publication quand la langue est inconnue.
 
 ## v2.2.4 (15/12/2026)
 
