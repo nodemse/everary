@@ -1026,7 +1026,13 @@ function updateNoteToolbarPins() {
     const kb = flutterKeyboardInset || keyboardInset();
     const keyboardOpen = kb > 0;
     const active = document.activeElement;
-    const editingCard = active && active.closest ? active.closest('.note-content-wrapper.ne-edit-mode') : null;
+    let editingCard = active && active.closest ? active.closest('.note-content-wrapper.ne-edit-mode') : null;
+    // Le focus peut être passé dans un champ du popover de la barre (lien, nom d'icône...) : la note reste en cours
+    // de modification, la barre doit rester épinglée (avant, elle repartait en haut de la note, donc « disparaissait »).
+    if (!editingCard && active && active.closest) {
+        const pw = active.closest('.ne-toolbar-wrap.ne-toolbar-pinned-bottom');
+        if (pw && pw._kbSpacer && pw._kbSpacer.parentElement) editingCard = pw._kbSpacer.closest('.note-content-wrapper');
+    }
 
     // 1. Barres actuellement épinglées : on les replace si le clavier est fermé ou si on édite une autre note
     document.querySelectorAll('.ne-toolbar-wrap.ne-toolbar-pinned-bottom').forEach(wrap => {
@@ -1054,6 +1060,7 @@ function updateNoteToolbarPins() {
     wrap.classList.add('ne-toolbar-pinned-bottom');
     document.body.appendChild(wrap);
     wrap.style.setProperty('--tb-bottom', Math.round(kb) + 'px');
+    try { applyNoteToolbarColors(wrap, editingCard); } catch (e) { /* couleurs par défaut */ }
 }
 
 // Le clavier s'ouvre avec une animation (et le viewport bouge en plusieurs étapes) : on suit pendant ~1,2 s
@@ -4899,7 +4906,10 @@ class DialogWindows {
         // note en cours d'écriture ne soit jamais sous le clavier. Sa hauteur « normale » (dockedHeight) est conservée
         // et revient à la fermeture du clavier.
         const typing = keyboardInsetFor(el) > 0;
-        const wanted = typing ? available : this.dockedHeight;
+        if (!typing) this._kbUserSized = false;
+        // Si l'utilisateur a lui-même redimensionné la feuille PENDANT la saisie (poignée), on respecte sa hauteur :
+        // avant, la feuille était remise à la hauteur maximale à chaque événement du clavier / des barres.
+        const wanted = (typing && !this._kbUserSized) ? available : this.dockedHeight;
         if (wanted > available) el.style.height = `${available}px`;
         else if (el.style.height !== `${wanted}px`) el.style.height = `${wanted}px`;
     }
@@ -5009,6 +5019,7 @@ class DialogWindows {
             const raw = startH + (startY - e.clientY);
             const h = Math.min(Math.max(raw, min), available);
             this.dockedHeight = h;
+            if (keyboardInsetFor(el) > 0) this._kbUserSized = true;   // redimensionnement pendant la saisie : à respecter
             el.style.height = `${h}px`;
             // En tirant plus bas que la hauteur minimale, la feuille suit le doigt vers le bas ;
             // au-delà de CLOSE_DRAG_PX elle se fermera au relâchement.
@@ -5535,6 +5546,8 @@ class DialogWindows {
         if (!tab || !container || !isRendered(container)) return;
 
         tab.savedScrollTop = container.scrollTop;
+        // Dialog de base : la position vaut pour UNE page du document (on ne la réapplique pas sur une autre)
+        tab.savedScrollIndex = currentIndex;
 
         if ((tab.type === 'base' || tab.options?.type === 'base') && this.numWin === 0 && !baseDialogViewState.restoring) {
             saveBaseScrollNow();
@@ -5571,13 +5584,17 @@ class DialogWindows {
     
         zones.title.textContent = tab.dialogTitle || 'Dialogue';
     
-        // Mode « première fenêtre bloquée » (bottom sheet) : géométrie + classe CSS
-        if (this.isDockedMode()) this._applyDockedStyles(); else this._clearDockedStyles();
+        // Mode « première fenêtre bloquée » (bottom sheet) : géométrie + classe CSS.
+        // Uniquement si la fenêtre est AFFICHÉE : _applyDockedStyles() fait display:flex. Un redessin d'une fenêtre
+        // masquée (ex. rafraîchissement des dialogs après un surlignage) la rouvrait donc toute seule.
+        // Une fenêtre qu'on est en train d'ouvrir reçoit sa géométrie dans showDialogWindow().
+        if (this.isDockedMode()) { if (this.isVisible) this._applyDockedStyles(); }
+        else this._clearDockedStyles();
 
         // Adapter dynamiquement les classes CSS suivant le mode (Sidebar ou non)
         if (this.isSidebarMode()) {
             this.dialogElement.classList.add('is-sidebar');
-            if (!this._openAnimated) {
+            if (this.isVisible && !this._openAnimated) {
                 this._openAnimated = true;
                 playDialogOpenAnimation(this.dialogElement, 'sidebar');
             }
@@ -5675,12 +5692,22 @@ class DialogWindows {
             });
         }
         if (!isBaseTab && keepScroll > 0) {
-            zones.contentContainer.scrollTop = keepScroll;
-            requestAnimationFrame(() => {
-                if (renderId === this._renderSeq && zones.contentContainer.scrollTop !== keepScroll) {
-                    zones.contentContainer.scrollTop = keepScroll;
-                }
-            });
+            // Plusieurs tentatives : le contenu (images, listes chargées après coup) peut encore grandir, et un scrollTop
+            // posé trop tôt est ramené à la hauteur du moment (la position de l'onglet était alors perdue).
+            restoreScrollWithRetry(zones.contentContainer, keepScroll, () => renderId !== this._renderSeq);
+        }
+        // Dialog de base : sa position est normalement rétablie par baseDialogViewState (par page). Filet de sécurité :
+        // si, une fois le dessin terminé, on est encore tout en haut alors que cet onglet avait une position enregistrée
+        // pour CETTE page (retour d'un onglet ouvert depuis le guide de recherche...), on la rétablit.
+        if (isBaseTab && this.numWin === 0 && !reuseBase && keepScroll > 0 && tab.savedScrollIndex === currentIndex
+            && !baseDialogViewState.pendingVerse && !baseDialogViewState.pendingFootnote) {
+            const idx = currentIndex;
+            const stale = () => renderId !== this._renderSeq || currentIndex !== idx;
+            (async () => {
+                try { await waitBaseDialogRendered(); } catch (e) { /* rendu annulé */ }
+                if (stale()) return;
+                if (zones.contentContainer.scrollTop < 1) restoreScrollWithRetry(zones.contentContainer, keepScroll, stale);
+            })();
         }
     
         // Rétablit le défilement et les gestes du conteneur : un verrou de surlignage / d'appui long (overflow
@@ -5715,7 +5742,7 @@ class DialogWindows {
                     // précédent (tous les onglets d'une fenêtre ont la même taille) -> pas de réajustement au contenu.
                 }
             }
-            else if (this.isDockedMode()) {
+            else if (this.isDockedMode() && this.isVisible) {   // fenêtre masquée : _applyDockedStyles() la rouvrirait
                 // Feuille bloquée : à l'ouverture d'un contenu (verset...), elle prend la taille du contenu, max 1/2 de l'écran
                 // Retour après un scroll : on garde la hauteur qu'avait la feuille avant de se ranger
                 // Nouvel onglet dans une feuille déjà dimensionnée : même hauteur que l'onglet précédent
@@ -6047,6 +6074,7 @@ class DialogWindows {
                     [{ transform: 'translate(0, 0)', opacity: 1 }, { transform: to, opacity: 0.4 }],
                     { duration: 200, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }
                 );
+                anim.id = 'dlg-close';   // repérée pour pouvoir l'annuler à la réouverture (sans toucher à une animation d'ouverture)
                 const finish = () => {
                     // Rouverte entre-temps : on ne cache rien
                     if (el._hideTok === tok && !this.isVisible) el.style.display = 'none';
@@ -6066,7 +6094,10 @@ class DialogWindows {
         this.isVisible = true;
         if (this.dialogElement) {
             this.dialogElement._hideTok = (this.dialogElement._hideTok || 0) + 1;
-            try { this.dialogElement.getAnimations().forEach(a => a.cancel()); } catch (e) { /* pas d'animation */ }
+            // Seules les animations de FERMETURE sont annulées : à l'ouverture d'un lien / d'un nouvel onglet, le rendu
+            // (addTabEnd -> renderCurrentTabContent) lance déjà l'animation d'ouverture AVANT cet appel ; l'annuler
+            // ici la supprimait aussitôt (et le drapeau _openAnimated empêchait de la rejouer).
+            try { this.dialogElement.getAnimations().filter(a => a.id === 'dlg-close').forEach(a => a.cancel()); } catch (e) { /* pas d'animation */ }
         }
         refreshSingleDialogState();
 
@@ -9429,6 +9460,28 @@ function showBaseDialog() {
     if (window.innerWidth >= SIDEBAR_BREAKPOINT) closeToolbar();
     initializeBaseDialog();
     return showDialog(baseDialog.options); // promesse : résolue quand la fenêtre 0 existe (rendu: waitBaseDialogRendered)
+}
+
+// Rétablit une position de défilement avec plusieurs tentatives (le contenu peut encore grandir), sans jamais
+// lutter contre l'utilisateur : dès qu'il touche / fait défiler le conteneur, on arrête.
+function restoreScrollWithRetry(container, target, isStale) {
+    if (!container || !(target > 0)) return;
+    let userTook = false;
+    const stop = () => { userTook = true; };
+    container.addEventListener('pointerdown', stop, { passive: true });
+    container.addEventListener('wheel', stop, { passive: true });
+    const apply = () => {
+        if (userTook || (typeof isStale === 'function' && isStale())) return;
+        if (Math.abs(container.scrollTop - target) > 1) container.scrollTop = target;
+    };
+    apply();
+    requestAnimationFrame(apply);
+    [120, 320].forEach(ms => setTimeout(apply, ms));
+    setTimeout(() => {
+        apply();
+        container.removeEventListener('pointerdown', stop);
+        container.removeEventListener('wheel', stop);
+    }, 700);
 }
 
 function updateWindowsPositionAndOpacityOnScroll(isVisible) {
@@ -13097,6 +13150,19 @@ function scrollGuardsBlocking() {
  * Traitement effectif de la logique de scroll (exécuté au maximum 1 fois par frame)
  */
 function processScroll(pageElement) {
+    // Barre d'outils de surlignage : fermée dès un VRAI défilement (>= 3 px depuis son apparition), AVANT les gardes
+    // ci-dessous. Juste après l'appui long qui a créé la sélection, `isLongPressing` reste vrai jusqu'à 4 s : la garde
+    // coupait alors tout le traitement du scroll et la barre restait affichée pendant qu'on faisait défiler la page.
+    // Exception : micro-décalages de mise en page dans les 400 ms qui suivent son apparition.
+    {
+        const tb = document.querySelector('.toolbar:not([data-status="closing"])');
+        if (tb) {
+            const st = pageElement.scrollTop;
+            if (tb.__scrollAnchor === undefined) tb.__scrollAnchor = st;
+            if (Math.abs(st - tb.__scrollAnchor) >= 3 && Date.now() - (tb.__createdAt || 0) >= 400) closeToolbar();
+        }
+    }
+
     // 1. Sortie immédiate si l'application est dans un état transitoire
     if (scrollGuardsBlocking()) return;
 
@@ -13133,18 +13199,6 @@ function processScroll(pageElement) {
         return;
     }
 
-    // Barre d'outils fermée seulement par un VRAI défilement (>= 3 px), et pas dans les 400 ms qui suivent son
-    // apparition : un micro-décalage dû à la mise en page (barres, clavier...) la faisait disparaître aussitôt.
-    // Défilement LENT : chaque événement ne bouge que de 1-2 px, donc on mesure la distance depuis la position
-    // où la barre est apparue (et non depuis l'événement précédent) : elle disparaît dès les premiers pixels.
-    {
-        const tb = document.querySelector('.toolbar:not([data-status="closing"])');
-        if (tb) {
-            if (tb.__scrollAnchor === undefined) tb.__scrollAnchor = lastScrollTop;
-            if (Math.abs(scrollTop - tb.__scrollAnchor) >= 3 && Date.now() - (tb.__createdAt || 0) >= 400) closeToolbar();
-        }
-    }
-    
     if (isDesktop) {
         return; 
     }

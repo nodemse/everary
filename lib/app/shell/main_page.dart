@@ -137,6 +137,40 @@ class MainPageState extends State<MainPage> {
     });
 
     _checkPendingNotification();
+
+    // Filet de sécurité de la barre du bas (voir _resetStaleTransparency)
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      try {
+        _routerDelegate = GoRouter.of(context).routerDelegate;
+        _routerDelegate!.addListener(_onRouterChanged);
+      } catch (_) {}
+    });
+  }
+
+  GoRouterDelegate? _routerDelegate;
+  Timer? _staleTransparencyTimer;
+
+  void _onRouterChanged() {
+    _staleTransparencyTimer?.cancel();
+    _staleTransparencyTimer = Timer(const Duration(milliseconds: 500), _resetStaleTransparency);
+  }
+
+  /// Plus aucune page plein écran (vidéo / image) sur la pile alors que la barre du bas est restée transparente :
+  /// arrive quand la page a été reconstruite pendant une rotation (portrait -> paysage -> portrait), car le futur de
+  /// showPage() qui devait tout restaurer ne revient alors jamais. On rétablit une barre du bas opaque.
+  void _resetStaleTransparency() {
+    if (!mounted) return;
+    final List<bool> list = navBarIsTransparentNotifier.value;
+    if (!list.any((t) => t)) return;
+    try {
+      final String path = GoRouter.of(context).routerDelegate.currentConfiguration.uri.path;
+      if (path.contains('/sub-page')) return;
+    } catch (_) {
+      return;
+    }
+    navBarIsTransparentNotifier.value = List<bool>.filled(list.length, false);
+    _updateSystemUiMode(controlsVisible.value, false);
   }
 
   void _checkPendingNotification() {
@@ -176,6 +210,8 @@ class MainPageState extends State<MainPage> {
   void dispose() {
     EverarySettings().showPreachingTab.removeListener(_onNavTabsChanged);
     _resizeDebounce?.cancel();
+    _staleTransparencyTimer?.cancel();
+    _routerDelegate?.removeListener(_onRouterChanged);
     // 1. On libère le lecteur vidéo s'il y en a un d'actif
     floatingController?.detach();
     if (floatingMediaController.value != null) {
@@ -313,10 +349,8 @@ class MainPageState extends State<MainPage> {
         (pages.last is VideoPlayerPage || pages.last is PlaylistPlayerPage)) {
       final state = keys.last.currentState;
       if (state is VideoPlayerCoreState) {
-        // handleBackPress renvoie false s'il vient de quitter le plein écran,
-        // true s'il n'y était pas (on ne fait alors rien).
-        final bool canPop = await state.handleBackPress(fromPopScope: true);
-        return !canPop;
+        // Échap : sort seulement du plein écran (le bouton retour, lui, quitte la vidéo)
+        return state.exitFullscreenOnly();
       }
     }
     return false;
@@ -894,6 +928,8 @@ class MainPageState extends State<MainPage> {
     try {
       WidgetsBinding.instance.rootElement?.visitChildren(rebuild);
     } catch (_) {}
+    // Après une rotation : la barre du bas ne doit pas rester transparente si plus aucune page plein écran n'est ouverte
+    _onRouterChanged();
   }
 
   // --- 1. LE CONTENU (INDEXEDSTACK) ---

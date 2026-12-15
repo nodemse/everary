@@ -717,6 +717,7 @@ function updateToolbar(card) {                       // différé : pas de trava
     tbTimers.set(card, setTimeout(() => { tbTimers.delete(card); updateToolbarNow(card); }, 150));
 }
 function updateToolbarNow(card) {
+    try { if (card.toolbarWrap && card.el) applyNoteToolbarColors(card.toolbarWrap, card.el); } catch (e) { /* couleurs par défaut */ }
     const inEd = cardFromSelection() === card;
     const st = cmd => { try { return inEd && document.queryCommandState(cmd); } catch (_) { return false; } };
     setActive(card, 'bold', st('bold')); setActive(card, 'italic', st('italic')); setActive(card, 'underline', st('underline'));
@@ -727,6 +728,33 @@ function updateToolbarNow(card) {
     setActive(card, 'checklist', !!closestIn(card, 'ul.ne-checklist'));
     setActive(card, 'link', !!closestIn(card, 'a'));
     setActive(card, 'spell', spellOn);
+}
+
+// Couleurs de la barre d'outils = celles de la note (comme dans la page de note) : fond OPAQUE réellement affiché derrière
+// la carte (on remonte les parents et on compose les couleurs translucides) et couleur du texte de la carte.
+function applyNoteToolbarColors(wrap, cardEl) {
+    if (!wrap || !cardEl || typeof getComputedStyle !== 'function') return;
+    const layers = [];
+    for (let n = cardEl; n && n.nodeType === 1; n = n.parentElement) {
+        const m = getComputedStyle(n).backgroundColor.match(/rgba?\(([^)]+)\)/);
+        if (!m) continue;
+        const p = m[1].split(',').map(x => parseFloat(x));
+        const a = p.length > 3 ? p[3] : 1;
+        if (!(a > 0)) continue;
+        layers.push([p[0], p[1], p[2], a]);
+        if (a >= 1) break;
+    }
+    const dark = document.body.classList.contains('cc-theme--dark');
+    let base = dark ? [66, 66, 66] : [255, 255, 255];
+    let i = layers.length - 1;
+    if (i >= 0 && layers[i][3] >= 1) { base = layers[i].slice(0, 3); i--; }
+    for (; i >= 0; i--) {
+        const [r, g, b, a] = layers[i];
+        base = [r * a + base[0] * (1 - a), g * a + base[1] * (1 - a), b * a + base[2] * (1 - a)];
+    }
+    wrap.style.setProperty('--ne-tb-bg', `rgb(${base.map(Math.round).join(',')})`);
+    const fg = getComputedStyle(cardEl).color;
+    if (fg) wrap.style.setProperty('--ne-tb-fg', fg);
 }
 
 function buildToolbar(card) {

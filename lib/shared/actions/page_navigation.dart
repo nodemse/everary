@@ -1713,6 +1713,21 @@ Future<T?> showPage<T>(Widget page) async {
         .value[mainPageState.currentNavigationBottomBarIndex.value];
   }
 
+  // Poignées / menu de sélection d'un texte de la page quittée : ils ne doivent pas rester par-dessus la nouvelle page
+  FocusManager.instance.primaryFocus?.unfocus();
+  if (mainPageState != null) {
+    for (final keys in mainPageState.webViewPageKeys) {
+      for (final key in keys) {
+        final st = key.currentState;
+        if (st is DocumentPageState) {
+          st.releaseTextSelection();
+        } else if (st is DailyTextPageState) {
+          st.releaseTextSelection();
+        }
+      }
+    }
+  }
+
   GlobalKeyService.mainPageKey.currentState!.addPageToTab(page);
 
   // 1. Détecter le type de page pour gérer la transparence et les contrôles

@@ -209,10 +209,13 @@ class _AppSearchBarState extends State<AppSearchBar> {
   }
 
   Widget _buildSearchField(bool isWide, {double? width}) {
+    // Mobile : le conteneur a la hauteur EXACTE de l'app bar et le champ une hauteur fixe, centré verticalement
+    // (avant, le champ restait calé en haut de la barre alors que la flèche retour était centrée).
     return Container(
       width: width,
+      height: isDesktop() ? null : kToolbarHeight,
       alignment: Alignment.center,
-      padding: EdgeInsets.symmetric(vertical: isDesktop() ? AppSpacing.s8 : 4),
+      padding: EdgeInsets.symmetric(vertical: isDesktop() ? AppSpacing.s8 : 0),
       margin: const EdgeInsetsDirectional.only(end: 8),
       child: _withSearchTheme(
         widget.isAppSearch

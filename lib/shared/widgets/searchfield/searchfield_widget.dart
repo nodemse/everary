@@ -268,13 +268,14 @@ class _SearchFieldWidgetState extends State<SearchFieldWidget> {
               onExit: (_) { if (isDesktop()) setState(() => _hovered = false); },
               child: SizedBox(
               width: customWidth,
+              height: isDesktop() ? null : kSearchFieldHeight,
               child: SearchField<SuggestionItem>(
                 controller: _controller,
                 focusNode: _focusNode,
                 animationDuration: const Duration(milliseconds: 200),
                 itemHeight: isDesktop() ? 40 : 50,
                 autofocus: widget.autofocus,
-                offset: isDesktop() ? const Offset(0, 36) : const Offset(0, 47),
+                offset: isDesktop() ? const Offset(0, 36) : const Offset(0, kSearchFieldHeight),
                 maxSuggestionsInViewPort: 9,
                 searchInputDecoration: buildSearchInputDecoration(context, widget.totalMatches, widget.currentMatchIndex, widget.clearTextButton, widget.useNavigationArrows, widget.onNavigationArrowsNext, widget.onNavigationArrowsPrevious, onResetText, onSubmitText, widget.onMagnifyingGlassTap, desktopFill: _desktopFill(context)),
                 suggestionsDecoration: buildSuggestionsDecoration(context),

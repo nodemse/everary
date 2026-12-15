@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.2.8 (15/12/2026)](#v228-15122026)
 - [v2.2.7 (15/12/2026)](#v227-15122026)
 - [v2.2.6 (15/12/2026)](#v226-15122026)
 - [v2.2.5 (15/12/2026)](#v225-15122026)
@@ -74,6 +75,19 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.2.8 (15/12/2026)
+
+- **Animations** – La feuille du bas et la barre latérale s'animent maintenant à CHAQUE ouverture, y compris quand on ouvre un lien ou un nouvel onglet : l'animation d'ouverture démarrait puis était annulée tout de suite par la suite du code.
+- **Défilement des onglets** – Le dialog de base retrouve sa position (guide de recherche...) quand on revient d'un onglet ouvert depuis lui, et les autres onglets réessaient de se repositionner pendant que leur contenu finit de se charger.
+- **Barre d'outils de surlignage** – Elle disparaît dès les premiers pixels de défilement : juste après l'appui long, une garde bloquait tout le traitement du scroll pendant plusieurs secondes.
+- **Dialog qui s'ouvre tout seul** – Après un surlignage, le rafraîchissement des dialogs redessinait aussi une fenêtre masquée, ce qui la rouvrait. Une fenêtre masquée reste masquée.
+- **Barre d'outils des notes** – Elle prend la couleur de la note (comme dans la page de note), reste épinglée au-dessus du clavier même quand on utilise un de ses menus (lien, icône), et un toucher sur elle ne ferme plus le clavier.
+- **Redimensionner la note en écrivant** – La feuille du bas peut maintenant être redimensionnée avec la poignée pendant la saisie (elle était remise à la hauteur maximale à chaque événement du clavier).
+- **Barre de recherche** – Hauteur fixe de 48 dp et centrée verticalement dans l'app bar, à la même hauteur que la flèche retour.
+- **Vidéo en plein écran** – Le bouton retour quitte la vidéo directement (mobile et desktop), au lieu de revenir d'abord en portrait. Seule la flèche plein écran du lecteur y revient. Échap sur desktop sort toujours seulement du plein écran.
+- **Barre du bas transparente** – Après une rotation portrait -> paysage -> portrait pendant une image ou une vidéo, la barre du bas redevient opaque quand on quitte la page (filet de sécurité).
+- **Poignées de sélection** – Ouvrir une vidéo ou une image retire le focus et la sélection de la page quittée : les poignées d'un champ de texte ne restent plus affichées par-dessus.
 
 ## v2.2.7 (15/12/2026)
 

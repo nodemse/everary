@@ -2084,6 +2084,14 @@ class DocumentPageState extends State<DocumentPage>
     );
   }
 
+  /// Retire le focus du champ de texte et la sélection de la page : sinon les poignées de sélection (dessinées par
+  /// Android au-dessus de tout) restent affichées par-dessus la page ouverte ensuite (vidéo, image...).
+  Future<void> releaseTextSelection() async {
+    try {
+      await _controller.evaluateJavascript("(function(){try{var a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur();var s=window.getSelection&&window.getSelection();if(s)s.removeAllRanges();}catch(e){}})();");
+    } catch (_) {}
+  }
+
   Future<void> toggleAudioPlayer(bool visible) async {
     await _controller.evaluateJavascript("toggleAudioPlayer($visible);");
     updateBottomBar();

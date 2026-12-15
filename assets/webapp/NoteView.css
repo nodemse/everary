@@ -104,10 +104,13 @@ body.cc-theme--dark {
 /* note intégrée (dialog / onglet) : la barre reste collée en haut de la zone qui défile, donc toujours visible même quand la note est grande */
 .note-content-wrapper.ne-edit-mode .ne-toolbar-wrap { position: sticky; top: 0; z-index: 6; background: var(--ne-bg, var(--dialog-bg, Canvas)); }
 /* Même couleurs que la barre d'outils du document (.toolbar de DocumentStyle.css) */
-body.cc-theme--light .note-content-wrapper.ne-edit-mode .ne-toolbar-wrap, body.cc-theme--light .ne-toolbar-wrap.ne-toolbar-pinned-bottom { background: #ffffff; }
-body.cc-theme--dark .note-content-wrapper.ne-edit-mode .ne-toolbar-wrap, body.cc-theme--dark .ne-toolbar-wrap.ne-toolbar-pinned-bottom { background: #424242; }
-body.cc-theme--light .note-content-wrapper.ne-edit-mode .ne-btn, body.cc-theme--light .ne-toolbar-wrap.ne-toolbar-pinned-bottom .ne-btn { color: #4f4f4f; }
-body.cc-theme--dark .note-content-wrapper.ne-edit-mode .ne-btn, body.cc-theme--dark .ne-toolbar-wrap.ne-toolbar-pinned-bottom .ne-btn { color: #ffffff; }
+/* Couleurs de la NOTE (--ne-tb-bg / --ne-tb-fg posées en JS par applyNoteToolbarColors), comme dans la page de note ;
+   repli sur les couleurs de la barre du document si elles ne sont pas encore calculées */
+body.cc-theme--light .note-content-wrapper.ne-edit-mode .ne-toolbar-wrap, body.cc-theme--light .ne-toolbar-wrap.ne-toolbar-pinned-bottom { background: var(--ne-tb-bg, #ffffff); }
+body.cc-theme--dark .note-content-wrapper.ne-edit-mode .ne-toolbar-wrap, body.cc-theme--dark .ne-toolbar-wrap.ne-toolbar-pinned-bottom { background: var(--ne-tb-bg, #424242); }
+body.cc-theme--light .note-content-wrapper.ne-edit-mode .ne-btn, body.cc-theme--light .ne-toolbar-wrap.ne-toolbar-pinned-bottom .ne-btn { color: var(--ne-tb-fg, #4f4f4f); }
+body.cc-theme--dark .note-content-wrapper.ne-edit-mode .ne-btn, body.cc-theme--dark .ne-toolbar-wrap.ne-toolbar-pinned-bottom .ne-btn { color: var(--ne-tb-fg, #ffffff); }
+.ne-toolbar-wrap.ne-toolbar-pinned-bottom { border-top: 1px solid var(--ne-border); }
 .note-content-wrapper.ne-edit-mode .ne-toolbar, .ne-toolbar-wrap.ne-toolbar-pinned-bottom .ne-toolbar { background: transparent; }
 /* Clavier ouvert : la barre est dans <body>, fixée juste au-dessus du clavier */
 .ne-toolbar-wrap.ne-toolbar-pinned-bottom { display: block; position: fixed; left: 0; right: 0; bottom: var(--tb-bottom, 0px); top: auto; margin: 0; z-index: 2147483000; box-shadow: 0 -2px 10px rgba(0,0,0,.3); }

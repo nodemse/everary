@@ -142,13 +142,13 @@ class _SearchFieldAllState extends State<SearchFieldAll> {
               dx = widget.center ? -100 : fieldWidth - _kPopupWidth;
             }
 
-            return SearchField<SuggestionItem>(
+            final Widget field = SearchField<SuggestionItem>(
               controller: _controller,
               focusNode: _focusNode,
               animationDuration: const Duration(milliseconds: 200),
               itemHeight: isDesktop() ? 44 : 50,
               autofocus: widget.autofocus ?? true,
-              offset: isDesktop() ? Offset(dx, 36) : const Offset(0, 47),
+              offset: isDesktop() ? Offset(dx, 36) : const Offset(0, kSearchFieldHeight),
               maxSuggestionsInViewPort: 10,
               suggestionState: Suggestion.expand,
               searchInputDecoration: buildSearchInputDecoration(
@@ -198,6 +198,8 @@ class _SearchFieldAllState extends State<SearchFieldAll> {
               },
               onTapOutside: (_) => widget.onClose?.call(),
             );
+            // Mobile : hauteur fixe (centrée dans l'app bar par AppSearchBar)
+            return isDesktop() ? field : SizedBox(height: kSearchFieldHeight, child: field);
           },
         ),
       ),

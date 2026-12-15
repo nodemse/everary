@@ -1262,29 +1262,46 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
 
   /// Appelée par [MainPageState.handleBack] avant de fermer réellement la
   /// page vidéo (bouton retour, swipe...).
-  /// Si on est en plein écran sur mobile, ce premier retour sert uniquement à
-  /// en sortir (et à repasser en portrait) : on retourne `false` pour dire à
-  /// l'appelant de ne PAS fermer la page. Sinon, on retourne `true` pour
-  /// laisser la fermeture normale se faire.
+  /// Le retour QUITTE toujours la vidéo, même en plein écran : seule la flèche
+  /// « plein écran » du lecteur permet de revenir en portrait en restant sur la
+  /// vidéo. Si on était en plein écran, on rétablit donc l'affichage normal
+  /// (portrait sur mobile, fenêtre normale sur desktop) et on retourne `true`
+  /// pour laisser la fermeture de la page se faire.
   Future<bool> handleBackPress({bool fromPopScope = true}) async {
     if (isMobile() && _isFullScreenNotifier.value) {
       _isFullScreenNotifier.value = false;
-      await _restorePortraitOnLeave();
-      return false;
+      // La page se ferme : pas de réaffichage forcé des barres (showPage restaure l'état d'avant la vidéo)
+      await _restorePortraitOnLeave(reshowBars: false);
+      return true;
     }
     if (!isWeb() && isDesktop() && _isFullScreenNotifier.value) {
       _isFullScreenNotifier.value = false;
       _setDesktopFullscreen(false);
-      return false;
+      return true;
     }
     return true;
+  }
+
+  /// Échap (desktop) : sort UNIQUEMENT du plein écran, sans fermer la page.
+  /// Retourne true si on en est sorti.
+  Future<bool> exitFullscreenOnly() async {
+    if (isMobile() && _isFullScreenNotifier.value) {
+      await toggleFullscreen();
+      return true;
+    }
+    if (!isWeb() && isDesktop() && _isFullScreenNotifier.value) {
+      _isFullScreenNotifier.value = false;
+      _setDesktopFullscreen(false);
+      return true;
+    }
+    return false;
   }
 
   /// Appelé quand on quitte complètement la page vidéo (retour, swipe...)
   /// alors qu'on était en plein écran : contrairement à un simple
   /// `toggleFullscreen`, on reverrouille explicitement le portrait, car
   /// c'est l'orientation par défaut du reste de l'application.
-  Future<void> _restorePortraitOnLeave({bool restoreSystemUi = true}) async {
+  Future<void> _restorePortraitOnLeave({bool restoreSystemUi = true, bool reshowBars = true}) async {
     await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
     if (restoreSystemUi) {
       await SystemChrome.setEnabledSystemUIMode(
@@ -1303,7 +1320,7 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
             overlays: [SystemUiOverlay.top, SystemUiOverlay.bottom],
           );
         }
-        GlobalKeyService.mainPageKey.currentState?.toggleNavBarVisibility(true);
+        if (reshowBars) GlobalKeyService.mainPageKey.currentState?.toggleNavBarVisibility(true);
       } catch (_) {}
     });
   }
