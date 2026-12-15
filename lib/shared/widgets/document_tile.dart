@@ -19,6 +19,7 @@ import 'package:everary/features/document/models/video_marker.dart';
 import 'package:everary/features/document/widgets/document_dialogs.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/audio_actions.dart';
+import 'package:everary/shared/actions/favorite_document_actions.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/actions/playlist_actions.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
@@ -423,6 +424,9 @@ class _DocumentTileState extends State<DocumentTile> {
             onTap: () => downloadedVideo.remove(this.context),
           ));
         }
+
+        // Favori du document (même libellé que pour une publication)
+        items.add(getDocumentFavoriteItem(publication, id, widget.title));
 
         items.add(AppPopupMenuItem(
           child: Row(children: [const Icon(JwIcons.bookmark), const SizedBox(width: AppSpacing.s8), Text(i18n().action_bookmarks)]),

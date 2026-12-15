@@ -129,6 +129,10 @@ func main() {
 	}
 	cmd := exec.Command(exe, os.Args[1:]...)
 	cmd.Dir = appDir
+	// L'app sait ainsi qu'elle tourne en mode portable et où se trouve ce .exe (mise à jour automatique)
+	if self, err := os.Executable(); err == nil {
+		cmd.Env = append(os.Environ(), "EVERARY_PORTABLE_EXE="+self)
+	}
 	if err := cmd.Start(); err != nil {
 		fail("Impossible de lancer Everary.", err)
 	}

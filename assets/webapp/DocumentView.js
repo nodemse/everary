@@ -1028,7 +1028,7 @@ function updateNoteToolbarPins() {
             if (wrap._kbPinned) {
                 wrap._kbPinned = false;
                 wrap.classList.remove('ne-toolbar-pinned-bottom');
-                wrap.style.removeProperty('--tb-left'); wrap.style.removeProperty('--tb-width'); wrap.style.removeProperty('--tb-bottom');
+                wrap.style.removeProperty('--tb-left'); wrap.style.removeProperty('--tb-width'); wrap.style.removeProperty('--tb-top');
                 if (wrap._kbSpacer) { wrap._kbSpacer.remove(); wrap._kbSpacer = null; }
             }
             return;
@@ -1043,9 +1043,15 @@ function updateNoteToolbarPins() {
             wrap._kbPinned = true;
             wrap.classList.add('ne-toolbar-pinned-bottom');
         }
-        wrap.style.setProperty('--tb-left', Math.round(r.left) + 'px');
+        // position: fixed est relative à la fenêtre SAUF si un ancêtre est transformé / translaté (ce qui est le cas de la fenêtre
+        // remontée au-dessus du clavier) : on mesure donc l'origine réelle du bloc conteneur, puis on place la barre en conséquence.
+        wrap.style.setProperty('--tb-left', '0px');
+        wrap.style.setProperty('--tb-top', '0px');
         wrap.style.setProperty('--tb-width', Math.round(r.width) + 'px');
-        wrap.style.setProperty('--tb-bottom', Math.max(0, Math.round(window.innerHeight - r.bottom)) + 'px');
+        const o0 = wrap.getBoundingClientRect();
+        const h = wrap.offsetHeight;
+        wrap.style.setProperty('--tb-left', Math.round(r.left - o0.left) + 'px');
+        wrap.style.setProperty('--tb-top', Math.round((r.bottom - h) - o0.top) + 'px');
     });
 }
 
@@ -5631,7 +5637,9 @@ class DialogWindows {
         if (!reuseBase) {
             zones.contentContainer.innerHTML = '';
             // Nouvel onglet (jamais affiché) : on part toujours tout en haut, sans hériter du défilement de l'onglet précédent
-            zones.contentContainer.scrollTop = 0;
+            // (pas pour le dialog de base : son défilement par page est géré par baseDialogViewState, et un scroll
+            // forcé à 0 ici écraserait la position mémorisée de l'onglet)
+            if (!isBaseTab) zones.contentContainer.scrollTop = 0;
         }
         if (!reuseBase && typeof tab.options?.contentRenderer === 'function') {            
             if (tab.options.type === 'note') {                

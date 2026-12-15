@@ -103,7 +103,12 @@ body.cc-theme--dark {
 /* page de note : la barre est HORS de .ne-scroll (voir buildToolbar), donc toujours visible */
 /* note intégrée (dialog / onglet) : la barre reste collée en haut de la zone qui défile, donc toujours visible même quand la note est grande */
 .note-content-wrapper.ne-edit-mode .ne-toolbar-wrap { position: sticky; top: 0; z-index: 6; background: var(--ne-bg, var(--dialog-bg, Canvas)); }
-.note-content-wrapper.ne-edit-mode .ne-toolbar-wrap.ne-toolbar-pinned-bottom { position: fixed; left: var(--tb-left); width: var(--tb-width); bottom: var(--tb-bottom); top: auto; margin: 0; box-sizing: border-box; z-index: 30; border-top: 1px solid rgba(128,128,128,.35); }
+.note-content-wrapper.ne-edit-mode .ne-toolbar-wrap.ne-toolbar-pinned-bottom { position: fixed; left: var(--tb-left); top: var(--tb-top); width: var(--tb-width); bottom: auto; margin: 0; box-sizing: border-box; z-index: 30; border-top: 1px solid rgba(128,128,128,.35); }
+/* au-dessus du clavier : fond noir (thème sombre) ou blanc (thème clair), comme le clavier ; la barre normale garde ses couleurs */
+body.cc-theme--dark .note-content-wrapper.ne-edit-mode .ne-toolbar-wrap.ne-toolbar-pinned-bottom { background: #000; color: #fff; }
+body.cc-theme--light .note-content-wrapper.ne-edit-mode .ne-toolbar-wrap.ne-toolbar-pinned-bottom { background: #fff; color: #000; }
+.note-content-wrapper.ne-edit-mode .ne-toolbar-wrap.ne-toolbar-pinned-bottom .ne-toolbar { background: transparent; color: inherit; }
+.note-content-wrapper.ne-edit-mode .ne-toolbar-wrap.ne-toolbar-pinned-bottom .ne-btn { color: inherit; }
 body.ne-standalone .ne-toolbar-wrap { display: block; flex: 0 0 auto; position: relative; z-index: 5; margin: 0; background: var(--ne-bg, transparent); border-bottom: 1px solid var(--ne-border); }
 .note-content-wrapper.ne-readonly .ne-toolbar-wrap { display: none !important; }
 

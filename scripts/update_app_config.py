@@ -19,8 +19,13 @@ dl = app["downloads"]
 for abi in ("arm64-v8a", "armeabi-v7a", "x86_64"):
     n = "everary-%s-%s.apk" % (dash, abi)
     dl["android"][abi] = {"name": n, "url": base + n}
-for osn, ext in (("windows", "msix"), ("linux", "AppImage"), ("macos", "dmg")):
+for osn, ext in (("linux", "AppImage"), ("macos", "dmg")):
     n = "everary-%s.%s" % (dash, ext)
     dl[osn] = {"name": n, "url": base + n}
+# Windows : 3 variantes (installeur .exe, .exe portable, .msix). name/url (msix) restent le repli des anciennes versions de l'app.
+win = {}
+for key, fname in (("setup", "everary-%s-windows-setup.exe" % dash), ("portable", "everary-%s-windows-portable.exe" % dash), ("msix", "everary-%s.msix" % dash)):
+    win[key] = {"name": fname, "url": base + fname}
+dl["windows"] = {"name": win["msix"]["name"], "url": win["msix"]["url"], **win}
 json.dump(cfg, open(path, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=2)
 open(path, "a", encoding="utf-8").write("\n")

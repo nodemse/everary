@@ -1777,3 +1777,56 @@ Future<T?> showPage<T>(Widget page) async {
   // On retourne le résultat récupéré
   return result;
 }
+
+/// Ouvre DANS L'APP (lecteur en ligne, pas le navigateur) un document connu par sa clé :
+/// utilisé par les favoris dont la publication n'est pas téléchargée.
+Future<void> showOnlineDocumentByKey({
+  required String keySymbol,
+  required int issueTagNumber,
+  required String languageSymbol,
+  required int mepsDocumentId,
+  required String title,
+  Publication? publication,
+}) async {
+  final language =
+      MepsLanguages.fromSymbol(languageSymbol) ??
+      EverarySettings().latestLanguage.value;
+
+  Publication onlinePublication;
+  if (publication != null) {
+    onlinePublication = publication;
+  } else {
+    PublicationCategory.initialize();
+    PublicationAttribute.initialize();
+    onlinePublication = Publication(
+      id: -1,
+      mepsLanguage: language,
+      category: PublicationCategory.all.firstWhere(
+        (category) => category.type == 'Web',
+      ),
+      attributes: const [],
+      title: keySymbol,
+      issueTagNumber: issueTagNumber,
+      symbol: keySymbol,
+      keySymbol: keySymbol,
+      isSingleDocument: true,
+    );
+  }
+
+  if (onlinePublication.documentsManager?.online != true) {
+    onlinePublication.documentsManager = DocumentsManager(
+      publication: onlinePublication,
+      online: true,
+    );
+  }
+  final documentsManager = onlinePublication.documentsManager!;
+  if (!documentsManager.initialized) {
+    await documentsManager.initializeOnline(const [], const {});
+  }
+  await showPageOnlineDocument(
+    onlinePublication,
+    mepsDocumentId,
+    title: title,
+    subtitle: onlinePublication.getTitle(),
+  );
+}

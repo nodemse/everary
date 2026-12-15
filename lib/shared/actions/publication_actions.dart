@@ -63,7 +63,7 @@ AppPopupMenuItem getPubLanguagesItem(BuildContext context, String title, Publica
   );
 }
 
-AppPopupMenuItem getPubFavoriteItem(Publication pub, {bool explicitPublication = false}) {
+AppPopupMenuItem getPubFavoriteItem(Publication pub) {
   return AppPopupMenuItem(
     child: ValueListenableBuilder(
       valueListenable: pub.isFavoriteNotifier,
@@ -72,9 +72,7 @@ AppPopupMenuItem getPubFavoriteItem(Publication pub, {bool explicitPublication =
           children: [
             Icon(isFavorite ? JwIcons.star_crossed : JwIcons.star),
             const SizedBox(width: AppSpacing.s8),
-            Text(explicitPublication
-                ? (isFavorite ? i18n().action_favorite_publication_remove : i18n().action_favorite_publication_add)
-                : (isFavorite ? i18n().action_favorites_remove : i18n().action_favorites_add))
+            Text(isFavorite ? i18n().action_favorites_remove : i18n().action_favorites_add)
           ],
         );
       }

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/core/ui/app_colors.dart';
@@ -6,8 +8,10 @@ import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/data/repositories/publication_repository.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
 
-/// Vignette d'un document favori : la couverture de sa publication si elle existe (téléchargée ou
-/// du catalogue), sinon la même icône de catégorie que sur la page d'une publication sans image.
+/// Vignette d'un document favori :
+///  - publication téléchargée : l'image du DOCUMENT (si elle existe), sinon la couverture de la publication ;
+///  - publication non téléchargée : la couverture de la publication (catalogue) ;
+///  - publication inconnue : la même icône que sur la page d'une publication sans image.
 class FavoriteDocumentCover extends StatelessWidget {
   final Map item;
   final double width;
@@ -33,6 +37,25 @@ class FavoriteDocumentCover extends StatelessWidget {
       );
     }
 
+    // Publication téléchargée : l'image du document lui-même
+    if (pub.isDownloadedNotifier.value) {
+      try {
+        final int? docId = item['DocumentId'] as int?;
+        final String? path = docId == null ? null : pub.documentsManager?.getDocumentFromMepsDocumentId(docId).getImagePath();
+        if (path != null && File(path).existsSync()) {
+          return SizedBox(
+            width: width,
+            height: height,
+            child: Image.file(File(path), fit: BoxFit.cover, errorBuilder: (_, _, _) => _publicationCover(pub)),
+          );
+        }
+      } catch (_) {/* pas d'image de document : couverture de la publication */}
+    }
+
+    return _publicationCover(pub);
+  }
+
+  Widget _publicationCover(Publication pub) {
     return ImageCachedWidget(
       imageUrl: pub.imageSqr ?? pub.networkImageSqr,
       icon: pub.category.icon,

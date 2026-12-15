@@ -748,7 +748,7 @@ function buildToolbar(card) {
         const host = document.getElementById('ne-standalone');
         host.querySelectorAll(':scope > .ne-toolbar-wrap').forEach(w => w.remove());
         host.insertBefore(wrap, document.getElementById('ne-scroll'));
-    } else card.el.appendChild(wrap);
+    } else card.el.insertBefore(wrap, card.el.firstChild);   // en haut de la note : collée en haut (sticky) quand la note défile
     card.toolbar = bar; card.popover = pop; card.toolbarWrap = wrap;
     // Souris (Windows) : la molette fait défiler la barre horizontalement, et on peut aussi la glisser ; scrollbar masquée (CSS)
     bar.addEventListener('wheel', e => {

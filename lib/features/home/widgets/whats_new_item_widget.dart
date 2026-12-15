@@ -9,8 +9,6 @@ import 'package:everary/core/uri/jworg_uri.dart';
 import 'package:everary/core/utils/format_utils.dart';
 import 'package:everary/core/utils/network_utils.dart';
 import 'package:everary/data/databases/catalog_database.dart';
-import 'package:everary/data/databases/userdata_database.dart';
-import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/data/meps/meps_languages.dart';
 import 'package:everary/data/models/media/audio.dart';
 import 'package:everary/data/models/media/media.dart';
@@ -20,6 +18,7 @@ import 'package:everary/features/document/widgets/document_dialogs.dart';
 import 'package:everary/features/library/widgets/rectangle_media_item_item.dart';
 import 'package:everary/features/library/widgets/rectangle_publication_item.dart';
 import 'package:everary/i18n/i18n.dart';
+import 'package:everary/shared/actions/favorite_document_actions.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/actions/publication_actions.dart';
 import 'package:everary/shared/dialogs/share_dialog.dart';
@@ -343,7 +342,6 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
 
       if (publication != null) {
         menuItems.addAll([
-          getPubFavoriteItem(publication, explicitPublication: true),
           getPubDownloadItem(context, publication),
           getPubLanguagesItem(
             context,
@@ -353,43 +351,16 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
         ]);
       }
 
-      // Favori du DOCUMENT (distinct du favori de la publication) : sans publication locale, il s'ouvrira en ligne
+      // Favori du DOCUMENT : un seul libellé « Ajouter aux favoris » (un document est ajouté comme document)
       if (docId != null && _item.keySymbol.isNotEmpty) {
-        final Map<String, dynamic> favRow = {
-          'BookNumber': null,
-          'ChapterNumber': null,
-          'DocumentId': docId,
-          'Track': null,
-          'IssueTagNumber': _item.issueTagNumber,
-          'KeySymbol': _item.keySymbol,
-          'MepsLanguage': _languageId,
-          'Type': 0,
-          'Title': _item.title,
-          'LanguageSymbol': _item.languageSymbol,
-        };
-        final bool isDocFavorite = UserdataDatabase().isDocumentRowFavorite(favRow);
-        menuItems.add(
-          AppPopupMenuItem(
-            child: Row(
-              children: [
-                Icon(isDocFavorite ? JwIcons.star_crossed : JwIcons.star),
-                const SizedBox(width: AppSpacing.s8),
-                Text(isDocFavorite ? i18n().action_favorite_document_remove : i18n().action_favorite_document_add),
-              ],
-            ),
-            onTap: () async {
-              try {
-                if (isDocFavorite) {
-                  await UserdataDatabase().removeAFavorite(favRow);
-                } else {
-                  await UserdataDatabase().addInFavorite(favRow);
-                }
-              } catch (e) {
-                AppLogger.logger.e('Favori document (nouveautés)', error: e);
-              }
-            },
-          ),
-        );
+        menuItems.add(documentFavoriteMenuItem(favoriteRowForDocument(
+          keySymbol: _item.keySymbol,
+          issueTagNumber: _item.issueTagNumber,
+          mepsLanguageId: _languageId,
+          languageSymbol: _item.languageSymbol,
+          mepsDocumentId: docId,
+          title: _item.title,
+        )));
       }
 
       // Marque-page : il suffit d'un id de document, d'une clé de publication et d'une langue.

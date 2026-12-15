@@ -123,10 +123,26 @@ class EveraryAutoUpdater {
     final platform = app.currentPlatformDownloads;
     if (platform == null) return null;
 
-    final abis = Platform.isAndroid ? await _androidAbis() : const <String>[];
+    final abis = Platform.isAndroid
+        ? await _androidAbis()
+        : Platform.isWindows
+            ? <String>[_windowsInstallKind()] // setup / portable / msix : on met à jour avec le même type de fichier
+            : const <String>[];
     final download = platform.resolve(abis);
     AppLogger.logger.i('Mise à jour : ABI=$abis -> ${download?.name}');
     return download;
+  }
+
+  /// Windows : comment l'app a été installée ? `msix` (Microsoft Store / .msix), `setup` (installeur .exe,
+  /// présence de unins000.exe à côté de l'exécutable) ou `portable` (.exe unique : le lanceur pose EVERARY_PORTABLE_EXE).
+  static String _windowsInstallKind() {
+    try {
+      final String exe = Platform.resolvedExecutable;
+      if (exe.toLowerCase().contains(r'\windowsapps\')) return 'msix';
+      if (Platform.environment['EVERARY_PORTABLE_EXE']?.isNotEmpty ?? false) return 'portable';
+      if (File(p.join(p.dirname(exe), 'unins000.exe')).existsSync()) return 'setup';
+    } catch (_) {}
+    return 'portable';
   }
 
   static Future<List<String>> _androidAbis() async {
@@ -342,7 +358,21 @@ class EveraryAutoUpdater {
     final String? linuxStaged = Platform.isLinux ? await _linuxStagedPath() : null;
     // Windows : dossier temporaire (hors AppData virtualisé par MSIX, visible par le script externe).
     final baseDir = Platform.isWindows ? Directory.systemTemp.path : dir.path;
-    final filePath = linuxStaged ?? p.join(baseDir, 'update-$version$ext');
+    String filePath = linuxStaged ?? p.join(baseDir, 'update-$version$ext');
+    // Windows portable : le nouveau .exe est téléchargé à côté de l'ancien (même dossier) quand il est modifiable
+    if (Platform.isWindows && ext.toLowerCase() == '.exe' && _windowsInstallKind() == 'portable') {
+      final String? oldExe = Platform.environment['EVERARY_PORTABLE_EXE'];
+      if (oldExe != null && oldExe.isNotEmpty) {
+        final String candidate = p.join(p.dirname(oldExe), download.name);
+        try {
+          await File(candidate).parent.create(recursive: true);
+          final probe = File('$candidate.part');
+          await probe.writeAsBytes(const [0]);
+          await probe.delete();
+          filePath = candidate;
+        } catch (_) {/* dossier protégé : on reste dans le dossier temporaire */}
+      }
+    }
     AppProgressDialog? progressDialog;
 
     try {
@@ -379,7 +409,11 @@ class EveraryAutoUpdater {
 
   static Future<void> _install(String filePath, {required bool replaceRunningAppImage, String? newVersion}) async {
     if (Platform.isWindows) {
-      await _installWindows(filePath); // ne retourne pas si le script est lancé
+      if (p.extension(filePath).toLowerCase() == '.exe') {
+        await _installWindowsExe(filePath); // ne retourne pas si le script est lancé
+      } else {
+        await _installWindows(filePath); // ne retourne pas si le script est lancé
+      }
       return;
     }
 
@@ -432,6 +466,50 @@ $pkg = Get-AppxPackage -Name $name | Select-Object -First 1
 Start-Process explorer.exe "shell:AppsFolder\$($pkg.PackageFamilyName)!$appId"
 Remove-Item $Msix -Force -ErrorAction SilentlyContinue
 ''';
+
+  // ── Windows : mise à jour automatique par .exe (installeur ou portable) ──
+  //
+  // Installeur : le setup est lancé en silencieux (même dossier, mêmes raccourcis qu'avant) puis l'app est relancée.
+  // Portable : le nouveau .exe est lancé (il s'extrait et démarre), l'ancien fichier est supprimé s'il est dans un autre emplacement.
+  static const String _windowsExeUpdateScript = r'''
+param([string]$Exe, [string]$Kind, [string]$Old, [string]$AppExe)
+Start-Sleep -Seconds 2
+if ($Kind -eq 'setup') {
+  try {
+    $p = Start-Process -FilePath $Exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/CLOSEAPPLICATIONS' -Wait -PassThru
+  } catch { Start-Process -FilePath $Exe; exit 1 }
+  Remove-Item $Exe -Force -ErrorAction SilentlyContinue
+  if (Test-Path $AppExe) { Start-Process -FilePath $AppExe }
+} else {
+  if ($Old -and (Test-Path $Old) -and ($Old -ne $Exe)) {
+    for ($i = 0; $i -lt 10; $i++) {
+      try { Remove-Item $Old -Force -ErrorAction Stop; break } catch { Start-Sleep -Milliseconds 500 }
+    }
+  }
+  Start-Process -FilePath $Exe
+}
+''';
+
+  static Future<void> _installWindowsExe(String exePath) async {
+    final String kind = _windowsInstallKind();
+    final String scriptPath = p.join(Directory.systemTemp.path, 'everary-update-exe.ps1');
+    await File(scriptPath).writeAsString('\uFEFF$_windowsExeUpdateScript');
+
+    final String old = Platform.environment['EVERARY_PORTABLE_EXE'] ?? '';
+    final String cmdLine = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden '
+        '-File "$scriptPath" -Exe "$exePath" -Kind "$kind" -Old "$old" -AppExe "${Platform.resolvedExecutable}"';
+    final launcher = "Invoke-CimMethod -ClassName Win32_Process -MethodName Create "
+        "-Arguments @{CommandLine='${cmdLine.replaceAll("'", "''")}'} | Out-Null";
+    final units = <int>[];
+    for (final c in launcher.codeUnits) {
+      units..add(c & 0xFF)..add(c >> 8);
+    }
+    final result = await Process.run('powershell.exe', ['-NoProfile', '-EncodedCommand', base64.encode(units)]);
+    if (result.exitCode != 0) {
+      throw Exception('Lancement du script de mise à jour impossible : ${result.stderr}');
+    }
+    exit(0);
+  }
 
   static Future<void> _installWindows(String msixPath) async {
     final scriptPath = p.join(Directory.systemTemp.path, 'everary-update.ps1');
