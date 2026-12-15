@@ -648,6 +648,19 @@ class UserdataDatabase {
             : f['DocumentId'] == d.mepsDocumentId));
   }
 
+  /// Vrai si une ligne de favori document (même forme que celles de [fetchFavorites]) est déjà dans les favoris.
+  bool isDocumentRowFavorite(Map row) {
+    return AppDataService().favorites.value.any((f) =>
+        f is Map &&
+        f['Type'] == 0 &&
+        f['KeySymbol'] == row['KeySymbol'] &&
+        (f['IssueTagNumber'] ?? 0) == (row['IssueTagNumber'] ?? 0) &&
+        f['MepsLanguage'] == row['MepsLanguage'] &&
+        f['BookNumber'] == row['BookNumber'] &&
+        f['ChapterNumber'] == row['ChapterNumber'] &&
+        f['DocumentId'] == row['DocumentId']);
+  }
+
   Future<void> addInFavorite(dynamic object) async {
     try {
       int? locationId;
@@ -657,6 +670,10 @@ class UserdataDatabase {
       else if (object is Document) {
         bool isBibleChapter = object.isBibleChapter();
         locationId = await insertLocation(object.bookNumber, object.chapterNumberBible, isBibleChapter ? null : object.mepsDocumentId, null, object.publication.issueTagNumber, object.publication.keySymbol, object.publication.mepsLanguage.languageId, type: 0, title: object.getDisplayTitle());
+      }
+      else if (object is Map && object['Type'] == 0) {
+        // Document connu seulement par sa clé (ex. article en ligne de « Nouveautés ») : pas besoin de publication locale
+        locationId = await insertLocation(object['BookNumber'] as int?, object['ChapterNumber'] as int?, object['DocumentId'] as int?, null, object['IssueTagNumber'] as int?, object['KeySymbol'] as String?, object['MepsLanguage'] as int?, type: 0, title: object['Title'] as String?);
       }
       else if (object is Audio) {
         final mepsLanguageId = object.mepsLanguage.languageId;

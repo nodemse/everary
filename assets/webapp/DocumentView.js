@@ -1012,6 +1012,41 @@ function updateDialogsForKeyboard() {
     } catch (e) { /* dialogWindowsHistory pas encore initialisé */ }
     // La liste des catégories d'une note est positionnée à partir du champ : elle doit suivre la fenêtre qui a bougé
     try { NoteUI.repositionTagSuggestions(); } catch (e) { /* NoteUI absent */ }
+    try { updateNoteToolbarPins(); } catch (e) { /* barre d'outils absente */ }
+}
+
+// Barre d'outils d'une note (dialog) : clavier ouvert => collée juste au-dessus du clavier (bas de la fenêtre,
+// qui est elle-même remontée au-dessus du clavier) ; sinon elle reste collée en haut de la zone qui défile (CSS sticky).
+function updateNoteToolbarPins() {
+    const keyboardOpen = keyboardInset() > 0;
+    const wraps = document.querySelectorAll('.note-content-wrapper.ne-edit-mode .ne-toolbar-wrap');
+    wraps.forEach(wrap => {
+        const holder = wrap.closest('.dialog-dynamic-content-container');
+        const active = document.activeElement;
+        const editing = !!active && wrap.parentElement && wrap.parentElement.contains(active);
+        if (!holder || !(keyboardOpen && editing)) {
+            if (wrap._kbPinned) {
+                wrap._kbPinned = false;
+                wrap.classList.remove('ne-toolbar-pinned-bottom');
+                wrap.style.removeProperty('--tb-left'); wrap.style.removeProperty('--tb-width'); wrap.style.removeProperty('--tb-bottom');
+                if (wrap._kbSpacer) { wrap._kbSpacer.remove(); wrap._kbSpacer = null; }
+            }
+            return;
+        }
+        const r = holder.getBoundingClientRect();
+        if (!wrap._kbPinned) {
+            // Espace réservé : le contenu ne saute pas quand la barre sort du flux
+            const sp = document.createElement('div');
+            sp.style.height = wrap.offsetHeight + 'px';
+            wrap.parentNode.insertBefore(sp, wrap);
+            wrap._kbSpacer = sp;
+            wrap._kbPinned = true;
+            wrap.classList.add('ne-toolbar-pinned-bottom');
+        }
+        wrap.style.setProperty('--tb-left', Math.round(r.left) + 'px');
+        wrap.style.setProperty('--tb-width', Math.round(r.width) + 'px');
+        wrap.style.setProperty('--tb-bottom', Math.max(0, Math.round(window.innerHeight - r.bottom)) + 'px');
+    });
 }
 
 // Le clavier s'ouvre avec une animation (et le viewport bouge en plusieurs étapes) : on suit pendant ~1,2 s
@@ -5593,7 +5628,11 @@ class DialogWindows {
             && bs.renderedIndex === currentIndex && zones.contentContainer.childElementCount > 0;
 
         // 1. Vider et injecter le nouveau contenu (en attendant la fin si c'est asynchrone)
-        if (!reuseBase) zones.contentContainer.innerHTML = '';
+        if (!reuseBase) {
+            zones.contentContainer.innerHTML = '';
+            // Nouvel onglet (jamais affiché) : on part toujours tout en haut, sans hériter du défilement de l'onglet précédent
+            zones.contentContainer.scrollTop = 0;
+        }
         if (!reuseBase && typeof tab.options?.contentRenderer === 'function') {            
             if (tab.options.type === 'note') {                
                 await tab.options.contentRenderer(zones.contentContainer, tab.options);            
@@ -5619,6 +5658,13 @@ class DialogWindows {
 
         // 3. Position de défilement : restaurée APRÈS le rendu (avant, elle était appliquée sur un conteneur encore
         // vide donc ramenée à 0 : c'est ce qui faisait perdre la position au retour d'un lien / d'un onglet).
+        if (!isBaseTab && keepScroll <= 0 && !reuseBase) {
+            // Onglet sans position enregistrée : tout en haut (le contenu injecté peut avoir gardé l'ancien défilement)
+            zones.contentContainer.scrollTop = 0;
+            requestAnimationFrame(() => {
+                if (renderId === this._renderSeq && !tab.savedScrollTop && zones.contentContainer.scrollTop !== 0) zones.contentContainer.scrollTop = 0;
+            });
+        }
         if (!isBaseTab && keepScroll > 0) {
             zones.contentContainer.scrollTop = keepScroll;
             requestAnimationFrame(() => {

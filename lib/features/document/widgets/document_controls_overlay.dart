@@ -748,8 +748,8 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                     if (_currentDocument != null)
                       IconTextButton(
                         text: UserdataDatabase().isDocumentFavorite(_currentDocument!)
-                            ? i18n().action_favorites_remove
-                            : i18n().action_favorites_add,
+                            ? i18n().action_favorite_document_remove
+                            : i18n().action_favorite_document_add,
                         icon: Icon(UserdataDatabase().isDocumentFavorite(_currentDocument!) ? JwIcons.star_crossed : JwIcons.star),
                         onPressed: (anchorContext) async {
                           final doc = _currentDocument!;

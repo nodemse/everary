@@ -1,3 +1,5 @@
+import 'package:everary/app/services/system/deeplink_service.dart';
+import 'package:everary/core/uri/jworg_uri.dart';
 import 'package:everary/data/repositories/publication_repository.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 
@@ -18,11 +20,23 @@ Future<void> openFavoriteDocument(Map item) async {
     item['IssueTagNumber'] ?? 0,
     item['MepsLanguage'] ?? 0,
   );
-  if (pub == null) return;
-
   final int? book = item['BookNumber'] as int?;
   final int? chapter = item['ChapterNumber'] as int?;
   final int? docId = item['DocumentId'] as int?;
+
+  // Publication absente ou non téléchargée : le document s'ouvre en ligne (jw.org / wol), comme dans « Nouveautés »
+  if ((pub == null || !pub.isDownloadedNotifier.value) && docId != null) {
+    final String? symbol = item['LanguagePrimaryIetfCode'] as String? ?? item['LanguageSymbol'] as String?;
+    final String? wtlocale = (item['LanguageSymbol'] as String?) ?? symbol;
+    if (wtlocale != null && wtlocale.isNotEmpty) {
+      await DeeplinkService().processJwOrgUrl(
+        JwOrgUri.document(wtlocale: wtlocale, docid: docId, par: null).toString(),
+        openInCurrentContext: true,
+      );
+      return;
+    }
+  }
+  if (pub == null) return;
 
   if (book != null && chapter != null) {
     await showPageBibleChapter(pub, book, chapter);

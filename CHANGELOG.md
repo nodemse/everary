@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.2.2 (15/12/2026)](#v222-15122026)
 - [v2.2.1 (15/12/2026)](#v221-15122026)
 - [v2.2.0 (15/12/2026)](#v220-15122026)
 - [v2.1.11 (15/12/2026)](#v2111-15122026)
@@ -68,6 +69,12 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.2.2 (15/12/2026)
+
+- **Nouvel onglet** – Un onglet jamais affiché s'ouvre toujours tout en haut, sans hériter du défilement de l'onglet précédent. La position n'est mémorisée qu'ensuite.
+- **Barre d'outils des notes** – Clavier ouvert : elle se place juste au-dessus du clavier. Sinon elle reste collée en haut de la zone qui défile.
+- **Favoris** – Dans « Nouveautés », un document (article en ligne de jw.org ou wol) s'ajoute aux favoris séparément de sa publication. Les entrées du menu sont distinctes : « Ajouter le document… » et « Ajouter la publication… ». Un favori dont la publication n'est pas téléchargée s'ouvre en ligne.
 
 ## v2.2.1 (15/12/2026)
 
