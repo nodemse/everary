@@ -586,6 +586,17 @@ class AppSharedPreferences {
     await sharedPreferences.setBool(SharedPreferencesKeys.keepSystemBars.key, value);
   }
 
+  // --- MASQUER LES SURLIGNAGES ---
+
+  bool getHideHighlights() {
+    return sharedPreferences.getBool(SharedPreferencesKeys.hideHighlights.key) ??
+        SharedPreferencesKeys.hideHighlights.defaultValue;
+  }
+
+  Future<void> setHideHighlights(bool value) async {
+    await sharedPreferences.setBool(SharedPreferencesKeys.hideHighlights.key, value);
+  }
+
   // --- READING MODE PUBLICATION ---
 
   bool getReadingMode() {

@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.2.0 (15/12/2026)](#v220-15122026)
 - [v2.1.11 (15/12/2026)](#v2111-15122026)
 - [v2.1.10 (14/12/2026)](#v2110-14122026)
 - [v2.1.9 (14/12/2026)](#v219-14122026)
@@ -64,6 +65,22 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.2.0 (15/12/2026)
+
+### ✨ Nouveautés
+
+- **Documents en favoris** – Le menu d’un document (et d’un chapitre de la Bible) propose « Ajouter aux favoris » / « Supprimer des favoris ». Le favori est rangé dans la base de données de l’utilisateur comme les autres : une ligne `Location` (type 0, titre dans `Location.Title`) reliée au tag Favoris par `TagMap`, avec sa position. Il apparaît dans les favoris de l’accueil et dans la page Favoris, et s’ouvre directement à la bonne page.
+- **Mode « Masquer les surlignages »** – Nouveau réglage dans le menu du document et du texte du jour : les surlignages et soulignements ne s’affichent plus et il n’est plus possible d’en créer (lecture sans gêne). Les surlignages existants ne sont pas supprimés.
+- **Mise à jour toujours possible** – Si le démarrage reste bloqué (splash ou accueil qui n’apparaît pas, file de dialogs coincée), le dialog de mise à jour s’ouvre quand même au bout de 12 s, sans attendre la page principale.
+- **« Conserver les barres système » activé par défaut** pour les nouvelles installations.
+
+### 🐞 Corrections & Stabilité
+
+- **Notes d’un verset en fin de chapitre** – Le dialog de base remonte maintenant le bloc du verset tout en haut, même pour les derniers versets (le vide nécessaire est ajouté en bas) au lieu de l’afficher au milieu.
+- **Widgets Android** – La publication s’ouvre maintenant aussi quand l’app était fermée (attente du catalogue au démarrage à froid), et les pages ouvertes depuis un widget ou un lien n’ont plus d’animation de page (démarrage plus fluide).
 
 ---
 

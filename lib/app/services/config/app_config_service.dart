@@ -122,6 +122,13 @@ class AppConfigService {
     if (fonts != null) unawaited(AssetsDownload.ensure(fonts));
     unawaited(EveraryAutoUpdater.promptIfNewer(fresh.app));
     unawaited(_showMessageDialog(fresh.dialog));
+
+    // Filet de sécurité : si l'app reste bloquée au démarrage (splash / Home qui n'apparaît pas, file de
+    // dialogs coincée par un bug), la mise à jour doit quand même pouvoir se faire. Au bout de 12 s sans
+    // dialog de mise à jour affiché, on l'ouvre directement, sans attendre la file ni la page principale.
+    Timer(const Duration(seconds: 12), () {
+      unawaited(EveraryAutoUpdater.promptIfNewer(fresh.app, urgent: true));
+    });
   }
 
   void _publish(AppConfig c) {
@@ -165,6 +172,15 @@ class AppConfigService {
     if (!_uiReady.isCompleted) _uiReady.complete();
   }
 
+  /// Contexte utilisable pour ouvrir un dialog MÊME si la page principale n'est jamais apparue
+  /// (démarrage bloqué sur le splash / la Home) : celui de l'overlay du navigateur racine.
+  BuildContext? urgentContext() {
+    final main = GlobalKeyService.mainPageKey.currentContext;
+    if (main != null && main.mounted) return main;
+    final overlay = GlobalKeyService.rootNavigatorKey.currentState?.overlay?.context;
+    return (overlay != null && overlay.mounted) ? overlay : null;
+  }
+
   Future<BuildContext?> waitForContext() async {
     await _uiReady.future;
     for (int i = 0; i < 30; i++) {
@@ -180,6 +196,23 @@ class AppConfigService {
 /// après l'autre, jamais empilés.
 class AppDialogQueue {
   static Future<void> _tail = Future.value();
+
+  /// Comme [run] mais sans attendre la file ni que la page principale soit prête.
+  static Future<void> runUrgent(Future<void> Function(BuildContext context) job) async {
+    for (int i = 0; i < 50; i++) {
+      final context = AppConfigService().urgentContext();
+      if (context != null) {
+        try {
+          await job(context);
+        }
+        catch (e, stackTrace) {
+          AppLogger.logger.e('Erreur dans le dialog urgent', error: e, stackTrace: stackTrace);
+        }
+        return;
+      }
+      await Future.delayed(const Duration(milliseconds: 200));
+    }
+  }
 
   static Future<void> run(Future<void> Function(BuildContext context) job) {
     final completer = Completer<void>();

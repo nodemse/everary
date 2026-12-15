@@ -2309,3 +2309,7 @@ body.jw-new-design .article-header-bar > div:has(> .article-header-bar-arrow[dat
 body.jw-new-design .article-header-bar:has(> div > .article-header-bar-arrow[data-expansion-button]) {
     padding-inline-end: 10px;
 }
+
+/* MODE « MASQUER LES SURLIGNAGES » : les surlignages et soulignements ne s'affichent plus (lecture sans gêne). */
+body.no-highlights [class*="highlight-"]:not([class*="jwi-"]):not(.toolbar-button) { background-color: transparent !important; }
+body.no-highlights [class*="underline-"]:not([class*="jwi-"]):not(.toolbar-button) { background-image: none !important; }

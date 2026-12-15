@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:app_links/app_links.dart';
+import 'package:everary/app/shell/page_transition_override.dart';
 import 'package:archive/archive.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -184,6 +185,8 @@ class DeeplinkService {
   }
 
   void _onIncomingUri(Uri uri) {
+    // Page ouverte depuis l'extérieur (widget, lien) : pas d'animation de page (démarrage plus fluide)
+    PageTransitionOverride.suppressFor(const Duration(seconds: 20));
     final bool isWidgetClick = uri.scheme == 'everary' && uri.host == 'widget';
     _enqueue(
       'uri:$uri',
@@ -589,6 +592,10 @@ class DeeplinkService {
     }
 
     try {
+      // Démarrage à froid (widget, lien) : le catalogue s'ouvre APRÈS l'interface. Sans lui, la publication
+      // est introuvable et ne s'ouvre pas : on l'attend (max 60 s).
+      if (!CatalogDatabase().isReady) await _waitForCatalog();
+
       final uri = JwOrgUri.parse(url);
       final state = GlobalKeyService.mainPageKey.currentState!;
       final context = openInCurrentContext ? state.getCurrentState().context : state.context;

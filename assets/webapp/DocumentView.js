@@ -2,7 +2,7 @@ let currentIndex, maxIndex, isDebugMode, isDark;
 let lightPrimaryColor, darkPrimaryColor;
 // Navigation entre années (texte du jour) : permettre de continuer vers l'année suivante/précédente
 let hasNextYear = false, hasPreviousYear = false, currentYear = null;
-let isFullscreenMode, isReadingMode, isBlockingHorizontallyMode;
+let isFullscreenMode, isReadingMode, isBlockingHorizontallyMode, hideHighlights = false;
 let audioPlayerVisible, noteWidgetVisible;
 let startParagraphId, endParagraphId, startVerseId, endVerseId;
 let bookNumber, chapterNumber, lastBookNumber, lastChapterNumber;
@@ -1771,6 +1771,7 @@ function _initFromFlutterNow(data) {
         darkPrimaryColor           = data.darkPrimaryColor;
         isFullscreenMode           = data.isFullscreenMode;
         isReadingMode              = data.isReadingMode;
+        hideHighlights             = !!data.hideHighlights;
         if (data.bible) NoteUI.setBible(data.bible);
         isBlockingHorizontallyMode = data.isBlockingHorizontallyMode;
         audioPlayerVisible         = data.audioPlayerVisible;
@@ -1819,6 +1820,7 @@ function _initFromFlutterNow(data) {
         applyRtlStyles();
         if (mainAppWrapper) mainAppWrapper.style.flexDirection = isRtl ? 'row-reverse' : 'row';
         changeReadingMode(isReadingMode);
+        changeHideHighlights(hideHighlights);
 
         pageCenter.classList.add('visible');
 
@@ -1929,6 +1931,7 @@ function initFromFlutterSubtitles(data) {
         darkPrimaryColor           = data.darkPrimaryColor;
         isFullscreenMode           = data.isFullscreenMode;
         isReadingMode              = data.isReadingMode;
+        hideHighlights             = !!data.hideHighlights;
         if (data.bible) NoteUI.setBible(data.bible);
         isBlockingHorizontallyMode = data.isBlockingHorizontallyMode;
         audioPlayerVisible         = data.audioPlayerVisible;
@@ -1961,6 +1964,7 @@ function initFromFlutterSubtitles(data) {
         document.body.classList.add(isRtl ? 'rtl' : 'ltr');
         applyRtlStyles();
         changeReadingMode(isReadingMode);
+        changeHideHighlights(hideHighlights);
 
         document.body.style.setProperty('--primary-color', isDark ? darkPrimaryColor : lightPrimaryColor);
 
@@ -2045,6 +2049,12 @@ function changeStyleAndColorIndex(styleIndex, colorIndex) {
 
 function changeFullScreenMode(isFullscreen) {
     isFullscreenMode = isFullscreen;
+}
+
+// Masque les surlignages / soulignements (CSS body.no-highlights) et empêche d'en créer.
+function changeHideHighlights(hide) {
+    hideHighlights = !!hide;
+    document.body.classList.toggle('no-highlights', hideHighlights);
 }
 
 function changeReadingMode(isReading) {
@@ -8238,6 +8248,22 @@ function applyPendingBaseVerse() {
     // Pas d'info pour ce verset : on va au premier verset suivant qui en a
     const target = blocks.find(b => Number(b.dataset.verse) >= verse) || blocks[blocks.length - 1];
     baseDialogViewState.pendingVerse = null;
+
+    // Dernier(s) verset(s) du chapitre : le contenu est trop court pour que le bloc puisse monter tout en haut
+    // (le défilement est plafonné et le bloc restait au milieu). On ajoute juste le vide nécessaire en bas.
+    try {
+        let sc = target.parentElement;
+        while (sc && sc !== win0.dialogElement && !(sc.scrollHeight > sc.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+        if (sc && sc !== document.body) {
+            const top = target.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop;
+            const missing = top - (sc.scrollHeight - sc.clientHeight);
+            const root = sc.firstElementChild;
+            if (missing > 0 && root) {
+                root.style.paddingBottom = ((parseFloat(root.style.paddingBottom) || 0) + Math.ceil(missing)) + 'px';
+            }
+        }
+    } catch (e) { /* le défilement simple suffit */ }
+
     target.scrollIntoView({ behavior: 'instant', block: 'start' });
     return true;
 }
@@ -13179,7 +13205,7 @@ function attachSelectionListeners(host, ctx) {
 
     // On définit le début de l'action (Touch ou Clic)
     const handleStart = (e) => {
-        if (isReadingMode) return;
+        if (isReadingMode || hideHighlights) return;
         if (isZooming || isPageZoomLocked()) return;   // mode zoom d'une image : le doigt déplace l'image
         selTouchActive = true;
         { const tt = ownTouch(e); if (tt) { startX = tt.clientX; startY = tt.clientY; } }
@@ -13245,7 +13271,7 @@ function attachSelectionListeners(host, ctx) {
 
     // On définit le mouvement (TouchMove ou MouseMove)
     const handleMove = throttle((e) => {
-        if (isReadingMode) return;
+        if (isReadingMode || hideHighlights) return;
         // L'appel final différé du throttle peut arriver APRÈS le relâchement du doigt : il fermait alors la barre
         // d'outils qui venait d'apparaître (et refaisait un surlignage temporaire).
         if (!selTouchActive && !isDesktop) return;
@@ -13292,7 +13318,7 @@ function attachSelectionListeners(host, ctx) {
         hideMagnifier();
         setTimeout(hideMagnifier, 80);
         setTimeout(hideMagnifier, 300);
-        if (isReadingMode) return;
+        if (isReadingMode || hideHighlights) return;
 
         if (isLongPressing) {
             onLongPressEnd();
@@ -13390,7 +13416,7 @@ function attachSelectionListeners(host, ctx) {
             // Générer un GUID
             currentGuid = generateGuid();
 
-            if (isReadingMode) return;
+            if (isReadingMode || hideHighlights) return;
 
             if(isSelecting) {
                 removeAllSelected();

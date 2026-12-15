@@ -167,6 +167,7 @@
   "action_playlist_end_stop": "Arrêter",
   "action_previous": "Précédent",
   "action_reading_mode": "Mode lecture",
+  "action_hide_highlights": "Masquer les surlignages",
   "action_refresh": "Actualiser",
   "action_refresh_uppercase": "ACTUALISER",
   "action_remove": "Supprimer",

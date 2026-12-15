@@ -25,6 +25,10 @@ import 'package:everary/shared/dialogs/app_dialogs.dart';
 import 'package:everary/shared/dialogs/messages.dart';
 
 class EveraryAutoUpdater {
+  /// Dernière version proposée pendant cette session (évite un 2e dialog) et dialog en cours.
+  static String? _promptedVersion;
+  static bool _updateDialogOpen = false;
+
   /// Vérification MANUELLE (page des paramètres) : `showBannerNoUpdate: true`
   /// recharge la config depuis l'API et affiche « à jour » s'il n'y a rien de neuf.
   /// Sans argument, utilise la config déjà en mémoire (aucune requête).
@@ -52,7 +56,9 @@ class EveraryAutoUpdater {
   /// La mise à jour est OBLIGATOIRE (pas de bouton « plus tard », le dialog revient tant
   /// que le téléchargement n'a pas réussi) si `app.mandatory` est vrai ou si la version
   /// installée est inférieure à `app.minSupportedVersion`.
-  static Future<void> promptIfNewer(AppInfo app, {bool showBannerNoUpdate = false}) async {
+  static Future<void> promptIfNewer(AppInfo app, {bool showBannerNoUpdate = false, bool urgent = false}) async {
+    // Une seule invitation par session et par version (le filet de sécurité « urgent » ne double pas la normale).
+    if (!showBannerNoUpdate && _promptedVersion == app.lastVersion) return;
     try {
       final currentVersion = (await PackageInfo.fromPlatform()).version;
       final download = await _resolveDownload(app);
@@ -76,10 +82,28 @@ class EveraryAutoUpdater {
         }
 
         bool done = false;
+        bool mine = false; // cet appel est celui qui a ouvert le dialog (l'autre, normal ou urgent, s'abstient)
         do {
-          await AppDialogQueue.run((context) async {
-            done = await _showUpdateDialog(context, app.lastVersion, changelog, download, forced: forced);
-          });
+          Future<void> job(BuildContext context) async {
+            if (_updateDialogOpen) return;
+            if (_promptedVersion == app.lastVersion && !mine && !showBannerNoUpdate) return;
+            mine = true;
+            _updateDialogOpen = true;
+            _promptedVersion = app.lastVersion;
+            try {
+              done = await _showUpdateDialog(context, app.lastVersion, changelog, download, forced: forced);
+            }
+            finally {
+              _updateDialogOpen = false;
+            }
+          }
+          if (urgent) {
+            await AppDialogQueue.runUrgent(job);
+          }
+          else {
+            await AppDialogQueue.run(job);
+          }
+          if (urgent && _promptedVersion != app.lastVersion) return; // pas de contexte : la file normale prendra le relais
           if (forced && !done) await Future.delayed(const Duration(milliseconds: 500));
         } while (forced && !done);
       }

@@ -6,6 +6,7 @@ import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/i18n/i18n.dart';
+import 'package:everary/shared/actions/favorite_document_actions.dart';
 import 'package:everary/shared/actions/import_actions.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
 
@@ -17,6 +18,10 @@ class FavoriteMissingItem extends StatelessWidget {
   const FavoriteMissingItem({super.key, required this.item});
 
   void _import(BuildContext context) {
+    if (isFavoriteDocumentRow(item)) {
+      openFavoriteDocument(item);
+      return;
+    }
     if (item['Type'] == 3 || item['Type'] == 2) {
       showImportMedia(
         context,
@@ -45,8 +50,11 @@ class FavoriteMissingItem extends StatelessWidget {
     final Color squareColor = isDark ? AppColors.grey4F4F4F : AppColors.grey8E8E8E;
     final Color subtitleColor = isDark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B;
 
-    final String symbol = '${item['KeySymbol'] ?? ''}';
-    final String language = '${item['LanguageVernacularName'] ?? ''}';
+    final bool isDocument = isFavoriteDocumentRow(item);
+    final String symbol = isDocument ? favoriteDocumentTitle(item) : '${item['KeySymbol'] ?? ''}';
+    final String language = isDocument
+        ? '${item['KeySymbol'] ?? ''} • ${item['LanguageVernacularName'] ?? ''}'
+        : '${item['LanguageVernacularName'] ?? ''}';
 
     return RepaintBoundary(
       child: Material(
@@ -99,6 +107,7 @@ class FavoriteMissingItem extends StatelessWidget {
                   child: PopupMenuButton(
                     icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, isDark ? AppColors.grey8E8E8E : AppColors.grey757575)),
                     itemBuilder: (context) => [
+                      if (!isDocument)
                       AppPopupMenuItem(
                         onTap: () => _import(context),
                         child: Row(

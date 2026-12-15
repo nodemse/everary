@@ -419,6 +419,10 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
     await _controller.evaluateJavascript("changeFullScreenMode($isFullScreen);");
   }
 
+  Future<void> changeHideHighlights(bool hide) async {
+    await _controller.evaluateJavascript("changeHideHighlights($hide);");
+  }
+
   Future<void> changeReadingMode(bool isReading) async {
     await _controller.evaluateJavascript("changeReadingMode($isReading);");
   }
@@ -593,6 +597,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
                       // Modes
                       'isFullscreenMode': isFullscreenMode,
                       'isReadingMode': webViewData.isReadingMode,
+            'hideHighlights': webViewData.hideHighlights,
                       'isBlockingHorizontallyMode': webViewData.isBlockingHorizontallyMode,
                       'isDebugMode': kDebugMode,
 

@@ -94,8 +94,9 @@ class SharedPreferencesKeys {
   static const fontSize = PrefKey('font_size', 18.0);
   static const fullscreenMode = PrefKey('fullscreen', true);
   /// Garde les barres système (statut / navigation) visibles au scroll ; seules l'app bar et la bottom nav se masquent.
-  static const keepSystemBars = PrefKey('keep_system_bars', false);
+  static const keepSystemBars = PrefKey('keep_system_bars', true);
   static const readingMode = PrefKey('reading', false);
+  static const hideHighlights = PrefKey('hide_highlights', false);
   static const blockingHorizontallyMode = PrefKey(
     'blocking_horizontally',
     false,

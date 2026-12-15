@@ -16,7 +16,7 @@ class FavoritesPage extends StatelessWidget {
   /// Les favoris stockés sous forme de Map sont convertis en Publication quand
   /// elle existe dans le catalogue ; sinon ils restent des Map (non importés).
   Object _resolve(Object e) {
-    if (e is Map) {
+    if (e is Map && e['Type'] != 0) {
       final pub = PublicationRepository().getPublicationWithMepsLanguageId(
         e['KeySymbol'] ?? '',
         e['IssueTagNumber'] ?? 0,

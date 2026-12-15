@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:everary/app/shell/page_transition_override.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/gestures.dart';
@@ -80,6 +81,7 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
   );
 
   late final GoRouter _router = GoRouter(
+    navigatorKey: GlobalKeyService.rootNavigatorKey,
     initialLocation: '/splash',
     refreshListenable: Listenable.merge([
       _initialized,
@@ -284,7 +286,7 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
             page is FullScreenImagePage ||
             page is FullscreenAudioPage;
 
-        if (!isBottomTransition && !isRightTransition) {
+        if (PageTransitionOverride.suppressed || (!isBottomTransition && !isRightTransition)) {
           return CustomTransitionPage<void>(
             child: wrappedPage,
             transitionsBuilder: (context, anim, secAnim, child) => child,

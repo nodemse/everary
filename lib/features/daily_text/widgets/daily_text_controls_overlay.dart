@@ -389,6 +389,18 @@ class DailyTextControlsOverlayState extends State<DailyTextControlsOverlay> {
                           setState(() {});
                         },
                       ),
+
+                      // MASQUER LES SURLIGNAGES
+                      IconTextButton(
+                        text: i18n().action_hide_highlights,
+                        icon: const Icon(JwIcons.highlighter),
+                        isSwitch: WebViewSettingsService().hideHighlights,
+                        onSwitchChange: (value) async {
+                          await AppSharedPreferences().setHideHighlights(value);
+                          WebViewSettingsService().updateHideHighlights(value);
+                          setState(() {});
+                        },
+                      ),
                       
                       // BLOQUER LE DÉFILEMENT HORIZONTAL
                       if (isMobile())

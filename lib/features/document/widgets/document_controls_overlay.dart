@@ -20,6 +20,8 @@ import 'package:everary/app/shell/app_search_bar.dart';
 import 'package:everary/core/api/translate_api.dart';
 import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/ui/app_dimens.dart';
+import 'package:everary/data/databases/userdata_database.dart';
+import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/utils/format_utils.dart';
 import 'package:everary/core/utils/platform_utils.dart';
@@ -742,6 +744,30 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                       },
                     ),
                     
+                    // FAVORIS (le document / chapitre est rangé dans Location + TagMap, comme les publications)
+                    if (_currentDocument != null)
+                      IconTextButton(
+                        text: UserdataDatabase().isDocumentFavorite(_currentDocument!)
+                            ? i18n().action_favorites_remove
+                            : i18n().action_favorites_add,
+                        icon: Icon(UserdataDatabase().isDocumentFavorite(_currentDocument!) ? JwIcons.star_crossed : JwIcons.star),
+                        onPressed: (anchorContext) async {
+                          final doc = _currentDocument!;
+                          try {
+                            if (UserdataDatabase().isDocumentFavorite(doc)) {
+                              await UserdataDatabase().removeAFavorite(doc);
+                            }
+                            else {
+                              await UserdataDatabase().addInFavorite(doc);
+                            }
+                          }
+                          catch (e) {
+                            AppLogger.logger.e('Favori document', error: e);
+                          }
+                          if (mounted) setState(() {});
+                        },
+                      ),
+
                     // AJOUTER À L'ÉCRAN D'ACCUEIL (widget qui ouvre ce document)
                     if (_currentDocument != null && HomeWidgetService().isSupported)
                       IconTextButton(
@@ -842,6 +868,18 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                       onSwitchChange: (value) async {
                         await AppSharedPreferences().setReadingMode(value);
                         WebViewSettingsService().updateReadingMode(value);
+                        setState(() {});
+                      },
+                    ),
+
+                    // MASQUER LES SURLIGNAGES
+                    IconTextButton(
+                      text: i18n().action_hide_highlights,
+                      icon: const Icon(JwIcons.highlighter),
+                      isSwitch: WebViewSettingsService().hideHighlights,
+                      onSwitchChange: (value) async {
+                        await AppSharedPreferences().setHideHighlights(value);
+                        WebViewSettingsService().updateHideHighlights(value);
                         setState(() {});
                       },
                     ),

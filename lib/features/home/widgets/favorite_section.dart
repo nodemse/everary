@@ -19,6 +19,7 @@ import 'package:everary/features/home/tabs/favorites_page.dart';
 import 'package:everary/features/home/widgets/square_mediaitem_item.dart';
 import 'package:everary/features/home/widgets/square_publication_item.dart';
 import 'package:everary/i18n/i18n.dart';
+import 'package:everary/shared/actions/favorite_document_actions.dart';
 import 'package:everary/shared/actions/import_actions.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/widgets/desktop_scroll_arrows.dart';
@@ -239,11 +240,14 @@ class HomeFavoriteItemWidget extends StatelessWidget {
       return HomeSquareMediaItemItem(media: item, favorite: true);
     }
 
-    final pub = PublicationRepository().getPublicationWithMepsLanguageId(
-      item['KeySymbol'] ?? '',
-      item['IssueTagNumber'] ?? 0,
-      item['MepsLanguage'] ?? 0,
-    );
+    final bool isDocument = isFavoriteDocumentRow(item);
+    final pub = isDocument
+        ? null
+        : PublicationRepository().getPublicationWithMepsLanguageId(
+            item['KeySymbol'] ?? '',
+            item['IssueTagNumber'] ?? 0,
+            item['MepsLanguage'] ?? 0,
+          );
     if (pub != null) return HomeSquarePublicationItem(publication: pub, favorite: true);
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -253,7 +257,10 @@ class HomeFavoriteItemWidget extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: () {
-          if(item['Type'] == 3 || item['Type'] == 2) {
+          if (isDocument) {
+            openFavoriteDocument(item);
+          }
+          else if(item['Type'] == 3 || item['Type'] == 2) {
             showImportMedia(context,
               keySymbol: item['KeySymbol'],
               documentId: item['DocumentId'],
@@ -325,7 +332,9 @@ class HomeFavoriteItemWidget extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsetsDirectional.only(start: 2.0, end: 4.0),
                   child: Text(
-                    '${item['KeySymbol']} • ${item['LanguageVernacularName']}',
+                    isDocument
+                        ? '${favoriteDocumentTitle(item)}\n${item['KeySymbol']} • ${item['LanguageVernacularName']}'
+                        : '${item['KeySymbol']} • ${item['LanguageVernacularName']}',
                     style: context.appStyles.squareTitle,
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,

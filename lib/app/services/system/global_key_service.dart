@@ -29,6 +29,10 @@ class GlobalKeyService {
   static final GlobalKey<EveraryAppState> everaryAppKey = GlobalKey<EveraryAppState>();
   static final GlobalKey<MainPageState> mainPageKey = GlobalKey<MainPageState>();
 
+  /// Navigator racine (go_router) : permet d'ouvrir un dialog même si la page principale n'est jamais
+  /// apparue (démarrage bloqué) — utilisé pour que la mise à jour reste toujours possible.
+  static final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+
   /// Clé actuellement sélectionnée (ex : pour effectuer une action ciblée sur la page active)
   static GlobalKey<State<StatefulWidget>>? currentPageKey;
 

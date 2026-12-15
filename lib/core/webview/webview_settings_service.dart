@@ -32,6 +32,8 @@ class WebViewSettingsService {
   /// Barres système (statut / navigation) gardées au scroll, de la couleur de l'app bar / bottom nav.
   final ValueNotifier<bool> keepSystemBars = ValueNotifier<bool>(AppSharedPreferences().getKeepSystemBars());
   bool isReadingMode = AppSharedPreferences().getReadingMode();
+  /// Masque tous les surlignages / soulignements et empêche d'en créer (lecture sans gêne).
+  bool hideHighlights = AppSharedPreferences().getHideHighlights();
   bool isBlockingHorizontallyMode = AppSharedPreferences().getBlockingHorizontallyMode();
   bool versesInParallel = AppSharedPreferences().getVersesInParallel();
 
@@ -211,6 +213,25 @@ class WebViewSettingsService {
         }
         else if (state is DailyTextPageState) {
           state.changeFullScreenMode(value);
+        }
+      }
+    }
+  }
+
+  void updateHideHighlights(bool value) {
+    hideHighlights = value;
+    final main = GlobalKeyService.mainPageKey.currentState;
+    if (main == null) return;
+
+    for (var keys in main.webViewPageKeys) {
+      for (var key in keys) {
+        final state = key.currentState;
+
+        if (state is DocumentPageState) {
+          state.changeHideHighlights(value);
+        }
+        else if (state is DailyTextPageState) {
+          state.changeHideHighlights(value);
         }
       }
     }

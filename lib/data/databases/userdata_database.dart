@@ -387,7 +387,8 @@ class UserdataDatabase {
           loc.IssueTagNumber,
           loc.KeySymbol,
           loc.MepsLanguage,
-          loc.Type
+          loc.Type,
+          loc.Title
         FROM Location loc
         LEFT JOIN TagMap tm ON tm.LocationId = loc.LocationId
         LEFT JOIN Tag tag ON tm.TagId = tag.TagId
@@ -421,7 +422,8 @@ class UserdataDatabase {
         if (type == 0) {
           //final match = allPublications.firstWhereOrNull((p) => p.symbol == row['KeySymbol'] && p.issueTagNumber == row['IssueTagNumber'] && p.mepsLanguage.id == row['MepsLanguage']);
 
-          // TODO: Implémenter le chargement des documents en favoris
+          // Document ou chapitre de la Bible : affiché à partir de la ligne (titre dans Location.Title).
+          orderedFavorites[i] = row;
         }
         else if (type == 1) {
           final match = allPublications.firstWhereOrNull((p) => p.keySymbol == row['KeySymbol'] && p.issueTagNumber == row['IssueTagNumber'] && p.mepsLanguage.languageId == row['MepsLanguage']);
@@ -613,6 +615,39 @@ class UserdataDatabase {
     }
   }
 
+  /// Ligne de favori d'un document : même forme que celles produites par [fetchFavorites] pour le type 0.
+  Map<String, Object?> _favoriteRowFromDocument(Document d) {
+    final bool bible = d.isBibleChapter();
+    return {
+      'BookNumber': bible ? d.bookNumber : null,
+      'ChapterNumber': bible ? d.chapterNumberBible : null,
+      'DocumentId': bible ? null : d.mepsDocumentId,
+      'Track': null,
+      'IssueTagNumber': d.publication.issueTagNumber,
+      'KeySymbol': d.publication.keySymbol,
+      'MepsLanguage': d.publication.mepsLanguage.languageId,
+      'Type': 0,
+      'Title': d.getDisplayTitle(),
+      'LanguageSymbol': d.publication.mepsLanguage.symbol,
+      'LanguageVernacularName': d.publication.mepsLanguage.vernacularName,
+      'LanguagePrimaryIetfCode': d.publication.mepsLanguage.primaryIetfCode,
+    };
+  }
+
+  /// Vrai si ce document (ou chapitre de la Bible) est dans les favoris.
+  bool isDocumentFavorite(Document d) {
+    final bool bible = d.isBibleChapter();
+    return AppDataService().favorites.value.any((f) =>
+        f is Map &&
+        f['Type'] == 0 &&
+        f['KeySymbol'] == d.publication.keySymbol &&
+        f['IssueTagNumber'] == d.publication.issueTagNumber &&
+        f['MepsLanguage'] == d.publication.mepsLanguage.languageId &&
+        (bible
+            ? (f['BookNumber'] == d.bookNumber && f['ChapterNumber'] == d.chapterNumberBible)
+            : f['DocumentId'] == d.mepsDocumentId));
+  }
+
   Future<void> addInFavorite(dynamic object) async {
     try {
       int? locationId;
@@ -621,7 +656,7 @@ class UserdataDatabase {
       }
       else if (object is Document) {
         bool isBibleChapter = object.isBibleChapter();
-        locationId = await insertLocation(object.bookNumber, object.chapterNumberBible, isBibleChapter ? null : object.mepsDocumentId, null, object.publication.issueTagNumber, object.publication.keySymbol, object.publication.mepsLanguage.languageId, type: 0);
+        locationId = await insertLocation(object.bookNumber, object.chapterNumberBible, isBibleChapter ? null : object.mepsDocumentId, null, object.publication.issueTagNumber, object.publication.keySymbol, object.publication.mepsLanguage.languageId, type: 0, title: object.getDisplayTitle());
       }
       else if (object is Audio) {
         final mepsLanguageId = object.mepsLanguage.languageId;
@@ -664,7 +699,9 @@ class UserdataDatabase {
       VALUES (NULL, ?, 1, ?)
     ''', [locationId, position]);
 
-      AppDataService().favorites.value = List.from(AppDataService().favorites.value)..add(object);
+      // Un document est affiché dans les favoris sous forme de ligne (comme celles lues par fetchFavorites).
+      final dynamic toAdd = object is Document ? _favoriteRowFromDocument(object) : object;
+      AppDataService().favorites.value = List.from(AppDataService().favorites.value)..add(toAdd);
     }
     catch (e) {
       AppLogger.logger.e('Erreur lors de l\'ajout aux favoris', error: e);
@@ -709,6 +746,9 @@ class UserdataDatabase {
       }
       else if (object is Map<String, dynamic>) {
         locationId = await _getLocationId(
+          bookNumber: object['BookNumber'],
+          chapterNumber: object['ChapterNumber'],
+          mepsDocumentId: object['DocumentId'],
           track: object['Track'],
           issueTagNumber: object['IssueTagNumber'],
           keySymbol: object['KeySymbol'],
@@ -744,7 +784,23 @@ class UserdataDatabase {
         if (object is Map && item is Map) {
           return !(item['KeySymbol'] == object['KeySymbol'] &&
               item['IssueTagNumber'] == object['IssueTagNumber'] &&
-              item['MepsLanguage'] == object['MepsLanguage']);
+              item['MepsLanguage'] == object['MepsLanguage'] &&
+              item['Type'] == object['Type'] &&
+              item['DocumentId'] == object['DocumentId'] &&
+              item['BookNumber'] == object['BookNumber'] &&
+              item['ChapterNumber'] == object['ChapterNumber'] &&
+              item['Track'] == object['Track']);
+        }
+
+        if (object is Document && item is Map) {
+          if (item['Type'] != 0) return true;
+          final bool bible = object.isBibleChapter();
+          return !(item['KeySymbol'] == object.publication.keySymbol &&
+              item['IssueTagNumber'] == object.publication.issueTagNumber &&
+              item['MepsLanguage'] == object.publication.mepsLanguage.languageId &&
+              (bible
+                  ? (item['BookNumber'] == object.bookNumber && item['ChapterNumber'] == object.chapterNumberBible)
+                  : item['DocumentId'] == object.mepsDocumentId));
         }
 
         return true;
@@ -1030,6 +1086,7 @@ class UserdataDatabase {
       String? keySymbol,
       int? mepsLanguageId, {
         int type = 0,
+        String? title,
         Transaction? transaction,
       }) async {
     if (bookNumber == null && chapterNumber == null && mepsDocumentId == null && track == null && issueTagNumber == null && keySymbol == null && mepsLanguageId == null) return null;
@@ -1128,8 +1185,14 @@ class UserdataDatabase {
       );
 
       if (existing.isNotEmpty) {
-        return existing.first['LocationId'] as int;
+        final int existingId = existing.first['LocationId'] as int;
+        if (title != null && title.isNotEmpty) {
+          await dbExecutor.update('Location', {'Title': title}, where: 'LocationId = ? AND (Title IS NULL OR Title = \'\')', whereArgs: [existingId]);
+        }
+        return existingId;
       }
+
+      if (title != null && title.isNotEmpty) insertValues['Title'] = title;
 
       if (mepsLanguageId != null) {
         insertValues['MepsLanguage'] = mepsLanguageId;
