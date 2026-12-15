@@ -1195,6 +1195,7 @@ class _ActivityEditorBottomSheetState
                     style: ElevatedButton.styleFrom(
                       visualDensity: VisualDensity.compact,
                       backgroundColor: jwAccentFill(context),
+                      foregroundColor: AppColors.white,
                       shape: const RoundedRectangleBorder(
                         borderRadius: BorderRadius.zero,
                       ),
@@ -1266,7 +1267,8 @@ class _ActivityEditorBottomSheetState
                   ElevatedButton.icon(
                     style: ElevatedButton.styleFrom(
                       visualDensity: VisualDensity.compact,
-                      backgroundColor: Theme.of(context).colorScheme.primary,
+                      backgroundColor: jwAccentFill(context),
+                      foregroundColor: AppColors.white,
                       shape: const RoundedRectangleBorder(
                         borderRadius: BorderRadius.zero,
                       ),

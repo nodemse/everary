@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.2.7 (15/12/2026)](#v227-15122026)
 - [v2.2.6 (15/12/2026)](#v226-15122026)
 - [v2.2.5 (15/12/2026)](#v225-15122026)
 - [v2.2.4 (15/12/2026)](#v224-15122026)
@@ -73,6 +74,18 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.2.7 (15/12/2026)
+
+- **Barre d'outils des notes** – Appuyer sur la barre au-dessus du clavier ne ferme plus le clavier : un toucher sur la barre épinglée était pris pour un toucher « hors de la note ».
+- **Animations** – La croix du dialog de base (portrait) joue maintenant l'animation de fermeture : la fenêtre était cachée avant que l'animation ne démarre. Les fenêtres flottantes s'ouvrent et se ferment aussi avec une animation (fondu et léger zoom), comme la feuille du bas et la barre latérale.
+- **Bouton flottant** – Après la fermeture animée de la barre latérale, il reprend sa vraie position tout seul (il restait calé sur la largeur de l'ancienne barre jusqu'à une actualisation).
+- **Rotation** – Pages ouvertes par-dessus l'écran principal (document, texte du jour, lecteur vidéo) : la page affichée est mémorisée et retrouvée quand la navigation est reconstruite, au lieu de laisser une page vide (correctif probable, à confirmer).
+- **Boutons des dialogs** – Même largeur, même hauteur, et le texte n'est plus coupé : dans un dialog étroit le libellé passe sur deux lignes au lieu de « Télécharg… ».
+- **Barres de recherche** – Plus de contour de la couleur primaire au focus. Hauteur minimale de 48 dp identique dans la barre de l'app et dans les dialogs.
+- **Favoris** – L'image du document s'affiche dès l'accueil pour une publication téléchargée, sans avoir à ouvrir la publication avant.
+- **Rapport de prédication** – « Ajouter un compagnon » a maintenant le même fond que « Sélectionner l'étudiant » (couleur d'accentuation).
+- **Page Adoration** – Mon assemblée s'affiche bien par défaut : la recherche de l'assemblée du profil échouait (la colonne Guid n'était pas lue) et l'app retombait sur la première de la liste.
 
 ## v2.2.6 (15/12/2026)
 

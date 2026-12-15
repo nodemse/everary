@@ -62,6 +62,7 @@ class DialogSearchField extends StatelessWidget {
           filled: true,
           fillColor: isDark ? const Color(0xFF121212) : Colors.white,
           isDense: true,
+          constraints: const BoxConstraints(minHeight: 48),
           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           border: border,
           enabledBorder: border,

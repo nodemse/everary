@@ -5956,7 +5956,7 @@ class DialogWindows {
         // mouvement que l'ouverture (feuille du bas ou barre latérale) puis disparaît.
         try {
             const el = this.dialogElement;
-            const kind = this.isSidebarMode() ? 'sidebar' : (this.isDockedMode() ? 'dock' : null);
+            const kind = this.isSidebarMode() ? 'sidebar' : (this.isDockedMode() ? 'dock' : (this.isIconified() ? null : 'float'));
             const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             if (el && kind && this.isVisible && el.style.display !== 'none' && el.parentNode && typeof el.animate === 'function' && !reduce) {
                 const ghost = el.cloneNode(true);
@@ -5964,9 +5964,9 @@ class DialogWindows {
                 ghost.removeAttribute('id');
                 el.parentNode.appendChild(ghost);
                 const rtl = document.body.classList.contains('rtl');
-                const to = kind === 'sidebar' ? `translateX(${rtl ? '-' : ''}100%)` : 'translateY(100%)';
+                const to = kind === 'sidebar' ? `translateX(${rtl ? '-' : ''}100%)` : (kind === 'float' ? 'scale(0.92)' : 'translateY(100%)');
                 const anim = ghost.animate(
-                    [{ transform: 'translate(0, 0)', opacity: 1 }, { transform: to, opacity: 0.4 }],
+                    [{ transform: 'translate(0, 0)', opacity: 1 }, { transform: to, opacity: kind === 'float' ? 0 : 0.4 }],
                     { duration: 200, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }
                 );
                 const done = () => { try { ghost.remove(); } catch (e) { /* déjà retirée */ } };
@@ -6146,6 +6146,13 @@ class DialogWindows {
 
         this.renderCurrentTabContent();
 
+        // Fenêtre flottante (ni bloquée en bas, ni barre latérale, ni iconifiée) : même logique d'ouverture animée
+        if (this.dialogElement && !this._openAnimated && !this.isSidebarMode() && !this.isDockedMode()
+            && !this.isIconified() && this.dialogElement.style.display !== 'none') {
+            this._openAnimated = true;
+            playDialogOpenAnimation(this.dialogElement, 'float');
+        }
+
         allDialogWindowsClosedOrHidden = false;
         return true;
     }
@@ -6293,6 +6300,15 @@ class DialogWindows {
         // Fenêtre en barre latérale : la fermer referme vraiment la barre (elle libère sa place) et le bouton
         // flottant revient contre le bord de l'écran pour la rouvrir, au lieu de laisser une barre vide.
         if (this.isSidebarMode() && !this.isDockedMode()) {
+            this.saveScrollPosition();
+            hideAllDialogs();
+            return;
+        }
+
+        // Dernière fenêtre visible (hors barre latérale) : on la masque directement, EN ANIMATION. Il ne faut ni
+        // la cacher ni l'iconifier avant : l'élément serait déjà invisible et plus « bloqué en bas » (isDockedMode
+        // exige une fenêtre non iconifiée), donc hideDialogWindow() ne jouerait aucune animation.
+        if (dialogWindowsHistory.length === 1 && !this.isSidebarMode()) {
             this.saveScrollPosition();
             hideAllDialogs();
             return;
@@ -6474,6 +6490,9 @@ function setSidebarPanelVisibility(visible) {
                 sidebarPane.style.display = 'none';
                 try { anim.cancel(); } catch (e) { /* déjà terminée */ }
                 try { updateSidebarTopAndBottomPosition(); updateScrollBarAndArrows(); resizeElements(); } catch (e) { /* ignore */ }
+                // La barre latérale occupait encore sa place pendant l'animation : le bouton flottant s'était calé sur
+                // sa largeur. Une fois retirée, il doit reprendre sa vraie position (sans avoir à actualiser).
+                try { refreshFloatingButtonAfterLayout(); } catch (e) { /* ignore */ }
             };
             anim.onfinish = finish;
             setTimeout(finish, 320);
@@ -9388,6 +9407,13 @@ function playDialogOpenAnimation(el, kind) {
         if (!el || typeof el.animate !== 'function') return;
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const rtl = document.body.classList.contains('rtl');
+        if (kind === 'float') {   // fenêtre flottante : apparition en fondu avec un léger zoom
+            el.animate(
+                [{ transform: 'scale(0.92)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }],
+                { duration: 180, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' }
+            );
+            return;
+        }
         const from = kind === 'sidebar'
             ? `translateX(${rtl ? '-' : ''}100%)`
             : 'translateY(100%)';

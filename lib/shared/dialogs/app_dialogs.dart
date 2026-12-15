@@ -319,7 +319,7 @@ class AppDialogContent extends StatelessWidget {
   bool _isDismissOnly(AppDialogButton b) =>
       b.closeDialog && b.onPressed == null && b.enabled == null && (b.result == null || b.result == false);
 
-  Widget _buildJwButton(BuildContext context, AppDialogButton btn, bool primary, bool isDark) {
+  Widget _buildJwButton(BuildContext context, AppDialogButton btn, bool primary, bool isDark, {bool compact = false}) {
     final JwDesignColors c = JwDesignColors.forBrightness(isDark ? Brightness.dark : Brightness.light);
     final Color accent = jwAccentFill(context);
     final Color onAccent = ThemeData.estimateBrightnessForColor(accent) == Brightness.dark ? Colors.white : Colors.black;
@@ -331,7 +331,12 @@ class AppDialogContent extends StatelessWidget {
         btn.onPressed?.call(context);
       }
 
-      final Widget label = Text(_desktopLabel(btn.label), maxLines: 1, overflow: TextOverflow.ellipsis);
+      // Mode compact (boutons côte à côte dans un dialog étroit) : le libellé passe sur 2 lignes
+      // au lieu d'être coupé par « … », et les marges latérales sont réduites.
+      final Widget label = compact
+          ? Text(_desktopLabel(btn.label), maxLines: 2, textAlign: TextAlign.center, softWrap: true, overflow: TextOverflow.visible)
+          : Text(_desktopLabel(btn.label), maxLines: 1, overflow: TextOverflow.ellipsis);
+      final EdgeInsets btnPadding = EdgeInsets.symmetric(horizontal: compact ? 8 : 24, vertical: compact ? 8 : 0);
       return primary
           ? FilledButton(
               onPressed: enabled ? onTap : null,
@@ -342,7 +347,7 @@ class AppDialogContent extends StatelessWidget {
                 // Même bordure (transparente) que le bouton contouré : les deux ont exactement la même taille
                 side: const BorderSide(color: Colors.transparent),
                 minimumSize: const Size(0, 44),
-                padding: const EdgeInsets.symmetric(horizontal: 24),
+                padding: btnPadding,
                 textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
               ),
               child: label,
@@ -354,7 +359,7 @@ class AppDialogContent extends StatelessWidget {
                 side: BorderSide(color: c.text.withValues(alpha: 0.4)),
                 shape: shape,
                 minimumSize: const Size(0, 44),
-                padding: const EdgeInsets.symmetric(horizontal: 24),
+                padding: btnPadding,
                 textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
               ),
               child: label,
@@ -456,16 +461,26 @@ class AppDialogContent extends StatelessWidget {
                         // 2 ou 3 boutons : toujours CÔTE À CÔTE (jamais empilés), à largeur égale ; la largeur
                         // se réduit si l'écran est étroit.
                         if (all.length <= 3) {
-                          final double each = ((constraints.maxWidth - 8.0 * (all.length - 1)) / all.length)
-                              .clamp(0.0, w);
-                          return Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              for (int i = 0; i < all.length; i++) ...[
-                                if (i > 0) const SizedBox(width: 8),
-                                SizedBox(width: each, child: _buildJwButton(context, all[i], identical(all[i], primaryBtn), isDark)),
+                          final double avail = (constraints.maxWidth - 8.0 * (all.length - 1)) / all.length;
+                          // Les libellés tiennent sur une ligne : largeur commune « naturelle ».
+                          // Sinon : largeur égale pour tous, libellés sur 2 lignes (rien n'est coupé).
+                          final bool compact = w > avail;
+                          final double each = compact ? avail : w;
+                          // IntrinsicHeight + stretch : tous les boutons ont exactement la même hauteur.
+                          return IntrinsicHeight(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                for (int i = 0; i < all.length; i++) ...[
+                                  if (i > 0) const SizedBox(width: 8),
+                                  SizedBox(
+                                    width: each,
+                                    child: _buildJwButton(context, all[i], identical(all[i], primaryBtn), isDark, compact: compact),
+                                  ),
+                                ],
                               ],
-                            ],
+                            ),
                           );
                         }
                         return SizedBox(

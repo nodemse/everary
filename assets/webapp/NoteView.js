@@ -781,6 +781,7 @@ function buildToolbar(card) {
 
     pop.addEventListener('mousedown', e => { if (!e.target.closest('input')) e.preventDefault(); });
     bar.addEventListener('mousedown', e => e.preventDefault());       // ne vole pas le focus (sinon la sélection est perdue)
+    wrap.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !e.target.closest('input')) e.preventDefault(); });   // tactile : ne vole pas le focus de l'éditeur
     bar.addEventListener('click', e => {
         const btn = e.target.closest('[data-act]');
         if (!btn) return;
@@ -1840,7 +1841,7 @@ document.addEventListener('pointerup', e => {
     const s = tapStart; tapStart = null;
     if (STANDALONE || !s) return;
     if (Math.hypot(e.clientX - s.x, e.clientY - s.y) > 10 || Date.now() - s.t > 600) { lastTap = null; return; }
-    const keep = e.target.closest && e.target.closest('.suggestions-list, .ne-suggest, .ne-popover');
+    const keep = e.target.closest && e.target.closest('.suggestions-list, .ne-suggest, .ne-popover, .ne-toolbar-wrap');   // la barre d'outils épinglée (dans <body>) est hors de la carte : ne la compte pas comme « hors de la note »
     cards.forEach(set => set.forEach(c => { if (c.editing && !c.el.contains(e.target) && !keep) stopEdit(c); }));
 
     const w = e.target.closest && e.target.closest('[note-guid]');

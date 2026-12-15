@@ -246,6 +246,9 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
     );
   }
 
+  /// Dernière page affichée pour chaque entrée de la pile « sub-page » (voir [_buildSubRoute]).
+  static final Map<String, Widget> _subPageCache = <String, Widget>{};
+
   RouteBase _buildSubRoute() {
     return GoRoute(
       path: 'sub-page',
@@ -261,7 +264,20 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
         return null;
       },
       pageBuilder: (context, state) {
-        final Widget page = (state.extra as Widget?) ?? const SizedBox.shrink();
+        // `extra` (le widget de la page) peut être perdu quand go_router reconstruit la pile (rotation...) :
+        // on garde la dernière page vue pour cette entrée de la pile, au lieu d'afficher une page vide.
+        final String subPageKey = state.pageKey.value;
+        Widget? resolved = state.extra is Widget ? state.extra as Widget : null;
+        if (resolved != null) {
+          _subPageCache.remove(subPageKey);
+          _subPageCache[subPageKey] = resolved;
+          while (_subPageCache.length > 12) {
+            _subPageCache.remove(_subPageCache.keys.first);
+          }
+        } else {
+          resolved = _subPageCache[subPageKey];
+        }
+        final Widget page = resolved ?? const SizedBox.shrink();
 
         final Widget wrappedPage = PopScope(
           canPop: false,

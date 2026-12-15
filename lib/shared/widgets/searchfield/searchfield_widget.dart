@@ -336,7 +336,10 @@ SearchInputDecoration buildSearchInputDecoration(BuildContext context, ValueNoti
     contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
     border: _dialogLikeBorder(context),
     enabledBorder: _dialogLikeBorder(context),
-    focusedBorder: _dialogLikeBorder(context).copyWith(borderSide: BorderSide(color: jwAccentFill(context), width: 1.5)),
+    // Pas de contour de couleur primaire au focus : même bordure qu'au repos
+    focusedBorder: _dialogLikeBorder(context),
+    // Hauteur explicite (identique à celle des champs de recherche des dialogs), quelle que soit la police
+    constraints: const BoxConstraints(minHeight: kSearchFieldHeight),
     suffixIconConstraints: const BoxConstraints(minHeight: 0, minWidth: 0),
     cursorColor: jwAccentFill(context),
     suffixIcon: useNavigationArrows ? 
@@ -399,6 +402,9 @@ SearchInputDecoration buildSearchInputDecoration(BuildContext context, ValueNoti
       )
   );
 }
+
+/// Hauteur minimale commune à tous les champs de recherche (barre de l'app et dialogs).
+const double kSearchFieldHeight = 48;
 
 OutlineInputBorder _dialogLikeBorder(BuildContext context) {
   final bool isDark = Theme.of(context).brightness == Brightness.dark;

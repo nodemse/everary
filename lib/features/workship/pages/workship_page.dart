@@ -22,7 +22,6 @@ import 'package:everary/data/databases/history_database.dart';
 import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/data/models/userdata/congregation.dart';
-import 'package:everary/data/repositories/predication_repository.dart';
 import 'package:everary/data/repositories/person_repository.dart';
 import 'package:everary/data/services/app_data_service.dart';
 import 'package:everary/features/document/controllers/documents_manager.dart';
@@ -126,10 +125,16 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
     try {
       final me = await PersonRepository().getOrCreateMePerson();
       if (me.congregationId != null) {
-        final raw = await PredicationRepository().getCongregationsRaw();
-        final match = raw.where((c) => c['CongregationId'] == me.congregationId).toList();
-        if (match.isNotEmpty) {
-          mine = congregation.where((c) => c.guid == match.first['Guid']).firstOrNull;
+        // NB : getCongregationsRaw() ne renvoie pas la colonne Guid → on lit la table directement
+        final rows = await UserdataDatabase().database.query(
+          'Congregation',
+          columns: ['CongregationId', 'Guid'],
+          where: 'CongregationId = ?',
+          whereArgs: [me.congregationId],
+          limit: 1,
+        );
+        if (rows.isNotEmpty) {
+          mine = congregation.where((c) => c.guid == rows.first['Guid']).firstOrNull;
         }
       }
     } catch (_) {}
