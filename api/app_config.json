@@ -2,51 +2,51 @@
   "app": {
     "enabled": true,
     "mandatory": false,
-    "lastVersion": "2.2.4",
+    "lastVersion": "2.2.5",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-2-4-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.2.4/everary-2-2-4-arm64-v8a.apk"
+          "name": "everary-2-2-5-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.5/everary-2-2-5-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-2-4-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.2.4/everary-2-2-4-armeabi-v7a.apk"
+          "name": "everary-2-2-5-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.5/everary-2-2-5-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-2-4-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.2.4/everary-2-2-4-x86_64.apk"
+          "name": "everary-2-2-5-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.5/everary-2-2-5-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-2-4.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.2.4/everary-2-2-4.msix",
+        "name": "everary-2-2-5.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.2.5/everary-2-2-5.msix",
         "setup": {
-          "name": "everary-2-2-4-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.2.4/everary-2-2-4-windows-setup.exe"
+          "name": "everary-2-2-5-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.5/everary-2-2-5-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-2-4-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.2.4/everary-2-2-4-windows-portable.exe"
+          "name": "everary-2-2-5-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.5/everary-2-2-5-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-2-4.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.2.4/everary-2-2-4.msix"
+          "name": "everary-2-2-5.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.5/everary-2-2-5.msix"
         }
       },
       "linux": {
-        "name": "everary-2-2-4.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.2.4/everary-2-2-4.AppImage"
+        "name": "everary-2-2-5.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.2.5/everary-2-2-5.AppImage"
       },
       "macos": {
-        "name": "everary-2-2-4.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.2.4/everary-2-2-4.dmg"
+        "name": "everary-2-2-5.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.2.5/everary-2-2-5.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.2.4 (15/12/2026)\n\n- **Favoris – surlignages conservés** – Retirer un document des favoris supprimait aussi la ligne de la base de données partagée avec ses surlignages, notes et marque-pages. Désormais seul le tag Favoris est retiré ; la ligne n'est supprimée que si plus rien ne s'y rattache. Les surlignages, notes et marque-pages ne sont plus jamais touchés."
+    "changelog": "##### 📢 Mise à jour – v2.2.5 (15/12/2026)\n\n- **Barre d'outils des notes** – Clavier ouvert, elle se place maintenant toujours juste au-dessus du clavier, où que soit la note (elle est sortie de la fenêtre pour ne plus dépendre de sa position). Mêmes couleurs que la barre d'outils du document.\n- **Barre d'outils du document** – Elle disparaît dès les premiers pixels de défilement, même en défilant lentement avec les barres affichées.\n- **Fermeture animée** – La feuille du bas (portrait) et la barre latérale se ferment avec la même animation qu'à l'ouverture.\n- **Onglets** – Correction de la position de défilement : un nouvel onglet insère ses index avant d'enregistrer l'ancien, ce qui écrasait la position de l'onglet quitté. Chaque onglet retrouve sa position, un nouvel onglet démarre en haut.\n- **Nouveautés** – Une petite étoile s'affiche sur les documents ajoutés aux favoris, comme sur les publications.\n- **Favoris** – Les articles de Nouveautés gardent leur image dans les favoris. Fin du « null » à côté du symbole de la publication quand la langue est inconnue."
   },
   "resources": {
     "fonts": {
