@@ -2,39 +2,39 @@
   "app": {
     "enabled": true,
     "mandatory": false,
-    "lastVersion": "2.2.0",
+    "lastVersion": "2.2.2",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-2-0-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.2.0/everary-2-2-0-arm64-v8a.apk"
+          "name": "everary-2-2-2-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.2/everary-2-2-2-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-2-0-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.2.0/everary-2-2-0-armeabi-v7a.apk"
+          "name": "everary-2-2-2-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.2/everary-2-2-2-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-2-0-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.2.0/everary-2-2-0-x86_64.apk"
+          "name": "everary-2-2-2-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.2/everary-2-2-2-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-2-0.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.2.0/everary-2-2-0.msix"
+        "name": "everary-2-2-2.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.2.2/everary-2-2-2.msix"
       },
       "linux": {
-        "name": "everary-2-2-0.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.2.0/everary-2-2-0.AppImage"
+        "name": "everary-2-2-2.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.2.2/everary-2-2-2.AppImage"
       },
       "macos": {
-        "name": "everary-2-2-0.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.2.0/everary-2-2-0.dmg"
+        "name": "everary-2-2-2.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.2.2/everary-2-2-2.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.2.0 (15/12/2026)\n\n##### ✨ Nouveautés\n\n- **Documents en favoris** – Le menu d’un document (et d’un chapitre de la Bible) propose « Ajouter aux favoris » / « Supprimer des favoris ». Le favori est rangé dans la base de données de l’utilisateur comme les autres : une ligne `Location` (type 0, titre dans `Location.Title`) reliée au tag Favoris par `TagMap`, avec sa position. Il apparaît dans les favoris de l’accueil et dans la page Favoris, et s’ouvre directement à la bonne page.\n- **Mode « Masquer les surlignages »** – Nouveau réglage dans le menu du document et du texte du jour : les surlignages et soulignements ne s’affichent plus et il n’est plus possible d’en créer (lecture sans gêne). Les surlignages existants ne sont pas supprimés.\n- **Mise à jour toujours possible** – Si le démarrage reste bloqué (splash ou accueil qui n’apparaît pas, file de dialogs coincée), le dialog de mise à jour s’ouvre quand même au bout de 12 s, sans attendre la page principale.\n- **« Conserver les barres système » activé par défaut** pour les nouvelles installations.\n\n##### 🐞 Corrections & Stabilité\n\n- **Notes d’un verset en fin de chapitre** – Le dialog de base remonte maintenant le bloc du verset tout en haut, même pour les derniers versets (le vide nécessaire est ajouté en bas) au lieu de l’afficher au milieu.\n- **Widgets Android** – La publication s’ouvre maintenant aussi quand l’app était fermée (attente du catalogue au démarrage à froid), et les pages ouvertes depuis un widget ou un lien n’ont plus d’animation de page (démarrage plus fluide)."
+    "changelog": "##### 📢 Mise à jour – v2.2.2 (15/12/2026)\n\n- **Nouvel onglet** – Un onglet jamais affiché s'ouvre toujours tout en haut, sans hériter du défilement de l'onglet précédent. La position n'est mémorisée qu'ensuite.\n- **Barre d'outils des notes** – Clavier ouvert : elle se place juste au-dessus du clavier. Sinon elle reste collée en haut de la zone qui défile.\n- **Favoris** – Dans « Nouveautés », un document (article en ligne de jw.org ou wol) s'ajoute aux favoris séparément de sa publication. Les entrées du menu sont distinctes : « Ajouter le document… » et « Ajouter la publication… ». Un favori dont la publication n'est pas téléchargée s'ouvre en ligne."
   },
   "resources": {
     "fonts": {
