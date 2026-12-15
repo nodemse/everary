@@ -1,6 +1,6 @@
 name: everary
 description: "Everary est une application pour enrichir sa spiritualité au quotidien. Grâce à une interface moderne, une navigation rapide et des fonctionnalités spécialement conçues pour les besoins des Témoins de Jéhovah, Everary facilite l'étude personnelle, la consultation des publications et l'organisation de ses activités spirituelles."
-version: 2.2.9+20209
+version: 2.2.10+20210
 publish_to: "none"
 
 environment:
@@ -27,7 +27,7 @@ dependencies:
   connectivity_plus: ^7.3.1
   open_device_settings: ^1.0.1
   string_similarity: ^2.2.0
-  flutter_local_notifications: ^23.1.0
+  flutter_local_notifications: ^23.2.0
 
   # --- Storage & DB ---
   shared_preferences: ^2.5.6
@@ -62,7 +62,7 @@ dependencies:
   native_dio_adapter: ^1.8.0
   dio_http2_adapter: ^2.9.0
   
-  webview_plus: ^1.0.4
+  webview_plus: ^1.0.7
   url_launcher: ^6.3.3
   html: ^0.15.8
 
@@ -76,7 +76,7 @@ dependencies:
   dotted_border: ^3.1.0
   image_picker: ^1.2.4
   photo_view: ^0.15.0
-  gal: ^3.0.1
+  gal: ^3.0.2
   image: ^4.13.1
 
   # --- Markdown ---
@@ -92,7 +92,7 @@ dependencies:
   desktop_drop: 0.8.4
 
   #searchfield: ^2.0.0
-  flutter_staggered_grid_view: ^0.7.0
+  flutter_staggered_grid_view: ^0.8.0
 
   logger: ^2.8.0
 

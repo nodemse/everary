@@ -249,33 +249,20 @@ class DocumentsManager {
       return;
     }
 
-    final selectedDocument =
-        selectedDocumentId >= 0 && selectedDocumentId < documents.length
-        ? documents[selectedDocumentId]
-        : null;
-    final built = <Document>[];
-    for (final path in paths) {
-      final key = _pathKey(path);
-      if (built.any((d) => d.onlinePath == key)) continue;
-      built.add(_buildOnlineDocument(built.length, key, titles[key] ?? ''));
-    }
-    // Pas de tri : on garde l'ordre du menu (table des matières)
-
     // Ouvrir le menu remplace la liste partielle créée par des ouvertures individuelles.
     final replaceSoloDocuments = !_onlineFromMenu || documents.isEmpty;
     if (replaceSoloDocuments) {
-      for (int i = 0; i < built.length; i++) {
-        built[i].documentId = i;
+      // Même remplacement que le chargement en arrière-plan : les documents déjà ouverts sont RÉUTILISÉS
+      // (mêmes objets, donc même identité pour les pages ouvertes), l'ordre du menu est gardé (aucun tri par
+      // MepsDocumentId), le document affiché reste sélectionné et les lecteurs ouverts sont prévenus.
+      replaceOnlineDocuments(paths, titles);
+      if (!_onlineFromMenu) {
+        // replaceOnlineDocuments n'a rien fait (liste identique) : on marque quand même le menu comme chargé
+        _onlineFromMenu = true;
+        _buildOnlineIndexes();
       }
-      documents = built;
-      _onlineFromMenu = true;
-    }
-
-    _buildOnlineIndexes();
-    if (replaceSoloDocuments && selectedDocument != null) {
-      selectedDocumentId = selectedDocument.onlinePath == null
-          ? getIndexFromMepsDocumentId(selectedDocument.mepsDocumentId)
-          : indexOfOnlinePath(selectedDocument.onlinePath!);
+    } else {
+      _buildOnlineIndexes();
     }
     initialized = true;
   }

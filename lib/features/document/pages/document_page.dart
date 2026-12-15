@@ -244,16 +244,45 @@ class DocumentPageState extends State<DocumentPage>
 
   DocumentsManager? _onlineDm;
 
+  // ── Versions de la liste des documents (lecture en ligne) ─────────────────────────────
+  // Le JS désigne les pages par POSITION. Quand WOL réordonne la liste, une position ne désigne plus le même
+  // document : chaque message du JS (getPage, getUserdata, changePageAt) porte donc la version de la liste qu'il
+  // connaît, et Dart retrouve le document dans la liste de CETTE version (jamais dans la liste actuelle).
+  int _listVersion = 0;
+  final Map<int, List<Document>> _listSnapshots = {};
+  bool _jsListInitialized = false;
+
+  /// Enregistre la liste actuelle sous un nouveau numéro de version (celui que le JS recevra avec elle).
+  int _snapshotDocumentList() {
+    final dm = widget.publication.documentsManager!;
+    final int version = ++_listVersion;
+    _listSnapshots[version] = List<Document>.of(dm.documents);
+    _listSnapshots.removeWhere((v, _) => v < version - 6); // on ne garde que les dernières versions
+    return version;
+  }
+
+  /// Position, dans la liste ACTUELLE, du document que le JS désigne par [jsIndex] dans la liste [version].
+  int _resolveJsIndex(int jsIndex, dynamic version) {
+    final dm = widget.publication.documentsManager;
+    if (dm == null || version is! int) return jsIndex;
+    final snapshot = _listSnapshots[version];
+    if (snapshot == null || jsIndex < 0 || jsIndex >= snapshot.length) return jsIndex;
+    final int real = dm.documents.indexOf(snapshot[jsIndex]);
+    return real == -1 ? jsIndex : real;
+  }
+
   /// La liste des documents en ligne a été remplacée (ordre de lecture complet) : le JS reçoit le
-  /// nouvel index de la page affichée et le nouveau nombre de documents, et recharge les voisines.
+  /// nouvel index de la page affichée, le nouveau nombre de documents et la nouvelle version, et recharge les voisines.
   void _onOnlineListChanged() {
     final dm = _onlineDm;
-    if (!mounted || dm == null || !_controllerReady) return;
+    // Avant l'initialisation du JS, rien à prévenir : initFromFlutter enverra la liste à jour
+    if (!mounted || dm == null || !_controllerReady || !_jsListInitialized) return;
     final int index = dm.selectedDocumentId;
     final int max = dm.documents.length - 1;
     if (index < 0 || index > max) return;
+    final int version = _snapshotDocumentList();
     _controller
-        .evaluateJavascript('updateDocumentList($index, $max);')
+        .evaluateJavascript('updateDocumentList($index, $max, $version);')
         .catchError((Object e) => AppLogger.logger.w('updateDocumentList a échoué : $e'));
   }
 
@@ -2243,8 +2272,12 @@ class DocumentPageState extends State<DocumentPage>
           final publication = widget.publication;
           final firstIndex =
               widget.publication.documentsManager!.selectedDocumentId;
-          final maxIndex =
-              widget.publication.documentsManager!.documents.length - 1;
+          // Document affiché : retenu par OBJET, car en ligne la liste des documents peut être réordonnée
+          // (menu WOL chargé en arrière-plan) pendant les attentes réseau ci-dessous.
+          final Document? firstDocument = firstIndex >= 0 &&
+                  firstIndex < widget.publication.documentsManager!.documents.length
+              ? widget.publication.documentsManager!.documents[firstIndex]
+              : null;
 
           Map<String, dynamic> firstPageData;
           if (_firstPageDataFuture != null &&
@@ -2253,10 +2286,8 @@ class DocumentPageState extends State<DocumentPage>
               await _firstPageDataFuture!,
             );
             // Les marqueurs audio peuvent être arrivés entre-temps (fetchMedias)
-            if (firstIndex >= 0 && firstIndex <= maxIndex) {
-              firstPageData['audiosMarkers'] = _audioMarkersFor(
-                widget.publication.documentsManager!.documents[firstIndex],
-              );
+            if (firstDocument != null) {
+              firstPageData['audiosMarkers'] = _audioMarkersFor(firstDocument);
             }
           } else {
             firstPageData = await _getPageData(firstIndex);
@@ -2292,6 +2323,20 @@ class DocumentPageState extends State<DocumentPage>
 
           final double topPadding = AppDimensions.getTopPadding();
           final double bottomPadding = AppDimensions.getBottomPadding();
+          final noteBibleConfig = await buildNoteBibleConfig(); // livres de la Bible pour l'autocomplétion des versets des notes
+
+          // Index envoyés au JS : relus MAINTENANT (après toutes les attentes) et repérés par le document,
+          // pas par la position lue au début : sinon la page s'ouvre sur l'ancien index (mauvais titre / historique).
+          final dmNow = widget.publication.documentsManager!;
+          final int docIndexNow = firstDocument == null ? -1 : dmNow.documents.indexOf(firstDocument);
+          final int currentIndexToSend = docIndexNow != -1 ? docIndexNow : dmNow.selectedDocumentId;
+          final int maxIndexToSend = dmNow.documents.length - 1;
+          if (docIndexNow != -1 && dmNow.selectedDocumentId != docIndexNow) {
+            dmNow.selectedDocumentId = docIndexNow;
+          }
+          // Version de la liste que le JS va connaître : prise au même instant (synchrone) que les index ci-dessus
+          final int listVersionToSend = _snapshotDocumentList();
+          _jsListInitialized = true;
           final map = {
             'isDark': webViewData.theme == 'cc-theme--dark',
             'newDesign': EverarySettings().isNewDesign,
@@ -2322,8 +2367,9 @@ class DocumentPageState extends State<DocumentPage>
             'audioPlayerHeight': kAudioWidgetHeight,
             'noteWidgetHeight': kNoteHeight,
 
-            'currentIndex': firstIndex,
-            'maxIndex': maxIndex,
+            'currentIndex': currentIndexToSend,
+            'maxIndex': maxIndexToSend,
+            'listVersion': listVersionToSend,
             'startParagraphId': startParagraphId,
             'endParagraphId': endParagraphId,
             'startVerseId': startVerseId,
@@ -2338,7 +2384,7 @@ class DocumentPageState extends State<DocumentPage>
             'colorIndex': webViewData.colorIndex,
             'strings': webViewData.getWebViewStrings(),
             'hasBibles': webViewData.hasBibles,
-            'bible': await buildNoteBibleConfig(), // livres de la Bible pour l'autocomplétion des versets des notes
+            'bible': noteBibleConfig,
             'publicationPath': publication.path ?? '',
             'shortTitle': publication.getShortTitle(),
 
@@ -2503,7 +2549,8 @@ class DocumentPageState extends State<DocumentPage>
       handlerName: 'getPage',
       callback: (args) async {
         final bool full = args.length > 1 && args[1] == true;
-        return await _getPageData(args[0] as int, full: full);
+        final int index = _resolveJsIndex(args[0] as int, args.length > 2 ? args[2] : null);
+        return await _getPageData(index, full: full);
       },
     );
 
@@ -2519,7 +2566,8 @@ class DocumentPageState extends State<DocumentPage>
     controller.addJavaScriptHandler(
       handlerName: 'changePageAt',
       callback: (args) async {
-        await changePageAt(args[0] as int);
+        // args : [index, isFirstLoad, version de la liste connue du JS]
+        await changePageAt(_resolveJsIndex(args[0] as int, args.length > 2 ? args[2] : null));
       },
     );
 
@@ -2562,7 +2610,7 @@ class DocumentPageState extends State<DocumentPage>
     controller.addJavaScriptHandler(
       handlerName: 'getUserdata',
       callback: (args) async {
-        int index = args[0];
+        final int index = _resolveJsIndex(args[0] as int, args.length > 1 ? args[1] : null);
         DocumentsManager documentManager = widget.publication.documentsManager!;
         Document document = documentManager.getDocumentAt(index);
         await document.loadUserdata();
@@ -4677,10 +4725,21 @@ class DocumentPageState extends State<DocumentPage>
       },
     );
 
+    registerNoteLinkHandlers(controller);
+
     controller.addJavaScriptHandler(
       handlerName: 'pickNoteLink',
       callback: (args) async {
-        return await pickNoteLink(context, args[0]['kind'] as String);
+        return await pickNoteLink(
+          context,
+          args[0]['kind'] as String,
+          // clavier resté ouvert : on rend le focus natif à la WebView avant de retirer le champ invisible
+          restoreWebViewFocus: () async {
+            if (!mounted) return;
+            await _controller.requestFocus();
+            await _controller.showSoftKeyboard();
+          },
+        );
       },
     );
 

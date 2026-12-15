@@ -541,6 +541,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get action_reading_mode => 'Olvasási mód';
 
   @override
+  String get action_hide_highlights => 'Kiemelések elrejtése';
+
+  @override
   String get action_refresh => 'Frissítés';
 
   @override

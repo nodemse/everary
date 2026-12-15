@@ -535,6 +535,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get action_reading_mode => 'Lesemodus';
 
   @override
+  String get action_hide_highlights => 'Markierungen ausblenden';
+
+  @override
   String get action_refresh => 'Aktualisieren';
 
   @override

@@ -543,6 +543,9 @@ class AppLocalizationsAy extends AppLocalizations {
   String get action_reading_mode => 'Liynu pacha';
 
   @override
+  String get action_hide_highlights => 'Hide highlights';
+
+  @override
   String get action_refresh => 'Actualizañataki';
 
   @override

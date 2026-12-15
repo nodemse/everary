@@ -19,6 +19,10 @@ enum HomeWidgetType {
 
   final String provider;
   const HomeWidgetType(this.provider);
+
+  /// Nom complet de la classe (package = namespace Gradle). Le plugin résout sinon le nom court contre l'applicationId,
+  /// qui vaut `nodemse.app.everary.debug` en debug (applicationIdSuffix) → ClassNotFoundException.
+  String get qualifiedProvider => 'nodemse.app.everary.$provider';
 }
 
 /// Écrit les données des widgets (SharedPreferences natives) puis demande leur rafraîchissement.
@@ -41,7 +45,7 @@ class HomeWidgetService {
   Future<bool> pin(HomeWidgetType type) async {
     if (!isSupported) return false;
     try {
-      await HomeWidget.requestPinWidget(name: type.provider, androidName: type.provider);
+      await HomeWidget.requestPinWidget(name: type.provider, qualifiedAndroidName: type.qualifiedProvider);
       return true;
     } catch (e) {
       debugPrint('HomeWidgetService.pin(${type.name}): $e');
@@ -65,7 +69,7 @@ class HomeWidgetService {
       for (final e in all.entries) {
         await HomeWidget.saveWidgetData<String>(e.key, e.value);
       }
-      await HomeWidget.updateWidget(name: type.provider, androidName: type.provider);
+      await HomeWidget.updateWidget(name: type.provider, qualifiedAndroidName: type.qualifiedProvider);
     } catch (e) {
       debugPrint('HomeWidgetService._push(${type.name}): $e');
     }
@@ -207,7 +211,7 @@ class HomeWidgetService {
     if (!isSupported) return;
     for (final type in HomeWidgetType.values) {
       try {
-        await HomeWidget.updateWidget(name: type.provider, androidName: type.provider);
+        await HomeWidget.updateWidget(name: type.provider, qualifiedAndroidName: type.qualifiedProvider);
       } catch (e) {
         debugPrint('HomeWidgetService.refreshAll(${type.name}): $e');
       }

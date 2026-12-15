@@ -729,7 +729,7 @@ Future<void> showPageArticle(
   }
 
   // Vérification des données cellulaires pour la lecture en ligne
-  if (!await hasInternetConnection(context: GlobalKeyService.mainPageKey.currentContext, type: "stream")) {
+  if (!await ensureOnlineAccess()) {
     return;
   }
 
@@ -1152,7 +1152,7 @@ Future<OnlineMenuData?> ensureOnlinePublication(Publication publication) async {
 /// Menu d'une publication non téléchargée : la même PublicationMenuPage, alimentée par WOL.
 Future<void> showOnlinePublicationMenu(Publication publication) async {
   // type: 'stream' pour afficher le dialogue des données cellulaires (comme pour vidéos/audios)
-  if (!await hasInternetConnection(context: GlobalKeyService.mainPageKey.currentContext, type: 'stream')) return;
+  if (!await ensureOnlineAccess()) return;
   // La grande image d'en-tête se télécharge pendant l'animation d'ouverture de la page
   for (final url in [publication.networkImageLsr, publication.imageLsr, publication.networkImagePnr]) {
     if (url != null && url.startsWith('https')) unawaited(TilesCacheDatabase().getOrDownloadImage(url));
@@ -1166,7 +1166,7 @@ Future<void> showOnlinePublicationMenu(Publication publication) async {
 /// Bible, hors ligne, introuvable…) : l'appelant affiche alors le menu comme d'habitude.
 Future<bool> tryShowOnlineSingleDocument(Publication publication) async {
   if (publication.isBible()) return false;
-  if (!await hasInternetConnection(context: GlobalKeyService.mainPageKey.currentContext, type: 'stream')) {
+  if (!await ensureOnlineAccess()) {
     return false;
   }
   final data = await ensureOnlinePublication(publication);
@@ -1210,6 +1210,13 @@ Future<bool> tryShowOnlineSingleDocument(Publication publication) async {
   return true;
 }
 
+/// Point d'entrée UNIQUE pour tout contenu en ligne (article jw.org, document WOL, publication non téléchargée) :
+/// vérifie la connexion / le mode hors ligne / les données cellulaires et AFFICHE le dialog adapté.
+/// Sans [context], utilise celui de la page principale (jamais d'échec silencieux).
+Future<bool> ensureOnlineAccess({BuildContext? context}) => hasInternetConnection(
+  context: context ?? GlobalKeyService.mainPageKey.currentContext,
+  type: 'stream',
+);
 /// Ouvre un document en ligne dans le lecteur habituel (DocumentPage).
 Future<void> showPageOnlineDocument(
   Publication publication,
@@ -1225,7 +1232,7 @@ Future<void> showPageOnlineDocument(
   bool isAlert = false,
 }) async {
   // Vérification des données cellulaires pour la lecture en ligne
-  if (!await hasInternetConnection(context: GlobalKeyService.mainPageKey.currentContext, type: "stream")) {
+  if (!await ensureOnlineAccess()) {
     return;
   }
   final dm = publication.documentsManager!;
@@ -1292,7 +1299,7 @@ Future<void> _showPageOnlineBibleChapter(
   List<String>? wordsSelected,
 }) async {
   // Vérification des données cellulaires pour la lecture en ligne
-  if (!await hasInternetConnection(context: GlobalKeyService.mainPageKey.currentContext, type: "stream")) {
+  if (!await ensureOnlineAccess()) {
     return;
   }
   final dm = bible.documentsManager!;

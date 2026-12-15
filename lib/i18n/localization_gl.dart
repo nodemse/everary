@@ -541,6 +541,9 @@ class AppLocalizationsGl extends AppLocalizations {
   String get action_reading_mode => 'Modo lectura';
 
   @override
+  String get action_hide_highlights => 'Agochar realces';
+
+  @override
   String get action_refresh => 'Actualizar';
 
   @override

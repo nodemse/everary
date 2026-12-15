@@ -71,18 +71,12 @@ Future<Map<String, String>> fetchDailyTextsAhead(Publication publication, {int d
     return {};
   }
 
-  final manager = publication.datedTextManager;
-  Database db;
-  bool shouldClose = false;
-  if (manager != null && manager.isReady) {
-    if (!manager.database.isOpen) {
-      manager.database = await openReadOnlyDatabase(publication.databasePath!);
-    }
-    db = manager.database;
-  } else {
-    db = await openReadOnlyDatabase(publication.databasePath!);
-    shouldClose = true;
-  }
+  // Connexion dédiée : la connexion partagée du datedTextManager peut être fermée par ailleurs
+  // (changement de jour, fermeture de la publication…) pendant la boucle → `database_closed`.
+  // singleInstance: false est indispensable : sinon sqflite renvoie la MÊME instance native que celle du manager
+  // (même chemin), et sa fermeture ailleurs ferme aussi la nôtre.
+  final Database db = await openReadOnlyDatabase(publication.databasePath!, singleInstance: false);
+  const bool shouldClose = true;
 
   try {
     final DateTime now = DateTime.now();

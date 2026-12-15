@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.2.10 (15/12/2026)](#v2210-15122026)
 - [v2.2.9 (15/12/2026)](#v229-15122026)
 - [v2.2.8 (15/12/2026)](#v228-15122026)
 - [v2.2.7 (15/12/2026)](#v227-15122026)
@@ -77,9 +78,20 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 
 ---
 
+## v2.2.10 (15/12/2026)
+
+- **Clavier des notes (ajout d'un document / média / publication)** – Le choix du lien (recherche, liste, ID de document, titre du lien) se fait maintenant DANS la page, avec un seul champ de saisie qui ne perd jamais le focus : le clavier ne se ferme ni ne se rouvre plus à aucune étape, et la note ne bouge pas (avant, les dialogues Flutter prenaient le focus clavier à la WebView, d'où les fermetures/réouvertures). Flutter ne fournit plus que les données (`noteLinkItems`, `noteLinkDocument`, `registerNoteLinkHandlers`). Valable dans les documents, les notes seules et le texte du jour. Habillage du nouveau design (en-tête avec titre centré et croix `jwi-x`, coins arrondis), champ de saisie qui ne dépasse plus de la fenêtre ; si le curseur de la note est perdu pendant le choix, le lien est inséré à la fin de la note au lieu de ne rien insérer. Le sélecteur est centré verticalement entre l'app bar (si elle est affichée) et le clavier, et se réadapte quand le clavier s'ouvre ou se ferme (clavier fermé : jusqu'aux barres du bas). Un toucher dans le sélecteur ne ferme plus l'édition de la note (c'était la cause du lien jamais inséré et du clavier fermé dans les documents). Nouvelles clés `ne_cancel`, `ne_search`, `ne_noResults`, `ne_linkText`.
+- **Curseur toujours visible avec les popovers et dialogues de la note** – Ouvrir les icônes, les couleurs, la date, la grille ou le lien ne tire plus la note vers le champ du popover : la note défile seulement ce qu'il faut pour que l'endroit où l'on écrit reste visible au-dessus (ou au-dessous) de ce qui le recouvre, et se recale si le dialogue change de taille (recherche).
+- **Listes de versets** – « Gn 3:15, 16 » est reconnu et reste UN SEUL lien : après un verset validé en lien, « , 16 » (ou « , 17-18 ») s'ajoute au même lien, autant de fois qu'on veut (« Gn 3:15, 17-18, 20 »). L'adresse du lien contient alors plusieurs plages séparées par des virgules (`jwpub://b/NWTR/1:3:15-1:3:15,1:3:16-1:3:16`) ; dans un document, une seule fenêtre affiche tous les versets ; ailleurs, le chapitre s'ouvre de la première à la dernière plage ; Copier / « : » écrivent le texte de tous les versets.
+- **Versets dans les notes** – Appui long sur un verset (lien) : une barre grise, comme celles du document, propose Copier (« Jean 3:16 Car Dieu… » dans le presse-papiers), Ouvrir dans une fenêtre et Écrire le verset dans la note (si la note est en édition). Après une référence validée en lien (« Jn 3:16 »), taper « : » écrit le texte du verset à la suite (« Jn 3:16 : Car Dieu a tant aimé… »). Le texte vient de la première Bible de la liste (nouveau handler `noteVerseText`) ; sans Bible téléchargée, rien n'est écrit. Nouvelles clés `ne_copy`, `ne_openInWindow`, `ne_writeVerse`.
+- **Bouton « lien » des notes** – Ouvre le même dialogue que le choix d'un document : deux champs, l'adresse et le texte à afficher (préremplis avec le texte sélectionné ou le lien existant, adresse invalide signalée en rouge). Le texte du lien d'un document / d'une publication / d'un média s'appelle maintenant « Texte à afficher ».
+- **`webview_plus` 1.0.6 et 1.0.7** – Nouvelle méthode `showSoftKeyboard()` (Android : `InputMethodManager.showSoftInput` sur la WebView ; no-op sur le web depuis la 1.0.7). Plus utilisée pour les notes depuis le choix du lien dans la page.
+- **Widget du texte du jour** – Au démarrage, la lecture des textes des 14 prochains jours échouait avec « database_closed » : la base de la publication était fermée ailleurs pendant la lecture. Elle ouvre maintenant sa propre connexion en lecture seule, indépendante de la connexion partagée (`singleInstance: false`), puis la referme à la fin.
+- **Widgets de l'écran d'accueil en debug** – La mise à jour et l'épinglage échouaient (« ClassNotFoundException … WidgetProvider ») : le plugin cherchait les classes dans `nodemse.app.everary.debug` (applicationId avec suffixe) alors qu'elles sont dans `nodemse.app.everary`. Le nom complet de la classe est maintenant fourni (`qualifiedAndroidName`).
+- **Surlignages d'un document en ligne** – Ouvert pour la première fois depuis l'historique (publication non téléchargée), un document n'affichait pas ses surlignages : leur chargement était sauté parce que la page était déjà marquée « lue ». Le chargement a maintenant son propre indicateur (documents et texte du jour).
+
 ## v2.2.9 (15/12/2026)
 
-- **Surlignages d'un document en ligne** – Ouvert pour la première fois depuis l'historique (publication non téléchargée), un document n'affichait pas ses surlignages : leur chargement était sauté parce que la page était déjà marquée « lue ». Le chargement a maintenant son propre indicateur (documents et texte du jour).
 - **Clavier des notes** – Chercher une icône ou une date, ou fermer un menu de la barre d'outils, ne referme plus le clavier : le focus revient à la note avant que le champ du menu ne disparaisse.
 - **Image dans une note** – Une ligne vide est ajoutée sous l'image et le curseur s'y place, on peut écrire juste en dessous.
 - **Ajout d'un document / média / publication dans une note** – La fenêtre du bas ne monte plus et ne descend plus pendant le dialogue de choix : elle garde sa position tant que le dialogue est ouvert.
@@ -112,7 +124,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - **Barres de recherche** – Plus de contour de la couleur primaire au focus. Hauteur minimale de 48 dp identique dans la barre de l'app et dans les dialogs.
 - **Favoris** – L'image du document s'affiche dès l'accueil pour une publication téléchargée, sans avoir à ouvrir la publication avant.
 - **Rapport de prédication** – « Ajouter un compagnon » a maintenant le même fond que « Sélectionner l'étudiant » (couleur d'accentuation).
-- **Page Adoration** – Mon assemblée s'affiche bien par défaut : la recherche de l'assemblée du profil échouait (la colonne Guid n'était pas lue) et l'app retombait sur la première de la liste.
+- **Page Culte** – Mon assemblée s'affiche bien par défaut : la recherche de l'assemblée du profil échouait (la colonne Guid n'était pas lue) et l'app retombait sur la première de la liste.
 
 ## v2.2.6 (15/12/2026)
 
@@ -295,12 +307,12 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - **Fenêtre ancrée en bas – saisie d’une note** – Quand on écrit dans la première fenêtre ancrée en bas (portrait), la grande marge basse (barres + clavier) est maintenue pendant toute la saisie : le texte de la note ne se retrouve plus sous la zone visible.
 - **Conserver les barres système** – En ouvrant une publication (ou un lien) depuis un document, puis en revenant en arrière, les barres système ne sont plus masquées quand ce réglage est activé.
 
-- **Android – numéro de build** – Le numéro de build (`versionCode`) est désormais calculé à partir de la version (2.1.2 → 20102), au lieu du numéro d’exécution du CI : un APK compilé sur un autre PC ne peut plus bloquer la mise à jour (« Application non installée »). Un APK de test (clé de debug) ou d’une autre clé doit toujours être désinstallé une fois avant de passer à la version publiée.
-- **Android – builds de debug** – Les builds de debug sont signés avec la clé de release quand `android/key.properties` existe : un build de test et la version publiée s’installent l’un par-dessus l’autre sans désinstaller (donc sans perdre les données).
+- **Android – numéro de build** – Le numéro de build (`versionCode`) est désormais calculé à partir de la version (2.1.2 → 20102), au lieu du numéro d’exécution du CI : un APK compilé sur un autre PC ne peut plus bloquer la mise à jour (« Application non installée »). Un APK de test (clé de debug) ou d’une autre clé doit toujours être désinstallé une fois avant de passer à la version publiée.
+- **Android – builds de debug** – Les builds de debug sont signés avec la clé de release quand `android/key.properties` existe : un build de test et la version publiée s’installent l’un par-dessus l’autre sans désinstaller (donc sans perdre les données).
 
 ### 📄 Licence
 
-- **Licence MIT** – Le code source d’Everary est publié sous licence MIT (fichier `LICENSE`).
+- **Licence MIT** – Le code source d’Everary est publié sous licence MIT (fichier `LICENSE`).
 
 ---
 

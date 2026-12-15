@@ -533,6 +533,9 @@ class AppLocalizationsAs extends AppLocalizations {
   String get action_reading_mode => 'পঢ়াৰ মোড';
 
   @override
+  String get action_hide_highlights => 'হাইলাইট লুকুৱাওক';
+
+  @override
   String get action_refresh => 'ৰিফ্ৰেশ্ব কৰক';
 
   @override

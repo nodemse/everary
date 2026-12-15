@@ -585,6 +585,26 @@ function wireEditor(card) {
         if (e.inputType === 'deleteContentBackward' && dropLinkIcon(card)) e.preventDefault();
     });
 
+    // Appui long sur un verset : barre grise (copier / ouvrir dans une fenêtre / écrire le verset dans la note)
+    const lp = { t: 0, x: 0, y: 0, fired: false };
+    const verseLinkOf = t => { const a = t && t.closest && t.closest('a.jw-verse'); return a && editor.contains(a) ? a : null; };
+    const openVerseTb = a => { lp.fired = true; lp.t = 0; showVerseToolbar(card, a); };
+    editor.addEventListener('pointerdown', e => {
+        lp.fired = false; clearTimeout(lp.t); lp.t = 0;
+        const a = verseLinkOf(e.target);
+        if (!a || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        lp.x = e.clientX; lp.y = e.clientY;
+        lp.t = setTimeout(() => openVerseTb(a), 450);
+    }, true);
+    editor.addEventListener('pointermove', e => { if (lp.t && Math.hypot(e.clientX - lp.x, e.clientY - lp.y) > 10) { clearTimeout(lp.t); lp.t = 0; } });
+    ['pointerup', 'pointercancel'].forEach(t => editor.addEventListener(t, () => { clearTimeout(lp.t); lp.t = 0; }, true));
+    editor.addEventListener('contextmenu', e => {                              // appui long natif / clic droit : même barre, sans menu du système
+        const a = verseLinkOf(e.target);
+        if (!a) return;
+        e.preventDefault();
+        if (!lp.fired) openVerseTb(a);
+    });
+
     // Lien : un toucher ouvre le lien SANS donner le focus à l'éditeur (donc pas de clavier)
     let editorWasFocused = false;
     editor.addEventListener('pointerdown', () => { editorWasFocused = document.activeElement === editor; }, true);
@@ -601,7 +621,7 @@ function wireEditor(card) {
         if (!/^(delete|history|format)/.test(type)) {
             const sel = getSelection(), node = sel.anchorNode;
             if (sel.isCollapsed && node && node.nodeType === 3 && sel.anchorOffset > 0 && DELIMITER.test(node.data[sel.anchorOffset - 1])) tryAutoLink(card, 1);
-            if (e.data === ':') tryColonIcon(card);
+            if (e.data === ':') { tryColonIcon(card); tryColonVerse(card); }
         }
         if (/^delete/.test(type)) cleanupLists(card);                          // suppression : pas de liste vide ni de numérotation cassée
         onEditorChanged(card);
@@ -622,6 +642,7 @@ function wireEditor(card) {
         }
         const a = e.target.closest && e.target.closest('a');
         if (a && editor.contains(a)) {
+            if (lp.fired) { lp.fired = false; e.preventDefault(); e.stopPropagation(); return; }   // fin d'un appui long : pas d'ouverture
             e.preventDefault(); e.stopPropagation();
             // On ouvre un verset / une publication / un lien : le clavier doit se fermer (avant, il restait
             // ouvert s'il l'était, ou s'ouvrait au tap)
@@ -665,8 +686,13 @@ function dropLinkIcon(card) {
 
 function openHref(href, el) {
     if (hooks.openLink) { hooks.openLink(href, el); return; }
-    const m = href.match(/^jwpub:\/\/b\/([^/]+)\/(\d+):(\d+):(\d+)-(\d+):(\d+):(\d+)$/);
-    if (m) callFlutter('openVerse', { href, book: +m[2], chapter: +m[3], verse: +m[4], lastBook: +m[5], lastChapter: +m[6], lastVerse: +m[7] });
+    // Lien de verset : une ou plusieurs plages séparées par des virgules ; on ouvre de la première à la dernière
+    const mm = href.match(/^jwpub:\/\/b\/([^/]+)\/(\d+:\d+:\d+-\d+:\d+:\d+(?:,\d+:\d+:\d+-\d+:\d+:\d+)*)$/);
+    if (mm) {
+        const segs = mm[2].split(',');
+        const f = segs[0].split(/[:-]/).map(Number), l = segs[segs.length - 1].split(/[:-]/).map(Number);
+        callFlutter('openVerse', { href, book: f[0], chapter: f[1], verse: f[2], lastBook: l[3], lastChapter: l[4], lastVerse: l[5] });
+    }
     else if (/^jwpub:\/\/[dpm]\//i.test(href)) callFlutter('openJwLink', { href });
     else if (/^(https?:|mailto:|tel:)/i.test(href)) callFlutter('openLink', { url: href });
 }
@@ -829,7 +855,8 @@ function buildToolbar(card) {
                 try { localStorage.setItem('ne-spell', spellOn ? '1' : '0'); } catch (_) {}
                 cards.forEach(set => set.forEach(c => { c.editor.spellcheck = spellOn; c.titleEl.spellcheck = spellOn; c.editor.setAttribute('spellcheck', String(spellOn)); updateToolbar(c); }));
                 break;
-            case 'color': case 'link': case 'date': case 'grid': case 'icon': togglePopover(card, act, btn); break;   // lien : ajoute ou modifie l'adresse
+            case 'link': pickLinkDialog(card); break;                                  // lien : adresse + texte à afficher
+            case 'color': case 'date': case 'grid': case 'icon': togglePopover(card, act, btn); break;
             case 'undo': case 'redo': exec(card, act); break;
             case 'outdent': case 'indent': exec(card, act); break;
             case 'checklist': toggleChecklist(card); break;
@@ -842,6 +869,59 @@ function buildToolbar(card) {
     });
 }
 
+/* ---------- le curseur de la note reste visible quand un popover / un dialogue recouvre la page ---------- */
+function caretClientRect(card) {
+    const base = card.range;
+    if (!base || !base.startContainer || !base.startContainer.isConnected) return null;
+    const r = base.cloneRange(); r.collapse(false);
+    let rc = r.getClientRects()[0];
+    if (!rc || (!rc.width && !rc.height)) {
+        const n = r.startContainer.nodeType === 3 ? r.startContainer.parentElement : r.startContainer;
+        rc = n && n.getBoundingClientRect ? n.getBoundingClientRect() : null;
+    }
+    return rc;
+}
+function noteScroller(card) {
+    if (typeof findEditScroller === 'function') { try { const s = findEditScroller(card.editor); if (s) return s; } catch (_) {} }
+    return document.getElementById('ne-scroll');
+}
+function restoreRevealPad(card) {
+    const p = card._revealPad;
+    if (!p) return;
+    card._revealPad = null;
+    const top = p.sc.scrollTop;
+    p.sc.style.paddingBottom = p.orig;
+    p.sc.scrollTop = top;
+}
+// `cover` = rectangle (viewport) de l'élément qui recouvre la page. Si le curseur de la note est dessous (ou dedans),
+// on fait défiler la note pour l'amener juste au-dessus (ou au-dessous si c'est plus court) de cet élément.
+function revealCaretFrom(card, cover) {
+    const c = caretClientRect(card), sc = noteScroller(card);
+    if (!c || !sc || !cover) return;
+    const m = 12, sr = sc.getBoundingClientRect();
+    let topLimit = sr.top + m;
+    try { if (typeof barsInsetTop === 'function' && sc === (typeof pageCenter !== 'undefined' ? pageCenter : null)) topLimit = Math.max(topLimit, barsInsetTop(progressiveBars ? barsProgress : (controlsVisible ? 1 : 0)) + m); } catch (_) {}
+    const botLimit = Math.min(sr.bottom, window.innerHeight) - m;
+    const hidden = c.bottom > cover.top - m && c.top < cover.bottom + m && c.right > cover.left - 4 && c.left < cover.right + 4;
+    if (!hidden) return;
+    const dAbove = c.bottom + 6 - (cover.top - m);             // > 0 : faire défiler vers le bas du contenu
+    const dBelow = c.top - (cover.bottom + m);                  // < 0 : faire défiler vers le haut du contenu
+    const okAbove = c.top - dAbove >= topLimit;
+    const okBelow = c.bottom - dBelow <= botLimit;
+    let delta = dAbove;
+    if (okAbove && okBelow) delta = Math.abs(dAbove) <= Math.abs(dBelow) ? dAbove : dBelow;
+    else if (okBelow) delta = dBelow;
+    if (Math.abs(delta) < 1) return;
+    if (delta > 0) {                                           // fin de contenu : on ajoute la place manquante
+        const shortfall = sc.scrollTop + delta - (sc.scrollHeight - sc.clientHeight);
+        if (shortfall > 0.5) {
+            if (!card._revealPad) card._revealPad = { sc, orig: sc.style.paddingBottom };
+            sc.style.paddingBottom = Math.ceil((parseFloat(getComputedStyle(sc).paddingBottom) || 0) + shortfall) + 'px';
+        }
+    }
+    sc.scrollTop += delta;
+}
+
 /* ---------- popovers (couleur, lien) : un par carte, dans la barre ---------- */
 const POPOVER_ACTS = new Set(['color', 'link', 'date', 'grid', 'icon']);
 function closePopover(card) {
@@ -850,6 +930,7 @@ function closePopover(card) {
     // sinon Android voit le champ disparaître, referme le clavier puis le rouvre.
     if (ae && card.popover.contains(ae) && card.editing !== false) { try { restoreRange(card); } catch (_) {} }
     card.popover.hidden = true; card.popover.innerHTML = ''; card.popoverKind = null;
+    restoreRevealPad(card);
 }
 function togglePopover(card, kind, btn) {
     if (card.popoverKind === kind) { closePopover(card); return; }
@@ -867,6 +948,8 @@ function togglePopover(card, kind, btn) {
     pop.style.left = Math.max(0, Math.min(br.left - wr.left, wr.width - pop.offsetWidth)) + 'px';
     const inp = pop.querySelector('input');
     if (inp) setTimeout(() => { inp.focus(); inp.select(); }, 0);
+    // La note défile pour que l'endroit où l'on écrit reste visible (au-dessus du popover) ; 2e passage après l'ouverture du clavier
+    [60, 350].forEach(ms => setTimeout(() => { if (card.popoverKind === kind && !pop.hidden) revealCaretFrom(card, pop.getBoundingClientRect()); }, ms));
 }
 
 function buildColorPopover(card) {
@@ -1066,15 +1149,270 @@ function removeLink(card) {
     } else exec(card, 'unlink');
 }
 
-async function pickRefLink(card, kind) {                                   // le dialogue (liste + recherche) est côté Flutter
+/* Choix d'un lien (document / publication / média) : recherche + liste + titre du lien, DANS la page.
+   Un seul <input> sert aux trois étapes et ne perd JAMAIS le focus : le clavier (déjà ouvert sur la note) ne bouge pas.
+   (Les anciens dialogues Flutter déplaçaient le focus vers Flutter : Android fermait et rouvrait le clavier à chaque étape.)
+   Flutter ne fournit que les données : handlers 'noteLinkItems' et 'noteLinkDocument' (note_webview_actions.dart). */
+function openLinkPicker(kind, opts) {
+    opts = opts || {};
+    const card = opts.card;
+    return new Promise(resolve => {
+        const ov = document.createElement('div');
+        ov.className = 'ne-lp';
+        // Même habillage que les dialogues du nouveau design : en-tête avec titre centré et croix (jwi-x) à droite
+        ov.innerHTML = '<div class="ne-lp-box"><div class="ne-lp-header"><span class="ne-lp-spacer"></span><span class="ne-lp-title"></span>'
+            + '<button type="button" class="ne-lp-close jwf-jw-icons-all jwi-x"></button></div>'
+            + '<div class="ne-lp-body"><input class="ne-lp-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">'
+            + '<input class="ne-lp-input ne-lp-input2" type="text" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" style="display:none"></div>'
+            + '<div class="ne-lp-list"></div>'
+            + '<div class="ne-lp-btns"><button type="button" class="ne-lp-ok"></button></div></div>';
+        const box = ov.firstChild;
+        const titleEl = box.querySelector('.ne-lp-title'), input = box.querySelector('.ne-lp-input'), input2 = box.querySelector('.ne-lp-input2'), list = box.querySelector('.ne-lp-list');
+        const closeBtn = box.querySelector('.ne-lp-close'), okBtn = box.querySelector('.ne-lp-ok'), btns = box.querySelector('.ne-lp-btns');
+        okBtn.textContent = L('ok');
+        document.body.appendChild(ov);
+        input.focus();                                                        // dans le geste de l'utilisateur : le clavier reste ouvert
+
+        let closed = false, mode = 'loading', items = [], picked = null;      // mode : loading | list | docid | label | url (adresse + texte)
+        const kbNow = () => {
+            let k = 0;
+            try { if (typeof keyboardInset === 'function') k = keyboardInset(); } catch (_) {}
+            return k || parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ne-kb')) || 0;
+        };
+        // Espace libre = entre l'app bar (si affichée) et le clavier ; clavier fermé : jusqu'aux barres du bas (ou au bord de l'écran)
+        const bars = () => {
+            try {
+                if (typeof barsInsetTop === 'function') {
+                    const r = progressiveBars ? barsProgress : (controlsVisible ? 1 : 0);
+                    return { top: barsInsetTop(r) || 0, bottom: (typeof barsInsetBottom === 'function' ? barsInsetBottom(r) : 0) || 0 };
+                }
+            } catch (_) {}
+            return { top: 0, bottom: 0 };
+        };
+        const place = () => {                                                 // boîte centrée verticalement dans l'espace libre
+            const k = kbNow(), b = bars();
+            const top = b.top, bottom = k > 0 ? k : b.bottom;
+            const avail = Math.max(160, window.innerHeight - top - bottom);
+            box.style.maxHeight = (avail - 16) + 'px';
+            box.style.top = Math.max(top, top + (avail - box.offsetHeight) / 2) + 'px';
+            // Le curseur de la note ne doit jamais rester caché derrière la boîte : la note défile au-dessus / au-dessous
+            if (card) {
+                const rc = box.getBoundingClientRect(), key = Math.round(rc.top) + ':' + Math.round(rc.height);
+                if (key !== box._rk) { box._rk = key; revealCaretFrom(card, rc); }
+            }
+        };
+        place();
+        const timer = setInterval(place, 250);
+        const finish = v => {
+            if (closed) return;
+            closed = true; clearInterval(timer);
+            resolve(v);
+            queueMicrotask(() => { ov.remove(); if (card) restoreRevealPad(card); });   // retiré APRÈS que l'appelant a rendu le focus à la note
+        };
+
+        const norm = x => String(x || '').toLowerCase();
+        const render = () => {
+            if (mode === 'loading') { list.innerHTML = '<div class="ne-lp-empty">…</div>'; return; }
+            if (mode !== 'list') { list.innerHTML = ''; return; }
+            const q = norm(input.value.trim());
+            const shown = (q ? items.filter(i => norm(i.label).includes(q) || norm(i.subtitle).includes(q)) : items).slice(0, 200);
+            list.innerHTML = shown.length ? shown.map((it, n) =>
+                `<div class="ne-lp-item" data-n="${n}"><div class="ne-lp-l">${esc(it.label)}</div>${it.subtitle ? `<div class="ne-lp-s">${esc(it.subtitle)}</div>` : ''}</div>`).join('')
+                : `<div class="ne-lp-empty">${esc(L('noResults'))}</div>`;
+            list._shown = shown;
+        };
+        const setField = (m, title, value, placeholder, inputMode) => {
+            mode = m; titleEl.textContent = title || '';
+            input.value = value || ''; input.placeholder = placeholder || ''; input.inputMode = inputMode || 'text';
+            btns.style.display = (m === 'docid' || m === 'label' || m === 'url') ? '' : 'none';
+            input2.style.display = m === 'url' ? '' : 'none';
+            render();
+            place();
+        };
+        const load = async args => {
+            setField('loading', titleEl.textContent, '', L('search'));
+            let r = null;
+            try { r = await callFlutter('noteLinkItems', Object.assign({ kind }, args)); } catch (_) {}
+            if (closed) return;
+            items = (r && r.items) || [];
+            setField('list', (r && r.title) || '', '', L('search'));
+        };
+        const toLabel = (href, label) => { picked = { href, label }; setField('label', L('linkText'), label, L('linkText')); input.select(); };
+        const choose = async it => {
+            if (!it) return;
+            if (it.final) return toLabel(it.value, it.label);
+            if (it.value === 'manual') return setField('docid', 'ID du document', '', 'Ex: 202026120', 'numeric');
+            const m = /^pub:(\d+)$/.exec(it.value);
+            if (m) { await load({ step: 'docs', pub: +m[1] }); }
+        };
+        const submit = async () => {
+            const v = input.value.trim();
+            if (mode === 'list') { choose((list._shown || [])[0]); return; }
+            if (mode === 'docid') {
+                if (!/^\d+$/.test(v)) return;
+                const docId = parseInt(v, 10);
+                const r = await callFlutter('noteLinkDocument', { docId });
+                if (!closed && r && r.href) toLabel(r.href, r.label);
+                return;
+            }
+            if (mode === 'url') {
+                const url = normalizeUrl(v);
+                if (!url) { input.classList.add('ne-lp-bad'); input.focus(); return; }
+                finish({ href: url, label: input2.value.trim() });
+                return;
+            }
+            if (mode === 'label' && v) finish({ href: picked.href, label: v });
+        };
+
+        input.addEventListener('input', () => { input.classList.remove('ne-lp-bad'); if (mode === 'list') render(); });
+        input.addEventListener('keydown', e => {
+            if (e.key === 'Enter') { e.preventDefault(); if (mode === 'url' && normalizeUrl(input.value)) input2.focus(); else submit(); }
+            else if (e.key === 'Escape') { e.preventDefault(); finish(null); }
+        });
+        input2.addEventListener('keydown', e => {
+            if (e.key === 'Enter') { e.preventDefault(); submit(); }
+            else if (e.key === 'Escape') { e.preventDefault(); finish(null); }
+        });
+        // Toucher la liste / un bouton ne doit pas retirer le focus du champ (sinon le clavier se ferme)
+        ov.addEventListener('mousedown', e => { if (e.target !== input && e.target !== input2) e.preventDefault(); });
+        input.addEventListener('blur', () => { setTimeout(() => { if (!closed && document.activeElement !== input && !ov.querySelector(':focus')) input.focus(); }, 0); });
+        list.addEventListener('click', e => {
+            const row = e.target.closest('.ne-lp-item');
+            if (row) choose((list._shown || [])[+row.dataset.n]);
+        });
+        okBtn.addEventListener('click', submit);
+        closeBtn.addEventListener('click', () => finish(null));
+        ov.addEventListener('click', e => { if (e.target === ov) finish(null); });
+
+        btns.style.display = 'none';
+        render();
+        if (kind === 'link') {                                                 // lien libre : adresse + texte à afficher (pas de liste)
+            setField('url', L('link'), opts.url, L('linkUrl'), 'url');
+            input2.value = opts.text || ''; input2.placeholder = L('linkText');
+            place();
+        } else load({ step: 'root' });
+    });
+}
+
+async function pickRefLink(card, kind) {
     saveRange(card);
-    window.__neHoldKeyboard = true;                                         // la fenêtre du bas garde sa position pendant le dialogue Flutter
     let res = null;
-    try { res = await callFlutter('pickNoteLink', { kind }); }
-    finally { setTimeout(() => { window.__neHoldKeyboard = false; }, 500); }
-    if (!res || !res.href || !linkKind(res.href)) { try { restoreRange(card); } catch (_) {} return; }
-    restoreRange(card);
+    try { res = await openLinkPicker(kind, { card }); } catch (e) { console.error('openLinkPicker:', e); }
+    restoreRange(card);                                                       // focus rendu à la note avant que le champ du sélecteur ne disparaisse
+    // Curseur perdu ou périmé (nœuds remplacés pendant le choix) : on écrit à la fin de la note plutôt que de ne rien insérer
+    try {
+        const root = card.active || card.editor, sel = getSelection();
+        if (!sel.rangeCount || !root.contains(sel.anchorNode)) {
+            const r = document.createRange(); r.selectNodeContents(root); r.collapse(false);
+            sel.removeAllRanges(); sel.addRange(r);
+        }
+    } catch (e) { console.error('pickRefLink caret:', e); }
+    if (!res || !res.href || !linkKind(res.href)) return;
     exec(card, 'insertHTML', `<a href="${esc(res.href)}" class="${linkKind(res.href) === 'b' ? 'jw-verse' : 'jw-ref'}">${iconHtml(linkKind(res.href))}${esc(res.label || res.href)}</a>&nbsp;`);
+}
+
+/* Lien libre (bouton « lien ») : adresse + texte à afficher, même dialogue que le choix document / publication / média */
+async function pickLinkDialog(card) {
+    saveRange(card);
+    const existing = closestIn(card, 'a');
+    const sel0 = getSelection();
+    const selText = (!existing && sel0.rangeCount && !sel0.isCollapsed && cardFromSelection() === card) ? sel0.toString() : '';
+    let res = null;
+    try { res = await openLinkPicker('link', { card, url: existing ? existing.getAttribute('href') : '', text: existing ? existing.textContent : selText }); }
+    catch (e) { console.error('openLinkPicker(link):', e); }
+    restoreRange(card);
+    if (!res || !res.href) return;
+    const text = res.label || res.href;
+    if (existing && card.editor.contains(existing)) {                          // lien existant : adresse (et texte s'il a changé)
+        existing.setAttribute('href', res.href);
+        existing.classList.remove('jw-verse', 'jw-ref');
+        existing.querySelectorAll('.jw-ico').forEach(i => i.remove());
+        if (existing.textContent !== text) existing.textContent = text;
+        onEditorChanged(card);
+        return;
+    }
+    try {
+        const root = card.active || card.editor, sel = getSelection();
+        if (!sel.rangeCount || !root.contains(sel.anchorNode)) {
+            const r = document.createRange(); r.selectNodeContents(root); r.collapse(false);
+            sel.removeAllRanges(); sel.addRange(r);
+        }
+    } catch (e) { console.error('pickLinkDialog caret:', e); }
+    if (!getSelection().isCollapsed && getSelection().toString() === text) exec(card, 'createLink', res.href);   // texte inchangé : garde la mise en forme
+    else exec(card, 'insertHTML', `<a href="${esc(res.href)}">${esc(text)}</a>&nbsp;`);
+}
+
+/* ---------- verset : barre grise de l'appui long + « : » après une référence ---------- */
+let verseTb = null;
+function closeVerseToolbar() {
+    if (!verseTb) return;
+    verseTb.remove(); verseTb = null;
+    document.removeEventListener('pointerdown', onVerseTbOutside, true);
+    window.removeEventListener('scroll', closeVerseToolbar, true);
+}
+function onVerseTbOutside(e) { if (verseTb && !verseTb.contains(e.target)) closeVerseToolbar(); }
+
+// Texte du verset (Flutter lit la Bible téléchargée) écrit dans la note, après la référence : « Jean 3:16 : Car Dieu… »
+async function writeVerseAfter(card, a) {
+    const res = await callFlutter('noteVerseText', { href: a.getAttribute('href') });
+    if (!res || !res.text || !a.isConnected) return;
+    const sel = getSelection(), r = document.createRange();
+    card.editor.focus();
+    r.setStartAfter(a); r.collapse(true);
+    sel.removeAllRanges(); sel.addRange(r);
+    document.execCommand('insertText', false, ' : ' + res.text);
+    onEditorChanged(card);
+}
+
+// Un « : » tapé juste après une référence de verset validée (lien) écrit le texte du verset à la suite
+async function tryColonVerse(card) {
+    const sel = getSelection();
+    if (!sel.rangeCount || !sel.isCollapsed) return;
+    const node = sel.anchorNode, off = sel.anchorOffset;
+    if (!node || node.nodeType !== 3 || !card.editor.contains(node) || off < 1 || node.data[off - 1] !== ':') return;
+    if (!/^[\s\u00a0]*$/.test(node.data.slice(0, off - 1))) return;           // rien d'autre que des espaces entre le lien et « : »
+    const a = node.previousSibling;
+    if (!a || a.nodeType !== 1 || !a.matches('a.jw-verse')) return;
+    const res = await callFlutter('noteVerseText', { href: a.getAttribute('href') });
+    if (!res || !res.text || !node.isConnected || node.data[off - 1] !== ':') return;
+    const r = document.createRange(), s2 = getSelection();
+    r.setStart(node, off); r.collapse(true);
+    card.editor.focus(); s2.removeAllRanges(); s2.addRange(r);
+    document.execCommand('insertText', false, ' ' + res.text);
+    onEditorChanged(card);
+}
+
+function showVerseToolbar(card, a) {
+    closeVerseToolbar();
+    const href = a.getAttribute('href') || '';
+    const canWrite = !!card.editing && !globalReadOnly();
+    const defs = [
+        ['jwi-document-stack', () => callFlutter('noteVerseText', { href, copy: true, label: a.textContent })],                 // copier
+        ['jwi-square-arrow-up-right', () => openHref(href, a)],                                           // ouvrir dans une fenêtre
+    ];
+    if (canWrite) defs.push(['jwi-text-pencil', () => writeVerseAfter(card, a)]);                         // écrire le verset dans la note
+    const tb = document.createElement('div');
+    tb.className = 'toolbar ne-vtb';                                           // même habillage gris que les barres du document
+    tb.style.cssText = 'position:fixed;opacity:1;transform:none;z-index:100004;left:0;top:0;';
+    const titles = { 'jwi-document-stack': L('copy'), 'jwi-square-arrow-up-right': L('openInWindow'), 'jwi-text-pencil': L('writeVerse') };
+    defs.forEach(([icon, fn]) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'toolbar-button jwf-jw-icons-all ' + icon; b.title = titles[icon] || '';
+        b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); closeVerseToolbar(); fn(); });
+        tb.appendChild(b);
+    });
+    tb.addEventListener('mousedown', e => e.preventDefault());                 // ne vole pas le focus de la note (le clavier reste)
+    document.body.appendChild(tb);
+    verseTb = tb;
+    const rc = a.getClientRects()[0] || a.getBoundingClientRect(), w = tb.offsetWidth, h = tb.offsetHeight;
+    let top = rc.top - h - 8;
+    let minTop = 8;
+    try { if (typeof barsInsetTop === 'function') minTop = barsInsetTop(progressiveBars ? barsProgress : (controlsVisible ? 1 : 0)) + 4; } catch (_) {}
+    if (top < minTop) top = rc.bottom + 8;                                    // pas de place au-dessus : en dessous
+    tb.style.top = Math.round(top) + 'px';
+    tb.style.left = Math.round(Math.min(Math.max(8, rc.left + rc.width / 2 - w / 2), window.innerWidth - w - 8)) + 'px';
+    document.addEventListener('pointerdown', onVerseTbOutside, true);
+    window.addEventListener('scroll', closeVerseToolbar, true);
 }
 
 /* ---------- majuscules : Aa -> AA -> aa ---------- */
@@ -1617,6 +1955,29 @@ function suggestionsFor(ref) {
 const verseHref = (b, ch, v1, v2) => `jwpub://b/${BIBLE_SYMBOL}/${b.n}:${ch}:${v1}-${b.n}:${ch}:${v2}`;
 const refLabel = r => `${r.book.abbr || r.book.name} ${r.book.single ? '' : r.ch + bible.cvSep}${r.v1}${r.v2 !== r.v1 ? '-' + r.v2 : ''}`;
 
+// « Gn 3:15, 16 » : après un lien de verset, « , 16 » (ou « , 16-18 ») devient un lien du même livre et du même chapitre
+function tryContinueVerseList(card, node, end, delimLen) {
+    const prev = node.previousSibling;
+    if (!prev || prev.nodeType !== 1 || !prev.matches('a.jw-verse')) return false;
+    const m = /^([\s\u00a0]*[,;][\s\u00a0]*)(\d{1,3})(?:[-\u2013\u2014](\d{1,3}))?$/.exec(node.data.slice(0, end));
+    if (!m) return false;
+    // Adresse : une ou plusieurs plages « livre:chap:verset-livre:chap:verset » séparées par des virgules (un seul lien)
+    const href = prev.getAttribute('href') || '';
+    const hm = /^(jwpub:\/\/b\/[^/]+\/)(\d+:\d+:\d+-\d+:\d+:\d+(?:,\d+:\d+:\d+-\d+:\d+:\d+)*)$/.exec(href);
+    if (!hm) return false;
+    const last = hm[2].split(',').pop().split(/[:-]/).map(Number);             // [b, c, v1, b, c, v2]
+    if (last[0] !== last[3] || last[1] !== last[4]) return false;               // même livre et même chapitre
+    const v1 = +m[2], v2 = m[3] ? +m[3] : v1;
+    if (v1 < 1 || v2 < v1) return false;
+    prev.setAttribute('href', `${href},${last[0]}:${last[1]}:${v1}-${last[0]}:${last[1]}:${v2}`);
+    prev.textContent += node.data.slice(0, end);                               // le texte tapé (« , 16 ») rejoint le lien : « Gn 3:15, 16 »
+    node.deleteData(0, end);
+    const caret = document.createRange(), sel = getSelection();
+    caret.setStart(node, Math.min(delimLen, node.length)); caret.collapse(true);
+    sel.removeAllRanges(); sel.addRange(caret);
+    return true;
+}
+
 function tryAutoLink(card, delimLen) {
     const sel = getSelection();
     if (!bible || !sel.rangeCount || !sel.isCollapsed) return false;
@@ -1624,6 +1985,7 @@ function tryAutoLink(card, delimLen) {
     if (!node || node.nodeType !== 3 || !card.editor.contains(node) || node.parentElement.closest('a')) return false;
     const end = sel.anchorOffset - delimLen;
     if (end <= 0) return false;
+    if (tryContinueVerseList(card, node, end, delimLen)) return true;
     const ref = detectRef(node.data.slice(0, end));
     if (!ref) return false;
     const rows = suggestionsFor(ref);
@@ -1879,7 +2241,7 @@ document.addEventListener('pointerup', e => {
     const s = tapStart; tapStart = null;
     if (STANDALONE || !s) return;
     if (Math.hypot(e.clientX - s.x, e.clientY - s.y) > 10 || Date.now() - s.t > 600) { lastTap = null; return; }
-    const keep = e.target.closest && e.target.closest('.suggestions-list, .ne-suggest, .ne-popover, .ne-toolbar-wrap');   // la barre d'outils épinglée (dans <body>) est hors de la carte : ne la compte pas comme « hors de la note »
+    const keep = e.target.closest && e.target.closest('.suggestions-list, .ne-suggest, .ne-popover, .ne-toolbar-wrap, .ne-lp, .ne-vtb');   // la barre d'outils épinglée (dans <body>) est hors de la carte : ne la compte pas comme « hors de la note »
     cards.forEach(set => set.forEach(c => { if (c.editing && !c.el.contains(e.target) && !keep) stopEdit(c); }));
 
     const w = e.target.closest && e.target.closest('[note-guid]');

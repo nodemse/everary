@@ -537,6 +537,9 @@ class AppLocalizationsAf extends AppLocalizations {
   String get action_reading_mode => 'Leesmodus';
 
   @override
+  String get action_hide_highlights => 'Versteek uitligtings';
+
+  @override
   String get action_refresh => 'Verfris';
 
   @override

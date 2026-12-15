@@ -11,6 +11,7 @@ import 'package:everary/core/utils/format_utils.dart';
 import 'package:everary/data/controllers/block_ranges_controller.dart';
 import 'package:everary/data/databases/database_utils.dart';
 import 'package:everary/data/databases/history_database.dart';
+import 'package:everary/data/online/jworg_service.dart';
 import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/data/models/meps_language.dart';
 import 'package:everary/data/models/publication/publication.dart';
@@ -229,16 +230,38 @@ class Document {
       if (!hasAlreadyBeenRead) {
         if (!isOnline) await fetchMedias();
       }
+      // Document en ligne : le vrai titre (et le vrai numéro MEPS d'un article) n'arrivent qu'avec la page.
+      // On l'attend avant d'écrire dans l'historique, sinon la 1re ouverture enregistre un titre vide / provisoire.
+      if (isOnline) await _resolveOnlineIdentity();
       HistoryDatabase().insertDocument(
-        title,
+        title.isNotEmpty ? title : getDisplayTitle(),
         publication,
         mepsDocumentId,
         startBlockIdentifier,
         endBlockIdentifier,
+        // Article jw.org : on garde son lien pour pouvoir le rouvrir depuis l'historique
+        articleLink: onlinePath == null ? null : JwOrgClient.parseArticlePagePath(onlinePath!)?.toString(),
       );
     }
 
     hasAlreadyBeenRead = true;
+  }
+
+  /// Charge (ou réutilise le cache de) la page WOL / jw.org de ce document et reprend son titre officiel.
+  Future<void> _resolveOnlineIdentity() async {
+    try {
+      final dm = publication.documentsManager;
+      if (dm == null) return;
+      final int index = dm.documents.indexOf(this);
+      if (index == -1) return;
+      final page = await dm.loadOnlinePage(index);
+      if (page.title.isNotEmpty) {
+        title = page.title;
+        displayTitle = page.title;
+      }
+    } catch (_) {
+      // Hors ligne / page introuvable : on garde le titre provisoire
+    }
   }
 
   Future<void> fetchMedias() async {

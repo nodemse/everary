@@ -540,6 +540,9 @@ class AppLocalizationsCa extends AppLocalizations {
   String get action_reading_mode => 'Mode lecture';
 
   @override
+  String get action_hide_highlights => 'Amaga els ressaltats';
+
+  @override
   String get action_refresh => 'Actualitza';
 
   @override

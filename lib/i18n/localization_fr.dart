@@ -541,6 +541,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get action_reading_mode => 'Mode lecture';
 
   @override
+  String get action_hide_highlights => 'Masquer les surlignages';
+
+  @override
   String get action_refresh => 'Actualiser';
 
   @override

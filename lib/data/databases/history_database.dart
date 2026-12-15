@@ -30,16 +30,22 @@ class HistoryDatabase {
 
   late Database database;
 
-  static const int _version = 1;
+  static const int _version = 2;
 
   Future<void> initialize() async {
     final historyFilePath = getHistoryDatabasePath();
-    
+
     database = await openDatabase(
-        historyFilePath, 
+        historyFilePath,
         version: _version,
         onCreate: (db, version) async {
           await createDbHistory(db);
+        },
+        onUpgrade: (db, oldVersion, newVersion) async {
+          // v2 : lien des articles jw.org (permet de les rouvrir depuis l'historique)
+          if (oldVersion < 2) {
+            await db.execute('ALTER TABLE "History" ADD COLUMN "ArticleLink" TEXT');
+          }
         },
     );
   }
@@ -112,11 +118,18 @@ class HistoryDatabase {
     return result;
   }
 
-  Future<void> insertDocument(String displayTitle, Publication pub, int docId, int? startParagraphId, int? endParagraphId) async {
+  /// [articleLink] : URL d'un article jw.org (sans numéro de document fiable) ; il sert alors de clé et
+  /// l'entrée se rouvre avec le même lecteur d'articles que partout ailleurs (showPageArticle).
+  Future<void> insertDocument(String displayTitle, Publication pub, int docId, int? startParagraphId, int? endParagraphId, {String? articleLink}) async {
+    final bool isArticle = articleLink != null && articleLink.isNotEmpty;
     List<Map<String, dynamic>> existing = await database.query(
       "History",
-      where: "DocumentId = ? AND MepsLanguageId = ? AND Type = ?",
-      whereArgs: [docId, pub.mepsLanguage.languageId, "document"],
+      where: isArticle
+          ? "ArticleLink = ? AND Type = ?"
+          : "DocumentId = ? AND MepsLanguageId = ? AND Type = ? AND ArticleLink IS NULL",
+      whereArgs: isArticle
+          ? [articleLink, "document"]
+          : [docId, pub.mepsLanguage.languageId, "document"],
     );
 
     if (existing.isNotEmpty) {
@@ -124,6 +137,7 @@ class HistoryDatabase {
         "History",
         {
           "DisplayTitle": displayTitle,
+          "ArticleLink": isArticle ? articleLink : null,
           "StartBlockIdentifier": startParagraphId,
           "EndBlockIdentifier": endParagraphId,
           "NavigationBottomBarIndex": GlobalKeyService.mainPageKey.currentState!.currentNavigationBottomBarIndex.value,
@@ -141,6 +155,7 @@ class HistoryDatabase {
         "KeySymbol": pub.keySymbol,
         "IssueTagNumber": pub.issueTagNumber,
         "MepsLanguageId": pub.mepsLanguage.languageId,
+        "ArticleLink": isArticle ? articleLink : null,
         "Type": "document",
         "NavigationBottomBarIndex": GlobalKeyService.mainPageKey.currentState!.currentNavigationBottomBarIndex.value
       });
@@ -505,6 +520,13 @@ class HistoryDatabase {
                               firstVerseNumber: item["StartBlockIdentifier"],
                               lastVerseNumber: item["EndBlockIdentifier"],
                             );
+                          } else if (item["Type"] == "document" && '${item["ArticleLink"] ?? ''}'.isNotEmpty) {
+                            // Article jw.org : même lecteur que la recherche, les nouveautés, les liens…
+                            showPageArticle(
+                              item["DisplayTitle"] ?? '',
+                              item["ArticleLink"],
+                              language: MepsLanguages.fromId(item["MepsLanguageId"] as int?),
+                            );
                           } else if (item["Type"] == "document") {
                             showDocumentPage(
                               mainContext,
@@ -646,6 +668,7 @@ class HistoryDatabase {
           "DisplayTitle" TEXT,
           "Type" TEXT,
           "NavigationBottomBarIndex" INTEGER DEFAULT 0,
+          "ArticleLink" TEXT,
           "ScrollPosition" INTEGER DEFAULT 0,
           "VisitCount" INTEGER DEFAULT 1,
           "LastVisited" TEXT DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))

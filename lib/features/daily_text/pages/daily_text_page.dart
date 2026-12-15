@@ -1810,6 +1810,8 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
       },
     );
 
+    registerNoteLinkHandlers(controller);
+
     controller.addJavaScriptHandler(
       handlerName: 'pickNoteLink',
       callback: (args) async {

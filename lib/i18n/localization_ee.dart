@@ -534,6 +534,9 @@ class AppLocalizationsEe extends AppLocalizations {
   String get action_reading_mode => 'Mode lecture';
 
   @override
+  String get action_hide_highlights => 'Hide highlights';
+
+  @override
   String get action_refresh => 'Nedze nyuie';
 
   @override

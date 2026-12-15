@@ -241,3 +241,29 @@ body.ne-standalone .ne-toolbar { max-width: 820px; margin: 0 auto; padding: 12px
 .ne-icon-btn { border: none; background: none; color: inherit; height: 38px; border-radius: 8px; font-size: 22px; line-height: 1; cursor: pointer; padding: 0; }
 .ne-icon-btn:hover, .ne-icon-btn.first { background: var(--ne-hover); }
 .ne-icon-none { grid-column: 1 / -1; padding: 10px; text-align: center; opacity: .6; font-size: 14px; }
+/* ---------- choix d'un lien (document / publication / média) : voir openLinkPicker() dans NoteView.js ----------
+   Habillage du nouveau design des dialogues : en-tête 56 px, titre centré, croix à droite, trait fin, coins 16 px. */
+.ne-lp { position: fixed; inset: 0; z-index: 100003; background: rgba(0,0,0,0.3); }
+.ne-lp-box { position: absolute; left: 0; right: 0; margin: 0 auto; width: min(520px, calc(100% - 16px)); box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden;
+    background: var(--dialog-bg, var(--ne-pop, #fff)); color: var(--title-color, var(--ne-fg, #000)); border-radius: 16px; box-shadow: 0 6px 24px rgba(0,0,0,0.35); }
+.ne-lp-header { display: flex; align-items: center; flex: 0 0 auto; height: 56px; padding: 0 8px; box-sizing: border-box;
+    background: var(--dialog-header-bg, var(--ne-pop, #fff)); border-bottom: 1px solid #d8d8d8; }
+body.cc-theme--dark .ne-lp-header { border-bottom-color: #3c3c3c; }
+.ne-lp-spacer { flex: 0 0 40px; }
+.ne-lp-title { flex: 1; min-width: 0; text-align: center; font-size: 16px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ne-lp-close { flex: 0 0 40px; width: 40px; height: 40px; border: 0; border-radius: 4px; background: none; color: inherit; font-size: 20px; padding: 0; cursor: pointer; }
+.ne-lp-close:active { background: var(--ne-active, rgba(0,0,0,0.16)); }
+.ne-lp-body { flex: 0 0 auto; padding: 12px 16px 8px; box-sizing: border-box; }
+.ne-lp-input { display: block; width: 100%; box-sizing: border-box; padding: 9px 10px; font-size: 16px; border: 1px solid var(--ne-border, rgba(0,0,0,0.3)); border-radius: 8px; background: transparent; color: inherit; outline: none; }
+.ne-lp-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; border-top: 1px solid var(--ne-border, rgba(0,0,0,0.14)); -webkit-overflow-scrolling: touch; }
+.ne-lp-list:empty { display: none; }
+.ne-lp-item { padding: 8px 16px; cursor: pointer; }
+.ne-lp-item:active { background: var(--ne-active, rgba(0,0,0,0.16)); }
+.ne-lp-l { font-size: 0.95em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ne-lp-s { font-size: 0.8em; color: var(--ne-muted, #6b6b6b); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ne-lp-empty { padding: 18px 16px; color: var(--ne-muted, #6b6b6b); }
+.ne-lp-btns { display: flex; justify-content: flex-end; flex: 0 0 auto; padding: 4px 12px 10px; }
+.ne-lp-btns button { background: transparent; border: 0; color: var(--ne-link, #2b5aa8); font-size: 0.95em; font-weight: 600; padding: 8px 14px; border-radius: 8px; }
+.ne-lp-btns button:active { background: var(--ne-active, rgba(0,0,0,0.16)); }
+.ne-lp-input + .ne-lp-input { margin-top: 8px; }
+.ne-lp-input.ne-lp-bad { border-color: #d32f2f; }

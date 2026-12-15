@@ -534,6 +534,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get action_reading_mode => 'وضع القراءة';
 
   @override
+  String get action_hide_highlights => 'إخفاء التظليل';
+
+  @override
   String get action_refresh => 'تحديث';
 
   @override

@@ -310,6 +310,8 @@ class _NotePageState extends State<NotePage> {
       },
     );
 
+    registerNoteLinkHandlers(controller);
+
     controller.addJavaScriptHandler(
       handlerName: 'pickNoteLink',
       callback: (args) async {

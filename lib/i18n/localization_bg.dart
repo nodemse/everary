@@ -536,6 +536,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get action_reading_mode => 'Mode lecture';
 
   @override
+  String get action_hide_highlights => 'Скриване на маркирането';
+
+  @override
   String get action_refresh => 'Опресни';
 
   @override

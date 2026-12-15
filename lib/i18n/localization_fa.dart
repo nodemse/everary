@@ -535,6 +535,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get action_reading_mode => 'حالت مطالعه';
 
   @override
+  String get action_hide_highlights => 'پنهان کردن هایلایت‌ها';
+
+  @override
   String get action_refresh => 'تازه کردن';
 
   @override

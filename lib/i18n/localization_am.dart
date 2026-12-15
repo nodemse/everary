@@ -526,6 +526,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get action_reading_mode => 'የንባብ ሁነታ';
 
   @override
+  String get action_hide_highlights => 'ማድመቂያዎችን ደብቅ';
+
+  @override
   String get action_refresh => 'አነቃቃ';
 
   @override

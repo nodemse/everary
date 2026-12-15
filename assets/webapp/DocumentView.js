@@ -948,6 +948,9 @@ function findEditScroller(el) {
 function ensureCaretVisible() {
     const el = document.activeElement;
     if (!isTextEditable(el) || !el.isConnected) return;
+    // Champ d'un popover / du sélecteur de lien de la note : la note ne doit pas être tirée vers LUI
+    // (NoteView.js : revealCaretFrom garde le curseur de la note visible hors de la zone recouverte)
+    if (el.closest && el.closest('.ne-popover, .ne-lp')) return;
     const scroller = findEditScroller(el);
     if (!scroller) return;
 
@@ -1343,7 +1346,10 @@ function openNoteLink(href, el) {
         const article = pageCenter;
         const r = el?.getBoundingClientRect();
         const linkRect = { left: (r?.left ?? 0) + window.scrollX, top: (r?.top ?? 0) + window.scrollY, width: r?.width, height: r?.height };
-        const payload = { clicked: href, others: [] };
+        // Lien de plusieurs plages (« Gn 3:15, 17-18 » : jwpub://b/NWTR/1:3:15-1:3:15,1:3:17-1:3:18) : une fenêtre pour tous
+        const hm = href.match(/^(jwpub:\/\/b\/[^/]+\/)(.+)$/);
+        const parts = hm ? hm[2].split(',').map(s => hm[1] + s) : [href];
+        const payload = { clicked: parts[0], others: parts.slice(1) };
         showDialogLoadingDeferred({
             type: 'verse', title: '…', article, href, linkRect,
             isNewWindow: false, sourceElement: el, replace: false,
@@ -1826,6 +1832,7 @@ function _initFromFlutterNow(data) {
         platform                   = data.platform;
         currentIndex               = data.currentIndex;
         maxIndex                   = data.maxIndex;
+        documentListVersion        = data.listVersion ?? 0;
         // Navigation entre années (texte du jour)
         hasNextYear                = data.hasNextYear ?? false;
         hasPreviousYear            = data.hasPreviousYear ?? false;
@@ -1986,6 +1993,7 @@ function initFromFlutterSubtitles(data) {
         platform                   = data.platform;
         currentIndex               = data.currentIndex;
         maxIndex                   = data.maxIndex;
+        documentListVersion        = data.listVersion ?? 0;
         // Navigation entre années (texte du jour)
         hasNextYear                = data.hasNextYear ?? false;
         hasPreviousYear            = data.hasPreviousYear ?? false;
@@ -2422,7 +2430,8 @@ async function fetchPage(index, needHtml = false) {
     // demande que si on doit vraiment afficher le texte.
     if (cached && !(needHtml && cached.htmlPending)) return cached;
 
-    const page = await window.webview_plus.callHandler('getPage', index, needHtml);
+    const epoch = documentListEpoch;
+    const page = await window.webview_plus.callHandler('getPage', index, needHtml, documentListVersion);
 
     // Si la publication a été supprimée, faire le cleanup et recalculer l'index
     if (page.needsCleanup) {
@@ -2443,7 +2452,9 @@ async function fetchPage(index, needHtml = false) {
     if (cached && cached.audiosMarkers && !(page.audiosMarkers && page.audiosMarkers.length)) {
         page.audiosMarkers = cached.audiosMarkers;
     }
-    cachedPages[index] = page;
+    // La liste des documents a été réordonnée pendant la requête : cette page est rangée sous une position
+    // périmée, on ne la met PAS en cache (sinon « suivant puis retour » afficherait un autre document).
+    if (documentListEpoch === epoch) cachedPages[index] = page;
     return page;
 }
 
@@ -3134,15 +3145,36 @@ function tokensText(tokens) {
     return text.trim();
 }
 
+// Incrémenté à chaque remplacement de la liste des documents en ligne (updateDocumentList) :
+// les index mémorisés avant ce changement ne désignent plus le même document.
+let documentListEpoch = 0;
+// Version de la liste des documents connue du JS (envoyée à Dart avec chaque requête d'index : getPage, getUserdata, changePageAt)
+let documentListVersion = 0;
+
 async function loadIndexPage(index, isFirstLoad) {
+    const epoch = documentListEpoch;
+    // Lecture en ligne : pendant les chargements ci-dessous (réseau), la liste des documents peut être réordonnée.
+    // La page chargée est celle affichée : on reprend alors son nouvel index, sinon Dart (changePageAt)
+    // et le dialog (notes, infos) travailleraient sur un AUTRE document (mauvais titre / historique).
+    const resync = (page) => {
+        if (documentListEpoch === epoch) return;
+        if (index !== currentIndex) {
+            const stale = index;
+            index = currentIndex;
+            if (page && !cachedPages[index]) cachedPages[index] = page;
+            if (cachedPages[stale] === page) delete cachedPages[stale];
+        }
+    };
+
     let curr = await fetchPage(index);
+    resync(curr);
     if (shouldShowImage(curr)) {
         // L'image démarre son chargement TOUT DE SUITE ; on n'attend plus Dart (changePageAt)
         // avant de continuer l'initialisation.
         const svgReady = loadImageSvg(pageCenter, curr.svgs, { highPriority: true });
         svgCenterReady = svgReady;
 
-        const p = window.webview_plus.callHandler('changePageAt', index, isFirstLoad);
+        const p = window.webview_plus.callHandler('changePageAt', index, isFirstLoad, documentListVersion);
         if (p && p.catch) p.catch(() => {});
 
         enterImagePageUi();
@@ -3160,6 +3192,7 @@ async function loadIndexPage(index, isFirstLoad) {
         // Page SVG affichée en mode texte : on récupère maintenant le HTML
         if (curr.htmlPending) {
             curr = await fetchPage(index, true);
+            resync(curr);
         }
 
         if(isFirstLoad || wasImagePage) {
@@ -3178,8 +3211,10 @@ async function loadIndexPage(index, isFirstLoad) {
         addVideoCover(article);
         wrapWordsWithSpan(article, curr.isBibleChapter ?? false);
         paragraphsData = fetchAllParagraphsOfTheArticle(article);
+        resync(curr);
         prefetchBaseDialogInfo(index);
         await loadUserdata(index);
+        resync(curr); // la liste a pu être réordonnée pendant le chargement des notes (loadUserdata redemande déjà les bonnes)
 
         // Configurer les écouteurs <details> APRÈS l'ajout des notes
         setupDetailsToggleListeners(pageCenter);
@@ -3189,7 +3224,7 @@ async function loadIndexPage(index, isFirstLoad) {
 
         setAllInputsReadOnly(isReadingMode);
 
-        window.webview_plus.callHandler('changePageAt', index, isFirstLoad);
+        window.webview_plus.callHandler('changePageAt', index, isFirstLoad, documentListVersion);
     }
 
     syncPresentationButton(); // bouton "retour au mode de base" selon la page affichée
@@ -3211,9 +3246,11 @@ async function loadIndexPage(index, isFirstLoad) {
  * publication (onglets chargés en arrière-plan). La page affichée ne change pas : elle prend son
  * nouvel index, les autres pages (qui ont changé de position) sont redemandées.
  */
-async function updateDocumentList(newIndex, newMaxIndex) {
+async function updateDocumentList(newIndex, newMaxIndex, newVersion) {
     if (typeof newIndex !== 'number' || typeof newMaxIndex !== 'number' || newIndex < 0) return;
+    if (typeof newVersion === 'number') documentListVersion = newVersion;
 
+    documentListEpoch++; // les chargements en cours (loadIndexPage) reprendront le nouvel index
     const current = cachedPages[currentIndex];
     const currentScroll = pageCenter ? pageCenter.scrollTop : scrollTopPages[currentIndex];
 
@@ -3235,11 +3272,14 @@ async function updateDocumentList(newIndex, newMaxIndex) {
 }
 
 async function loadPrevAndNextPages(index) {
+    // Liste réordonnée pendant le chargement : ces voisines sont celles de l'ANCIENNE numérotation.
+    // updateDocumentList recharge de toute façon les bonnes : on n'écrase pas le DOM avec des pages périmées.
+    const epoch = documentListEpoch;
     let [prev, next] = await Promise.all([
         fetchPage(index - 1),
         fetchPage(index + 1)
     ]);
-    
+    if (documentListEpoch !== epoch) return;
 
     // Remplissage Page Gauche (pageLeft)
     if (shouldShowImage(prev)) {
@@ -3247,6 +3287,7 @@ async function loadPrevAndNextPages(index) {
     } 
     else {
         if (prev.htmlPending) prev = await fetchPage(index - 1, true);
+        if (documentListEpoch !== epoch) return;
         pageLeft.innerHTML = `<article id="article-left" class="${prev.className}">${prev.html}</article>`;
         const article = pageLeft.querySelector("#article-left");
         adjustArticle(article, prev.link, prev.linkTitle);
@@ -3260,6 +3301,7 @@ async function loadPrevAndNextPages(index) {
     }
     else {
         if (next.htmlPending) next = await fetchPage(index + 1, true);
+        if (documentListEpoch !== epoch) return;
         pageRight.innerHTML = `<article id="article-right" class="${next.className}">${next.html}</article>`;
         const article = pageRight.querySelector("#article-right");
         adjustArticle(article, next.link, next.linkTitle);
@@ -5628,7 +5670,11 @@ class DialogWindows {
             this.dialogElement.classList.add('is-sidebar');
             if (this.isVisible && !this._openAnimated) {
                 this._openAnimated = true;
-                playDialogOpenAnimation(this.dialogElement, 'sidebar');
+                // Si le panneau est masqué ou déjà en train de glisser, c'est LUI qui s'anime (setSidebarPanelVisibility) :
+                // animer aussi la fenêtre dedans cumulait deux translations (saccade / animation incohérente).
+                const paneAnimating = !sidebarPane || sidebarPane.style.display === 'none' || sidebarPane._closing
+                    || sidebarPane.getAnimations().length > 0;
+                if (!paneAnimating) playDialogOpenAnimation(this.dialogElement, 'sidebar');
             }
         } else {
             this.dialogElement.classList.remove('is-sidebar');
@@ -6119,7 +6165,8 @@ class DialogWindows {
         this.isVisible = false;
         this._openAnimated = false;
         // Fermeture animée (feuille du bas / barre latérale) : même mouvement qu'à l'ouverture, en sens inverse
-        if (kind && wasShown && typeof el.animate === 'function'
+        const animatedByPane = kind === 'sidebar' && sidebarPane && (sidebarPane._closeWithPane || sidebarPane._closing);
+        if (kind && wasShown && !animatedByPane && typeof el.animate === 'function'
             && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
             try {
                 const rtl = document.body.classList.contains('rtl');
@@ -6138,6 +6185,10 @@ class DialogWindows {
                 anim.onfinish = finish;
                 setTimeout(finish, 320);   // garde-fou si l'événement de fin n'arrive pas
             } catch (e) { el.style.display = 'none'; }
+        } else if (animatedByPane && wasShown) {
+            // Le panneau glisse : on garde le contenu affiché jusqu'à la fin de son animation, puis on le masque
+            const tok = el._hideTok = (el._hideTok || 0) + 1;
+            setTimeout(() => { if (el._hideTok === tok && !this.isVisible) el.style.display = 'none'; }, 260);
         } else {
             el._hideTok = (el._hideTok || 0) + 1;
             el.style.display = 'none';
@@ -6527,7 +6578,10 @@ function setSidebarPanelVisibility(visible) {
 
     if (visible) {
         // ✅ Sidebar visible dans le flux FLEX
-        const wasHidden = sidebarPane.style.display === 'none' || getComputedStyle(sidebarPane).display === 'none';
+        // « Cachée » = retirée, OU en cours d'animation de fermeture (elle est encore affichée pendant ces 200 ms :
+        // sans ce test, rouvrir pendant la fermeture annulait l'animation sans en rejouer d'ouverture -> apparition sèche)
+        const wasHidden = sidebarPane._closing || sidebarPane.style.display === 'none' || getComputedStyle(sidebarPane).display === 'none';
+        sidebarPane._closing = false;
         sidebarPane._hideTok = (sidebarPane._hideTok || 0) + 1;
         try { sidebarPane.getAnimations().forEach(a => a.cancel()); } catch (e) { /* pas d'animation */ }
         sidebarPane.style.display = 'flex';
@@ -6563,16 +6617,20 @@ function setSidebarPanelVisibility(visible) {
     else {
         // ✅ Sidebar complètement retirée (animation de fermeture, puis retrait réel)
         const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (stateChanged && typeof sidebarPane.animate === 'function' && !reduceMotion
+        if (sidebarPane._closing) {
+            // Fermeture déjà en cours : on la laisse finir (un 2e appel la coupait net et faisait disparaître la sidebar sans animation)
+        } else if (typeof sidebarPane.animate === 'function' && !reduceMotion
             && getComputedStyle(sidebarPane).display !== 'none') {
             const rtl = document.body.classList.contains('rtl');
             const tok = sidebarPane._hideTok = (sidebarPane._hideTok || 0) + 1;
+            sidebarPane._closing = true;
             const anim = sidebarPane.animate(
                 [{ transform: 'translate(0, 0)', opacity: 1 }, { transform: `translateX(${rtl ? '-' : ''}100%)`, opacity: 0.4 }],
                 { duration: 200, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }
             );
             const finish = () => {
                 if (sidebarPane._hideTok !== tok || sidebarContainerLayoutVisible) return;   // rouverte entre-temps
+                sidebarPane._closing = false;
                 sidebarPane.style.display = 'none';
                 try { anim.cancel(); } catch (e) { /* déjà terminée */ }
                 try { updateSidebarTopAndBottomPosition(); updateScrollBarAndArrows(); resizeElements(); } catch (e) { /* ignore */ }
@@ -6583,6 +6641,7 @@ function setSidebarPanelVisibility(visible) {
             anim.onfinish = finish;
             setTimeout(finish, 320);
         } else {
+            sidebarPane._closing = false;
             sidebarPane.style.display = 'none';
         }
 
@@ -6985,7 +7044,10 @@ function restoreDockedDialogAfterScroll() {
 
 function hideAllDialogs() {
     sidebarWasVisibleBeforeHide = sidebarPane && sidebarPane.style.display !== 'none';
-    dialogWindowsHistory.forEach(win => win.hideDialogWindow());
+    // Le panneau de la sidebar glisse lui-même (setSidebarPanelVisibility(false)) : les fenêtres dedans ne s'animent pas en plus
+    if (sidebarPane) sidebarPane._closeWithPane = true;
+    try { dialogWindowsHistory.forEach(win => win.hideDialogWindow()); }
+    finally { if (sidebarPane) sidebarPane._closeWithPane = false; }
 
     const container = document.getElementById('dialog-taskbar-container');
     if (container) {
@@ -11801,7 +11863,17 @@ function getTheFirstTargetParagraph(target) {
 }
 
 async function loadUserdata(index) {
-    const userdata = await window.webview_plus.callHandler('getUserdata', index);
+    // Lecture en ligne : si la liste des documents est réordonnée pendant la requête, les données reçues
+    // sont celles d'un AUTRE document (mauvais surlignages / notes) : on les redemande pour la page affichée
+    // AVANT de les appliquer au DOM.
+    const wasCurrent = index === currentIndex;
+    let epoch = documentListEpoch;
+    let userdata = await window.webview_plus.callHandler('getUserdata', index, documentListVersion);
+    while (wasCurrent && documentListEpoch !== epoch) {
+        epoch = documentListEpoch;
+        index = currentIndex;
+        userdata = await window.webview_plus.callHandler('getUserdata', index, documentListVersion);
+    }
 
     blockRanges = userdata.blockRanges;
     notes = userdata.notes;

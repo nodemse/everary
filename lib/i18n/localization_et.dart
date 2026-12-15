@@ -537,6 +537,9 @@ class AppLocalizationsEt extends AppLocalizations {
   String get action_reading_mode => 'Mode lecture';
 
   @override
+  String get action_hide_highlights => 'Peida esiletõstmised';
+
+  @override
   String get action_refresh => 'Värskenda';
 
   @override

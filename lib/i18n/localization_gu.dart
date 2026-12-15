@@ -531,6 +531,9 @@ class AppLocalizationsGu extends AppLocalizations {
   String get action_reading_mode => 'Mode lecture';
 
   @override
+  String get action_hide_highlights => 'હાઇલાઇટ છુપાવો';
+
+  @override
   String get action_refresh => 'રીફ્રેશ';
 
   @override

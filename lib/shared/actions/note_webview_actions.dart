@@ -2,6 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/services.dart' show Clipboard, ClipboardData;
+import 'package:html/parser.dart' as html_parser;
+import 'package:everary/data/jwpub/jwpub_decode.dart';
+import 'package:everary/core/constants/bible_clues_info.dart' show BibleCluesInfo;
+
 import 'package:collection/collection.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:webview_plus/webview_plus.dart';
@@ -18,6 +23,7 @@ import 'package:sqflite/sqflite.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
+import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/core/constants/bible_clues_info.dart';
 import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/core/storage/database_paths.dart';
@@ -168,25 +174,99 @@ class _PickItem {
 }
 
 /// Handler JS 'pickNoteLink' : {kind: 'article' | 'publication' | 'media'} -> {href, label} ou null.
-Future<Map<String, dynamic>?> pickNoteLink(BuildContext context, String kind) async {
-Map<String, dynamic>? result;
+///
+/// [restoreWebViewFocus] : redonne le focus natif à la WebView une fois le flux terminé (clavier gardé ouvert).
+Future<Map<String, dynamic>?> pickNoteLink(BuildContext context, String kind,
+    {Future<void> Function()? restoreWebViewFocus}) async {
+  // Le clavier était-il ouvert (sur la note) avant le dialogue ? Si oui, il ne doit jamais se fermer en chemin.
+  final bool keyboardWasOpen = (GlobalKeyService.everaryAppKey.currentState?.globalFixedKeyboardHeight.value ?? 0) > 0;
+  final _KeyboardKeeper? keeper = keyboardWasOpen ? _KeyboardKeeper.start(context) : null;
+  keeper?.hold();
+
+  try {
+    return await _pickNoteLinkSteps(context, kind, keeper);
+  } finally {
+    if (keeper != null) {
+      // On retire le champ invisible (Flutter ordonne alors la fermeture du clavier dans un microtask), puis on
+      // demande aussitôt à la WebView de ré-afficher le clavier : les deux ordres partent à quelques ms d'écart
+      keeper.release();
+      await Future<void>.delayed(Duration.zero);
+      try { await restoreWebViewFocus?.call(); } catch (_) {}
+    }
+  }
+}
+
+Future<Map<String, dynamic>?> _pickNoteLinkSteps(BuildContext context, String kind, _KeyboardKeeper? keeper) async {
+  Map<String, dynamic>? result;
   switch (kind) {
     case 'publication':
-      result = await _pickPublicationLink(context);
+      result = await _pickPublicationLink(context, keeper);
       break;
     case 'article':
-      result = await _pickDocumentLink(context);
+      result = await _pickDocumentLink(context, keeper);
       break;
     case 'media':
-      result = await _pickMediaLink(context);
+      result = await _pickMediaLink(context, keeper);
       break;
   }
+  keeper?.hold();
   if (result == null || !context.mounted) return null;
 
   final customLabel = await _editLinkLabelDialog(context, result['label'] as String);
+  keeper?.hold();
   if (customLabel == null || customLabel.isEmpty) return null;
 
   return {'href': result['href'], 'label': customLabel};
+}
+
+/// Champ de texte invisible, posé dans l'Overlay racine, qui garde le focus (donc le clavier) entre deux dialogues :
+/// sans lui, le champ du dialogue précédent est détruit pendant les chargements et le clavier se ferme puis se rouvre.
+class _KeyboardKeeper {
+  final OverlayEntry _entry;
+  final FocusNode _node;
+  _KeyboardKeeper._(this._entry, this._node);
+
+  static _KeyboardKeeper? start(BuildContext context) {
+    final overlay = Overlay.maybeOf(context, rootOverlay: true);
+    if (overlay == null) return null;
+    final node = FocusNode(debugLabel: 'NoteLinkKeyboardKeeper');
+    final controller = TextEditingController();
+    final entry = OverlayEntry(
+      builder: (_) => Positioned(
+        left: 0,
+        top: 0,
+        width: 1,
+        height: 1,
+        child: IgnorePointer(
+          child: ExcludeSemantics(
+            child: Opacity(
+              opacity: 0,
+              child: EditableText(
+                controller: controller,
+                focusNode: node,
+                style: const TextStyle(fontSize: 1),
+                cursorColor: const Color(0x00000000),
+                backgroundCursorColor: const Color(0x00000000),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    overlay.insert(entry);
+    return _KeyboardKeeper._(entry, node);
+  }
+
+  void hold() {
+    if (_node.canRequestFocus && !_node.hasPrimaryFocus) _node.requestFocus();
+  }
+
+  void release() {
+    _node.unfocus();
+    _entry.remove();
+    _entry.dispose();
+    _node.dispose();
+  }
 }
 
 List<Publication> _downloadedPublications() {
@@ -199,14 +279,15 @@ List<Publication> _downloadedPublications() {
 
 String _pubHref(Publication p) => 'jwpub://p/${p.keySymbol}/${p.mepsLanguage.languageId}/${p.issueTagNumber}';
 
-Future<Map<String, dynamic>?> _pickPublicationLink(BuildContext context) async {
+Future<Map<String, dynamic>?> _pickPublicationLink(BuildContext context, _KeyboardKeeper? keeper) async {
   final pubs = _downloadedPublications();
   final items = pubs.map((p) => _PickItem(p.getShortTitle(), p.getSymbolAndIssue(), _pubHref(p))).toList();
   final r = await _showSearchPicker(context, title: 'Publication', items: items);
+  keeper?.hold();
   return r == null ? null : {'href': r.value, 'label': r.label};
 }
 
-Future _pickDocumentLink(BuildContext context) async {
+Future _pickDocumentLink(BuildContext context, _KeyboardKeeper? keeper) async {
   final pubs = _downloadedPublications();
   final pubItems = [
     const _PickItem('Saisir un ID de document...', 'Entrer directement un MepsDocumentId', 'manual_doc_id'),
@@ -215,6 +296,7 @@ Future _pickDocumentLink(BuildContext context) async {
   ];
 
   final pr = await _showSearchPicker(context, title: 'Article / Document', items: pubItems);
+  keeper?.hold();
   if (pr == null || !context.mounted) return null;
 
   String href;
@@ -223,6 +305,7 @@ Future _pickDocumentLink(BuildContext context) async {
   // Cas 1 : Ajout direct par docId
   if (pr.value == 'manual_doc_id') {
     final docId = await _askDocIdDialog(context);
+    keeper?.hold();
     if (docId == null || !context.mounted) return null;
 
     final langId = EverarySettings().libraryLanguage.value.languageId;
@@ -258,6 +341,7 @@ Future _pickDocumentLink(BuildContext context) async {
 
     if (!context.mounted) return null;
     final dr = await _showSearchPicker(context, title: pub.getShortTitle(), items: docs);
+    keeper?.hold();
     if (dr == null || !context.mounted) return null;
 
     href = dr.value;
@@ -266,6 +350,7 @@ Future _pickDocumentLink(BuildContext context) async {
 
   // Étape finale : l'utilisateur garde la main sur le texte affiché
   final customLabel = await _editLinkLabelDialog(context, defaultLabel);
+  keeper?.hold();
   if (customLabel == null || customLabel.isEmpty) return null;
 
   return {'href': href, 'label': customLabel};
@@ -312,7 +397,7 @@ Future<int?> _askDocIdDialog(BuildContext context) {
   );
 }
 
-Future<Map<String, dynamic>?> _pickMediaLink(BuildContext context) async {
+Future<Map<String, dynamic>?> _pickMediaLink(BuildContext context, _KeyboardKeeper? keeper) async {
   final items = <_PickItem>[];
   final languageSymbol = EverarySettings().libraryLanguage.value.symbol;
   final allMedias = await MediatorDatabase().getAllMedias(languageSymbol: languageSymbol);
@@ -338,6 +423,7 @@ Future<Map<String, dynamic>?> _pickMediaLink(BuildContext context) async {
 
   if (!context.mounted) return null;
   final r = await _showSearchPicker(context, title: 'Vidéos et audios', items: items);
+  keeper?.hold();
   return r == null ? null : {'href': r.value, 'label': r.label};
 }
 
@@ -588,4 +674,167 @@ void registerNoteImageHandlers(WebviewPlusController controller) {
     handlerName: 'getNoteImage',
     callback: (args) async => UserdataDatabase().getNoteImageDataUrl(args[0]['file'] as String),
   );
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Choix du lien DANS la page (NoteView.js : pickRefLink)
+//
+// Les dialogues Flutter déplaçaient le focus clavier de la WebView vers Flutter (et inversement) : Android fermait puis
+// rouvrait le clavier à chaque étape. La page affiche donc elle-même la recherche, la liste et le titre du lien avec UN
+// seul champ de saisie qui ne perd jamais le focus ; Flutter ne fournit que les données.
+//
+//   noteLinkItems    {kind, step?: 'root' | 'docs', pub?: index}   -> {title, items: [{label, subtitle, value, final}]}
+//                    final == true : value est le href du lien ; sinon value = 'pub:<index>' (publication à ouvrir) ou 'manual'
+//   noteLinkDocument {docId}                                       -> {href, label}
+// ---------------------------------------------------------------------------------------------------------------
+
+Map<String, dynamic> _itemMap(String label, String subtitle, String value, {required bool isFinal}) =>
+    {'label': label, 'subtitle': subtitle, 'value': value, 'final': isFinal};
+
+/// À appeler dans chaque page qui héberge NoteView.js (à la place de l'ancien handler 'pickNoteLink').
+void registerNoteLinkHandlers(WebviewPlusController controller) {
+  controller.addJavaScriptHandler(
+    handlerName: 'noteLinkItems',
+    callback: (args) async => await noteLinkItems(Map<String, dynamic>.from(args[0] as Map)),
+  );
+  controller.addJavaScriptHandler(
+    handlerName: 'noteVerseText',
+    callback: (args) async => await noteVerseText(Map<String, dynamic>.from(args[0] as Map)),
+  );
+  controller.addJavaScriptHandler(
+    handlerName: 'noteLinkDocument',
+    callback: (args) async => await noteLinkDocument((args[0] as Map)['docId'] as int),
+  );
+}
+
+Future<Map<String, dynamic>> noteLinkItems(Map<String, dynamic> a) async {
+  final kind = a['kind'] as String;
+  final step = (a['step'] as String?) ?? 'root';
+
+  switch (kind) {
+    case 'publication':
+      final pubs = _downloadedPublications();
+      return {
+        'title': 'Publication',
+        'items': [for (final p in pubs) _itemMap(p.getShortTitle(), p.getSymbolAndIssue(), _pubHref(p), isFinal: true)],
+      };
+
+    case 'media':
+      final languageSymbol = EverarySettings().libraryLanguage.value.symbol;
+      final allMedias = await MediatorDatabase().getAllMedias(languageSymbol: languageSymbol);
+      final items = <Map<String, dynamic>>[];
+      for (final m in allMedias) {
+        final kindChar = m is Audio ? 'a' : 'v';
+        final keySymbol = (m.keySymbol == null || m.keySymbol!.isEmpty) ? '_' : m.keySymbol!;
+        final href = 'jwpub://m/$kindChar/$keySymbol/${m.mepsLanguage.languageId}/${m.track ?? 0}/${m.documentId ?? 0}/${m.issueTagNumber ?? 0}';
+        final typeLabel = m is Audio ? 'Audio' : 'Vidéo';
+        final subtitle = m.getCategoryName().isNotEmpty ? '$typeLabel · ${m.getCategoryName()}' : typeLabel;
+        items.add(_itemMap(m.title, subtitle, href, isFinal: true));
+      }
+      return {'title': 'Vidéos et audios', 'items': items};
+
+    case 'article':
+      final pubs = _downloadedPublications();
+      if (step == 'docs') {
+        final index = a['pub'] as int;
+        if (index < 0 || index >= pubs.length) return {'title': '', 'items': []};
+        final pub = pubs[index];
+        final items = <Map<String, dynamic>>[];
+        try {
+          if (pub.documentsManager == null) {
+            pub.documentsManager = DocumentsManager(publication: pub);
+            await pub.documentsManager!.initializeDatabaseAndData();
+          }
+          final rows = await pub.documentsManager!.database.rawQuery(
+            "SELECT MepsDocumentId, Title FROM Document WHERE Title IS NOT NULL AND Title != '' ORDER BY DocumentId",
+          );
+          for (final r in rows) {
+            items.add(_itemMap(
+              r['Title'] as String,
+              pub.getShortTitle(),
+              'jwpub://d/${pub.mepsLanguage.languageId}/${r['MepsDocumentId']}',
+              isFinal: true,
+            ));
+          }
+        } catch (e) {
+          AppLogger.logger.e('noteLinkItems(docs): $e');
+        }
+        return {'title': pub.getShortTitle(), 'items': items};
+      }
+      return {
+        'title': 'Article / Document',
+        'items': [
+          _itemMap('Saisir un ID de document...', 'Entrer directement un MepsDocumentId', 'manual', isFinal: false),
+          for (var i = 0; i < pubs.length; i++)
+            _itemMap(pubs[i].getShortTitle(), pubs[i].getSymbolAndIssue(), 'pub:$i', isFinal: false),
+        ],
+      };
+  }
+  return {'title': '', 'items': []};
+}
+
+Future<Map<String, dynamic>> noteLinkDocument(int docId) async {
+  final langId = EverarySettings().libraryLanguage.value.languageId;
+  final title = await _findDocumentTitleById(docId, langId);
+  return {'href': 'jwpub://d/$langId/$docId', 'label': title ?? 'Document $docId'};
+}
+
+/// Handler JS 'noteVerseText' : {href: 'jwpub://b/NWTR/43:3:16-43:3:16', copy?: bool} -> {label, text}.
+/// Texte brut du ou des versets (première Bible de la liste de l'utilisateur) ; `copy: true` le place aussi dans le presse-papiers
+/// sous la forme « Jean 3:16 Car Dieu a tant aimé… ».
+Future<Map<String, dynamic>> noteVerseText(Map<String, dynamic> a) async {
+  final href = a['href'] as String? ?? '';
+  // Une ou plusieurs plages « livre:chap:verset-livre:chap:verset » séparées par des virgules (« Gn 3:15, 16 » = un seul lien)
+  final m = RegExp(r'^jwpub://b/[^/]+/(.+)$').firstMatch(href);
+  if (m == null) return {};
+  final ranges = <List<int>>[];
+  for (final seg in m.group(1)!.split(',')) {
+    final n = seg.split(RegExp(r'[:-]')).map(int.tryParse).toList();
+    if (n.length != 6 || n.contains(null)) return {};
+    ranges.add(n.cast<int>());
+  }
+  final v = ranges.first;
+  final label = (a['label'] as String?)?.trim().isNotEmpty == true
+      ? (a['label'] as String).trim()
+      : BibleCluesInfo().getVerses(v[0], v[1], v[2], v[3], v[4], v[5], type: 'standardBookAbbreviation');
+
+  final bibles = PublicationRepository().getOrderBibles();
+  final bible = bibles.isNotEmpty ? bibles.first : findDownloadedBible();
+  if (bible == null) return {'label': label, 'text': ''};
+
+  final buffer = StringBuffer();
+  Database? opened;
+  try {
+    final typeKey = bible.keySymbol.contains('nwt') ? 'NWTR' : 'NWT';
+    for (final r in ranges) {
+      final segments = await BibleCluesInfo().getBibleVerseId(r[0], r[1], r[2], book2: r[3], chapter2: r[4], verse2: r[5]);
+      final seg = segments[typeKey] ?? const <String, int>{};
+      final start = seg['start'] ?? -1, end = seg['end'] ?? -1;
+      if (start == -1 && end == -1) continue;
+      final db = bible.documentsManager?.database ?? (opened ??= await openReadOnlyDatabase(bible.databasePath!));
+      final rows = await db.rawQuery(
+        'SELECT Content FROM BibleVerse WHERE BibleVerseId BETWEEN ? AND ? ORDER BY BibleVerseId',
+        [start, end],
+      );
+      for (final row in rows) {
+        if (row['Content'] == null) continue;
+        final frag = html_parser.parseFragment(decodeBlobContent(row['Content'] as Uint8List, bible.hash!));
+        // Renvois (*, +) et notes de bas de page : pas dans le texte
+        for (final e in frag.querySelectorAll('a.fn, a.b, a.m, sup')) {
+          e.remove();
+        }
+        buffer.write('${frag.text} ');
+      }
+    }
+  } catch (e) {
+    AppLogger.logger.e('noteVerseText: $e');
+  } finally {
+    await opened?.close();
+  }
+
+  final text = buffer.toString().replaceAll(RegExp(r'[\s\u00a0]+'), ' ').trim();
+  if (a['copy'] == true && text.isNotEmpty) {
+    await Clipboard.setData(ClipboardData(text: '$label $text'));
+  }
+  return {'label': label, 'text': text};
 }

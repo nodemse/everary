@@ -533,6 +533,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get action_reading_mode => 'Reading mode';
 
   @override
+  String get action_hide_highlights => 'Hide highlights';
+
+  @override
   String get action_refresh => 'Refresh';
 
   @override

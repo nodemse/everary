@@ -536,6 +536,9 @@ class AppLocalizationsGa extends AppLocalizations {
   String get action_reading_mode => 'Mode lecture';
 
   @override
+  String get action_hide_highlights => 'Folaigh aibhsithe';
+
+  @override
   String get action_refresh => 'Athnuaigh';
 
   @override

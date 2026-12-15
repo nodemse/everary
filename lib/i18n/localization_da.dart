@@ -533,6 +533,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get action_reading_mode => 'Mode lecture';
 
   @override
+  String get action_hide_highlights => 'Skjul markeringer';
+
+  @override
   String get action_refresh => 'Opdatér';
 
   @override

@@ -537,6 +537,9 @@ class AppLocalizationsHy extends AppLocalizations {
   String get action_reading_mode => 'Mode lecture';
 
   @override
+  String get action_hide_highlights => 'Թաքցնել ընդգծումները';
+
+  @override
   String get action_refresh => 'Թարմացնել';
 
   @override

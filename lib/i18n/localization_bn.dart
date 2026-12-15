@@ -535,6 +535,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get action_reading_mode => 'Mode lecture';
 
   @override
+  String get action_hide_highlights => 'হাইলাইট লুকান';
+
+  @override
   String get action_refresh => 'রিফ্রেশ করুন';
 
   @override

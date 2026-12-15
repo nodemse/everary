@@ -530,6 +530,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get action_reading_mode => 'Mode lecture';
 
   @override
+  String get action_hide_highlights => 'हाइलाइट छिपाएँ';
+
+  @override
   String get action_refresh => 'रिफ्रेश करें';
 
   @override

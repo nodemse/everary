@@ -40,7 +40,7 @@ Future<void> openFavoriteDocument(Map item) async {
 
   // Publication absente ou non téléchargée : le document s'ouvre en ligne, DANS l'app (lecteur en ligne)
   if ((pub == null || !pub.isDownloadedNotifier.value) && docId != null && book == null) {
-    if (!await hasInternetConnection(context: null, type: 'stream')) return;
+    if (!await ensureOnlineAccess()) return;
     await showOnlineDocumentByKey(
       keySymbol: item['KeySymbol'] ?? '',
       issueTagNumber: item['IssueTagNumber'] ?? 0,
