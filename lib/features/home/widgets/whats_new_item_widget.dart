@@ -527,7 +527,9 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
             greyColor: greyColor,
           ),
         // Petite étoile quand le DOCUMENT est dans les favoris (comme sur les rectangles de publications)
-        if (!isWholePublicationRow && _item.mepsDocumentId != null && _item.keySymbol.isNotEmpty)
+        // Comme sur le rectangle des publications : le nuage de téléchargement a la priorité sur l'étoile
+        if (!isWholePublicationRow && _item.mepsDocumentId != null && _item.keySymbol.isNotEmpty
+            && (!hasPublication || publication!.isDownloadedNotifier.value))
           ValueListenableBuilder<List<dynamic>>(
             valueListenable: AppDataService().favorites,
             builder: (context, _, _) {

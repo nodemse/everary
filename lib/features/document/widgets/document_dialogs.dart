@@ -318,11 +318,14 @@ Future<Bookmark?> showBookmarkDialog(BuildContext context, Publication publicati
 
   // Publication lue en ligne (rien de téléchargé) : le titre court peut être vide -> on retombe sur le titre
   // complet, le symbole, puis le titre du document ouvert.
+  // Article en ligne (jw.org) : sa « publication » n'est qu'un symbole, le titre de l'article est bien plus parlant.
+  final bool isWebArticle = publication.id == -1 || publication.category.type == 'Web';
   final String bookmarkPublicationTitle = [
+    if (isWebArticle) title ?? '',
     publication.getShortTitle(),
     publication.getTitle(),
+    if (!isWebArticle) title ?? '',
     publication.keySymbol,
-    title ?? '',
   ].map((t) => t.trim()).firstWhere((t) => t.isNotEmpty, orElse: () => '');
 
   return await showAppDialog<Bookmark?>(

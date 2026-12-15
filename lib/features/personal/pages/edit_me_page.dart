@@ -8,7 +8,9 @@ import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/models/userdata/person.dart';
 import 'package:everary/data/repositories/person_repository.dart';
 import 'package:everary/i18n/i18n.dart';
+import 'package:everary/data/repositories/predication_repository.dart';
 import 'package:everary/shared/dialogs/app_date_picker.dart';
+import 'package:everary/shared/dialogs/congregation_picker_dialog.dart';
 
 class EditMyProfilePage extends StatefulWidget {
   const EditMyProfilePage({super.key});
@@ -30,6 +32,7 @@ class _EditMyProfilePageState extends State<EditMyProfilePage> {
   DateTime? _dateOfBirth;
   DateTime? _dateBaptism;
   Person? _mePerson;
+  String? _congregationName;
 
   @override
   void initState() {
@@ -58,7 +61,19 @@ class _EditMyProfilePageState extends State<EditMyProfilePage> {
     final me = await _repository.getOrCreateMePerson();
     if (!mounted) return;
 
+    // Nom de « mon assemblée » (choisie ci-dessous) : affichée par défaut sur la page Adoration
+    String? congregationName;
+    if (me.congregationId != null) {
+      try {
+        final list = await PredicationRepository().getCongregationsRaw();
+        final match = list.where((c) => c['CongregationId'] == me.congregationId).toList();
+        if (match.isNotEmpty) congregationName = match.first['Name'] as String?;
+      } catch (_) {}
+    }
+    if (!mounted) return;
+
     setState(() {
+      _congregationName = congregationName;
       _mePerson = me;
       _firstNameController.text = me.firstName;
       _lastNameController.text = me.lastName;
@@ -143,6 +158,30 @@ class _EditMyProfilePageState extends State<EditMyProfilePage> {
 
   /// Champ de date : même rendu que les champs texte (hauteur constante), contrairement à
   /// un ListTile dont la taille peinte différait de la taille mesurée sur desktop.
+  /// Choix de « mon assemblée » : elle est affichée par défaut sur la page Adoration (réunions).
+  Future<void> _pickMyCongregation() async {
+    final me = _mePerson;
+    if (me == null || me.personId == null) return;
+    final result = await showCongregationPickerDialog(context, initialId: me.congregationId);
+    if (result == null) return; // annulé
+    await PredicationRepository().updatePersonCongregation(me.personId!, result == -1 ? null : result);
+    await _loadProfile();
+  }
+
+  Widget _buildCongregationField() {
+    return InkWell(
+      borderRadius: BorderRadius.circular(AppRadius.r4),
+      onTap: _pickMyCongregation,
+      child: InputDecorator(
+        isEmpty: false,
+        decoration: _fieldDecoration('Mon assemblée', const Icon(JwIcons.kingdom_hall)).copyWith(
+          suffixIcon: const Icon(JwIcons.chevron_right),
+        ),
+        child: Text(_congregationName ?? i18n().profile_not_provided, style: Theme.of(context).textTheme.bodyLarge),
+      ),
+    );
+  }
+
   Widget _buildDateField({
     required String label,
     required Widget icon,
@@ -264,6 +303,10 @@ class _EditMyProfilePageState extends State<EditMyProfilePage> {
                     date: _dateOfBirth,
                     isBaptism: false,
                   ),
+                  const SizedBox(height: AppSpacing.s12),
+
+                  // --- Mon assemblée (affichée par défaut sur la page Adoration) ---
+                  _buildCongregationField(),
                   const SizedBox(height: AppSpacing.s12),
 
                   // --- Téléphone ---

@@ -54,7 +54,7 @@ class FavoriteMissingItem extends StatelessWidget {
     final bool isDocument = isFavoriteDocumentRow(item);
     final String symbol = isDocument ? favoriteDocumentTitle(item) : '${item['KeySymbol'] ?? ''}';
     final String language = isDocument
-        ? favoriteSubtitle(item)
+        ? favoriteSubtitle(item, withLanguage: false)
         : '${item['LanguageVernacularName'] ?? ''}';
 
     return RepaintBoundary(
@@ -109,15 +109,15 @@ class FavoriteMissingItem extends StatelessWidget {
                   end: -8,
                   child: PopupMenuButton(
                     icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, isDark ? AppColors.grey8E8E8E : AppColors.grey757575)),
-                    itemBuilder: (context) => [
-                      if (!isDocument)
+                    itemBuilder: (context) => isDocument
+                        ? favoriteDocumentMenuItems(context, item)
+                        : [
                       AppPopupMenuItem(
                         onTap: () => _import(context),
                         child: Row(
                           children: [
                             const Icon(JwIcons.cloud_arrow_down),
                             const SizedBox(width: AppSpacing.s8),
-                            // Remplacez par votre clé i18n « Importer la publication » si elle existe
                             Text(i18n().label_import_jwpub),
                           ],
                         ),

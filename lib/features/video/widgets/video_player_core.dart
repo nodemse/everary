@@ -1292,6 +1292,20 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
         overlays: [SystemUiOverlay.top, SystemUiOverlay.bottom],
       );
     }
+    // Retour de la vidéo en paysage : l'orientation se rétablit avec un petit délai. On réaffiche alors les barres
+    // de l'app (app bar + navigation du bas) et on réapplique l'UI système, sinon l'interface reste sans icônes
+    // en haut et en bas, rendue avec l'ancienne taille d'écran.
+    Future.delayed(const Duration(milliseconds: 450), () async {
+      try {
+        if (restoreSystemUi) {
+          await SystemChrome.setEnabledSystemUIMode(
+            SystemUiMode.manual,
+            overlays: [SystemUiOverlay.top, SystemUiOverlay.bottom],
+          );
+        }
+        GlobalKeyService.mainPageKey.currentState?.toggleNavBarVisibility(true);
+      } catch (_) {}
+    });
   }
 
   Future<void> _minimizeVideo() async {

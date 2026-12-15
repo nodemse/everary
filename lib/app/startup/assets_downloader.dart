@@ -62,15 +62,28 @@ class AssetsDownload {
       // Téléchargement via le downloader de JwApi (background_downloader sur mobile,
       // téléchargement segmenté sur desktop), directement vers un fichier temporaire.
       final zipPath = p.join(PathService().dataDirectory.path, 'fonts_${fonts.version}.zip');
-      final int count;
-      try {
-        await JwApi.downloadToFile(url, zipPath);
-        count = await compute(_extractZip, <String, dynamic>{'dir': dir.path, 'zip': zipPath});
+      // Connexion coupée en cours de route (« Connection closed while receiving data ») : jusqu'à 4 essais,
+      // avec une pause croissante, et un nouvel essai aussi si l'archive reçue est incomplète.
+      int count = 0;
+      Object? lastError;
+      for (int attempt = 1; attempt <= 4; attempt++) {
+        try {
+          try { await File(zipPath).delete(); } catch (_) {}
+          await JwApi.downloadToFile(url, zipPath);
+          count = await compute(_extractZip, <String, dynamic>{'dir': dir.path, 'zip': zipPath});
+          if (count > 0) break;
+          lastError = Exception('Archive vide');
+        }
+        catch (e) {
+          lastError = e;
+          AppLogger.logger.w('Polices : essai $attempt/4 échoué ($e)');
+        }
+        finally {
+          try { await File(zipPath).delete(); } catch (_) {}
+        }
+        if (attempt < 4) await Future.delayed(Duration(seconds: attempt * 2));
       }
-      finally {
-        try { await File(zipPath).delete(); } catch (_) {}
-      }
-      if (count == 0) throw Exception('Archive vide');
+      if (count == 0) throw lastError ?? Exception('Archive vide');
 
       // La version est maintenant un entier ; on la stocke en String comme avant.
       await AppSharedPreferences().setJwFontsVersion(fonts.version.toString());

@@ -5952,6 +5952,29 @@ class DialogWindows {
     }
 
     closeDialogWindow() {
+        // Fermeture animée (croix) : l'élément réel est retiré tout de suite, une copie visuelle repart dans le même
+        // mouvement que l'ouverture (feuille du bas ou barre latérale) puis disparaît.
+        try {
+            const el = this.dialogElement;
+            const kind = this.isSidebarMode() ? 'sidebar' : (this.isDockedMode() ? 'dock' : null);
+            const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (el && kind && this.isVisible && el.style.display !== 'none' && el.parentNode && typeof el.animate === 'function' && !reduce) {
+                const ghost = el.cloneNode(true);
+                ghost.style.pointerEvents = 'none';
+                ghost.removeAttribute('id');
+                el.parentNode.appendChild(ghost);
+                const rtl = document.body.classList.contains('rtl');
+                const to = kind === 'sidebar' ? `translateX(${rtl ? '-' : ''}100%)` : 'translateY(100%)';
+                const anim = ghost.animate(
+                    [{ transform: 'translate(0, 0)', opacity: 1 }, { transform: to, opacity: 0.4 }],
+                    { duration: 200, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }
+                );
+                const done = () => { try { ghost.remove(); } catch (e) { /* déjà retirée */ } };
+                anim.onfinish = done;
+                setTimeout(done, 320);
+            }
+        } catch (e) { /* animation décorative : jamais bloquante */ }
+
         // 1. Fermer/Détruire la vraie fenêtre de dialogue proprement
         this.tabs = [];
         this.nbTabs = 0;
@@ -6402,7 +6425,11 @@ function setSidebarPanelVisibility(visible) {
 
     if (visible) {
         // ✅ Sidebar visible dans le flux FLEX
+        const wasHidden = sidebarPane.style.display === 'none' || getComputedStyle(sidebarPane).display === 'none';
+        sidebarPane._hideTok = (sidebarPane._hideTok || 0) + 1;
+        try { sidebarPane.getAnimations().forEach(a => a.cancel()); } catch (e) { /* pas d'animation */ }
         sidebarPane.style.display = 'flex';
+        if (wasHidden) playDialogOpenAnimation(sidebarPane, 'sidebar');   // ouverture animée de la barre latérale
         // Marges des barres recalculées une fois la sidebar en place (rotation portrait -> paysage)
         requestAnimationFrame(() => updateSidebarTopAndBottomPosition());
 
@@ -6432,8 +6459,27 @@ function setSidebarPanelVisibility(visible) {
 
     } 
     else {
-        // ✅ Sidebar complètement retirée
-        sidebarPane.style.display = 'none';
+        // ✅ Sidebar complètement retirée (animation de fermeture, puis retrait réel)
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (stateChanged && typeof sidebarPane.animate === 'function' && !reduceMotion
+            && getComputedStyle(sidebarPane).display !== 'none') {
+            const rtl = document.body.classList.contains('rtl');
+            const tok = sidebarPane._hideTok = (sidebarPane._hideTok || 0) + 1;
+            const anim = sidebarPane.animate(
+                [{ transform: 'translate(0, 0)', opacity: 1 }, { transform: `translateX(${rtl ? '-' : ''}100%)`, opacity: 0.4 }],
+                { duration: 200, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }
+            );
+            const finish = () => {
+                if (sidebarPane._hideTok !== tok || sidebarContainerLayoutVisible) return;   // rouverte entre-temps
+                sidebarPane.style.display = 'none';
+                try { anim.cancel(); } catch (e) { /* déjà terminée */ }
+                try { updateSidebarTopAndBottomPosition(); updateScrollBarAndArrows(); resizeElements(); } catch (e) { /* ignore */ }
+            };
+            anim.onfinish = finish;
+            setTimeout(finish, 320);
+        } else {
+            sidebarPane.style.display = 'none';
+        }
 
         if (stateChanged) {
             // ✅ Le carousel-viewport reprend automatiquement tout l'espace

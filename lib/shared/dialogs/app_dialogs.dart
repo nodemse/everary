@@ -453,6 +453,21 @@ class AppDialogContent extends StatelessWidget {
                   : LayoutBuilder(
                       builder: (context, constraints) {
                         final double w = _uniformButtonWidth(context, all, constraints.maxWidth);
+                        // 2 ou 3 boutons : toujours CÔTE À CÔTE (jamais empilés), à largeur égale ; la largeur
+                        // se réduit si l'écran est étroit.
+                        if (all.length <= 3) {
+                          final double each = ((constraints.maxWidth - 8.0 * (all.length - 1)) / all.length)
+                              .clamp(0.0, w);
+                          return Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              for (int i = 0; i < all.length; i++) ...[
+                                if (i > 0) const SizedBox(width: 8),
+                                SizedBox(width: each, child: _buildJwButton(context, all[i], identical(all[i], primaryBtn), isDark)),
+                              ],
+                            ],
+                          );
+                        }
                         return SizedBox(
                           width: double.infinity,
                           child: Wrap(
@@ -664,11 +679,11 @@ Future<DateTime?> showMonthCalendarDialog(BuildContext context, DateTime initial
       builder: (context, currentDisplayedMonth, child) {
         List<DateTime> days = getCalendarDays(currentDisplayedMonth);
 
+        // Hauteur naturelle (plus de hauteur fixe + spaceBetween qui laissait un grand vide sous les jours de la semaine)
         return SizedBox(
           width: 400,
-          height: 360,
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: MainAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
               // En-tête avec mois/année et navigation mois précédent/suivant
@@ -718,8 +733,7 @@ Future<DateTime?> showMonthCalendarDialog(BuildContext context, DateTime initial
               const SizedBox(height: AppSpacing.s8),
 
               // Grille des jours du mois avec 7 colonnes
-              Flexible(
-                child: ValueListenableBuilder<DateTime>(
+              ValueListenableBuilder<DateTime>(
                   valueListenable: selectedDay,
                   builder: (context, currentSelectedDay, child) {
                     return GridView.builder(
@@ -791,7 +805,6 @@ Future<DateTime?> showMonthCalendarDialog(BuildContext context, DateTime initial
                     );
                   },
                 ),
-              ),
             ],
           ),
         );

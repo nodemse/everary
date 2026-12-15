@@ -22,6 +22,8 @@ import 'package:everary/data/databases/history_database.dart';
 import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/data/models/userdata/congregation.dart';
+import 'package:everary/data/repositories/predication_repository.dart';
+import 'package:everary/data/repositories/person_repository.dart';
 import 'package:everary/data/services/app_data_service.dart';
 import 'package:everary/features/document/controllers/documents_manager.dart';
 import 'package:everary/features/document/models/document.dart';
@@ -119,7 +121,19 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
     if (congregation.isEmpty) {
       return;
     }
-    _congregationValue.value = congregation.firstOrNull;
+    // Par défaut : « mon assemblée » (choisie dans mon profil), sinon la première enregistrée
+    Congregation? mine;
+    try {
+      final me = await PersonRepository().getOrCreateMePerson();
+      if (me.congregationId != null) {
+        final raw = await PredicationRepository().getCongregationsRaw();
+        final match = raw.where((c) => c['CongregationId'] == me.congregationId).toList();
+        if (match.isNotEmpty) {
+          mine = congregation.where((c) => c.guid == match.first['Guid']).firstOrNull;
+        }
+      }
+    } catch (_) {}
+    _congregationValue.value = mine ?? congregation.firstOrNull;
   }
 
   // Afficher un menu qui me propose de choisir toutes les congrégations

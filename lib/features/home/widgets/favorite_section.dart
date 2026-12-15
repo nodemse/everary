@@ -315,7 +315,9 @@ class HomeFavoriteItemWidget extends StatelessWidget {
                         JwIcons.three_dots_horizontal,
                         color: AppColors.white,
                       ),
-                      itemBuilder: (context) => [
+                      itemBuilder: (context) => isDocument
+                          ? favoriteDocumentMenuItems(context, item)
+                          : [
                         AppPopupMenuItem(
                           onTap: () async => await UserdataDatabase().removeAFavorite(item),
                           child: Row(
@@ -340,7 +342,7 @@ class HomeFavoriteItemWidget extends StatelessWidget {
                   padding: const EdgeInsetsDirectional.only(start: 2.0, end: 4.0),
                   child: Text(
                     isDocument
-                        ? '${favoriteDocumentTitle(item)}\n${favoriteSubtitle(item)}'
+                        ? '${favoriteDocumentTitle(item)}\n${favoriteSubtitle(item, withLanguage: false)}'
                         : favoriteSubtitle(item),
                     style: context.appStyles.squareTitle,
                     maxLines: 3,

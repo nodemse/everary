@@ -5,6 +5,9 @@ import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/utils/network_utils.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
+import 'package:everary/core/uri/jworg_uri.dart';
+import 'package:everary/features/document/widgets/document_dialogs.dart';
+import 'package:everary/shared/dialogs/share_dialog.dart';
 import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/data/meps/meps_languages.dart';
 import 'package:everary/data/models/publication/publication.dart';
@@ -123,10 +126,63 @@ AppPopupMenuItem documentFavoriteMenuItem(Map<String, dynamic> row, {String? ima
 }
 
 /// « mwb • Français » : la langue n'est affichée que si elle est connue (jamais « null »).
-String favoriteSubtitle(Map item) {
+String favoriteSubtitle(Map item, {bool withLanguage = true}) {
   final String symbol = '${item['KeySymbol'] ?? ''}';
   final String language = '${item['LanguageVernacularName'] ?? ''}'.trim();
-  return language.isEmpty ? symbol : '$symbol • $language';
+  return (!withLanguage || language.isEmpty) ? symbol : '$symbol • $language';
+}
+
+/// Entrées du menu « … » d'un favori DOCUMENT : marque-page, partage, retirer des favoris.
+List<PopupMenuEntry> favoriteDocumentMenuItems(BuildContext context, Map item) {
+  final int? docId = item['DocumentId'] as int?;
+  final String keySymbol = '${item['KeySymbol'] ?? ''}';
+  final String title = favoriteDocumentTitle(item);
+  final String languageSymbol = '${item['LanguageSymbol'] ?? ''}';
+  return [
+    if (docId != null)
+      AppPopupMenuItem(
+        onTap: () => showBookmarkDialogForDocument(
+          context,
+          mepsDocumentId: docId,
+          keySymbol: keySymbol,
+          issueTagNumber: (item['IssueTagNumber'] as int?) ?? 0,
+          mepsLanguageId: (item['MepsLanguage'] as int?) ?? 0,
+          title: title,
+          snippet: '',
+        ),
+        child: Row(children: [
+          const Icon(JwIcons.bookmark),
+          const SizedBox(width: AppSpacing.s8),
+          Text(i18n().action_bookmarks),
+        ]),
+      ),
+    if (docId != null && languageSymbol.isNotEmpty)
+      AppPopupMenuItem(
+        onTap: () => showShareDialog(
+          context,
+          title: title,
+          subtitle: keySymbol,
+          icon: JwIcons.article,
+          link: JwOrgUri.document(wtlocale: languageSymbol, docid: docId, par: null).toString(),
+        ),
+        child: Row(children: [
+          const Icon(JwIcons.share),
+          const SizedBox(width: AppSpacing.s8),
+          Text(i18n().action_share),
+        ]),
+      ),
+    AppPopupMenuItem(
+      onTap: () async {
+        await UserdataDatabase().removeAFavorite(item);
+        await setFavoriteImageUrl(item, null);
+      },
+      child: Row(children: [
+        const Icon(JwIcons.star_crossed),
+        const SizedBox(width: AppSpacing.s8),
+        Text(i18n().action_favorites_remove),
+      ]),
+    ),
+  ];
 }
 
 // ── Images des favoris « article » (Nouveautés) ─────────────────────────────

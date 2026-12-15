@@ -11,6 +11,7 @@ import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/fluent_theme.dart';
 import 'package:everary/core/ui/icons.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/core/utils/platform_utils.dart';
 import 'package:everary/features/search/models/suggestion.dart';
 import 'package:everary/i18n/i18n.dart';
@@ -325,25 +326,19 @@ class _SearchFieldWidgetState extends State<SearchFieldWidget> {
 SearchInputDecoration buildSearchInputDecoration(BuildContext context, ValueNotifier<int>? totalMatches, ValueNotifier<int>? currentMatchIndex, bool clearTextButton, bool useNavigationArrows, VoidCallback? onNavigationArrowsNext, VoidCallback? onNavigationArrowsPrevious, VoidCallback onResetText, VoidCallback onSubmitText, VoidCallback? onMagnifyingGlassTap, {Color? desktopFill}) {
   final desktop = isDesktop();
   return desktop ? _buildFluentSearchDecoration(context, totalMatches, currentMatchIndex, clearTextButton, useNavigationArrows, onNavigationArrowsNext, onNavigationArrowsPrevious, onResetText, onSubmitText, onMagnifyingGlassTap, desktopFill: desktopFill) : SearchInputDecoration(
-    hint: Row(children: [
-      Icon(JwIcons.magnifying_glass, size: 16, color: Theme.of(context).brightness == Brightness.dark ? AppColors.grey5B5B5B : AppColors.greyC0C0C0),
-      const SizedBox(width: AppSpacing.s8),
-      Text(i18n().action_search, style: TextStyle(fontSize: 15, color: Theme.of(context).brightness == Brightness.dark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B)),
-    ],),
-    searchStyle: TextStyle(fontSize: 15, color: Theme.of(context).brightness == Brightness.dark ? AppColors.white : AppColors.black),
-    fillColor: Theme.of(context).brightness == Brightness.dark ? AppColors.grey1F1F1F : AppColors.greyF1F1F1,
+    // Même apparence que le champ des dialogs (ex. Historique) : coins arrondis, 16 px, loupe à droite
+    hint: Text(i18n().action_search, style: TextStyle(fontSize: 16, color: JwDesignColors.forBrightness(Theme.of(context).brightness).textSubdued)),
+    searchStyle: TextStyle(fontSize: 16, color: JwDesignColors.forBrightness(Theme.of(context).brightness).text),
+    fillColor: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF121212) : Colors.white,
     filled: true,
-    isDense: true, // supprime la hauteur minimale de 48 px
+    isDense: true,
     visualDensity: VisualDensity.compact,
-    contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.s10, vertical: 8),
-    border: InputBorder.none,
-    enabledBorder: InputBorder.none,
-    focusedBorder: InputBorder.none,
-    suffixIconConstraints: const BoxConstraints(
-      minHeight: 30, // Hauteur cible du champ
-      maxHeight: 30,
-    ),
-    cursorColor: Theme.of(context).brightness == Brightness.dark ? AppColors.handleColorDark : AppColors.handleColorLight,
+    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+    border: _dialogLikeBorder(context),
+    enabledBorder: _dialogLikeBorder(context),
+    focusedBorder: _dialogLikeBorder(context).copyWith(borderSide: BorderSide(color: jwAccentFill(context), width: 1.5)),
+    suffixIconConstraints: const BoxConstraints(minHeight: 0, minWidth: 0),
+    cursorColor: jwAccentFill(context),
     suffixIcon: useNavigationArrows ? 
       Row(
         mainAxisSize: MainAxisSize.min,
@@ -398,7 +393,19 @@ SearchInputDecoration buildSearchInputDecoration(BuildContext context, ValueNoti
             ),
         ]
       )
-    : null
+    : Padding(
+        padding: const EdgeInsets.only(right: 12, left: 4),
+        child: Icon(JwIcons.magnifying_glass, size: 24, color: JwDesignColors.forBrightness(Theme.of(context).brightness).text),
+      )
+  );
+}
+
+OutlineInputBorder _dialogLikeBorder(BuildContext context) {
+  final bool isDark = Theme.of(context).brightness == Brightness.dark;
+  final JwDesignColors c = JwDesignColors.forBrightness(Theme.of(context).brightness);
+  return OutlineInputBorder(
+    borderRadius: BorderRadius.circular(JwDesignRadius.control),
+    borderSide: isDark ? BorderSide.none : BorderSide(color: c.border),
   );
 }
 
