@@ -2,39 +2,51 @@
   "app": {
     "enabled": true,
     "mandatory": false,
-    "lastVersion": "2.2.2",
+    "lastVersion": "2.2.3",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-2-2-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.2.2/everary-2-2-2-arm64-v8a.apk"
+          "name": "everary-2-2-3-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.3/everary-2-2-3-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-2-2-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.2.2/everary-2-2-2-armeabi-v7a.apk"
+          "name": "everary-2-2-3-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.3/everary-2-2-3-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-2-2-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.2.2/everary-2-2-2-x86_64.apk"
+          "name": "everary-2-2-3-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.3/everary-2-2-3-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-2-2.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.2.2/everary-2-2-2.msix"
+        "name": "everary-2-2-3.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.2.3/everary-2-2-3.msix",
+        "setup": {
+          "name": "everary-2-2-3-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.3/everary-2-2-3-windows-setup.exe"
+        },
+        "portable": {
+          "name": "everary-2-2-3-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.3/everary-2-2-3-windows-portable.exe"
+        },
+        "msix": {
+          "name": "everary-2-2-3.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.3/everary-2-2-3.msix"
+        }
       },
       "linux": {
-        "name": "everary-2-2-2.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.2.2/everary-2-2-2.AppImage"
+        "name": "everary-2-2-3.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.2.3/everary-2-2-3.AppImage"
       },
       "macos": {
-        "name": "everary-2-2-2.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.2.2/everary-2-2-2.dmg"
+        "name": "everary-2-2-3.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.2.3/everary-2-2-3.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.2.2 (15/12/2026)\n\n- **Nouvel onglet** – Un onglet jamais affiché s'ouvre toujours tout en haut, sans hériter du défilement de l'onglet précédent. La position n'est mémorisée qu'ensuite.\n- **Barre d'outils des notes** – Clavier ouvert : elle se place juste au-dessus du clavier. Sinon elle reste collée en haut de la zone qui défile.\n- **Favoris** – Dans « Nouveautés », un document (article en ligne de jw.org ou wol) s'ajoute aux favoris séparément de sa publication. Les entrées du menu sont distinctes : « Ajouter le document… » et « Ajouter la publication… ». Un favori dont la publication n'est pas téléchargée s'ouvre en ligne."
+    "changelog": "##### 📢 Mise à jour – v2.2.3 (15/12/2026)\n\n- **Mise à jour automatique sous Windows** – Elle fonctionne maintenant avec le même type de fichier que celui installé : l'installeur `.exe` se met à jour en silencieux (même dossier, mêmes raccourcis) et l'app est relancée ; la version portable télécharge le nouveau `.exe` à côté de l'ancien, le remplace et se relance ; le `.msix` reste géré comme avant.\n- **Favoris** – Un seul libellé « Ajouter aux favoris » partout : sur une publication il ajoute la publication, sur un document il ajoute le document. L'entrée est disponible sur tous les documents (page des réunions, menu d'une publication, Nouveautés…).\n- **Favoris – image** – Publication non téléchargée : image de la publication. Publication téléchargée : image du document.\n- **Favoris – ouverture** – Un document dont la publication n'est pas téléchargée s'ouvre dans l'app (lecteur en ligne) et non plus sur jw.org.\n- **Onglets** – Un onglet retrouve sa position de défilement quand on y revient (le dialog de base ne l'écrasait plus).\n- **Barre d'outils des notes** – Au-dessus du clavier (fond noir ou blanc selon le thème) quand il est ouvert ; sinon en haut de la note, en couleur, et elle reste visible au défilement.\n- **Publication des versions** – Le site et le README ne sont plus modifiés avant la fin du build : les liens de téléchargement restent valides pendant la compilation."
   },
   "resources": {
     "fonts": {
