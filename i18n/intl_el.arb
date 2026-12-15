@@ -1,5 +1,6 @@
 {
   "@@locale": "el",
+  "action_hide_highlights": "Απόκρυψη επισημάνσεων",
   "action_accept": "Αποδοχή",
   "action_accept_uppercase": "ΑΠΟΔΟΧΗ",
   "action_add": "Προσθήκη",

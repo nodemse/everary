@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.2.1 (15/12/2026)](#v221-15122026)
 - [v2.2.0 (15/12/2026)](#v220-15122026)
 - [v2.1.11 (15/12/2026)](#v2111-15122026)
 - [v2.1.10 (14/12/2026)](#v2110-14122026)
@@ -67,6 +68,18 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.2.1 (15/12/2026)
+
+- **Favoris de documents** – Si la publication existe, sa pochette est chargée ; sinon la même icône que sur la page des publications est affichée.
+- **Masquer les surlignages** – Cache vraiment tout : surlignages, soulignements, texte coloré et blocs de plage. Traduit en environ 80 langues.
+- **Animations** – La sidebar et la fenêtre du bas en portrait s'ouvrent avec une animation (désactivée si l'appareil demande moins d'animations).
+- **Fluidité** – Défilement plus fluide dans les fenêtres chargées.
+- **Boutons** – Tous les boutons d'un dialog ont la même taille.
+- **À propos** – La fenêtre s'adapte à la hauteur du texte.
+- **Barres de recherche** – Même hauteur dans les pages (menu des publications, chapitre de la Bible, recherche globale) que dans les dialogs.
+- **Marque-page en ligne** – Le titre s'affiche à nouveau.
+- **Notes** – La barre d'outils d'une grande note reste visible en haut de la zone qui défile.
 
 ## v2.2.0 (15/12/2026)
 

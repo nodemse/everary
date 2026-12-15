@@ -339,6 +339,8 @@ class AppDialogContent extends StatelessWidget {
                 backgroundColor: accent,
                 foregroundColor: onAccent,
                 shape: shape,
+                // Même bordure (transparente) que le bouton contouré : les deux ont exactement la même taille
+                side: const BorderSide(color: Colors.transparent),
                 minimumSize: const Size(0, 44),
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
@@ -447,16 +449,23 @@ class AppDialogContent extends StatelessWidget {
                     )
                   // Pleine largeur : sinon le Wrap se réduit à son contenu et reste collé à gauche
                   // (le Column parent est aligné à gauche), et l'alignement à droite ne sert à rien.
-                  : SizedBox(
-                      width: double.infinity,
-                      child: Wrap(
-                        alignment: WrapAlignment.end,
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          for (final b in all) _buildJwButton(context, b, identical(b, primaryBtn), isDark),
-                        ],
-                      ),
+                  // Tous les boutons ont la même largeur (celle du libellé le plus long) et la même hauteur.
+                  : LayoutBuilder(
+                      builder: (context, constraints) {
+                        final double w = _uniformButtonWidth(context, all, constraints.maxWidth);
+                        return SizedBox(
+                          width: double.infinity,
+                          child: Wrap(
+                            alignment: WrapAlignment.end,
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: [
+                              for (final b in all)
+                                SizedBox(width: w, child: _buildJwButton(context, b, identical(b, primaryBtn), isDark)),
+                            ],
+                          ),
+                        );
+                      },
                     ),
             ),
           ],
@@ -464,6 +473,21 @@ class AppDialogContent extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  /// Largeur commune des boutons : libellé le plus long + marges, bornée par la largeur disponible.
+  double _uniformButtonWidth(BuildContext context, List<AppDialogButton> all, double maxWidth) {
+    double widest = 0;
+    for (final b in all) {
+      final tp = TextPainter(
+        text: TextSpan(text: _desktopLabel(b.label), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+        maxLines: 1,
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+      )..layout();
+      if (tp.width > widest) widest = tp.width;
+    }
+    return (widest + 48 + 4).clamp(96.0, maxWidth);
   }
 
   /// "ANNULER" -> "Annuler" : sur Windows les boutons ne sont pas en capitales.

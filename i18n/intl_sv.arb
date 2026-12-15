@@ -1,5 +1,6 @@
 {
   "@@locale": "sv",
+  "action_hide_highlights": "Dölj markeringar",
   "action_accept": "Godkänn",
   "action_accept_uppercase": "GODKÄNN",
   "action_add": "Lägg till",

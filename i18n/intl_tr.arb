@@ -1,5 +1,6 @@
 {
   "@@locale": "tr",
+  "action_hide_highlights": "Vurguları gizle",
   "search_hint": "Ara…",
   "action_accept": "Kabul Et",
   "action_accept_uppercase": "KABUL ET",

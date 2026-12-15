@@ -1,5 +1,6 @@
 {
   "@@locale": "et",
+  "action_hide_highlights": "Peida esiletõstmised",
   "action_accept": "Nõustu",
   "action_accept_uppercase": "NÕUSTU",
   "action_add": "Lisa",

@@ -1,5 +1,6 @@
 {
   "@@locale": "hu",
+  "action_hide_highlights": "Kiemelések elrejtése",
   "search_hint": "Keresés...",
   "action_accept": "Elfogadás",
   "action_accept_uppercase": "ELFOGADÁS",

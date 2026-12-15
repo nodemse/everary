@@ -1,5 +1,6 @@
 {
   "@@locale": "ja",
+  "action_hide_highlights": "ハイライトを非表示",
   "search_hint": "検索...",
   "action_accept": "受け入れる",
   "action_accept_uppercase": "受け入れる",

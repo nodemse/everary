@@ -1,5 +1,6 @@
 {
   "@@locale": "ka",
+  "action_hide_highlights": "მონიშვნების დამალვა",
   "action_accept": "მიღება",
   "action_accept_uppercase": "ᲛᲘᲦᲔᲑᲐ",
   "action_add": "დამატება",

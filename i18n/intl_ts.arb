@@ -1,5 +1,6 @@
 {
   "@@locale": "ts",
+  "action_hide_highlights": "Hide highlights",
   "action_accept": "Amukela",
   "action_accept_uppercase": "AMUKELA",
   "action_add": "Hoxa",

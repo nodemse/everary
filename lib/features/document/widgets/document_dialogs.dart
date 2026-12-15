@@ -316,9 +316,18 @@ Future<Bookmark?> showBookmarkDialog(BuildContext context, Publication publicati
     AppColors.bookmarkDark9,
   ];
 
+  // Publication lue en ligne (rien de téléchargé) : le titre court peut être vide -> on retombe sur le titre
+  // complet, le symbole, puis le titre du document ouvert.
+  final String bookmarkPublicationTitle = [
+    publication.getShortTitle(),
+    publication.getTitle(),
+    publication.keySymbol,
+    title ?? '',
+  ].map((t) => t.trim()).firstWhere((t) => t.isNotEmpty, orElse: () => '');
+
   return await showAppDialog<Bookmark?>(
     context: context,
-    titleText: '${i18n().action_bookmarks} - ${publication.getShortTitle()}',
+    titleText: '${i18n().action_bookmarks} - $bookmarkPublicationTitle',
     content: StatefulBuilder(
       builder: (BuildContext context, StateSetter setState) {
         Future<Bookmark?> saveOrUpdateBookmark(int index, {Bookmark? existingBookmark}) async {

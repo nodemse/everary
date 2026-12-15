@@ -1,5 +1,6 @@
 {
   "@@locale": "fi",
+  "action_hide_highlights": "Piilota korostukset",
   "action_accept": "Hyväksy",
   "action_accept_uppercase": "HYVÄKSY",
   "action_add": "Lisää",

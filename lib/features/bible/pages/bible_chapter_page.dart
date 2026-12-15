@@ -735,7 +735,7 @@ class _BibleChapterPageState extends State<BibleChapterPage> {
   void _showProfileDialog(BuildContext context, BibleBook bookData) {
     showAppDialog(
       context: context,
-      content: _buildHtmlView(bookData.profileHtml ?? '', bookData),
+      content: _buildHtmlView(bookData.profileHtml ?? '', bookData, adaptHeight: true),
       buttons: [
         AppDialogButton(
           label: i18n().action_close_upper,
@@ -745,7 +745,7 @@ class _BibleChapterPageState extends State<BibleChapterPage> {
     );
   }
 
-  Widget _buildHtmlView(String html, BibleBook bookData) {
+  Widget _buildHtmlView(String html, BibleBook bookData, {bool adaptHeight = false}) {
     if (html.isEmpty) return Center(child: Text(i18n().message_no_content));
 
     return _HtmlContentView(
@@ -753,6 +753,7 @@ class _BibleChapterPageState extends State<BibleChapterPage> {
       bookData: bookData,
       isRtl: widget.bible.mepsLanguage.isRtl,
       onJwPubLink: _handleJwPubLink,
+      adaptHeight: adaptHeight,
       // Seul l'aperçu du livre est un vrai document (surlignable) ; le profil ne l'est pas
       highlightPublication: html == bookData.overviewHtml && bookData.overviewMepsDocumentId != null ? widget.bible : null,
       highlightDocumentId: bookData.overviewMepsDocumentId,
@@ -805,8 +806,11 @@ class _HtmlContentView extends StatefulWidget {
   final void Function(String url, BibleBook bookData) onJwPubLink;
   final Publication? highlightPublication;
   final int? highlightDocumentId;
+  /// Dialog : la hauteur suit celle du texte (au lieu de remplir toute la fenêtre), plafonnée à 70 % de l'écran.
+  final bool adaptHeight;
 
   const _HtmlContentView({
+    this.adaptHeight = false,
     required this.html,
     required this.bookData,
     required this.isRtl,
@@ -821,6 +825,8 @@ class _HtmlContentView extends StatefulWidget {
 
 class _HtmlContentViewState extends State<_HtmlContentView> {
   final ValueNotifier<bool> _isLoading = ValueNotifier<bool>(true);
+  /// Hauteur du texte (mode adaptHeight), mesurée par la page.
+  final ValueNotifier<double> _contentHeight = ValueNotifier<double>(160);
   WebviewPlusController? _webController;
   ContentHighlightBridge? _highlight;
 
@@ -866,6 +872,7 @@ class _HtmlContentViewState extends State<_HtmlContentView> {
     WebViewSettingsService.themeChanges.removeListener(_applyTheme);
     _highlight?.dispose();
     _isLoading.dispose();
+    _contentHeight.dispose();
     super.dispose();
   }
 
@@ -883,6 +890,16 @@ class _HtmlContentViewState extends State<_HtmlContentView> {
 
   @override
   Widget build(BuildContext context) {
+    final Widget stack = _buildStack(context);
+    if (!widget.adaptHeight) return stack;
+    final double maxHeight = MediaQuery.of(context).size.height * 0.7;
+    return ValueListenableBuilder<double>(
+      valueListenable: _contentHeight,
+      builder: (context, h, _) => SizedBox(height: h.clamp(80.0, maxHeight), child: stack),
+    );
+  }
+
+  Widget _buildStack(BuildContext context) {
     return Stack(
       children: [
         NoSmoothWheel(child: WebviewWidget(
@@ -903,6 +920,13 @@ class _HtmlContentViewState extends State<_HtmlContentView> {
           onWebViewCreated: (controller) async {
             _webController = controller;
             _highlight?.registerHandlers(controller);
+            controller.addJavaScriptHandler(
+              handlerName: 'onContentHeight',
+              callback: (args) async {
+                final double? h = args.isNotEmpty ? (args[0] as num?)?.toDouble() : null;
+                if (h != null && h > 0 && mounted && (h - _contentHeight.value).abs() > 1) _contentHeight.value = h;
+              },
+            );
             controller.addJavaScriptHandler(
               handlerName: 'onClick',
               callback: (args) async {
@@ -949,8 +973,20 @@ class _HtmlContentViewState extends State<_HtmlContentView> {
                 var article = document.getElementById('article');
                 article.style.paddingTop = '20px';
                 article.style.paddingBottom = '20px';
-                article.style.minHeight = '100vh';
+                article.style.minHeight = ${widget.adaptHeight ? "'0'" : "'100vh'"};
                 article.style.backgroundColor = '$hexBgColor';
+
+                // Dialog : on envoie la hauteur réelle du texte pour que la fenêtre s'y adapte
+                if (${widget.adaptHeight}) {
+                  var sendH = function () {
+                    var a = document.getElementById('article');
+                    if (a) window.webview_plus.callHandler('onContentHeight', Math.ceil(a.scrollHeight));
+                  };
+                  requestAnimationFrame(sendH);
+                  setTimeout(sendH, 250);
+                  setTimeout(sendH, 900);
+                  window.addEventListener('load', sendH);
+                }
 
                 // Le scroll est géré par #content-container (voir DocumentStyle.css) :
                 // on ne remet donc plus html/body en overflow auto.

@@ -212,7 +212,7 @@ class _AppSearchBarState extends State<AppSearchBar> {
     return Container(
       width: width,
       alignment: Alignment.center,
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.s8),
+      padding: EdgeInsets.symmetric(vertical: isDesktop() ? AppSpacing.s8 : 4),
       margin: const EdgeInsetsDirectional.only(end: 8),
       child: _withSearchTheme(
         widget.isAppSearch

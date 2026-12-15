@@ -1,5 +1,6 @@
 {
   "@@locale": "ro",
+  "action_hide_highlights": "Ascunde evidențierile",
   "action_accept": "Acceptă",
   "action_accept_uppercase": "ACCEPTĂ",
   "action_add": "Adaugă",

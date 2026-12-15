@@ -1,5 +1,6 @@
 {
   "@@locale": "pl",
+  "action_hide_highlights": "Ukryj zaznaczenia",
   "action_accept": "Zaakceptuj",
   "action_accept_uppercase": "ZAAKCEPTUJ",
   "action_add": "Dodaj",

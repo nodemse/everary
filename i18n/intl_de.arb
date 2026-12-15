@@ -1,5 +1,6 @@
 {
   "@@locale": "de",
+  "action_hide_highlights": "Markierungen ausblenden",
   "search_hint": "Suchen...",
   "action_accept": "Akzeptieren",
   "action_accept_uppercase": "AKZEPTIEREN",

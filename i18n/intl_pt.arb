@@ -1,5 +1,6 @@
 {
   "@@locale": "pt",
+  "action_hide_highlights": "Ocultar realces",
   "search_hint": "Pesquisar...",
   "action_accept": "Aceitar",
   "action_accept_uppercase": "ACEITAR",

@@ -1,5 +1,6 @@
 {
   "@@locale": "nl",
+  "action_hide_highlights": "Markeringen verbergen",
   "search_hint": "Onderzoek doen…",
   "action_accept": "Aanvaarden",
   "action_accept_uppercase": "AANVAARDEN",

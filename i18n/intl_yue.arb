@@ -1,5 +1,6 @@
 {
   "@@locale": "yue",
+  "action_hide_highlights": "隱藏標示",
   "action_accept": "接受",
   "action_accept_uppercase": "接受",
   "action_add": "添加",

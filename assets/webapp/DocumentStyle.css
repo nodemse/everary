@@ -2310,6 +2310,29 @@ body.jw-new-design .article-header-bar:has(> div > .article-header-bar-arrow[dat
     padding-inline-end: 10px;
 }
 
-/* MODE « MASQUER LES SURLIGNAGES » : les surlignages et soulignements ne s'affichent plus (lecture sans gêne). */
-body.no-highlights [class*="highlight-"]:not([class*="jwi-"]):not(.toolbar-button) { background-color: transparent !important; }
-body.no-highlights [class*="underline-"]:not([class*="jwi-"]):not(.toolbar-button) { background-image: none !important; }
+/* MODE « MASQUER LES SURLIGNAGES » : tout ce qui est un bloc range (surlignage, soulignement, texte en couleur)
+   disparaît à l'affichage. Les données restent intactes : désactiver le mode les remet. */
+body.no-highlights .highlight-gray, body.no-highlights .highlight-yellow, body.no-highlights .highlight-green, body.no-highlights .highlight-blue, body.no-highlights .highlight-pink, body.no-highlights .highlight-orange, body.no-highlights .highlight-purple, body.no-highlights .highlight-red, body.no-highlights .highlight-brown { background: none !important; background-color: transparent !important; }
+body.no-highlights .underline-gray, body.no-highlights .underline-yellow, body.no-highlights .underline-green, body.no-highlights .underline-blue, body.no-highlights .underline-pink, body.no-highlights .underline-orange, body.no-highlights .underline-purple, body.no-highlights .underline-red, body.no-highlights .underline-brown { background-image: none !important; text-decoration: none !important; }
+body.no-highlights .text-gray, body.no-highlights .text-yellow, body.no-highlights .text-green, body.no-highlights .text-blue, body.no-highlights .text-pink, body.no-highlights .text-orange, body.no-highlights .text-purple, body.no-highlights .text-red, body.no-highlights .text-brown { color: inherit !important; }
+body.no-highlights [block-range-id] {
+    background: none !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    color: inherit !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* PERFORMANCE DU DÉFILEMENT DANS LES FENÊTRES : beaucoup de texte / d'éléments ramaient. Le moteur ne met en page et
+   ne peint plus que ce qui est proche de l'écran (content-visibility), et le défilement passe par le compositeur. */
+.dialog-dynamic-content-container {
+    -webkit-overflow-scrolling: touch;
+    will-change: scroll-position;
+}
+.dialog-dynamic-content-container .base-verse-block,
+.dialog-dynamic-content-container .base-footnote {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 140px;
+}

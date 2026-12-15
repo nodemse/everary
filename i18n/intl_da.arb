@@ -1,5 +1,6 @@
 {
   "@@locale": "da",
+  "action_hide_highlights": "Skjul markeringer",
   "action_accept": "Acceptér",
   "action_accept_uppercase": "ACCEPTÉR",
   "action_add": "Tilføj",

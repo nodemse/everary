@@ -1,5 +1,6 @@
 {
   "@@locale": "hi",
+  "action_hide_highlights": "हाइलाइट छिपाएँ",
   "action_accept": "स्वीकार है",
   "action_accept_uppercase": "स्वीकार है",
   "action_add": "जोड़ें",

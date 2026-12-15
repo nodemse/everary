@@ -1,5 +1,6 @@
 {
   "@@locale": "hr",
+  "action_hide_highlights": "Sakrij istaknuto",
   "action_accept": "Prihvati",
   "action_accept_uppercase": "PRIHVATI",
   "action_add": "Dodaj",

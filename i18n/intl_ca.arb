@@ -1,5 +1,6 @@
 {
   "@@locale": "ca",
+  "action_hide_highlights": "Amaga els ressaltats",
   "action_accept": "Accepta",
   "action_accept_uppercase": "ACCEPTA",
   "action_add": "Afegeix",

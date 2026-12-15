@@ -1,5 +1,6 @@
 {
   "@@locale": "zh_TW",
+  "action_hide_highlights": "隱藏標示",
   "search_hint": "搜尋…",
   "action_accept": "接受",
   "action_accept_uppercase": "接受",

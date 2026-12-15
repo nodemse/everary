@@ -1,5 +1,6 @@
 {
   "@@locale": "my",
+  "action_hide_highlights": "မီးမောင်းထိုးမှုများကို ဝှက်ရန်",
   "action_accept": "လက်ခံပါ",
   "action_accept_uppercase": "လက်ခံပါ",
   "action_add": "ထည့်ပါ",

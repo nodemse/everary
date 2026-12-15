@@ -1,5 +1,6 @@
 {
   "@@locale": "ko",
+  "action_hide_highlights": "하이라이트 숨기기",
   "search_hint": "검색...",
   "action_accept": "수락",
   "action_accept_uppercase": "수락",

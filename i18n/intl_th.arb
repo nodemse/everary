@@ -1,5 +1,6 @@
 {
   "@@locale": "th",
+  "action_hide_highlights": "ซ่อนการไฮไลต์",
   "action_accept": "ยอมรับ",
   "action_accept_uppercase": "ยอมรับ",
   "action_add": "เพิ่ม",

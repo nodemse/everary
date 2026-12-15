@@ -16,6 +16,7 @@ import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/data/repositories/publication_repository.dart';
 import 'package:everary/data/services/app_data_service.dart';
 import 'package:everary/features/home/tabs/favorites_page.dart';
+import 'package:everary/features/home/widgets/favorite_document_cover.dart';
 import 'package:everary/features/home/widgets/square_mediaitem_item.dart';
 import 'package:everary/features/home/widgets/square_publication_item.dart';
 import 'package:everary/i18n/i18n.dart';
@@ -286,18 +287,24 @@ class HomeFavoriteItemWidget extends StatelessWidget {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(AppRadius.r2),
-                    child: Container(
-                      color: backgroundColor,
-                      height: AppDimensions.itemImageHeight(),
-                      width: AppDimensions.itemWidth(),
-                      child: const Center(
-                        child: Icon(
-                          JwIcons.publication_video_music,
-                          size: 40,
-                          color: AppColors.white,
-                        ),
-                      ),
-                    ),
+                    child: isDocument
+                        ? FavoriteDocumentCover(
+                            item: item,
+                            width: AppDimensions.itemWidth(),
+                            height: AppDimensions.itemImageHeight(),
+                          )
+                        : Container(
+                            color: backgroundColor,
+                            height: AppDimensions.itemImageHeight(),
+                            width: AppDimensions.itemWidth(),
+                            child: const Center(
+                              child: Icon(
+                                JwIcons.publication_video_music,
+                                size: 40,
+                                color: AppColors.white,
+                              ),
+                            ),
+                          ),
                   ),
 
                   PositionedDirectional(

@@ -1,5 +1,6 @@
 {
   "@@locale": "nb",
+  "action_hide_highlights": "Skjul markeringer",
   "action_accept": "Godta",
   "action_accept_uppercase": "GODTA",
   "action_add": "Legg til",

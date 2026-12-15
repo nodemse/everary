@@ -1,5 +1,6 @@
 {
   "@@locale": "zh",
+  "action_hide_highlights": "隐藏高亮",
   "search_hint": "搜索…",
   "action_accept": "接受",
   "action_accept_uppercase": "接受",

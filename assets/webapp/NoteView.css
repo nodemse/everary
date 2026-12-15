@@ -101,6 +101,8 @@ body.cc-theme--dark {
 .note-content-wrapper.ne-readonly .note-tags:not(:has(.note-tag-item)) { display: none; }
 .note-content-wrapper.ne-readonly .note-content { cursor: default; }
 /* page de note : la barre est HORS de .ne-scroll (voir buildToolbar), donc toujours visible */
+/* note intégrée (dialog / onglet) : la barre reste collée en haut de la zone qui défile, donc toujours visible même quand la note est grande */
+.note-content-wrapper.ne-edit-mode .ne-toolbar-wrap { position: sticky; top: 0; z-index: 6; background: var(--ne-bg, var(--dialog-bg, Canvas)); }
 body.ne-standalone .ne-toolbar-wrap { display: block; flex: 0 0 auto; position: relative; z-index: 5; margin: 0; background: var(--ne-bg, transparent); border-bottom: 1px solid var(--ne-border); }
 .note-content-wrapper.ne-readonly .ne-toolbar-wrap { display: none !important; }
 

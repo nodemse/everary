@@ -4899,6 +4899,11 @@ class DialogWindows {
         el.style.transform = 'none';
         el.style.visibility = 'visible';
 
+        if (!this._openAnimated) {
+            this._openAnimated = true;
+            playDialogOpenAnimation(el, 'dock');
+        }
+
         // Saisie en cours dans la feuille : on la garde au-dessus du clavier
         if (keyboardInsetFor(el)) this.followBarsProgress();
     }
@@ -5530,6 +5535,10 @@ class DialogWindows {
         // Adapter dynamiquement les classes CSS suivant le mode (Sidebar ou non)
         if (this.isSidebarMode()) {
             this.dialogElement.classList.add('is-sidebar');
+            if (!this._openAnimated) {
+                this._openAnimated = true;
+                playDialogOpenAnimation(this.dialogElement, 'sidebar');
+            }
         } else {
             this.dialogElement.classList.remove('is-sidebar');
         }
@@ -5896,6 +5905,7 @@ class DialogWindows {
                 this.dialogElement.parentNode.removeChild(this.dialogElement);
             }
             this.dialogElement = null;
+            this._openAnimated = false;
             this._dragResizeInitialized = false;
         }
         
@@ -5942,6 +5952,7 @@ class DialogWindows {
         this.saveScrollPosition();
         this.dialogElement.style.display = 'none';
         this.isVisible = false;
+        this._openAnimated = false;
         refreshSingleDialogState();
     }
 
@@ -9232,6 +9243,23 @@ function chooseAndChangeTitleDialogDependingBySize(titleElement, options) {
 
     titleElement.innerHTML = options.title;
     return false;
+}
+
+// Animation d'ouverture d'une fenêtre : le bottom sheet (portrait) monte du bas, la sidebar entre par le côté.
+// Jouée une seule fois par ouverture (le drapeau _openAnimated est remis à zéro à la fermeture / au masquage).
+function playDialogOpenAnimation(el, kind) {
+    try {
+        if (!el || typeof el.animate !== 'function') return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const rtl = document.body.classList.contains('rtl');
+        const from = kind === 'sidebar'
+            ? `translateX(${rtl ? '-' : ''}100%)`
+            : 'translateY(100%)';
+        el.animate(
+            [{ transform: from, opacity: 0.4 }, { transform: 'translate(0, 0)', opacity: 1 }],
+            { duration: 260, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' }
+        );
+    } catch (e) { /* animation décorative : jamais bloquante */ }
 }
 
 function showBaseDialog() {

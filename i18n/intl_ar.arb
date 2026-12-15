@@ -1,5 +1,6 @@
 {
   "@@locale": "ar",
+  "action_hide_highlights": "إخفاء التظليل",
   "search_hint": "بحث...",
   "action_accept": "أقبل",
   "action_accept_uppercase": "أقبل",

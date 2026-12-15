@@ -1,5 +1,6 @@
 {
   "@@locale": "uz",
+  "action_hide_highlights": "Belgilashlarni yashirish",
   "action_accept": "Qabul qilish",
   "action_accept_uppercase": "QABUL QILISH",
   "action_add": "Qo'shish",

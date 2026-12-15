@@ -1,5 +1,6 @@
 {
   "@@locale": "bg",
+  "action_hide_highlights": "Скриване на маркирането",
   "action_accept": "Приеми",
   "action_accept_uppercase": "ПРИЕМИ",
   "action_add": "Добави",

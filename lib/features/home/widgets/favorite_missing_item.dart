@@ -6,6 +6,7 @@ import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/i18n/i18n.dart';
+import 'package:everary/features/home/widgets/favorite_document_cover.dart';
 import 'package:everary/shared/actions/favorite_document_actions.dart';
 import 'package:everary/shared/actions/import_actions.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
@@ -67,14 +68,16 @@ class FavoriteMissingItem extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Container(
-                      height: itemHeight,
-                      width: itemHeight,
-                      color: squareColor,
-                      child: const Center(
-                        child: Icon(JwIcons.publication_video_music, size: 40, color: AppColors.white),
-                      ),
-                    ),
+                    isDocument
+                        ? FavoriteDocumentCover(item: item, width: itemHeight, height: itemHeight)
+                        : Container(
+                            height: itemHeight,
+                            width: itemHeight,
+                            color: squareColor,
+                            child: const Center(
+                              child: Icon(JwIcons.publication_video_music, size: 40, color: AppColors.white),
+                            ),
+                          ),
                     Expanded(
                       child: Padding(
                         padding: const EdgeInsetsDirectional.only(start: 6, end: 25, top: 4, bottom: 2),

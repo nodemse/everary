@@ -1,5 +1,6 @@
 {
   "@@locale": "gn",
+  "action_hide_highlights": "Hide highlights",
   "action_accept": "Aceptar",
   "action_accept_uppercase": "ACEPTAR",
   "action_add": "Añadir",
