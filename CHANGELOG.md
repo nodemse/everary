@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.2.4 (15/12/2026)](#v224-15122026)
 - [v2.2.3 (15/12/2026)](#v223-15122026)
 - [v2.2.2 (15/12/2026)](#v222-15122026)
 - [v2.2.1 (15/12/2026)](#v221-15122026)
@@ -70,6 +71,10 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.2.4 (15/12/2026)
+
+- **Favoris – surlignages conservés** – Retirer un document des favoris supprimait aussi la ligne de la base de données partagée avec ses surlignages, notes et marque-pages. Désormais seul le tag Favoris est retiré ; la ligne n'est supprimée que si plus rien ne s'y rattache. Les surlignages, notes et marque-pages ne sont plus jamais touchés.
 
 ## v2.2.3 (15/12/2026)
 

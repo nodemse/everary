@@ -726,6 +726,28 @@ class UserdataDatabase {
     }
   }
 
+  /// Vrai si une autre donnée (surlignage, note, marque-page, tag, liste de lecture...) pointe encore vers cette Location.
+  Future<bool> _isLocationReferenced(int locationId) async {
+    try {
+      final tables = await database.rawQuery("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name <> 'Location'");
+      for (final t in tables) {
+        final String table = t['name'] as String;
+        final cols = await database.rawQuery('PRAGMA table_info("$table")');
+        for (final c in cols) {
+          final String col = c['name'] as String;
+          if (col.endsWith('LocationId')) {
+            final r = await database.rawQuery('SELECT 1 FROM "$table" WHERE "$col" = ? LIMIT 1', [locationId]);
+            if (r.isNotEmpty) return true;
+          }
+        }
+      }
+      return false;
+    } catch (e) {
+      AppLogger.logger.w('Vérification des références de Location impossible, la Location est conservée : $e');
+      return true; // dans le doute on ne supprime rien
+    }
+  }
+
   Future<void> removeAFavorite(dynamic object) async {
     try {
       int? locationId;
@@ -779,8 +801,12 @@ class UserdataDatabase {
 
       // Suppression SQL
       if (locationId != null) {
-        await database.rawDelete('DELETE FROM TagMap WHERE LocationId = ?', [locationId]);
-        await database.rawDelete('DELETE FROM Location WHERE LocationId = ?', [locationId]);
+        // On retire uniquement le tag « Favoris » (TagId 1). La Location est partagée avec les surlignages, notes,
+        // marque-pages... du même document : elle n'est supprimée que si plus rien ne s'y rattache.
+        await database.rawDelete('DELETE FROM TagMap WHERE LocationId = ? AND TagId = 1', [locationId]);
+        if (!await _isLocationReferenced(locationId)) {
+          await database.rawDelete('DELETE FROM Location WHERE LocationId = ?', [locationId]);
+        }
       }
 
       // 🔥 Supprimer dans favorites en réassignant la liste
