@@ -2,51 +2,51 @@
   "app": {
     "enabled": true,
     "mandatory": false,
-    "lastVersion": "2.2.6",
+    "lastVersion": "2.2.7",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-2-6-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.2.6/everary-2-2-6-arm64-v8a.apk"
+          "name": "everary-2-2-7-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.7/everary-2-2-7-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-2-6-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.2.6/everary-2-2-6-armeabi-v7a.apk"
+          "name": "everary-2-2-7-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.7/everary-2-2-7-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-2-6-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.2.6/everary-2-2-6-x86_64.apk"
+          "name": "everary-2-2-7-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.7/everary-2-2-7-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-2-6.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.2.6/everary-2-2-6.msix",
+        "name": "everary-2-2-7.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.2.7/everary-2-2-7.msix",
         "setup": {
-          "name": "everary-2-2-6-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.2.6/everary-2-2-6-windows-setup.exe"
+          "name": "everary-2-2-7-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.7/everary-2-2-7-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-2-6-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.2.6/everary-2-2-6-windows-portable.exe"
+          "name": "everary-2-2-7-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.7/everary-2-2-7-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-2-6.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.2.6/everary-2-2-6.msix"
+          "name": "everary-2-2-7.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.2.7/everary-2-2-7.msix"
         }
       },
       "linux": {
-        "name": "everary-2-2-6.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.2.6/everary-2-2-6.AppImage"
+        "name": "everary-2-2-7.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.2.7/everary-2-2-7.AppImage"
       },
       "macos": {
-        "name": "everary-2-2-6.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.2.6/everary-2-2-6.dmg"
+        "name": "everary-2-2-7.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.2.7/everary-2-2-7.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.2.6 (15/12/2026)\n\n- **Favoris** – Le menu d'un document favori propose Marque-pages, Partager et Retirer des favoris. Sur les favoris de documents, seuls le titre et le symbole de la publication sont affichés (plus de langue).\n- **Étoile des favoris** – Une petite étoile apparaît sur les documents favoris du menu d'une publication et de la page Adoration (réunions) ; dans Nouveautés elle laisse la place au nuage de téléchargement quand la publication n'est pas téléchargée.\n- **Marque-pages** – Sur un article jw.org, le titre de la fenêtre affiche le titre de l'article et non le symbole.\n- **Barres de recherche** – Même apparence que le champ des dialogs (Historique) : coins arrondis, texte 16, loupe à droite.\n- **Dialogs** – Les boutons sont toujours côte à côte, à largeur égale. Le sélecteur de date n'a plus de grand vide sous les jours de la semaine.\n- **Animations** – La croix ferme maintenant la feuille du bas et la barre latérale avec l'animation de fermeture ; la barre latérale s'ouvre aussi avec une animation.\n- **Mon assemblée** – Nouveau champ dans « Modifier mon profil » : l'assemblée choisie s'affiche par défaut sur la page Adoration.\n- **Polices (Windows)** – Le téléchargement des polices réessaie jusqu'à 4 fois quand la connexion est coupée en cours de route.\n- **Vidéo en paysage** – Au retour de la vidéo, les barres de l'app sont réaffichées et l'UI système réappliquée (correctif probable, à confirmer)."
+    "changelog": "##### 📢 Mise à jour – v2.2.7 (15/12/2026)\n\n- **Barre d'outils des notes** – Appuyer sur la barre au-dessus du clavier ne ferme plus le clavier : un toucher sur la barre épinglée était pris pour un toucher « hors de la note ».\n- **Animations** – La croix du dialog de base (portrait) joue maintenant l'animation de fermeture : la fenêtre était cachée avant que l'animation ne démarre. Les fenêtres flottantes s'ouvrent et se ferment aussi avec une animation (fondu et léger zoom), comme la feuille du bas et la barre latérale.\n- **Bouton flottant** – Après la fermeture animée de la barre latérale, il reprend sa vraie position tout seul (il restait calé sur la largeur de l'ancienne barre jusqu'à une actualisation).\n- **Rotation** – Pages ouvertes par-dessus l'écran principal (document, texte du jour, lecteur vidéo) : la page affichée est mémorisée et retrouvée quand la navigation est reconstruite, au lieu de laisser une page vide (correctif probable, à confirmer).\n- **Boutons des dialogs** – Même largeur, même hauteur, et le texte n'est plus coupé : dans un dialog étroit le libellé passe sur deux lignes au lieu de « Télécharg… ».\n- **Barres de recherche** – Plus de contour de la couleur primaire au focus. Hauteur minimale de 48 dp identique dans la barre de l'app et dans les dialogs.\n- **Favoris** – L'image du document s'affiche dès l'accueil pour une publication téléchargée, sans avoir à ouvrir la publication avant.\n- **Rapport de prédication** – « Ajouter un compagnon » a maintenant le même fond que « Sélectionner l'étudiant » (couleur d'accentuation).\n- **Page Adoration** – Mon assemblée s'affiche bien par défaut : la recherche de l'assemblée du profil échouait (la colonne Guid n'était pas lue) et l'app retombait sur la première de la liste."
   },
   "resources": {
     "fonts": {
