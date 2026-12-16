@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noam Bourmault · nodemse</title>
+<meta name="theme-color" content="#f1eadc">
 <meta name="description" content="Noam Bourmault, alias nodemse : électrotechnique, développement Flutter, musique et spiritualité.">
 <meta property="og:title" content="Noam Bourmault · nodemse">
 <meta property="og:description" content="Électrotechnique, développement, musique, spiritualité.">
@@ -14,28 +15,16 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="#top">nodemse</a>
+<body>
+<div class="loader"><span>nodemse</span></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="top"><div class="wrap"><a class="brand" href="#w0">nodemse</a>
 <nav><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#contact">Contact</a></nav></div></header>
-<main class="wrap" id="top">
-<div class="hero">
-<img src="https://github.com/nodemse.png?size=240" alt="Noam Bourmault" width="104" height="104">
-<h1>Bonjour, je suis <em>Noam</em>.</h1>
-<p class="lead">Étudiant en électrotechnique à Strasbourg, <strong>major de ma promotion de BTS</strong>, aujourd'hui en alternance dans la maintenance et l'efficacité énergétique. Je développe aussi des applications avec Flutter.</p>
-<div class="links"><a href="#projets">Voir mes projets</a><a href="https://www.linkedin.com/in/noam-bourmault" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/nodemse" target="_blank" rel="noopener">GitHub</a></div>
-</div>
-
-<section class="about reveal"><h2>À propos</h2>
-<p>J'ai obtenu mon bac général avec mention Bien, puis un <strong>BTS Électrotechnique</strong> avec plus de 16 de moyenne. Je prépare maintenant une <strong>Licence Pro Efficacité Énergétique</strong> à l'Université de Strasbourg, en apprentissage chez <strong>COVEA</strong> comme chargé de maintenance.</p>
-<p>À côté, je code : mon projet principal, Everary, est une application disponible en 127 langues. J'ai reçu le prix de l'originalité aux Trophées NSI pour le territoire de Strasbourg.</p></section>
-
-<section class="reveal"><h2>Pourquoi « nodemse » ?</h2>
-<dl class="pseudo">
-<dt>no</dt><dd><b>Noam</b>, mon prénom.</dd>
-<dt>de</dt><dd><b>Développement</b>, créer des applications utiles.</dd>
-<dt>m</dt><dd><b>Musique</b>, mon autre langage.</dd>
-<dt>s</dt><dd><b>Spirituel</b>, ce qui donne du sens au reste.</dd>
-<dt>e</dt><dd><b>Électricité</b>, mon métier et ma curiosité.</dd></dl></section>
-
+<aside class="rail" aria-label="Navigation"><a href="#w0"><span>no</span></a><a href="#w1"><span>de</span></a><a href="#w2"><span>m</span></a><a href="#w3"><span>s</span></a><a href="#w4"><span>e</span></a></aside>
+<main>
+<section class="world l" id="w0" data-i="0"><div class="txt reveal"><div class="idx">Noam</div><div class="letters">no</div><h1>Bonjour, je suis <em>Noam</em>.</h1><p class="lead">Étudiant en électrotechnique à Strasbourg, <strong>major de ma promotion de BTS</strong>, aujourd'hui en alternance dans la maintenance et l'efficacité énergétique. Je développe aussi des applications avec Flutter.</p><div class="links"><a href="#projets">Voir mes projets</a><a href="https://www.linkedin.com/in/noam-bourmault" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/nodemse" target="_blank" rel="noopener">GitHub</a></div></div></section><section class="world r" id="w1" data-i="1"><div class="txt reveal"><div class="idx">Développement</div><div class="letters">de</div><h2>Je construis des applications.</h2><p>Flutter et Dart, pour Android, Windows, macOS et Linux. Everary, mon projet principal, parle 127 langues.</p><p>Prix de l'originalité aux Trophées NSI, pour le territoire de Strasbourg.</p></div></section><section class="world l" id="w2" data-i="2"><div class="txt reveal"><div class="idx">Musique</div><div class="letters">m</div><h2>La musique, mon autre langage.</h2><p>Jouer, composer, écouter : elle m'apprend l'oreille, la patience et la précision. Comme le code, elle se construit note après note.</p></div></section><section class="world r" id="w3" data-i="3"><div class="txt reveal"><div class="idx">Spirituel</div><div class="letters">s</div><h2>Ce qui donne du sens au reste.</h2><p>La spiritualité est ma boussole. Everary est né de là : des outils simples pour faciliter l'étude personnelle et l'organisation du quotidien.</p></div></section><section class="world l" id="w4" data-i="4"><div class="txt reveal"><div class="idx">Électricité</div><div class="letters">e</div><h2>Comprendre ce qui fait marcher les choses.</h2><p>Installation et câblage, schémas, automates et IHM, réseaux Modbus, KNX avec DALI, diagnostic et mise en conformité. Chez COVEA, je maintiens les installations et dimensionne des solutions pour consommer moins d'énergie.</p></div></section>
+<div class="hint">Défile</div>
+<div id="contenu"><div class="wrap">
 <section id="parcours" class="reveal"><h2>Parcours</h2>
 <h3 class="sub">Expérience</h3>
 <div class="item"><time>2026 – 2027</time><div><h3>Chargé de maintenance (apprentissage)</h3><div class="org">Groupe COVEA</div><p>Maintenance des installations et dimensionnements pour réduire la consommation énergétique de l'entreprise.</p></div></div>
@@ -66,8 +55,10 @@
 <section id="contact" class="reveal"><h2>Contact</h2>
 <p style="color:var(--mute)">Une question, une idée, une collaboration ? Le plus simple est de m'écrire sur LinkedIn.</p>
 <div class="links"><a href="https://www.linkedin.com/in/noam-bourmault" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/nodemse" target="_blank" rel="noopener">GitHub</a></div></section>
+
+</div></div>
 </main>
 <footer><div class="wrap">© <span id="y"></span> Noam Bourmault</div></footer>
-<script src="assets/site.js" defer></script>
+<script src="assets/main.js" defer></script>
 </body>
 </html>

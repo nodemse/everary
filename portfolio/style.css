@@ -1,14 +1,11 @@
-:root{--bg:#faf8f4;--ink:#1f1d1a;--mute:#6f6a62;--line:#e4dfd5;--accent:#a8502c;--card:#fff;
+:root{--bg:#f1eadc;--ink:#1f1d1a;--mute:#6f6a62;--line:#ddd2bd;--accent:#a8502c;--card:#f8f2e6;
  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
-@media(prefers-color-scheme:dark){:root{--bg:#161513;--ink:#ece8df;--mute:#9b958a;--line:#2d2b27;--accent:#e0875f;--card:#1d1c19}}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 ::selection{background:var(--accent);color:#fff}
 .wrap{max-width:760px;margin:0 auto;padding:0 24px}
-header{padding:28px 0}
-header .wrap{display:flex;justify-content:space-between;align-items:baseline}
 .brand{font-family:var(--serif);font-weight:600;text-decoration:none;font-size:1.1rem}
 nav{display:flex;gap:24px;font-size:.92rem}
 nav a{color:var(--mute);text-decoration:none;transition:color .2s}nav a:hover{color:var(--ink)}
@@ -68,3 +65,38 @@ h3.sub:first-of-type{margin-top:0}
 footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:.88rem}
 .reveal{opacity:0;transform:translateY(10px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* 3D */
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.no-gl #gl{display:none}
+header.top{position:fixed;top:0;left:0;right:0;z-index:20;padding:22px 0}
+header.top .wrap{display:flex;justify-content:space-between;align-items:baseline}
+.loader{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:1.6rem;color:var(--accent);transition:opacity .9s,visibility .9s}
+body.ready .loader,.no-gl .loader{opacity:0;visibility:hidden}
+body::after{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(120,85,40,.13))}
+.rail{position:fixed;right:clamp(14px,2.4vw,34px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:10px;transition:opacity .4s}
+.rail.hide{opacity:0;pointer-events:none}
+.rail a{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--mute);text-decoration:none;text-align:right;transition:.3s}
+.rail a.on{color:var(--accent);transform:translateX(-4px);font-size:1.25rem}
+.world{position:relative;z-index:2;min-height:115vh;display:flex;align-items:center;padding:0 clamp(24px,7vw,110px)}
+.world.r{justify-content:flex-end}
+.txt{max-width:470px}
+.idx{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.letters{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(5.5rem,17vw,11.5rem);line-height:.95;color:var(--accent);letter-spacing:-.04em;margin:2px 0 6px -.04em}
+.world h1{font-size:clamp(2.2rem,5.4vw,3.5rem)}
+.world h2{font-size:clamp(1.7rem,3.8vw,2.5rem);line-height:1.15;margin-bottom:16px}
+.world p{color:var(--mute);margin-bottom:12px}
+.world p strong{color:var(--ink);font-weight:500}
+.hint{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:24px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+#contenu{position:relative;z-index:3;background:linear-gradient(rgba(241,234,220,0),var(--bg) 240px);padding-top:220px}
+#contenu .wrap{padding-bottom:10px}
+footer{position:relative;z-index:3;background:var(--bg)}
+@media(max-width:859px){
+ .world{align-items:flex-end;padding-bottom:8vh}.world.r{justify-content:flex-start}.txt{max-width:none}
+ .letters{font-size:clamp(4rem,22vw,7rem)}
+ .txt::before{content:"";position:absolute;inset:-70px -24px -30px;background:linear-gradient(rgba(241,234,220,0),rgba(241,234,220,.93) 45%);z-index:-1}
+ .rail{display:none}
+}
+
+.no-gl .reveal{opacity:1;transform:none}.no-gl .world{min-height:auto;padding-top:90px;padding-bottom:30px}
+header.top{background:linear-gradient(var(--bg) 40%,rgba(241,234,220,0))}
