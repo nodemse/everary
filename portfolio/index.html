@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noam — nodemse · Développeur, musicien, électricien</title>
+<meta name="description" content="Portfolio de Noam (nodemse) : développement, musique, spiritualité, électricité. Projets, compétences et contact.">
+<meta name="theme-color" content="#0b0d14">
+<meta property="og:title" content="nodemse — Portfolio de Noam">
+<meta property="og:description" content="Développement · Musique · Spiritualité · Électricité">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0d14'/%3E%3Ctext x='50' y='68' font-size='58' font-family='monospace' font-weight='700' text-anchor='middle' fill='%23f5b94a'%3En%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0b0d14;--bg2:#121624;--card:#161b2c;--line:#262d45;
+  --text:#e8eaf3;--muted:#98a0ba;
+  --dev:#5eead4;--mus:#c084fc;--spi:#f5b94a;--ele:#60a5fa;
+  --radius:18px;
+}
+[data-theme=light]{
+  --bg:#f6f7fb;--bg2:#ffffff;--card:#ffffff;--line:#e2e5f0;
+  --text:#14172a;--muted:#5b6380;
+  --dev:#0d9488;--mus:#9333ea;--spi:#b7791f;--ele:#2563eb;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:.5px}
+.logo b{color:var(--spi)}
+nav ul{display:flex;gap:22px;list-style:none;align-items:center;font-size:.92rem;color:var(--muted)}
+nav ul a:hover{color:var(--text)}
+#theme{background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;width:36px;height:36px;cursor:pointer;font-size:1rem}
+@media(max-width:680px){nav ul li:not(:last-child){display:none}}
+
+.hero{padding:96px 0 72px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:560px;height:560px;background:radial-gradient(circle,color-mix(in srgb,var(--mus) 28%,transparent),transparent 65%);filter:blur(30px);z-index:0}
+.hero::after{content:"";position:absolute;inset:auto auto -30% -10%;width:520px;height:520px;background:radial-gradient(circle,color-mix(in srgb,var(--dev) 22%,transparent),transparent 65%);filter:blur(30px);z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.kicker{font-family:ui-monospace,Menlo,monospace;color:var(--spi);font-size:.9rem;margin-bottom:14px}
+h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.05;letter-spacing:-.03em}
+h1 .grad{background:linear-gradient(90deg,var(--dev),var(--ele),var(--mus),var(--spi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:620px;margin-top:22px;color:var(--muted);font-size:1.12rem}
+.cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{padding:12px 22px;border-radius:12px;font-weight:600;border:1px solid var(--line);transition:.2s;display:inline-flex;gap:8px;align-items:center}
+.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn:hover{transform:translateY(-2px)}
+
+section{padding:76px 0}
+section.alt{background:var(--bg2);border-block:1px solid var(--line)}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.02em;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:38px;max-width:640px}
+
+/* acronyme */
+.acro{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.acro .item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative;overflow:hidden;transition:.25s}
+.acro .item:hover{transform:translateY(-4px);border-color:var(--c)}
+.acro .item::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
+.acro .letter{font-family:ui-monospace,Menlo,monospace;font-size:3rem;font-weight:800;color:var(--c);line-height:1}
+.acro h3{margin:10px 0 6px;font-size:1.1rem}
+.acro p{color:var(--muted);font-size:.93rem}
+.n{--c:var(--spi)}.o{--c:var(--dev)}.m{--c:var(--mus)}.s{--c:var(--spi)}.e{--c:var(--ele)}
+
+/* about */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:42px;align-items:start}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+.about p{color:var(--muted);margin-bottom:14px}
+.about p strong{color:var(--text)}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;list-style:none}
+.facts li{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.facts li:last-child{border:0}
+.facts span:first-child{width:26px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.skill h3{margin-bottom:12px;color:var(--c)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:.8rem;padding:5px 11px;border-radius:99px;border:1px solid var(--line);color:var(--muted);background:var(--bg)}
+
+/* projects */
+.featured{display:grid;grid-template-columns:260px 1fr;gap:34px;background:linear-gradient(135deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:24px;padding:34px;margin-bottom:34px;align-items:center}
+@media(max-width:760px){.featured{grid-template-columns:1fr;text-align:center}.featured .tags,.featured .cta{justify-content:center}}
+.featured img{width:100%;max-width:240px;border-radius:26px;margin:auto;box-shadow:0 18px 50px -12px color-mix(in srgb,var(--spi) 45%,transparent)}
+.badge{display:inline-block;font-size:.75rem;font-family:ui-monospace,monospace;color:var(--spi);border:1px solid var(--spi);border-radius:99px;padding:3px 12px;margin-bottom:12px}
+.featured h3{font-size:1.8rem;margin-bottom:8px}
+.featured p{color:var(--muted);margin-bottom:16px}
+.featured .cta{margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:16px}
+.repo{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px;transition:.25s}
+.repo:hover{transform:translateY(-4px);border-color:var(--dev)}
+.repo h3{font-size:1.05rem;font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+.repo p{color:var(--muted);font-size:.92rem;flex:1}
+.meta{display:flex;gap:14px;font-size:.82rem;color:var(--muted);align-items:center;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px;background:var(--muted)}
+.state{color:var(--muted);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* contact */
+.contact{text-align:center}
+.contact .sub{margin-inline:auto}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{padding:34px 0;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:.7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">node<b>mse</b></a>
+  <ul>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><button id="theme" aria-label="Changer de thème">🌙</button></li>
+  </ul>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <p class="kicker">&gt; whoami</p>
+  <h1>Salut, moi c'est <span class="grad">Noam</span>.</h1>
+  <p class="lead">Développeur, musicien, passionné de spiritualité et d'électricité. Je crée des applications qui simplifient le quotidien, et je garde toujours un fil sous tension quelque part. ⚡</p>
+  <div class="cta">
+    <a class="btn primary" href="#projets">Voir mes projets →</a>
+    <a class="btn" href="https://github.com/nodemse" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></header>
+
+<section id="pseudo"><div class="wrap">
+  <h2 class="reveal">Pourquoi « nodemse » ?</h2>
+  <p class="sub reveal">Mon pseudo, c'est mon identité en cinq lettres, chacune une passion.</p>
+  <div class="acro">
+    <div class="item n reveal"><div class="letter">N</div><h3>Noam</h3><p>Mon prénom, le point de départ de tout.</p></div>
+    <div class="item o reveal"><div class="letter">D</div><h3>Développement</h3><p>Coder, concevoir, transformer une idée en application concrète.</p></div>
+    <div class="item m reveal"><div class="letter">M</div><h3>Musique</h3><p>Jouer, composer, ressentir. Le langage qui parle sans mots.</p></div>
+    <div class="item s reveal"><div class="letter">S</div><h3>Spirituel</h3><p>Ma boussole : nourrir la foi, l'étude et le sens du quotidien.</p></div>
+    <div class="item e reveal"><div class="letter">E</div><h3>Électricité</h3><p>Courant, circuits, installations : comprendre comment ça fonctionne vraiment.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="apropos"><div class="wrap about">
+  <div>
+    <h2 class="reveal">À propos</h2>
+    <p class="reveal">Je m'appelle <strong>Noam</strong>. J'aime les choses bien faites, qu'il s'agisse d'une interface fluide, d'un morceau bien construit ou d'une installation électrique propre.</p>
+    <p class="reveal">Côté code, je développe surtout avec <strong>Flutter &amp; Dart</strong> pour livrer des applications multiplateformes (Android, Windows, macOS, Linux) avec un vrai soin pour l'expérience utilisateur et l'accessibilité, jusqu'à 127 langues pour mon projet principal.</p>
+    <p class="reveal">Je mélange volontiers mes univers : la rigueur de l'électricité, la créativité de la musique et le sens que donne la spiritualité nourrissent ma façon de développer.</p>
+  </div>
+  <ul class="facts reveal">
+    <li><span>💻</span><span>Développeur Flutter / Dart</span></li>
+    <li><span>🎵</span><span>Musicien</span></li>
+    <li><span>🕊️</span><span>Passionné de spiritualité</span></li>
+    <li><span>⚡</span><span>Électricité &amp; électronique</span></li>
+    <li><span>🌍</span><span>Francophone · projets multilingues</span></li>
+  </ul>
+</div></section>
+
+<section id="competences"><div class="wrap">
+  <h2 class="reveal">Compétences</h2>
+  <p class="sub reveal">Les outils et domaines que j'utilise au quotidien.</p>
+  <div class="skills">
+    <div class="skill reveal" style="--c:var(--dev)"><h3>💻 Développement</h3><div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Android</span><span class="tag">Windows / macOS / Linux</span><span class="tag">GitHub Actions</span><span class="tag">Git</span><span class="tag">i18n / l10n</span><span class="tag">HTML · CSS · JS</span></div></div>
+    <div class="skill reveal" style="--c:var(--mus)"><h3>🎵 Musique</h3><div class="tags"><span class="tag">Instrument</span><span class="tag">Composition</span><span class="tag">Chant</span><span class="tag">Écoute active</span></div></div>
+    <div class="skill reveal" style="--c:var(--spi)"><h3>🕊️ Spiritualité</h3><div class="tags"><span class="tag">Étude personnelle</span><span class="tag">Organisation</span><span class="tag">Partage</span><span class="tag">Outils numériques</span></div></div>
+    <div class="skill reveal" style="--c:var(--ele)"><h3>⚡ Électricité</h3><div class="tags"><span class="tag">Installations</span><span class="tag">Schémas</span><span class="tag">Dépannage</span><span class="tag">Sécurité</span></div></div>
+  </div>
+</div></section>
+
+<section class="alt" id="projets"><div class="wrap">
+  <h2 class="reveal">Projets</h2>
+  <p class="sub reveal">Mon projet phare, puis la liste de mes dépôts GitHub, mise à jour automatiquement.</p>
+
+  <article class="featured reveal">
+    <img src="assets/everary.png" alt="Logo Everary" width="240" height="240">
+    <div>
+      <span class="badge">★ Projet phare</span>
+      <h3>Everary</h3>
+      <p>Application Flutter multiplateforme pour enrichir sa vie spirituelle au quotidien : étude personnelle, consultation des publications et organisation des activités. Interface moderne, thème clair / sombre, <strong>127 langues</strong>, Android · Windows · macOS · Linux.</p>
+      <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Android</span><span class="tag">Desktop</span><span class="tag">127 langues</span></div>
+      <div class="cta">
+        <a class="btn primary" href="https://nodemse.github.io/everary/" target="_blank" rel="noopener">Site du projet</a>
+        <a class="btn" href="https://github.com/nodemse/everary" target="_blank" rel="noopener">Code source</a>
+        <a class="btn" href="https://github.com/nodemse/everary/releases" target="_blank" rel="noopener">Télécharger</a>
+      </div>
+    </div>
+  </article>
+
+  <div id="repos" class="grid"><div class="state">Chargement de mes dépôts GitHub…</div></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <h2 class="reveal">Restons en contact</h2>
+  <p class="sub reveal">Une idée, une question, une collaboration ? Le plus simple, c'est GitHub.</p>
+  <div class="links reveal">
+    <a class="btn primary" href="https://github.com/nodemse" target="_blank" rel="noopener">github.com/nodemse</a>
+    <a class="btn" href="https://github.com/nodemse/everary/issues" target="_blank" rel="noopener">Ouvrir une issue</a>
+  </div>
+</div></section>
+
+<footer>© <span id="y"></span> Noam · nodemse — Fait avec ☕, ⚡ et 🎵</footer>
+
+<script>
+// Thème
+const root=document.documentElement,btn=document.getElementById('theme');
+const saved=localStorage.getItem('theme');
+const pref=saved||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+function setTheme(t){root.dataset.theme=t;btn.textContent=t==='dark'?'🌙':'☀️';localStorage.setItem('theme',t)}
+setTheme(pref);
+btn.onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
+document.getElementById('y').textContent=new Date().getFullYear();
+
+// Apparition au scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Dépôts GitHub
+const colors={Dart:'#00B4AB',JavaScript:'#f1e05a',TypeScript:'#3178c6',HTML:'#e34c26',CSS:'#563d7c',Python:'#3572A5',Kotlin:'#A97BFF',Java:'#b07219','C++':'#f34b7d',C:'#555555',Shell:'#89e051','C#':'#178600',Swift:'#F05138'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const box=document.getElementById('repos');
+fetch('https://api.github.com/users/nodemse/repos?per_page=100&sort=updated')
+  .then(r=>{if(!r.ok)throw 0;return r.json()})
+  .then(list=>{
+    const repos=list.filter(r=>!r.fork&&r.name!=='everary'&&r.name.toLowerCase()!=='nodemse.github.io')
+      .sort((a,b)=>b.stargazers_count-a.stargazers_count||new Date(b.pushed_at)-new Date(a.pushed_at));
+    if(!repos.length){box.innerHTML='<div class="state">D\'autres projets arrivent bientôt. 🚧</div>';return}
+    box.innerHTML=repos.map(r=>`
+      <a class="repo" href="${esc(r.html_url)}" target="_blank" rel="noopener">
+        <h3>${esc(r.name)}</h3>
+        <p>${esc(r.description||'Pas de description pour le moment.')}</p>
+        <div class="meta">
+          ${r.language?`<span><i class="dot" style="background:${colors[r.language]||'var(--muted)'}"></i>${esc(r.language)}</span>`:''}
+          <span>★ ${r.stargazers_count}</span><span>⑂ ${r.forks_count}</span>
+        </div>
+      </a>`).join('');
+  })
+  .catch(()=>{box.innerHTML='<div class="state">Impossible de charger les dépôts. <a style="text-decoration:underline" href="https://github.com/nodemse?tab=repositories">Voir sur GitHub</a></div>'});
+</script>
+</body>
+</html>
