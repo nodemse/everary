@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Noam — nodemse · Développeur, musicien, électricien</title>
+<title>Noam Bourmault (nodemse) · Électrotechnique, développement, musique</title>
 <meta name="description" content="Portfolio de Noam (nodemse) : développement, musique, spiritualité, électricité. Projets, compétences et contact.">
 <meta name="theme-color" content="#0b0d14">
 <meta property="og:title" content="nodemse — Portfolio de Noam">
@@ -49,6 +49,21 @@ h1 .grad{background:linear-gradient(90deg,var(--dev),var(--ele),var(--mus),var(-
 .btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
 .btn:hover{transform:translateY(-2px)}
 
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.avatar{width:230px;height:230px;border-radius:50%;object-fit:cover;border:3px solid var(--line);box-shadow:0 0 0 8px color-mix(in srgb,var(--spi) 18%,transparent),0 24px 60px -16px color-mix(in srgb,var(--mus) 50%,transparent)}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr}.avatar{order:-1;width:150px;height:150px}}
+.tl{position:relative;display:grid;gap:18px;border-left:2px solid var(--line);padding-left:26px;margin-left:6px}
+.tl .ev{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.tl .ev::before{content:"";position:absolute;left:-35px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--c,var(--dev));border:3px solid var(--bg2)}
+.ev .date{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;color:var(--c,var(--dev))}
+.ev h3{font-size:1.08rem;margin:2px 0}
+.ev .org{color:var(--ele);font-size:.95rem;margin-bottom:6px}
+.ev p{color:var(--muted);font-size:.93rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+.cols h3{margin-bottom:16px}
+.lang{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:.95rem}
+.bar{display:flex;gap:4px}.bar i{width:22px;height:8px;border-radius:3px;background:var(--line)}.bar i.on{background:var(--dev)}
 section{padding:76px 0}
 section.alt{background:var(--bg2);border-block:1px solid var(--line)}
 h2{font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.02em;margin-bottom:8px}
@@ -115,20 +130,25 @@ footer{padding:34px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
   <ul>
     <li><a href="#apropos">À propos</a></li>
     <li><a href="#competences">Compétences</a></li>
+    <li><a href="#parcours">Parcours</a></li>
     <li><a href="#projets">Projets</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><button id="theme" aria-label="Changer de thème">🌙</button></li>
   </ul>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
-  <p class="kicker">&gt; whoami</p>
-  <h1>Salut, moi c'est <span class="grad">Noam</span>.</h1>
-  <p class="lead">Développeur, musicien, passionné de spiritualité et d'électricité. Je crée des applications qui simplifient le quotidien, et je garde toujours un fil sous tension quelque part. ⚡</p>
-  <div class="cta">
-    <a class="btn primary" href="#projets">Voir mes projets →</a>
-    <a class="btn" href="https://github.com/nodemse" target="_blank" rel="noopener">GitHub</a>
+<header class="hero" id="top"><div class="wrap hero-grid">
+  <div>
+    <p class="kicker">&gt; whoami</p>
+    <h1>Salut, moi c'est <span class="grad">Noam</span>.</h1>
+    <p class="lead">Major de promo en BTS Électrotechnique, alternant en maintenance et efficacité énergétique, et développeur Flutter à mes heures. Entre électricité, code, musique et spiritualité, je construis des choses utiles et bien faites. ⚡</p>
+    <div class="cta">
+      <a class="btn primary" href="#projets">Voir mes projets →</a>
+      <a class="btn" href="https://github.com/nodemse" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/noam-bourmault" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
   </div>
+  <img class="avatar" src="https://github.com/nodemse.png?size=460" alt="Photo de Noam (nodemse)" width="230" height="230">
 </div></header>
 
 <section id="pseudo"><div class="wrap">
@@ -146,31 +166,62 @@ footer{padding:34px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
 <section class="alt" id="apropos"><div class="wrap about">
   <div>
     <h2 class="reveal">À propos</h2>
-    <p class="reveal">Je m'appelle <strong>Noam</strong>. J'aime les choses bien faites, qu'il s'agisse d'une interface fluide, d'un morceau bien construit ou d'une installation électrique propre.</p>
-    <p class="reveal">Côté code, je développe surtout avec <strong>Flutter &amp; Dart</strong> pour livrer des applications multiplateformes (Android, Windows, macOS, Linux) avec un vrai soin pour l'expérience utilisateur et l'accessibilité, jusqu'à 127 langues pour mon projet principal.</p>
-    <p class="reveal">Je mélange volontiers mes univers : la rigueur de l'électricité, la créativité de la musique et le sens que donne la spiritualité nourrissent ma façon de développer.</p>
+    <p class="reveal">Je m'appelle <strong>Noam Bourmault</strong>, étudiant à Strasbourg. <strong>Major de ma promotion en BTS Électrotechnique</strong> (plus de 16/20 de moyenne), je prépare aujourd'hui la <strong>Licence Pro Efficacité Énergétique</strong> à l'Université de Strasbourg, en alternance comme chargé de maintenance au sein du <strong>Groupe COVEA</strong>.</p>
+    <p class="reveal">En parallèle, je développe avec <strong>Flutter &amp; Dart</strong> des applications multiplateformes (Android, Windows, macOS, Linux), comme Everary, disponible en 127 langues. J'ai d'ailleurs reçu le <strong>Prix de l'originalité aux Trophées NSI</strong> pour le territoire de Strasbourg.</p>
+    <p class="reveal">J'aime que mes univers se nourrissent entre eux : la rigueur de l'électricité, la créativité de la musique et le sens que donne la spiritualité.</p>
   </div>
   <ul class="facts reveal">
+    <li><span>🎓</span><span>BTS Électrotechnique · Major de promo</span></li>
+    <li><span>🏢</span><span>Alternant chez COVEA</span></li>
     <li><span>💻</span><span>Développeur Flutter / Dart</span></li>
-    <li><span>🎵</span><span>Musicien</span></li>
-    <li><span>🕊️</span><span>Passionné de spiritualité</span></li>
-    <li><span>⚡</span><span>Électricité &amp; électronique</span></li>
-    <li><span>🌍</span><span>Francophone · projets multilingues</span></li>
+    <li><span>🏆</span><span>Prix de l'originalité, Trophées NSI</span></li>
+    <li><span>🌍</span><span>Français · Anglais · Allemand</span></li>
+    <li><span>🚗</span><span>Permis B</span></li>
   </ul>
 </div></section>
 
 <section id="competences"><div class="wrap">
   <h2 class="reveal">Compétences</h2>
-  <p class="sub reveal">Les outils et domaines que j'utilise au quotidien.</p>
+  <p class="sub reveal">Mes domaines et les outils que j'utilise.</p>
   <div class="skills">
-    <div class="skill reveal" style="--c:var(--dev)"><h3>💻 Développement</h3><div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Android</span><span class="tag">Windows / macOS / Linux</span><span class="tag">GitHub Actions</span><span class="tag">Git</span><span class="tag">i18n / l10n</span><span class="tag">HTML · CSS · JS</span></div></div>
-    <div class="skill reveal" style="--c:var(--mus)"><h3>🎵 Musique</h3><div class="tags"><span class="tag">Instrument</span><span class="tag">Composition</span><span class="tag">Chant</span><span class="tag">Écoute active</span></div></div>
-    <div class="skill reveal" style="--c:var(--spi)"><h3>🕊️ Spiritualité</h3><div class="tags"><span class="tag">Étude personnelle</span><span class="tag">Organisation</span><span class="tag">Partage</span><span class="tag">Outils numériques</span></div></div>
-    <div class="skill reveal" style="--c:var(--ele)"><h3>⚡ Électricité</h3><div class="tags"><span class="tag">Installations</span><span class="tag">Schémas</span><span class="tag">Dépannage</span><span class="tag">Sécurité</span></div></div>
+    <div class="skill reveal" style="--c:var(--ele)"><h3>⚡ Électrotechnique</h3><div class="tags"><span class="tag">Installation &amp; câblage</span><span class="tag">Schémas électriques</span><span class="tag">Programmation API</span><span class="tag">Programmation IHM</span><span class="tag">Modbus TCP/IP &amp; RTU</span><span class="tag">Adressage IP</span><span class="tag">Diagnostic &amp; dépannage</span><span class="tag">Mise en conformité</span><span class="tag">KNX + DALI</span></div></div>
+    <div class="skill reveal" style="--c:var(--dev)"><h3>💻 Développement</h3><div class="tags"><span class="tag">Dart</span><span class="tag">Flutter</span><span class="tag">Java</span><span class="tag">Python</span><span class="tag">Visual Studio Code</span><span class="tag">Android Studio</span><span class="tag">Git &amp; GitHub Actions</span><span class="tag">i18n / l10n</span></div></div>
+    <div class="skill reveal" style="--c:var(--spi)"><h3>🛠️ Logiciels techniques</h3><div class="tags"><span class="tag">AutoCAD</span><span class="tag">WinRelais</span><span class="tag">Revit</span><span class="tag">Dialux</span><span class="tag">Unity Pro XL</span><span class="tag">Machine Expert Basic</span><span class="tag">Operator Terminal Expert</span><span class="tag">ETS6</span></div></div>
+    <div class="skill reveal" style="--c:var(--mus)"><h3>🎨 Bureautique &amp; créatif</h3><div class="tags"><span class="tag">Suite Microsoft Office</span><span class="tag">Adobe Photoshop</span><span class="tag">Blender</span><span class="tag">MindView</span><span class="tag">🎵 Musique</span><span class="tag">🕊️ Spiritualité</span></div></div>
   </div>
 </div></section>
 
-<section class="alt" id="projets"><div class="wrap">
+<section class="alt" id="parcours"><div class="wrap">
+  <h2 class="reveal">Parcours</h2>
+  <p class="sub reveal">Expérience et formation.</p>
+  <div class="cols">
+    <div>
+      <h3 class="reveal">Expérience</h3>
+      <div class="tl">
+        <div class="ev reveal" style="--c:var(--dev)"><div class="date">2026 – 2027</div><h3>Chargé de maintenance (apprentissage)</h3><div class="org">Groupe COVEA</div><p>Maintenance des installations et dimensionnements pour améliorer la consommation énergétique de l'entreprise.</p></div>
+        <div class="ev reveal" style="--c:var(--spi)"><div class="date">Mai – juillet 2025</div><h3>Stage de Technicien Supérieur</h3><div class="org">SI-NERGIE Ingénierie</div><p>Dimensionnement des équipements électriques d'un projet de refroidissement de l'eau de STEP et des bassins froids des pasteurisateurs de la brasserie Licorne.</p></div>
+      </div>
+    </div>
+    <div>
+      <h3 class="reveal">Formation</h3>
+      <div class="tl">
+        <div class="ev reveal" style="--c:var(--dev)"><div class="date">2026 – 2027</div><h3>Licence Pro Efficacité Énergétique</h3><div class="org">Université de Strasbourg</div><p>Énergie, électricité, thermique, maintenance, photovoltaïque, gestion de projet.</p></div>
+        <div class="ev reveal" style="--c:var(--ele)"><div class="date">2024 – 2026</div><h3>BTS Électrotechnique · Major de promo</h3><div class="org">Lycée Louis Couffignal, Strasbourg</div><p>Moyenne &gt; 16/20. Énergie, automatismes, maintenance, motorisation, réseaux électriques, industrie.</p></div>
+        <div class="ev reveal" style="--c:var(--mus)"><div class="date">2022 – 2024</div><h3>Baccalauréat général · Mention Bien (15,2/20)</h3><div class="org">Lycée Marcel Rudloff, Strasbourg</div><p>Mathématiques, NSI, Sciences de l'ingénieur.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="cols" style="margin-top:44px">
+    <div class="reveal"><h3>🏆 Concours &amp; certification</h3><div class="tags"><span class="tag">Prix de l'originalité · Trophées NSI (Strasbourg)</span><span class="tag">Certification numérique PIX</span></div></div>
+    <div class="reveal"><h3>🌍 Langues</h3>
+      <div class="lang"><span>Français</span><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+      <div class="lang"><span>Anglais</span><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+      <div class="lang"><span>Allemand</span><span class="bar"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="projets"><div class="wrap">
   <h2 class="reveal">Projets</h2>
   <p class="sub reveal">Mon projet phare, puis la liste de mes dépôts GitHub, mise à jour automatiquement.</p>
 
@@ -192,16 +243,17 @@ footer{padding:34px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
   <div id="repos" class="grid"><div class="state">Chargement de mes dépôts GitHub…</div></div>
 </div></section>
 
-<section class="contact" id="contact"><div class="wrap">
+<section class="contact alt" id="contact"><div class="wrap">
   <h2 class="reveal">Restons en contact</h2>
-  <p class="sub reveal">Une idée, une question, une collaboration ? Le plus simple, c'est GitHub.</p>
+  <p class="sub reveal">Une idée, une question, une collaboration ? Retrouve-moi sur LinkedIn ou GitHub.</p>
   <div class="links reveal">
-    <a class="btn primary" href="https://github.com/nodemse" target="_blank" rel="noopener">github.com/nodemse</a>
+    <a class="btn primary" href="https://www.linkedin.com/in/noam-bourmault" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/nodemse" target="_blank" rel="noopener">github.com/nodemse</a>
     <a class="btn" href="https://github.com/nodemse/everary/issues" target="_blank" rel="noopener">Ouvrir une issue</a>
   </div>
 </div></section>
 
-<footer>© <span id="y"></span> Noam · nodemse — Fait avec ☕, ⚡ et 🎵</footer>
+<footer>© <span id="y"></span> Noam Bourmault · nodemse — Fait avec ☕, ⚡ et 🎵</footer>
 
 <script>
 // Thème
