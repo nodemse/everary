@@ -181,11 +181,12 @@ const dust=(()=>{const n=140,p=new Float32Array(n*3);
 const stops=$$('.world');let stopY=[];
 function measure(){stopY=stops.map(el=>el.offsetTop+el.offsetHeight/2-innerHeight/2)}
 measure();addEventListener('load',measure);
-const ease=t=>t*t*(3-2*t);
+// défilement 1:1 : le mobile est ancré à la page, il se déplace exactement comme le texte
 function stopFloat(y){
+  const n=stopY.length;
   if(y<=stopY[0])return 0;
-  for(let i=0;i<stopY.length-1;i++)if(y<stopY[i+1])return i+ease((y-stopY[i])/(stopY[i+1]-stopY[i]));
-  return stopY.length-1;
+  for(let i=0;i<n-1;i++)if(y<stopY[i+1])return i+(y-stopY[i])/(stopY[i+1]-stopY[i]);
+  return (n-1)+(y-stopY[n-1])/(stopY[n-1]-stopY[n-2]);
 }
 const mouse={x:0,y:0,sx:0,sy:0};
 addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth*2-1;mouse.y=e.clientY/innerHeight*2-1});
@@ -193,7 +194,7 @@ let cur=0;const look=new THREE.Vector3(),clock=new THREE.Clock();
 
 renderer.setAnimationLoop(()=>{
   const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime*(reduce?.3:1);
-  cur+=(stopFloat(scrollY)-cur)*(1-Math.exp(-dt*4));
+  cur=stopFloat(scrollY);
   mouse.sx+=(mouse.x-mouse.sx)*(1-Math.exp(-dt*3));mouse.sy+=(mouse.y-mouse.sy)*(1-Math.exp(-dt*3));
   const y=-TIER*cur-3.1-(narrow?2.3:0);
   camera.position.set(mouse.sx*.7,y-mouse.sy*.3,13);look.set(0,y,0);camera.lookAt(look);
