@@ -12,8 +12,10 @@ addEventListener('error',()=>{document.body.classList.add('no-gl');if(!window.__
 try{
   renderer=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true});
 }catch(e){document.body.classList.add('no-gl');ui();throw e}
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.setSize(innerWidth,innerHeight);
+const MOBILE=innerWidth<860;
+renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.5:2));
+let W=innerWidth,H=innerHeight;
+const cvs=$('#gl');
 renderer.toneMapping=THREE.NeutralToneMapping;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 
@@ -27,7 +29,7 @@ const camera=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.1,120);
 /* lumières */
 scene.add(new THREE.HemisphereLight(0xfff3dc,0xcdb48c,.7));
 const sun=new THREE.DirectionalLight(0xffe6c0,1.5);
-sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+sun.castShadow=true;sun.shadow.mapSize.set(MOBILE?1024:2048,MOBILE?1024:2048);
 Object.assign(sun.shadow.camera,{left:-10,right:10,top:9,bottom:-9,near:1,far:45});
 sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;
 scene.add(sun,sun.target);
@@ -167,9 +169,11 @@ function layout(){
     t.stick.scale.y=span;t.stick.position.x=narrow?-side[t.i]*CW/2:0;
     const s=narrow?.82:1;t.obj.scale.setScalar(s);t.holder.children[0].scale.y=1;
   });
-  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);
+  renderer.setSize(W,H,false);cvs.style.width=W+'px';cvs.style.height=H+'px';
+  camera.aspect=W/H;camera.updateProjectionMatrix();
 }
-layout();addEventListener('resize',()=>{layout();measure()});
+layout();// la barre d'adresse mobile change innerHeight pendant le scroll : on ne redimensionne que si c'est un vrai changement
+addEventListener('resize',()=>{if(innerWidth!==W||innerHeight>H||H-innerHeight>240){W=innerWidth;H=innerHeight;layout()}measure()});
 
 /* poussières dans la lumière */
 const dust=(()=>{const n=140,p=new Float32Array(n*3);
@@ -179,7 +183,7 @@ const dust=(()=>{const n=140,p=new Float32Array(n*3);
 
 /* ---------- scroll ---------- */
 const stops=$$('.world');let stopY=[];
-function measure(){stopY=stops.map(el=>el.offsetTop+el.offsetHeight/2-innerHeight/2)}
+function measure(){stopY=stops.map(el=>el.offsetTop+el.offsetHeight/2)}
 measure();addEventListener('load',measure);
 // défilement 1:1 : le mobile est ancré à la page, il se déplace exactement comme le texte
 function stopFloat(y){
@@ -194,11 +198,15 @@ let cur=0;const look=new THREE.Vector3(),clock=new THREE.Clock();
 
 renderer.setAnimationLoop(()=>{
   const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime*(reduce?.3:1);
-  cur=stopFloat(scrollY);
+  cur=stopFloat(scrollY+innerHeight/2);
   mouse.sx+=(mouse.x-mouse.sx)*(1-Math.exp(-dt*3));mouse.sy+=(mouse.y-mouse.sy)*(1-Math.exp(-dt*3));
   const y=-TIER*cur-3.1-(narrow?2.3:0);
   camera.position.set(mouse.sx*.7,y-mouse.sy*.3,13);look.set(0,y,0);camera.lookAt(look);
   sun.position.set(3.5,y+5,13);sun.target.position.set(0,y,0);
+  if(narrow)stops.forEach((el,i)=>{ // mobile : le texte reste en place et se fond, piloté par la même valeur que la 3D
+    const tx=el.firstElementChild,o=Math.max(0,1-Math.abs(cur-i)*2.4);
+    tx.style.opacity=o.toFixed(3);tx.style.transform=`translateY(${(-(cur-i)*46).toFixed(1)}px)`;tx.style.pointerEvents=o>.5?'auto':'none';
+  });
   tiers.forEach(tr=>{
     const near=Math.abs(cur-tr.i)<1.6;tr.T.visible=near;if(!near)return;
     tr.arm.rotation.y=Math.sin(t*.45+tr.i*1.7)*(narrow?.12:.22)+mouse.sx*.08;
