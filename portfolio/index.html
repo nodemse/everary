@@ -3,59 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Noam Bourmault (nodemse) · Électrotechnique, développement, musique</title>
-<meta name="description" content="Portfolio de Noam Bourmault, alias nodemse : électrotechnique, développement Flutter, musique et spiritualité.">
-<meta name="theme-color" content="#07070a">
-<meta property="og:title" content="nodemse · Portfolio de Noam Bourmault">
-<meta property="og:description" content="Noam · Développement · Musique · Spirituel · Électricité">
+<title>Noam Bourmault · nodemse</title>
+<meta name="description" content="Noam Bourmault, alias nodemse : électrotechnique, développement Flutter, musique et spiritualité.">
+<meta property="og:title" content="Noam Bourmault · nodemse">
+<meta property="og:description" content="Électrotechnique, développement, musique, spiritualité.">
 <meta property="og:image" content="https://github.com/nodemse.png?size=400">
 <link rel="icon" href="https://github.com/nodemse.png?size=64">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="loader"><span>CHARGEMENT…</span></div>
-<canvas id="gl" aria-hidden="true"></canvas>
-<div class="grain"></div>
-<header class="top"><a class="logo" href="#w0">no<i>·</i>de<i>·</i>m<i>·</i>s<i>·</i>e</a>
-<nav><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#contact">Contact</a></nav></header>
-<aside class="rail" aria-label="Navigation"><a href="#w0" style="--c:var(--amber)"><span>NO</span></a><a href="#w1" style="--c:var(--teal)"><span>DE</span></a><a href="#w2" style="--c:var(--coral)"><span>M</span></a><a href="#w3" style="--c:var(--gold)"><span>S</span></a><a href="#w4" style="--c:var(--blue)"><span>E</span></a></aside>
-<main>
-<section class="world w0 l" id="w0" data-i="0"><div class="txt reveal"><div class="idx">01 / 05 · Noam</div><div class="big">NO</div><h1>Noam <em>Bourmault</em>.</h1>
-<p><strong>Major de promo en BTS Électrotechnique</strong>, alternant en maintenance et efficacité énergétique chez COVEA, et développeur Flutter à mes heures.</p>
-<p class="pseudo"><b class="a">no</b><b class="b">de</b><b class="c">m</b><b class="d">s</b><b class="e">e</b> &nbsp;=&nbsp; Noam · Développement · Musique · Spirituel · Électricité</p>
-<div class="btns"><a class="btn solid" href="#projets">Mes projets ↓</a><a class="btn" href="https://www.linkedin.com/in/noam-bourmault" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/nodemse" target="_blank" rel="noopener">GitHub ↗</a></div></div></section><section class="world w1 r" id="w1" data-i="1"><div class="txt reveal"><div class="idx">02 / 05 · Développement</div><div class="big">DE</div><h2>Du code qui tourne <em>partout</em>.</h2>
-<p>Je développe en <strong>Dart &amp; Flutter</strong> des applications pour Android, Windows, macOS et Linux. Mon projet phare, <strong>Everary</strong>, parle <strong>127 langues</strong>.</p>
-<p>Prix de l'originalité aux <strong>Trophées NSI</strong> (concours national, territoire de Strasbourg).</p>
-<div class="chips"><span>Dart</span><span>Flutter</span><span>Java</span><span>Python</span><span>Git</span></div></div></section><section class="world w2 l" id="w2" data-i="2"><div class="txt reveal"><div class="idx">03 / 05 · Musique</div><div class="big">M</div><h2>Le rythme avant <em>tout</em>.</h2>
-<p>La musique, c'est mon autre langage : jouer, composer, ressentir. Elle apprend la précision, l'écoute et la patience, comme dans le code.</p>
-<div class="chips"><span>Jouer</span><span>Composer</span><span>Écouter</span></div></div></section><section class="world w3 r" id="w3" data-i="3"><div class="txt reveal"><div class="idx">04 / 05 · Spirituel</div><div class="big">S</div><h2>Une <em>boussole</em> au quotidien.</h2>
-<p>La spiritualité donne du sens à ce que je fais. C'est elle qui est à l'origine d'<strong>Everary</strong> : des outils pour faciliter l'étude personnelle et l'organisation de la vie spirituelle.</p>
-<div class="chips"><span>Étude</span><span>Partage</span><span>Sens</span></div></div></section><section class="world w4 l" id="w4" data-i="4"><div class="txt reveal"><div class="idx">05 / 05 · Électricité</div><div class="big">E</div><h2>Comprendre ce qui <em>fait tourner</em> le monde.</h2>
-<p>Installation et câblage, schémas, <strong>automates (API) et IHM</strong>, réseaux Modbus, <strong>KNX + DALI</strong>, diagnostic et mise en conformité. Chez COVEA, je maintiens les installations et dimensionne des solutions pour réduire leur consommation d'énergie.</p>
-<div class="chips"><span>Électrotechnique</span><span>Automatismes</span><span>Efficacité énergétique</span></div></div></section>
-<div class="hint">Scrolle</div>
-<div id="contenu">
-<section class="sec" id="parcours"><div class="label reveal">— 06 · Parcours</div><h2 class="reveal">Parcours</h2>
-<div class="cols"><div class="col"><h3>Expérience</h3><div class="ev reveal" style="--c:var(--teal)"><time>2026 – 2027</time><div><h4>Chargé de maintenance (apprentissage)</h4><div class="org">Groupe COVEA</div><p>Maintenance des installations et dimensionnements pour réduire la consommation énergétique de l'entreprise.</p></div></div><div class="ev reveal" style="--c:var(--amber)"><time>mai – juil. 2025</time><div><h4>Stage de Technicien Supérieur</h4><div class="org">SI-NERGIE Ingénierie</div><p>Dimensionnement des équipements électriques d'un projet de refroidissement de l'eau de STEP et des bassins froids des pasteurisateurs de la brasserie Licorne.</p></div></div></div><div class="col"><h3>Formation</h3><div class="ev reveal" style="--c:var(--teal)"><time>2026 – 2027</time><div><h4>Licence Pro Efficacité Énergétique</h4><div class="org">Université de Strasbourg</div><p>Énergie, électricité, thermique, maintenance, photovoltaïque, gestion de projet.</p></div></div><div class="ev reveal" style="--c:var(--blue)"><time>2024 – 2026</time><div><h4>BTS Électrotechnique · Major de promo</h4><div class="org">Lycée Louis Couffignal, Strasbourg</div><p>Moyenne supérieure à 16/20. Énergie, automatismes, maintenance, motorisation, réseaux électriques, industrie.</p></div></div><div class="ev reveal" style="--c:var(--coral)"><time>2022 – 2024</time><div><h4>Baccalauréat général · Mention Bien (15,2/20)</h4><div class="org">Lycée Marcel Rudloff, Strasbourg</div><p>Mathématiques, NSI, Sciences de l'ingénieur.</p></div></div></div></div>
-<div class="extra">
-<div class="reveal"><h3>Concours &amp; certification</h3><ul><li><span>Prix de l'originalité · Trophées NSI</span><span>Strasbourg</span></li><li><span>Certification numérique PIX</span><span>✓</span></li><li><span>Permis B</span><span>✓</span></li></ul></div>
-<div class="reveal"><h3>Langues</h3><ul><li><span>Français</span><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></li><li><span>Anglais</span><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></li><li><span>Allemand</span><span class="bar"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></li></ul></div>
-</div></section>
-<section class="sec" id="competences"><div class="label reveal">— 07 · Compétences</div><h2 class="reveal">Compétences</h2><div class="sk reveal" style="--c:var(--blue)"><div class="k">E</div><div><h3>Électrotechnique & automatismes</h3><p><span>Installation &amp; câblage</span><span>Lecture et création de schémas</span><span>Programmation API</span><span>Programmation IHM</span><span>Modbus TCP/IP &amp; RTU</span><span>Adressage IP</span><span>KNX + DALI</span><span>Diagnostic &amp; dépannage</span><span>Mise en conformité</span></p></div></div><div class="sk reveal" style="--c:var(--teal)"><div class="k">DE</div><div><h3>Informatique & développement</h3><p><span>Dart</span><span>Flutter</span><span>Java</span><span>Python</span><span>Visual Studio Code</span><span>Android Studio</span><span>Git &amp; GitHub Actions</span><span>i18n / l10n</span></p></div></div><div class="sk reveal" style="--c:var(--blue)"><div class="k">E</div><div><h3>Logiciels techniques</h3><p><span>AutoCAD</span><span>WinRelais</span><span>Revit</span><span>Dialux</span><span>Unity Pro XL</span><span>Machine Expert Basic</span><span>Operator Terminal Expert</span><span>ETS6</span></p></div></div><div class="sk reveal" style="--c:var(--coral)"><div class="k">M</div><div><h3>Outils créatifs & bureautiques</h3><p><span>Suite Microsoft Office</span><span>Adobe Photoshop</span><span>Blender</span><span>MindView</span></p></div></div></section>
-<section class="sec" id="projets"><div class="label reveal">— 08 · Projets</div><h2 class="reveal">Projets</h2>
-<article class="feat tilt reveal"><div class="ico"><img src="assets/everary.png" alt="Logo Everary" width="290" height="290"></div>
-<div class="body"><div class="tag">★ Projet phare</div><h3>Everary</h3>
-<p>Application Flutter multiplateforme pour enrichir sa vie spirituelle au quotidien : étude personnelle, consultation des publications et organisation des activités. Thème clair / sombre, <strong>127 langues</strong>.</p>
-<div class="stack">Flutter · Dart · Android · Windows · macOS · Linux</div>
-<div class="btns"><a class="btn solid" href="https://nodemse.github.io/everary/" target="_blank" rel="noopener">Site ↗</a><a class="btn" href="https://github.com/nodemse/everary" target="_blank" rel="noopener">Code ↗</a><a class="btn" href="https://github.com/nodemse/everary/releases" target="_blank" rel="noopener">Télécharger ↗</a></div></div></article>
-<div id="repos" class="grid"><p class="state">Chargement de mes dépôts GitHub…</p></div></section>
-<section class="sec contact" id="contact"><div class="label reveal">— 09 · Contact</div><div class="mega reveal">Parlons<span>.</span></div>
-<div class="links reveal"><a class="btn solid" href="https://www.linkedin.com/in/noam-bourmault" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/nodemse" target="_blank" rel="noopener">github.com/nodemse ↗</a><a class="btn" href="https://github.com/nodemse/everary/issues" target="_blank" rel="noopener">Ouvrir une issue ↗</a></div></section>
-<footer><span>© <span id="y"></span> Noam Bourmault · nodemse</span><span>Fait main · Three.js</span></footer>
+<header><div class="wrap"><a class="brand" href="#top">nodemse</a>
+<nav><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#contact">Contact</a></nav></div></header>
+<main class="wrap" id="top">
+<div class="hero">
+<img src="https://github.com/nodemse.png?size=240" alt="Noam Bourmault" width="104" height="104">
+<h1>Bonjour, je suis <em>Noam</em>.</h1>
+<p class="lead">Étudiant en électrotechnique à Strasbourg, <strong>major de ma promotion de BTS</strong>, aujourd'hui en alternance dans la maintenance et l'efficacité énergétique. Je développe aussi des applications avec Flutter.</p>
+<div class="links"><a href="#projets">Voir mes projets</a><a href="https://www.linkedin.com/in/noam-bourmault" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/nodemse" target="_blank" rel="noopener">GitHub</a></div>
 </div>
+
+<section class="about reveal"><h2>À propos</h2>
+<p>J'ai obtenu mon bac général avec mention Bien, puis un <strong>BTS Électrotechnique</strong> avec plus de 16 de moyenne. Je prépare maintenant une <strong>Licence Pro Efficacité Énergétique</strong> à l'Université de Strasbourg, en apprentissage chez <strong>COVEA</strong> comme chargé de maintenance.</p>
+<p>À côté, je code : mon projet principal, Everary, est une application disponible en 127 langues. J'ai reçu le prix de l'originalité aux Trophées NSI pour le territoire de Strasbourg.</p></section>
+
+<section class="reveal"><h2>Pourquoi « nodemse » ?</h2>
+<dl class="pseudo">
+<dt>no</dt><dd><b>Noam</b>, mon prénom.</dd>
+<dt>de</dt><dd><b>Développement</b>, créer des applications utiles.</dd>
+<dt>m</dt><dd><b>Musique</b>, mon autre langage.</dd>
+<dt>s</dt><dd><b>Spirituel</b>, ce qui donne du sens au reste.</dd>
+<dt>e</dt><dd><b>Électricité</b>, mon métier et ma curiosité.</dd></dl></section>
+
+<section id="parcours" class="reveal"><h2>Parcours</h2>
+<h3 class="sub">Expérience</h3>
+<div class="item"><time>2026 – 2027</time><div><h3>Chargé de maintenance (apprentissage)</h3><div class="org">Groupe COVEA</div><p>Maintenance des installations et dimensionnements pour réduire la consommation énergétique de l'entreprise.</p></div></div>
+<div class="item"><time>Mai – juil. 2025</time><div><h3>Stage de Technicien Supérieur</h3><div class="org">SI-NERGIE Ingénierie</div><p>Dimensionnement des équipements électriques d'un projet de refroidissement de l'eau de STEP et des bassins froids des pasteurisateurs de la brasserie Licorne.</p></div></div>
+<h3 class="sub">Formation</h3>
+<div class="item"><time>2026 – 2027</time><div><h3>Licence Pro Efficacité Énergétique</h3><div class="org">Université de Strasbourg</div><p>Énergie, électricité, thermique, maintenance, photovoltaïque, gestion de projet.</p></div></div>
+<div class="item"><time>2024 – 2026</time><div><h3>BTS Électrotechnique, major de promo</h3><div class="org">Lycée Louis Couffignal, Strasbourg</div><p>Moyenne supérieure à 16/20. Énergie, automatismes, maintenance, motorisation, réseaux électriques.</p></div></div>
+<div class="item"><time>2022 – 2024</time><div><h3>Baccalauréat général, mention Bien</h3><div class="org">Lycée Marcel Rudloff, Strasbourg</div><p>15,2/20. Mathématiques, NSI, Sciences de l'ingénieur.</p></div></div>
+<h3 class="sub">Distinctions</h3>
+<div class="item"><time></time><div><h3>Prix de l'originalité, Trophées NSI</h3><div class="org">Concours national, territoire de Strasbourg</div><p></p></div></div>
+<div class="item"><time></time><div><h3>Certification numérique PIX</h3><div class="org"></div><p></p></div></div>
+</section>
+
+<section id="competences" class="reveal"><h2>Compétences</h2>
+<div class="skill"><h3>Électrotechnique</h3><p>Installation et câblage, schémas électriques, programmation API et IHM, réseaux Modbus TCP/IP et RTU, adressage IP, KNX avec DALI, diagnostic, dépannage et mise en conformité.</p></div>
+<div class="skill"><h3>Développement</h3><p>Dart, Flutter, Java, Python, Visual Studio Code, Android Studio, Git.</p></div>
+<div class="skill"><h3>Logiciels techniques</h3><p>AutoCAD, WinRelais, Revit, Dialux, Unity Pro XL, Machine Expert Basic, Operator Terminal Expert, ETS6.</p></div>
+<div class="skill"><h3>Bureautique et création</h3><p>Suite Microsoft Office, Adobe Photoshop, Blender, MindView.</p></div>
+<p class="langs">Langues : français (natif), anglais, allemand. Permis B.</p></section>
+
+<section id="projets" class="reveal"><h2>Projets</h2>
+<article class="feat"><img src="assets/everary.png" alt="Logo Everary" width="132" height="132"><div>
+<h3>Everary</h3>
+<p>Application Flutter pour accompagner la vie spirituelle au quotidien : étude personnelle, publications, organisation. Android, Windows, macOS et Linux, 127 langues.</p>
+<div class="links"><a href="https://nodemse.github.io/everary/" target="_blank" rel="noopener">Site</a><a href="https://github.com/nodemse/everary" target="_blank" rel="noopener">Code</a><a href="https://github.com/nodemse/everary/releases" target="_blank" rel="noopener">Télécharger</a></div></div></article>
+<div id="repos"><p class="state">Chargement…</p></div></section>
+
+<section id="contact" class="reveal"><h2>Contact</h2>
+<p style="color:var(--mute)">Une question, une idée, une collaboration ? Le plus simple est de m'écrire sur LinkedIn.</p>
+<div class="links"><a href="https://www.linkedin.com/in/noam-bourmault" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/nodemse" target="_blank" rel="noopener">GitHub</a></div></section>
 </main>
-<script src="assets/main.js" defer></script>
+<footer><div class="wrap">© <span id="y"></span> Noam Bourmault</div></footer>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
