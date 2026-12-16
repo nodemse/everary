@@ -4,292 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noam Bourmault (nodemse) · Électrotechnique, développement, musique</title>
-<meta name="description" content="Portfolio de Noam (nodemse) : développement, musique, spiritualité, électricité. Projets, compétences et contact.">
-<meta name="theme-color" content="#0b0d14">
-<meta property="og:title" content="nodemse — Portfolio de Noam">
-<meta property="og:description" content="Développement · Musique · Spiritualité · Électricité">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0d14'/%3E%3Ctext x='50' y='68' font-size='58' font-family='monospace' font-weight='700' text-anchor='middle' fill='%23f5b94a'%3En%3C/text%3E%3C/svg%3E">
-<style>
-:root{
-  --bg:#0b0d14;--bg2:#121624;--card:#161b2c;--line:#262d45;
-  --text:#e8eaf3;--muted:#98a0ba;
-  --dev:#5eead4;--mus:#c084fc;--spi:#f5b94a;--ele:#60a5fa;
-  --radius:18px;
-}
-[data-theme=light]{
-  --bg:#f6f7fb;--bg2:#ffffff;--card:#ffffff;--line:#e2e5f0;
-  --text:#14172a;--muted:#5b6380;
-  --dev:#0d9488;--mus:#9333ea;--spi:#b7791f;--ele:#2563eb;
-}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:.5px}
-.logo b{color:var(--spi)}
-nav ul{display:flex;gap:22px;list-style:none;align-items:center;font-size:.92rem;color:var(--muted)}
-nav ul a:hover{color:var(--text)}
-#theme{background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;width:36px;height:36px;cursor:pointer;font-size:1rem}
-@media(max-width:680px){nav ul li:not(:last-child){display:none}}
-
-.hero{padding:96px 0 72px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:560px;height:560px;background:radial-gradient(circle,color-mix(in srgb,var(--mus) 28%,transparent),transparent 65%);filter:blur(30px);z-index:0}
-.hero::after{content:"";position:absolute;inset:auto auto -30% -10%;width:520px;height:520px;background:radial-gradient(circle,color-mix(in srgb,var(--dev) 22%,transparent),transparent 65%);filter:blur(30px);z-index:0}
-.hero .wrap{position:relative;z-index:1}
-.kicker{font-family:ui-monospace,Menlo,monospace;color:var(--spi);font-size:.9rem;margin-bottom:14px}
-h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.05;letter-spacing:-.03em}
-h1 .grad{background:linear-gradient(90deg,var(--dev),var(--ele),var(--mus),var(--spi));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{max-width:620px;margin-top:22px;color:var(--muted);font-size:1.12rem}
-.cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
-.btn{padding:12px 22px;border-radius:12px;font-weight:600;border:1px solid var(--line);transition:.2s;display:inline-flex;gap:8px;align-items:center}
-.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
-.btn:hover{transform:translateY(-2px)}
-
-.hero-grid{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
-.avatar{width:230px;height:230px;border-radius:50%;object-fit:cover;border:3px solid var(--line);box-shadow:0 0 0 8px color-mix(in srgb,var(--spi) 18%,transparent),0 24px 60px -16px color-mix(in srgb,var(--mus) 50%,transparent)}
-@media(max-width:760px){.hero-grid{grid-template-columns:1fr}.avatar{order:-1;width:150px;height:150px}}
-.tl{position:relative;display:grid;gap:18px;border-left:2px solid var(--line);padding-left:26px;margin-left:6px}
-.tl .ev{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
-.tl .ev::before{content:"";position:absolute;left:-35px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--c,var(--dev));border:3px solid var(--bg2)}
-.ev .date{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;color:var(--c,var(--dev))}
-.ev h3{font-size:1.08rem;margin:2px 0}
-.ev .org{color:var(--ele);font-size:.95rem;margin-bottom:6px}
-.ev p{color:var(--muted);font-size:.93rem}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:34px}
-@media(max-width:800px){.cols{grid-template-columns:1fr}}
-.cols h3{margin-bottom:16px}
-.lang{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:.95rem}
-.bar{display:flex;gap:4px}.bar i{width:22px;height:8px;border-radius:3px;background:var(--line)}.bar i.on{background:var(--dev)}
-section{padding:76px 0}
-section.alt{background:var(--bg2);border-block:1px solid var(--line)}
-h2{font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.02em;margin-bottom:8px}
-.sub{color:var(--muted);margin-bottom:38px;max-width:640px}
-
-/* acronyme */
-.acro{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
-.acro .item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative;overflow:hidden;transition:.25s}
-.acro .item:hover{transform:translateY(-4px);border-color:var(--c)}
-.acro .item::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
-.acro .letter{font-family:ui-monospace,Menlo,monospace;font-size:3rem;font-weight:800;color:var(--c);line-height:1}
-.acro h3{margin:10px 0 6px;font-size:1.1rem}
-.acro p{color:var(--muted);font-size:.93rem}
-.n{--c:var(--spi)}.o{--c:var(--dev)}.m{--c:var(--mus)}.s{--c:var(--spi)}.e{--c:var(--ele)}
-
-/* about */
-.about{display:grid;grid-template-columns:1.3fr 1fr;gap:42px;align-items:start}
-@media(max-width:800px){.about{grid-template-columns:1fr}}
-.about p{color:var(--muted);margin-bottom:14px}
-.about p strong{color:var(--text)}
-.facts{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;list-style:none}
-.facts li{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
-.facts li:last-child{border:0}
-.facts span:first-child{width:26px}
-
-/* skills */
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.skill{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.skill h3{margin-bottom:12px;color:var(--c)}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.tag{font-size:.8rem;padding:5px 11px;border-radius:99px;border:1px solid var(--line);color:var(--muted);background:var(--bg)}
-
-/* projects */
-.featured{display:grid;grid-template-columns:260px 1fr;gap:34px;background:linear-gradient(135deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:24px;padding:34px;margin-bottom:34px;align-items:center}
-@media(max-width:760px){.featured{grid-template-columns:1fr;text-align:center}.featured .tags,.featured .cta{justify-content:center}}
-.featured img{width:100%;max-width:240px;border-radius:26px;margin:auto;box-shadow:0 18px 50px -12px color-mix(in srgb,var(--spi) 45%,transparent)}
-.badge{display:inline-block;font-size:.75rem;font-family:ui-monospace,monospace;color:var(--spi);border:1px solid var(--spi);border-radius:99px;padding:3px 12px;margin-bottom:12px}
-.featured h3{font-size:1.8rem;margin-bottom:8px}
-.featured p{color:var(--muted);margin-bottom:16px}
-.featured .cta{margin-top:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:16px}
-.repo{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px;transition:.25s}
-.repo:hover{transform:translateY(-4px);border-color:var(--dev)}
-.repo h3{font-size:1.05rem;font-family:ui-monospace,Menlo,monospace;word-break:break-all}
-.repo p{color:var(--muted);font-size:.92rem;flex:1}
-.meta{display:flex;gap:14px;font-size:.82rem;color:var(--muted);align-items:center;flex-wrap:wrap}
-.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px;background:var(--muted)}
-.state{color:var(--muted);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:var(--radius)}
-
-/* contact */
-.contact{text-align:center}
-.contact .sub{margin-inline:auto}
-.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-footer{padding:34px 0;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
-
-.reveal{opacity:0;transform:translateY(18px);transition:.7s}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-</style>
+<meta name="description" content="Portfolio de Noam Bourmault, alias nodemse : électrotechnique, développement Flutter, musique et spiritualité.">
+<meta name="theme-color" content="#07070a">
+<meta property="og:title" content="nodemse · Portfolio de Noam Bourmault">
+<meta property="og:description" content="Noam · Développement · Musique · Spirituel · Électricité">
+<meta property="og:image" content="https://github.com/nodemse.png?size=400">
+<link rel="icon" href="https://github.com/nodemse.png?size=64">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav><div class="wrap">
-  <a class="logo" href="#top">node<b>mse</b></a>
-  <ul>
-    <li><a href="#apropos">À propos</a></li>
-    <li><a href="#competences">Compétences</a></li>
-    <li><a href="#parcours">Parcours</a></li>
-    <li><a href="#projets">Projets</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><button id="theme" aria-label="Changer de thème">🌙</button></li>
-  </ul>
-</div></nav>
-
-<header class="hero" id="top"><div class="wrap hero-grid">
-  <div>
-    <p class="kicker">&gt; whoami</p>
-    <h1>Salut, moi c'est <span class="grad">Noam</span>.</h1>
-    <p class="lead">Major de promo en BTS Électrotechnique, alternant en maintenance et efficacité énergétique, et développeur Flutter à mes heures. Entre électricité, code, musique et spiritualité, je construis des choses utiles et bien faites. ⚡</p>
-    <div class="cta">
-      <a class="btn primary" href="#projets">Voir mes projets →</a>
-      <a class="btn" href="https://github.com/nodemse" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/noam-bourmault" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </div>
-  <img class="avatar" src="https://github.com/nodemse.png?size=460" alt="Photo de Noam (nodemse)" width="230" height="230">
-</div></header>
-
-<section id="pseudo"><div class="wrap">
-  <h2 class="reveal">Pourquoi « nodemse » ?</h2>
-  <p class="sub reveal">Mon pseudo, c'est mon identité en cinq lettres, chacune une passion.</p>
-  <div class="acro">
-    <div class="item n reveal"><div class="letter">N</div><h3>Noam</h3><p>Mon prénom, le point de départ de tout.</p></div>
-    <div class="item o reveal"><div class="letter">D</div><h3>Développement</h3><p>Coder, concevoir, transformer une idée en application concrète.</p></div>
-    <div class="item m reveal"><div class="letter">M</div><h3>Musique</h3><p>Jouer, composer, ressentir. Le langage qui parle sans mots.</p></div>
-    <div class="item s reveal"><div class="letter">S</div><h3>Spirituel</h3><p>Ma boussole : nourrir la foi, l'étude et le sens du quotidien.</p></div>
-    <div class="item e reveal"><div class="letter">E</div><h3>Électricité</h3><p>Courant, circuits, installations : comprendre comment ça fonctionne vraiment.</p></div>
-  </div>
+<div class="loader"><span>CHARGEMENT…</span></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain"></div>
+<header class="top"><a class="logo" href="#w0">no<i>·</i>de<i>·</i>m<i>·</i>s<i>·</i>e</a>
+<nav><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#contact">Contact</a></nav></header>
+<aside class="rail" aria-label="Navigation"><a href="#w0" style="--c:var(--amber)"><span>NO</span></a><a href="#w1" style="--c:var(--teal)"><span>DE</span></a><a href="#w2" style="--c:var(--coral)"><span>M</span></a><a href="#w3" style="--c:var(--gold)"><span>S</span></a><a href="#w4" style="--c:var(--blue)"><span>E</span></a></aside>
+<main>
+<section class="world w0 l" id="w0" data-i="0"><div class="txt reveal"><div class="idx">01 / 05 · Noam</div><div class="big">NO</div><h1>Noam <em>Bourmault</em>.</h1>
+<p><strong>Major de promo en BTS Électrotechnique</strong>, alternant en maintenance et efficacité énergétique chez COVEA, et développeur Flutter à mes heures.</p>
+<p class="pseudo"><b class="a">no</b><b class="b">de</b><b class="c">m</b><b class="d">s</b><b class="e">e</b> &nbsp;=&nbsp; Noam · Développement · Musique · Spirituel · Électricité</p>
+<div class="btns"><a class="btn solid" href="#projets">Mes projets ↓</a><a class="btn" href="https://www.linkedin.com/in/noam-bourmault" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/nodemse" target="_blank" rel="noopener">GitHub ↗</a></div></div></section><section class="world w1 r" id="w1" data-i="1"><div class="txt reveal"><div class="idx">02 / 05 · Développement</div><div class="big">DE</div><h2>Du code qui tourne <em>partout</em>.</h2>
+<p>Je développe en <strong>Dart &amp; Flutter</strong> des applications pour Android, Windows, macOS et Linux. Mon projet phare, <strong>Everary</strong>, parle <strong>127 langues</strong>.</p>
+<p>Prix de l'originalité aux <strong>Trophées NSI</strong> (concours national, territoire de Strasbourg).</p>
+<div class="chips"><span>Dart</span><span>Flutter</span><span>Java</span><span>Python</span><span>Git</span></div></div></section><section class="world w2 l" id="w2" data-i="2"><div class="txt reveal"><div class="idx">03 / 05 · Musique</div><div class="big">M</div><h2>Le rythme avant <em>tout</em>.</h2>
+<p>La musique, c'est mon autre langage : jouer, composer, ressentir. Elle apprend la précision, l'écoute et la patience, comme dans le code.</p>
+<div class="chips"><span>Jouer</span><span>Composer</span><span>Écouter</span></div></div></section><section class="world w3 r" id="w3" data-i="3"><div class="txt reveal"><div class="idx">04 / 05 · Spirituel</div><div class="big">S</div><h2>Une <em>boussole</em> au quotidien.</h2>
+<p>La spiritualité donne du sens à ce que je fais. C'est elle qui est à l'origine d'<strong>Everary</strong> : des outils pour faciliter l'étude personnelle et l'organisation de la vie spirituelle.</p>
+<div class="chips"><span>Étude</span><span>Partage</span><span>Sens</span></div></div></section><section class="world w4 l" id="w4" data-i="4"><div class="txt reveal"><div class="idx">05 / 05 · Électricité</div><div class="big">E</div><h2>Comprendre ce qui <em>fait tourner</em> le monde.</h2>
+<p>Installation et câblage, schémas, <strong>automates (API) et IHM</strong>, réseaux Modbus, <strong>KNX + DALI</strong>, diagnostic et mise en conformité. Chez COVEA, je maintiens les installations et dimensionne des solutions pour réduire leur consommation d'énergie.</p>
+<div class="chips"><span>Électrotechnique</span><span>Automatismes</span><span>Efficacité énergétique</span></div></div></section>
+<div class="hint">Scrolle</div>
+<div id="contenu">
+<section class="sec" id="parcours"><div class="label reveal">— 06 · Parcours</div><h2 class="reveal">Parcours</h2>
+<div class="cols"><div class="col"><h3>Expérience</h3><div class="ev reveal" style="--c:var(--teal)"><time>2026 – 2027</time><div><h4>Chargé de maintenance (apprentissage)</h4><div class="org">Groupe COVEA</div><p>Maintenance des installations et dimensionnements pour réduire la consommation énergétique de l'entreprise.</p></div></div><div class="ev reveal" style="--c:var(--amber)"><time>mai – juil. 2025</time><div><h4>Stage de Technicien Supérieur</h4><div class="org">SI-NERGIE Ingénierie</div><p>Dimensionnement des équipements électriques d'un projet de refroidissement de l'eau de STEP et des bassins froids des pasteurisateurs de la brasserie Licorne.</p></div></div></div><div class="col"><h3>Formation</h3><div class="ev reveal" style="--c:var(--teal)"><time>2026 – 2027</time><div><h4>Licence Pro Efficacité Énergétique</h4><div class="org">Université de Strasbourg</div><p>Énergie, électricité, thermique, maintenance, photovoltaïque, gestion de projet.</p></div></div><div class="ev reveal" style="--c:var(--blue)"><time>2024 – 2026</time><div><h4>BTS Électrotechnique · Major de promo</h4><div class="org">Lycée Louis Couffignal, Strasbourg</div><p>Moyenne supérieure à 16/20. Énergie, automatismes, maintenance, motorisation, réseaux électriques, industrie.</p></div></div><div class="ev reveal" style="--c:var(--coral)"><time>2022 – 2024</time><div><h4>Baccalauréat général · Mention Bien (15,2/20)</h4><div class="org">Lycée Marcel Rudloff, Strasbourg</div><p>Mathématiques, NSI, Sciences de l'ingénieur.</p></div></div></div></div>
+<div class="extra">
+<div class="reveal"><h3>Concours &amp; certification</h3><ul><li><span>Prix de l'originalité · Trophées NSI</span><span>Strasbourg</span></li><li><span>Certification numérique PIX</span><span>✓</span></li><li><span>Permis B</span><span>✓</span></li></ul></div>
+<div class="reveal"><h3>Langues</h3><ul><li><span>Français</span><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></li><li><span>Anglais</span><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></li><li><span>Allemand</span><span class="bar"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></li></ul></div>
 </div></section>
-
-<section class="alt" id="apropos"><div class="wrap about">
-  <div>
-    <h2 class="reveal">À propos</h2>
-    <p class="reveal">Je m'appelle <strong>Noam Bourmault</strong>, étudiant à Strasbourg. <strong>Major de ma promotion en BTS Électrotechnique</strong> (plus de 16/20 de moyenne), je prépare aujourd'hui la <strong>Licence Pro Efficacité Énergétique</strong> à l'Université de Strasbourg, en alternance comme chargé de maintenance au sein du <strong>Groupe COVEA</strong>.</p>
-    <p class="reveal">En parallèle, je développe avec <strong>Flutter &amp; Dart</strong> des applications multiplateformes (Android, Windows, macOS, Linux), comme Everary, disponible en 127 langues. J'ai d'ailleurs reçu le <strong>Prix de l'originalité aux Trophées NSI</strong> pour le territoire de Strasbourg.</p>
-    <p class="reveal">J'aime que mes univers se nourrissent entre eux : la rigueur de l'électricité, la créativité de la musique et le sens que donne la spiritualité.</p>
-  </div>
-  <ul class="facts reveal">
-    <li><span>🎓</span><span>BTS Électrotechnique · Major de promo</span></li>
-    <li><span>🏢</span><span>Alternant chez COVEA</span></li>
-    <li><span>💻</span><span>Développeur Flutter / Dart</span></li>
-    <li><span>🏆</span><span>Prix de l'originalité, Trophées NSI</span></li>
-    <li><span>🌍</span><span>Français · Anglais · Allemand</span></li>
-    <li><span>🚗</span><span>Permis B</span></li>
-  </ul>
-</div></section>
-
-<section id="competences"><div class="wrap">
-  <h2 class="reveal">Compétences</h2>
-  <p class="sub reveal">Mes domaines et les outils que j'utilise.</p>
-  <div class="skills">
-    <div class="skill reveal" style="--c:var(--ele)"><h3>⚡ Électrotechnique</h3><div class="tags"><span class="tag">Installation &amp; câblage</span><span class="tag">Schémas électriques</span><span class="tag">Programmation API</span><span class="tag">Programmation IHM</span><span class="tag">Modbus TCP/IP &amp; RTU</span><span class="tag">Adressage IP</span><span class="tag">Diagnostic &amp; dépannage</span><span class="tag">Mise en conformité</span><span class="tag">KNX + DALI</span></div></div>
-    <div class="skill reveal" style="--c:var(--dev)"><h3>💻 Développement</h3><div class="tags"><span class="tag">Dart</span><span class="tag">Flutter</span><span class="tag">Java</span><span class="tag">Python</span><span class="tag">Visual Studio Code</span><span class="tag">Android Studio</span><span class="tag">Git &amp; GitHub Actions</span><span class="tag">i18n / l10n</span></div></div>
-    <div class="skill reveal" style="--c:var(--spi)"><h3>🛠️ Logiciels techniques</h3><div class="tags"><span class="tag">AutoCAD</span><span class="tag">WinRelais</span><span class="tag">Revit</span><span class="tag">Dialux</span><span class="tag">Unity Pro XL</span><span class="tag">Machine Expert Basic</span><span class="tag">Operator Terminal Expert</span><span class="tag">ETS6</span></div></div>
-    <div class="skill reveal" style="--c:var(--mus)"><h3>🎨 Bureautique &amp; créatif</h3><div class="tags"><span class="tag">Suite Microsoft Office</span><span class="tag">Adobe Photoshop</span><span class="tag">Blender</span><span class="tag">MindView</span><span class="tag">🎵 Musique</span><span class="tag">🕊️ Spiritualité</span></div></div>
-  </div>
-</div></section>
-
-<section class="alt" id="parcours"><div class="wrap">
-  <h2 class="reveal">Parcours</h2>
-  <p class="sub reveal">Expérience et formation.</p>
-  <div class="cols">
-    <div>
-      <h3 class="reveal">Expérience</h3>
-      <div class="tl">
-        <div class="ev reveal" style="--c:var(--dev)"><div class="date">2026 – 2027</div><h3>Chargé de maintenance (apprentissage)</h3><div class="org">Groupe COVEA</div><p>Maintenance des installations et dimensionnements pour améliorer la consommation énergétique de l'entreprise.</p></div>
-        <div class="ev reveal" style="--c:var(--spi)"><div class="date">Mai – juillet 2025</div><h3>Stage de Technicien Supérieur</h3><div class="org">SI-NERGIE Ingénierie</div><p>Dimensionnement des équipements électriques d'un projet de refroidissement de l'eau de STEP et des bassins froids des pasteurisateurs de la brasserie Licorne.</p></div>
-      </div>
-    </div>
-    <div>
-      <h3 class="reveal">Formation</h3>
-      <div class="tl">
-        <div class="ev reveal" style="--c:var(--dev)"><div class="date">2026 – 2027</div><h3>Licence Pro Efficacité Énergétique</h3><div class="org">Université de Strasbourg</div><p>Énergie, électricité, thermique, maintenance, photovoltaïque, gestion de projet.</p></div>
-        <div class="ev reveal" style="--c:var(--ele)"><div class="date">2024 – 2026</div><h3>BTS Électrotechnique · Major de promo</h3><div class="org">Lycée Louis Couffignal, Strasbourg</div><p>Moyenne &gt; 16/20. Énergie, automatismes, maintenance, motorisation, réseaux électriques, industrie.</p></div>
-        <div class="ev reveal" style="--c:var(--mus)"><div class="date">2022 – 2024</div><h3>Baccalauréat général · Mention Bien (15,2/20)</h3><div class="org">Lycée Marcel Rudloff, Strasbourg</div><p>Mathématiques, NSI, Sciences de l'ingénieur.</p></div>
-      </div>
-    </div>
-  </div>
-  <div class="cols" style="margin-top:44px">
-    <div class="reveal"><h3>🏆 Concours &amp; certification</h3><div class="tags"><span class="tag">Prix de l'originalité · Trophées NSI (Strasbourg)</span><span class="tag">Certification numérique PIX</span></div></div>
-    <div class="reveal"><h3>🌍 Langues</h3>
-      <div class="lang"><span>Français</span><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
-      <div class="lang"><span>Anglais</span><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
-      <div class="lang"><span>Allemand</span><span class="bar"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
-    </div>
-  </div>
-</div></section>
-
-<section id="projets"><div class="wrap">
-  <h2 class="reveal">Projets</h2>
-  <p class="sub reveal">Mon projet phare, puis la liste de mes dépôts GitHub, mise à jour automatiquement.</p>
-
-  <article class="featured reveal">
-    <img src="assets/everary.png" alt="Logo Everary" width="240" height="240">
-    <div>
-      <span class="badge">★ Projet phare</span>
-      <h3>Everary</h3>
-      <p>Application Flutter multiplateforme pour enrichir sa vie spirituelle au quotidien : étude personnelle, consultation des publications et organisation des activités. Interface moderne, thème clair / sombre, <strong>127 langues</strong>, Android · Windows · macOS · Linux.</p>
-      <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Android</span><span class="tag">Desktop</span><span class="tag">127 langues</span></div>
-      <div class="cta">
-        <a class="btn primary" href="https://nodemse.github.io/everary/" target="_blank" rel="noopener">Site du projet</a>
-        <a class="btn" href="https://github.com/nodemse/everary" target="_blank" rel="noopener">Code source</a>
-        <a class="btn" href="https://github.com/nodemse/everary/releases" target="_blank" rel="noopener">Télécharger</a>
-      </div>
-    </div>
-  </article>
-
-  <div id="repos" class="grid"><div class="state">Chargement de mes dépôts GitHub…</div></div>
-</div></section>
-
-<section class="contact alt" id="contact"><div class="wrap">
-  <h2 class="reveal">Restons en contact</h2>
-  <p class="sub reveal">Une idée, une question, une collaboration ? Retrouve-moi sur LinkedIn ou GitHub.</p>
-  <div class="links reveal">
-    <a class="btn primary" href="https://www.linkedin.com/in/noam-bourmault" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn" href="https://github.com/nodemse" target="_blank" rel="noopener">github.com/nodemse</a>
-    <a class="btn" href="https://github.com/nodemse/everary/issues" target="_blank" rel="noopener">Ouvrir une issue</a>
-  </div>
-</div></section>
-
-<footer>© <span id="y"></span> Noam Bourmault · nodemse — Fait avec ☕, ⚡ et 🎵</footer>
-
-<script>
-// Thème
-const root=document.documentElement,btn=document.getElementById('theme');
-const saved=localStorage.getItem('theme');
-const pref=saved||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
-function setTheme(t){root.dataset.theme=t;btn.textContent=t==='dark'?'🌙':'☀️';localStorage.setItem('theme',t)}
-setTheme(pref);
-btn.onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
-document.getElementById('y').textContent=new Date().getFullYear();
-
-// Apparition au scroll
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-// Dépôts GitHub
-const colors={Dart:'#00B4AB',JavaScript:'#f1e05a',TypeScript:'#3178c6',HTML:'#e34c26',CSS:'#563d7c',Python:'#3572A5',Kotlin:'#A97BFF',Java:'#b07219','C++':'#f34b7d',C:'#555555',Shell:'#89e051','C#':'#178600',Swift:'#F05138'};
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const box=document.getElementById('repos');
-fetch('https://api.github.com/users/nodemse/repos?per_page=100&sort=updated')
-  .then(r=>{if(!r.ok)throw 0;return r.json()})
-  .then(list=>{
-    const repos=list.filter(r=>!r.fork&&r.name!=='everary'&&r.name.toLowerCase()!=='nodemse.github.io')
-      .sort((a,b)=>b.stargazers_count-a.stargazers_count||new Date(b.pushed_at)-new Date(a.pushed_at));
-    if(!repos.length){box.innerHTML='<div class="state">D\'autres projets arrivent bientôt. 🚧</div>';return}
-    box.innerHTML=repos.map(r=>`
-      <a class="repo" href="${esc(r.html_url)}" target="_blank" rel="noopener">
-        <h3>${esc(r.name)}</h3>
-        <p>${esc(r.description||'Pas de description pour le moment.')}</p>
-        <div class="meta">
-          ${r.language?`<span><i class="dot" style="background:${colors[r.language]||'var(--muted)'}"></i>${esc(r.language)}</span>`:''}
-          <span>★ ${r.stargazers_count}</span><span>⑂ ${r.forks_count}</span>
-        </div>
-      </a>`).join('');
-  })
-  .catch(()=>{box.innerHTML='<div class="state">Impossible de charger les dépôts. <a style="text-decoration:underline" href="https://github.com/nodemse?tab=repositories">Voir sur GitHub</a></div>'});
-</script>
+<section class="sec" id="competences"><div class="label reveal">— 07 · Compétences</div><h2 class="reveal">Compétences</h2><div class="sk reveal" style="--c:var(--blue)"><div class="k">E</div><div><h3>Électrotechnique & automatismes</h3><p><span>Installation &amp; câblage</span><span>Lecture et création de schémas</span><span>Programmation API</span><span>Programmation IHM</span><span>Modbus TCP/IP &amp; RTU</span><span>Adressage IP</span><span>KNX + DALI</span><span>Diagnostic &amp; dépannage</span><span>Mise en conformité</span></p></div></div><div class="sk reveal" style="--c:var(--teal)"><div class="k">DE</div><div><h3>Informatique & développement</h3><p><span>Dart</span><span>Flutter</span><span>Java</span><span>Python</span><span>Visual Studio Code</span><span>Android Studio</span><span>Git &amp; GitHub Actions</span><span>i18n / l10n</span></p></div></div><div class="sk reveal" style="--c:var(--blue)"><div class="k">E</div><div><h3>Logiciels techniques</h3><p><span>AutoCAD</span><span>WinRelais</span><span>Revit</span><span>Dialux</span><span>Unity Pro XL</span><span>Machine Expert Basic</span><span>Operator Terminal Expert</span><span>ETS6</span></p></div></div><div class="sk reveal" style="--c:var(--coral)"><div class="k">M</div><div><h3>Outils créatifs & bureautiques</h3><p><span>Suite Microsoft Office</span><span>Adobe Photoshop</span><span>Blender</span><span>MindView</span></p></div></div></section>
+<section class="sec" id="projets"><div class="label reveal">— 08 · Projets</div><h2 class="reveal">Projets</h2>
+<article class="feat tilt reveal"><div class="ico"><img src="assets/everary.png" alt="Logo Everary" width="290" height="290"></div>
+<div class="body"><div class="tag">★ Projet phare</div><h3>Everary</h3>
+<p>Application Flutter multiplateforme pour enrichir sa vie spirituelle au quotidien : étude personnelle, consultation des publications et organisation des activités. Thème clair / sombre, <strong>127 langues</strong>.</p>
+<div class="stack">Flutter · Dart · Android · Windows · macOS · Linux</div>
+<div class="btns"><a class="btn solid" href="https://nodemse.github.io/everary/" target="_blank" rel="noopener">Site ↗</a><a class="btn" href="https://github.com/nodemse/everary" target="_blank" rel="noopener">Code ↗</a><a class="btn" href="https://github.com/nodemse/everary/releases" target="_blank" rel="noopener">Télécharger ↗</a></div></div></article>
+<div id="repos" class="grid"><p class="state">Chargement de mes dépôts GitHub…</p></div></section>
+<section class="sec contact" id="contact"><div class="label reveal">— 09 · Contact</div><div class="mega reveal">Parlons<span>.</span></div>
+<div class="links reveal"><a class="btn solid" href="https://www.linkedin.com/in/noam-bourmault" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/nodemse" target="_blank" rel="noopener">github.com/nodemse ↗</a><a class="btn" href="https://github.com/nodemse/everary/issues" target="_blank" rel="noopener">Ouvrir une issue ↗</a></div></section>
+<footer><span>© <span id="y"></span> Noam Bourmault · nodemse</span><span>Fait main · Three.js</span></footer>
+</div>
+</main>
+<script src="assets/main.js" defer></script>
 </body>
 </html>
