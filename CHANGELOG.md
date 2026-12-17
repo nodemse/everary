@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.3.2 (17/12/2026)](#v232-17122026)
 - [v2.3.1 (17/12/2026)](#v231-17122026)
 - [v2.3.0 (16/12/2026)](#v230-16122026)
 - [v2.2.10 (15/12/2026)](#v2210-15122026)
@@ -79,6 +80,18 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.3.2 (17/12/2026)
+
+- **Sélecteur de document** – Le calendrier des semaines est utilisé pour les publications de réunions, et la Bible s'affiche en tuiles colorées comme sur la page Bible. Un appui sur un chapitre change directement de page, sans choisir de verset. La couleur de sélection est la couleur principale.
+- **Texte du jour** – L'icône du calendrier est remplacée par un appui sur le titre, qui ouvre la sélection du jour.
+- **Page du document** – Les réglages d'affichage (plein écran, barres système, mode lecture, masquer les surlignages, blocage horizontal) sont rangés dans un sous-menu « Paramètres ».
+- **Assemblée locale** – Les horaires des réunions de semaine et du week-end (jour et heure) sont modifiables.
+- **Nouveautés** – Filtre par type : médias, publications, documents.
+- **Favoris et marque-pages** – L'étoile d'un document n'apparaît plus si sa publication est déjà en favoris. Un document qui a un marque-page affiche une icône de marque-page, au-dessus de l'étoile s'il y a les deux.
+- **Descendants (forebears)** – Couleurs du tableau corrigées (texte lisible), carte avec boutons zoom +/−/ajuster, déplacement seulement une fois zoomée, et le défilement de la page n'est plus bloqué par la carte.
+- **Barres** – Après une vidéo ouverte depuis une page de document, la barre du bas est ré-appliquée si elle restait transparente.
+- **Notification média** – Une vidéo ouverte puis fermée rapidement ne laisse plus la notification.
 
 ## v2.3.1 (17/12/2026)
 

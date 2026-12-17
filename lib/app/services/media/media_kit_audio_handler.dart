@@ -140,6 +140,19 @@ class MediaKitAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandl
     }
   }
 
+  /// Filet de sécurité (fermeture rapide d'une vidéo) : si plus aucun lecteur ne tient la notification, on la retire pour de bon,
+  /// même si un événement tardif (état de lecture, métadonnées) l'avait réaffichée après le release().
+  Future<void> clearNotificationIfIdle() async {
+    if (_active != null) return;
+    mediaItem.add(null);
+    playbackState.add(playbackState.value.copyWith(
+      playing: false,
+      controls: const [],
+      processingState: AudioProcessingState.idle,
+    ));
+    await _stopServiceIfIdle();
+  }
+
   Future<void> _stopServiceIfIdle() async {
     try {
       if (_active == null) await super.stop();

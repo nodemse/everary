@@ -7,6 +7,7 @@ import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/ui/theme_extensions.dart';
+import 'package:everary/core/utils/format_utils.dart';
 import 'package:everary/core/utils/string_utils.dart';
 import 'package:everary/data/databases/history_database.dart';
 import 'package:everary/data/models/media/media.dart';
@@ -35,6 +36,47 @@ class _WhatsNewPageState extends State<WhatsNewPage> {
   bool _loading = true;
   String _query = '';
   int _token = 0;
+
+  /// Filtre par type : 'all', 'media', 'publication' ou 'document'.
+  String _typeFilter = 'all';
+
+  bool _matchesType(Object e) {
+    switch (_typeFilter) {
+      case 'media':
+        return e is Media;
+      case 'publication':
+        return e is WhatsNewItem && e.isWholePublication;
+      case 'document':
+        return e is WhatsNewItem && !e.isWholePublication;
+      default:
+        return true;
+    }
+  }
+
+  Future<void> _chooseType(BuildContext context) async {
+    final isFr = getSafeLocale().startsWith('fr');
+    final options = <String, String>{
+      'all': isFr ? 'Tout' : 'All',
+      'media': isFr ? 'Médias' : 'Media',
+      'publication': isFr ? 'Publications' : 'Publications',
+      'document': isFr ? 'Documents' : 'Documents',
+    };
+    final picked = await showDialog<String>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: Text(isFr ? 'Trier par type' : 'Filter by type'),
+        children: options.entries
+            .map((e) => ListTile(
+                  dense: true,
+                  title: Text(e.value),
+                  trailing: e.key == _typeFilter ? Icon(JwIcons.check, color: Theme.of(ctx).primaryColor) : null,
+                  onTap: () => Navigator.of(ctx).pop(e.key),
+                ))
+            .toList(),
+      ),
+    );
+    if (picked != null && mounted) setState(() => _typeFilter = picked);
+  }
 
   @override
   void initState() {
@@ -70,7 +112,9 @@ class _WhatsNewPageState extends State<WhatsNewPage> {
   Widget _buildBody(BuildContext context, List<Media> latestMedias) {
     final all = buildWhatsNewFeed(_items, latestMedias);
     final String q = normalize(_query.trim());
-    final feed = q.isEmpty ? all : all.where((e) => normalize(_titleOf(e)).contains(q)).toList();
+    final feed = all
+        .where((e) => _matchesType(e) && (q.isEmpty || normalize(_titleOf(e)).contains(q)))
+        .toList();
 
     final double contentPadding = AppDimensions.getContentPadding();
 
@@ -134,6 +178,11 @@ class _WhatsNewPageState extends State<WhatsNewPage> {
         onSubmit: (text) => setState(() => _query = text),
         onReset: () => setState(() => _query = ''),
         additionalActions: [
+          IconTextButton(
+            icon: const Icon(JwIcons.funnel),
+            text: getSafeLocale().startsWith('fr') ? 'Trier par type' : 'Filter by type',
+            onPressed: (context) => _chooseType(context),
+          ),
           IconTextButton(
             icon: const Icon(JwIcons.language),
             text: i18n().action_languages,

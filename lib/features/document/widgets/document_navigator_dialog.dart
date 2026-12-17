@@ -1,12 +1,16 @@
+import 'package:everary/core/logging/app_logger.dart';
+import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/features/document/models/document.dart';
+import 'package:everary/features/publication/models/bible_color_group.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/dialogs/app_dialogs.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sqflite/sqflite.dart';
 
-/// Destination choisie dans le sélecteur : un document (semaine, chapitre) et, pour la Bible, un verset.
+/// Destination choisie dans le sélecteur : un document (semaine, chapitre).
 class DocumentNavigatorResult {
   final int documentIndex;
   final int? verse;
@@ -14,8 +18,8 @@ class DocumentNavigatorResult {
 }
 
 /// Le titre de la barre d'app propose-t-il un sélecteur (chevron vers le bas) ?
-/// - Bible : livre -> chapitre -> verset
-/// - Cahiers / Tour de Garde d'étude (réunions) : liste des semaines / articles
+/// - Bible : livre -> chapitre (saut direct à la page)
+/// - Cahiers / Tour de Garde d'étude (réunions) : calendrier des semaines
 bool documentNavigatorAvailable(Publication publication) {
   final dm = publication.documentsManager;
   if (dm == null || dm.documents.length < 2) return false;
@@ -28,81 +32,127 @@ bool documentNavigatorAvailable(Publication publication) {
 Future<DocumentNavigatorResult?> showDocumentNavigatorDialog(
   BuildContext context,
   Publication publication,
-) {
+) async {
   final dm = publication.documentsManager!;
   final bool isBible = dm.documents.any((d) => d.isBibleChapter());
-  return isBible
-      ? showAppDialog<DocumentNavigatorResult>(
-          context: context,
-          titleText: publication.getShortTitle(),
-          useHorizontalPadding: true,
-          content: _BibleNavigator(documents: dm.documents, currentIndex: dm.selectedDocumentId),
-          buttons: [AppDialogButton(label: i18n().action_cancel_uppercase)],
-        )
-      : showAppDialog<DocumentNavigatorResult>(
-          context: context,
-          titleText: publication.getShortTitle(),
-          useHorizontalPadding: true,
-          content: _WeekNavigator(documents: dm.documents, currentIndex: dm.selectedDocumentId),
-          buttons: [AppDialogButton(label: i18n().action_cancel_uppercase)],
-        );
-}
-
-double _dialogContentHeight(BuildContext context) =>
-    (MediaQuery.of(context).size.height * 0.5).clamp(240.0, 460.0);
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Semaines (cahier Vie et ministère, Tour de Garde d'étude…)
-// ─────────────────────────────────────────────────────────────────────────────
-
-class _WeekNavigator extends StatefulWidget {
-  final List<Document> documents;
-  final int currentIndex;
-  const _WeekNavigator({required this.documents, required this.currentIndex});
-
-  @override
-  State<_WeekNavigator> createState() => _WeekNavigatorState();
-}
-
-class _WeekNavigatorState extends State<_WeekNavigator> {
-  late final ScrollController _scroll;
-  static const double _itemHeight = 52;
-
-  @override
-  void initState() {
-    super.initState();
-    // Ouvre la liste sur la semaine en cours de lecture
-    _scroll = ScrollController(
-      initialScrollOffset: ((widget.currentIndex - 2) * _itemHeight).clamp(0.0, double.infinity),
+  if (isBible) {
+    return showAppDialog<DocumentNavigatorResult>(
+      context: context,
+      titleText: publication.getShortTitle(),
+      useHorizontalPadding: true,
+      content: _BibleNavigator(documents: dm.documents, currentIndex: dm.selectedDocumentId),
+      buttons: [AppDialogButton(label: i18n().action_cancel_uppercase)],
     );
   }
 
-  @override
-  void dispose() {
-    _scroll.dispose();
-    super.dispose();
+  // Semaines : même dialogue calendrier que « Sélectionner une semaine » du texte du jour
+  final weeks = await _loadWeeks(publication);
+  if (weeks != null && weeks.isNotEmpty && context.mounted) {
+    final int cur = dm.selectedDocumentId;
+    final Document? curDoc = (cur >= 0 && cur < dm.documents.length) ? dm.documents[cur] : null;
+    DateTime initial = DateTime.now();
+    for (final w in weeks) {
+      if (curDoc != null && w.mepsDocumentId == curDoc.mepsDocumentId) {
+        initial = w.start;
+        break;
+      }
+    }
+    final DateTime? picked = await showMonthCalendarDialog(context, initial);
+    if (picked == null) return null;
+    for (final w in weeks) {
+      if (!picked.isBefore(w.start) && !picked.isAfter(w.end)) {
+        final int idx = dm.getIndexFromMepsDocumentId(w.mepsDocumentId);
+        if (idx >= 0) return DocumentNavigatorResult(idx);
+      }
+    }
+    return null;
   }
+
+  // Pas de dates dans la publication : liste des semaines (titres des documents)
+  if (!context.mounted) return null;
+  return showAppDialog<DocumentNavigatorResult>(
+    context: context,
+    titleText: publication.getShortTitle(),
+    useHorizontalPadding: true,
+    content: _WeekList(documents: dm.documents, currentIndex: dm.selectedDocumentId),
+    buttons: [AppDialogButton(label: i18n().action_cancel_uppercase)],
+  );
+}
+
+class _Week {
+  final int mepsDocumentId;
+  final DateTime start;
+  final DateTime end;
+  const _Week(this.mepsDocumentId, this.start, this.end);
+}
+
+DateTime? _parseDateInt(Object? v) {
+  final String s = '$v';
+  if (s.length != 8) return null;
+  final int? y = int.tryParse(s.substring(0, 4)), m = int.tryParse(s.substring(4, 6)), d = int.tryParse(s.substring(6, 8));
+  if (y == null || m == null || d == null) return null;
+  return DateTime(y, m, d);
+}
+
+/// Semaines de la publication (document -> dates), à partir de sa table DatedText ; null si indisponible.
+Future<List<_Week>?> _loadWeeks(Publication publication) async {
+  if (!publication.isDownloadedNotifier.value || publication.databasePath == null) return null;
+  Database? db;
+  try {
+    db = await openDatabase(publication.databasePath!, readOnly: true, singleInstance: false);
+    final rows = await db.rawQuery('''
+      SELECT Document.MepsDocumentId AS DocId, MIN(DatedText.FirstDateOffset) AS FirstDate, MAX(DatedText.LastDateOffset) AS LastDate
+      FROM Document
+      JOIN DatedText ON DatedText.DocumentId = Document.DocumentId
+      GROUP BY Document.MepsDocumentId
+    ''');
+    final List<_Week> weeks = [];
+    for (final r in rows) {
+      final DateTime? a = _parseDateInt(r['FirstDate']), b = _parseDateInt(r['LastDate']);
+      final int? id = r['DocId'] as int?;
+      if (a != null && b != null && id != null) weeks.add(_Week(id, a, b));
+    }
+    return weeks;
+  } catch (e) {
+    AppLogger.logger.w('Sélecteur de semaines : dates indisponibles', error: e);
+    return null;
+  } finally {
+    await db?.close();
+  }
+}
+
+double _dialogContentHeight(BuildContext context) => (MediaQuery.of(context).size.height * 0.55).clamp(240.0, 480.0);
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Liste de repli des semaines (publication sans dates)
+// ─────────────────────────────────────────────────────────────────────────────
+
+class _WeekList extends StatelessWidget {
+  final List<Document> documents;
+  final int currentIndex;
+  const _WeekList({required this.documents, required this.currentIndex});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final Color primary = Theme.of(context).primaryColor;
     return SizedBox(
       width: double.maxFinite,
       height: _dialogContentHeight(context),
       child: ListView.builder(
-        controller: _scroll,
-        itemExtent: _itemHeight,
-        itemCount: widget.documents.length,
+        controller: ScrollController(initialScrollOffset: ((currentIndex - 2) * 52.0).clamp(0.0, double.infinity)),
+        itemExtent: 52,
+        itemCount: documents.length,
         itemBuilder: (context, i) {
-          final doc = widget.documents[i];
-          final bool selected = i == widget.currentIndex;
+          final bool selected = i == currentIndex;
           return ListTile(
             dense: true,
-            selected: selected,
-            selectedColor: theme.colorScheme.primary,
             contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-            title: Text(doc.getDisplayTitle(), maxLines: 2, overflow: TextOverflow.ellipsis),
-            trailing: selected ? const Icon(JwIcons.check_circle, size: 20) : null,
+            title: Text(
+              documents[i].getDisplayTitle(),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(color: selected ? primary : null, fontWeight: selected ? FontWeight.bold : FontWeight.normal),
+            ),
             onTap: () => Navigator.of(context).pop(DocumentNavigatorResult(i)),
           );
         },
@@ -112,7 +162,7 @@ class _WeekNavigatorState extends State<_WeekNavigator> {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Bible : livre -> chapitre -> verset
+// Bible : livre -> chapitre (même présentation que la page Bible : tuiles colorées par groupe de livres)
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _BibleBookEntry {
@@ -120,6 +170,18 @@ class _BibleBookEntry {
   final String name;
   final List<int> chapterDocIndexes = []; // index (dans documents) de chaque chapitre, dans l'ordre
   _BibleBookEntry(this.bookNumber, this.name);
+}
+
+/// Groupe de couleur d'un livre (même découpage que la page Bible).
+int _bibleGroupOf(int bookNumber) {
+  if (bookNumber <= 5) return 0; // Genèse - Deutéronome
+  if (bookNumber <= 17) return 1; // Josué - Esther
+  if (bookNumber <= 22) return 2; // Job - Chant de Salomon
+  if (bookNumber <= 27) return 3; // Isaïe - Daniel
+  if (bookNumber <= 39) return 4; // Osée - Malachie
+  if (bookNumber <= 44) return 5; // Matthieu - Actes
+  if (bookNumber <= 65) return 6; // Romains - Jude
+  return 7; // Révélation
 }
 
 class _BibleNavigator extends StatefulWidget {
@@ -134,7 +196,6 @@ class _BibleNavigator extends StatefulWidget {
 class _BibleNavigatorState extends State<_BibleNavigator> {
   final List<_BibleBookEntry> _books = [];
   _BibleBookEntry? _book;
-  int? _docIndex; // chapitre choisi (étape verset)
 
   @override
   void initState() {
@@ -153,132 +214,95 @@ class _BibleNavigatorState extends State<_BibleNavigator> {
       entry.chapterDocIndexes.add(i);
     }
     _books.sort((a, b) => a.bookNumber.compareTo(b.bookNumber));
+    // Ouvre directement sur les chapitres du livre en cours de lecture
     if (widget.currentIndex >= 0 && widget.currentIndex < widget.documents.length) {
       final cur = widget.documents[widget.currentIndex];
       if (cur.bookNumber != null) _book = byBook[cur.bookNumber!];
     }
   }
 
-  /// Nombre de versets d'un chapitre (identifiants de versets consécutifs dans la base).
-  int _verseCount(Document d) {
-    final int? a = d.firstVerseId, b = d.lastVerseId;
-    if (a == null || b == null || b < a) return 0;
-    return b - a + 1;
-  }
-
-  Widget _grid(List<Widget> cells) => GridView.count(
-        crossAxisCount: 5,
-        mainAxisSpacing: 8,
-        crossAxisSpacing: 8,
-        childAspectRatio: 1.25,
-        padding: const EdgeInsets.only(top: 4, bottom: 8),
-        children: cells,
-      );
-
-  Widget _cell(String label, VoidCallback onTap, {bool highlighted = false}) {
-    final theme = Theme.of(context);
-    return Material(
-      color: highlighted ? theme.colorScheme.primary : theme.colorScheme.onSurface.withValues(alpha: 0.08),
-      borderRadius: BorderRadius.circular(6),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(6),
-        onTap: onTap,
-        child: Center(
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: 16,
-              color: highlighted ? theme.colorScheme.onPrimary : null,
-              fontWeight: highlighted ? FontWeight.bold : FontWeight.normal,
-            ),
-          ),
+  Widget _tile(String label, Color color, VoidCallback onTap, {bool outlined = false, bool alignStart = false}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        decoration: BoxDecoration(
+          color: color,
+          border: outlined ? Border.all(color: Theme.of(context).primaryColor, width: 2) : null,
         ),
+        alignment: alignStart ? AlignmentDirectional.centerStart : Alignment.center,
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s10),
+        child: Text(label, style: const TextStyle(color: AppColors.white, fontSize: 16), maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
     );
   }
 
-  /// Ligne d'en-tête avec retour à l'étape précédente.
-  Widget _header(String text, VoidCallback onBack) => InkWell(
-        onTap: onBack,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
-          child: Row(
-            children: [
-              const Icon(JwIcons.chevron_left, size: 20),
-              const SizedBox(width: AppSpacing.s8),
-              Expanded(child: Text(text, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold), maxLines: 1, overflow: TextOverflow.ellipsis)),
-            ],
-          ),
-        ),
-      );
-
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final cur = (widget.currentIndex >= 0 && widget.currentIndex < widget.documents.length) ? widget.documents[widget.currentIndex] : null;
+    final double width = MediaQuery.of(context).size.width;
     Widget body;
 
     if (_book == null) {
-      // 1. Livres
-      body = ListView.builder(
+      // 1. Livres (tuiles colorées, comme la page Bible)
+      body = GridView.builder(
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: width < 420 ? 2 : 3,
+          mainAxisExtent: 40,
+          crossAxisSpacing: 4,
+          mainAxisSpacing: 4,
+        ),
         itemCount: _books.length,
         itemBuilder: (context, i) {
           final b = _books[i];
-          final bool selected = cur?.bookNumber == b.bookNumber;
-          return ListTile(
-            dense: true,
-            selected: selected,
-            selectedColor: theme.colorScheme.primary,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-            title: Text(b.name),
-            onTap: () => setState(() => _book = b),
+          return _tile(
+            b.name,
+            BibleColorGroup.getGroupColorAt(_bibleGroupOf(b.bookNumber)),
+            () => setState(() => _book = b),
+            outlined: cur?.bookNumber == b.bookNumber,
+            alignStart: true,
           );
         },
       );
-    } else if (_docIndex == null) {
-      // 2. Chapitres du livre
-      final b = _book!;
-      body = Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _header(b.name, () => setState(() => _book = null)),
-          Expanded(
-            child: _grid([
-              for (int c = 0; c < b.chapterDocIndexes.length; c++)
-                _cell(
-                  '${widget.documents[b.chapterDocIndexes[c]].chapterNumberBible ?? c + 1}',
-                  () {
-                    final int idx = b.chapterDocIndexes[c];
-                    // Chapitre d'un seul verset (ou inconnu) : on y va directement
-                    if (_verseCount(widget.documents[idx]) <= 1) {
-                      Navigator.of(context).pop(DocumentNavigatorResult(idx));
-                    } else {
-                      setState(() => _docIndex = idx);
-                    }
-                  },
-                  highlighted: b.chapterDocIndexes[c] == widget.currentIndex,
-                ),
-            ]),
-          ),
-        ],
-      );
     } else {
-      // 3. Versets du chapitre (le premier bouton ouvre le chapitre depuis le début)
-      final d = widget.documents[_docIndex!];
-      final int count = _verseCount(d);
+      // 2. Chapitres du livre : un appui change directement de page
+      final b = _book!;
+      final Color color = BibleColorGroup.getGroupColorAt(_bibleGroupOf(b.bookNumber));
       body = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _header('${_book!.name} ${d.chapterNumberBible ?? ''}'.trim(), () => setState(() => _docIndex = null)),
-          Expanded(
-            child: _grid([
-              for (int v = 1; v <= count; v++)
-                _cell('$v', () => Navigator.of(context).pop(DocumentNavigatorResult(_docIndex!, verse: v))),
-            ]),
+          InkWell(
+            onTap: () => setState(() => _book = null),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Row(
+                children: [
+                  const Icon(JwIcons.chevron_left, size: 20),
+                  const SizedBox(width: AppSpacing.s8),
+                  Expanded(child: Text(b.name, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold), maxLines: 1, overflow: TextOverflow.ellipsis)),
+                ],
+              ),
+            ),
           ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(DocumentNavigatorResult(_docIndex!)),
-            child: Text('${_book!.name} ${d.chapterNumberBible ?? ''}'.trim()),
+          const SizedBox(height: AppSpacing.s8),
+          Expanded(
+            child: GridView.builder(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 5,
+                mainAxisExtent: 44,
+                crossAxisSpacing: 4,
+                mainAxisSpacing: 4,
+              ),
+              itemCount: b.chapterDocIndexes.length,
+              itemBuilder: (context, c) {
+                final int idx = b.chapterDocIndexes[c];
+                return _tile(
+                  '${widget.documents[idx].chapterNumberBible ?? c + 1}',
+                  color,
+                  () => Navigator.of(context).pop(DocumentNavigatorResult(idx)),
+                  outlined: idx == widget.currentIndex,
+                );
+              },
+            ),
           ),
         ],
       );

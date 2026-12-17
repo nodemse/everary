@@ -167,3 +167,52 @@ class IconTextButton {
     this.onSwitchChange,
   });
 }
+
+/// Ouvre un petit dialog listant [actions] (boutons ou interrupteurs).
+/// Sert de « sous-menu » pour ranger plusieurs réglages sous une seule entrée.
+Future<void> showSubActionsDialog(BuildContext context, String title, List<IconTextButton> actions) {
+  return showDialog<void>(
+    context: context,
+    builder: (dialogContext) {
+      final primary = Theme.of(dialogContext).primaryColor;
+      // Valeurs courantes des interrupteurs (l'IconTextButton est immuable).
+      final values = <int, bool>{for (var i = 0; i < actions.length; i++) i: actions[i].isSwitch ?? false};
+      return StatefulBuilder(
+        builder: (ctx, setState) => AlertDialog(
+          title: Text(title),
+          contentPadding: const EdgeInsets.symmetric(vertical: AppSpacing.s8),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: List.generate(actions.length, (i) {
+                final a = actions[i];
+                final hasSwitch = a.onSwitchChange != null && a.isSwitch != null;
+                return ListTile(
+                  dense: true,
+                  leading: Icon(a.icon.icon, color: primary),
+                  title: Text(a.text ?? ''),
+                  trailing: hasSwitch
+                      ? AppSwitch(
+                          value: values[i] ?? false,
+                          onChanged: (v) {
+                            values[i] = v;
+                            a.onSwitchChange?.call(v);
+                            setState(() {});
+                          },
+                        )
+                      : null,
+                  onTap: hasSwitch
+                      ? null
+                      : () {
+                          Navigator.of(dialogContext).pop();
+                          a.onPressed?.call(dialogContext);
+                        },
+                );
+              }),
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}

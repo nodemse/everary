@@ -530,25 +530,17 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
         // Comme sur le rectangle des publications : le nuage de téléchargement a la priorité sur l'étoile
         if (!isWholePublicationRow && _item.mepsDocumentId != null && _item.keySymbol.isNotEmpty
             && (!hasPublication || publication!.isDownloadedNotifier.value))
-          ValueListenableBuilder<List<dynamic>>(
-            valueListenable: AppDataService().favorites,
-            builder: (context, _, _) {
-              final bool isFavorite = UserdataDatabase().isDocumentRowFavorite(favoriteRowForDocument(
-                keySymbol: _item.keySymbol,
-                issueTagNumber: _item.issueTagNumber,
-                mepsLanguageId: _languageId,
-                languageSymbol: _item.languageSymbol,
-                mepsDocumentId: _item.mepsDocumentId!,
-                title: _item.title,
-              ));
-              if (!isFavorite) return const SizedBox.shrink();
-              return PositionedDirectional(
-                bottom: -4,
-                end: 3,
-                height: 40,
-                child: Icon(JwIcons.star, color: greyColor, size: 22),
-              );
-            },
+          DocumentMarkers(
+            keySymbol: _item.keySymbol,
+            issueTagNumber: _item.issueTagNumber,
+            mepsLanguageId: _languageId,
+            languageSymbol: _item.languageSymbol,
+            mepsDocumentId: _item.mepsDocumentId!,
+            title: _item.title,
+            color: greyColor,
+            bottom: -4,
+            end: 3,
+            size: 22,
           ),
       ],
       bottomOverlays: hasPublication
