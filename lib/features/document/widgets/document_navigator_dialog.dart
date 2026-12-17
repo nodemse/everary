@@ -1,4 +1,10 @@
+import 'package:collection/collection.dart';
 import 'package:everary/core/logging/app_logger.dart';
+import 'package:everary/data/databases/catalog_database.dart';
+import 'package:everary/features/publication/pages/publication_menu_page.dart';
+import 'package:everary/shared/actions/page_navigation.dart';
+import 'package:everary/shared/dialogs/download_dialogs.dart';
+import 'package:everary/shared/dialogs/messages.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
@@ -65,6 +71,8 @@ Future<DocumentNavigatorResult?> showDocumentNavigatorDialog(
         if (idx >= 0) return DocumentNavigatorResult(idx);
       }
     }
+    // Semaine hors de ce numéro : on propose celui qui la contient (téléchargement « par semaine »)
+    if (context.mounted) await _openOtherIssueForDate(context, publication, picked);
     return null;
   }
 
@@ -77,6 +85,36 @@ Future<DocumentNavigatorResult?> showDocumentNavigatorDialog(
     content: _WeekList(documents: dm.documents, currentIndex: dm.selectedDocumentId),
     buttons: [AppDialogButton(label: i18n().action_cancel_uppercase)],
   );
+}
+
+bool _isWorkbook(Publication p) => p.keySymbol.toLowerCase().startsWith('mwb');
+
+/// Date choisie hors de la publication ouverte : retrouve le numéro (même type : cahier ou Tour de Garde
+/// d'étude) qui couvre cette semaine. S'il n'est pas téléchargé, propose de le télécharger en parlant de la
+/// semaine ; une fois disponible, ouvre le document de la semaine.
+Future<void> _openOtherIssueForDate(BuildContext context, Publication current, DateTime date) async {
+  final List<Publication> candidates = await CatalogDatabase().getPublicationsForTheDay(current.mepsLanguage, date: date);
+  final bool workbook = _isWorkbook(current);
+  final Publication? target = candidates.firstWhereOrNull((p) =>
+      p.getUniqueKey() != current.getUniqueKey() &&
+      (workbook ? _isWorkbook(p) : RegExp(r'^w[a-z]?(_|\d|$)').hasMatch(p.keySymbol.toLowerCase())));
+  if (target == null || !context.mounted) {
+    showBottomMessage(i18n().message_no_items_publications);
+    return;
+  }
+
+  if (!target.isDownloadedNotifier.value) {
+    final bool downloaded = await showDownloadMeetingWeekDialog(context, target, date);
+    if (!downloaded) return;
+  }
+
+  final weeks = await _loadWeeks(target);
+  final _Week? week = weeks?.firstWhereOrNull((w) => !date.isBefore(w.start) && !date.isAfter(w.end));
+  if (week == null) {
+    await showPage(PublicationMenuPage(publication: target));
+    return;
+  }
+  await showPageDocument(target, week.mepsDocumentId);
 }
 
 class _Week {

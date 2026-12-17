@@ -911,6 +911,8 @@
   "message_download_cancel": "Téléchargement annulé",
   "message_item_download_title": "« {title} » n'est pas téléchargé",
   "message_item_download": "Souhaitez-vous télécharger « {title} » ?",
+  "message_meeting_week_download_title": "Semaine du {start} au {end} non téléchargée",
+  "message_meeting_week_download": "Cette semaine fait partie de « {title} ». Souhaitez-vous télécharger cette publication pour la consulter ?",
   "message_item_downloading": "Téléchargement de « {title} »",
   "message_confirm_userdata_reset_title": "Confirmer la réinitialisation",
   "message_confirm_userdata_reset": "Voulez-vous vraiment réinitialiser cette sauvegarde ? Vous perdrez toutes vos données de votre étude individuelle. Cette action est irréversible.",

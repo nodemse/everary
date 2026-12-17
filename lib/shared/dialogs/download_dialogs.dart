@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/core/ui/app_dimens.dart';
@@ -33,6 +34,53 @@ Future<void> showDownloadPublicationDialog(BuildContext context, Publication pub
       ),
     ],
   );
+}
+
+/// Début (lundi) et fin (dimanche) de la semaine de réunion qui contient [date].
+(DateTime, DateTime) meetingWeekRange(DateTime date) {
+  final DateTime day = DateTime(date.year, date.month, date.day);
+  final DateTime start = day.subtract(Duration(days: day.weekday - 1));
+  return (start, start.add(const Duration(days: 6)));
+}
+
+/// Propose de télécharger la publication de réunion (Tour de Garde d'étude, cahier) qui contient la
+/// semaine de [date]. Le message parle de la SEMAINE (« Semaine du 5 au 11 janvier »), pas du numéro :
+/// l'utilisateur pense en semaines. Le fichier téléchargé reste celui du numéro, seul disponible.
+/// Retourne true si la publication est téléchargée à la fin.
+Future<bool> showDownloadMeetingWeekDialog(BuildContext context, Publication publication, DateTime date) async {
+  if (publication.isDownloadedNotifier.value) return true;
+
+  final (DateTime start, DateTime end) = meetingWeekRange(date);
+  String format(DateTime d) {
+    try {
+      return DateFormat.MMMMd(publication.mepsLanguage.getSafeLocale().toString()).format(d);
+    }
+    catch (_) {
+      return DateFormat.MMMMd().format(d);
+    }
+  }
+
+  bool accepted = false;
+  await showAppDialog<void>(
+    context: context,
+    titleText: i18n().message_meeting_week_download_title(format(start), format(end)),
+    contentText: i18n().message_meeting_week_download(publication.getTitle()),
+    buttons: [
+      AppDialogButton(label: i18n().action_cancel_uppercase, closeDialog: true),
+      AppDialogButton(
+        label: i18n().action_download_uppercase,
+        closeDialog: false,
+        onPressed: (buildContext) {
+          accepted = true;
+          Navigator.of(buildContext).pop();
+        },
+      ),
+    ],
+  );
+  if (!accepted || !context.mounted) return false;
+
+  await showDownloadProgressDialog(context, publication);
+  return publication.isDownloadedNotifier.value;
 }
 
 /// [isUpdate] : met à jour une publication déjà téléchargée au lieu de la télécharger

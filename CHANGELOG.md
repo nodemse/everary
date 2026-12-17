@@ -88,6 +88,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - **Navigateur de la Bible** – Les livres sont maintenant séparés en deux sections : « Écritures hébraïques » et « Écritures grecques chrétiennes ». Les cases des chapitres sont grises et carrées.
 - **Marque-pages (réactivité)** – L'icône de marque-page se met à jour immédiatement après l'ajout ou la suppression d'un marque-page, grâce à un notifier global `bookmarksVersion` dans `AppDataService`.
 - **Localisations** – Ajout des traductions pour « Écritures hébraïques » et « Écritures grecques chrétiennes » dans toutes les langues.
+- **Réunions : téléchargement par semaine** – Dans le sélecteur de semaines d'un cahier ou d'une Tour de Garde d'étude, choisir une semaine d'un numéro non téléchargé propose de le télécharger (« Semaine du 5 au 11 janvier non téléchargée »), puis ouvre le document de cette semaine.
 
 ## v2.3.3 (17/12/2026)
 

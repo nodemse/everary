@@ -3083,6 +3083,16 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String message_meeting_week_download_title(Object end, Object start) {
+    return 'Semaine du $start au $end non téléchargée';
+  }
+
+  @override
+  String message_meeting_week_download(Object title) {
+    return 'Cette semaine fait partie de « $title ». Souhaitez-vous télécharger cette publication pour la consulter ?';
+  }
+
+  @override
   String message_item_downloading(Object title) {
     return 'Téléchargement de « $title »';
   }
