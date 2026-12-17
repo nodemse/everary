@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.3.3 (17/12/2026)](#v233-17122026)
 - [v2.3.2 (17/12/2026)](#v232-17122026)
 - [v2.3.1 (17/12/2026)](#v231-17122026)
 - [v2.3.0 (16/12/2026)](#v230-16122026)
@@ -80,6 +81,12 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.3.3 (17/12/2026)
+
+- **Icône casque dans les extraits et les versets** – Les dialogs d'extraits de publication et de versets de la Bible affichent un casque dans l'en-tête quand l'audio existe. La requête de l'audio se fait après l'affichage du dialog. Un appui lance l'audio au début de l'extrait (ou du verset) et le met en pause à sa fin.
+- **Playlist en arrière-plan** – Quand une piste échoue (réseau coupé, économie d'énergie), le lecteur revient à la dernière piste qui jouait bien, à la même position, au lieu d'enchaîner les pistes jusqu'à la dernière et de s'arrêter (3 essais maximum).
+- **Lecture audio** – Un extrait en cours est abandonné proprement si on change de piste, déplace la lecture ou ferme le lecteur.
 
 ## v2.3.2 (17/12/2026)
 

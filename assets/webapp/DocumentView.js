@@ -9868,6 +9868,39 @@ async function fetchVersesData(payload) {
 }
 
 // Fonction pour afficher le dialogue des différentes traductions de versets
+// Icône casque dans l'en-tête d'un extrait / verset : n'apparaît que s'il existe un audio pour cette partie
+// (la requête est faite après l'affichage). Un appui joue l'audio à la bonne position et le met en pause
+// à la fin de l'extrait.
+function attachDialogAudioButton(group, beforeNode, item) {
+    try {
+        if (!window.webview_plus || !item || !item.keySymbol || item.isSignLanguage) return;
+        const slim = {
+            keySymbol: item.keySymbol,
+            issueTagNumber: item.issueTagNumber ?? 0,
+            mepsLanguageId: item.mepsLanguageId,
+            mepsDocumentId: item.mepsDocumentId ?? null,
+            startParagraphId: item.startParagraphId ?? null,
+            endParagraphId: item.endParagraphId ?? null,
+            bookNumber: item.bookNumber ?? null,
+            chapterNumber: item.chapterNumber ?? null,
+            lastChapterNumber: item.lastChapterNumber ?? null,
+            firstVerseNumber: item.firstVerseNumber ?? null,
+            lastVerseNumber: item.lastVerseNumber ?? null,
+        };
+        const btn = document.createElement('span');
+        btn.classList.add('jwf-jw-icons-all', 'jwi-headphones', 'article-header-bar-audio');
+        btn.style.cssText = 'display:none; padding:6px 10px; font-size:22px; cursor:pointer;';
+        group.insertBefore(btn, beforeNode);
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            window.webview_plus.callHandler('playDialogAudio', slim);
+        });
+        Promise.resolve(window.webview_plus.callHandler('findDialogAudio', slim))
+            .then((ok) => { if (ok === true) btn.style.display = ''; })
+            .catch(() => {});
+    } catch (e) { /* sans audio : rien à afficher */ }
+}
+
 function showVerseDialog(article, dialogData, payload, replace, linkRect, isNewWindow) {
     showDialog(buildVerseDialogOptions(article, dialogData, payload, replace, linkRect, isNewWindow));
 }
@@ -9921,7 +9954,11 @@ function buildVerseDialogOptions(article, dialogData, payload, replace, linkRect
                 icon.classList.add('jwf-jw-icons-all', 'jwi-chevron-right', 'article-header-bar-arrow');
 
                 textContainer.appendChild(textWrapper);
-                textContainer.appendChild(icon);
+                const rightGroup = document.createElement('div');
+                rightGroup.style.cssText = 'display:flex; align-items:center; flex-shrink:0;';
+                rightGroup.appendChild(icon);
+                textContainer.appendChild(rightGroup);
+                if (item.isVerseExisting) attachDialogAudioButton(rightGroup, icon, item);
 
                 headerBar.appendChild(img);
                 headerBar.appendChild(textContainer);
@@ -11167,7 +11204,11 @@ function buildExtractPublicationDialogOptions(article, dialogData, href, linkRec
                 icon.classList.add('jwf-jw-icons-all', 'jwi-chevron-right', 'article-header-bar-arrow');
 
                 textContainer.appendChild(textWrapper);
-                textContainer.appendChild(icon);
+                const rightGroup = document.createElement('div');
+                rightGroup.style.cssText = 'display:flex; align-items:center; flex-shrink:0;';
+                rightGroup.appendChild(icon);
+                textContainer.appendChild(rightGroup);
+                attachDialogAudioButton(rightGroup, icon, item);
                 
                 headerBar.addEventListener('click', function() {
                     window.webview_plus.callHandler('openMepsDocument', item);
