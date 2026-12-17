@@ -2,51 +2,51 @@
   "app": {
     "enabled": true,
     "mandatory": false,
-    "lastVersion": "2.3.1",
+    "lastVersion": "2.3.3",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-3-1-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.1/everary-2-3-1-arm64-v8a.apk"
+          "name": "everary-2-3-3-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.3/everary-2-3-3-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-3-1-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.1/everary-2-3-1-armeabi-v7a.apk"
+          "name": "everary-2-3-3-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.3/everary-2-3-3-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-3-1-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.1/everary-2-3-1-x86_64.apk"
+          "name": "everary-2-3-3-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.3/everary-2-3-3-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-3-1.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.3.1/everary-2-3-1.msix",
+        "name": "everary-2-3-3.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.3.3/everary-2-3-3.msix",
         "setup": {
-          "name": "everary-2-3-1-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.1/everary-2-3-1-windows-setup.exe"
+          "name": "everary-2-3-3-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.3/everary-2-3-3-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-3-1-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.1/everary-2-3-1-windows-portable.exe"
+          "name": "everary-2-3-3-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.3/everary-2-3-3-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-3-1.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.1/everary-2-3-1.msix"
+          "name": "everary-2-3-3.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.3/everary-2-3-3.msix"
         }
       },
       "linux": {
-        "name": "everary-2-3-1.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.3.1/everary-2-3-1.AppImage"
+        "name": "everary-2-3-3.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.3.3/everary-2-3-3.AppImage"
       },
       "macos": {
-        "name": "everary-2-3-1.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.3.1/everary-2-3-1.dmg"
+        "name": "everary-2-3-3.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.3.3/everary-2-3-3.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.3.1 (17/12/2026)\n\n- **Sélecteur dans le titre d'un document** – Un chevron vers le bas à côté du titre ouvre un sélecteur : liste des semaines pour le cahier Vie et ministère et la Tour de Garde d'étude (réunions) ; pour la Bible, livre puis chapitre puis verset (le chapitre seul, ou un verset précis, avec saut direct).\n- **Favoris depuis la recherche** – Dans l'onglet « Tout » de la recherche, le menu d'un résultat qui est un document ajoute maintenant le DOCUMENT aux favoris (et plus sa publication, même si la publication est déjà en favoris).\n- **Windows : fichiers associés** – Les fichiers `.jwpub`, `.jwlibrary`, `.jwlplaylist` et `.everary` sont associés à Everary (installeur `.exe` et `.msix`). Un double-clic / « Ouvrir avec » lance l'app et importe le fichier : les arguments de lancement n'étaient jamais transmis au service d'import.\n- **Suggestions** – La page des suggestions n'affiche par défaut que les retours pas encore traités (statut « En attente ») ; « Tous les statuts » les montre tous.\n- **Modifier l'assemblée locale** – Champs espacés (titre, nom, adresse) et adresse sur plusieurs lignes.\n- **Barre d'outils de surlignage** – Elle commence à se fermer dès le moindre défilement (1 px au lieu de 3, délai de grâce réduit, sans attendre la frame suivante)."
+    "changelog": "##### 📢 Mise à jour – v2.3.3 (17/12/2026)\n\n- **Icône casque dans les extraits et les versets** – Les dialogs d'extraits de publication et de versets de la Bible affichent un casque dans l'en-tête quand l'audio existe. La requête de l'audio se fait après l'affichage du dialog. Un appui lance l'audio au début de l'extrait (ou du verset) et le met en pause à sa fin.\n- **Playlist en arrière-plan** – Quand une piste échoue (réseau coupé, économie d'énergie), le lecteur revient à la dernière piste qui jouait bien, à la même position, au lieu d'enchaîner les pistes jusqu'à la dernière et de s'arrêter (3 essais maximum).\n- **Lecture audio** – Un extrait en cours est abandonné proprement si on change de piste, déplace la lecture ou ferme le lecteur."
   },
   "resources": {
     "fonts": {
