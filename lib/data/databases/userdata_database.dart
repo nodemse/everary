@@ -2354,7 +2354,7 @@ class UserdataDatabase {
         'BlockIdentifier': blockIdentifier,
       });
 
-      return Bookmark(
+      final bookmark = Bookmark(
         slot: slot,
         title: title,
         snippet: snippet,
@@ -2370,7 +2370,9 @@ class UserdataDatabase {
             type: 0
         ),
       );
-    } 
+      AppDataService().bookmarksVersion.value++;
+      return bookmark;
+    }
     catch (e) {
       AppLogger.logger.e('Erreur lors de l\'ajout du bookmark', error: e);
       return null;
@@ -2511,7 +2513,7 @@ class UserdataDatabase {
       );
 
       // 6. Retourner le nouveau Bookmark
-      return Bookmark(
+      final bookmark = Bookmark(
         slot: slot,
         title: title,
         snippet: snippet,
@@ -2527,7 +2529,9 @@ class UserdataDatabase {
           type: 0,
         ),
       );
-    } 
+      AppDataService().bookmarksVersion.value++;
+      return bookmark;
+    }
     catch (e) {
       AppLogger.logger.e('Erreur lors de la mise à jour du bookmark', error: e);
       return null;
@@ -2590,13 +2594,14 @@ class UserdataDatabase {
 
       if (deletedCount > 0) {
         AppLogger.logger.i('Bookmark supprimé avec succès.');
+        AppDataService().bookmarksVersion.value++;
         return true;
       }
       else {
         AppLogger.logger.i('Aucun signet correspondant trouvé.');
         return false;
       }
-    } 
+    }
     catch (e) {
       AppLogger.logger.e('Erreur lors de la suppression du bookmark', error: e);
       return false;

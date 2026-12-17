@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.3.4 (18/12/2026)](#v234-18122026)
 - [v2.3.3 (17/12/2026)](#v233-17122026)
 - [v2.3.2 (17/12/2026)](#v232-17122026)
 - [v2.3.1 (17/12/2026)](#v231-17122026)
@@ -82,8 +83,16 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 
 ---
 
+## v2.3.4 (18/12/2026)
+
+- **Navigateur de la Bible** – Les livres sont maintenant séparés en deux sections : « Écritures hébraïques » et « Écritures grecques chrétiennes ». Les cases des chapitres sont grises et carrées.
+- **Marque-pages (réactivité)** – L'icône de marque-page se met à jour immédiatement après l'ajout ou la suppression d'un marque-page, grâce à un notifier global `bookmarksVersion` dans `AppDataService`.
+- **Localisations** – Ajout des traductions pour « Écritures hébraïques » et « Écritures grecques chrétiennes » dans toutes les langues.
+
 ## v2.3.3 (17/12/2026)
 
+- **Desktop : instance unique** – Windows, Linux et macOS n'ouvrent plus une nouvelle fenêtre quand on double-clique sur un fichier `.jwpub` (ou autre type associé) si l'application est déjà en cours : le fichier est envoyé à l'instance existante via un canal de méthode (`nodemse.app.everary/file_handler`), et la fenêtre passe au premier plan. Windows utilise un mutex et `WM_COPYDATA`, Linux utilise `G_APPLICATION_HANDLES_OPEN` (GApplication single instance), macOS utilise `application(_:openFiles:)`.
+- **Dialogs : casque toujours à droite** – L'icône casque dans l'en-tête des extraits et versets est maintenant poussée à droite avec `margin-inline-start: auto`, et le texte du titre a un ellipsis correct (`min-width: 0; overflow: hidden;` sur le wrapper).
 - **Icône casque dans les extraits et les versets** – Les dialogs d'extraits de publication et de versets de la Bible affichent un casque dans l'en-tête quand l'audio existe. La requête de l'audio se fait après l'affichage du dialog. Un appui lance l'audio au début de l'extrait (ou du verset) et le met en pause à sa fin.
 - **Playlist en arrière-plan** – Quand une piste échoue (réseau coupé, économie d'énergie), le lecteur revient à la dernière piste qui jouait bien, à la même position, au lieu d'enchaîner les pistes jusqu'à la dernière et de s'arrêter (3 essais maximum).
 - **Lecture audio** – Un extrait en cours est abandonné proprement si on change de piste, déplace la lecture ou ferme le lecteur.

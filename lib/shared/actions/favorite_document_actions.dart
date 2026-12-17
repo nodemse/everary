@@ -274,21 +274,27 @@ class DocumentMarkers extends StatelessWidget {
               mepsDocumentId: mepsDocumentId,
               title: title,
             ));
-        return FutureBuilder<List<Map<String, dynamic>>>(
-          future: UserdataDatabase().getBookmarksFromDocumentId(mepsDocumentId, mepsLanguageId).catchError((_) => <Map<String, dynamic>>[]),
-          builder: (context, snap) {
-            final bool bookmarked = (snap.data ?? const []).isNotEmpty;
-            if (!docFavorite && !bookmarked) return const SizedBox.shrink();
-            return PositionedDirectional(
-              bottom: bottom,
-              end: end,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (bookmarked) Icon(JwIcons.bookmark, size: size, color: color),
-                  if (docFavorite) Icon(JwIcons.star, size: size, color: color),
-                ],
-              ),
+        // Écoute les changements de marque-pages pour rafraîchir l'icône
+        return ValueListenableBuilder<int>(
+          valueListenable: AppDataService().bookmarksVersion,
+          builder: (context, _, _) {
+            return FutureBuilder<List<Map<String, dynamic>>>(
+              future: UserdataDatabase().getBookmarksFromDocumentId(mepsDocumentId, mepsLanguageId).catchError((_) => <Map<String, dynamic>>[]),
+              builder: (context, snap) {
+                final bool bookmarked = (snap.data ?? const []).isNotEmpty;
+                if (!docFavorite && !bookmarked) return const SizedBox.shrink();
+                return PositionedDirectional(
+                  bottom: bottom,
+                  end: end,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (bookmarked) Icon(JwIcons.bookmark, size: size, color: color),
+                      if (docFavorite) Icon(JwIcons.star, size: size, color: color),
+                    ],
+                  ),
+                );
+              },
             );
           },
         );

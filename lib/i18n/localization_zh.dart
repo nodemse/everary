@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'localization.dart';
 
 // ignore_for_file: type=lint
@@ -770,12 +769,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String label_date_range_two_months(
-    Object day1,
-    Object day2,
-    Object month1,
-    Object month2,
-  ) {
+  String label_date_range_two_months(Object day1, Object day2, Object month1, Object month2) {
     return '$month1$day1日－$month2$day2日';
   }
 
@@ -1279,10 +1273,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get label_yeartext_off => '不显示全年经文';
 
   @override
-  String labels_media_player_elapsed_time(
-    Object time_elapsed,
-    Object total_duration,
-  ) {
+  String labels_media_player_elapsed_time(Object time_elapsed, Object total_duration) {
     return '$time_elapsed / $total_duration';
   }
 
@@ -1296,24 +1287,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get labels_this_week => '当周';
 
   @override
-  String get message_access_file_permission_rationale_description =>
-      '您可以将出版物、影音资料和备份文件导入app。请在下一步点击“允许”。';
+  String get message_access_file_permission_rationale_description => '您可以将出版物、影音资料和备份文件导入app。请在下一步点击“允许”。';
 
   @override
-  String get message_access_file_permission_rationale_title =>
-      'Everary想要访问您的文件';
+  String get message_access_file_permission_rationale_title => 'Everary想要访问您的文件';
 
   @override
-  String get message_accessibility_narrator_enabled =>
-      '您无法在运行“朗读模式”时使用“划重点”功能。';
+  String get message_accessibility_narrator_enabled => '您无法在运行“朗读模式”时使用“划重点”功能。';
 
   @override
-  String get message_accessibility_talkback_enabled =>
-      '您无法在启用“TalkBack”的状态下使用“划重点”的功能。';
+  String get message_accessibility_talkback_enabled => '您无法在启用“TalkBack”的状态下使用“划重点”的功能。';
 
   @override
-  String get message_accessibility_voiceover_enabled =>
-      '您无法在启用“VoiceOver”的状态下使用“划重点”的功能。';
+  String get message_accessibility_voiceover_enabled => '您无法在启用“VoiceOver”的状态下使用“划重点”的功能。';
 
   @override
   String get message_added_to_playlist => '已添加至播放列表';
@@ -1378,8 +1364,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get message_coaching_play_pause_description => '用两个手指轻触画面';
 
   @override
-  String get message_coaching_playlists =>
-      '可以把影片、音频文件、图片新增至播放列表。你可以点击“个人研读”来使用或编辑播放列表。';
+  String get message_coaching_playlists => '可以把影片、音频文件、图片新增至播放列表。你可以点击“个人研读”来使用或编辑播放列表。';
 
   @override
   String get message_coaching_publications_download => '想要获取视频，请先下载出版物。';
@@ -1394,15 +1379,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get message_content_not_available => '无此内容';
 
   @override
-  String get message_content_not_available_in_selected_language =>
-      '你选择的语言目前没有这个资料。';
+  String get message_content_not_available_in_selected_language => '你选择的语言目前没有这个资料。';
 
   @override
   String get message_delete_failure_title => '删除失败';
 
   @override
-  String get message_delete_publication_media =>
-      '注意：此出版物包含 1 个“影音资料”。请选择想删除的资料。';
+  String get message_delete_publication_media => '注意：此出版物包含 1 个“影音资料”。请选择想删除的资料。';
 
   @override
   String message_delete_publication_media_multiple(Object count) {
@@ -1506,8 +1489,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get message_file_missing_pub_title => '尚未下载相关出版物';
 
   @override
-  String get message_file_not_recognized =>
-      '该文件与Everary不匹配。请先下载相关出版物，或选择其他影音文件。';
+  String get message_file_not_recognized => '该文件与Everary不匹配。请先下载相关出版物，或选择其他影音文件。';
 
   @override
   String get message_file_not_recognized_title => '无法识别文件';
@@ -1542,15 +1524,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get message_full_screen_top_swipe => '由上侧边缘向下滑，退出全屏模式。';
 
   @override
-  String get message_help_us_improve =>
-      'Everary崩溃，强制关闭。你想发送诊断数据给我们吗？这样的数据可以帮助我们改善app。';
+  String get message_help_us_improve => 'Everary崩溃，强制关闭。你想发送诊断数据给我们吗？这样的数据可以帮助我们改善app。';
 
   @override
   String get message_help_us_improve_title => '帮助我们改进';
 
   @override
-  String get message_import_jwlsl_playlist =>
-      '备份里包含Everary Sign Language app 的播放列表。要导入吗？';
+  String get message_import_jwlsl_playlist => '备份里包含Everary Sign Language app 的播放列表。要导入吗？';
 
   @override
   String get message_install_failure => '无法完成安装。';
@@ -1565,12 +1545,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get message_install_latest => '将 Everary 更新到最新版本来下载这个出版物。';
 
   @override
-  String get message_install_media_extensions =>
-      '请从Microsoft Store安装HEIF 图像扩展和HEVC 视频扩展。';
+  String get message_install_media_extensions => '请从Microsoft Store安装HEIF 图像扩展和HEVC 视频扩展。';
 
   @override
-  String get message_install_study_edition =>
-      '安装后，《新世界译本》的所有书签、笔记和标记都会被转移至精读本。';
+  String get message_install_study_edition => '安装后，《新世界译本》的所有书签、笔记和标记都会被转移至精读本。';
 
   @override
   String get message_install_study_edition_title => '安装精读本';
@@ -1607,15 +1585,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get message_migration_failure_study_edition =>
-      '《新世界译本》的笔记和重点无法转移至精读本。您可以删除精读本，重新下载。';
+  String get message_migration_failure_study_edition => '《新世界译本》的笔记和重点无法转移至精读本。您可以删除精读本，重新下载。';
 
   @override
   String get message_migration_failure_title => '转移失败';
 
   @override
-  String get message_migration_study_edition =>
-      '正在将您的笔记和重点转移至精读本。这可能需要花一些时间，请稍候。';
+  String get message_migration_study_edition => '正在将您的笔记和重点转移至精读本。这可能需要花一些时间，请稍候。';
 
   @override
   String get message_missing_download_location => '请前往“设置”，选择下载位置。';
@@ -1728,12 +1704,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get message_no_videos => '目前没有这种语言的影片';
 
   @override
-  String get message_no_wifi_connection =>
-      '可能需要支付网络流量费用。您可以进入“设置”，允许使用流量下载。您仍然要继续吗？';
+  String get message_no_wifi_connection => '可能需要支付网络流量费用。您可以进入“设置”，允许使用流量下载。您仍然要继续吗？';
 
   @override
-  String get message_no_wifi_connection_missing_items =>
-      '如果选择全部播放，未下载的项目将会在线播放。因此，您可能需要支付网络流量费用。您想继续播放吗？';
+  String get message_no_wifi_connection_missing_items => '如果选择全部播放，未下载的项目将会在线播放。因此，您可能需要支付网络流量费用。您想继续播放吗？';
 
   @override
   String get message_not_enough_storage => '存储空间不足，无法下载出版物。请在“设置”中管理您的存储空间。';
@@ -1748,8 +1722,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get message_offline_mode => 'Everary已停用网络连接，是否继续下载？';
 
   @override
-  String get message_offline_mode_multiple_items =>
-      'Everary已停用网络连接。如果要播放所有的项目，有些会被切换成在线播放。您仍然要继续吗？';
+  String get message_offline_mode_multiple_items => 'Everary已停用网络连接。如果要播放所有的项目，有些会被切换成在线播放。您仍然要继续吗？';
 
   @override
   String message_offline_terms(Object url) {
@@ -1766,31 +1739,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get message_permission_title => '需要权限';
 
   @override
-  String get message_personal_data_backup_confirmation =>
-      '您确定吗？我们建议您创建备份，以便您稍后还原笔记和重点。';
+  String get message_personal_data_backup_confirmation => '您确定吗？我们建议您创建备份，以便您稍后还原笔记和重点。';
 
   @override
-  String get message_personal_data_backup_found_description =>
-      '您的笔记和重点在app更新时丢失了，不过Everary为您自动备份了这些资料。请选择您想备份的资料。';
+  String get message_personal_data_backup_found_description => '您的笔记和重点在app更新时丢失了，不过Everary为您自动备份了这些资料。请选择您想备份的资料。';
 
   @override
   String get message_personal_data_backup_found_title => '发现备份';
 
   @override
-  String get message_personal_data_delete_backup =>
-      '如果您确定不要以前的资料，就可以删除这个备份文件。（此备份文件保存了您更新时丢失的笔记和重点。）确定删除后，您将不能还原这些丢失的笔记和重点。您真的要删除这个备份文件吗？';
+  String get message_personal_data_delete_backup => '如果您确定不要以前的资料，就可以删除这个备份文件。（此备份文件保存了您更新时丢失的笔记和重点。）确定删除后，您将不能还原这些丢失的笔记和重点。您真的要删除这个备份文件吗？';
 
   @override
-  String get message_personal_data_not_enough_storage =>
-      '出现错误，无法打开Everary。可能是设备的存储空间不足。';
+  String get message_personal_data_not_enough_storage => '出现错误，无法打开Everary。可能是设备的存储空间不足。';
 
   @override
-  String get message_personal_data_restore_internal_backup_description =>
-      '您的笔记和重点在app更新时丢失了，不过Everary为您自动备份了这些资料。您想要还原此备份文件吗？';
+  String get message_personal_data_restore_internal_backup_description => '您的笔记和重点在app更新时丢失了，不过Everary为您自动备份了这些资料。您想要还原此备份文件吗？';
 
   @override
-  String get message_personal_data_update_fail_description =>
-      '您的笔记和重点在app更新后丢失了。Everary为您自动备份了这些丢失的资料。请选择“创建备份”，以 保存这些资料。您或许可以在Everary下次更新后还原此备份文件。';
+  String get message_personal_data_update_fail_description => '您的笔记和重点在app更新后丢失了。Everary为您自动备份了这些丢失的资料。请选择“创建备份”，以 保存这些资料。您或许可以在Everary下次更新后还原此备份文件。';
 
   @override
   String get message_personal_data_update_fail_title => '出现错误！';
@@ -1802,8 +1769,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get message_please_select_a_bible => '开始使用前，请先下载一部圣经译本';
 
   @override
-  String get message_privacy_settings =>
-      '为了让app正常运行，我们必须从你的设备上读取一些数据，也会传送数据到你的app上。另外，为了优化你的使用体验，我们也会从你的设备上读取数据，了解你怎样使用app。你可以接受或拒绝我们搜集你使用app的数据和诊断数据。你按“接受”就表示你同意我们使用这些数据来改善app，优化你的使用体验。我们不会出售数据或把你的数据用于商业用途。如果想改变设置，或想了解我们怎样使用数据，可以按以下的“自定义”按钮，或打开app里的“设置”。';
+  String get message_privacy_settings => '为了让app正常运行，我们必须从你的设备上读取一些数据，也会传送数据到你的app上。另外，为了优化你的使用体验，我们也会从你的设备上读取数据，了解你怎样使用app。你可以接受或拒绝我们搜集你使用app的数据和诊断数据。你按“接受”就表示你同意我们使用这些数据来改善app，优化你的使用体验。我们不会出售数据或把你的数据用于商业用途。如果想改变设置，或想了解我们怎样使用数据，可以按以下的“自定义”按钮，或打开app里的“设置”。';
 
   @override
   String get message_privacy_settings_title => '隐私设置';
@@ -1835,8 +1801,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get message_restore_confirm_explanation_playlists => '这会覆盖此设备上的播放列表。';
 
   @override
-  String get message_restore_confirm_explanation_updated =>
-      '还原备份后，此设备上的笔记、标签、重点、收藏夹和书签都会被覆盖。你上次的备份是：';
+  String get message_restore_confirm_explanation_updated => '还原备份后，此设备上的笔记、标签、重点、收藏夹和书签都会被覆盖。你上次的备份是：';
 
   @override
   String get message_restore_failed => '还原失败';
@@ -1874,8 +1839,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get message_setting_up => '正在为您进行相关设置…';
 
   @override
-  String get message_sideload_older_than_current =>
-      '这个文件没有安装成功，因为您已经有相同或较新的版本。';
+  String get message_sideload_older_than_current => '这个文件没有安装成功，因为您已经有相同或较新的版本。';
 
   @override
   String message_sideload_overwrite(Object title) {
@@ -1916,8 +1880,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get message_tap_verse_number => '请点击一节经文';
 
   @override
-  String get message_terms_accept =>
-      '你按“接受”就表示你同意我们的《使用条款》。你可以在app的“设置”里阅读我们的《使用条款》和《隐私权政策》。';
+  String get message_terms_accept => '你按“接受”就表示你同意我们的《使用条款》。你可以在app的“设置”里阅读我们的《使用条款》和《隐私权政策》。';
 
   @override
   String get message_terms_of_use => '请阅读《使用条款》。你必须读到最后一段才可以按“接受”：';
@@ -1942,8 +1905,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get message_update_android_webview =>
-      '为了确保显示内容正确，请从Google Play安装最新版本的Google Chrome或Android System WebView。';
+  String get message_update_android_webview => '为了确保显示内容正确，请从Google Play安装最新版本的Google Chrome或Android System WebView。';
 
   @override
   String get message_update_app => '您需要更新Everary才能下載最新出版物。';
@@ -1957,8 +1919,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get message_update_os_description =>
-      '为了维持Everary app的安全性和稳定性，您的操作系统需要达到一定的要求。请更新您设备的操作系统至最新版本。如果您的设备中的操作系统无法更新，您仍然可以使用Everary app一段时间，但app有任何更新，您将不再收到通知。';
+  String get message_update_os_description => '为了维持Everary app的安全性和稳定性，您的操作系统需要达到一定的要求。请更新您设备的操作系统至最新版本。如果您的设备中的操作系统无法更新，您仍然可以使用Everary app一段时间，但app有任何更新，您将不再收到通知。';
 
   @override
   String get message_update_os_title => '系统需要升级';
@@ -2014,8 +1975,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get message_whatsnew_audio_recordings => '播放圣经和其他出版物的音频';
 
   @override
-  String get message_whatsnew_bible_gem =>
-      '点一下菜单中的宝石的图标就可以看到这节经文的相关资料，例如《检索手册》里的资料。';
+  String get message_whatsnew_bible_gem => '点一下菜单中的宝石的图标就可以看到这节经文的相关资料，例如《检索手册》里的资料。';
 
   @override
   String get message_whatsnew_bookmarks => '将选中的内容加入书签。';
@@ -2060,8 +2020,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get message_whatsnew_sign_language => '包含手语出版物。';
 
   @override
-  String get message_whatsnew_sign_language_migration =>
-      '请稍候，将从旧版本导入已下载的视频文件。这可能需要一段时间。';
+  String get message_whatsnew_sign_language_migration => '请稍候，将从旧版本导入已下载的视频文件。这可能需要一段时间。';
 
   @override
   String get message_whatsnew_stream => '可在线播放影音资料，或将影音资料下载到设备中';
@@ -2084,12 +2043,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get messages_coaching_appearance_setting_description =>
-      '可以在“设置”中选择深色或浅色外观。';
+  String get messages_coaching_appearance_setting_description => '可以在“设置”中选择深色或浅色外观。';
 
   @override
-  String get messages_coaching_library_tab_description =>
-      '“出版物”和“影音资料”标签合并为“多媒体图书馆”标签。';
+  String get messages_coaching_library_tab_description => '“出版物”和“影音资料”标签合并为“多媒体图书馆”标签。';
 
   @override
   String get messages_convention_releases_prompt => '你已经参加了今年的区域大会吗？';
@@ -2119,8 +2076,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get messages_help_download_bibles => '如果要下载其他圣经译本，请点击“语言”。';
 
   @override
-  String get messages_internal_publication =>
-      '本书为内部资料，专供耶和华见证人会众使用，并非公开发行的出版物。';
+  String get messages_internal_publication => '本书为内部资料，专供耶和华见证人会众使用，并非公开发行的出版物。';
 
   @override
   String get messages_internal_publication_title => '确定下载吗？';
@@ -2673,12 +2629,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_auto_update_pubs_wifi_only => '仅在有Wi-Fi时更新';
 
   @override
-  String get settings_bad_windows_music_library =>
-      'Windows系统中的音乐库还未设置存储位置。请前往“文件资源管理器” 打开库\\\\音乐，点击“内容”，再点击“设置存储位置”。';
+  String get settings_bad_windows_music_library => 'Windows系统中的音乐库还未设置存储位置。请前往“文件资源管理器” 打开库\\\\音乐，点击“内容”，再点击“设置存储位置”。';
 
   @override
-  String get settings_bad_windows_video_library =>
-      'Windows系统中的视频库还未设置存储位置。请前往“文件资源管理器” 打开库\\\\影片，点击“内容”，再点击“设置存储位置”。';
+  String get settings_bad_windows_video_library => 'Windows系统中的视频库还未设置存储位置。请前往“文件资源管理器” 打开库\\\\影片，点击“内容”，再点击“设置存储位置”。';
 
   @override
   String get settings_cache => '缓存';
@@ -2711,9 +2665,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_category_playlists_uppercase => '播放列表';
 
   @override
-  String settings_category_privacy_subtitle(
-    Object settings_how_jwl_uses_your_data,
-  ) {
+  String settings_category_privacy_subtitle(Object settings_how_jwl_uses_your_data) {
     return '为了让app正常运行，我们必须从你的设备上读取一些数据，也会传送数据到你的app上。我们不会出售数据或把你的数据用于商业用途。想了解更多请读$settings_how_jwl_uses_your_data。';
   }
 
@@ -2807,15 +2759,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_send_diagnostic_data => '传送诊断数据';
 
   @override
-  String get settings_send_diagnostic_data_subtitle =>
-      '当app发生错误或强制关闭时，我们会搜集你的数据。这些数据只用于优化app使用体验。';
+  String get settings_send_diagnostic_data_subtitle => '当app发生错误或强制关闭时，我们会搜集你的数据。这些数据只用于优化app使用体验。';
 
   @override
   String get settings_send_usage_data => '传送使用数据';
 
   @override
-  String get settings_send_usage_data_subtitle =>
-      '我们搜集数据了解你怎么使用app。这些数据只用于改善app的功能，例如稳定性、设计和性能。';
+  String get settings_send_usage_data_subtitle => '我们搜集数据了解你怎么使用app。这些数据只用于改善app的功能，例如稳定性、设计和性能。';
 
   @override
   String get settings_start_action => '选择播放模式';
@@ -2954,8 +2904,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get message_confirm_userdata_reset_title => '确认重置';
 
   @override
-  String get message_confirm_userdata_reset =>
-      '您真的要重置此备份吗？您将丢失所有个人学习数据。此操作不可逆。';
+  String get message_confirm_userdata_reset => '您真的要重置此备份吗？您将丢失所有个人学习数据。此操作不可逆。';
 
   @override
   String get message_exporting_userdata => '正在导出数据...';
@@ -2972,10 +2921,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String message_file_not_supported_2_extensions(
-    Object exention1,
-    Object extention2,
-  ) {
+  String message_file_not_supported_2_extensions(Object exention1, Object extention2) {
     return '文件必须具有 $exention1 或 $extention2 扩展名。';
   }
 
@@ -3169,8 +3115,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_menu_auto_open_single_document => '直接打开文档';
 
   @override
-  String get settings_menu_auto_open_single_document_subtitle =>
-      '如果只有一个文档，则直接打开而不显示菜单。';
+  String get settings_menu_auto_open_single_document_subtitle => '如果只有一个文档，则直接打开而不显示菜单。';
 
   @override
   String get settings_display_preferences_upper => '显示';
@@ -3185,8 +3130,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_first_dialog_docked => '第一个窗口固定在底部';
 
   @override
-  String get settings_first_dialog_docked_subtitle =>
-      '竖屏时,第一个窗口(经文、笔记等)固定在屏幕底部并向上展开;否则保持为浮动窗口。重新打开后生效。';
+  String get settings_first_dialog_docked_subtitle => '竖屏时,第一个窗口(经文、笔记等)固定在屏幕底部并向上展开;否则保持为浮动窗口。重新打开后生效。';
 
   @override
   String get settings_new_design => '新设计(测试版)';
@@ -3198,8 +3142,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_appearance_frequently_used => '常用出版物';
 
   @override
-  String get settings_appearance_frequently_used_subtitle =>
-      '在主页的“收藏”栏目下方显示最常用的出版物';
+  String get settings_appearance_frequently_used_subtitle => '在主页的“收藏”栏目下方显示最常用的出版物';
 
   @override
   String get action_all_selection => '全选';
@@ -3359,8 +3302,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get terms_last_update => '最后更新：2026年10月13日';
 
   @override
-  String get terms_intro =>
-      '欢迎使用 Everary 应用程序。下载、安装或使用本应用程序即表示您无条件接受本使用条款。如果您不同意这些条款，请勿使用本应用程序。';
+  String get terms_intro => '欢迎使用 Everary 应用程序。下载、安装或使用本应用程序即表示您无条件接受本使用条款。如果您不同意这些条款，请勿使用本应用程序。';
 
   @override
   String get terms_scroll_to_accept => '滚动到文档底部即可接受。';
@@ -3372,15 +3314,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get terms_article_1_title => '第一条 – 服务目的与说明';
 
   @override
-  String get terms_article_1_p1 =>
-      'Everary 是一个独立第三方应用程序，旨在帮助用户管理、查看和整理与其基督徒生活相关的个人数据和内容。';
+  String get terms_article_1_p1 => 'Everary 是一个独立第三方应用程序，旨在帮助用户管理、查看和整理与其基督徒生活相关的个人数据和内容。';
 
   @override
   String get terms_article_1_notice_title => '重要免责及非附属声明';
 
   @override
-  String get terms_article_1_notice_text =>
-      'Everary 是一个严格独立的应用程序。它与宾夕法尼亚州守望台圣书书社（Watch Tower Bible and Tract Society of Pennsylvania）、JW.ORG 网站或与 Everary 应用程序相关的任何其他实体或官方品牌没有任何形式的附属、关联、授权、支持、赞助或官方链接。';
+  String get terms_article_1_notice_text => 'Everary 是一个严格独立的应用程序。它与宾夕法尼亚州守望台圣书书社（Watch Tower Bible and Tract Society of Pennsylvania）、JW.ORG 网站或与 Everary 应用程序相关的任何其他实体或官方品牌没有任何形式的附属、关联、授权、支持、赞助或官方链接。';
 
   @override
   String get terms_article_2_title => '第二条 – 可访问性与服务维护';
@@ -3413,12 +3353,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get terms_article_3_p2_label => '禁止分享：';
 
   @override
-  String get terms_article_3_p2_text =>
-      '未经发布者事先明确的书面授权，严禁以任何形式向第三方重新分发、分享、重新托管、出售、出租、转让子许可或传播 Everary 应用程序的安装文件（APK 或任何其他格式）。';
+  String get terms_article_3_p2_text => '未经发布者事先明确的书面授权，严禁以任何形式向第三方重新分发、分享、重新托管、出售、出租、转让子许可或传播 Everary 应用程序的安装文件（APK 或任何其他格式）。';
 
   @override
-  String get terms_article_3_p3 =>
-      '任何未经授权分享或分发安装文件的行为均构成对本使用条款的违反，并可能导致立即撤销使用该应用程序的权利。';
+  String get terms_article_3_p3 => '任何未经授权分享或分发安装文件的行为均构成对本使用条款的违反，并可能导致立即撤销使用该应用程序的权利。';
 
   @override
   String get terms_article_4_title => '第四条 – 用户数据的管理与备份';
@@ -3427,8 +3365,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get terms_article_4_p1_label => '用户责任：';
 
   @override
-  String get terms_article_4_p1_text =>
-      '用户对其在应用程序中输入、导入、备份、修改或操作的数据、文件和内容（特别是 .jwlibrary 文件）承担全部责任。';
+  String get terms_article_4_p1_text => '用户对其在应用程序中输入、导入、备份、修改或操作的数据、文件和内容（特别是 .jwlibrary 文件）承担全部责任。';
 
   @override
   String get terms_article_4_p2_intro => '免责声明：在任何情况下，发布者均不对以下情况承担责任：';
@@ -3449,8 +3386,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get terms_article_5_title => '第五条 – 个人数据与隐私';
 
   @override
-  String get terms_article_5_p1 =>
-      '发布者不收集任何使用数据：本应用程序未集成任何受众测量工具、广告或追踪功能。您的个人数据（.jwlibrary 文件、笔记等）保留在您的设备上，不会传输给发布者。';
+  String get terms_article_5_p1 => '发布者不收集任何使用数据：本应用程序未集成任何受众测量工具、广告或追踪功能。您的个人数据（.jwlibrary 文件、笔记等）保留在您的设备上，不会传输给发布者。';
 
   @override
   String get terms_article_5_p2_intro => '仅处理以下信息，且仅在您使用反馈功能时处理：';
@@ -3462,34 +3398,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String get terms_article_5_p2_item2 => '您编写的反馈内容。';
 
   @override
-  String get terms_article_5_p3 =>
-      '此信息仅用于查找您的“账户”，以便您发送和查看反馈。绝不出售、出租或用于广告或商业目的。';
+  String get terms_article_5_p3 => '此信息仅用于查找您的“账户”，以便您发送和查看反馈。绝不出售、出租或用于广告或商业目的。';
 
   @override
-  String get terms_article_5_p4 =>
-      '此处理基于您的同意，您通过自愿输入此信息来给予同意。反馈功能是可选的：没有它，应用程序仍然可以使用。数据的保留时间以此服务正常运行所需的时间为准，随后经简单请求即可删除。';
+  String get terms_article_5_p4 => '此处理基于您的同意，您通过自愿输入此信息来给予同意。反馈功能是可选的：没有它，应用程序仍然可以使用。数据的保留时间以此服务正常运行所需的时间为准，随后经简单请求即可删除。';
 
   @override
-  String get terms_article_5_p5 =>
-      '根据 GDPR 和数据保护法，您拥有访问、更正、删除、反对、限制和转移您数据的权利。如需行使这些权利，请通过以下地址联系发布者：nodemse.bourmault@gmail.com。您也可以向 CNIL (www.cnil.fr) 提起投诉。';
+  String get terms_article_5_p5 => '根据 GDPR 和数据保护法，您拥有访问、更正、删除、反对、限制和转移您数据的权利。如需行使这些权利，请通过以下地址联系发布者：nodemse.bourmault@gmail.com。您也可以向 CNIL (www.cnil.fr) 提起投诉。';
 
   @override
   String get terms_article_6_title => '第六条 – 第三方内容';
 
   @override
-  String get terms_article_6_p1 =>
-      '本应用程序可能会显示或提供对属于第三方的内容（文本、出版物、媒体等）的访问。这些内容仍然是其所有者的专有财产，并受其自身使用条款的约束。发布者对内容的可用性、准确性或内容本身不承担任何责任。';
+  String get terms_article_6_p1 => '本应用程序可能会显示或提供对属于第三方的内容（文本、出版物、媒体等）的访问。这些内容仍然是其所有者的专有财产，并受其自身使用条款的约束。发布者对内容的可用性、准确性或内容本身不承担任何责任。';
 
   @override
   String get terms_article_7_title => '第七条 – 知识产权';
 
   @override
-  String get terms_article_7_p1 =>
-      'Everary 应用程序的架构、结构、设计、图形界面和源代码是其发布者的专有财产，自由开源元素和第三方组件除外。';
+  String get terms_article_7_p1 => 'Everary 应用程序的架构、结构、设计、图形界面和源代码是其发布者的专有财产，自由开源元素和第三方组件除外。';
 
   @override
-  String get terms_article_7_p2 =>
-      '属于第三方的所有商标、标志、域名和其他知识产权元素（包括 Everary 和 JW.ORG）仍然是其各自所有者的专有财产。';
+  String get terms_article_7_p2 => '属于第三方的所有商标、标志、域名和其他知识产权元素（包括 Everary 和 JW.ORG）仍然是其各自所有者的专有财产。';
 
   @override
   String get terms_article_8_title => '第八条 – 责任限制';
@@ -3498,22 +3428,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get terms_article_8_p1 => '本应用程序按“现状”（“as is”）和“按可用性”提供，不作任何明示或暗示的保证。';
 
   @override
-  String get terms_article_8_p2 =>
-      '在法律允许的范围内，发布者在任何情况下均不对因使用或无法使用本应用程序而产生的任何直接、间接、附带、特殊或衍生损害（包括但不限于数据丢失、时间损失、业务中断或设备故障）承担责任。';
+  String get terms_article_8_p2 => '在法律允许的范围内，发布者在任何情况下均不对因使用或无法使用本应用程序而产生的任何直接、间接、附带、特殊或衍生损害（包括但不限于数据丢失、时间损失、业务中断或设备故障）承担责任。';
 
   @override
   String get terms_article_9_title => '第九条 – 修改使用条款';
 
   @override
-  String get terms_article_9_p1 =>
-      '发布者保留随时修改本使用条款的权利。修改条款一经在应用程序或服务的官方支持页面发布即生效。在进行重大修改后，可能会要求您重新接受使用条款。在修改发布后继续使用本应用程序即表示完全接受新条款。';
+  String get terms_article_9_p1 => '发布者保留随时修改本使用条款的权利。修改条款一经在应用程序或服务的官方支持页面发布即生效。在进行重大修改后，可能会要求您重新接受使用条款。在修改发布后继续使用本应用程序即表示完全接受新条款。';
 
   @override
   String get terms_article_10_title => '第十条 – 适用法律与管辖法院';
 
   @override
-  String get terms_article_10_p1 =>
-      '本使用条款受法国法律管辖。有关其解释、有效性或执行的任何争议均应提交法国有管辖权的法院管辖，但适用于消费者的强制性管辖规则除外。';
+  String get terms_article_10_p1 => '本使用条款受法国法律管辖。有关其解释、有效性或执行的任何争议均应提交法国有管辖权的法院管辖，但适用于消费者的强制性管辖规则除外。';
 
   @override
   String get feedback_title => '用户反馈';
@@ -3907,10 +3834,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get predication_delete_letter_qr_title => '删除此信件或QR码？';
 
   @override
-  String predication_delete_letter_qr_content(
-    Object firstName,
-    Object lastName,
-  ) {
+  String predication_delete_letter_qr_content(Object firstName, Object lastName) {
     return '与 $firstName $lastName 相关的信件或QR码以及所有课程将被删除。此操作不可逆。';
   }
 
@@ -4021,10 +3945,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String predication_delete_bible_study_content(
-    Object firstName,
-    Object lastName,
-  ) {
+  String predication_delete_bible_study_content(Object firstName, Object lastName) {
     return '与 $firstName $lastName 的圣经课程及其所有课程将被删除。此操作不可逆。';
   }
 
@@ -4407,8 +4328,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get person_delete_contact_title => '确定删除此联系人？';
 
   @override
-  String get person_delete_contact_content =>
-      '此操作不可逆（相关的圣经课程和访问将保留，但不再与任何人关联）。';
+  String get person_delete_contact_content => '此操作不可逆（相关的圣经课程和访问将保留，但不再与任何人关联）。';
 
   @override
   String get person_call => '拨打电话';
@@ -4508,8 +4428,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_log_file_subtitle => '发送日志文件';
 
   @override
-  String get settings_webview_fast_subtitle =>
-      '使用 WebView Fast 以提升 Webview 性能，但可能会导致应用出现速度变慢的问题。';
+  String get settings_webview_fast_subtitle => '使用 WebView Fast 以提升 Webview 性能，但可能会导致应用出现速度变慢的问题。';
 
   @override
   String get settings_display_default_name => '屏幕';
@@ -5188,8 +5107,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get widget_meeting_today => '今天';
 
   @override
-  String get widget_visits_desc =>
-      'Les personnes à revoir et leur dernière visite';
+  String get widget_visits_desc => 'Les personnes à revoir et leur dernière visite';
 
   @override
   String get widget_studies_desc => 'Vos cours bibliques en cours';
@@ -5289,7 +5207,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
 class AppLocalizationsZhHk extends AppLocalizationsZh {
-  AppLocalizationsZhHk() : super('zh_HK');
+  AppLocalizationsZhHk(): super('zh_HK');
 
   @override
   String get search_hint => '搜尋…';
@@ -6049,12 +5967,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   }
 
   @override
-  String label_date_range_two_months(
-    Object day1,
-    Object day2,
-    Object month1,
-    Object month2,
-  ) {
+  String label_date_range_two_months(Object day1, Object day2, Object month1, Object month2) {
     return '$month1$day1日－$month2$day2日';
   }
 
@@ -6558,10 +6471,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get label_yeartext_off => '不顯示全年經文';
 
   @override
-  String labels_media_player_elapsed_time(
-    Object time_elapsed,
-    Object total_duration,
-  ) {
+  String labels_media_player_elapsed_time(Object time_elapsed, Object total_duration) {
     return '$time_elapsed / $total_duration';
   }
 
@@ -6575,24 +6485,19 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get labels_this_week => '當週';
 
   @override
-  String get message_access_file_permission_rationale_description =>
-      '您可以將出版物、影音資料和備份檔案匯入app。請在下一步點選「允許」。';
+  String get message_access_file_permission_rationale_description => '您可以將出版物、影音資料和備份檔案匯入app。請在下一步點選「允許」。';
 
   @override
-  String get message_access_file_permission_rationale_title =>
-      'Everary想要存取您的檔案';
+  String get message_access_file_permission_rationale_title => 'Everary想要存取您的檔案';
 
   @override
-  String get message_accessibility_narrator_enabled =>
-      '您無法在啟用「朗讀程式」的情況下使用「畫重點」的功能。';
+  String get message_accessibility_narrator_enabled => '您無法在啟用「朗讀程式」的情況下使用「畫重點」的功能。';
 
   @override
-  String get message_accessibility_talkback_enabled =>
-      '您無法在啟用「TalkBack」的狀態下使用「畫重點」的功能。';
+  String get message_accessibility_talkback_enabled => '您無法在啟用「TalkBack」的狀態下使用「畫重點」的功能。';
 
   @override
-  String get message_accessibility_voiceover_enabled =>
-      '您無法在啟用「VoiceOver」的狀態下使用「畫重點」的功能。';
+  String get message_accessibility_voiceover_enabled => '您無法在啟用「VoiceOver」的狀態下使用「畫重點」的功能。';
 
   @override
   String get message_added_to_playlist => '已新增至播放列表';
@@ -6657,8 +6562,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get message_coaching_play_pause_description => '用兩個手指輕觸畫面';
 
   @override
-  String get message_coaching_playlists =>
-      '可以把影片、音檔、圖片新增至播放列表。你可以點選「個人研讀」來使用或編輯播放列表。';
+  String get message_coaching_playlists => '可以把影片、音檔、圖片新增至播放列表。你可以點選「個人研讀」來使用或編輯播放列表。';
 
   @override
   String get message_coaching_publications_download => '想要取得影片，請先下載出版物。';
@@ -6673,15 +6577,13 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get message_content_not_available => '無此內容';
 
   @override
-  String get message_content_not_available_in_selected_language =>
-      '你選擇的語言目前沒有這個資料。';
+  String get message_content_not_available_in_selected_language => '你選擇的語言目前沒有這個資料。';
 
   @override
   String get message_delete_failure_title => '刪除失敗';
 
   @override
-  String get message_delete_publication_media =>
-      '注意：此出版物包含 1 個「影音資料」。請選擇想刪除的資料。';
+  String get message_delete_publication_media => '注意：此出版物包含 1 個「影音資料」。請選擇想刪除的資料。';
 
   @override
   String message_delete_publication_media_multiple(Object count) {
@@ -6785,8 +6687,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get message_file_missing_pub_title => '尚未下載相關出版物';
 
   @override
-  String get message_file_not_recognized =>
-      '該檔案與Everary不相符。請先下載相關出版物，或選擇其他影音檔案。';
+  String get message_file_not_recognized => '該檔案與Everary不相符。請先下載相關出版物，或選擇其他影音檔案。';
 
   @override
   String get message_file_not_recognized_title => '無法辨識檔案';
@@ -6821,15 +6722,13 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get message_full_screen_top_swipe => '由上側邊緣往下滑，離開全螢幕模式。';
 
   @override
-  String get message_help_us_improve =>
-      'Everary當機，強制關閉。你想發送診斷資料給我們嗎？這樣的資料可以幫助我們改善app。';
+  String get message_help_us_improve => 'Everary當機，強制關閉。你想發送診斷資料給我們嗎？這樣的資料可以幫助我們改善app。';
 
   @override
   String get message_help_us_improve_title => '協助我們改進';
 
   @override
-  String get message_import_jwlsl_playlist =>
-      '備份裡包含Everary Sign Language app 的播放列表。要匯入嗎？';
+  String get message_import_jwlsl_playlist => '備份裡包含Everary Sign Language app 的播放列表。要匯入嗎？';
 
   @override
   String get message_install_failure => '無法完成安裝。';
@@ -6844,12 +6743,10 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get message_install_latest => '將 Everary 更新到最新版本來下載這個出版物。';
 
   @override
-  String get message_install_media_extensions =>
-      '請從Microsoft Store安裝HEIF 影像延伸模組和HEVC 影片延伸模組。';
+  String get message_install_media_extensions => '請從Microsoft Store安裝HEIF 影像延伸模組和HEVC 影片延伸模組。';
 
   @override
-  String get message_install_study_edition =>
-      '安裝後，《新世界譯本》的所有書籤、筆記和標記都會被轉移至精讀本。';
+  String get message_install_study_edition => '安裝後，《新世界譯本》的所有書籤、筆記和標記都會被轉移至精讀本。';
 
   @override
   String get message_install_study_edition_title => '安裝精讀本';
@@ -6886,15 +6783,13 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   }
 
   @override
-  String get message_migration_failure_study_edition =>
-      '《新世界譯本》的筆記和重點無法轉移至精讀本。您可以刪除精讀本，重新下載。';
+  String get message_migration_failure_study_edition => '《新世界譯本》的筆記和重點無法轉移至精讀本。您可以刪除精讀本，重新下載。';
 
   @override
   String get message_migration_failure_title => '移轉失敗';
 
   @override
-  String get message_migration_study_edition =>
-      '正在將您的筆記和重點轉移至精讀本。這可能需要花一些時間，請稍候。';
+  String get message_migration_study_edition => '正在將您的筆記和重點轉移至精讀本。這可能需要花一些時間，請稍候。';
 
   @override
   String get message_missing_download_location => '請前往「設定」，選擇下載位置。';
@@ -7007,12 +6902,10 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get message_no_videos => '目前沒有這種語言的影片';
 
   @override
-  String get message_no_wifi_connection =>
-      '可能需要支付網路流量費用。您可以進入「設定」，允許使用行動數據下載。您仍然要繼續嗎？';
+  String get message_no_wifi_connection => '可能需要支付網路流量費用。您可以進入「設定」，允許使用行動數據下載。您仍然要繼續嗎？';
 
   @override
-  String get message_no_wifi_connection_missing_items =>
-      '如果選擇全部播放，未下載的項目將會在線播放。因此，您可能需要支付網路流量費用。您想繼續播放嗎？';
+  String get message_no_wifi_connection_missing_items => '如果選擇全部播放，未下載的項目將會在線播放。因此，您可能需要支付網路流量費用。您想繼續播放嗎？';
 
   @override
   String get message_not_enough_storage => '儲存空間不足，無法下載出版物。請在「設定」中管理您的儲存空間。';
@@ -7027,8 +6920,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get message_offline_mode => 'Everary已停用網路連接，是否繼續下載？';
 
   @override
-  String get message_offline_mode_multiple_items =>
-      'Everary已停用網路連接。如果要播放所有的項目，有些會被切換成線上播放。您仍然要繼續嗎？';
+  String get message_offline_mode_multiple_items => 'Everary已停用網路連接。如果要播放所有的項目，有些會被切換成線上播放。您仍然要繼續嗎？';
 
   @override
   String message_offline_terms(Object url) {
@@ -7045,31 +6937,25 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get message_permission_title => '需要權限';
 
   @override
-  String get message_personal_data_backup_confirmation =>
-      '您確定嗎？我們建議您建立備份，以便您稍後還原筆記和重點。';
+  String get message_personal_data_backup_confirmation => '您確定嗎？我們建議您建立備份，以便您稍後還原筆記和重點。';
 
   @override
-  String get message_personal_data_backup_found_description =>
-      '您的筆記和重點在app更新時遺失了，不過Everary為您自動備份了這些資料。請選擇您想備份的資料。';
+  String get message_personal_data_backup_found_description => '您的筆記和重點在app更新時遺失了，不過Everary為您自動備份了這些資料。請選擇您想備份的資料。';
 
   @override
   String get message_personal_data_backup_found_title => '發現備份';
 
   @override
-  String get message_personal_data_delete_backup =>
-      '如果您確定不要以前的資料，就可以刪除這個備份檔。（此備份檔保存了您更新時遺失的筆記和重點。）確定刪除後，您將不能還原這些遺失的筆記和重點。您真的要刪除這個備份檔嗎？';
+  String get message_personal_data_delete_backup => '如果您確定不要以前的資料，就可以刪除這個備份檔。（此備份檔保存了您更新時遺失的筆記和重點。）確定刪除後，您將不能還原這些遺失的筆記和重點。您真的要刪除這個備份檔嗎？';
 
   @override
-  String get message_personal_data_not_enough_storage =>
-      '出現錯誤，無法打開Everary。可能是裝置的儲存空間不足。';
+  String get message_personal_data_not_enough_storage => '出現錯誤，無法打開Everary。可能是裝置的儲存空間不足。';
 
   @override
-  String get message_personal_data_restore_internal_backup_description =>
-      '您的筆記和重點在app更新時遺失了，不過Everary為您自動備份了這些資料。您想要還原此備份檔嗎？';
+  String get message_personal_data_restore_internal_backup_description => '您的筆記和重點在app更新時遺失了，不過Everary為您自動備份了這些資料。您想要還原此備份檔嗎？';
 
   @override
-  String get message_personal_data_update_fail_description =>
-      '您的筆記和重點在app更新後遺失了。Everary為您自動備份了這些遺失的資料，請選擇「建立備份」，以保存這些資料。您或許可以在Everary下次更新後還原此備份檔。';
+  String get message_personal_data_update_fail_description => '您的筆記和重點在app更新後遺失了。Everary為您自動備份了這些遺失的資料，請選擇「建立備份」，以保存這些資料。您或許可以在Everary下次更新後還原此備份檔。';
 
   @override
   String get message_personal_data_update_fail_title => '出現錯誤！';
@@ -7081,8 +6967,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get message_please_select_a_bible => '開始使用前，請先下載一部聖經譯本';
 
   @override
-  String get message_privacy_settings =>
-      '為了讓app正常運作，我們必須從你的裝置上讀取一些資料，也會傳送資料到你的app上。另外，為了優化你的使用體驗，我們也會從你的裝置上讀取資料，了解你怎樣使用app。你可以接受或拒絕我們蒐集你使用app的資料和診斷資料。你按「接受」就表示你同意我們使用這些資料來改善app，優化你的使用體驗。我們不會出售資料或把你的資料用於商業用途。如果想改變設定，或想了解我們怎樣使用資料，可以按以下的「自訂」按鈕，或打開app裡的「設定」。';
+  String get message_privacy_settings => '為了讓app正常運作，我們必須從你的裝置上讀取一些資料，也會傳送資料到你的app上。另外，為了優化你的使用體驗，我們也會從你的裝置上讀取資料，了解你怎樣使用app。你可以接受或拒絕我們蒐集你使用app的資料和診斷資料。你按「接受」就表示你同意我們使用這些資料來改善app，優化你的使用體驗。我們不會出售資料或把你的資料用於商業用途。如果想改變設定，或想了解我們怎樣使用資料，可以按以下的「自訂」按鈕，或打開app裡的「設定」。';
 
   @override
   String get message_privacy_settings_title => '隱私設定';
@@ -7108,15 +6993,13 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get message_restore_a_backup_explanation => '此裝置上的個人研讀資料將被覆蓋';
 
   @override
-  String get message_restore_confirm_explanation =>
-      '這會覆蓋此裝置上的筆記、標籤、重點、我的最愛和書籤。';
+  String get message_restore_confirm_explanation => '這會覆蓋此裝置上的筆記、標籤、重點、我的最愛和書籤。';
 
   @override
   String get message_restore_confirm_explanation_playlists => '這會覆蓋此裝置上的播放列表。';
 
   @override
-  String get message_restore_confirm_explanation_updated =>
-      '還原備份後，此裝置上的筆記、標籤、重點、我的最愛和書籤都會被覆蓋。你上次的備份是：';
+  String get message_restore_confirm_explanation_updated => '還原備份後，此裝置上的筆記、標籤、重點、我的最愛和書籤都會被覆蓋。你上次的備份是：';
 
   @override
   String get message_restore_failed => '還原失敗';
@@ -7154,8 +7037,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get message_setting_up => '正在為您進行相關設定…';
 
   @override
-  String get message_sideload_older_than_current =>
-      '這個檔案沒有安裝成功，因為您已經有相同或較新的版本。';
+  String get message_sideload_older_than_current => '這個檔案沒有安裝成功，因為您已經有相同或較新的版本。';
 
   @override
   String message_sideload_overwrite(Object title) {
@@ -7196,8 +7078,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get message_tap_verse_number => '請點選一節經文';
 
   @override
-  String get message_terms_accept =>
-      '你按「接受」就表示你同意我們的《使用條款》。你可以在app的「設定」裡閱讀我們的《使用條款》和《隱私權政策》。';
+  String get message_terms_accept => '你按「接受」就表示你同意我們的《使用條款》。你可以在app的「設定」裡閱讀我們的《使用條款》和《隱私權政策》。';
 
   @override
   String get message_terms_of_use => '請閱讀《使用條款》。你必須讀到最後一段才可以按「接受」：';
@@ -7222,8 +7103,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   }
 
   @override
-  String get message_update_android_webview =>
-      '為了確保顯示內容正確，請從Google Play安裝最新版本的Google Chrome或Android System WebView。';
+  String get message_update_android_webview => '為了確保顯示內容正確，請從Google Play安裝最新版本的Google Chrome或Android System WebView。';
 
   @override
   String get message_update_app => '您需要更新Everary才能下載新的出版物。';
@@ -7237,8 +7117,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   }
 
   @override
-  String get message_update_os_description =>
-      '為了維持Everary app的安全性和穩定性，您的作業系統需要達到一定的要求。請更新您裝置的作業系統至最新版本。如果您的裝置中的作業系統無法更新，您仍然可以使用Everary app一段時間，但app有任何更新，您將不再收到通知。';
+  String get message_update_os_description => '為了維持Everary app的安全性和穩定性，您的作業系統需要達到一定的要求。請更新您裝置的作業系統至最新版本。如果您的裝置中的作業系統無法更新，您仍然可以使用Everary app一段時間，但app有任何更新，您將不再收到通知。';
 
   @override
   String get message_update_os_title => '系統需要更新';
@@ -7294,8 +7173,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get message_whatsnew_audio_recordings => '播放聖經和其他出版物的錄音檔';
 
   @override
-  String get message_whatsnew_bible_gem =>
-      '點一下選單中的寶石的圖標就可以看到這節經文的相關資料，例如《檢索手冊》裡的資料。';
+  String get message_whatsnew_bible_gem => '點一下選單中的寶石的圖標就可以看到這節經文的相關資料，例如《檢索手冊》裡的資料。';
 
   @override
   String get message_whatsnew_bookmarks => '把選取的字詞加入書籤';
@@ -7340,8 +7218,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get message_whatsnew_sign_language => '包含手語出版物。';
 
   @override
-  String get message_whatsnew_sign_language_migration =>
-      '請稍後，將從舊版本匯入已下載的影片。這可能需要一段時間。';
+  String get message_whatsnew_sign_language_migration => '請稍後，將從舊版本匯入已下載的影片。這可能需要一段時間。';
 
   @override
   String get message_whatsnew_stream => '可線上播放影音資料，或將影音資料下載到裝置中';
@@ -7364,12 +7241,10 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   }
 
   @override
-  String get messages_coaching_appearance_setting_description =>
-      '可以在「設定」中選擇深色或淺色外觀。';
+  String get messages_coaching_appearance_setting_description => '可以在「設定」中選擇深色或淺色外觀。';
 
   @override
-  String get messages_coaching_library_tab_description =>
-      '「出版物」和「影音資料」標籤合併為「多媒體圖書館」標籤。';
+  String get messages_coaching_library_tab_description => '「出版物」和「影音資料」標籤合併為「多媒體圖書館」標籤。';
 
   @override
   String get messages_convention_releases_prompt => '你已經參加了今年的區域大會嗎？';
@@ -7399,8 +7274,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get messages_help_download_bibles => '如果要下載其他聖經譯本，請點選「語言」。';
 
   @override
-  String get messages_internal_publication =>
-      '本書為內部資料，專供耶和華見證人會眾使用，並非公開發行的出版物。';
+  String get messages_internal_publication => '本書為內部資料，專供耶和華見證人會眾使用，並非公開發行的出版物。';
 
   @override
   String get messages_internal_publication_title => '確定下載嗎？';
@@ -7953,12 +7827,10 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get settings_auto_update_pubs_wifi_only => '僅在有Wi-Fi時更新';
 
   @override
-  String get settings_bad_windows_music_library =>
-      'Windows系統中的音樂媒體櫃尚未設定儲存位置。請前往「檔案總管」 開啟媒體櫃\\\\音樂，點選「內容」，再點選「設定儲存位置」。';
+  String get settings_bad_windows_music_library => 'Windows系統中的音樂媒體櫃尚未設定儲存位置。請前往「檔案總管」 開啟媒體櫃\\\\音樂，點選「內容」，再點選「設定儲存位置」。';
 
   @override
-  String get settings_bad_windows_video_library =>
-      'Windows系統中的音樂媒體櫃尚未設定儲存位置。請前往「檔案總管」 開啟媒體櫃\\\\影片，點選「內容」，再點選「設定儲存位置」。';
+  String get settings_bad_windows_video_library => 'Windows系統中的音樂媒體櫃尚未設定儲存位置。請前往「檔案總管」 開啟媒體櫃\\\\影片，點選「內容」，再點選「設定儲存位置」。';
 
   @override
   String get settings_cache => '快取';
@@ -7991,9 +7863,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get settings_category_playlists_uppercase => '播放列表';
 
   @override
-  String settings_category_privacy_subtitle(
-    Object settings_how_jwl_uses_your_data,
-  ) {
+  String settings_category_privacy_subtitle(Object settings_how_jwl_uses_your_data) {
     return '為了讓app正常運作，我們必須從你的裝置上讀取一些資料，也會傳送資料到你的app上。我們不會出售資料或把你的資料用於商業用途。想了解更多請讀$settings_how_jwl_uses_your_data。';
   }
 
@@ -8087,15 +7957,13 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get settings_send_diagnostic_data => '傳送診斷資料';
 
   @override
-  String get settings_send_diagnostic_data_subtitle =>
-      '當app發生錯誤或強制關閉時，我們會蒐集你的資料。這些資料只用於優化app使用體驗。';
+  String get settings_send_diagnostic_data_subtitle => '當app發生錯誤或強制關閉時，我們會蒐集你的資料。這些資料只用於優化app使用體驗。';
 
   @override
   String get settings_send_usage_data => '傳送使用資料';
 
   @override
-  String get settings_send_usage_data_subtitle =>
-      '我們蒐集資料了解你怎麼使用app。這些資料只用於改善app的功能，例如穩定性、設計和效能。';
+  String get settings_send_usage_data_subtitle => '我們蒐集資料了解你怎麼使用app。這些資料只用於改善app的功能，例如穩定性、設計和效能。';
 
   @override
   String get settings_start_action => '選擇播放模式';
@@ -8234,8 +8102,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get message_confirm_userdata_reset_title => '確認重設';
 
   @override
-  String get message_confirm_userdata_reset =>
-      '您真的要重設此備份嗎？您將遺失所有個人學習資料。此操作不可逆。';
+  String get message_confirm_userdata_reset => '您真的要重設此備份嗎？您將遺失所有個人學習資料。此操作不可逆。';
 
   @override
   String get message_exporting_userdata => '正在匯出資料...';
@@ -8252,10 +8119,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   }
 
   @override
-  String message_file_not_supported_2_extensions(
-    Object exention1,
-    Object extention2,
-  ) {
+  String message_file_not_supported_2_extensions(Object exention1, Object extention2) {
     return '檔案必須具有 $exention1 或 $extention2 副檔名。';
   }
 
@@ -8449,8 +8313,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get settings_menu_auto_open_single_document => '直接開啟文件';
 
   @override
-  String get settings_menu_auto_open_single_document_subtitle =>
-      '如果只有一個文件，則直接開啟而不顯示菜單。';
+  String get settings_menu_auto_open_single_document_subtitle => '如果只有一個文件，則直接開啟而不顯示菜單。';
 
   @override
   String get settings_display_preferences_upper => '顯示';
@@ -8465,8 +8328,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get settings_first_dialog_docked => '第一個視窗固定在底部';
 
   @override
-  String get settings_first_dialog_docked_subtitle =>
-      '直向時,第一個視窗(經文、筆記等)會固定在螢幕底部並向上展開;否則維持為浮動視窗。重新開啟後生效。';
+  String get settings_first_dialog_docked_subtitle => '直向時,第一個視窗(經文、筆記等)會固定在螢幕底部並向上展開;否則維持為浮動視窗。重新開啟後生效。';
 
   @override
   String get settings_new_design => '新設計(測試版)';
@@ -8478,8 +8340,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get settings_appearance_frequently_used => '常用刊物';
 
   @override
-  String get settings_appearance_frequently_used_subtitle =>
-      '在首頁的「收藏」部分下方顯示最常用的刊物';
+  String get settings_appearance_frequently_used_subtitle => '在首頁的「收藏」部分下方顯示最常用的刊物';
 
   @override
   String get action_all_selection => '全選';
@@ -8639,8 +8500,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get terms_last_update => '最後更新：2026年10月13日';
 
   @override
-  String get terms_intro =>
-      '歡迎使用 Everary 應用程式。下載、安裝或使用本應用程式即表示您無條件接受本使用條款。如果您不同意這些條款，請勿使用本應用程式。';
+  String get terms_intro => '歡迎使用 Everary 應用程式。下載、安裝或使用本應用程式即表示您無條件接受本使用條款。如果您不同意這些條款，請勿使用本應用程式。';
 
   @override
   String get terms_scroll_to_accept => '向下滾動至文件底部以進行接受。';
@@ -8652,15 +8512,13 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get terms_article_1_title => '第一條 – 服務目的與說明';
 
   @override
-  String get terms_article_1_p1 =>
-      'Everary 是一個獨立第三方應用程式，旨在幫助用戶管理、查看和整理與其基督徒生活相關的個人數據和內容。';
+  String get terms_article_1_p1 => 'Everary 是一個獨立第三方應用程式，旨在幫助用戶管理、查看和整理與其基督徒生活相關的個人數據和內容。';
 
   @override
   String get terms_article_1_notice_title => '重要非附屬聲明';
 
   @override
-  String get terms_article_1_notice_text =>
-      'Everary 是一個嚴格獨立的應用程式。它與賓夕法尼亞州守望台聖書書社（Watch Tower Bible and Tract Society of Pennsylvania）、JW.ORG 網站，或與 Everary 應用程式相關的任何其他實體或官方品牌，並無任何形式的附屬、關聯、授權、支持、贊助或官方聯繫。';
+  String get terms_article_1_notice_text => 'Everary 是一個嚴格獨立的應用程式。它與賓夕法尼亞州守望台聖書書社（Watch Tower Bible and Tract Society of Pennsylvania）、JW.ORG 網站，或與 Everary 應用程式相關的任何其他實體或官方品牌，並無任何形式的附屬、關聯、授權、支持、贊助或官方聯繫。';
 
   @override
   String get terms_article_2_title => '第二條 – 可訪問性與服務維護';
@@ -8693,12 +8551,10 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get terms_article_3_p2_label => '禁止分享：';
 
   @override
-  String get terms_article_3_p2_text =>
-      '未經發布者事先明確的書面授權，嚴禁以任何形式向第三方重新分發、分享、重新託管、出售、出租、轉讓子許可或傳播 Everary 應用程式的安裝檔案（APK 或任何其他格式）。';
+  String get terms_article_3_p2_text => '未經發布者事先明確的書面授權，嚴禁以任何形式向第三方重新分發、分享、重新託管、出售、出租、轉讓子許可或傳播 Everary 應用程式的安裝檔案（APK 或任何其他格式）。';
 
   @override
-  String get terms_article_3_p3 =>
-      '任何未經授權分享或分發安裝檔案的行為均構成對本使用條款的違反，並可能導致立即撤銷使用該應用程式的權利。';
+  String get terms_article_3_p3 => '任何未經授權分享或分發安裝檔案的行為均構成對本使用條款的違反，並可能導致立即撤銷使用該應用程式的權利。';
 
   @override
   String get terms_article_4_title => '第四條 – 用戶數據的管理與備份';
@@ -8707,8 +8563,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get terms_article_4_p1_label => '用戶責任：';
 
   @override
-  String get terms_article_4_p1_text =>
-      '用戶對其在應用程式中輸入、導入、備份、修改或操作的數據、檔案和內容（特別是 .jwlibrary 檔案）承擔全部責任。';
+  String get terms_article_4_p1_text => '用戶對其在應用程式中輸入、導入、備份、修改或操作的數據、檔案和內容（特別是 .jwlibrary 檔案）承擔全部責任。';
 
   @override
   String get terms_article_4_p2_intro => '免責聲明：在任何情況下，發布者均不對以下情況承擔責任：';
@@ -8729,8 +8584,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get terms_article_5_title => '第五條 – 個人數據與隱私';
 
   @override
-  String get terms_article_5_p1 =>
-      '發布者不收集任何使用數據：本應用程式未集成任何受眾測量工具、廣告或追蹤功能。您的個人數據（.jwlibrary 檔案、筆記等）保留在您的設備上，不會傳輸給發布者。';
+  String get terms_article_5_p1 => '發布者不收集任何使用數據：本應用程式未集成任何受眾測量工具、廣告或追蹤功能。您的個人數據（.jwlibrary 檔案、筆記等）保留在您的設備上，不會傳輸給發布者。';
 
   @override
   String get terms_article_5_p2_intro => '僅處理以下信息，且僅在您使用反饋功能時處理：';
@@ -8742,34 +8596,28 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get terms_article_5_p2_item2 => '您編寫的反饋內容。';
 
   @override
-  String get terms_article_5_p3 =>
-      '此信息僅用於查找您的「帳戶」，以便您發送和查看反饋。絕不出售、出租或用於廣告或商業目的。';
+  String get terms_article_5_p3 => '此信息僅用於查找您的「帳戶」，以便您發送和查看反饋。絕不出售、出租或用於廣告或商業目的。';
 
   @override
-  String get terms_article_5_p4 =>
-      '此處理基於您的同意，您透過自願輸入此信息來給予同意。反饋功能是可選的：沒有它，應用程式仍然可以使用。數據的保留時間以此服務正常運行所需的時間為準，隨後經簡單請求即可刪除。';
+  String get terms_article_5_p4 => '此處理基於您的同意，您透過自願輸入此信息來給予同意。反饋功能是可選的：沒有它，應用程式仍然可以使用。數據的保留時間以此服務正常運行所需的時間為準，隨後經簡單請求即可刪除。';
 
   @override
-  String get terms_article_5_p5 =>
-      '根據 GDPR 和數據保護法，您擁有訪問、更正、刪除、反對、限制和轉移您數據的權利。如需行使這些權利，請透過以下地址聯繫發布者：nodemse.bourmault@gmail.com。您也可以向 CNIL (www.cnil.fr) 提起投訴。';
+  String get terms_article_5_p5 => '根據 GDPR 和數據保護法，您擁有訪問、更正、刪除、反對、限制和轉移您數據的權利。如需行使這些權利，請透過以下地址聯繫發布者：nodemse.bourmault@gmail.com。您也可以向 CNIL (www.cnil.fr) 提起投訴。';
 
   @override
   String get terms_article_6_title => '第六條 – 第三方內容';
 
   @override
-  String get terms_article_6_p1 =>
-      '本應用程式可能會顯示或提供對屬於第三方的内容（文本、出版物、媒體等）的訪問。這些內容仍然是其所有者的專有財產，並受其自身使用條款的約束。發布者對內容的可用性、準確性或內容本身不承擔任何責任。';
+  String get terms_article_6_p1 => '本應用程式可能會顯示或提供對屬於第三方的内容（文本、出版物、媒體等）的訪問。這些內容仍然是其所有者的專有財產，並受其自身使用條款的約束。發布者對內容的可用性、準確性或內容本身不承擔任何責任。';
 
   @override
   String get terms_article_7_title => '第七條 – 知識產權';
 
   @override
-  String get terms_article_7_p1 =>
-      'Everary 應用程式的架構、結構、設計、圖形界面和源代碼是其發布者的專有財產，自由開源元素和第三方組件除外。';
+  String get terms_article_7_p1 => 'Everary 應用程式的架構、結構、設計、圖形界面和源代碼是其發布者的專有財產，自由開源元素和第三方組件除外。';
 
   @override
-  String get terms_article_7_p2 =>
-      '屬於第三方的所有商標、標誌、域名和其他知識產權元素（包括 Everary 和 JW.ORG）仍然是其各自所有者的專有財產。';
+  String get terms_article_7_p2 => '屬於第三方的所有商標、標誌、域名和其他知識產權元素（包括 Everary 和 JW.ORG）仍然是其各自所有者的專有財產。';
 
   @override
   String get terms_article_8_title => '第八條 – 責任限制';
@@ -8778,22 +8626,19 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get terms_article_8_p1 => '本應用程式按「現狀」（“as is”）和「按可用性」提供，不作任何明示或暗示的保證。';
 
   @override
-  String get terms_article_8_p2 =>
-      '在法律允許的範圍內，發布者在任何情況下均不對因使用或無法使用本應用程式而產生的任何直接、間接、附帶、特殊或衍生損害（包括但不限於數據丟失、時間損失、業務中斷或設備故障）承擔責任。';
+  String get terms_article_8_p2 => '在法律允許的範圍內，發布者在任何情況下均不對因使用或無法使用本應用程式而產生的任何直接、間接、附帶、特殊或衍生損害（包括但不限於數據丟失、時間損失、業務中斷或設備故障）承擔責任。';
 
   @override
   String get terms_article_9_title => '第九條 – 修改使用條款';
 
   @override
-  String get terms_article_9_p1 =>
-      '發布者保留隨時修改本使用條款的權利。修改條款一經在應用程式或服務的官方支援頁面發布即生效。在進行重大修改後，可能會要求您重新接受使用條款。在修改發布後繼續使用本應用程式即表示完全接受新條款。';
+  String get terms_article_9_p1 => '發布者保留隨時修改本使用條款的權利。修改條款一經在應用程式或服務的官方支援頁面發布即生效。在進行重大修改後，可能會要求您重新接受使用條款。在修改發布後繼續使用本應用程式即表示完全接受新條款。';
 
   @override
   String get terms_article_10_title => '第十條 – 適用法律與管轄法院';
 
   @override
-  String get terms_article_10_p1 =>
-      '本使用條款受法國法律管轄。有關其解釋、有效性或執行的任何爭議均應提交法國有管轄權的法院管轄，但適用於消費者的強制性管轄規則除外。';
+  String get terms_article_10_p1 => '本使用條款受法國法律管轄。有關其解釋、有效性或執行的任何爭議均應提交法國有管轄權的法院管轄，但適用於消費者的強制性管轄規則除外。';
 
   @override
   String get feedback_title => '用戶反饋';
@@ -9187,10 +9032,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get predication_delete_letter_qr_title => '刪除此信件或QR碼？';
 
   @override
-  String predication_delete_letter_qr_content(
-    Object firstName,
-    Object lastName,
-  ) {
+  String predication_delete_letter_qr_content(Object firstName, Object lastName) {
     return '與 $firstName $lastName 相關的信件或QR碼以及所有聚會將被刪除。此操作無法復原。';
   }
 
@@ -9301,10 +9143,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   }
 
   @override
-  String predication_delete_bible_study_content(
-    Object firstName,
-    Object lastName,
-  ) {
+  String predication_delete_bible_study_content(Object firstName, Object lastName) {
     return '與 $firstName $lastName 的聖經課程及其所有課程將被刪除。此操作不可逆轉。';
   }
 
@@ -9687,8 +9526,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get person_delete_contact_title => '確定刪除此聯絡人？';
 
   @override
-  String get person_delete_contact_content =>
-      '此操作不可逆轉（相關的聖經課程和訪問將保留，但不再與任何人關聯）。';
+  String get person_delete_contact_content => '此操作不可逆轉（相關的聖經課程和訪問將保留，但不再與任何人關聯）。';
 
   @override
   String get person_call => '致電';
@@ -9788,8 +9626,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get settings_log_file_subtitle => '傳送記錄檔';
 
   @override
-  String get settings_webview_fast_subtitle =>
-      '使用 WebView Fast 以提升 Webview 效能，但可能會導致應用程式出現速度變慢的問題。';
+  String get settings_webview_fast_subtitle => '使用 WebView Fast 以提升 Webview 效能，但可能會導致應用程式出現速度變慢的問題。';
 
   @override
   String get settings_display_default_name => '屏幕';
@@ -10562,7 +10399,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
 class AppLocalizationsZhTw extends AppLocalizationsZh {
-  AppLocalizationsZhTw() : super('zh_TW');
+  AppLocalizationsZhTw(): super('zh_TW');
 
   @override
   String get search_hint => '搜尋…';
@@ -11322,12 +11159,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String label_date_range_two_months(
-    Object day1,
-    Object day2,
-    Object month1,
-    Object month2,
-  ) {
+  String label_date_range_two_months(Object day1, Object day2, Object month1, Object month2) {
     return '$month1$day1日－$month2$day2日';
   }
 
@@ -11831,10 +11663,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get label_yeartext_off => '不顯示全年經文';
 
   @override
-  String labels_media_player_elapsed_time(
-    Object time_elapsed,
-    Object total_duration,
-  ) {
+  String labels_media_player_elapsed_time(Object time_elapsed, Object total_duration) {
     return '$time_elapsed / $total_duration';
   }
 
@@ -11848,24 +11677,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get labels_this_week => '當週';
 
   @override
-  String get message_access_file_permission_rationale_description =>
-      '您可以將出版物、影音資料和備份檔案匯入app。請在下一步點選「允許」。';
+  String get message_access_file_permission_rationale_description => '您可以將出版物、影音資料和備份檔案匯入app。請在下一步點選「允許」。';
 
   @override
-  String get message_access_file_permission_rationale_title =>
-      'Everary想要存取您的檔案';
+  String get message_access_file_permission_rationale_title => 'Everary想要存取您的檔案';
 
   @override
-  String get message_accessibility_narrator_enabled =>
-      '您無法在啟用「朗讀程式」的情況下使用「畫重點」的功能。';
+  String get message_accessibility_narrator_enabled => '您無法在啟用「朗讀程式」的情況下使用「畫重點」的功能。';
 
   @override
-  String get message_accessibility_talkback_enabled =>
-      '您無法在啟用「TalkBack」的狀態下使用「畫重點」的功能。';
+  String get message_accessibility_talkback_enabled => '您無法在啟用「TalkBack」的狀態下使用「畫重點」的功能。';
 
   @override
-  String get message_accessibility_voiceover_enabled =>
-      '您無法在啟用「VoiceOver」的狀態下使用「畫重點」的功能。';
+  String get message_accessibility_voiceover_enabled => '您無法在啟用「VoiceOver」的狀態下使用「畫重點」的功能。';
 
   @override
   String get message_added_to_playlist => '已新增至播放列表';
@@ -11930,8 +11754,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get message_coaching_play_pause_description => '用兩個手指輕觸畫面';
 
   @override
-  String get message_coaching_playlists =>
-      '可以把影片、音檔、圖片新增至播放列表。你可以點選「個人研讀」來使用或編輯播放列表。';
+  String get message_coaching_playlists => '可以把影片、音檔、圖片新增至播放列表。你可以點選「個人研讀」來使用或編輯播放列表。';
 
   @override
   String get message_coaching_publications_download => '想要取得影片，請先下載出版物。';
@@ -11946,15 +11769,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get message_content_not_available => '無此內容';
 
   @override
-  String get message_content_not_available_in_selected_language =>
-      '你選擇的語言目前沒有這個資料。';
+  String get message_content_not_available_in_selected_language => '你選擇的語言目前沒有這個資料。';
 
   @override
   String get message_delete_failure_title => '刪除失敗';
 
   @override
-  String get message_delete_publication_media =>
-      '注意：此出版物包含 1 個「影音資料」。請選擇想刪除的資料。';
+  String get message_delete_publication_media => '注意：此出版物包含 1 個「影音資料」。請選擇想刪除的資料。';
 
   @override
   String message_delete_publication_media_multiple(Object count) {
@@ -12058,8 +11879,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get message_file_missing_pub_title => '尚未下載相關出版物';
 
   @override
-  String get message_file_not_recognized =>
-      '該檔案與Everary不相符。請先下載相關出版物，或選擇其他影音檔案。';
+  String get message_file_not_recognized => '該檔案與Everary不相符。請先下載相關出版物，或選擇其他影音檔案。';
 
   @override
   String get message_file_not_recognized_title => '無法辨識檔案';
@@ -12094,15 +11914,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get message_full_screen_top_swipe => '由上側邊緣往下滑，離開全螢幕模式。';
 
   @override
-  String get message_help_us_improve =>
-      'Everary當機，強制關閉。你想發送診斷資料給我們嗎？這樣的資料可以幫助我們改善app。';
+  String get message_help_us_improve => 'Everary當機，強制關閉。你想發送診斷資料給我們嗎？這樣的資料可以幫助我們改善app。';
 
   @override
   String get message_help_us_improve_title => '協助我們改進';
 
   @override
-  String get message_import_jwlsl_playlist =>
-      '備份裡包含Everary Sign Language app 的播放列表。要匯入嗎？';
+  String get message_import_jwlsl_playlist => '備份裡包含Everary Sign Language app 的播放列表。要匯入嗎？';
 
   @override
   String get message_install_failure => '無法完成安裝。';
@@ -12117,12 +11935,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get message_install_latest => '將 Everary 更新到最新版本來下載這個出版物。';
 
   @override
-  String get message_install_media_extensions =>
-      '請從Microsoft Store安裝HEIF 影像延伸模組和HEVC 影片延伸模組。';
+  String get message_install_media_extensions => '請從Microsoft Store安裝HEIF 影像延伸模組和HEVC 影片延伸模組。';
 
   @override
-  String get message_install_study_edition =>
-      '安裝後，《新世界譯本》的所有書籤、筆記和標記都會被轉移至精讀本。';
+  String get message_install_study_edition => '安裝後，《新世界譯本》的所有書籤、筆記和標記都會被轉移至精讀本。';
 
   @override
   String get message_install_study_edition_title => '安裝精讀本';
@@ -12159,15 +11975,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get message_migration_failure_study_edition =>
-      '《新世界譯本》的筆記和重點無法轉移至精讀本。您可以刪除精讀本，重新下載。';
+  String get message_migration_failure_study_edition => '《新世界譯本》的筆記和重點無法轉移至精讀本。您可以刪除精讀本，重新下載。';
 
   @override
   String get message_migration_failure_title => '移轉失敗';
 
   @override
-  String get message_migration_study_edition =>
-      '正在將您的筆記和重點轉移至精讀本。這可能需要花一些時間，請稍候。';
+  String get message_migration_study_edition => '正在將您的筆記和重點轉移至精讀本。這可能需要花一些時間，請稍候。';
 
   @override
   String get message_missing_download_location => '請前往「設定」，選擇下載位置。';
@@ -12280,12 +12094,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get message_no_videos => '目前沒有這種語言的影片';
 
   @override
-  String get message_no_wifi_connection =>
-      '可能需要支付網路流量費用。您可以進入「設定」，允許使用行動數據下載。您仍然要繼續嗎？';
+  String get message_no_wifi_connection => '可能需要支付網路流量費用。您可以進入「設定」，允許使用行動數據下載。您仍然要繼續嗎？';
 
   @override
-  String get message_no_wifi_connection_missing_items =>
-      '如果選擇全部播放，未下載的項目將會在線播放。因此，您可能需要支付網路流量費用。您想繼續播放嗎？';
+  String get message_no_wifi_connection_missing_items => '如果選擇全部播放，未下載的項目將會在線播放。因此，您可能需要支付網路流量費用。您想繼續播放嗎？';
 
   @override
   String get message_not_enough_storage => '儲存空間不足，無法下載出版物。請在「設定」中管理您的儲存空間。';
@@ -12300,8 +12112,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get message_offline_mode => 'Everary已停用網路連接，是否繼續下載？';
 
   @override
-  String get message_offline_mode_multiple_items =>
-      'Everary已停用網路連接。如果要播放所有的項目，有些會被切換成線上播放。您仍然要繼續嗎？';
+  String get message_offline_mode_multiple_items => 'Everary已停用網路連接。如果要播放所有的項目，有些會被切換成線上播放。您仍然要繼續嗎？';
 
   @override
   String message_offline_terms(Object url) {
@@ -12318,31 +12129,25 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get message_permission_title => '需要權限';
 
   @override
-  String get message_personal_data_backup_confirmation =>
-      '您確定嗎？我們建議您建立備份，以便您稍後還原筆記和重點。';
+  String get message_personal_data_backup_confirmation => '您確定嗎？我們建議您建立備份，以便您稍後還原筆記和重點。';
 
   @override
-  String get message_personal_data_backup_found_description =>
-      '您的筆記和重點在app更新時遺失了，不過Everary為您自動備份了這些資料。請選擇您想備份的資料。';
+  String get message_personal_data_backup_found_description => '您的筆記和重點在app更新時遺失了，不過Everary為您自動備份了這些資料。請選擇您想備份的資料。';
 
   @override
   String get message_personal_data_backup_found_title => '發現備份';
 
   @override
-  String get message_personal_data_delete_backup =>
-      '如果您確定不要以前的資料，就可以刪除這個備份檔。（此備份檔保存了您更新時遺失的筆記和重點。）確定刪除後，您將不能還原這些遺失的筆記和重點。您真的要刪除這個備份檔嗎？';
+  String get message_personal_data_delete_backup => '如果您確定不要以前的資料，就可以刪除這個備份檔。（此備份檔保存了您更新時遺失的筆記和重點。）確定刪除後，您將不能還原這些遺失的筆記和重點。您真的要刪除這個備份檔嗎？';
 
   @override
-  String get message_personal_data_not_enough_storage =>
-      '出現錯誤，無法打開Everary。可能是裝置的儲存空間不足。';
+  String get message_personal_data_not_enough_storage => '出現錯誤，無法打開Everary。可能是裝置的儲存空間不足。';
 
   @override
-  String get message_personal_data_restore_internal_backup_description =>
-      '您的筆記和重點在app更新時遺失了，不過Everary為您自動備份了這些資料。您想要還原此備份檔嗎？';
+  String get message_personal_data_restore_internal_backup_description => '您的筆記和重點在app更新時遺失了，不過Everary為您自動備份了這些資料。您想要還原此備份檔嗎？';
 
   @override
-  String get message_personal_data_update_fail_description =>
-      '您的筆記和重點在app更新後遺失了。Everary為您自動備份了這些遺失的資料，請選擇「建立備份」，以保存這些資料。您或許可以在Everary下次更新後還原此備份檔。';
+  String get message_personal_data_update_fail_description => '您的筆記和重點在app更新後遺失了。Everary為您自動備份了這些遺失的資料，請選擇「建立備份」，以保存這些資料。您或許可以在Everary下次更新後還原此備份檔。';
 
   @override
   String get message_personal_data_update_fail_title => '出現錯誤！';
@@ -12354,8 +12159,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get message_please_select_a_bible => '開始使用前，請先下載一部聖經譯本';
 
   @override
-  String get message_privacy_settings =>
-      '為了讓app正常運作，我們必須從你的裝置上讀取一些資料，也會傳送資料到你的app上。另外，為了優化你的使用體驗，我們也會從你的裝置上讀取資料，了解你怎樣使用app。你可以接受或拒絕我們蒐集你使用app的資料和診斷資料。你按「接受」就表示你同意我們使用這些資料來改善app，優化你的使用體驗。我們不會出售資料或把你的資料用於商業用途。如果想改變設定，或想了解我們怎樣使用資料，可以按以下的「自訂」按鈕，或打開app裡的「設定」。';
+  String get message_privacy_settings => '為了讓app正常運作，我們必須從你的裝置上讀取一些資料，也會傳送資料到你的app上。另外，為了優化你的使用體驗，我們也會從你的裝置上讀取資料，了解你怎樣使用app。你可以接受或拒絕我們蒐集你使用app的資料和診斷資料。你按「接受」就表示你同意我們使用這些資料來改善app，優化你的使用體驗。我們不會出售資料或把你的資料用於商業用途。如果想改變設定，或想了解我們怎樣使用資料，可以按以下的「自訂」按鈕，或打開app裡的「設定」。';
 
   @override
   String get message_privacy_settings_title => '隱私設定';
@@ -12381,15 +12185,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get message_restore_a_backup_explanation => '此裝置上的個人研讀資料將被覆蓋';
 
   @override
-  String get message_restore_confirm_explanation =>
-      '這會覆蓋此裝置上的筆記、標籤、重點、我的最愛和書籤。';
+  String get message_restore_confirm_explanation => '這會覆蓋此裝置上的筆記、標籤、重點、我的最愛和書籤。';
 
   @override
   String get message_restore_confirm_explanation_playlists => '這會覆蓋此裝置上的播放列表。';
 
   @override
-  String get message_restore_confirm_explanation_updated =>
-      '還原備份後，此裝置上的筆記、標籤、重點、我的最愛和書籤都會被覆蓋。你上次的備份是：';
+  String get message_restore_confirm_explanation_updated => '還原備份後，此裝置上的筆記、標籤、重點、我的最愛和書籤都會被覆蓋。你上次的備份是：';
 
   @override
   String get message_restore_failed => '還原失敗';
@@ -12427,8 +12229,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get message_setting_up => '正在為您進行相關設定…';
 
   @override
-  String get message_sideload_older_than_current =>
-      '這個檔案沒有安裝成功，因為您已經有相同或較新的版本。';
+  String get message_sideload_older_than_current => '這個檔案沒有安裝成功，因為您已經有相同或較新的版本。';
 
   @override
   String message_sideload_overwrite(Object title) {
@@ -12469,8 +12270,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get message_tap_verse_number => '請點選一節經文';
 
   @override
-  String get message_terms_accept =>
-      '你按「接受」就表示你同意我們的《使用條款》。你可以在app的「設定」裡閱讀我們的《使用條款》和《隱私權政策》。';
+  String get message_terms_accept => '你按「接受」就表示你同意我們的《使用條款》。你可以在app的「設定」裡閱讀我們的《使用條款》和《隱私權政策》。';
 
   @override
   String get message_terms_of_use => '請閱讀《使用條款》。你必須讀到最後一段才可以按「接受」：';
@@ -12495,8 +12295,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get message_update_android_webview =>
-      '為了確保顯示內容正確，請從Google Play安裝最新版本的Google Chrome或Android System WebView。';
+  String get message_update_android_webview => '為了確保顯示內容正確，請從Google Play安裝最新版本的Google Chrome或Android System WebView。';
 
   @override
   String get message_update_app => '您需要更新Everary才能下載新的出版物。';
@@ -12510,8 +12309,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get message_update_os_description =>
-      '為了維持Everary app的安全性和穩定性，您的作業系統需要達到一定的要求。請更新您裝置的作業系統至最新版本。如果您的裝置中的作業系統無法更新，您仍然可以使用Everary app一段時間，但app有任何更新，您將不再收到通知。';
+  String get message_update_os_description => '為了維持Everary app的安全性和穩定性，您的作業系統需要達到一定的要求。請更新您裝置的作業系統至最新版本。如果您的裝置中的作業系統無法更新，您仍然可以使用Everary app一段時間，但app有任何更新，您將不再收到通知。';
 
   @override
   String get message_update_os_title => '系統需要更新';
@@ -12567,8 +12365,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get message_whatsnew_audio_recordings => '播放聖經和其他出版物的錄音檔';
 
   @override
-  String get message_whatsnew_bible_gem =>
-      '點一下選單中的寶石的圖標就可以看到這節經文的相關資料，例如《檢索手冊》裡的資料。';
+  String get message_whatsnew_bible_gem => '點一下選單中的寶石的圖標就可以看到這節經文的相關資料，例如《檢索手冊》裡的資料。';
 
   @override
   String get message_whatsnew_bookmarks => '把選取的字詞加入書籤';
@@ -12613,8 +12410,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get message_whatsnew_sign_language => '包含手語出版物。';
 
   @override
-  String get message_whatsnew_sign_language_migration =>
-      '請稍後，將從舊版本匯入已下載的影片。這可能需要一段時間。';
+  String get message_whatsnew_sign_language_migration => '請稍後，將從舊版本匯入已下載的影片。這可能需要一段時間。';
 
   @override
   String get message_whatsnew_stream => '可線上播放影音資料，或將影音資料下載到裝置中';
@@ -12637,12 +12433,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get messages_coaching_appearance_setting_description =>
-      '可以在「設定」中選擇深色或淺色外觀。';
+  String get messages_coaching_appearance_setting_description => '可以在「設定」中選擇深色或淺色外觀。';
 
   @override
-  String get messages_coaching_library_tab_description =>
-      '「出版物」和「影音資料」標籤合併為「多媒體圖書館」標籤。';
+  String get messages_coaching_library_tab_description => '「出版物」和「影音資料」標籤合併為「多媒體圖書館」標籤。';
 
   @override
   String get messages_convention_releases_prompt => '你已經參加了今年的區域大會嗎？';
@@ -12672,8 +12466,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get messages_help_download_bibles => '如果要下載其他聖經譯本，請點選「語言」。';
 
   @override
-  String get messages_internal_publication =>
-      '本書為內部資料，專供耶和華見證人會眾使用，並非公開發行的出版物。';
+  String get messages_internal_publication => '本書為內部資料，專供耶和華見證人會眾使用，並非公開發行的出版物。';
 
   @override
   String get messages_internal_publication_title => '確定下載嗎？';
@@ -13226,12 +13019,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get settings_auto_update_pubs_wifi_only => '僅在有Wi-Fi時更新';
 
   @override
-  String get settings_bad_windows_music_library =>
-      'Windows系統中的音樂媒體櫃尚未設定儲存位置。請前往「檔案總管」 開啟媒體櫃\\\\音樂，點選「內容」，再點選「設定儲存位置」。';
+  String get settings_bad_windows_music_library => 'Windows系統中的音樂媒體櫃尚未設定儲存位置。請前往「檔案總管」 開啟媒體櫃\\\\音樂，點選「內容」，再點選「設定儲存位置」。';
 
   @override
-  String get settings_bad_windows_video_library =>
-      'Windows系統中的音樂媒體櫃尚未設定儲存位置。請前往「檔案總管」 開啟媒體櫃\\\\影片，點選「內容」，再點選「設定儲存位置」。';
+  String get settings_bad_windows_video_library => 'Windows系統中的音樂媒體櫃尚未設定儲存位置。請前往「檔案總管」 開啟媒體櫃\\\\影片，點選「內容」，再點選「設定儲存位置」。';
 
   @override
   String get settings_cache => '快取';
@@ -13264,9 +13055,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get settings_category_playlists_uppercase => '播放列表';
 
   @override
-  String settings_category_privacy_subtitle(
-    Object settings_how_jwl_uses_your_data,
-  ) {
+  String settings_category_privacy_subtitle(Object settings_how_jwl_uses_your_data) {
     return '為了讓app正常運作，我們必須從你的裝置上讀取一些資料，也會傳送資料到你的app上。我們不會出售資料或把你的資料用於商業用途。想了解更多請讀$settings_how_jwl_uses_your_data。';
   }
 
@@ -13360,15 +13149,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get settings_send_diagnostic_data => '傳送診斷資料';
 
   @override
-  String get settings_send_diagnostic_data_subtitle =>
-      '當app發生錯誤或強制關閉時，我們會蒐集你的資料。這些資料只用於優化app使用體驗。';
+  String get settings_send_diagnostic_data_subtitle => '當app發生錯誤或強制關閉時，我們會蒐集你的資料。這些資料只用於優化app使用體驗。';
 
   @override
   String get settings_send_usage_data => '傳送使用資料';
 
   @override
-  String get settings_send_usage_data_subtitle =>
-      '我們蒐集資料了解你怎麼使用app。這些資料只用於改善app的功能，例如穩定性、設計和效能。';
+  String get settings_send_usage_data_subtitle => '我們蒐集資料了解你怎麼使用app。這些資料只用於改善app的功能，例如穩定性、設計和效能。';
 
   @override
   String get settings_start_action => '選擇播放模式';
@@ -13507,8 +13294,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get message_confirm_userdata_reset_title => '確認重設';
 
   @override
-  String get message_confirm_userdata_reset =>
-      '您真的要重設此備份嗎？您將遺失所有個人學習資料。此操作不可逆。';
+  String get message_confirm_userdata_reset => '您真的要重設此備份嗎？您將遺失所有個人學習資料。此操作不可逆。';
 
   @override
   String get message_exporting_userdata => '正在匯出資料...';
@@ -13525,10 +13311,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String message_file_not_supported_2_extensions(
-    Object exention1,
-    Object extention2,
-  ) {
+  String message_file_not_supported_2_extensions(Object exention1, Object extention2) {
     return '檔案必須具有 $exention1 或 $extention2 副檔名。';
   }
 
@@ -13722,8 +13505,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get settings_menu_auto_open_single_document => '直接開啟文件';
 
   @override
-  String get settings_menu_auto_open_single_document_subtitle =>
-      '如果只有一個文件，則直接開啟而不顯示菜單。';
+  String get settings_menu_auto_open_single_document_subtitle => '如果只有一個文件，則直接開啟而不顯示菜單。';
 
   @override
   String get settings_display_preferences_upper => '顯示';
@@ -13738,8 +13520,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get settings_first_dialog_docked => '第一個視窗固定在底部';
 
   @override
-  String get settings_first_dialog_docked_subtitle =>
-      '直向時,第一個視窗(經文、筆記等)會固定在螢幕底部並向上展開;否則維持為浮動視窗。重新開啟後生效。';
+  String get settings_first_dialog_docked_subtitle => '直向時,第一個視窗(經文、筆記等)會固定在螢幕底部並向上展開;否則維持為浮動視窗。重新開啟後生效。';
 
   @override
   String get settings_new_design => '新設計(測試版)';
@@ -13751,8 +13532,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get settings_appearance_frequently_used => '常用出版物';
 
   @override
-  String get settings_appearance_frequently_used_subtitle =>
-      '在首頁的「收藏」區段下方顯示最常使用的出版物';
+  String get settings_appearance_frequently_used_subtitle => '在首頁的「收藏」區段下方顯示最常使用的出版物';
 
   @override
   String get action_all_selection => '全選';
@@ -13912,8 +13692,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get terms_last_update => '最後更新：2026年10月13日';
 
   @override
-  String get terms_intro =>
-      '歡迎使用 Everary 應用程式。下載、安裝或使用本應用程式即表示您無條件接受本使用條款。如果您不同意這些條款，請勿使用本應用程式。';
+  String get terms_intro => '歡迎使用 Everary 應用程式。下載、安裝或使用本應用程式即表示您無條件接受本使用條款。如果您不同意這些條款，請勿使用本應用程式。';
 
   @override
   String get terms_scroll_to_accept => '向下滾動至文件底部即可接受。';
@@ -13925,15 +13704,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get terms_article_1_title => '第一條 – 服務目的與說明';
 
   @override
-  String get terms_article_1_p1 =>
-      'Everary 是一個獨立第三方應用程式，旨在幫助用戶管理、查看和整理與其基督徒生活相關的個人資料和內容。';
+  String get terms_article_1_p1 => 'Everary 是一個獨立第三方應用程式，旨在幫助用戶管理、查看和整理與其基督徒生活相關的個人資料和內容。';
 
   @override
   String get terms_article_1_notice_title => '重要非附屬聲明';
 
   @override
-  String get terms_article_1_notice_text =>
-      'Everary 是一個嚴格独立的應用程式。它與賓夕法尼亞州守望台聖書書社（Watch Tower Bible and Tract Society of Pennsylvania）、JW.ORG 網站，或與 Everary 應用程式相關的任何其他實體或官方品牌，並無任何形式的附屬、關聯、授權、支持、贊助或官方聯繫。';
+  String get terms_article_1_notice_text => 'Everary 是一個嚴格独立的應用程式。它與賓夕法尼亞州守望台聖書書社（Watch Tower Bible and Tract Society of Pennsylvania）、JW.ORG 網站，或與 Everary 應用程式相關的任何其他實體或官方品牌，並無任何形式的附屬、關聯、授權、支持、贊助或官方聯繫。';
 
   @override
   String get terms_article_2_title => '第二條 – 可訪問性與服務維護';
@@ -13966,12 +13743,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get terms_article_3_p2_label => '禁止分享：';
 
   @override
-  String get terms_article_3_p2_text =>
-      '未經發布者事先明確的書面授權，嚴禁以任何形式向第三方重新分發、分享、重新託管、出售、出租、轉讓子許可或傳播 Everary 應用程式的安裝檔案（APK 或任何其他格式）。';
+  String get terms_article_3_p2_text => '未經發布者事先明確的書面授權，嚴禁以任何形式向第三方重新分發、分享、重新託管、出售、出租、轉讓子許可或傳播 Everary 應用程式的安裝檔案（APK 或任何其他格式）。';
 
   @override
-  String get terms_article_3_p3 =>
-      '任何未經授權分享或分發安裝檔案的行為均構成對本使用條款的違反，並可能導致立即撤銷使用該應用程式的權利。';
+  String get terms_article_3_p3 => '任何未經授權分享或分發安裝檔案的行為均構成對本使用條款的違反，並可能導致立即撤銷使用該應用程式的權利。';
 
   @override
   String get terms_article_4_title => '第四條 – 用戶資料的管理與備份';
@@ -13980,8 +13755,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get terms_article_4_p1_label => '用戶責任：';
 
   @override
-  String get terms_article_4_p1_text =>
-      '用戶對其在應用程式中輸入、導入、備份、修改或操作的資料、檔案和內容（特別是 .jwlibrary 檔案）承擔全部責任。';
+  String get terms_article_4_p1_text => '用戶對其在應用程式中輸入、導入、備份、修改或操作的資料、檔案和內容（特別是 .jwlibrary 檔案）承擔全部責任。';
 
   @override
   String get terms_article_4_p2_intro => '免責聲明：在任何情況下，發布者均不對以下情況承擔責任：';
@@ -14002,8 +13776,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get terms_article_5_title => '第五條 – 個人資料與隱私';
 
   @override
-  String get terms_article_5_p1 =>
-      '發布者不收集任何使用資料：本應用程式未集成任何受眾測量工具、廣告或追蹤功能。您的個人資料（.jwlibrary 檔案、筆記等）保留在您的設備上，不會傳輸給發布者。';
+  String get terms_article_5_p1 => '發布者不收集任何使用資料：本應用程式未集成任何受眾測量工具、廣告或追蹤功能。您的個人資料（.jwlibrary 檔案、筆記等）保留在您的設備上，不會傳輸給發布者。';
 
   @override
   String get terms_article_5_p2_intro => '僅處理以下資訊，且僅在您使用反饋功能時處理：';
@@ -14015,34 +13788,28 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get terms_article_5_p2_item2 => '您編寫的回饋內容。';
 
   @override
-  String get terms_article_5_p3 =>
-      '此資訊僅用於尋找您的「帳戶」，以便您發送和查看回饋。絕不出售、出租或用於廣告或商業目的。';
+  String get terms_article_5_p3 => '此資訊僅用於尋找您的「帳戶」，以便您發送和查看回饋。絕不出售、出租或用於廣告或商業目的。';
 
   @override
-  String get terms_article_5_p4 =>
-      '此處理基於您的同意，您透過自願輸入此資訊來給予同意。回饋功能是可選的：沒有它，應用程式仍然可以使用。資料的保留時間以此服務正常運行所需的時間為準，隨後經簡單請求即可刪除。';
+  String get terms_article_5_p4 => '此處理基於您的同意，您透過自願輸入此資訊來給予同意。回饋功能是可選的：沒有它，應用程式仍然可以使用。資料的保留時間以此服務正常運行所需的時間為準，隨後經簡單請求即可刪除。';
 
   @override
-  String get terms_article_5_p5 =>
-      '根據 GDPR 和資料保護法，您擁有訪問、更正、刪除、反對、限制和轉移您資料的權利。如需行使這些權利，請透過以下地址聯繫發布者：nodemse.bourmault@gmail.com。您也可以向 CNIL (www.cnil.fr) 提起申訴。';
+  String get terms_article_5_p5 => '根據 GDPR 和資料保護法，您擁有訪問、更正、刪除、反對、限制和轉移您資料的權利。如需行使這些權利，請透過以下地址聯繫發布者：nodemse.bourmault@gmail.com。您也可以向 CNIL (www.cnil.fr) 提起申訴。';
 
   @override
   String get terms_article_6_title => '第六條 – 第三方內容';
 
   @override
-  String get terms_article_6_p1 =>
-      '本應用程式可能會顯示或提供對屬於第三方的内容（文字、出版物、媒體等）的存取。這些內容仍然是其所有者的專有財產，並受其自身使用條款的約束。發布者對內容的可用性、準確性或內容本身不承擔任何責任。';
+  String get terms_article_6_p1 => '本應用程式可能會顯示或提供對屬於第三方的内容（文字、出版物、媒體等）的存取。這些內容仍然是其所有者的專有財產，並受其自身使用條款的約束。發布者對內容的可用性、準確性或內容本身不承擔任何責任。';
 
   @override
   String get terms_article_7_title => '第七條 – 智慧財產權';
 
   @override
-  String get terms_article_7_p1 =>
-      'Everary 應用程式的架構、結構、設計、圖形介面和原始碼是其發布者的專有財產，自由開源元素和第三方組件除外。';
+  String get terms_article_7_p1 => 'Everary 應用程式的架構、結構、設計、圖形介面和原始碼是其發布者的專有財產，自由開源元素和第三方組件除外。';
 
   @override
-  String get terms_article_7_p2 =>
-      '屬於第三方的所有商標、標誌、網域名稱和其他智慧財產權元素（包括 Everary 和 JW.ORG）仍然是其各自所有者的專有財產。';
+  String get terms_article_7_p2 => '屬於第三方的所有商標、標誌、網域名稱和其他智慧財產權元素（包括 Everary 和 JW.ORG）仍然是其各自所有者的專有財產。';
 
   @override
   String get terms_article_8_title => '第八條 – 責任限制';
@@ -14051,22 +13818,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get terms_article_8_p1 => '本應用程式按「現狀」（“as is”）和「按可用性」提供，不作任何明示或暗示的保證。';
 
   @override
-  String get terms_article_8_p2 =>
-      '在法律允許的範圍內，發布者在任何情況下均不對因使用或無法使用本應用程式而產生的任何直接、間接、附帶、特殊或衍生損害（包括但不限於資料丟失、時間損失、業務中斷或設備故障）承擔責任。';
+  String get terms_article_8_p2 => '在法律允許的範圍內，發布者在任何情況下均不對因使用或無法使用本應用程式而產生的任何直接、間接、附帶、特殊或衍生損害（包括但不限於資料丟失、時間損失、業務中斷或設備故障）承擔責任。';
 
   @override
   String get terms_article_9_title => '第九條 – 修改使用條款';
 
   @override
-  String get terms_article_9_p1 =>
-      '發布者保留隨時修改本使用條款的權利。修改條款一經在應用程式或服務的官方支援頁面發布即生效. 在進行重大修改後，可能會要求您重新接受使用條款。在修改發布後繼續使用本應用程式即表示完全接受新條款。';
+  String get terms_article_9_p1 => '發布者保留隨時修改本使用條款的權利。修改條款一經在應用程式或服務的官方支援頁面發布即生效. 在進行重大修改後，可能會要求您重新接受使用條款。在修改發布後繼續使用本應用程式即表示完全接受新條款。';
 
   @override
   String get terms_article_10_title => '第十條 – 適用法律與管轄法院';
 
   @override
-  String get terms_article_10_p1 =>
-      '本使用條款受法國法律管轄。有關其解釋、有效性或執行的任何爭議均應提交法國有管轄權的法院管轄，但適用於消費者的強制性管轄規則除外。';
+  String get terms_article_10_p1 => '本使用條款受法國法律管轄。有關其解釋、有效性或執行的任何爭議均應提交法國有管轄權的法院管轄，但適用於消費者的強制性管轄規則除外。';
 
   @override
   String get feedback_title => '使用者意見反應';
@@ -14460,10 +14224,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get predication_delete_letter_qr_title => '要刪除這封信或QR碼嗎？';
 
   @override
-  String predication_delete_letter_qr_content(
-    Object firstName,
-    Object lastName,
-  ) {
+  String predication_delete_letter_qr_content(Object firstName, Object lastName) {
     return '與 $firstName $lastName 相關的信件或QR碼以及所有聚會將被刪除。此動作無法復原。';
   }
 
@@ -14574,10 +14335,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String predication_delete_bible_study_content(
-    Object firstName,
-    Object lastName,
-  ) {
+  String predication_delete_bible_study_content(Object firstName, Object lastName) {
     return '與 $firstName $lastName 的聖經課程及其所有課程將被刪除。此操作不可逆轉。';
   }
 
@@ -14960,8 +14718,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get person_delete_contact_title => '確定刪除此聯絡人？';
 
   @override
-  String get person_delete_contact_content =>
-      '此操作不可逆轉（相關的聖經課程和訪問將保留，但不再與任何人關聯）。';
+  String get person_delete_contact_content => '此操作不可逆轉（相關的聖經課程和訪問將保留，但不再與任何人關聯）。';
 
   @override
   String get person_call => '撥打電話';
@@ -15061,8 +14818,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get settings_log_file_subtitle => '傳送記錄檔';
 
   @override
-  String get settings_webview_fast_subtitle =>
-      '使用 WebView Fast 以提升 Webview 效能，但可能會導致應用程式出現速度變慢的問題。';
+  String get settings_webview_fast_subtitle => '使用 WebView Fast 以提升 Webview 效能，但可能會導致應用程式出現速度變慢的問題。';
 
   @override
   String get settings_display_default_name => '螢幕';

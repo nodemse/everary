@@ -184,6 +184,9 @@ int _bibleGroupOf(int bookNumber) {
   return 7; // Révélation
 }
 
+/// Est-ce un livre des Écritures hébraïques (Ancien Testament) ?
+bool _isHebrewBook(int bookNumber) => bookNumber <= 39;
+
 class _BibleNavigator extends StatefulWidget {
   final List<Document> documents;
   final int currentIndex;
@@ -243,17 +246,22 @@ class _BibleNavigatorState extends State<_BibleNavigator> {
     Widget body;
 
     if (_book == null) {
-      // 1. Livres (tuiles colorées, comme la page Bible)
-      body = GridView.builder(
+      // 1. Livres (tuiles colorées, comme la page Bible) - séparés en hébreux et grecs
+      final hebrewBooks = _books.where((b) => _isHebrewBook(b.bookNumber)).toList();
+      final greekBooks = _books.where((b) => !_isHebrewBook(b.bookNumber)).toList();
+
+      Widget bookGrid(List<_BibleBookEntry> books) => GridView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: width < 420 ? 2 : 3,
           mainAxisExtent: 40,
           crossAxisSpacing: 4,
           mainAxisSpacing: 4,
         ),
-        itemCount: _books.length,
+        itemCount: books.length,
         itemBuilder: (context, i) {
-          final b = _books[i];
+          final b = books[i];
           return _tile(
             b.name,
             BibleColorGroup.getGroupColorAt(_bibleGroupOf(b.bookNumber)),
@@ -263,10 +271,30 @@ class _BibleNavigatorState extends State<_BibleNavigator> {
           );
         },
       );
+
+      body = ListView(
+        children: [
+          if (hebrewBooks.isNotEmpty) ...[
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(i18n().label_hebrew_scriptures, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+            ),
+            bookGrid(hebrewBooks),
+          ],
+          if (greekBooks.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(i18n().label_greek_scriptures, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+            ),
+            bookGrid(greekBooks),
+          ],
+        ],
+      );
     } else {
-      // 2. Chapitres du livre : un appui change directement de page
+      // 2. Chapitres du livre : grille grise, cases carrées
       final b = _book!;
-      final Color color = BibleColorGroup.getGroupColorAt(_bibleGroupOf(b.bookNumber));
+      const Color chapterColor = Color(0xFF6B6B6B); // Gris pour les chapitres
       body = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -285,21 +313,28 @@ class _BibleNavigatorState extends State<_BibleNavigator> {
           ),
           const SizedBox(height: AppSpacing.s8),
           Expanded(
-            child: GridView.builder(
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 5,
-                mainAxisExtent: 44,
-                crossAxisSpacing: 4,
-                mainAxisSpacing: 4,
-              ),
-              itemCount: b.chapterDocIndexes.length,
-              itemBuilder: (context, c) {
-                final int idx = b.chapterDocIndexes[c];
-                return _tile(
-                  '${widget.documents[idx].chapterNumberBible ?? c + 1}',
-                  color,
-                  () => Navigator.of(context).pop(DocumentNavigatorResult(idx)),
-                  outlined: idx == widget.currentIndex,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                // Cases carrées : calculer le nombre de colonnes en fonction de la largeur
+                final int crossAxisCount = width < 350 ? 5 : (width < 500 ? 7 : 10);
+                const double spacing = 4;
+                return GridView.builder(
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: crossAxisCount,
+                    childAspectRatio: 1.0, // Cases carrées
+                    crossAxisSpacing: spacing,
+                    mainAxisSpacing: spacing,
+                  ),
+                  itemCount: b.chapterDocIndexes.length,
+                  itemBuilder: (context, c) {
+                    final int idx = b.chapterDocIndexes[c];
+                    return _tile(
+                      '${widget.documents[idx].chapterNumberBible ?? c + 1}',
+                      chapterColor,
+                      () => Navigator.of(context).pop(DocumentNavigatorResult(idx)),
+                      outlined: idx == widget.currentIndex,
+                    );
+                  },
                 );
               },
             ),
