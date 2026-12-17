@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.3.1 (17/12/2026)](#v231-17122026)
 - [v2.3.0 (16/12/2026)](#v230-16122026)
 - [v2.2.10 (15/12/2026)](#v2210-15122026)
 - [v2.2.9 (15/12/2026)](#v229-15122026)
@@ -78,6 +79,15 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.3.1 (17/12/2026)
+
+- **Sélecteur dans le titre d'un document** – Un chevron vers le bas à côté du titre ouvre un sélecteur : liste des semaines pour le cahier Vie et ministère et la Tour de Garde d'étude (réunions) ; pour la Bible, livre puis chapitre puis verset (le chapitre seul, ou un verset précis, avec saut direct).
+- **Favoris depuis la recherche** – Dans l'onglet « Tout » de la recherche, le menu d'un résultat qui est un document ajoute maintenant le DOCUMENT aux favoris (et plus sa publication, même si la publication est déjà en favoris).
+- **Windows : fichiers associés** – Les fichiers `.jwpub`, `.jwlibrary`, `.jwlplaylist` et `.everary` sont associés à Everary (installeur `.exe` et `.msix`). Un double-clic / « Ouvrir avec » lance l'app et importe le fichier : les arguments de lancement n'étaient jamais transmis au service d'import.
+- **Suggestions** – La page des suggestions n'affiche par défaut que les retours pas encore traités (statut « En attente ») ; « Tous les statuts » les montre tous.
+- **Modifier l'assemblée locale** – Champs espacés (titre, nom, adresse) et adresse sur plusieurs lignes.
+- **Barre d'outils de surlignage** – Elle commence à se fermer dès le moindre défilement (1 px au lieu de 3, délai de grâce réduit, sans attendre la frame suivante).
 
 ## v2.3.0 (16/12/2026)
 

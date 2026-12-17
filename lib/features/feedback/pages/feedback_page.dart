@@ -32,7 +32,7 @@ class _FeedBackPageState extends State<FeedBackPage> {
 
   String _searchText = '';
   String _typeFilter = 'all'; // all | bug | suggestion | improvement | other
-  String _statusFilter = 'all'; // all | pending | planned | ...
+  String _statusFilter = 'pending'; // par défaut : seulement les retours pas encore traités (all | pending | planned | ...)
   bool _onlyMine = false;
   String _sort = 'popular'; // popular | recent | comments | updated
 

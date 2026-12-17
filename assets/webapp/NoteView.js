@@ -945,7 +945,12 @@ function closePopover(card) {
     const ae = document.activeElement;
     // Le champ du popover (recherche d'icône, lien) a le focus : on rend d'abord le focus à l'éditeur, AVANT de retirer le champ du DOM,
     // sinon Android voit le champ disparaître, referme le clavier puis le rouvre.
-    if (ae && card.popover.contains(ae) && card.editing !== false) { try { restoreRange(card); } catch (_) {} }
+    if (ae && card.popover.contains(ae) && card.editing !== false) {
+        try {
+            (card.active || card.editor).focus({ preventScroll: true });   // sans faire défiler la note (comportement v2.3.0)
+            if (card.range) { const sel = getSelection(); sel.removeAllRanges(); sel.addRange(card.range); }
+        } catch (_) {}
+    }
     card.popover.hidden = true; card.popover.innerHTML = ''; card.popoverKind = null;
     restoreRevealPad(card);
     keepToolbarScroll(card);

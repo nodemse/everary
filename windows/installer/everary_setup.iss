@@ -22,6 +22,7 @@ OutputDir={#OutDir}
 OutputBaseFilename={#OutName}
 ArchitecturesInstallIn64BitMode=x64compatible
 CloseApplications=yes
+ChangesAssociations=yes
 
 [Languages]
 Name: "french"; MessagesFile: "compiler:Languages\French.isl"
@@ -33,6 +34,17 @@ Name: "desktopicon"; Description: "Créer un raccourci sur le bureau"; GroupDesc
 
 [Files]
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
+
+[Registry]
+; Fichiers .jwpub / .jwlibrary / .jwlplaylist / .everary : « Ouvrir avec Everary » (importés au lancement). HKA = HKLM si installé
+; pour tous les utilisateurs, HKCU sinon.
+Root: HKA; Subkey: "Software\Classes\.jwpub"; ValueType: string; ValueName: ""; ValueData: "Everary.File"; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\.jwlibrary"; ValueType: string; ValueName: ""; ValueData: "Everary.File"; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\.jwlplaylist"; ValueType: string; ValueName: ""; ValueData: "Everary.File"; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\.everary"; ValueType: string; ValueName: ""; ValueData: "Everary.File"; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\Everary.File"; ValueType: string; ValueName: ""; ValueData: "Fichier Everary"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\Everary.File\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\everary.exe,0"
+Root: HKA; Subkey: "Software\Classes\Everary.File\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\everary.exe"" ""%1"""
 
 [Icons]
 Name: "{autoprograms}\Everary"; Filename: "{app}\everary.exe"; Tasks: startmenuicon

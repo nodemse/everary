@@ -4357,6 +4357,7 @@ function createToolbarBase({targets, blockRangeId, isSelected, target, whenCreat
     // 2. L'ajouter au DOM immédiatement (nécessaire pour mesurer sa taille)
     document.body.appendChild(toolbar);
     toolbar.__createdAt = Date.now();
+    try { toolbar.__scrollAnchor = (typeof pageCenter !== 'undefined' && pageCenter) ? pageCenter.scrollTop : undefined; } catch (_) {}
     if (SEL_DEBUG) console.log('[JWSEL] toolbar créée', { dialog: !!selCtx, isSelected, targets: targets.length });
 
     // 3. Construire le contenu de la toolbar (boutons, etc.)
@@ -13337,7 +13338,20 @@ let _pendingScrollElement = null;
  * Gère l'événement de défilement (Scroll) avec coalescence par frame (rAF)
  * Évite le drop de framerate (lag) lors d'un fling dans la WebView Android.
  */
+// Barre d'outils de surlignage : elle commence à se fermer dès le moindre défilement (>= 1 px), sans attendre la frame suivante
+// ni les gardes de processScroll. Seule exception : les micro-décalages de mise en page juste après son apparition.
+function closeToolbarOnPageScroll(pageElement) {
+    try {
+        const tb = document.querySelector('.toolbar:not([data-status="closing"])');
+        if (!tb) return;
+        const st = pageElement.scrollTop;
+        if (tb.__scrollAnchor === undefined) { tb.__scrollAnchor = st; return; }
+        if (Math.abs(st - tb.__scrollAnchor) >= 1 && Date.now() - (tb.__createdAt || 0) >= 250) closeToolbar();
+    } catch (_) { /* barre absente */ }
+}
+
 function handleScroll(pageElement) {
+    closeToolbarOnPageScroll(pageElement);
     _pendingScrollElement = pageElement;
     
     // Si une frame est déjà planifiée, on met simplement à jour l'élément cible et on sort
@@ -13376,14 +13390,7 @@ function processScroll(pageElement) {
     // ci-dessous. Juste après l'appui long qui a créé la sélection, `isLongPressing` reste vrai jusqu'à 4 s : la garde
     // coupait alors tout le traitement du scroll et la barre restait affichée pendant qu'on faisait défiler la page.
     // Exception : micro-décalages de mise en page dans les 400 ms qui suivent son apparition.
-    {
-        const tb = document.querySelector('.toolbar:not([data-status="closing"])');
-        if (tb) {
-            const st = pageElement.scrollTop;
-            if (tb.__scrollAnchor === undefined) tb.__scrollAnchor = st;
-            if (Math.abs(st - tb.__scrollAnchor) >= 3 && Date.now() - (tb.__createdAt || 0) >= 400) closeToolbar();
-        }
-    }
+    closeToolbarOnPageScroll(pageElement);
 
     // 1. Sortie immédiate si l'application est dans un état transitoire
     if (scrollGuardsBlocking()) return;
@@ -13954,7 +13961,7 @@ function hookDialogScroll(scrollEl) {
         // qui vient d'apparaître.
         // Sélection manuelle (poignées) : elle reste, seule la barre d'outils suit le texte
         if (keepSelectionOnScroll(tb)) return;
-        if (Date.now() - (tb.__createdAt || 0) < 400) return;
+        if (Date.now() - (tb.__createdAt || 0) < 250) return;
         if (isSelecting) removeAllSelected();
         closeToolbar();
     }, { passive: true });
@@ -13999,13 +14006,13 @@ document.addEventListener('scroll', (e) => {
     if (!(el instanceof Element) || el === pageCenter) return;
     const last = selScrollTops.get(el) ?? el.scrollTop;
     selScrollTops.set(el, el.scrollTop);
-    if (Math.abs(el.scrollTop - last) < 3) return;
+    if (Math.abs(el.scrollTop - last) < 1) return;
     if (!isUserScrollOf(el)) return;   // défilement fait par l'app (sidebar, notes...) : la barre reste
     if (isSelectingDrag || (isLongPressing && selTouchActive)) return;
     const tb = document.querySelector('.toolbar:not([data-status="closing"])');
     if (!tb || tb.contains(el)) return;
     if (keepSelectionOnScroll(tb)) return;
-    if (Date.now() - (tb.__createdAt || 0) < 400) return;
+    if (Date.now() - (tb.__createdAt || 0) < 250) return;
     if (isSelecting) removeAllSelected();
     closeToolbar();
 }, true);

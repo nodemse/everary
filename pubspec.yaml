@@ -1,6 +1,6 @@
 name: everary
 description: "Everary est une application pour enrichir sa spiritualité au quotidien. Grâce à une interface moderne, une navigation rapide et des fonctionnalités spécialement conçues pour les besoins des Témoins de Jéhovah, Everary facilite l'étude personnelle, la consultation des publications et l'organisation de ses activités spirituelles."
-version: 2.3.0+20300
+version: 2.3.1+20301
 publish_to: "none"
 
 environment:
@@ -153,8 +153,10 @@ msix_config:
   publisher_display_name: Noam
   identity_name: app.nodemse.everary
   logo_path: assets/icons/everary_desktop.png
-  msix_version: 2.3.0.0
+  msix_version: 2.3.1.0
   capabilities: internetClient
+  # Fichiers associés à l'app (« Ouvrir avec Everary ») : le chemin est passé en argument et importé au lancement
+  file_extension: .jwpub, .jwlibrary, .jwlplaylist, .everary
 
 flutter:
   uses-material-design: true

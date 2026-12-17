@@ -161,14 +161,27 @@ class _CongregationsPageState extends State<CongregationsPage> {
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          const SizedBox(height: 12),
           TextField(
             controller: nameController,
-            decoration: InputDecoration(labelText: i18n().congregations_name),
+            textCapitalization: TextCapitalization.words,
+            decoration: InputDecoration(
+              labelText: i18n().congregations_name,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+            ),
           ),
+          const SizedBox(height: 20),
           TextField(
             controller: addressController,
-            decoration: InputDecoration(labelText: i18n().profile_address),
+            minLines: 1,
+            maxLines: 3,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(
+              labelText: i18n().profile_address,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+            ),
           ),
+          const SizedBox(height: 8),
         ],
       ),
       buttons: [

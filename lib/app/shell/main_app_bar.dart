@@ -22,6 +22,10 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Color? backgroundColor;
   final PreferredSizeWidget? bottom;
 
+  /// Si non null : un chevron vers le bas est affiché à côté du titre et un appui sur le titre appelle cette fonction
+  /// (sélecteur de semaine / de chapitre et verset).
+  final VoidCallback? onTitleTap;
+
   /// Si non null : peint en cette couleur tous les pixels du bouton retour, du titre et des
   /// actions (ColorFilter srcIn). Le champ de recherche desktop n'est jamais teinté.
   final Color? foregroundTint;
@@ -40,6 +44,7 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.desktopSearchWidget,
     this.bottom,
     this.foregroundTint,
+    this.onTitleTap,
   });
 
   @override
@@ -91,6 +96,21 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
       titleW = tint(Text(title ?? '', style: textStyleTitle));
     }
 
+    // Titre cliquable avec chevron (sélecteur) : seulement pour un titre texte (pas de widget de titre / de recherche desktop)
+    final Widget? titleShown = (onTitleTap != null && titleW != null && titleWidget == null && desktopSearchWidget == null)
+        ? InkWell(
+            onTap: onTitleTap,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(child: titleW),
+                const SizedBox(width: AppSpacing.s4),
+                tint(Icon(JwIcons.chevron_down, size: 18, color: iconsColor ?? theme.iconTheme.color)),
+              ],
+            ),
+          )
+        : titleW;
+
     return AppBar(
       toolbarHeight: AppDimensions.getAppBarHeight(),
       backgroundColor: bgColor,
@@ -124,7 +144,7 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
               },
             ))
           : null,
-      title: titleW,
+      title: titleShown,
       titleSpacing: canPopState ? 0.0 : null,
       actions: [
         // La recherche desktop se place AVANT les boutons

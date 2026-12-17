@@ -40,6 +40,7 @@ import 'package:everary/features/document/models/document.dart';
 import 'package:everary/features/document/models/video_marker.dart';
 import 'package:everary/features/document/pages/document_medias_page.dart';
 import 'package:everary/features/document/widgets/document_dialogs.dart';
+import 'package:everary/features/document/widgets/document_navigator_dialog.dart';
 import 'package:everary/features/publication/pages/publication_search_page.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
@@ -424,6 +425,19 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
     }
   }
 
+  /// Sélecteur du titre : saute à la semaine / au chapitre choisi (et au verset pour la Bible).
+  Future<void> _openDocumentNavigator() async {
+    final res = await showDocumentNavigatorDialog(context, widget.publication);
+    if (res == null || !mounted) return;
+    final dm = widget.publication.documentsManager;
+    if (dm == null) return;
+    if (res.documentIndex != dm.selectedDocumentId) {
+      await widget.jumpToPage(res.documentIndex, startBlockId: res.verse, endBlockId: res.verse);
+    } else if (res.verse != null) {
+      widget.jumpToBlockId(res.verse!, res.verse!);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final dm = widget.publication.documentsManager;
@@ -447,6 +461,8 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                 color: Theme.of(context).appBarTheme.backgroundColor,
                 child: AppSearchBar(
                   title: _title,
+                  // Chevron vers le bas à côté du titre : sélecteur de semaine (réunions) ou de chapitre / verset (Bible)
+                  onTitleTap: (!widget.isAlert && documentNavigatorAvailable(widget.publication)) ? _openDocumentNavigator : null,
                   // Alertes d'information : pas de recherche (loupe masquée)
                   enableSearch: !widget.isAlert,
                   // En ligne : sous-titre du document (ex. « Réveillez-vous ! 2004 | 22 avril »), sinon titre court
