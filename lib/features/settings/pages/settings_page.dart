@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:everary/features/publication_editor/pages/publication_projects_page.dart';
 import 'package:everary/app/startup/copy_assets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -1246,6 +1247,13 @@ class _SettingsPageState extends State<SettingsPage>
           subtitle: i18n().widget_settings_subtitle,
           onTap: () => showPage(const WidgetsPage()),
         ),
+
+      // Éditeur de publications .jwpub (écriture visuelle + génération du fichier)
+      SettingsTile(
+        title: 'Créer une publication',
+        subtitle: 'Écrire une publication avec un éditeur visuel et générer un fichier .jwpub',
+        onTap: () => showPage(const PublicationProjectsPage()),
+      ),
 
       const Divider(),
 

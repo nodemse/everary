@@ -13,6 +13,8 @@ dependencies:
   
   # --- Core ---
   intl: ^0.20.3
+  jwpub_builder:
+    path: packages/jwpub_builder
   collection: ^1.19.1
   uuid: ^4.7.0
 

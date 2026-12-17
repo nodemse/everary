@@ -1,0 +1,29 @@
+/* Éditeur de publication : seule la barre d'outils est propre à l'éditeur ; le contenu est rendu par collector.css. */
+html, body { margin: 0; height: 100%; }
+body { overflow: hidden; -webkit-text-size-adjust: 100%; }
+#ed-toolbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; gap: 4px;
+  padding: 6px 8px; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch;
+  background: #f1f1f1; border-bottom: 1px solid rgba(0,0,0,.15); font: 14px/1.2 Roboto, Arial, sans-serif;
+}
+.cc-theme--dark #ed-toolbar { background: #1f1f1f; border-bottom-color: rgba(255,255,255,.18); }
+#ed-toolbar button, #ed-toolbar select {
+  flex: 0 0 auto; height: 34px; min-width: 34px; padding: 0 10px; border-radius: 6px; cursor: pointer;
+  border: 1px solid rgba(0,0,0,.2); background: #fff; color: #222; font: inherit;
+}
+.cc-theme--dark #ed-toolbar button, .cc-theme--dark #ed-toolbar select { background: #2b2b2b; color: #eee; border-color: rgba(255,255,255,.25); }
+#ed-toolbar button:active { background: #d8e4f5; }
+#ed-toolbar .ed-sep { flex: 0 0 1px; align-self: stretch; margin: 2px 4px; background: rgba(0,0,0,.2); }
+#ed-toolbar .ed-b { font-weight: 700; } #ed-toolbar .ed-i { font-style: italic; }
+#ed-scroll { position: absolute; top: 48px; left: 0; right: 0; bottom: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+#ed-article { max-width: 760px; margin: 0 auto; padding: 8px 16px 40vh; min-height: 100%; outline: none; box-sizing: border-box; }
+#ed-article[contenteditable="false"] { padding-top: 8px; }
+/* éléments non éditables */
+#ed-article .parNum, #ed-article .gen-field, #ed-article img { -webkit-user-select: none; user-select: none; }
+#ed-article .gen-field { outline: 1px dashed rgba(127,127,127,.5); outline-offset: 2px; }
+#ed-article .gen-field textarea { width: 100%; min-height: 56px; pointer-events: none; opacity: .75; }
+#ed-article .groupFootnote { margin-top: 2em; padding-top: .5em; border-top: 1px solid rgba(127,127,127,.4); }
+#ed-article .groupFootnote::before { content: 'NOTES DE BAS DE PAGE'; display: block; font: 11px Roboto, sans-serif; color: #888; margin-bottom: 4px; }
+#ed-article img.ed-selected { outline: 3px solid #4a6da7; }
+#ed-article a.b { text-decoration: underline; }
+#ed-article:empty::before { content: 'Écrivez ici…'; color: #999; }

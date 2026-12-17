@@ -39,10 +39,10 @@ Exemple réel (champs essentiels) :
 ```json
 {
   "name": "gwt_F.jwpub",
-  "hash": "64d5bf21…",                 // SHA-256 (hex) de l'archive `contents`  ❓
+  "hash": "64d5bf21…",                 // ✅ SHA-256 (hex) du fichier `contents`
   "timestamp": "2026-12-04T13:49:24Z",
   "version": 1,
-  "expandedSize": 52274120,            // taille décompressée de `contents`  ❓
+  "expandedSize": 52274120,            // ✅ somme des tailles décompressées des fichiers de `contents`
   "contentFormat": "z-a",
   "htmlValidated": true,
   "mepsPlatformVersion": "2.10",
@@ -58,7 +58,7 @@ Exemple réel (champs essentiels) :
     "symbol": "gwt", "uniqueEnglishSymbol": "gwt", "uniqueSymbol": "gwt",
     "undatedSymbol": "gwt", "englishSymbol": "gwt",
     "language": 3,                     // index de langue MEPS (3 = français)
-    "hash": "08230c04…",               // SHA-1 (hex) du fichier .db  ❓
+    "hash": "08230c04…",               // ✅ SHA-1 (hex) du fichier .db ; images[].signature = SHA-1 du fichier + ":largeur:hauteur"
     "timestamp": "2026-12-04T13:49:24Z",
     "minPlatformVersion": 1,
     "schemaVersion": 9,                // = Publication.VersionNumber dans la base
@@ -188,7 +188,7 @@ Un document (chapitre/livre/article) est un fragment HTML **sans `<html>`/`<body
 
 ## 5. La base SQLite — tables
 
-Schéma complet : **52 tables** (dont `sqlite_stat1`) et 23 index. Le schéma est identique d'une publication à l'autre (`Publication.VersionNumber = 9`). **L'encodeur doit recopier le schéma tel quel** (gabarit `CREATE TABLE`), puis remplir uniquement les tables ci-dessous.
+Schéma complet : **51 tables** (+ `sqlite_stat1`, facultative) et 22 index. Le schéma est identique d'une publication à l'autre (`Publication.VersionNumber = 9`). **L'encodeur doit recopier le schéma tel quel** (gabarit `CREATE TABLE`), puis remplir uniquement les tables ci-dessous.
 
 ### 5.1 Tables obligatoires (remplies dans `gwt`)
 
@@ -331,7 +331,7 @@ ENTRÉE : fichier .docx  +  métadonnées (symbole, langue, année, titre) + ima
 5. Calculer les positions d'octets des paragraphes → DocumentParagraph.
 6. Chiffrer chaque HTML (§3) → Document.Content ; idem notes, questions, légendes.
 7. Remplir Publication, Document, TDM (PublicationView*), Multimedia, TextUnit… (§5).
-8. Créer le .db SQLite à partir du schéma de référence (52 tables + index).
+8. Créer le .db SQLite à partir du schéma de référence (51 tables + index).
 9. ZIP des fichiers du .db + images → `contents` (sans extension).
 10. Générer manifest.json (hash, tailles, timestamp, images).
 11. ZIP (manifest.json + contents) → `{symbole}_{langue}.jwpub`.
@@ -370,7 +370,21 @@ lib/features/jwpub_builder/
     jwpub_crypto.dart       dérivation clé/IV + compress→AES-CBC (correct)
     jwpub_packer.dart       manifest.json + contents → .jwpub
   pages/         assistant : choisir .docx → métadonnées → aperçu → exporter .jwpub
-assets/jwpub_schema.sql      schéma des 52 tables extrait de gwt_F.db
+assets/jwpub_schema.sql      schéma des 51 tables extrait de gwt_F.db
 ```
 
 Un test d'intégration rouvrira le `.jwpub` généré avec le décodeur d'Everary (`jwpubUnzip` + `decodeBlobContent`) pour vérifier l'aller-retour.
+
+
+---
+
+## 10. Vérifications complémentaires (✅ confirmées sur `w_F_202610.jwpub`)
+
+- `manifest.hash` = SHA-256 de `contents` ; `publication.hash` = SHA-1 du `.db` ; `expandedSize` = somme des tailles décompressées.
+- Dans `contents`, les entrées du zip sont **stockées sans compression** (méthode 0).
+- `Multimedia.CategoryType` : 8 = image de contenu (`_cnt_`), 9 = vignette carrée (`_sqr`), 15 = couverture (`_cvr`).
+- `Document.Type` vaut 0 dans les revues ; `Document.ContentLength` = octets UTF-8 du HTML déchiffré.
+- Les `<span class="parNum">` sont **vides** dans les publications officielles (le numéro est affiché par le lecteur). L'éditeur Everary y écrit le numéro pour qu'il s'affiche partout.
+- Le chiffrement d'une publication à numéro (`IssueTagNumber ≠ 0`, ex. `w26`, `20261000`) ajoute `_<IssueTagNumber>` à la carte de clé : `3_w26_2026_20261000`.
+- Classes de documents d'une Tour de Garde : `39` couverture, `68` sommaire, `10` chronique, `40` article d'étude, `79` article de fin.
+- Tables **non** générées par l'encodeur (voir `PUBLICATION_EDITOR.md`) : index de recherche, `Extract`, `InternalLink`, `DatedText`, vidéos.
