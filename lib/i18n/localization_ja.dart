@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'localization.dart';
 
 // ignore_for_file: type=lint
@@ -194,7 +195,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get action_delete_media_from_this_publication => 'この出版物のメディア';
 
   @override
-  String get action_delete_media_from_this_publication_uppercase => 'この出版物のメディア';
+  String get action_delete_media_from_this_publication_uppercase =>
+      'この出版物のメディア';
 
   @override
   String get action_delete_note => 'メモを削除する';
@@ -460,10 +462,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get action_personal_data_backup_uppercase => 'バックアップを作成';
 
   @override
-  String get action_personal_data_backup_what_i_have_now => '端末に今あるデータだけをバックアップ';
+  String get action_personal_data_backup_what_i_have_now =>
+      '端末に今あるデータだけをバックアップ';
 
   @override
-  String get action_personal_data_backup_what_i_have_now_uppercase => '端末に今あるデータだけをバックアップ';
+  String get action_personal_data_backup_what_i_have_now_uppercase =>
+      '端末に今あるデータだけをバックアップ';
 
   @override
   String get action_personal_data_delete_backup => 'バックアップを削除';
@@ -487,7 +491,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get action_personal_data_restore_internal_backup => 'バックアップを復元';
 
   @override
-  String get action_personal_data_restore_internal_backup_uppercase => 'バックアップを復元';
+  String get action_personal_data_restore_internal_backup_uppercase =>
+      'バックアップを復元';
 
   @override
   String get action_play => '再生';
@@ -769,7 +774,12 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String label_date_range_two_months(Object day1, Object day2, Object month1, Object month2) {
+  String label_date_range_two_months(
+    Object day1,
+    Object day2,
+    Object month1,
+    Object month2,
+  ) {
     return '$month1$day1日-$month2$day2日';
   }
 
@@ -1273,7 +1283,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get label_yeartext_off => '年句は表示されません。';
 
   @override
-  String labels_media_player_elapsed_time(Object time_elapsed, Object total_duration) {
+  String labels_media_player_elapsed_time(
+    Object time_elapsed,
+    Object total_duration,
+  ) {
     return '$total_duration中$time_elapsed';
   }
 
@@ -1287,19 +1300,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String get labels_this_week => '今週';
 
   @override
-  String get message_access_file_permission_rationale_description => '出版物，メディア，バックアップデータをインポートするためのアクセスです。次の画面で「許可」をタップすると，アクセスが許可されます。';
+  String get message_access_file_permission_rationale_description =>
+      '出版物，メディア，バックアップデータをインポートするためのアクセスです。次の画面で「許可」をタップすると，アクセスが許可されます。';
 
   @override
-  String get message_access_file_permission_rationale_title => 'Everaryがこの端末のファイルにアクセスしようとしています';
+  String get message_access_file_permission_rationale_title =>
+      'Everaryがこの端末のファイルにアクセスしようとしています';
 
   @override
-  String get message_accessibility_narrator_enabled => 'ナレーター機能が有効になっていると，ハイライト機能は使えません。';
+  String get message_accessibility_narrator_enabled =>
+      'ナレーター機能が有効になっていると，ハイライト機能は使えません。';
 
   @override
-  String get message_accessibility_talkback_enabled => 'TalkBack（音声読み上げ機能）が有効になっていると，ハイライト機能は使えません。';
+  String get message_accessibility_talkback_enabled =>
+      'TalkBack（音声読み上げ機能）が有効になっていると，ハイライト機能は使えません。';
 
   @override
-  String get message_accessibility_voiceover_enabled => 'VoiceOver（画面読み上げ機能）が有効になっていると，ハイライト機能は使えません。';
+  String get message_accessibility_voiceover_enabled =>
+      'VoiceOver（画面読み上げ機能）が有効になっていると，ハイライト機能は使えません。';
 
   @override
   String get message_added_to_playlist => 'プレイリストに追加されました';
@@ -1313,7 +1331,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_auto_update_pubs => '今後，コンテンツを自動的に更新しますか？';
 
   @override
-  String get message_backup_create_explanation => 'メモ，タグ，ハイライト，お気に入り，ブックマークをバックアップファイルに保存します。';
+  String get message_backup_create_explanation =>
+      'メモ，タグ，ハイライト，お気に入り，ブックマークをバックアップファイルに保存します。';
 
   @override
   String get message_clear_cache => 'キャッシュをクリアしています...';
@@ -1349,7 +1368,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_coaching_more_button => 'その他ボタン';
 
   @override
-  String get message_coaching_more_button_description => '「削除」などのオプションを見たい時にタップします。';
+  String get message_coaching_more_button_description =>
+      '「削除」などのオプションを見たい時にタップします。';
 
   @override
   String get message_coaching_next_prev_marker => '前後のマーカーに移動';
@@ -1364,10 +1384,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_coaching_play_pause_description => '2本指でタップ';
 
   @override
-  String get message_coaching_playlists => '動画，オーディオファイル，画像をプレイリストに追加できます。作成したプレイリストは「個人研究」タブで確認・編集できます。';
+  String get message_coaching_playlists =>
+      '動画，オーディオファイル，画像をプレイリストに追加できます。作成したプレイリストは「個人研究」タブで確認・編集できます。';
 
   @override
-  String get message_coaching_publications_download => 'ビデオを入手するには，まずそれぞれの出版物をダウンロードしてください。';
+  String get message_coaching_publications_download =>
+      'ビデオを入手するには，まずそれぞれの出版物をダウンロードしてください。';
 
   @override
   String get message_confirm_delete => '削除してもよろしいですか？';
@@ -1379,13 +1401,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_content_not_available => 'このコンテンツは利用できません。';
 
   @override
-  String get message_content_not_available_in_selected_language => '選択されている言語では利用できないコンテンツがあります。';
+  String get message_content_not_available_in_selected_language =>
+      '選択されている言語では利用できないコンテンツがあります。';
 
   @override
   String get message_delete_failure_title => '削除失敗';
 
   @override
-  String get message_delete_publication_media => 'この出版物には，メディアのコンテンツが1個含まれています。削除しますか。';
+  String get message_delete_publication_media =>
+      'この出版物には，メディアのコンテンツが1個含まれています。削除しますか。';
 
   @override
   String message_delete_publication_media_multiple(Object count) {
@@ -1414,10 +1438,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_download_from_jworg_title => 'JW.ORGからファイルをダウンロード';
 
   @override
-  String get message_download_publications_for_meeting => '集会で使用する出版物をダウンロードしてください。';
+  String get message_download_publications_for_meeting =>
+      '集会で使用する出版物をダウンロードしてください。';
 
   @override
-  String get message_download_research_guide => '最新のリサーチガイドをダウンロードすると，役立つ資料を見ることができます。';
+  String get message_download_research_guide =>
+      '最新のリサーチガイドをダウンロードすると，役立つ資料を見ることができます。';
 
   @override
   String get message_download_will_close_item => 'ダウンロードを始めると，このコンテンツは終了します。';
@@ -1448,7 +1474,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_file_failed => 'インポートされなかったファイル: 1';
 
   @override
-  String get message_file_found => 'この場所には，Everaryにインポートできるファイルが他にも1個あります。今すぐインポートしますか？';
+  String get message_file_found =>
+      'この場所には，Everaryにインポートできるファイルが他にも1個あります。今すぐインポートしますか？';
 
   @override
   String message_file_found_multiple(Object number) {
@@ -1489,7 +1516,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_file_missing_pub_title => '出版物がインストールされていません';
 
   @override
-  String get message_file_not_recognized => 'このファイルはEveraryのコンテンツに対応していません。該当する出版物を先にダウンロードするか，別のファイルを選択してください。';
+  String get message_file_not_recognized =>
+      'このファイルはEveraryのコンテンツに対応していません。該当する出版物を先にダウンロードするか，別のファイルを選択してください。';
 
   @override
   String get message_file_not_recognized_title => '対応していないファイル';
@@ -1524,37 +1552,44 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_full_screen_top_swipe => '全画面表示を終了するには，下にスワイプします。';
 
   @override
-  String get message_help_us_improve => '前回Everaryが予期せずに終了しました。原因の診断に役立つ情報を開発者に提供しますか。この情報はアプリ性能の向上に役立ちます。';
+  String get message_help_us_improve =>
+      '前回Everaryが予期せずに終了しました。原因の診断に役立つ情報を開発者に提供しますか。この情報はアプリ性能の向上に役立ちます。';
 
   @override
   String get message_help_us_improve_title => '診断データを提供';
 
   @override
-  String get message_import_jwlsl_playlist => 'このバックアップファイルには，手話用Everaryで作成されたプレイリストが含まれています。インポートしますか？';
+  String get message_import_jwlsl_playlist =>
+      'このバックアップファイルには，手話用Everaryで作成されたプレイリストが含まれています。インポートしますか？';
 
   @override
   String get message_install_failure => 'インストールを完了できませんでした。';
 
   @override
-  String get message_install_failure_description => 'この出版物をEveraryに読み込むことができませんでした。ダウンロードと読み込みをもう一度やり直してください。';
+  String get message_install_failure_description =>
+      'この出版物をEveraryに読み込むことができませんでした。ダウンロードと読み込みをもう一度やり直してください。';
 
   @override
   String get message_install_failure_title => 'インストールに失敗しました';
 
   @override
-  String get message_install_latest => 'この出版物をインストールするには，Everaryアプリを最新版に更新してください。';
+  String get message_install_latest =>
+      'この出版物をインストールするには，Everaryアプリを最新版に更新してください。';
 
   @override
-  String get message_install_media_extensions => 'このファイルを使用するには，Microsoft Storeから「HEIF 画像拡張機能」と「HEVC ビデオ拡張機能」をインストールしてください。';
+  String get message_install_media_extensions =>
+      'このファイルを使用するには，Microsoft Storeから「HEIF 画像拡張機能」と「HEVC ビデオ拡張機能」をインストールしてください。';
 
   @override
-  String get message_install_study_edition => '「新世界訳聖書」のブックマーク，ハイライト，メモの全てが，スタディー版でも見れるようにコピーされます。';
+  String get message_install_study_edition =>
+      '「新世界訳聖書」のブックマーク，ハイライト，メモの全てが，スタディー版でも見れるようにコピーされます。';
 
   @override
   String get message_install_study_edition_title => 'スタディー版をインストールする';
 
   @override
-  String get message_install_success_study_edition => '「新世界訳聖書」のハイライトとメモをスタディー版にコピーしました。';
+  String get message_install_success_study_edition =>
+      '「新世界訳聖書」のハイライトとメモをスタディー版にコピーしました。';
 
   @override
   String get message_install_success_title => 'インストール完了';
@@ -1563,7 +1598,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_installing => '読み込み中…';
 
   @override
-  String get message_item_unavailable => '現在，このファイルは利用できません。後でもう一度お試しください。または，このファイルが端末に保存されているなら，インポートしてください。';
+  String get message_item_unavailable =>
+      '現在，このファイルは利用できません。後でもう一度お試しください。または，このファイルが端末に保存されているなら，インポートしてください。';
 
   @override
   String get message_item_unavailable_title => '利用できないファイル';
@@ -1577,7 +1613,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_large_file_warning_title => '容量の大きなファイル';
 
   @override
-  String get message_media_starting_may_2016 => '集会で用いる出版物にメディアが含まれるようになるのは，2016年5月以降です。';
+  String get message_media_starting_may_2016 =>
+      '集会で用いる出版物にメディアが含まれるようになるのは，2016年5月以降です。';
 
   @override
   String message_media_up_next(Object title) {
@@ -1585,13 +1622,15 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get message_migration_failure_study_edition => '「新世界訳聖書」のハイライトとメモをスタディー版にコピーできませんでした。再試行するにはスタディー版を削除し，もう一度ダウンロードしてください。';
+  String get message_migration_failure_study_edition =>
+      '「新世界訳聖書」のハイライトとメモをスタディー版にコピーできませんでした。再試行するにはスタディー版を削除し，もう一度ダウンロードしてください。';
 
   @override
   String get message_migration_failure_title => 'コピー失敗';
 
   @override
-  String get message_migration_study_edition => 'メモとハイライトをスタディー版にコピーしています。しばらくお待ちください。これには多少時間がかかります。';
+  String get message_migration_study_edition =>
+      'メモとハイライトをスタディー版にコピーしています。しばらくお待ちください。これには多少時間がかかります。';
 
   @override
   String get message_missing_download_location => '「設定」でダウンロードする場所を選択してください。';
@@ -1621,7 +1660,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_no_internet_audio => '朗読版があるかを確認するにはインターネットに接続してください。';
 
   @override
-  String get message_no_internet_audio_programs => 'オーディオ・プログラムを聞くには，インターネットに接続してください。';
+  String get message_no_internet_audio_programs =>
+      'オーディオ・プログラムを聞くには，インターネットに接続してください。';
 
   @override
   String get message_no_internet_connection => 'インターネットに接続してください。';
@@ -1704,13 +1744,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_no_videos => 'この言語のビデオはありません。';
 
   @override
-  String get message_no_wifi_connection => 'データ通信料が発生する可能性があります。「設定」から，モバイルデータ通信の使用を常に有効にできます。再生しますか。';
+  String get message_no_wifi_connection =>
+      'データ通信料が発生する可能性があります。「設定」から，モバイルデータ通信の使用を常に有効にできます。再生しますか。';
 
   @override
-  String get message_no_wifi_connection_missing_items => '全てを再生するには，幾つかのアイテムをストリーミングで再生する必要があります。データ通信料が発生する可能性があります。続行しますか。';
+  String get message_no_wifi_connection_missing_items =>
+      '全てを再生するには，幾つかのアイテムをストリーミングで再生する必要があります。データ通信料が発生する可能性があります。続行しますか。';
 
   @override
-  String get message_not_enough_storage => 'ストレージに十分な空き容量がありません。「設定」からストレージの管理を行ってください。';
+  String get message_not_enough_storage =>
+      'ストレージに十分な空き容量がありません。「設定」からストレージの管理を行ってください。';
 
   @override
   String get message_not_enough_storage_title => '空き容量不足';
@@ -1719,10 +1762,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_offline_mode_enabled => 'オフラインモードが有効になりました';
 
   @override
-  String get message_offline_mode => 'Everaryでのインターネット接続が無効になっています。インターネット接続を許可しますか。';
+  String get message_offline_mode =>
+      'Everaryでのインターネット接続が無効になっています。インターネット接続を許可しますか。';
 
   @override
-  String get message_offline_mode_multiple_items => 'Everaryでのインターネット接続が無効になっています。全てを再生するには，インターネット経由のストリーミングが必要です。';
+  String get message_offline_mode_multiple_items =>
+      'Everaryでのインターネット接続が無効になっています。全てを再生するには，インターネット経由のストリーミングが必要です。';
 
   @override
   String message_offline_terms(Object url) {
@@ -1739,25 +1784,31 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_permission_title => 'アクセスの許可';
 
   @override
-  String get message_personal_data_backup_confirmation => 'バックアップを作成しないとメモやハイライトを復元できなくなります。バックアップを作成することをお勧めします。';
+  String get message_personal_data_backup_confirmation =>
+      'バックアップを作成しないとメモやハイライトを復元できなくなります。バックアップを作成することをお勧めします。';
 
   @override
-  String get message_personal_data_backup_found_description => 'アプリの更新の際に失われたメモとハイライトのデータを復元できます。どちらのデータをバックアップしますか。';
+  String get message_personal_data_backup_found_description =>
+      'アプリの更新の際に失われたメモとハイライトのデータを復元できます。どちらのデータをバックアップしますか。';
 
   @override
   String get message_personal_data_backup_found_title => 'バックアップファイルがあります';
 
   @override
-  String get message_personal_data_delete_backup => '失われたメモやハイライトのデータは復元できなくなります。削除しますか。';
+  String get message_personal_data_delete_backup =>
+      '失われたメモやハイライトのデータは復元できなくなります。削除しますか。';
 
   @override
-  String get message_personal_data_not_enough_storage => 'Everaryをうまく起動できません。ストレージに十分な空き容量がない可能性があります。';
+  String get message_personal_data_not_enough_storage =>
+      'Everaryをうまく起動できません。ストレージに十分な空き容量がない可能性があります。';
 
   @override
-  String get message_personal_data_restore_internal_backup_description => 'アプリの更新の際に失われたメモとハイライトが自動的にバックアップされています。バックアップを復元しますか。';
+  String get message_personal_data_restore_internal_backup_description =>
+      'アプリの更新の際に失われたメモとハイライトが自動的にバックアップされています。バックアップを復元しますか。';
 
   @override
-  String get message_personal_data_update_fail_description => 'アプリの更新の時にメモやハイライトの一部が失われました。メモとハイライトのバックアップを作成しておけば，次のアプリの更新の時に復元できるかもしれません。';
+  String get message_personal_data_update_fail_description =>
+      'アプリの更新の時にメモやハイライトの一部が失われました。メモとハイライトのバックアップを作成しておけば，次のアプリの更新の時に復元できるかもしれません。';
 
   @override
   String get message_personal_data_update_fail_title => '申し訳ありません…';
@@ -1769,16 +1820,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_please_select_a_bible => 'まず聖書をダウンロードしましょう';
 
   @override
-  String get message_privacy_settings => 'アプリがきちんと動作するために必須のデータが，お使いのデバイスと開発者の間でやり取りされます。さらに，アプリをさらに使いやすいものにするために，アプリの使用に関するデータも収集されます。診断に役立つデータやアプリの使用に関するデータは，「受け入れる」か「受け入れない」かを選ぶことができます。「受け入れる」をクリックすると，アプリの性能や使いやすさを向上させるために開発者がこのデータを使用することに同意したことになります。このデータが販売されたり商業目的で利用されたりすることは決してありません。データの使用に関してさらに知りたい場合や，細かな設定をしたい場合には，下にある「カスタマイズ」をクリックするか，アプリの「設定」ページをご覧ください。';
+  String get message_privacy_settings =>
+      'アプリがきちんと動作するために必須のデータが，お使いのデバイスと開発者の間でやり取りされます。さらに，アプリをさらに使いやすいものにするために，アプリの使用に関するデータも収集されます。診断に役立つデータやアプリの使用に関するデータは，「受け入れる」か「受け入れない」かを選ぶことができます。「受け入れる」をクリックすると，アプリの性能や使いやすさを向上させるために開発者がこのデータを使用することに同意したことになります。このデータが販売されたり商業目的で利用されたりすることは決してありません。データの使用に関してさらに知りたい場合や，細かな設定をしたい場合には，下にある「カスタマイズ」をクリックするか，アプリの「設定」ページをご覧ください。';
 
   @override
   String get message_privacy_settings_title => 'プライバシー設定';
 
   @override
-  String get message_publication_no_videos => 'この出版物にはビデオがありません。この出版物は，このアプリの他の機能をサポートするために使われている可能性があります。';
+  String get message_publication_no_videos =>
+      'この出版物にはビデオがありません。この出版物は，このアプリの他の機能をサポートするために使われている可能性があります。';
 
   @override
-  String get message_publication_unavailable => '現在このコンテンツを利用できません。後でもう一度お試しください。';
+  String get message_publication_unavailable =>
+      '現在このコンテンツを利用できません。後でもう一度お試しください。';
 
   @override
   String get message_publication_unavailable_title => 'このコンテンツはご利用いただけません';
@@ -1795,13 +1849,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_restore_a_backup_explanation => 'この端末の個人研究データを上書きします。';
 
   @override
-  String get message_restore_confirm_explanation => 'この端末のメモ，タグ，ハイライト，お気に入り，ブックマーク，プレイリストを上書きします。';
+  String get message_restore_confirm_explanation =>
+      'この端末のメモ，タグ，ハイライト，お気に入り，ブックマーク，プレイリストを上書きします。';
 
   @override
-  String get message_restore_confirm_explanation_playlists => 'この端末のプレイリストを上書きします。';
+  String get message_restore_confirm_explanation_playlists =>
+      'この端末のプレイリストを上書きします。';
 
   @override
-  String get message_restore_confirm_explanation_updated => 'この端末のメモ，タグ，ハイライト，お気に入り，ブックマーク，プレイリストを以下のデータで上書きします。';
+  String get message_restore_confirm_explanation_updated =>
+      'この端末のメモ，タグ，ハイライト，お気に入り，ブックマーク，プレイリストを以下のデータで上書きします。';
 
   @override
   String get message_restore_failed => '復元に失敗しました';
@@ -1839,7 +1896,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_setting_up => '設定中...';
 
   @override
-  String get message_sideload_older_than_current => 'ファイルはインストールされませんでした。お使いの端末には，この出版物の同じバージョンかもっと新しいバージョンがすでにインストールされています。';
+  String get message_sideload_older_than_current =>
+      'ファイルはインストールされませんでした。お使いの端末には，この出版物の同じバージョンかもっと新しいバージョンがすでにインストールされています。';
 
   @override
   String message_sideload_overwrite(Object title) {
@@ -1847,7 +1905,8 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get message_sideload_unsupported_version => 'このファイルはこのバージョンのEveraryではサポートされていません。';
+  String get message_sideload_unsupported_version =>
+      'このファイルはこのバージョンのEveraryではサポートされていません。';
 
   @override
   String get message_still_watching => '視聴していない場合は終了してください。';
@@ -1862,7 +1921,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_support_code_invalid_title => '無効なコード';
 
   @override
-  String get message_support_enter_code => 'サポートコードがあるなら，以下の欄に入力し，サポートモードを有効にしてください。';
+  String get message_support_enter_code =>
+      'サポートコードがあるなら，以下の欄に入力し，サポートモードを有効にしてください。';
 
   @override
   String get message_support_read_help => 'Everaryに関するよくある質問はjw.orgに載せられています。';
@@ -1880,7 +1940,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_tap_verse_number => '節番号をタップしてください。';
 
   @override
-  String get message_terms_accept => '「受け入れる」を選択すると，この利用規約に同意したことになります。利用規約と「プライバシーに関する方針」は，このアプリの「設定」ページからいつでも確認できます。';
+  String get message_terms_accept =>
+      '「受け入れる」を選択すると，この利用規約に同意したことになります。利用規約と「プライバシーに関する方針」は，このアプリの「設定」ページからいつでも確認できます。';
 
   @override
   String get message_terms_of_use => '利用規約をご確認ください。受け入れる前に，規約を全てお読みください。';
@@ -1905,7 +1966,8 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get message_update_android_webview => 'コンテンツをきちんと表示するには，Playストアから「AndroidシステムのWebView」か「Google Chrome」の最新版をインストールしてください。';
+  String get message_update_android_webview =>
+      'コンテンツをきちんと表示するには，Playストアから「AndroidシステムのWebView」か「Google Chrome」の最新版をインストールしてください。';
 
   @override
   String get message_update_app => '新しいコンテンツを入手するには、Everaryのバージョンアップが必要です。';
@@ -1919,7 +1981,8 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get message_update_os_description => 'Everaryを安全で信頼できる状態に保つために，アプリの最小要件が時折引き上げられます。可能なら，お使いの端末のOSを最新のバージョンに更新してください。端末のOSが最小要件を満たさない場合も，しばらくの間はアプリを使用できるかもしれません。ただし，アプリを更新することはできなくなります。';
+  String get message_update_os_description =>
+      'Everaryを安全で信頼できる状態に保つために，アプリの最小要件が時折引き上げられます。可能なら，お使いの端末のOSを最新のバージョンに更新してください。端末のOSが最小要件を満たさない場合も，しばらくの間はアプリを使用できるかもしれません。ただし，アプリを更新することはできなくなります。';
 
   @override
   String get message_update_os_title => 'システムアップデートが必要です';
@@ -1975,7 +2038,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_whatsnew_audio_recordings => '聖書や出版物のオーディオ版を再生する';
 
   @override
-  String get message_whatsnew_bible_gem => '聖句を開いて，コンテキストメニューの「宝石」アイコンをタップすると，その節に関連のあるすべての研究用コンテンツ（リサーチガイドにある資料を含む）が表示されます。';
+  String get message_whatsnew_bible_gem =>
+      '聖句を開いて，コンテキストメニューの「宝石」アイコンをタップすると，その節に関連のあるすべての研究用コンテンツ（リサーチガイドにある資料を含む）が表示されます。';
 
   @override
   String get message_whatsnew_bookmarks => '選択したテキストにブックマークを付けられます。';
@@ -1993,13 +2057,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_whatsnew_highlight => '長押ししてドラッグするとハイライトを付けられます。';
 
   @override
-  String get message_whatsnew_highlight_textselection => '個人研究をしながらハイライトを付けられます。';
+  String get message_whatsnew_highlight_textselection =>
+      '個人研究をしながらハイライトを付けられます。';
 
   @override
   String get message_whatsnew_home => 'ホームセクションには，あなたが一番よく使うものが表示されます。';
 
   @override
-  String get message_whatsnew_many_sign_languages => 'いろいろな手話言語のビデオをダウンロードできるようになりました。';
+  String get message_whatsnew_many_sign_languages =>
+      'いろいろな手話言語のビデオをダウンロードできるようになりました。';
 
   @override
   String get message_whatsnew_media => 'メディアセクションで，ビデオやオーディオ・プログラムを視聴できます';
@@ -2014,16 +2080,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_whatsnew_playlists => 'プレイリストを作成して，お気に入りのビデオを登録できます。';
 
   @override
-  String get message_whatsnew_research_guide => 'リサーチガイドをダウンロードすると，聖書のスタディー・ペインで参照資料を見ることができます。';
+  String get message_whatsnew_research_guide =>
+      'リサーチガイドをダウンロードすると，聖書のスタディー・ペインで参照資料を見ることができます。';
 
   @override
   String get message_whatsnew_sign_language => '手話の出版物も見られるようになりました。';
 
   @override
-  String get message_whatsnew_sign_language_migration => '以前のバージョンからダウンロード済みのビデオを移行中です。しばらくお待ちください。これには多少時間がかかります。';
+  String get message_whatsnew_sign_language_migration =>
+      '以前のバージョンからダウンロード済みのビデオを移行中です。しばらくお待ちください。これには多少時間がかかります。';
 
   @override
-  String get message_whatsnew_stream => '全てのビデオや歌で，ストリーミング再生するかダウンロードするかを選択できます。';
+  String get message_whatsnew_stream =>
+      '全てのビデオや歌で，ストリーミング再生するかダウンロードするかを選択できます。';
 
   @override
   String get message_whatsnew_stream_video => 'ビデオのストリーミング再生とダウンロードが可能です。';
@@ -2035,7 +2104,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_whatsnew_take_notes => '個人研究をしながらメモを作成できます';
 
   @override
-  String get message_whatsnew_tap_longpress => 'タップするとストリーミング再生できます。長押しまたは右クリックでダウンロードできます。';
+  String get message_whatsnew_tap_longpress =>
+      'タップするとストリーミング再生できます。長押しまたは右クリックでダウンロードできます。';
 
   @override
   String message_whatsnew_title(Object version) {
@@ -2043,16 +2113,19 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get messages_coaching_appearance_setting_description => '「設定」で画面表示をライトかダークにできます。';
+  String get messages_coaching_appearance_setting_description =>
+      '「設定」で画面表示をライトかダークにできます。';
 
   @override
-  String get messages_coaching_library_tab_description => '「出版物」タブと「メディア」タブは，「ライブラリー」という新しいタブに統合されました。';
+  String get messages_coaching_library_tab_description =>
+      '「出版物」タブと「メディア」タブは，「ライブラリー」という新しいタブに統合されました。';
 
   @override
   String get messages_convention_releases_prompt => '今年の地区大会にもう出席しましたか？';
 
   @override
-  String get messages_convention_releases_prompt_watched => '今年の地区大会をすでに視聴しましたか？';
+  String get messages_convention_releases_prompt_watched =>
+      '今年の地区大会をすでに視聴しましたか？';
 
   @override
   String get messages_convention_theme_2015 => '「イエスに倣いましょう！」';
@@ -2073,10 +2146,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get messages_empty_favorites => 'お気に入りに追加したアイテムがここに表示されます。';
 
   @override
-  String get messages_help_download_bibles => '他の翻訳をダウンロードするには，聖書の画面から言語ボタンをタップしてください。';
+  String get messages_help_download_bibles =>
+      '他の翻訳をダウンロードするには，聖書の画面から言語ボタンをタップしてください。';
 
   @override
-  String get messages_internal_publication => 'この出版物はエホバの証人の会衆内でのみ使用されるもので，一般向けに配布するものではありません。';
+  String get messages_internal_publication =>
+      'この出版物はエホバの証人の会衆内でのみ使用されるもので，一般向けに配布するものではありません。';
 
   @override
   String get messages_internal_publication_title => 'ダウンロードを続けますか？';
@@ -2629,10 +2704,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settings_auto_update_pubs_wifi_only => 'Wi-Fi接続のみ';
 
   @override
-  String get settings_bad_windows_music_library => 'Windowsのミュージック・ライブラリで保管場所が設定されていません。ファイルエクスプローラで，ミュージック・ライブラリのプロパティを開き，保管場所を設定してください。';
+  String get settings_bad_windows_music_library =>
+      'Windowsのミュージック・ライブラリで保管場所が設定されていません。ファイルエクスプローラで，ミュージック・ライブラリのプロパティを開き，保管場所を設定してください。';
 
   @override
-  String get settings_bad_windows_video_library => 'Windowsのビデオ・ライブラリで保管場所が設定されていません。ファイルエクスプローラで，ビデオ・ライブラリのプロパティを開き，保管場所を設定してください。';
+  String get settings_bad_windows_video_library =>
+      'Windowsのビデオ・ライブラリで保管場所が設定されていません。ファイルエクスプローラで，ビデオ・ライブラリのプロパティを開き，保管場所を設定してください。';
 
   @override
   String get settings_cache => 'キャッシュ';
@@ -2665,7 +2742,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settings_category_playlists_uppercase => 'プレイリスト';
 
   @override
-  String settings_category_privacy_subtitle(Object settings_how_jwl_uses_your_data) {
+  String settings_category_privacy_subtitle(
+    Object settings_how_jwl_uses_your_data,
+  ) {
     return 'アプリがきちんと動作するために必須のデータが，お使いのデバイスと開発者の間でやり取りされます。このデータが販売されたり商業目的で利用されたりすることは決してありません。詳しくは$settings_how_jwl_uses_your_dataをご覧ください。';
   }
 
@@ -2732,13 +2811,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settings_notifications_download_file => 'ダウンロードされたファイルの通知';
 
   @override
-  String get settings_notifications_download_file_subtitle => 'ファイルがダウンロードされるたびに通知が送信されます。';
+  String get settings_notifications_download_file_subtitle =>
+      'ファイルがダウンロードされるたびに通知が送信されます。';
 
   @override
   String get settings_offline_mode => 'オフラインモード';
 
   @override
-  String get settings_offline_mode_subtitle => 'Everaryでのインターネット接続を無効にして，データ通信を節約します。';
+  String get settings_offline_mode_subtitle =>
+      'Everaryでのインターネット接続を無効にして，データ通信を節約します。';
 
   @override
   String get settings_open_source_licenses => 'オープンソースライセンス';
@@ -2759,13 +2840,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settings_send_diagnostic_data => '診断データを提供';
 
   @override
-  String get settings_send_diagnostic_data_subtitle => 'アプリが突然終了した時やエラーが起きた時のデータが開発者に送信されます。このデータはアプリの性能を向上させるためだけに使用されます。';
+  String get settings_send_diagnostic_data_subtitle =>
+      'アプリが突然終了した時やエラーが起きた時のデータが開発者に送信されます。このデータはアプリの性能を向上させるためだけに使用されます。';
 
   @override
   String get settings_send_usage_data => 'アプリの使用に関するデータを提供';
 
   @override
-  String get settings_send_usage_data_subtitle => 'どのようにアプリを使っているかに関するデータが開発者に送信されます。このデータは，アプリのデザイン，性能，安定性などを向上させるためだけに使用されます。';
+  String get settings_send_usage_data_subtitle =>
+      'どのようにアプリを使っているかに関するデータが開発者に送信されます。このデータは，アプリのデザイン，性能，安定性などを向上させるためだけに使用されます。';
 
   @override
   String get settings_start_action => '開いた時の設定';
@@ -2780,7 +2863,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settings_storage_external => 'SDカード';
 
   @override
-  String get settings_storage_folder_title_audio_programs => 'ダウンロードしたオーディオ・プログラムの保存先';
+  String get settings_storage_folder_title_audio_programs =>
+      'ダウンロードしたオーディオ・プログラムの保存先';
 
   @override
   String get settings_storage_folder_title_media => 'ダウンロードしたメディアの保存先';
@@ -2904,7 +2988,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get message_confirm_userdata_reset_title => 'リセットを確認';
 
   @override
-  String get message_confirm_userdata_reset => 'このバックアップをリセットしてもよろしいですか？個人的な学習のデータがすべて失われます。この操作は元に戻せません。';
+  String get message_confirm_userdata_reset =>
+      'このバックアップをリセットしてもよろしいですか？個人的な学習のデータがすべて失われます。この操作は元に戻せません。';
 
   @override
   String get message_exporting_userdata => 'データをエクスポートしています...';
@@ -2921,7 +3006,10 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String message_file_not_supported_2_extensions(Object exention1, Object extention2) {
+  String message_file_not_supported_2_extensions(
+    Object exention1,
+    Object extention2,
+  ) {
     return 'ファイルは $exention1 または $extention2 拡張子を持っている必要があります。';
   }
 
@@ -3103,19 +3191,22 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settings_show_publication_description => '出版物の説明を表示する';
 
   @override
-  String get settings_show_publication_description_subtitle => 'ウェブサイト上の説明をタイトルの下に表示します。';
+  String get settings_show_publication_description_subtitle =>
+      'ウェブサイト上の説明をタイトルの下に表示します。';
 
   @override
   String get settings_show_document_description => 'ドキュメントの説明を表示する';
 
   @override
-  String get settings_show_document_description_subtitle => 'ウェブサイト上の説明をドキュメントの下に表示します。';
+  String get settings_show_document_description_subtitle =>
+      'ウェブサイト上の説明をドキュメントの下に表示します。';
 
   @override
   String get settings_menu_auto_open_single_document => 'ドキュメントを直接開く';
 
   @override
-  String get settings_menu_auto_open_single_document_subtitle => 'ドキュメントが1つしかない場合は、メニューを表示せずに開きます。';
+  String get settings_menu_auto_open_single_document_subtitle =>
+      'ドキュメントが1つしかない場合は、メニューを表示せずに開きます。';
 
   @override
   String get settings_display_preferences_upper => '表示';
@@ -3124,13 +3215,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settings_show_preaching_tab => '「宣教」タブを表示';
 
   @override
-  String get settings_show_preaching_tab_subtitle => 'ナビゲーションバーの「宣教」タブを表示または非表示にします。';
+  String get settings_show_preaching_tab_subtitle =>
+      'ナビゲーションバーの「宣教」タブを表示または非表示にします。';
 
   @override
   String get settings_first_dialog_docked => '最初のウィンドウを下部に固定';
 
   @override
-  String get settings_first_dialog_docked_subtitle => '縦向きでは、最初のウィンドウ(聖句、メモなど)が画面下部に固定され、上に展開します。それ以外ではフローティングウィンドウのままです。反映するには開き直してください。';
+  String get settings_first_dialog_docked_subtitle =>
+      '縦向きでは、最初のウィンドウ(聖句、メモなど)が画面下部に固定され、上に展開します。それ以外ではフローティングウィンドウのままです。反映するには開き直してください。';
 
   @override
   String get settings_new_design => '新デザイン(ベータ)';
@@ -3142,7 +3235,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settings_appearance_frequently_used => '頻繁に使用される出版物';
 
   @override
-  String get settings_appearance_frequently_used_subtitle => 'ホームページの「お気に入り」セクションの下に、最も頻繁に使用される出版物を表示します';
+  String get settings_appearance_frequently_used_subtitle =>
+      'ホームページの「お気に入り」セクションの下に、最も頻繁に使用される出版物を表示します';
 
   @override
   String get action_all_selection => 'すべて選択';
@@ -3213,7 +3307,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get forebears_table_header_rank => '順位';
 
   @override
-  String get forebears_empty_state_text => 'Forebearsで名前または苗字を検索して、世界的な分布を確認してください。';
+  String get forebears_empty_state_text =>
+      'Forebearsで名前または苗字を検索して、世界的な分布を確認してください。';
 
   @override
   String get forebears_type_surname => '苗字';
@@ -3302,7 +3397,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get terms_last_update => '最終更新日：2026年10月13日';
 
   @override
-  String get terms_intro => 'Everaryアプリへようこそ。このアプリをダウンロード、インストール、または使用することにより、利用規約に異議なく同意したものとみなされます。これらの条件に同意されない場合は、アプリを使用しないでください。';
+  String get terms_intro =>
+      'Everaryアプリへようこそ。このアプリをダウンロード、インストール、または使用することにより、利用規約に異議なく同意したものとみなされます。これらの条件に同意されない場合は、アプリを使用しないでください。';
 
   @override
   String get terms_scroll_to_accept => '同意するには、ドキュメントの一番下までスクロールしてください。';
@@ -3314,13 +3410,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get terms_article_1_title => '第1条 – サービスの目的と説明';
 
   @override
-  String get terms_article_1_p1 => 'Everaryは、クリスチャン生活に関連する個人データやコンテンツの管理、閲覧、整理をユーザーが支援することを目的とした、独立したサードパーティアプリです。';
+  String get terms_article_1_p1 =>
+      'Everaryは、クリスチャン生活に関連する個人データやコンテンツの管理、閲覧、整理をユーザーが支援することを目的とした、独立したサードパーティアプリです。';
 
   @override
   String get terms_article_1_notice_title => '提携関係の非該当に関する重要なお知らせ';
 
   @override
-  String get terms_article_1_notice_text => 'Everaryは完全に独立したアプリケーションです。ペンシルベニア州ウオッチタワー・バイブル・アンド・トラクト・ソサエティ（Watch Tower Bible and Tract Society of Pennsylvania）、JW.ORGウェブサイト、あるいはEveraryアプリに関連する他のいかなる組織や公式ブランドとも、提携、関連、承認、支持、後援、または公式なつながりは一切ありません。';
+  String get terms_article_1_notice_text =>
+      'Everaryは完全に独立したアプリケーションです。ペンシルベニア州ウオッチタワー・バイブル・アンド・トラクト・ソサエティ（Watch Tower Bible and Tract Society of Pennsylvania）、JW.ORGウェブサイト、あるいはEveraryアプリに関連する他のいかなる組織や公式ブランドとも、提携、関連、承認、支持、後援、または公式なつながりは一切ありません。';
 
   @override
   String get terms_article_2_title => '第2条 – アクセシビリティとサービスの維持';
@@ -3329,13 +3427,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get terms_article_2_p1 => '発行者は、アプリを利用可能かつ機能的な状態に保つよう努めます。ただし、';
 
   @override
-  String get terms_article_2_p1_highlight => '発行者は、アプリの生涯にわたる維持、継続性、または中断のない可用性をいかなる形でも保証するものではありません。';
+  String get terms_article_2_p1_highlight =>
+      '発行者は、アプリの生涯にわたる維持、継続性、または中断のない可用性をいかなる形でも保証するものではありません。';
 
   @override
   String get terms_article_2_p2_intro => '発行者は、いつでも、予告なしに、補償なしに、以下の権利を留保します：';
 
   @override
-  String get terms_article_2_p2_item1 => 'アプリの全部または一部へのアクセスを変更、一時停止、中断、または完全に停止すること；';
+  String get terms_article_2_p2_item1 =>
+      'アプリの全部または一部へのアクセスを変更、一時停止、中断、または完全に停止すること；';
 
   @override
   String get terms_article_2_p2_item2 => 'アップデート、バグ修正、または保守作業を実施すること。';
@@ -3353,10 +3453,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get terms_article_3_p2_label => '共有の禁止：';
 
   @override
-  String get terms_article_3_p2_text => '発行者の事前の明示的な書面による許可なしに、Everaryアプリのインストールファイル（APKまたはその他の形式）をいかなる形式でも第三者に再配布、共有、再ホスト、販売、賃貸、サブライセンス、または拡散することは固く禁じられています。';
+  String get terms_article_3_p2_text =>
+      '発行者の事前の明示的な書面による許可なしに、Everaryアプリのインストールファイル（APKまたはその他の形式）をいかなる形式でも第三者に再配布、共有、再ホスト、販売、賃貸、サブライセンス、または拡散することは固く禁じられています。';
 
   @override
-  String get terms_article_3_p3 => 'インストールファイルの不正な共有または拡散は、本利用規約の違反を構成し、アプリを使用する権利の即時取り消しにつながる可能性があります。';
+  String get terms_article_3_p3 =>
+      'インストールファイルの不正な共有または拡散は、本利用規約の違反を構成し、アプリを使用する権利の即時取り消しにつながる可能性があります。';
 
   @override
   String get terms_article_4_title => '第4条 – ユーザーデータの管理とバックアップ';
@@ -3365,31 +3467,38 @@ class AppLocalizationsJa extends AppLocalizations {
   String get terms_article_4_p1_label => 'ユーザーの責任：';
 
   @override
-  String get terms_article_4_p1_text => 'ユーザーは、アプリ内で入力、インポート、バックアップ、変更、または操作するデータ、ファイル、およびコンテンツ（特に.jwlibraryファイル）について単独で責任を負います。';
+  String get terms_article_4_p1_text =>
+      'ユーザーは、アプリ内で入力、インポート、バックアップ、変更、または操作するデータ、ファイル、およびコンテンツ（特に.jwlibraryファイル）について単独で責任を負います。';
 
   @override
-  String get terms_article_4_p2_intro => '免責事項：発行者は、以下の場合においていかなる責任も負わないものとします：';
+  String get terms_article_4_p2_intro =>
+      '免責事項：発行者は、以下の場合においていかなる責任も負わないものとします：';
 
   @override
-  String get terms_article_4_p2_item1 => 'データベースまたは個人ファイルの、部分的または全体的な紛失、破損、改ざん、消去、または劣化；';
+  String get terms_article_4_p2_item1 =>
+      'データベースまたは個人ファイルの、部分的または全体的な紛失、破損、改ざん、消去、または劣化；';
 
   @override
   String get terms_article_4_p2_item2 => 'バックアップファイルのインポートまたはエクスポート中の不具合やエラー；';
 
   @override
-  String get terms_article_4_p2_item3 => 'オペレーティングシステム、ユーザーのハードウェア、またはアプリのアップデートの結果として発生する、データベースの非互換性または破損。';
+  String get terms_article_4_p2_item3 =>
+      'オペレーティングシステム、ユーザーのハードウェア、またはアプリのアップデートの結果として発生する、データベースの非互換性または破損。';
 
   @override
-  String get terms_article_4_p3 => 'ユーザーは、安全な外部メディアにデータの定期的かつ独立したバックアップを作成することを強くお勧めします。';
+  String get terms_article_4_p3 =>
+      'ユーザーは、安全な外部メディアにデータの定期的かつ独立したバックアップを作成することを強くお勧めします。';
 
   @override
   String get terms_article_5_title => '第5条 – 個人データと機密保持';
 
   @override
-  String get terms_article_5_p1 => '発行者は使用状況データを一切収集しません：アプリには視聴者測定ツール、広告、追跡機能は組み込まれていません。あなたの個人データ（.jwlibraryファイル、メモなど）はあなたのデバイスに残り、発行者に送信されることはありません。';
+  String get terms_article_5_p1 =>
+      '発行者は使用状況データを一切収集しません：アプリには視聴者測定ツール、広告、追跡機能は組み込まれていません。あなたの個人データ（.jwlibraryファイル、メモなど）はあなたのデバイスに残り、発行者に送信されることはありません。';
 
   @override
-  String get terms_article_5_p2_intro => '処理されるのは以下の情報のみであり、フィードバック機能を使用する場合に限ります：';
+  String get terms_article_5_p2_intro =>
+      '処理されるのは以下の情報のみであり、フィードバック機能を使用する場合に限ります：';
 
   @override
   String get terms_article_5_p2_item1 => '名、姓、生年月日；';
@@ -3398,49 +3507,59 @@ class AppLocalizationsJa extends AppLocalizations {
   String get terms_article_5_p2_item2 => '作成するフィードバックの内容。';
 
   @override
-  String get terms_article_5_p3 => 'この情報は、フィードバックを送信および閲覧できるように「アカウント」を見つけるためにのみ使用されます。販売されることも、賃貸されることも、広告や商業目的で使用されることもありません。';
+  String get terms_article_5_p3 =>
+      'この情報は、フィードバックを送信および閲覧できるように「アカウント」を見つけるためにのみ使用されます。販売されることも、賃貸されることも、広告や商業目的で使用されることもありません。';
 
   @override
-  String get terms_article_5_p4 => 'この処理はあなたの同意に基づいています。この情報はあなたが自発的に入力することによって提供されます。フィードバック機能はオプションであり、なしでもアプリは使用できます。データはこのサービスの運営に必要な期間保存され、簡単な要求により削除されます。';
+  String get terms_article_5_p4 =>
+      'この処理はあなたの同意に基づいています。この情報はあなたが自発的に入力することによって提供されます。フィードバック機能はオプションであり、なしでもアプリは使用できます。データはこのサービスの運営に必要な期間保存され、簡単な要求により削除されます。';
 
   @override
-  String get terms_article_5_p5 => 'GDPRおよび個人情報保護法に基づき、お客様にはデータのアクセス、訂正、消去、異議申し立て、制限、およびポータビリティの権利があります。これらを行使するには、次のアドレスで発行者にお問い合わせください：nodemse.bourmault@gmail.com。また、CNIL（www.cnil.fr）に苦情を申し立てることもできます。';
+  String get terms_article_5_p5 =>
+      'GDPRおよび個人情報保護法に基づき、お客様にはデータのアクセス、訂正、消去、異議申し立て、制限、およびポータビリティの権利があります。これらを行使するには、次のアドレスで発行者にお問い合わせください：nodemse.bourmault@gmail.com。また、CNIL（www.cnil.fr）に苦情を申し立てることもできます。';
 
   @override
   String get terms_article_6_title => '第6条 – サードパーティのコンテンツ';
 
   @override
-  String get terms_article_6_p1 => '本アプリは、第三者に属するコンテンツ（テキスト、出版物、メディアなど）を表示またはアクセスを提供することがあります。これらのコンテンツは所有者の独占的財産であり続け、それぞれの利用規約が適用されます。発行者は、その可用性、正確性、または内容について責任を負いません。';
+  String get terms_article_6_p1 =>
+      '本アプリは、第三者に属するコンテンツ（テキスト、出版物、メディアなど）を表示またはアクセスを提供することがあります。これらのコンテンツは所有者の独占的財産であり続け、それぞれの利用規約が適用されます。発行者は、その可用性、正確性、または内容について責任を負いません。';
 
   @override
   String get terms_article_7_title => '第7条 – 知的財産権';
 
   @override
-  String get terms_article_7_p1 => 'Everaryアプリのアーキテクチャ、構造、デザイン、グラフィカルインターフェース、ソースコードは、オープンソースの要素およびサードパーティ製コンポーネントを除き、発行者の独占的財産です。';
+  String get terms_article_7_p1 =>
+      'Everaryアプリのアーキテクチャ、構造、デザイン、グラフィカルインターフェース、ソースコードは、オープンソースの要素およびサードパーティ製コンポーネントを除き、発行者の独占的財産です。';
 
   @override
-  String get terms_article_7_p2 => '第三者に属するすべての商標、ロゴ、ドメイン名、およびその他の知的財産権の要素（EveraryおよびJW.ORGを含みます）は、それぞれの所有者の独占的財産のままです。';
+  String get terms_article_7_p2 =>
+      '第三者に属するすべての商標、ロゴ、ドメイン名、およびその他の知的財産権の要素（EveraryおよびJW.ORGを含みます）は、それぞれの所有者の独占的財産のままです。';
 
   @override
   String get terms_article_8_title => '第8条 – 責任の制限';
 
   @override
-  String get terms_article_8_p1 => '本アプリは、明示または黙示を問わず、いかなる種類の保証もなく、「現状のまま」（「as is」）および「利用可能な範囲で」提供されます。';
+  String get terms_article_8_p1 =>
+      '本アプリは、明示または黙示を問わず、いかなる種類の保証もなく、「現状のまま」（「as is」）および「利用可能な範囲で」提供されます。';
 
   @override
-  String get terms_article_8_p2 => '法律で認められる範囲において、発行者は、アプリの使用または使用不能に起因する直接的、間接的、付随的、特別、または派生的な損害（データの損失、時間の損失、業務の中断、またはデバイスの不具合を含みますが、これらに限定されません）について、いかなる場合も責任を負わないものとします。';
+  String get terms_article_8_p2 =>
+      '法律で認められる範囲において、発行者は、アプリの使用または使用不能に起因する直接的、間接的、付随的、特別、または派生的な損害（データの損失、時間の損失、業務の中断、またはデバイスの不具合を含みますが、これらに限定されません）について、いかなる場合も責任を負わないものとします。';
 
   @override
   String get terms_article_9_title => '第9条 – 利用規約の変更';
 
   @override
-  String get terms_article_9_p1 => '発行者は、いつでも本利用規約を変更する権利を留保します。変更は、アプリ内またはサービスの公式サポートで公開された時点で有効になります。重要な変更の後、利用規約への再同意を求められる場合があります。変更の公開後にアプリを継続して使用することは、新しい条件の完全かつ全面的な同意を意味します。';
+  String get terms_article_9_p1 =>
+      '発行者は、いつでも本利用規約を変更する権利を留保します。変更は、アプリ内またはサービスの公式サポートで公開された時点で有効になります。重要な変更の後、利用規約への再同意を求められる場合があります。変更の公開後にアプリを継続して使用することは、新しい条件の完全かつ全面的な同意を意味します。';
 
   @override
   String get terms_article_10_title => '第10条 – 準拠法と管轄裁判所';
 
   @override
-  String get terms_article_10_p1 => '本利用規約はフランス法に準拠します。その解釈、有効性、または執行に関するあらゆる紛争は、消費者に適用される強行法規の管轄規則を条件として、管轄権を有するフランスの裁判所の管轄に属するものとします。';
+  String get terms_article_10_p1 =>
+      '本利用規約はフランス法に準拠します。その解釈、有効性、または執行に関するあらゆる紛争は、消費者に適用される強行法規の管轄規則を条件として、管轄権を有するフランスの裁判所の管轄に属するものとします。';
 
   @override
   String get feedback_title => 'ユーザーフィードバック';
@@ -3834,7 +3953,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get predication_delete_letter_qr_title => 'この手紙またはQRコードを削除しますか？';
 
   @override
-  String predication_delete_letter_qr_content(Object firstName, Object lastName) {
+  String predication_delete_letter_qr_content(
+    Object firstName,
+    Object lastName,
+  ) {
     return '$firstName $lastName の手紙またはQRコード、およびすべてのセッションが削除されます。この操作は元に戻せません。';
   }
 
@@ -3934,7 +4056,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get predication_delete_session_title => 'このセッションを削除しますか？';
 
   @override
-  String get predication_delete_session_content => 'この生徒のこのセッションが削除されます。この操作は取り消せません。';
+  String get predication_delete_session_content =>
+      'この生徒のこのセッションが削除されます。この操作は取り消せません。';
 
   @override
   String get predication_delete_bible_study_title => 'この聖書研究を削除しますか？';
@@ -3945,7 +4068,10 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String predication_delete_bible_study_content(Object firstName, Object lastName) {
+  String predication_delete_bible_study_content(
+    Object firstName,
+    Object lastName,
+  ) {
     return '$firstName $lastName との聖書研究およびすべてのセッションが削除されます。この操作は取り消せません。';
   }
 
@@ -4009,7 +4135,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get predication_publication => '出版物';
 
   @override
-  String get predication_publication_not_downloaded => 'この出版物はダウンロードされていないか、ドキュメントが含まれていません。';
+  String get predication_publication_not_downloaded =>
+      'この出版物はダウンロードされていないか、ドキュメントが含まれていません。';
 
   @override
   String predication_start_date_label(Object date) {
@@ -4097,7 +4224,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get predication_delete_activity_title => 'このアクティビティを削除しますか？';
 
   @override
-  String get predication_delete_activity_content => 'このアクティビティが削除されます。この操作は取り消せません。';
+  String get predication_delete_activity_content =>
+      'このアクティビティが削除されます。この操作は取り消せません。';
 
   @override
   String predication_month_total(Object month, Object total) {
@@ -4249,7 +4377,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get debug_databases_detached => 'すべてのデータベースがデタッチされ、閉じられました。';
 
   @override
-  String get debug_databases_deleted => 'Catalog および Mediator データベースの削除に成功しました！';
+  String get debug_databases_deleted =>
+      'Catalog および Mediator データベースの削除に成功しました！';
 
   @override
   String get debug_logs_copied => 'ログがクリップボードにコピーされました。';
@@ -4328,7 +4457,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get person_delete_contact_title => 'この連絡先を削除しますか？';
 
   @override
-  String get person_delete_contact_content => 'この操作は取り消せません（関連する聖書研究や訪問は残りますが、どの連絡先にも紐付けられなくなります）。';
+  String get person_delete_contact_content =>
+      'この操作は取り消せません（関連する聖書研究や訪問は残りますが、どの連絡先にも紐付けられなくなります）。';
 
   @override
   String get person_call => '通話';
@@ -4419,7 +4549,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settings_choose_display => '画面を選択';
 
   @override
-  String get settings_open_source_licenses_description => 'アプリプラグインのオープンソースライセンスを表示';
+  String get settings_open_source_licenses_description =>
+      'アプリプラグインのオープンソースライセンスを表示';
 
   @override
   String get settings_log_file => 'ログファイル';
@@ -4428,7 +4559,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settings_log_file_subtitle => 'ログファイルを送信';
 
   @override
-  String get settings_webview_fast_subtitle => 'WebView Fastを使用してパフォーマンスを向上させますが、アプリの速度に問題が生じる場合があります。';
+  String get settings_webview_fast_subtitle =>
+      'WebView Fastを使用してパフォーマンスを向上させますが、アプリの速度に問題が生じる場合があります。';
 
   @override
   String get settings_display_default_name => '画面';
@@ -4773,7 +4905,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get people_no_contact_matches_filters => 'これらのフィルターに一致する連絡先はありません。';
 
   @override
-  String get people_empty_list => '連絡先がありません。兄弟姉妹を手動で追加するか、\nスマートフォンの連絡先からインポートしてください。';
+  String get people_empty_list =>
+      '連絡先がありません。兄弟姉妹を手動で追加するか、\nスマートフォンの連絡先からインポートしてください。';
 
   @override
   String get pdf_import_title => 'Import PDF';
@@ -4931,13 +5064,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dialog_identification_title => '本人確認';
 
   @override
-  String get dialog_identification_desc => 'この本人確認により、別のデバイスでもフィードバックを確認できるようになります。';
+  String get dialog_identification_desc =>
+      'この本人確認により、別のデバイスでもフィードバックを確認できるようになります。';
 
   @override
   String get dialog_identification_error_fields => '名、姓、生年月日を入力してください。';
 
   @override
-  String get dialog_identification_error_save => 'プロフィールを保存できませんでした。接続を確認してもう一度お試しください。';
+  String get dialog_identification_error_save =>
+      'プロフィールを保存できませんでした。接続を確認してもう一度お試しください。';
 
   @override
   String get delta_apply_title_one => '差分を適用';
@@ -5107,7 +5242,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get widget_meeting_today => '今日';
 
   @override
-  String get widget_visits_desc => 'Les personnes à revoir et leur dernière visite';
+  String get widget_visits_desc =>
+      'Les personnes à revoir et leur dernière visite';
 
   @override
   String get widget_studies_desc => 'Vos cours bibliques en cours';
@@ -5203,4 +5339,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get widget_yeartext_none => '年句は利用できません';
+
+  @override
+  String get label_hebrew_scriptures => 'Écritures hébraïques';
+
+  @override
+  String get label_greek_scriptures => 'Écritures grecques chrétiennes';
 }

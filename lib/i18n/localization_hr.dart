@@ -5549,4 +5549,10 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get widget_yeartext_none => 'Texte de l\'année indisponible';
+
+  @override
+  String get label_hebrew_scriptures => 'Écritures hébraïques';
+
+  @override
+  String get label_greek_scriptures => 'Écritures grecques chrétiennes';
 }

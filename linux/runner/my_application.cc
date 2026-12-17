@@ -3,8 +3,12 @@
 #include <flutter_linux/flutter_linux.h>
 
 #include <epoxy/egl.h>
+#include <string.h>
 
 #include "flutter/generated_plugin_registrant.h"
+
+// Method channel name for file handling (must match Dart side)
+static const char kFileHandlerChannel[] = "nodemse.app.everary/file_handler";
 
 // Le runner repose sur FlApplication (Flutter >= 3.38) : le moteur demande la
 // fenêtre de chaque vue via `create_window`, avant tout rendu.
@@ -110,6 +114,40 @@ static void my_application_class_init(MyApplicationClass* klass) {
 
 static void my_application_init(MyApplication* self) {}
 
+// GApplication "open" signal: receive files from new instances (single instance mode)
+static void my_application_open(GApplication* application, GFile** files,
+                                gint n_files, const gchar* hint) {
+  // Activate the application first (brings window to front)
+  g_application_activate(application);
+
+  if (n_files < 1) return;
+
+  // Get the Flutter engine from the application
+  FlApplication* fl_app = FL_APPLICATION(application);
+  FlEngine* engine = fl_application_get_engine(fl_app);
+  if (engine == nullptr) return;
+
+  FlBinaryMessenger* messenger = fl_engine_get_binary_messenger(engine);
+  if (messenger == nullptr) return;
+
+  // Create method channel
+  g_autoptr(FlStandardMethodCodec) codec = fl_standard_method_codec_new();
+  g_autoptr(FlMethodChannel) channel =
+      fl_method_channel_new(messenger, kFileHandlerChannel,
+                            FL_METHOD_CODEC(codec));
+
+  // Send each file to Flutter
+  for (gint i = 0; i < n_files; i++) {
+    gchar* path = g_file_get_path(files[i]);
+    if (path != nullptr) {
+      g_autoptr(FlValue) args = fl_value_new_string(path);
+      fl_method_channel_invoke_method(channel, "openFile", args, nullptr,
+                                      nullptr, nullptr);
+      g_free(path);
+    }
+  }
+}
+
 MyApplication* my_application_new() {
   g_set_prgname(APPLICATION_ID);
 
@@ -118,7 +156,15 @@ MyApplication* my_application_new() {
   g_signal_add_emission_hook(g_signal_lookup("realize", GTK_TYPE_WIDGET), 0,
                              clear_gl_contexts_on_realize, nullptr, nullptr);
 
-  return MY_APPLICATION(g_object_new(my_application_get_type(),
-                                     "application-id", APPLICATION_ID, "flags",
-                                     G_APPLICATION_NON_UNIQUE, nullptr));
+  // G_APPLICATION_HANDLES_OPEN : instance unique + réception des fichiers ouverts.
+  // Les fichiers passés en argument à une seconde instance sont envoyés à la première
+  // via le signal "open".
+  MyApplication* app = MY_APPLICATION(g_object_new(
+      my_application_get_type(), "application-id", APPLICATION_ID, "flags",
+      G_APPLICATION_HANDLES_OPEN, nullptr));
+
+  // Connect the "open" signal to handle files from new instances
+  g_signal_connect(app, "open", G_CALLBACK(my_application_open), nullptr);
+
+  return app;
 }

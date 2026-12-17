@@ -5498,4 +5498,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get widget_yeartext_none => 'Yeartext unavailable';
+
+  @override
+  String get label_hebrew_scriptures => 'Hebrew Scriptures';
+
+  @override
+  String get label_greek_scriptures => 'Christian Greek Scriptures';
 }

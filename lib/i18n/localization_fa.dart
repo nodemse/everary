@@ -5486,4 +5486,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get widget_yeartext_none => 'آیهٔ سال در دسترس نیست';
+
+  @override
+  String get label_hebrew_scriptures => 'Écritures hébraïques';
+
+  @override
+  String get label_greek_scriptures => 'Écritures grecques chrétiennes';
 }

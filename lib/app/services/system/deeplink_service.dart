@@ -55,6 +55,9 @@ class DeeplinkService {
   // ⚠️ Doit être EXACTEMENT le même nom que CHANNEL dans MainActivity.kt
   static const MethodChannel platform = MethodChannel('com.application.app/content_resolver');
 
+  // Windows/Linux : fichiers ouverts via « Ouvrir avec » dans une instance déjà en cours
+  static const MethodChannel _fileHandlerChannel = MethodChannel('nodemse.app.everary/file_handler');
+
   static const List<String> _supportedExtensions = ['everary', 'jwpub', 'jwlibrary', 'jwlplaylist', 'pdf', 'mp3', 'mp4', 'm4v', '3gp'];
   // Gère aussi "fichier.jwpub.bin", "fichier.jwpub (1)", etc.
   static final RegExp _extRegExp = RegExp(r'\.(everary|jwpub|jwlibrary|jwlplaylist|pdf|mp3|mp4|m4v|3gp)(?![a-z0-9])', caseSensitive: false);
@@ -138,6 +141,11 @@ class DeeplinkService {
       platform.setMethodCallHandler(_handleNativeCall);
     }
 
+    // 1b. Windows/Linux : fichiers ouverts via « Ouvrir avec » dans une instance déjà en cours
+    if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
+      _fileHandlerChannel.setMethodCallHandler(_handleFileOpen);
+    }
+
     // 2. app_links : liens jw.org + fichiers ouverts (ACTION_VIEW)
     try {
       final initialUri = await _appLinks.getInitialLink();
@@ -206,6 +214,23 @@ class DeeplinkService {
       final text = args['url']?.toString();
       if (text != null && text.isNotEmpty) {
         _enqueue('text:$text', () => _handleSharedText(text));
+      }
+    }
+  }
+
+  /// Windows/Linux/macOS : fichier ouvert par une autre instance (single instance).
+  Future<dynamic> _handleFileOpen(MethodCall call) async {
+    if (call.method == 'openFile' && call.arguments is String) {
+      final filePath = call.arguments as String;
+      if (filePath.isNotEmpty) {
+        try {
+          if (File(filePath).existsSync()) {
+            final uri = Uri.file(filePath);
+            _enqueue('file:$uri', () => handleIncomingUri(uri));
+          }
+        } catch (e) {
+          AppLogger.logger.e('Erreur _handleFileOpen: $e');
+        }
       }
     }
   }

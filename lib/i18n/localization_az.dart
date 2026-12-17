@@ -5516,4 +5516,10 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get widget_yeartext_none => 'İlin ayəsi mövcud deyil';
+
+  @override
+  String get label_hebrew_scriptures => 'Écritures hébraïques';
+
+  @override
+  String get label_greek_scriptures => 'Écritures grecques chrétiennes';
 }

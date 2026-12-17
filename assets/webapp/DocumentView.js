@@ -9947,6 +9947,7 @@ function buildVerseDialogOptions(article, dialogData, payload, replace, linkRect
                 languageText.textContent = item.languageText;
 
                 const textWrapper = document.createElement('div');
+                textWrapper.style.cssText = 'min-width:0; overflow:hidden;'; // ellipsis dans flex
                 textWrapper.appendChild(bibleTitle);
                 textWrapper.appendChild(languageText);
 
@@ -9955,7 +9956,7 @@ function buildVerseDialogOptions(article, dialogData, payload, replace, linkRect
 
                 textContainer.appendChild(textWrapper);
                 const rightGroup = document.createElement('div');
-                rightGroup.style.cssText = 'display:flex; align-items:center; flex-shrink:0;';
+                rightGroup.style.cssText = 'display:flex; align-items:center; flex-shrink:0; margin-inline-start:auto;';
                 rightGroup.appendChild(icon);
                 textContainer.appendChild(rightGroup);
                 if (item.isVerseExisting) attachDialogAudioButton(rightGroup, icon, item);
@@ -10138,12 +10139,13 @@ function buildVerseReferencesDialogOptions(article, dialogData, href, linkRect, 
                 languageText.textContent = item.languageText;
 
                 const textWrapper = document.createElement('div');
-                textWrapper.style.overflow = 'hidden';
+                textWrapper.style.cssText = 'min-width:0; overflow:hidden;';
                 textWrapper.appendChild(verseTitleDisplay);
                 textWrapper.appendChild(languageText);
 
                 const icon = document.createElement('span');
                 icon.classList.add('jwf-jw-icons-all', 'jwi-chevron-right', 'article-header-bar-arrow');
+                icon.style.marginInlineStart = 'auto';
 
                 textContainer.appendChild(textWrapper);
                 textContainer.appendChild(icon);
@@ -10682,11 +10684,13 @@ function buildVerseInfoDialogOptions(article, verseInfo, href, pid, replace, opt
                             subtitleText.textContent = item.subtitle;
 
                             const textWrapper = document.createElement('div');
+                            textWrapper.style.cssText = 'min-width:0; overflow:hidden;';
                             textWrapper.appendChild(pubTitle);
                             textWrapper.appendChild(subtitleText);
 
                             const icon = document.createElement('span');
                             icon.classList.add('jwf-jw-icons-all', 'jwi-chevron-right', 'article-header-bar-arrow');
+                            icon.style.marginInlineStart = 'auto';
 
                             textContainer.appendChild(textWrapper);
                             textContainer.appendChild(icon);
@@ -10830,11 +10834,13 @@ function buildVerseInfoDialogOptions(article, verseInfo, href, pid, replace, opt
                                     languageText.textContent = item.subtitle;
 
                                     const textWrapper = document.createElement('div');
+                                    textWrapper.style.cssText = 'min-width:0; overflow:hidden;';
                                     textWrapper.appendChild(verseTitle);
                                     textWrapper.appendChild(languageText);
 
                                     const icon = document.createElement('span');
                                     icon.classList.add('jwf-jw-icons-all', 'jwi-chevron-right', 'article-header-bar-arrow');
+                                    icon.style.marginInlineStart = 'auto';
 
                                     textContainer.appendChild(textWrapper);
                                     textContainer.appendChild(icon);
@@ -11197,6 +11203,7 @@ function buildExtractPublicationDialogOptions(article, dialogData, href, linkRec
                 subtitleText.textContent = item.subtitleText;
 
                 const textWrapper = document.createElement('div');
+                textWrapper.style.cssText = 'min-width:0; overflow:hidden;'; // ellipsis dans flex
                 textWrapper.appendChild(titleText);
                 textWrapper.appendChild(subtitleText);
 
@@ -11205,7 +11212,7 @@ function buildExtractPublicationDialogOptions(article, dialogData, href, linkRec
 
                 textContainer.appendChild(textWrapper);
                 const rightGroup = document.createElement('div');
-                rightGroup.style.cssText = 'display:flex; align-items:center; flex-shrink:0;';
+                rightGroup.style.cssText = 'display:flex; align-items:center; flex-shrink:0; margin-inline-start:auto;';
                 rightGroup.appendChild(icon);
                 textContainer.appendChild(rightGroup);
                 attachDialogAudioButton(rightGroup, icon, item);
@@ -11367,15 +11374,17 @@ function buildVerseCommentaryDialogOptions(article, dialogData, href, linkRect, 
             bibleTitle.textContent = dialogData.bibleTitle;
 
             const textWrapper = document.createElement('div');
+            textWrapper.style.cssText = 'min-width:0; overflow:hidden;';
             textWrapper.appendChild(verseTitleDisplay);
             textWrapper.appendChild(bibleTitle);
 
             const icon = document.createElement('span');
             icon.classList.add('jwf-jw-icons-all', 'jwi-chevron-right', 'article-header-bar-arrow');
+            icon.style.marginInlineStart = 'auto';
 
             textContainer.appendChild(textWrapper);
             textContainer.appendChild(icon);
-                
+
             headerBar.addEventListener('click', function() {
                 window.webview_plus?.callHandler('openMepsDocument', dialogData);
             });

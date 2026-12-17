@@ -1625,5 +1625,7 @@
   "widget_meeting_none": "Aucune réunion planifiée",
   "widget_meeting_none_hint": "Ajoutez votre assemblée dans l'onglet Réunions",
   "widget_reading_none": "Téléchargez le cahier de la réunion",
-  "widget_yeartext_none": "Texte de l'année indisponible"
+  "widget_yeartext_none": "Texte de l'année indisponible",
+  "label_hebrew_scriptures": "Écritures hébraïques",
+  "label_greek_scriptures": "Écritures grecques chrétiennes"
 }

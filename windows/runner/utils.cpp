@@ -67,3 +67,52 @@ std::string Utf8FromUtf16(const wchar_t* utf16_string) {
   }
   return utf8_string;
 }
+
+// --- Single Instance Support ---
+
+// Window class name used by the app (must match Win32Window::kWindowClassName)
+static const wchar_t kWindowClassName[] = L"FLUTTER_RUNNER_WIN32_WINDOW";
+// Mutex name for single instance detection
+static const wchar_t kMutexName[] = L"Local\\nodemse.app.everary.SingleInstance";
+
+HWND FindExistingInstance() {
+  // Try to create/open the mutex
+  HANDLE mutex = ::CreateMutexW(nullptr, FALSE, kMutexName);
+  if (mutex == nullptr) {
+    return nullptr;
+  }
+
+  // If the mutex already exists, another instance is running
+  if (::GetLastError() == ERROR_ALREADY_EXISTS) {
+    ::CloseHandle(mutex);
+
+    // Find the existing window by class name and title
+    HWND existing = ::FindWindowW(kWindowClassName, L"Everary");
+    return existing;
+  }
+
+  // We're the first instance - keep the mutex open (will be released on exit)
+  // Note: we intentionally don't close the handle here so it stays held
+  return nullptr;
+}
+
+void SendFilePathToExistingInstance(HWND existingWindow, const std::string& filePath) {
+  if (existingWindow == nullptr || filePath.empty()) {
+    return;
+  }
+
+  // Prepare COPYDATASTRUCT
+  COPYDATASTRUCT cds;
+  cds.dwData = kCopyDataFilePathId;
+  cds.cbData = static_cast<DWORD>(filePath.size() + 1);
+  cds.lpData = const_cast<char*>(filePath.c_str());
+
+  // Send the message (this blocks until the other instance processes it)
+  ::SendMessageW(existingWindow, WM_COPYDATA, 0, reinterpret_cast<LPARAM>(&cds));
+
+  // Bring the existing window to front
+  if (::IsIconic(existingWindow)) {
+    ::ShowWindow(existingWindow, SW_RESTORE);
+  }
+  ::SetForegroundWindow(existingWindow);
+}

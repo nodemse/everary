@@ -5513,4 +5513,10 @@ class AppLocalizationsAs extends AppLocalizations {
 
   @override
   String get widget_yeartext_none => 'বছৰৰ পদ উপলব্ধ নহয়';
+
+  @override
+  String get label_hebrew_scriptures => 'Écritures hébraïques';
+
+  @override
+  String get label_greek_scriptures => 'Écritures grecques chrétiennes';
 }

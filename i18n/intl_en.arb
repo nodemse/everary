@@ -1611,5 +1611,7 @@
   "widget_meeting_none": "No meeting scheduled",
   "widget_meeting_none_hint": "Add your congregation in the Meetings tab",
   "widget_reading_none": "Download the meeting workbook",
-  "widget_yeartext_none": "Yeartext unavailable"
+  "widget_yeartext_none": "Yeartext unavailable",
+  "label_hebrew_scriptures": "Hebrew Scriptures",
+  "label_greek_scriptures": "Christian Greek Scriptures"
 }
