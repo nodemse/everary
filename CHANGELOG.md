@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.3.5 (18/12/2026)](#v235-18122026)
 - [v2.3.4 (18/12/2026)](#v234-18122026)
 - [v2.3.3 (17/12/2026)](#v233-17122026)
 - [v2.3.2 (17/12/2026)](#v232-17122026)
@@ -82,6 +83,10 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.3.5 (18/12/2026)
+
+- **Linux** – Correction du build : le runner appelait `fl_application_get_engine`, absent de Flutter 3.50.3. Le moteur est maintenant récupéré depuis la vue principale, ce qui garde l'ouverture de fichiers depuis une autre instance.
 
 ## v2.3.4 (18/12/2026)
 

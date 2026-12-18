@@ -18,6 +18,10 @@ struct _MyApplication {
 
 G_DEFINE_TYPE(MyApplication, my_application, fl_application_get_type())
 
+// Moteur Flutter de la vue principale (renseigné dans create_window) : FlApplication
+// n'expose pas d'accesseur `fl_application_get_engine` dans toutes les versions.
+static FlEngine* g_main_engine = nullptr;
+
 // Contournement du bug Flutter « GLX BadAccess / Failed to setup compositor
 // shaders » avec les fenêtres secondaires sous X11 (flutter/flutter#186577) :
 // le moteur laisse un contexte EGL courant sur le thread GTK, et libglvnd
@@ -58,6 +62,14 @@ static GtkWindow* my_application_create_window(FlApplication* application,
                                                FlView* view) {
   GtkWindow* window =
       GTK_WINDOW(gtk_application_window_new(GTK_APPLICATION(application)));
+
+  if (g_main_engine == nullptr) {
+    g_main_engine = fl_view_get_engine(view);
+    if (g_main_engine != nullptr) {
+      g_object_add_weak_pointer(G_OBJECT(g_main_engine),
+                                reinterpret_cast<gpointer*>(&g_main_engine));
+    }
+  }
 
   // Titre, icône, taille par défaut (comme Windows)
   gtk_window_set_title(window, "Everary");
@@ -123,8 +135,7 @@ static void my_application_open(GApplication* application, GFile** files,
   if (n_files < 1) return;
 
   // Get the Flutter engine from the application
-  FlApplication* fl_app = FL_APPLICATION(application);
-  FlEngine* engine = fl_application_get_engine(fl_app);
+  FlEngine* engine = g_main_engine;
   if (engine == nullptr) return;
 
   FlBinaryMessenger* messenger = fl_engine_get_binary_messenger(engine);
