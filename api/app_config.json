@@ -2,51 +2,51 @@
   "app": {
     "enabled": true,
     "mandatory": false,
-    "lastVersion": "2.3.3",
+    "lastVersion": "2.3.5",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-3-3-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.3/everary-2-3-3-arm64-v8a.apk"
+          "name": "everary-2-3-5-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.5/everary-2-3-5-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-3-3-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.3/everary-2-3-3-armeabi-v7a.apk"
+          "name": "everary-2-3-5-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.5/everary-2-3-5-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-3-3-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.3/everary-2-3-3-x86_64.apk"
+          "name": "everary-2-3-5-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.5/everary-2-3-5-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-3-3.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.3.3/everary-2-3-3.msix",
+        "name": "everary-2-3-5.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.3.5/everary-2-3-5.msix",
         "setup": {
-          "name": "everary-2-3-3-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.3/everary-2-3-3-windows-setup.exe"
+          "name": "everary-2-3-5-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.5/everary-2-3-5-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-3-3-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.3/everary-2-3-3-windows-portable.exe"
+          "name": "everary-2-3-5-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.5/everary-2-3-5-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-3-3.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.3/everary-2-3-3.msix"
+          "name": "everary-2-3-5.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.5/everary-2-3-5.msix"
         }
       },
       "linux": {
-        "name": "everary-2-3-3.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.3.3/everary-2-3-3.AppImage"
+        "name": "everary-2-3-5.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.3.5/everary-2-3-5.AppImage"
       },
       "macos": {
-        "name": "everary-2-3-3.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.3.3/everary-2-3-3.dmg"
+        "name": "everary-2-3-5.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.3.5/everary-2-3-5.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.3.3 (17/12/2026)\n\n- **Icône casque dans les extraits et les versets** – Les dialogs d'extraits de publication et de versets de la Bible affichent un casque dans l'en-tête quand l'audio existe. La requête de l'audio se fait après l'affichage du dialog. Un appui lance l'audio au début de l'extrait (ou du verset) et le met en pause à sa fin.\n- **Playlist en arrière-plan** – Quand une piste échoue (réseau coupé, économie d'énergie), le lecteur revient à la dernière piste qui jouait bien, à la même position, au lieu d'enchaîner les pistes jusqu'à la dernière et de s'arrêter (3 essais maximum).\n- **Lecture audio** – Un extrait en cours est abandonné proprement si on change de piste, déplace la lecture ou ferme le lecteur."
+    "changelog": "##### 📢 Mise à jour – v2.3.5 (18/12/2026)\n\n- **Linux** – Correction du build : le runner appelait `fl_application_get_engine`, absent de Flutter 3.50.3. Le moteur est maintenant récupéré depuis la vue principale, ce qui garde l'ouverture de fichiers depuis une autre instance."
   },
   "resources": {
     "fonts": {
