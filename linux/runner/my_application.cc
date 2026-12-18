@@ -3,8 +3,12 @@
 #include <flutter_linux/flutter_linux.h>
 
 #include <epoxy/egl.h>
+#include <string.h>
 
 #include "flutter/generated_plugin_registrant.h"
+
+// Method channel name for file handling (must match Dart side)
+static const char kFileHandlerChannel[] = "nodemse.app.everary/file_handler";
 
 // Le runner repose sur FlApplication (Flutter >= 3.38) : le moteur demande la
 // fenêtre de chaque vue via `create_window`, avant tout rendu.
@@ -13,6 +17,10 @@ struct _MyApplication {
 };
 
 G_DEFINE_TYPE(MyApplication, my_application, fl_application_get_type())
+
+// Moteur Flutter de la vue principale (renseigné dans create_window) : FlApplication
+// n'expose pas d'accesseur `fl_application_get_engine` dans toutes les versions.
+static FlEngine* g_main_engine = nullptr;
 
 // Contournement du bug Flutter « GLX BadAccess / Failed to setup compositor
 // shaders » avec les fenêtres secondaires sous X11 (flutter/flutter#186577) :
@@ -54,6 +62,14 @@ static GtkWindow* my_application_create_window(FlApplication* application,
                                                FlView* view) {
   GtkWindow* window =
       GTK_WINDOW(gtk_application_window_new(GTK_APPLICATION(application)));
+
+  if (g_main_engine == nullptr) {
+    g_main_engine = fl_view_get_engine(view);
+    if (g_main_engine != nullptr) {
+      g_object_add_weak_pointer(G_OBJECT(g_main_engine),
+                                reinterpret_cast<gpointer*>(&g_main_engine));
+    }
+  }
 
   // Titre, icône, taille par défaut (comme Windows)
   gtk_window_set_title(window, "Everary");
@@ -110,6 +126,39 @@ static void my_application_class_init(MyApplicationClass* klass) {
 
 static void my_application_init(MyApplication* self) {}
 
+// GApplication "open" signal: receive files from new instances (single instance mode)
+static void my_application_open(GApplication* application, GFile** files,
+                                gint n_files, const gchar* hint) {
+  // Activate the application first (brings window to front)
+  g_application_activate(application);
+
+  if (n_files < 1) return;
+
+  // Get the Flutter engine from the application
+  FlEngine* engine = g_main_engine;
+  if (engine == nullptr) return;
+
+  FlBinaryMessenger* messenger = fl_engine_get_binary_messenger(engine);
+  if (messenger == nullptr) return;
+
+  // Create method channel
+  g_autoptr(FlStandardMethodCodec) codec = fl_standard_method_codec_new();
+  g_autoptr(FlMethodChannel) channel =
+      fl_method_channel_new(messenger, kFileHandlerChannel,
+                            FL_METHOD_CODEC(codec));
+
+  // Send each file to Flutter
+  for (gint i = 0; i < n_files; i++) {
+    gchar* path = g_file_get_path(files[i]);
+    if (path != nullptr) {
+      g_autoptr(FlValue) args = fl_value_new_string(path);
+      fl_method_channel_invoke_method(channel, "openFile", args, nullptr,
+                                      nullptr, nullptr);
+      g_free(path);
+    }
+  }
+}
+
 MyApplication* my_application_new() {
   g_set_prgname(APPLICATION_ID);
 
@@ -118,7 +167,15 @@ MyApplication* my_application_new() {
   g_signal_add_emission_hook(g_signal_lookup("realize", GTK_TYPE_WIDGET), 0,
                              clear_gl_contexts_on_realize, nullptr, nullptr);
 
-  return MY_APPLICATION(g_object_new(my_application_get_type(),
-                                     "application-id", APPLICATION_ID, "flags",
-                                     G_APPLICATION_NON_UNIQUE, nullptr));
+  // G_APPLICATION_HANDLES_OPEN : instance unique + réception des fichiers ouverts.
+  // Les fichiers passés en argument à une seconde instance sont envoyés à la première
+  // via le signal "open".
+  MyApplication* app = MY_APPLICATION(g_object_new(
+      my_application_get_type(), "application-id", APPLICATION_ID, "flags",
+      G_APPLICATION_HANDLES_OPEN, nullptr));
+
+  // Connect the "open" signal to handle files from new instances
+  g_signal_connect(app, "open", G_CALLBACK(my_application_open), nullptr);
+
+  return app;
 }

@@ -58,6 +58,8 @@ class _ForebearsPageState extends State<ForebearsPage> {
   Map<String, String>? _selectedDetails;
   bool _isLoadingDetails = false;
   bool _isMapBeingTouched = false;
+  final TransformationController _mapController = TransformationController();
+  bool _mapZoomed = false;
 
   final ValueNotifier<List<SuggestionItem>> suggestionsNotifier = ValueNotifier([]);
 
@@ -202,6 +204,49 @@ class _ForebearsPageState extends State<ForebearsPage> {
   }
   String _formatNumber(String raw) => raw.replaceAll(',', ' ');
 
+  /// Zoom de la carte par les boutons + / - / recentrer (mobile comme Windows).
+  void _zoomMap(double factor) {
+    final Matrix4 m = _mapController.value.clone();
+    final double current = m.getMaxScaleOnAxis();
+    final double target = (current * factor).clamp(1.0, 75.0);
+    final double k = target / current;
+    // Zoom centré sur le milieu visible de la carte (taille approximative : largeur de la carte, hauteur = largeur / 2)
+    final Size size = context.size ?? const Size(300, 150);
+    final Offset c = Offset(size.width / 2, size.width / 4);
+    m.translateByDouble(c.dx, c.dy, 0, 1);
+    m.scaleByDouble(k, k, 1, 1);
+    m.translateByDouble(-c.dx, -c.dy, 0, 1);
+    _mapController.value = target <= 1.0 ? Matrix4.identity() : m;
+  }
+
+  Widget _mapButton(IconData icon, VoidCallback onTap, bool isDark) {
+    return Material(
+      color: isDark ? AppColors.grey333333 : AppColors.white,
+      shape: const CircleBorder(),
+      elevation: 2,
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onTap,
+        child: SizedBox(width: 34, height: 34, child: Icon(icon, size: 20, color: isDark ? AppColors.white : AppColors.grey292929)),
+      ),
+    );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _mapController.addListener(() {
+      final bool zoomed = _mapController.value.getMaxScaleOnAxis() > 1.02;
+      if (zoomed != _mapZoomed && mounted) setState(() => _mapZoomed = zoomed);
+    });
+  }
+
+  @override
+  void dispose() {
+    _mapController.dispose();
+    super.dispose();
+  }
+
   Map<String, Color> _generateMapColors() {
     Map<String, Color> mapColors = {};
     if (_countries.isEmpty) return mapColors;
@@ -297,7 +342,6 @@ class _ForebearsPageState extends State<ForebearsPage> {
                             }
                           },
                           child: MouseRegion(
-                            onEnter: (_) => setState(() => _isMapBeingTouched = true),
                             onExit: (_) => setState(() => _isMapBeingTouched = false),
                             child: Container(
                               width: double.infinity,
@@ -308,9 +352,14 @@ class _ForebearsPageState extends State<ForebearsPage> {
                               ),
                               child: ClipRRect(
                                 borderRadius: BorderRadius.circular(kRoundedBorderRadius),
-                                child: InteractiveViewer(
+                                child: Stack(children: [
+                                InteractiveViewer(
+                                  transformationController: _mapController,
+                                  // Un doigt fait défiler la page tant que la carte n'est pas zoomée ; deux doigts (ou les boutons +/-) zooment
+                                  panEnabled: _mapZoomed,
                                   onInteractionStart: (_) => setState(() => _isMapBeingTouched = true),
                                   onInteractionEnd: (_) => setState(() => _isMapBeingTouched = false),
+                                  minScale: 1.0,
                                   maxScale: 75.0,
                                   child: SimpleMap(
                                     instructions: SMapWorld.instructions,
@@ -320,6 +369,20 @@ class _ForebearsPageState extends State<ForebearsPage> {
                                     callback: (id, name, _) => _showCountryDialog(id, name),
                                   ),
                                 ),
+                                PositionedDirectional(
+                                  end: 8,
+                                  bottom: 8,
+                                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                                    _mapButton(Icons.add, () => _zoomMap(2), isDark),
+                                    const SizedBox(height: 6),
+                                    _mapButton(Icons.remove, () => _zoomMap(0.5), isDark),
+                                    if (_mapZoomed) ...[
+                                      const SizedBox(height: 6),
+                                      _mapButton(Icons.fit_screen, () => _mapController.value = Matrix4.identity(), isDark),
+                                    ],
+                                  ]),
+                                ),
+                                ]),
                               ),
                             ),
                           ),
@@ -422,28 +485,35 @@ class _ForebearsPageState extends State<ForebearsPage> {
   }
 
   Widget _buildCountryTable(bool isDark) {
+    final Color border = isDark ? AppColors.grey333333 : AppColors.greyC0C0C0;
+    final Color textColor = isDark ? AppColors.white : AppColors.grey292929;
+    final Color headerBg = isDark ? AppColors.grey292929 : AppColors.greyF1F1F1;
+    TextStyle head() => TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: textColor);
     return Container(
-      decoration: BoxDecoration(border: Border.all(color: isDark ? AppColors.white : AppColors.grey282828), borderRadius: BorderRadius.circular(AppRadius.r4)),
-      child: Table(
+      decoration: BoxDecoration(border: Border.all(color: border), borderRadius: BorderRadius.circular(AppRadius.r4)),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(AppRadius.r4),
+        child: Table(
         columnWidths: const {0: FlexColumnWidth(3), 1: FlexColumnWidth(2), 2: FlexColumnWidth(1.5)},
         children: [
-          TableRow(decoration: BoxDecoration(color: isDark ? AppColors.white : AppColors.grey282828), children: [
-            Padding(padding: EdgeInsets.all(AppSpacing.s10), child: Text(i18n().forebears_table_header_place, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13))),
-            Padding(padding: EdgeInsets.all(AppSpacing.s10), child: Text(i18n().forebears_table_header_incidence, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13))),
-            Padding(padding: EdgeInsets.all(AppSpacing.s10), child: Text(i18n().forebears_table_header_rank, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13))),
+          TableRow(decoration: BoxDecoration(color: headerBg), children: [
+            Padding(padding: const EdgeInsets.all(AppSpacing.s10), child: Text(i18n().forebears_table_header_place, style: head())),
+            Padding(padding: const EdgeInsets.all(AppSpacing.s10), child: Text(i18n().forebears_table_header_incidence, style: head())),
+            Padding(padding: const EdgeInsets.all(AppSpacing.s10), child: Text(i18n().forebears_table_header_rank, style: head())),
           ]),
           ..._countries.map((c) => TableRow(
-            decoration: BoxDecoration(border: Border(bottom: BorderSide(color: isDark ? AppColors.white : AppColors.grey282828))),
+            decoration: BoxDecoration(border: Border(top: BorderSide(color: border))),
             children: [
               Padding(padding: const EdgeInsets.all(AppSpacing.s10), child: Row(children: [
                 if (c.code.isNotEmpty) Padding(padding: const EdgeInsets.only(right: AppSpacing.s8), child: Image.network(ApiService.getFlagUrl(c.code, width: 20), width: 20)),
-                Expanded(child: Text(c.name, style: const TextStyle(fontSize: 13), overflow: TextOverflow.ellipsis)),
+                Expanded(child: Text(c.name, style: TextStyle(fontSize: 13, color: textColor), overflow: TextOverflow.ellipsis)),
               ])),
-              Padding(padding: const EdgeInsets.all(AppSpacing.s10), child: Text(_formatNumber(c.incidence), style: const TextStyle(fontSize: 13))),
-              Padding(padding: const EdgeInsets.all(AppSpacing.s10), child: Text(_formatNumber(c.rank), style: const TextStyle(fontSize: 13))),
+              Padding(padding: const EdgeInsets.all(AppSpacing.s10), child: Text(_formatNumber(c.incidence), style: TextStyle(fontSize: 13, color: textColor))),
+              Padding(padding: const EdgeInsets.all(AppSpacing.s10), child: Text(_formatNumber(c.rank), style: TextStyle(fontSize: 13, color: textColor))),
             ],
           )),
         ],
+      ),
       ),
     );
   }

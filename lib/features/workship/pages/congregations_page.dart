@@ -11,6 +11,7 @@ import 'package:everary/app/shell/app_search_bar.dart';
 import 'package:everary/core/api/api_service.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
+import 'package:everary/core/utils/format_utils.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/data/models/userdata/congregation.dart';
@@ -154,6 +155,68 @@ class _CongregationsPageState extends State<CongregationsPage> {
     final nameController = TextEditingController(text: congregation.name);
     final addressController = TextEditingController(text: congregation.address);
 
+    // Horaires modifiables (copie locale, appliquée seulement à la validation).
+    int? midWeekday = congregation.midweekWeekday;
+    String? midTime = congregation.midweekTime;
+    int? endWeekday = congregation.weekendWeekday;
+    String? endTime = congregation.weekendTime;
+    final isFr = getSafeLocale().startsWith('fr');
+
+    Future<String?> pickTime(BuildContext ctx, String? current) async {
+      final parts = (current ?? '').split(':');
+      final initial = TimeOfDay(
+        hour: int.tryParse(parts.isNotEmpty ? parts[0] : '') ?? 19,
+        minute: parts.length > 1 ? (int.tryParse(parts[1]) ?? 0) : 0,
+      );
+      final picked = await showTimePicker(context: ctx, initialTime: initial);
+      if (picked == null) return null;
+      return '${picked.hour.toString().padLeft(2, '0')}:${picked.minute.toString().padLeft(2, '0')}';
+    }
+
+    Widget meetingRow(StateSetter setSt, BuildContext ctx, String label,
+        int? weekday, String? time, void Function(int?, String?) onChanged) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(label, style: const TextStyle(fontWeight: FontWeight.bold)),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  flex: 3,
+                  child: DropdownButtonFormField<int>(
+                    initialValue: weekday,
+                    isExpanded: true,
+                    decoration: const InputDecoration(
+                      contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    ),
+                    items: [
+                      for (int d = 1; d <= 7; d++)
+                        DropdownMenuItem(value: d, child: Text(CongregationService.localizedWeekday(d))),
+                    ],
+                    onChanged: (v) => setSt(() => onChanged(v, time)),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  flex: 2,
+                  child: OutlinedButton(
+                    onPressed: () async {
+                      final t = await pickTime(ctx, time);
+                      if (t != null) setSt(() => onChanged(weekday, t));
+                    },
+                    child: Text(CongregationService.formatTime(time)),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+    }
+
     final result = await showAppDialog<Congregation>(
       context: context,
       useHorizontalPadding: true,
@@ -161,14 +224,37 @@ class _CongregationsPageState extends State<CongregationsPage> {
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          const SizedBox(height: 12),
           TextField(
             controller: nameController,
-            decoration: InputDecoration(labelText: i18n().congregations_name),
+            textCapitalization: TextCapitalization.words,
+            decoration: InputDecoration(
+              labelText: i18n().congregations_name,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+            ),
           ),
+          const SizedBox(height: 20),
           TextField(
             controller: addressController,
-            decoration: InputDecoration(labelText: i18n().profile_address),
+            minLines: 1,
+            maxLines: 3,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(
+              labelText: i18n().profile_address,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+            ),
           ),
+          StatefulBuilder(
+            builder: (ctx, setSt) => Column(
+              children: [
+                meetingRow(setSt, ctx, isFr ? 'Réunion de semaine' : 'Midweek meeting', midWeekday, midTime,
+                    (d, t) { midWeekday = d; midTime = t; }),
+                meetingRow(setSt, ctx, isFr ? 'Réunion du week-end' : 'Weekend meeting', endWeekday, endTime,
+                    (d, t) { endWeekday = d; endTime = t; }),
+              ],
+            ),
+          ),
+          const SizedBox(height: 8),
         ],
       ),
       buttons: [
@@ -184,6 +270,10 @@ class _CongregationsPageState extends State<CongregationsPage> {
 
             congregation.name = newName;
             congregation.address = newAddress;
+            congregation.midweekWeekday = midWeekday;
+            congregation.midweekTime = midTime;
+            congregation.weekendWeekday = endWeekday;
+            congregation.weekendTime = endTime;
 
             final saved = await CongregationService.saveLocalChanges(congregation);
             if (!saved) return false;

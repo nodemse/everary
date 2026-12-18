@@ -61,6 +61,10 @@ class AppDataService {
 
   final articles = ValueNotifier<List<Article>>([]);
   final favorites = ValueNotifier<List<dynamic>>([]);
+  /// Compteur de version des marque-pages. S'incrémente à chaque ajout/modification/suppression
+  /// d'un marque-page. Les widgets qui écoutent ce notifier se reconstruisent pour rafraîchir
+  /// l'état du marque-page.
+  final bookmarksVersion = ValueNotifier<int>(0);
   final frequentlyUsed = ValueNotifier<List<Publication>>([]);
   final teachingToolboxMedias = ValueNotifier<List<Media>>([]);
   final teachingToolboxPublications = ValueNotifier<List<Publication?>>([]);

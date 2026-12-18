@@ -5,6 +5,7 @@ import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/features/home/widgets/favorite_document_cover.dart' show resolveDocumentImagePath;
 import 'package:everary/features/document/widgets/document_dialogs.dart';
 import 'package:everary/i18n/i18n.dart';
+import 'package:everary/shared/actions/favorite_document_actions.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/logging/app_logger.dart';
@@ -789,7 +790,12 @@ class AllSearchTab extends StatelessWidget {
 
                                   if (publication != null) {
                                     menuItems.addAll([
-                                      getPubFavoriteItem(publication),
+                                      // Résultat = un DOCUMENT : on ajoute le document aux favoris (et non sa publication, même si
+                                      // celle-ci est déjà en favoris). Sans document : la publication.
+                                      if (mepsDocumentId != null)
+                                        getDocumentFavoriteItem(publication, mepsDocumentId!, title)
+                                      else
+                                        getPubFavoriteItem(publication),
                                       getPubDownloadItem(context, publication),
                                       getPubLanguagesItem(
                                         context,

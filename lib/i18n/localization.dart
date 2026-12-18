@@ -5819,6 +5819,18 @@ abstract class AppLocalizations {
   /// **'Souhaitez-vous télécharger « {title} » ?'**
   String message_item_download(Object title);
 
+  /// No description provided for @message_meeting_week_download_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Semaine du {start} au {end} non téléchargée'**
+  String message_meeting_week_download_title(Object end, Object start);
+
+  /// No description provided for @message_meeting_week_download.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette semaine fait partie de « {title} ». Souhaitez-vous télécharger cette publication pour la consulter ?'**
+  String message_meeting_week_download(Object title);
+
   /// No description provided for @message_item_downloading.
   ///
   /// In fr, this message translates to:
@@ -10081,6 +10093,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Texte de l\'année indisponible'**
   String get widget_yeartext_none;
+
+  /// No description provided for @label_hebrew_scriptures.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écritures hébraïques'**
+  String get label_hebrew_scriptures;
+
+  /// No description provided for @label_greek_scriptures.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écritures grecques chrétiennes'**
+  String get label_greek_scriptures;
 }
 
 class _AppLocalizationsDelegate

@@ -715,6 +715,13 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
         MediaPlayer().audioHandler?.release(_player, fallback: audioFallback);
       }
 
+      // Fermeture rapide : la notification de la vidéo ne doit jamais rester (vérifié plusieurs fois après la fermeture)
+      for (final ms in const [350, 1500]) {
+        Future<void>.delayed(Duration(milliseconds: ms), () {
+          MediaPlayer().audioHandler?.clearNotificationIfIdle();
+        });
+      }
+
       _resumeBackgroundAudioIfNeeded().then((_) async {
         // On ne détruit le Player que s'il appartient réellement à cette instance
         if (widget.existingPlayer == null) {

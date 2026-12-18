@@ -27,13 +27,13 @@ void showAudioPlayerForLink(BuildContext context, String url, Map<String, dynami
   }
 }
 
-void showAudioPlayerPublicationLink(BuildContext context, Publication publication, int id, {Duration? start}) async {
+void showAudioPlayerPublicationLink(BuildContext context, Publication publication, int id, {Duration? start, Duration? end}) async {
   Audio audio = publication.audiosNotifier.value.elementAt(id);
 
   if(publication.audiosNotifier.value.isNotEmpty) {
     // Audio local : aucune vérification réseau (sinon dialog inutile en mode hors ligne)
     if(audio.isDownloadedNotifier.value || await hasInternetConnection(context: context, type: 'stream')) {
-      MediaPlayer().playAudioFromPublicationLink(publication, id, start ?? Duration.zero);
+      MediaPlayer().playAudioFromPublicationLink(publication, id, start ?? Duration.zero, end: end);
     }
   }
 }

@@ -3077,6 +3077,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String message_meeting_week_download_title(Object end, Object start) {
+    return 'Week of $start to $end not downloaded';
+  }
+
+  @override
+  String message_meeting_week_download(Object title) {
+    return 'This week is part of « $title ». Would you like to download this publication to read it?';
+  }
+
+  @override
   String message_item_downloading(Object title) {
     return 'Downloading « $title »';
   }
@@ -5498,4 +5508,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get widget_yeartext_none => 'Yeartext unavailable';
+
+  @override
+  String get label_hebrew_scriptures => 'Hebrew Scriptures';
+
+  @override
+  String get label_greek_scriptures => 'Christian Greek Scriptures';
 }

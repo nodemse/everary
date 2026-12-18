@@ -40,6 +40,7 @@ import 'package:everary/features/document/models/document.dart';
 import 'package:everary/features/document/models/video_marker.dart';
 import 'package:everary/features/document/pages/document_medias_page.dart';
 import 'package:everary/features/document/widgets/document_dialogs.dart';
+import 'package:everary/features/document/widgets/document_navigator_dialog.dart';
 import 'package:everary/features/publication/pages/publication_search_page.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
@@ -424,6 +425,19 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
     }
   }
 
+  /// Sélecteur du titre : saute à la semaine / au chapitre choisi (et au verset pour la Bible).
+  Future<void> _openDocumentNavigator() async {
+    final res = await showDocumentNavigatorDialog(context, widget.publication);
+    if (res == null || !mounted) return;
+    final dm = widget.publication.documentsManager;
+    if (dm == null) return;
+    if (res.documentIndex != dm.selectedDocumentId) {
+      await widget.jumpToPage(res.documentIndex, startBlockId: res.verse, endBlockId: res.verse);
+    } else if (res.verse != null) {
+      widget.jumpToBlockId(res.verse!, res.verse!);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final dm = widget.publication.documentsManager;
@@ -447,6 +461,8 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                 color: Theme.of(context).appBarTheme.backgroundColor,
                 child: AppSearchBar(
                   title: _title,
+                  // Chevron vers le bas à côté du titre : sélecteur de semaine (réunions) ou de chapitre / verset (Bible)
+                  onTitleTap: (!widget.isAlert && documentNavigatorAvailable(widget.publication)) ? _openDocumentNavigator : null,
                   // Alertes d'information : pas de recherche (loupe masquée)
                   enableSearch: !widget.isAlert,
                   // En ligne : sous-titre du document (ex. « Réveillez-vous ! 2004 | 22 avril »), sinon titre court
@@ -851,71 +867,72 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                       onPressed: (anchorContext) => showFontSizeDialog(context, _controller),
                     ),
                     
-                    // MODE PLEIN ÉCRAN
-                    if (isMobile())
-                      IconTextButton(
-                        text: i18n().action_full_screen,
-                        icon: const Icon(JwIcons.square_stack),
-                        isSwitch: WebViewSettingsService().isFullScreenMode,
-                        onSwitchChange: (value) async {
-                          await AppSharedPreferences().setFullscreenMode(value);
-                          WebViewSettingsService().updateFullscreen(value);
-                          setState(() {});
-                        },
-                      ),
-
-                    // BARRES SYSTÈME CONSERVÉES AU SCROLL (désactivé par défaut)
-                    if (isMobile())
-                      IconTextButton(
-                        text: i18n().action_keep_system_bars,
-                        icon: const Icon(JwIcons.square_stack),
-                        isSwitch: WebViewSettingsService().keepSystemBars.value,
-                        onSwitchChange: (value) async {
-                          await AppSharedPreferences().setKeepSystemBars(value);
-                          WebViewSettingsService().keepSystemBars.value = value;
-                          _updateGlobalNavBarVisibility(); // applique tout de suite l'état des barres système
-                          setState(() {});
-                        },
-                      ),
-
-                    // MODE LECTURE
+                    // AFFICHAGE : plusieurs réglages rangés dans un sous-menu
                     IconTextButton(
-                      text: i18n().action_reading_mode,
-                      icon: const Icon(JwIcons.scroll),
-                      isSwitch: WebViewSettingsService().isReadingMode,
-                      onSwitchChange: (value) async {
-                        await AppSharedPreferences().setReadingMode(value);
-                        WebViewSettingsService().updateReadingMode(value);
-                        setState(() {});
-                      },
+                      text: i18n().action_settings,
+                      icon: const Icon(JwIcons.gear),
+                      onPressed: (anchorContext) => showSubActionsDialog(
+                        context,
+                        i18n().action_settings,
+                        [
+                          // MODE PLEIN ÉCRAN
+                          if (isMobile())
+                            IconTextButton(
+                              text: i18n().action_full_screen,
+                              icon: const Icon(JwIcons.square_stack),
+                              isSwitch: WebViewSettingsService().isFullScreenMode,
+                              onSwitchChange: (value) async {
+                                await AppSharedPreferences().setFullscreenMode(value);
+                                WebViewSettingsService().updateFullscreen(value);
+                              },
+                            ),
+                          // BARRES SYSTÈME CONSERVÉES AU SCROLL
+                          if (isMobile())
+                            IconTextButton(
+                              text: i18n().action_keep_system_bars,
+                              icon: const Icon(JwIcons.square_stack),
+                              isSwitch: WebViewSettingsService().keepSystemBars.value,
+                              onSwitchChange: (value) async {
+                                await AppSharedPreferences().setKeepSystemBars(value);
+                                WebViewSettingsService().keepSystemBars.value = value;
+                                _updateGlobalNavBarVisibility();
+                              },
+                            ),
+                          // MODE LECTURE
+                          IconTextButton(
+                            text: i18n().action_reading_mode,
+                            icon: const Icon(JwIcons.scroll),
+                            isSwitch: WebViewSettingsService().isReadingMode,
+                            onSwitchChange: (value) async {
+                              await AppSharedPreferences().setReadingMode(value);
+                              WebViewSettingsService().updateReadingMode(value);
+                            },
+                          ),
+                          // MASQUER LES SURLIGNAGES
+                          IconTextButton(
+                            text: i18n().action_hide_highlights,
+                            icon: const Icon(JwIcons.highlighter),
+                            isSwitch: WebViewSettingsService().hideHighlights,
+                            onSwitchChange: (value) async {
+                              await AppSharedPreferences().setHideHighlights(value);
+                              WebViewSettingsService().updateHideHighlights(value);
+                            },
+                          ),
+                          // BLOQUER LE DÉFILEMENT HORIZONTAL
+                          if (isMobile())
+                            IconTextButton(
+                              text: i18n().action_blocking_horizontally_mode,
+                              icon: const Icon(JwIcons.clip_chevrons_outward_line),
+                              isSwitch: WebViewSettingsService().isBlockingHorizontallyMode,
+                              onSwitchChange: (value) async {
+                                await AppSharedPreferences().setBlockingHorizontallyMode(value);
+                                WebViewSettingsService().updatePreparingMode(value);
+                              },
+                            ),
+                        ],
+                      ),
                     ),
 
-                    // MASQUER LES SURLIGNAGES
-                    IconTextButton(
-                      text: i18n().action_hide_highlights,
-                      icon: const Icon(JwIcons.highlighter),
-                      isSwitch: WebViewSettingsService().hideHighlights,
-                      onSwitchChange: (value) async {
-                        await AppSharedPreferences().setHideHighlights(value);
-                        WebViewSettingsService().updateHideHighlights(value);
-                        setState(() {});
-                      },
-                    ),
-                    
-                    // BLOQUER LE DÉFILEMENT HORIZONTAL
-                    if (isMobile())
-                      IconTextButton(
-                        text: i18n().action_blocking_horizontally_mode,
-                        icon: const Icon(JwIcons.clip_chevrons_outward_line),
-                        isSwitch:
-                        WebViewSettingsService().isBlockingHorizontallyMode,
-                        onSwitchChange: (value) async {
-                          await AppSharedPreferences().setBlockingHorizontallyMode(value);
-                          WebViewSettingsService().updatePreparingMode(value);
-                          setState(() {});
-                        },
-                      ),
-                    
                     IconTextButton(
                       text: i18n().action_chronometer,
                       icon: const Icon(JwIcons.stopwatch),

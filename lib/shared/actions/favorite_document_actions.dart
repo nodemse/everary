@@ -9,6 +9,7 @@ import 'package:everary/core/uri/jworg_uri.dart';
 import 'package:everary/features/document/widgets/document_dialogs.dart';
 import 'package:everary/shared/dialogs/share_dialog.dart';
 import 'package:everary/data/databases/userdata_database.dart';
+import 'package:everary/data/services/app_data_service.dart';
 import 'package:everary/data/meps/meps_languages.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/i18n/i18n.dart';
@@ -216,5 +217,88 @@ Future<void> setFavoriteImageUrl(Map item, String? url) async {
     await AppSharedPreferences().sharedPreferences.setString(_favoriteImagesPref, jsonEncode(map));
   } catch (e) {
     AppLogger.logger.w('Image du favori non enregistrée : $e');
+  }
+}
+
+/// Vrai si la PUBLICATION (numéro compris) est dans les favoris.
+bool isPublicationFavoriteKey(String keySymbol, int issueTagNumber, int mepsLanguageId) {
+  return AppDataService().favorites.value.any((f) =>
+      f is Map &&
+      f['Type'] == 1 &&
+      f['KeySymbol'] == keySymbol &&
+      (f['IssueTagNumber'] ?? 0) == issueTagNumber &&
+      f['MepsLanguage'] == mepsLanguageId);
+}
+
+/// Pastilles d'un document : étoile (document en favoris, MAIS pas si sa publication l'est déjà)
+/// et marque-page (au moins un marque-page dans le document). Quand il y a les deux, le marque-page
+/// est posé au-dessus de l'étoile. À placer dans un `Stack`.
+class DocumentMarkers extends StatelessWidget {
+  final String keySymbol;
+  final int issueTagNumber;
+  final int mepsLanguageId;
+  final String languageSymbol;
+  final int mepsDocumentId;
+  final String title;
+  final Color color;
+  final double bottom;
+  final double end;
+  final double size;
+
+  const DocumentMarkers({
+    super.key,
+    required this.keySymbol,
+    required this.issueTagNumber,
+    required this.mepsLanguageId,
+    required this.languageSymbol,
+    required this.mepsDocumentId,
+    required this.title,
+    required this.color,
+    this.bottom = 2,
+    this.end = 8,
+    this.size = 20,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<List<dynamic>>(
+      valueListenable: AppDataService().favorites,
+      builder: (context, _, _) {
+        final bool pubFavorite = isPublicationFavoriteKey(keySymbol, issueTagNumber, mepsLanguageId);
+        final bool docFavorite = !pubFavorite &&
+            UserdataDatabase().isDocumentRowFavorite(favoriteRowForDocument(
+              keySymbol: keySymbol,
+              issueTagNumber: issueTagNumber,
+              mepsLanguageId: mepsLanguageId,
+              languageSymbol: languageSymbol,
+              mepsDocumentId: mepsDocumentId,
+              title: title,
+            ));
+        // Écoute les changements de marque-pages pour rafraîchir l'icône
+        return ValueListenableBuilder<int>(
+          valueListenable: AppDataService().bookmarksVersion,
+          builder: (context, _, _) {
+            return FutureBuilder<List<Map<String, dynamic>>>(
+              future: UserdataDatabase().getBookmarksFromDocumentId(mepsDocumentId, mepsLanguageId).catchError((_) => <Map<String, dynamic>>[]),
+              builder: (context, snap) {
+                final bool bookmarked = (snap.data ?? const []).isNotEmpty;
+                if (!docFavorite && !bookmarked) return const SizedBox.shrink();
+                return PositionedDirectional(
+                  bottom: bottom,
+                  end: end,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (bookmarked) Icon(JwIcons.bookmark, size: size, color: color),
+                      if (docFavorite) Icon(JwIcons.star, size: size, color: color),
+                    ],
+                  ),
+                );
+              },
+            );
+          },
+        );
+      },
+    );
   }
 }

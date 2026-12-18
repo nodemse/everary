@@ -303,27 +303,17 @@ class _DocumentTileState extends State<DocumentTile> {
     }).toList();
   }
 
-  /// Petite étoile quand le document est dans les favoris (comme sur les rectangles de publications).
+  /// Étoile (document favori, sauf si sa publication l'est) et marque-page.
   Widget _buildFavoriteStar(bool isDark) {
     final publication = widget.publication;
-    return ValueListenableBuilder<List<dynamic>>(
-      valueListenable: AppDataService().favorites,
-      builder: (context, _, _) {
-        final bool isFavorite = UserdataDatabase().isDocumentRowFavorite(favoriteRowForDocument(
-          keySymbol: publication.keySymbol,
-          issueTagNumber: publication.issueTagNumber,
-          mepsLanguageId: publication.mepsLanguage.languageId,
-          languageSymbol: publication.mepsLanguage.symbol,
-          mepsDocumentId: widget.mepsDocumentId,
-          title: widget.title,
-        ));
-        if (!isFavorite) return const SizedBox.shrink();
-        return PositionedDirectional(
-          bottom: 2,
-          end: 8,
-          child: Icon(JwIcons.star, size: 20, color: isDark ? AppColors.grey8E8E8E : AppColors.grey757575),
-        );
-      },
+    return DocumentMarkers(
+      keySymbol: publication.keySymbol,
+      issueTagNumber: publication.issueTagNumber,
+      mepsLanguageId: publication.mepsLanguage.languageId,
+      languageSymbol: publication.mepsLanguage.symbol,
+      mepsDocumentId: widget.mepsDocumentId,
+      title: widget.title,
+      color: isDark ? AppColors.grey8E8E8E : AppColors.grey757575,
     );
   }
 

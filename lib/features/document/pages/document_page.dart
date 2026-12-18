@@ -1,3 +1,4 @@
+import 'package:everary/shared/actions/dialog_audio_actions.dart';
 import 'package:everary/shared/services/bars_scroll.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -4767,6 +4768,8 @@ class DocumentPageState extends State<DocumentPage>
         await openNoteLink(context, args[0]['url'] as String);
       },
     );
+
+    registerDialogAudioHandlers(controller, () => context);
 
     controller.addJavaScriptHandler(
       handlerName: 'openCustomizeVersesDialog',

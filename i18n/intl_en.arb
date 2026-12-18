@@ -883,6 +883,8 @@
   "message_download_cancel": "Download cancelled",
   "message_item_download_title": "« {title} » is not downloaded",
   "message_item_download": "Would you like to download « {title} »?",
+  "message_meeting_week_download_title": "Week of {start} to {end} not downloaded",
+  "message_meeting_week_download": "This week is part of « {title} ». Would you like to download this publication to read it?",
   "message_item_downloading": "Downloading « {title} »",
   "message_confirm_userdata_reset_title": "Confirm reset",
   "message_confirm_userdata_reset": "Are you sure you want to reset this backup? You will lose all your data from your individual study. This action is irreversible.",
@@ -1611,5 +1613,7 @@
   "widget_meeting_none": "No meeting scheduled",
   "widget_meeting_none_hint": "Add your congregation in the Meetings tab",
   "widget_reading_none": "Download the meeting workbook",
-  "widget_yeartext_none": "Yeartext unavailable"
+  "widget_yeartext_none": "Yeartext unavailable",
+  "label_hebrew_scriptures": "Hebrew Scriptures",
+  "label_greek_scriptures": "Christian Greek Scriptures"
 }

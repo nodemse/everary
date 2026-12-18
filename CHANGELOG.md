@@ -6,6 +6,11 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.3.5 (18/12/2026)](#v235-18122026)
+- [v2.3.4 (18/12/2026)](#v234-18122026)
+- [v2.3.3 (17/12/2026)](#v233-17122026)
+- [v2.3.2 (17/12/2026)](#v232-17122026)
+- [v2.3.1 (17/12/2026)](#v231-17122026)
 - [v2.3.0 (16/12/2026)](#v230-16122026)
 - [v2.2.10 (15/12/2026)](#v2210-15122026)
 - [v2.2.9 (15/12/2026)](#v229-15122026)
@@ -78,6 +83,46 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.3.5 (18/12/2026)
+
+- **Linux** – Correction du build : le runner appelait `fl_application_get_engine`, absent de Flutter 3.50.3. Le moteur est maintenant récupéré depuis la vue principale, ce qui garde l'ouverture de fichiers depuis une autre instance.
+
+## v2.3.4 (18/12/2026)
+
+- **Navigateur de la Bible** – Les livres sont maintenant séparés en deux sections : « Écritures hébraïques » et « Écritures grecques chrétiennes ». Les cases des chapitres sont grises et carrées.
+- **Marque-pages (réactivité)** – L'icône de marque-page se met à jour immédiatement après l'ajout ou la suppression d'un marque-page, grâce à un notifier global `bookmarksVersion` dans `AppDataService`.
+- **Localisations** – Ajout des traductions pour « Écritures hébraïques » et « Écritures grecques chrétiennes » dans toutes les langues.
+- **Réunions : téléchargement par semaine** – Dans le sélecteur de semaines d'un cahier ou d'une Tour de Garde d'étude, choisir une semaine d'un numéro non téléchargé propose de le télécharger (« Semaine du 5 au 11 janvier non téléchargée »), puis ouvre le document de cette semaine.
+
+## v2.3.3 (17/12/2026)
+
+- **Desktop : instance unique** – Windows, Linux et macOS n'ouvrent plus une nouvelle fenêtre quand on double-clique sur un fichier `.jwpub` (ou autre type associé) si l'application est déjà en cours : le fichier est envoyé à l'instance existante via un canal de méthode (`nodemse.app.everary/file_handler`), et la fenêtre passe au premier plan. Windows utilise un mutex et `WM_COPYDATA`, Linux utilise `G_APPLICATION_HANDLES_OPEN` (GApplication single instance), macOS utilise `application(_:openFiles:)`.
+- **Dialogs : casque toujours à droite** – L'icône casque dans l'en-tête des extraits et versets est maintenant poussée à droite avec `margin-inline-start: auto`, et le texte du titre a un ellipsis correct (`min-width: 0; overflow: hidden;` sur le wrapper).
+- **Icône casque dans les extraits et les versets** – Les dialogs d'extraits de publication et de versets de la Bible affichent un casque dans l'en-tête quand l'audio existe. La requête de l'audio se fait après l'affichage du dialog. Un appui lance l'audio au début de l'extrait (ou du verset) et le met en pause à sa fin.
+- **Playlist en arrière-plan** – Quand une piste échoue (réseau coupé, économie d'énergie), le lecteur revient à la dernière piste qui jouait bien, à la même position, au lieu d'enchaîner les pistes jusqu'à la dernière et de s'arrêter (3 essais maximum).
+- **Lecture audio** – Un extrait en cours est abandonné proprement si on change de piste, déplace la lecture ou ferme le lecteur.
+
+## v2.3.2 (17/12/2026)
+
+- **Sélecteur de document** – Le calendrier des semaines est utilisé pour les publications de réunions, et la Bible s'affiche en tuiles colorées comme sur la page Bible. Un appui sur un chapitre change directement de page, sans choisir de verset. La couleur de sélection est la couleur principale.
+- **Texte du jour** – L'icône du calendrier est remplacée par un appui sur le titre, qui ouvre la sélection du jour.
+- **Page du document** – Les réglages d'affichage (plein écran, barres système, mode lecture, masquer les surlignages, blocage horizontal) sont rangés dans un sous-menu « Paramètres ».
+- **Assemblée locale** – Les horaires des réunions de semaine et du week-end (jour et heure) sont modifiables.
+- **Nouveautés** – Filtre par type : médias, publications, documents.
+- **Favoris et marque-pages** – L'étoile d'un document n'apparaît plus si sa publication est déjà en favoris. Un document qui a un marque-page affiche une icône de marque-page, au-dessus de l'étoile s'il y a les deux.
+- **Descendants (forebears)** – Couleurs du tableau corrigées (texte lisible), carte avec boutons zoom +/−/ajuster, déplacement seulement une fois zoomée, et le défilement de la page n'est plus bloqué par la carte.
+- **Barres** – Après une vidéo ouverte depuis une page de document, la barre du bas est ré-appliquée si elle restait transparente.
+- **Notification média** – Une vidéo ouverte puis fermée rapidement ne laisse plus la notification.
+
+## v2.3.1 (17/12/2026)
+
+- **Sélecteur dans le titre d'un document** – Un chevron vers le bas à côté du titre ouvre un sélecteur : liste des semaines pour le cahier Vie et ministère et la Tour de Garde d'étude (réunions) ; pour la Bible, livre puis chapitre puis verset (le chapitre seul, ou un verset précis, avec saut direct).
+- **Favoris depuis la recherche** – Dans l'onglet « Tout » de la recherche, le menu d'un résultat qui est un document ajoute maintenant le DOCUMENT aux favoris (et plus sa publication, même si la publication est déjà en favoris).
+- **Windows : fichiers associés** – Les fichiers `.jwpub`, `.jwlibrary`, `.jwlplaylist` et `.everary` sont associés à Everary (installeur `.exe` et `.msix`). Un double-clic / « Ouvrir avec » lance l'app et importe le fichier : les arguments de lancement n'étaient jamais transmis au service d'import.
+- **Suggestions** – La page des suggestions n'affiche par défaut que les retours pas encore traités (statut « En attente ») ; « Tous les statuts » les montre tous.
+- **Modifier l'assemblée locale** – Champs espacés (titre, nom, adresse) et adresse sur plusieurs lignes.
+- **Barre d'outils de surlignage** – Elle commence à se fermer dès le moindre défilement (1 px au lieu de 3, délai de grâce réduit, sans attendre la frame suivante).
 
 ## v2.3.0 (16/12/2026)
 

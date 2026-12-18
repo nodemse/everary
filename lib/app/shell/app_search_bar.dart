@@ -18,6 +18,8 @@ class AppSearchBar extends StatefulWidget implements PreferredSizeWidget {
   final String? title;
   final String? subTitle;
   final Widget? subTitleWidget;
+  /// Appui sur le titre (chevron vers le bas) : sélecteur de semaine / chapitre.
+  final VoidCallback? onTitleTap;
   final Function()? handleBackPress;
   final bool? canPop;
   final Color? iconsColor;
@@ -62,6 +64,7 @@ class AppSearchBar extends StatefulWidget implements PreferredSizeWidget {
     this.title,
     this.subTitle,
     this.subTitleWidget,
+    this.onTitleTap,
     this.handleBackPress,
     this.canPop,
     this.iconsColor,
@@ -337,6 +340,7 @@ class _AppSearchBarState extends State<AppSearchBar> {
       title: widget.title,
       subTitle: widget.subTitle,
       subTitleWidget: widget.subTitleWidget,
+      onTitleTap: widget.onTitleTap,
       canPop: widget.canPop,
       handleBackPress: widget.handleBackPress,
       iconsColor: widget.iconsColor,

@@ -170,6 +170,42 @@ class DailyTextControlsOverlayState extends State<DailyTextControlsOverlay> {
     }
   }
 
+  /// Ouvre le calendrier de sélection de la semaine (appui sur le titre).
+  Future<void> _selectDay() async {
+    final dm = widget.publication.datedTextManager;
+    DatedText? current;
+    if (dm != null &&
+        dm.selectedDatedTextId != -1 &&
+        dm.selectedDatedTextId < dm.datedTexts.length) {
+      current = dm.getCurrentDatedText();
+    }
+
+    if (current == null) return;
+
+    DateTime currentDate = current.getDate();
+    DateTime? selectedDay = await showMonthCalendarDialog(context, currentDate);
+
+    if (selectedDay != null) {
+      bool sameYear = selectedDay.year == currentDate.year;
+
+      if (!sameYear) {
+        List<Publication> dayPubs = await CatalogDatabase().getPublicationsForTheDay(EverarySettings().dailyTextLanguage.value,date: selectedDay);
+
+        Publication? dailyTextPub = dayPubs.firstWhereOrNull((p) => p.keySymbol.contains('es'));
+        if (dailyTextPub == null) return;
+
+        Navigator.of(context).pop();
+        int dateInt = convertDateTimeToIntDate(selectedDay);
+        showDailyText(context, dateInt, dateInt, dailyTextPub.keySymbol, EverarySettings().dailyTextLanguage.value.languageId);
+      } 
+      else {
+        int dateInt = convertDateTimeToIntDate(selectedDay);
+        final index = dm!.datedTexts.indexWhere((element) => element.firstDateOffset == dateInt);
+        widget.jumpToPage(index);
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final dm = widget.publication.datedTextManager;
@@ -199,6 +235,7 @@ class DailyTextControlsOverlayState extends State<DailyTextControlsOverlay> {
                   child: MainAppBar(
                     title: _title,
                     subTitle: _subTitle,
+                    onTitleTap: current != null ? _selectDay : null,
                     //handleBackPress: widget.handleBackPress,
                     actions: [
                       // LANGUES
@@ -225,38 +262,6 @@ class DailyTextControlsOverlayState extends State<DailyTextControlsOverlay> {
                               }
                             }
                           });
-                        },
-                      ),
-                      
-                      // SÉLECTION DU JOUR
-                      IconTextButton(
-                        icon: Icon(JwIcons.calendar),
-                        text: i18n().label_select_a_week,
-                        onPressed: (anchorContext) async {
-                          if (current == null) return;
-                      
-                          DateTime currentDate = current.getDate();
-                          DateTime? selectedDay = await showMonthCalendarDialog(context, currentDate);
-                      
-                          if (selectedDay != null) {
-                            bool sameYear = selectedDay.year == currentDate.year;
-                      
-                            if (!sameYear) {
-                              List<Publication> dayPubs = await CatalogDatabase().getPublicationsForTheDay(EverarySettings().dailyTextLanguage.value,date: selectedDay);
-                      
-                              Publication? dailyTextPub = dayPubs.firstWhereOrNull((p) => p.keySymbol.contains('es'));
-                              if (dailyTextPub == null) return;
-                      
-                              Navigator.of(context).pop();
-                              int dateInt = convertDateTimeToIntDate(selectedDay);
-                              showDailyText(context, dateInt, dateInt, dailyTextPub.keySymbol, EverarySettings().dailyTextLanguage.value.languageId);
-                            } 
-                            else {
-                              int dateInt = convertDateTimeToIntDate(selectedDay);
-                              final index = dm!.datedTexts.indexWhere((element) => element.firstDateOffset == dateInt);
-                              widget.jumpToPage(index);
-                            }
-                          }
                         },
                       ),
                       

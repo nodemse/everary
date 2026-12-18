@@ -2993,6 +2993,16 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String message_meeting_week_download_title(Object end, Object start) {
+    return 'Semaine du $start au $end non téléchargée';
+  }
+
+  @override
+  String message_meeting_week_download(Object title) {
+    return 'Cette semaine fait partie de « $title ». Souhaitez-vous télécharger cette publication pour la consulter ?';
+  }
+
+  @override
   String message_item_downloading(Object title) {
     return '« $title » 다운로드 중';
   }
@@ -5355,4 +5365,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get widget_yeartext_none => '연간 성구를 사용할 수 없습니다';
+
+  @override
+  String get label_hebrew_scriptures => 'Écritures hébraïques';
+
+  @override
+  String get label_greek_scriptures => 'Écritures grecques chrétiennes';
 }

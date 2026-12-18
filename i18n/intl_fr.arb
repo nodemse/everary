@@ -911,6 +911,8 @@
   "message_download_cancel": "Téléchargement annulé",
   "message_item_download_title": "« {title} » n'est pas téléchargé",
   "message_item_download": "Souhaitez-vous télécharger « {title} » ?",
+  "message_meeting_week_download_title": "Semaine du {start} au {end} non téléchargée",
+  "message_meeting_week_download": "Cette semaine fait partie de « {title} ». Souhaitez-vous télécharger cette publication pour la consulter ?",
   "message_item_downloading": "Téléchargement de « {title} »",
   "message_confirm_userdata_reset_title": "Confirmer la réinitialisation",
   "message_confirm_userdata_reset": "Voulez-vous vraiment réinitialiser cette sauvegarde ? Vous perdrez toutes vos données de votre étude individuelle. Cette action est irréversible.",
@@ -1625,5 +1627,7 @@
   "widget_meeting_none": "Aucune réunion planifiée",
   "widget_meeting_none_hint": "Ajoutez votre assemblée dans l'onglet Réunions",
   "widget_reading_none": "Téléchargez le cahier de la réunion",
-  "widget_yeartext_none": "Texte de l'année indisponible"
+  "widget_yeartext_none": "Texte de l'année indisponible",
+  "label_hebrew_scriptures": "Écritures hébraïques",
+  "label_greek_scriptures": "Écritures grecques chrétiennes"
 }

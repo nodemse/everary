@@ -4357,6 +4357,7 @@ function createToolbarBase({targets, blockRangeId, isSelected, target, whenCreat
     // 2. L'ajouter au DOM immédiatement (nécessaire pour mesurer sa taille)
     document.body.appendChild(toolbar);
     toolbar.__createdAt = Date.now();
+    try { toolbar.__scrollAnchor = (typeof pageCenter !== 'undefined' && pageCenter) ? pageCenter.scrollTop : undefined; } catch (_) {}
     if (SEL_DEBUG) console.log('[JWSEL] toolbar créée', { dialog: !!selCtx, isSelected, targets: targets.length });
 
     // 3. Construire le contenu de la toolbar (boutons, etc.)
@@ -9867,6 +9868,39 @@ async function fetchVersesData(payload) {
 }
 
 // Fonction pour afficher le dialogue des différentes traductions de versets
+// Icône casque dans l'en-tête d'un extrait / verset : n'apparaît que s'il existe un audio pour cette partie
+// (la requête est faite après l'affichage). Un appui joue l'audio à la bonne position et le met en pause
+// à la fin de l'extrait.
+function attachDialogAudioButton(group, beforeNode, item) {
+    try {
+        if (!window.webview_plus || !item || !item.keySymbol || item.isSignLanguage) return;
+        const slim = {
+            keySymbol: item.keySymbol,
+            issueTagNumber: item.issueTagNumber ?? 0,
+            mepsLanguageId: item.mepsLanguageId,
+            mepsDocumentId: item.mepsDocumentId ?? null,
+            startParagraphId: item.startParagraphId ?? null,
+            endParagraphId: item.endParagraphId ?? null,
+            bookNumber: item.bookNumber ?? null,
+            chapterNumber: item.chapterNumber ?? null,
+            lastChapterNumber: item.lastChapterNumber ?? null,
+            firstVerseNumber: item.firstVerseNumber ?? null,
+            lastVerseNumber: item.lastVerseNumber ?? null,
+        };
+        const btn = document.createElement('span');
+        btn.classList.add('jwf-jw-icons-all', 'jwi-headphones', 'article-header-bar-audio');
+        btn.style.cssText = 'display:none; padding:6px 10px; font-size:22px; cursor:pointer;';
+        group.insertBefore(btn, beforeNode);
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            window.webview_plus.callHandler('playDialogAudio', slim);
+        });
+        Promise.resolve(window.webview_plus.callHandler('findDialogAudio', slim))
+            .then((ok) => { if (ok === true) btn.style.display = ''; })
+            .catch(() => {});
+    } catch (e) { /* sans audio : rien à afficher */ }
+}
+
 function showVerseDialog(article, dialogData, payload, replace, linkRect, isNewWindow) {
     showDialog(buildVerseDialogOptions(article, dialogData, payload, replace, linkRect, isNewWindow));
 }
@@ -9913,6 +9947,7 @@ function buildVerseDialogOptions(article, dialogData, payload, replace, linkRect
                 languageText.textContent = item.languageText;
 
                 const textWrapper = document.createElement('div');
+                textWrapper.style.cssText = 'min-width:0; overflow:hidden;'; // ellipsis dans flex
                 textWrapper.appendChild(bibleTitle);
                 textWrapper.appendChild(languageText);
 
@@ -9920,7 +9955,11 @@ function buildVerseDialogOptions(article, dialogData, payload, replace, linkRect
                 icon.classList.add('jwf-jw-icons-all', 'jwi-chevron-right', 'article-header-bar-arrow');
 
                 textContainer.appendChild(textWrapper);
-                textContainer.appendChild(icon);
+                const rightGroup = document.createElement('div');
+                rightGroup.style.cssText = 'display:flex; align-items:center; flex-shrink:0; margin-inline-start:auto;';
+                rightGroup.appendChild(icon);
+                textContainer.appendChild(rightGroup);
+                if (item.isVerseExisting) attachDialogAudioButton(rightGroup, icon, item);
 
                 headerBar.appendChild(img);
                 headerBar.appendChild(textContainer);
@@ -10100,12 +10139,13 @@ function buildVerseReferencesDialogOptions(article, dialogData, href, linkRect, 
                 languageText.textContent = item.languageText;
 
                 const textWrapper = document.createElement('div');
-                textWrapper.style.overflow = 'hidden';
+                textWrapper.style.cssText = 'min-width:0; overflow:hidden;';
                 textWrapper.appendChild(verseTitleDisplay);
                 textWrapper.appendChild(languageText);
 
                 const icon = document.createElement('span');
                 icon.classList.add('jwf-jw-icons-all', 'jwi-chevron-right', 'article-header-bar-arrow');
+                icon.style.marginInlineStart = 'auto';
 
                 textContainer.appendChild(textWrapper);
                 textContainer.appendChild(icon);
@@ -10644,11 +10684,13 @@ function buildVerseInfoDialogOptions(article, verseInfo, href, pid, replace, opt
                             subtitleText.textContent = item.subtitle;
 
                             const textWrapper = document.createElement('div');
+                            textWrapper.style.cssText = 'min-width:0; overflow:hidden;';
                             textWrapper.appendChild(pubTitle);
                             textWrapper.appendChild(subtitleText);
 
                             const icon = document.createElement('span');
                             icon.classList.add('jwf-jw-icons-all', 'jwi-chevron-right', 'article-header-bar-arrow');
+                            icon.style.marginInlineStart = 'auto';
 
                             textContainer.appendChild(textWrapper);
                             textContainer.appendChild(icon);
@@ -10792,11 +10834,13 @@ function buildVerseInfoDialogOptions(article, verseInfo, href, pid, replace, opt
                                     languageText.textContent = item.subtitle;
 
                                     const textWrapper = document.createElement('div');
+                                    textWrapper.style.cssText = 'min-width:0; overflow:hidden;';
                                     textWrapper.appendChild(verseTitle);
                                     textWrapper.appendChild(languageText);
 
                                     const icon = document.createElement('span');
                                     icon.classList.add('jwf-jw-icons-all', 'jwi-chevron-right', 'article-header-bar-arrow');
+                                    icon.style.marginInlineStart = 'auto';
 
                                     textContainer.appendChild(textWrapper);
                                     textContainer.appendChild(icon);
@@ -11159,6 +11203,7 @@ function buildExtractPublicationDialogOptions(article, dialogData, href, linkRec
                 subtitleText.textContent = item.subtitleText;
 
                 const textWrapper = document.createElement('div');
+                textWrapper.style.cssText = 'min-width:0; overflow:hidden;'; // ellipsis dans flex
                 textWrapper.appendChild(titleText);
                 textWrapper.appendChild(subtitleText);
 
@@ -11166,7 +11211,11 @@ function buildExtractPublicationDialogOptions(article, dialogData, href, linkRec
                 icon.classList.add('jwf-jw-icons-all', 'jwi-chevron-right', 'article-header-bar-arrow');
 
                 textContainer.appendChild(textWrapper);
-                textContainer.appendChild(icon);
+                const rightGroup = document.createElement('div');
+                rightGroup.style.cssText = 'display:flex; align-items:center; flex-shrink:0; margin-inline-start:auto;';
+                rightGroup.appendChild(icon);
+                textContainer.appendChild(rightGroup);
+                attachDialogAudioButton(rightGroup, icon, item);
                 
                 headerBar.addEventListener('click', function() {
                     window.webview_plus.callHandler('openMepsDocument', item);
@@ -11325,15 +11374,17 @@ function buildVerseCommentaryDialogOptions(article, dialogData, href, linkRect, 
             bibleTitle.textContent = dialogData.bibleTitle;
 
             const textWrapper = document.createElement('div');
+            textWrapper.style.cssText = 'min-width:0; overflow:hidden;';
             textWrapper.appendChild(verseTitleDisplay);
             textWrapper.appendChild(bibleTitle);
 
             const icon = document.createElement('span');
             icon.classList.add('jwf-jw-icons-all', 'jwi-chevron-right', 'article-header-bar-arrow');
+            icon.style.marginInlineStart = 'auto';
 
             textContainer.appendChild(textWrapper);
             textContainer.appendChild(icon);
-                
+
             headerBar.addEventListener('click', function() {
                 window.webview_plus?.callHandler('openMepsDocument', dialogData);
             });
@@ -13337,7 +13388,20 @@ let _pendingScrollElement = null;
  * Gère l'événement de défilement (Scroll) avec coalescence par frame (rAF)
  * Évite le drop de framerate (lag) lors d'un fling dans la WebView Android.
  */
+// Barre d'outils de surlignage : elle commence à se fermer dès le moindre défilement (>= 1 px), sans attendre la frame suivante
+// ni les gardes de processScroll. Seule exception : les micro-décalages de mise en page juste après son apparition.
+function closeToolbarOnPageScroll(pageElement) {
+    try {
+        const tb = document.querySelector('.toolbar:not([data-status="closing"])');
+        if (!tb) return;
+        const st = pageElement.scrollTop;
+        if (tb.__scrollAnchor === undefined) { tb.__scrollAnchor = st; return; }
+        if (Math.abs(st - tb.__scrollAnchor) >= 1 && Date.now() - (tb.__createdAt || 0) >= 250) closeToolbar();
+    } catch (_) { /* barre absente */ }
+}
+
 function handleScroll(pageElement) {
+    closeToolbarOnPageScroll(pageElement);
     _pendingScrollElement = pageElement;
     
     // Si une frame est déjà planifiée, on met simplement à jour l'élément cible et on sort
@@ -13376,14 +13440,7 @@ function processScroll(pageElement) {
     // ci-dessous. Juste après l'appui long qui a créé la sélection, `isLongPressing` reste vrai jusqu'à 4 s : la garde
     // coupait alors tout le traitement du scroll et la barre restait affichée pendant qu'on faisait défiler la page.
     // Exception : micro-décalages de mise en page dans les 400 ms qui suivent son apparition.
-    {
-        const tb = document.querySelector('.toolbar:not([data-status="closing"])');
-        if (tb) {
-            const st = pageElement.scrollTop;
-            if (tb.__scrollAnchor === undefined) tb.__scrollAnchor = st;
-            if (Math.abs(st - tb.__scrollAnchor) >= 3 && Date.now() - (tb.__createdAt || 0) >= 400) closeToolbar();
-        }
-    }
+    closeToolbarOnPageScroll(pageElement);
 
     // 1. Sortie immédiate si l'application est dans un état transitoire
     if (scrollGuardsBlocking()) return;
@@ -13954,7 +14011,7 @@ function hookDialogScroll(scrollEl) {
         // qui vient d'apparaître.
         // Sélection manuelle (poignées) : elle reste, seule la barre d'outils suit le texte
         if (keepSelectionOnScroll(tb)) return;
-        if (Date.now() - (tb.__createdAt || 0) < 400) return;
+        if (Date.now() - (tb.__createdAt || 0) < 250) return;
         if (isSelecting) removeAllSelected();
         closeToolbar();
     }, { passive: true });
@@ -13999,13 +14056,13 @@ document.addEventListener('scroll', (e) => {
     if (!(el instanceof Element) || el === pageCenter) return;
     const last = selScrollTops.get(el) ?? el.scrollTop;
     selScrollTops.set(el, el.scrollTop);
-    if (Math.abs(el.scrollTop - last) < 3) return;
+    if (Math.abs(el.scrollTop - last) < 1) return;
     if (!isUserScrollOf(el)) return;   // défilement fait par l'app (sidebar, notes...) : la barre reste
     if (isSelectingDrag || (isLongPressing && selTouchActive)) return;
     const tb = document.querySelector('.toolbar:not([data-status="closing"])');
     if (!tb || tb.contains(el)) return;
     if (keepSelectionOnScroll(tb)) return;
-    if (Date.now() - (tb.__createdAt || 0) < 400) return;
+    if (Date.now() - (tb.__createdAt || 0) < 250) return;
     if (isSelecting) removeAllSelected();
     closeToolbar();
 }, true);

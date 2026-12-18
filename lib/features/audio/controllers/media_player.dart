@@ -123,8 +123,55 @@ class MediaPlayer {
       if (playing) _claimNotificationFocus();
       _updateRearDisplay();
     });
+    // Reprise après une erreur de lecture (réseau coupé en arrière-plan, etc.)
+    player.stream.error.listen(_onPlayerError);
+    player.stream.playlist.listen((pl) {
+      if (player.state.playing && pl.index >= 0) _goodIndex = pl.index;
+    });
     // Mise à jour de la position pour l'écran arrière
-    player.stream.position.listen((_) => _updateRearDisplayPosition());
+    player.stream.position.listen((pos) {
+      _checkRangeEnd(pos);
+      if (player.state.playing && pos > const Duration(seconds: 1)) {
+        _goodPosition = pos;
+        _errorRetries = 0;
+      }
+      _updateRearDisplayPosition();
+    });
+  }
+
+  // ── Reprise après erreur ──
+  // Quand le réseau est coupé (application en arrière-plan, économie d'énergie…), mpv échoue sur la
+  // piste en cours puis enchaîne sur les suivantes, qui échouent aussi, jusqu'à la DERNIÈRE où tout
+  // s'arrête. On mémorise la dernière piste qui jouait bien et on y revient (3 essais maximum).
+  int? _goodIndex;
+  Duration _goodPosition = Duration.zero;
+  int _errorRetries = 0;
+  bool _recovering = false;
+
+  void _resetErrorRecovery() {
+    _goodIndex = null;
+    _goodPosition = Duration.zero;
+    _errorRetries = 0;
+  }
+
+  Future<void> _onPlayerError(String error) async {
+    AppLogger.logger.w('Erreur du lecteur audio : $error');
+    final index = _goodIndex;
+    if (index == null || _recovering || _errorRetries >= 3) return;
+    _recovering = true;
+    _errorRetries++;
+    try {
+      await Future.delayed(Duration(seconds: 2 * _errorRetries));
+      final pl = player.state.playlist;
+      if (index < 0 || index >= pl.medias.length) return;
+      await player.jump(index);
+      await _seekWhenReady(_goodPosition);
+      await player.play();
+    } catch (e) {
+      AppLogger.logger.w('Reprise de lecture impossible : $e');
+    } finally {
+      _recovering = false;
+    }
   }
 
   /// Timer pour limiter les mises à jour de position sur l'écran arrière
@@ -391,6 +438,8 @@ class MediaPlayer {
   }
 
   Future<void> setPlaylist(List<Audio> audios, {Publication? pub, int? id = 0, Duration? initialPosition = Duration.zero, bool random = false}) async {
+    _clearRange();
+    _resetErrorRecovery();
     if (pub != null && pub == publication) {
       if (id != null) await player.jump(id);
       if (initialPosition != null) await player.seek(initialPosition);
@@ -532,13 +581,42 @@ class MediaPlayer {
     await play();
   }
 
-  Future<void> playAudioFromPublicationLink(Publication publication, int id, Duration position) async {
+  Future<void> playAudioFromPublicationLink(Publication publication, int id, Duration position, {Duration? end}) async {
     Audio audio = publication.audiosNotifier.value.elementAt(id);
     HistoryDatabase().insertAudio(audio);
 
     await setShuffle(false);
     await setPlaylist(publication.audiosNotifier.value, pub: publication, id: id, initialPosition: position);
+
+    // Extrait : la lecture se met en pause quand on atteint la fin (voir _checkRangeEnd).
+    _rangeEnd = end;
+    _rangeStart = position;
+    _rangeUri = end != null ? _currentUri() : null;
     await play();
+  }
+
+  // ── Lecture d'un extrait (pause automatique à la fin) ──
+  Duration? _rangeEnd;
+  Duration _rangeStart = Duration.zero;
+  String? _rangeUri;
+
+  void _clearRange() {
+    _rangeEnd = null;
+    _rangeUri = null;
+  }
+
+  void _checkRangeEnd(Duration position) {
+    final end = _rangeEnd;
+    if (end == null) return;
+    // Autre piste (changement manuel) : l'extrait n'est plus d'actualité
+    if (_rangeUri != null && _currentUri() != _rangeUri) {
+      _clearRange();
+      return;
+    }
+    if (position >= end && position >= _rangeStart && player.state.playing) {
+      _clearRange();
+      pause();
+    }
   }
 
   void showAudioWidget() {
@@ -563,10 +641,12 @@ class MediaPlayer {
   }
 
   Future<void> next() async {
+    _clearRange();
     await player.next();
   }
 
   Future<void> previous() async {
+    _clearRange();
     const threshold = Duration(seconds: 3);
     if (player.state.position > threshold) {
       await player.seek(Duration.zero);
@@ -576,10 +656,12 @@ class MediaPlayer {
   }
 
   Future<void> seek(Duration position) async {
+    _clearRange();
     await player.seek(position);
   }
 
   Future<void> close() async {
+    _clearRange();
     category = null;
     publication = null;
     _fallbackUri = null;

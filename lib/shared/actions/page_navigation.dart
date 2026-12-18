@@ -1836,6 +1836,18 @@ Future<T?> showPage<T>(Widget page) async {
     mainPageState.toggleNavBarTransparent(isTransparent);
     // La page précédente retrouve ses barres exactement comme avant (aucun pilotage de scroll resté en cours)
     BarsScroll.instance.forceState(isControlsVisible);
+
+    // Une page vidéo / image programme des réglages de barre du bas APRÈS sa fermeture (callbacks de fin de frame, retour d'orientation) :
+    // ils pouvaient remettre la barre transparente sur la page document. On réapplique l'état d'origine une fois tout cela passé.
+    if (!isTransparent) {
+      for (final ms in const [150, 600]) {
+        Future<void>.delayed(Duration(milliseconds: ms), () {
+          final st = GlobalKeyService.mainPageKey.currentState;
+          if (st == null || !st.mounted) return;
+          st.toggleNavBarTransparent(false);
+        });
+      }
+    }
   }
 
   GlobalKeyService.mainPageKey.currentState!.removePageFromTab(page);

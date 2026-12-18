@@ -17,10 +17,25 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   // plugins.
   ::CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
 
-  flutter::DartProject project(L"data");
+  // --- Single Instance Check ---
+  // Check if another instance is already running
+  std::vector<std::string> command_line_arguments = GetCommandLineArguments();
 
-  std::vector<std::string> command_line_arguments =
-      GetCommandLineArguments();
+  HWND existingWindow = FindExistingInstance();
+  if (existingWindow != nullptr) {
+    // Another instance is running - send the file path and exit
+    // Find the first argument that looks like a file path (not starting with -)
+    for (const auto& arg : command_line_arguments) {
+      if (!arg.empty() && arg[0] != '-') {
+        SendFilePathToExistingInstance(existingWindow, arg);
+        break;
+      }
+    }
+    ::CoUninitialize();
+    return EXIT_SUCCESS;
+  }
+
+  flutter::DartProject project(L"data");
 
   project.set_dart_entrypoint_arguments(std::move(command_line_arguments));
 

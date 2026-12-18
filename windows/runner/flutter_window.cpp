@@ -2,7 +2,10 @@
 
 #include <optional>
 
+#include <flutter/method_channel.h>
+#include <flutter/standard_method_codec.h>
 #include "flutter/generated_plugin_registrant.h"
+#include "utils.h"
 
 FlutterWindow::FlutterWindow(const flutter::DartProject& project)
     : project_(project) {}
@@ -73,6 +76,24 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
       minMaxInfo->ptMinTrackSize.x = 400; // Largeur minimale
       minMaxInfo->ptMinTrackSize.y = 420; // Hauteur minimale
       return 0;
+    }
+
+    // Single Instance: receive file path from new instance
+    case WM_COPYDATA: {
+      auto* cds = reinterpret_cast<COPYDATASTRUCT*>(lparam);
+      if (cds != nullptr && cds->dwData == kCopyDataFilePathId && cds->lpData != nullptr) {
+        std::string filePath(static_cast<const char*>(cds->lpData), cds->cbData - 1);
+        // Send to Flutter via method channel
+        if (flutter_controller_ && flutter_controller_->engine()) {
+          auto channel = flutter::MethodChannel<flutter::EncodableValue>(
+              flutter_controller_->engine()->messenger(),
+              "nodemse.app.everary/file_handler",
+              &flutter::StandardMethodCodec::GetInstance());
+          channel.InvokeMethod("openFile",
+              std::make_unique<flutter::EncodableValue>(filePath));
+        }
+      }
+      return TRUE;
     }
   }
 
