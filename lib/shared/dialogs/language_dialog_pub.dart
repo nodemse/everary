@@ -138,11 +138,20 @@ class _LanguagesPubDialogContentState extends State<LanguagesPubDialogContent>
     List<Map<String, dynamic>> list,
     Publication pub, {
     bool withIssueTitle = false,
+    bool perSymbol = false,
   }) {
-    if (list.any((l) => l['MepsLanguageId'] == pub.mepsLanguage.languageId)) return;
+    // Une ligne par langue, sauf pour la liste des Bibles : plusieurs Bibles d'une même langue
+    // (ex. une publication importée, absente du catalogue, à côté de la Bible d'étude) ont chacune leur ligne.
+    if (list.any((l) =>
+        l['MepsLanguageId'] == pub.mepsLanguage.languageId &&
+        (!perSymbol ||
+            (l['KeySymbol'] == pub.keySymbol && ((l['IssueTagNumber'] as int?) ?? 0) == pub.issueTagNumber)))) {
+      return;
+    }
 
     list.add(_entry(pub.mepsLanguage, {
       'KeySymbol': pub.keySymbol,
+      'Year': pub.year,
       'IssueTagNumber': pub.issueTagNumber,
       if (withIssueTitle) 'IssueTitle': pub.issueTitle.isEmpty ? null : pub.issueTitle,
       'ShortTitle': pub.shortTitle,
@@ -241,7 +250,7 @@ class _LanguagesPubDialogContentState extends State<LanguagesPubDialogContent>
       }
     } else {
       for (final bible in PublicationRepository().getAllBibles()) {
-        _addOfflineIfMissing(languages, bible);
+        _addOfflineIfMissing(languages, bible, perSymbol: true);
       }
     }
 
