@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.3.6 (18/12/2026)](#v236-18122026)
 - [v2.3.5 (18/12/2026)](#v235-18122026)
 - [v2.3.4 (18/12/2026)](#v234-18122026)
 - [v2.3.3 (17/12/2026)](#v233-17122026)
@@ -83,6 +84,11 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.3.6 (18/12/2026)
+
+- **Bibles** – Dans la liste des Bibles (choix de la langue), une Bible importée qui n'est pas dans le catalogue s'affiche maintenant même quand sa langue y a déjà une ligne. Avant, une Bible comme « nwtstyi » en français n'apparaissait jamais à côté de « nwtsty ». L'année est aussi affichée sur la ligne.
+- **Éditeur de publications** – Ajout d'un éditeur visuel de publications et d'un encodeur `.jwpub`, avec la description du format (`JWPUB_FORMAT.md`).
 
 ## v2.3.5 (18/12/2026)
 
