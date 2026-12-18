@@ -2,51 +2,51 @@
   "app": {
     "enabled": true,
     "mandatory": false,
-    "lastVersion": "2.3.5",
+    "lastVersion": "2.3.6",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-3-5-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.5/everary-2-3-5-arm64-v8a.apk"
+          "name": "everary-2-3-6-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.6/everary-2-3-6-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-3-5-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.5/everary-2-3-5-armeabi-v7a.apk"
+          "name": "everary-2-3-6-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.6/everary-2-3-6-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-3-5-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.5/everary-2-3-5-x86_64.apk"
+          "name": "everary-2-3-6-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.6/everary-2-3-6-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-3-5.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.3.5/everary-2-3-5.msix",
+        "name": "everary-2-3-6.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.3.6/everary-2-3-6.msix",
         "setup": {
-          "name": "everary-2-3-5-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.5/everary-2-3-5-windows-setup.exe"
+          "name": "everary-2-3-6-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.6/everary-2-3-6-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-3-5-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.5/everary-2-3-5-windows-portable.exe"
+          "name": "everary-2-3-6-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.6/everary-2-3-6-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-3-5.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.5/everary-2-3-5.msix"
+          "name": "everary-2-3-6.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.6/everary-2-3-6.msix"
         }
       },
       "linux": {
-        "name": "everary-2-3-5.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.3.5/everary-2-3-5.AppImage"
+        "name": "everary-2-3-6.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.3.6/everary-2-3-6.AppImage"
       },
       "macos": {
-        "name": "everary-2-3-5.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.3.5/everary-2-3-5.dmg"
+        "name": "everary-2-3-6.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.3.6/everary-2-3-6.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.3.5 (18/12/2026)\n\n- **Linux** – Correction du build : le runner appelait `fl_application_get_engine`, absent de Flutter 3.50.3. Le moteur est maintenant récupéré depuis la vue principale, ce qui garde l'ouverture de fichiers depuis une autre instance."
+    "changelog": "##### 📢 Mise à jour – v2.3.6 (18/12/2026)\n\n- **Bibles** – Dans la liste des Bibles (choix de la langue), une Bible importée qui n'est pas dans le catalogue s'affiche maintenant même quand sa langue y a déjà une ligne. Avant, une Bible comme « nwtstyi » en français n'apparaissait jamais à côté de « nwtsty ». L'année est aussi affichée sur la ligne.\n- **Éditeur de publications** – Ajout d'un éditeur visuel de publications et d'un encodeur `.jwpub`, avec la description du format (`JWPUB_FORMAT.md`)."
   },
   "resources": {
     "fonts": {
