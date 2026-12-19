@@ -39,6 +39,7 @@ class HomeWidgetSync with WidgetsBindingObserver {
 
   /// À appeler une fois, au démarrage de la page principale.
   void start() {
+    _service.checkPinSupport();
     if (_started || !_service.isSupported) return;
     _started = true;
 

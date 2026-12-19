@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
@@ -216,7 +217,7 @@ class _FullscreenAudioPageState extends State<FullscreenAudioPage> {
                               if (_currentMedia is Audio) {
                                 items.addAll([
                                   getMediaShareItem(context, _currentMedia as Audio),
-                                  getMediaAddToHomeItem(context, _currentMedia as Audio),
+                                  if (HomeWidgetService().canPin) getMediaAddToHomeItem(context, _currentMedia as Audio),
                                   getMediaAddPlaylistItem(context, _currentMedia as Audio),
                                   getAudioLanguagesItem(context, _currentMedia as Audio),
                                   getMediaFavoriteItem(_currentMedia as Audio),
@@ -231,7 +232,7 @@ class _FullscreenAudioPageState extends State<FullscreenAudioPage> {
                               } else if (_currentMedia is Video) {
                                 items.addAll([
                                   getMediaShareItem(context, _currentMedia as Video),
-                                  getMediaAddToHomeItem(context, _currentMedia as Video),
+                                  if (HomeWidgetService().canPin) getMediaAddToHomeItem(context, _currentMedia as Video),
                                   getMediaAddPlaylistItem(context, _currentMedia as Video),
                                 ]);
                               }

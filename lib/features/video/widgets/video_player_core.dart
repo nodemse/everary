@@ -2503,7 +2503,7 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
                                                 currentMedia,
                                               ),
                                         ),
-                                        if (HomeWidgetService().isSupported)
+                                        if (HomeWidgetService().canPin)
                                           IconTextButton(
                                             icon: const Icon(JwIcons.article),
                                             text: i18n().widget_add_to_home,

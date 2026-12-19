@@ -48,18 +48,28 @@ Future<_DialogAudio?> _findDialogAudio(Map item) async {
   Duration? end;
 
   if (book != null && chapter != null) {
-    // Versets de la Bible : un seul chapitre à la fois
-    final int? lastChapter = _asInt(item['lastChapterNumber']);
-    if (lastChapter != null && lastChapter != chapter) return null;
-    audio = audios.firstWhereOrNull((a) => a.bookNumber == book && a.track == chapter);
-    if (audio == null || audio.markers.isEmpty) return null;
-
+    // Versets de la Bible : plusieurs versets (voire plusieurs chapitres) possibles. L'audio est un fichier par
+    // chapitre : on prend le premier chapitre du passage qui a un audio avec des marqueurs sur les versets
+    // demandés (même si l'audio n'existe que pour une partie du passage).
+    final int lastChapter = _asInt(item['lastChapterNumber']) ?? chapter;
     final int first = _asInt(item['firstVerseNumber']) ?? 1;
-    final int last = _asInt(item['lastVerseNumber']) ?? first;
-    final inRange = audio.markers.where((m) => m.verseNumber != null && m.verseNumber! >= first && m.verseNumber! <= last).toList();
-    if (inRange.isEmpty) return null;
-    start = inRange.map((m) => m.startDuration).reduce((a, b) => a < b ? a : b);
-    end = inRange.map((m) => m.endDuration).reduce((a, b) => a > b ? a : b);
+    final int? lastVerse = _asInt(item['lastVerseNumber']);
+
+    for (int c = chapter; c <= lastChapter && audio == null; c++) {
+      final candidate = audios.firstWhereOrNull((a) => a.bookNumber == book && a.track == c);
+      if (candidate == null || candidate.markers.isEmpty) continue;
+
+      // Bornes de versets pour ce chapitre : 1er chapitre = depuis le 1er verset ; dernier = jusqu'au dernier verset
+      final int from = c == chapter ? first : 1;
+      final int to = c == lastChapter ? (lastVerse ?? (c == chapter ? from : 1 << 30)) : 1 << 30;
+      final inRange = candidate.markers.where((m) => m.verseNumber != null && m.verseNumber! >= from && m.verseNumber! <= to).toList();
+      if (inRange.isEmpty) continue;
+
+      audio = candidate;
+      start = inRange.map((m) => m.startDuration).reduce((a, b) => a < b ? a : b);
+      end = inRange.map((m) => m.endDuration).reduce((a, b) => a > b ? a : b);
+    }
+    if (audio == null) return null;
   } else if (docId != null) {
     audio = audios.firstWhereOrNull((a) => a.documentId == docId);
     if (audio == null) return null;
@@ -82,7 +92,7 @@ Future<_DialogAudio?> _findDialogAudio(Map item) async {
     return null;
   }
 
-  return _DialogAudio(pub, audios.indexOf(audio), start, end);
+  return _DialogAudio(pub, audios.indexOf(audio), start!, end);
 }
 
 /// Handlers JS des dialogs d'extraits et de versets :

@@ -728,6 +728,7 @@ function updateSystemInsets(data) {
     // La sidebar est calée sur l'app bar et la bottom nav bar : mise à jour IMMÉDIATE (étape légère)
     syncWindowZeroSidebarPlacement();
     updateSidebarTopAndBottomPosition();
+    dialogWindowsHistory.forEach(win => win.followBarsProgress?.()); // feuilles du bas : recalées au-dessus du lecteur audio / de la note
     refreshFloatingButtonAfterLayout();
     updateScrollBarAndArrows();
 
@@ -2291,9 +2292,19 @@ function getDynamicBottomPadding(additionalPadding = 0) {
     return BOTTOM_PADDING + bottomNavBar + (audioPlayerVisible ? AUDIO_PLAYER_FIXED_HEIGHT : 0) + (noteWidgetVisible ? NOTE_WIDGET_FIXED_HEIGHT : 0) + additionalPadding;
 }
 
+// Les fenêtres ancrées en bas (dialogs, notes) et la barre latérale se recalent quand le lecteur audio ou le widget de
+// note apparaît / disparaît : sinon elles restent à l'ancienne hauteur (trou ou chevauchement).
+function refreshBottomDockedWindows() {
+    try {
+        updateSidebarTopAndBottomPosition();
+        dialogWindowsHistory.forEach(win => win.followBarsProgress?.());
+    } catch (e) { /* page pas encore prête */ }
+}
+
 function toggleAudioPlayer(visible) {
     audioPlayerVisible = visible;
     floatingButton.style.bottom = `${getDynamicBottomPadding(15)}px`;
+    refreshBottomDockedWindows();
 
     const curr = cachedPages[currentIndex];
     const prev = cachedPages[currentIndex - 1];
@@ -2437,6 +2448,7 @@ function clearTextSelection() {
 function toggleNoteWidget(visible) {
     noteWidgetVisible = visible;
     floatingButton.style.bottom = `${getDynamicBottomPadding(15)}px`;
+    refreshBottomDockedWindows();
 
     const curr = cachedPages[currentIndex];
     const prev = cachedPages[currentIndex - 1];
@@ -9890,7 +9902,11 @@ function attachDialogAudioButton(group, beforeNode, item) {
         const btn = document.createElement('span');
         btn.classList.add('jwf-jw-icons-all', 'jwi-headphones', 'article-header-bar-audio');
         btn.style.cssText = 'display:none; padding:6px 10px; font-size:22px; cursor:pointer;';
-        group.insertBefore(btn, beforeNode);
+        // Casque toujours tout à droite (après le chevron éventuel). Le conteneur « texte + boutons » doit occuper toute la
+        // largeur restante, sinon (flex-grow: 0 imposé par le thème) le casque se colle au texte.
+        group.appendChild(btn);
+        const row = group.parentElement;
+        if (row) { row.style.setProperty('flex-grow', '1', 'important'); row.style.setProperty('min-width', '0'); }
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
             window.webview_plus.callHandler('playDialogAudio', slim);

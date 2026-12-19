@@ -39,11 +39,28 @@ class HomeWidgetService {
   /// Les widgets n'existent que sur Android (iOS demande une extension WidgetKit native).
   bool get isSupported => isMobile();
 
+  bool _pinSupported = false;
+
+  /// L'appareil / le lanceur accepte-t-il l'épinglage d'un widget ? (Android 8+ avec un lanceur compatible.)
+  /// Faux tant que la vérification ([checkPinSupport], au démarrage) n'a pas répondu : l'entrée « Ajouter à l'écran d'accueil »
+  /// n'apparaît que sur les appareils qui peuvent vraiment le faire.
+  bool get canPin => isSupported && _pinSupported;
+
+  Future<void> checkPinSupport() async {
+    if (!isSupported) return;
+    try {
+      _pinSupported = await HomeWidget.isRequestPinWidgetSupported() ?? false;
+    } catch (e) {
+      debugPrint('HomeWidgetService.checkPinSupport: $e');
+      _pinSupported = false;
+    }
+  }
+
   // ───────────────────────── Épinglage ─────────────────────────
 
   /// Demande au lanceur d'épingler le widget. Retourne false si impossible.
   Future<bool> pin(HomeWidgetType type) async {
-    if (!isSupported) return false;
+    if (!canPin) return false;
     try {
       await HomeWidget.requestPinWidget(name: type.provider, qualifiedAndroidName: type.qualifiedProvider);
       return true;

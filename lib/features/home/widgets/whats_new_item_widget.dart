@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
@@ -432,7 +433,7 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
         getPubDownloadItem(context, publication),
         getPubLanguagesItem(context, i18n().label_languages_more, publication),
         getPubShareItem(context, publication),
-        getPubAddToHomeItem(context, publication),
+        if (HomeWidgetService().canPin) getPubAddToHomeItem(context, publication),
       ],
     );
   }
@@ -525,22 +526,31 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
             publication: publication,
             showSize: false,
             greyColor: greyColor,
+            // Ligne d'un DOCUMENT : pas d'étoile même si sa publication est en favoris (le nuage reste si non téléchargée)
+            favorite: !isWholePublicationRow,
           ),
         // Petite étoile quand le DOCUMENT est dans les favoris (comme sur les rectangles de publications)
         // Comme sur le rectangle des publications : le nuage de téléchargement a la priorité sur l'étoile
-        if (!isWholePublicationRow && _item.mepsDocumentId != null && _item.keySymbol.isNotEmpty
-            && (!hasPublication || publication!.isDownloadedNotifier.value))
-          DocumentMarkers(
-            keySymbol: _item.keySymbol,
-            issueTagNumber: _item.issueTagNumber,
-            mepsLanguageId: _languageId,
-            languageSymbol: _item.languageSymbol,
-            mepsDocumentId: _item.mepsDocumentId!,
-            title: _item.title,
-            color: greyColor,
-            bottom: -4,
-            end: 3,
-            size: 22,
+        // Ni étoile ni marque-page si la publication (donc le document) n'est pas téléchargée.
+        if (!isWholePublicationRow && _item.mepsDocumentId != null && _item.keySymbol.isNotEmpty && hasPublication)
+          ValueListenableBuilder<bool>(
+            valueListenable: publication.isDownloadedNotifier,
+            builder: (context, downloaded, _) {
+              if (!downloaded) return const SizedBox.shrink();
+              return DocumentMarkers(
+                keySymbol: _item.keySymbol,
+                issueTagNumber: _item.issueTagNumber,
+                mepsLanguageId: _languageId,
+                languageSymbol: _item.languageSymbol,
+                mepsDocumentId: _item.mepsDocumentId!,
+                title: _item.title,
+                color: greyColor,
+                // Même position que l'étoile / le nuage du rectangle de publication
+                bottom: 5,
+                end: 3,
+                size: 22,
+              );
+            },
           ),
       ],
       bottomOverlays: hasPublication

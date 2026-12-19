@@ -1,4 +1,5 @@
 import 'package:collection/collection.dart';
+import 'package:everary/core/constants/bible_clues_info.dart';
 import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/data/databases/catalog_database.dart';
 import 'package:everary/features/publication/pages/publication_menu_page.dart';
@@ -29,16 +30,22 @@ class DocumentNavigatorResult {
 bool documentNavigatorAvailable(Publication publication) {
   final dm = publication.documentsManager;
   if (dm == null || dm.documents.length < 2) return false;
-  if (dm.documents.any((d) => d.isBibleChapter())) return true;
-  final String key = publication.keySymbol.toLowerCase();
+  // Toute publication à plusieurs documents : son menu (onglets...) s'ouvre dans le dialog
+  return true;
+}
+
+bool _isDailyText(Publication p) => RegExp(r'^es\d').hasMatch(p.keySymbol.toLowerCase());
+bool _isMeeting(Publication p) {
+  final String key = p.keySymbol.toLowerCase();
   return key.startsWith('mwb') || RegExp(r'^w[a-z]?(_|\d|$)').hasMatch(key);
 }
 
 /// Ouvre le sélecteur adapté (Bible ou semaines) ; null si l'utilisateur annule.
 Future<DocumentNavigatorResult?> showDocumentNavigatorDialog(
   BuildContext context,
-  Publication publication,
-) async {
+  Publication publication, {
+  bool fromWorkship = false,
+}) async {
   final dm = publication.documentsManager!;
   final bool isBible = dm.documents.any((d) => d.isBibleChapter());
   if (isBible) {
@@ -46,13 +53,23 @@ Future<DocumentNavigatorResult?> showDocumentNavigatorDialog(
       context: context,
       titleText: publication.getShortTitle(),
       useHorizontalPadding: true,
-      content: _BibleNavigator(documents: dm.documents, currentIndex: dm.selectedDocumentId),
+      adaptHeightToContent: true, // le dialog prend la taille de son contenu (chapitres, livres)
+      content: _BibleNavigator(
+        documents: dm.documents,
+        currentIndex: dm.selectedDocumentId,
+        // Les abréviations de BibleCluesInfo sont dans la langue de l'app : fiables seulement si c'est celle de la publication
+        useAbbreviations: publication.mepsLanguage.symbol == i18n().meps_language,
+      ),
       buttons: [AppDialogButton(label: i18n().action_cancel_uppercase)],
     );
   }
 
-  // Semaines : même dialogue calendrier que « Sélectionner une semaine » du texte du jour
-  final weeks = await _loadWeeks(publication);
+  // Texte du jour : choix d'un jour ; réunions : choix d'une semaine (calendrier si l'on vient de la page Culte,
+  // sinon simple liste des semaines). Toutes les autres publications : leur menu dans le dialog.
+  final bool daily = _isDailyText(publication);
+  final bool meeting = _isMeeting(publication);
+  if (!daily && !meeting) return _showPublicationMenuDialog(context, publication);
+  final weeks = (daily || fromWorkship) ? await _loadWeeks(publication) : null;
   if (weeks != null && weeks.isNotEmpty && context.mounted) {
     final int cur = dm.selectedDocumentId;
     final Document? curDoc = (cur >= 0 && cur < dm.documents.length) ? dm.documents[cur] : null;
@@ -83,6 +100,37 @@ Future<DocumentNavigatorResult?> showDocumentNavigatorDialog(
     titleText: publication.getShortTitle(),
     useHorizontalPadding: true,
     content: _WeekList(documents: dm.documents, currentIndex: dm.selectedDocumentId),
+    buttons: [AppDialogButton(label: i18n().action_cancel_uppercase)],
+  );
+}
+
+/// Menu de la publication (onglets, listes...) dans un dialog ; le choix d'un document y saute directement.
+Future<DocumentNavigatorResult?> _showPublicationMenuDialog(BuildContext context, Publication publication) {
+  final dm = publication.documentsManager!;
+  return showAppDialog<DocumentNavigatorResult>(
+    context: context,
+    titleText: publication.getShortTitle(),
+    useHorizontalPadding: false,
+    content: Builder(
+      builder: (dialogContext) => SizedBox(
+        width: double.maxFinite,
+        height: _dialogContentHeight(dialogContext),
+        child: PublicationMenuPage(
+          publication: publication,
+          embedded: true,
+          online: dm.online == true && !publication.isDownloadedNotifier.value,
+          onDocumentSelected: (mepsDocumentId) {
+            final int idx = dm.getIndexFromMepsDocumentId(mepsDocumentId);
+            if (idx >= 0) {
+              Navigator.of(dialogContext).pop(DocumentNavigatorResult(idx));
+            } else {
+              Navigator.of(dialogContext).pop();
+              showPageDocument(publication, mepsDocumentId);
+            }
+          },
+        ),
+      ),
+    ),
     buttons: [AppDialogButton(label: i18n().action_cancel_uppercase)],
   );
 }
@@ -228,7 +276,8 @@ bool _isHebrewBook(int bookNumber) => bookNumber <= 39;
 class _BibleNavigator extends StatefulWidget {
   final List<Document> documents;
   final int currentIndex;
-  const _BibleNavigator({required this.documents, required this.currentIndex});
+  final bool useAbbreviations;
+  const _BibleNavigator({required this.documents, required this.currentIndex, this.useAbbreviations = false});
 
   @override
   State<_BibleNavigator> createState() => _BibleNavigatorState();
@@ -262,19 +311,42 @@ class _BibleNavigatorState extends State<_BibleNavigator> {
     }
   }
 
-  Widget _tile(String label, Color color, VoidCallback onTap, {bool outlined = false, bool alignStart = false}) {
+  Widget _tile(String label, Color color, VoidCallback onTap, {bool outlined = false, bool alignStart = false, double fontSize = 16}) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        decoration: BoxDecoration(
-          color: color,
-          border: outlined ? Border.all(color: Theme.of(context).primaryColor, width: 2) : null,
-        ),
+        color: color,
+        // Bordure peinte par-dessus (ne masque jamais le texte)
+        foregroundDecoration: outlined ? BoxDecoration(border: Border.all(color: Theme.of(context).primaryColor, width: 2)) : null,
         alignment: alignStart ? AlignmentDirectional.centerStart : Alignment.center,
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s10),
-        child: Text(label, style: const TextStyle(color: AppColors.white, fontSize: 16), maxLines: 1, overflow: TextOverflow.ellipsis),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s8),
+        // Le texte rétrécit plutôt que d'être tronqué
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: alignStart ? AlignmentDirectional.centerStart : Alignment.center,
+          child: Text(label, style: TextStyle(color: AppColors.white, fontSize: fontSize), maxLines: 1, softWrap: false),
+        ),
       ),
     );
+  }
+
+  /// Abréviation d'un livre (BibleCluesInfo) ; null si indisponible.
+  String? _abbreviation(int bookNumber, {bool official = false}) {
+    final names = BibleCluesInfo().bibleBookNames;
+    if (!widget.useAbbreviations || bookNumber < 1 || bookNumber > names.length) return null;
+    final String a = (official ? names[bookNumber - 1].officialBookAbbreviation : names[bookNumber - 1].standardBookAbbreviation).trim();
+    return a.isEmpty ? null : a;
+  }
+
+  /// Le texte tient-il sur une ligne dans une tuile de [tileWidth] ?
+  bool _fits(String text, double tileWidth, {double fontSize = 16}) {
+    final tp = TextPainter(
+      text: TextSpan(text: text, style: TextStyle(fontSize: fontSize)),
+      maxLines: 1,
+      textScaler: MediaQuery.textScalerOf(context),
+      textDirection: Directionality.of(context),
+    )..layout();
+    return tp.width <= tileWidth - 2 * AppSpacing.s8;
   }
 
   @override
@@ -288,52 +360,77 @@ class _BibleNavigatorState extends State<_BibleNavigator> {
       final hebrewBooks = _books.where((b) => _isHebrewBook(b.bookNumber)).toList();
       final greekBooks = _books.where((b) => !_isHebrewBook(b.bookNumber)).toList();
 
-      Widget bookGrid(List<_BibleBookEntry> books) => GridView.builder(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: width < 420 ? 2 : 3,
-          mainAxisExtent: 40,
-          crossAxisSpacing: 4,
-          mainAxisSpacing: 4,
-        ),
-        itemCount: books.length,
-        itemBuilder: (context, i) {
-          final b = books[i];
-          return _tile(
-            b.name,
-            BibleColorGroup.getGroupColorAt(_bibleGroupOf(b.bookNumber)),
-            () => setState(() => _book = b),
-            outlined: cur?.bookNumber == b.bookNumber,
-            alignStart: true,
+      body = LayoutBuilder(
+        builder: (context, constraints) {
+          const double spacing = 4;
+          // Noms complets si tout tient sur 2 colonnes ; sinon abréviations (plus de colonnes)
+          final int fullCols = width < 420 ? 2 : 3;
+          final double fullTileW = (constraints.maxWidth - spacing * (fullCols - 1)) / fullCols;
+          final bool abbreviate = _books.any((b) => !_fits(b.name, fullTileW)) && _books.every((b) => _abbreviation(b.bookNumber) != null);
+          // Cases carrées, 6 par ligne minimum (comme le menu de la Bible)
+          int cols = fullCols;
+          bool official = false;
+          if (abbreviate) {
+            cols = ((constraints.maxWidth + spacing) / (56 + spacing)).floor().clamp(6, 10);
+            final double w = (constraints.maxWidth - spacing * (cols - 1)) / cols;
+            // Abréviation standard (Gen.) si tout tient, sinon la plus courte (Gn)
+            official = !_books.every((b) => _fits(_abbreviation(b.bookNumber)!, w, fontSize: 13));
+            if (official && _books.any((b) => _abbreviation(b.bookNumber, official: true) == null)) official = false;
+          }
+
+          Widget bookGrid(List<_BibleBookEntry> books) => GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: cols,
+              mainAxisExtent: abbreviate ? null : 40,
+              childAspectRatio: 1.0,
+              crossAxisSpacing: spacing,
+              mainAxisSpacing: spacing,
+            ),
+            itemCount: books.length,
+            itemBuilder: (context, i) {
+              final b = books[i];
+              return _tile(
+                abbreviate ? _abbreviation(b.bookNumber, official: official)! : b.name,
+                BibleColorGroup.getGroupColorAt(_bibleGroupOf(b.bookNumber)),
+                () => setState(() => _book = b),
+                outlined: cur?.bookNumber == b.bookNumber,
+                alignStart: !abbreviate,
+                fontSize: abbreviate ? 13 : 16,
+              );
+            },
+          );
+
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (hebrewBooks.isNotEmpty) ...[
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(i18n().label_hebrew_scriptures, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                ),
+                bookGrid(hebrewBooks),
+              ],
+              if (greekBooks.isNotEmpty) ...[
+                const SizedBox(height: 16),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(i18n().label_greek_scriptures, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                ),
+                bookGrid(greekBooks),
+              ],
+            ],
           );
         },
-      );
-
-      body = ListView(
-        children: [
-          if (hebrewBooks.isNotEmpty) ...[
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Text(i18n().label_hebrew_scriptures, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
-            ),
-            bookGrid(hebrewBooks),
-          ],
-          if (greekBooks.isNotEmpty) ...[
-            const SizedBox(height: 16),
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Text(i18n().label_greek_scriptures, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
-            ),
-            bookGrid(greekBooks),
-          ],
-        ],
       );
     } else {
       // 2. Chapitres du livre : grille grise, cases carrées
       final b = _book!;
       const Color chapterColor = Color(0xFF6B6B6B); // Gris pour les chapitres
       body = Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           InkWell(
@@ -350,37 +447,39 @@ class _BibleNavigatorState extends State<_BibleNavigator> {
             ),
           ),
           const SizedBox(height: AppSpacing.s8),
-          Expanded(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                // Cases carrées : calculer le nombre de colonnes en fonction de la largeur
-                final int crossAxisCount = width < 350 ? 5 : (width < 500 ? 7 : 10);
-                const double spacing = 4;
-                return GridView.builder(
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: crossAxisCount,
-                    childAspectRatio: 1.0, // Cases carrées
-                    crossAxisSpacing: spacing,
-                    mainAxisSpacing: spacing,
-                  ),
-                  itemCount: b.chapterDocIndexes.length,
-                  itemBuilder: (context, c) {
-                    final int idx = b.chapterDocIndexes[c];
-                    return _tile(
-                      '${widget.documents[idx].chapterNumberBible ?? c + 1}',
-                      chapterColor,
-                      () => Navigator.of(context).pop(DocumentNavigatorResult(idx)),
-                      outlined: idx == widget.currentIndex,
-                    );
-                  },
-                );
-              },
-            ),
+          // Grille à la taille de son contenu (le dialog défile si besoin)
+          LayoutBuilder(
+            builder: (context, constraints) {
+              // Cases carrées, 6 par ligne minimum (comme la page des chapitres)
+              const double spacing = 4;
+              const double minTile = 44;
+              final double maxW = constraints.maxWidth.isFinite ? constraints.maxWidth : width - 100;
+              final int cols = ((maxW + spacing) / (minTile + spacing)).floor().clamp(6, 10);
+              final double tile = (maxW - (cols - 1) * spacing) / cols;
+              // Wrap : toutes les cases sont construites (pas de rendu paresseux)
+              return Wrap(
+                spacing: spacing,
+                runSpacing: spacing,
+                children: [
+                  for (int c = 0; c < b.chapterDocIndexes.length; c++)
+                    SizedBox(
+                      width: tile,
+                      height: tile,
+                      child: _tile(
+                        '${widget.documents[b.chapterDocIndexes[c]].chapterNumberBible ?? c + 1}',
+                        chapterColor,
+                        () => Navigator.of(context).pop(DocumentNavigatorResult(b.chapterDocIndexes[c])),
+                        outlined: b.chapterDocIndexes[c] == widget.currentIndex,
+                      ),
+                    ),
+                ],
+              );
+            },
           ),
         ],
       );
     }
 
-    return SizedBox(width: double.maxFinite, height: _dialogContentHeight(context), child: body);
+    return SizedBox(width: double.maxFinite, child: body);
   }
 }

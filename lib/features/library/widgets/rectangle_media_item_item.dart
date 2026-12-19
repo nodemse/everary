@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:provider/provider.dart';
@@ -213,7 +214,7 @@ class RectangleMediaItemItem extends StatelessWidget {
           itemBuilder: (context) => media is Audio
               ? [
             getMediaShareItem(context, media as Audio),
-            getMediaAddToHomeItem(context, media as Audio),
+            if (HomeWidgetService().canPin) getMediaAddToHomeItem(context, media as Audio),
             getMediaAddPlaylistItem(context, media as Audio),
             getAudioLanguagesItem(context, media as Audio),
             getMediaFavoriteItem(media as Audio),
@@ -222,7 +223,7 @@ class RectangleMediaItemItem extends StatelessWidget {
             getCopyLyricsItem(media as Audio)
           ] : media is Video ? [
             getMediaShareItem(context, media as Video),
-            getMediaAddToHomeItem(context, media as Video),
+            if (HomeWidgetService().canPin) getMediaAddToHomeItem(context, media as Video),
             getMediaAddPlaylistItem(context, media as Video),
             getVideoAddNoteItem(context, media as Video),
             getVideoLanguagesItem(context, media as Video),

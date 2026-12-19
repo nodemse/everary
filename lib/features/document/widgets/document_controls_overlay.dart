@@ -62,6 +62,9 @@ class DocumentControlsOverlay extends StatefulWidget {
   final String? initialTitle;
   /// Alertes d'information : le menu se limite à langue, historique et taille du texte.
   final bool isAlert;
+
+  /// Ouvert depuis la page Culte (calendrier de semaines pour les réunions).
+  final bool fromWorkship;
   /// Recharge la webview avec le contenu actuel du document (changement de langue des alertes).
   final Future<void> Function()? reloadContent;
   /// Numéro du premier verset à afficher dans le titre initial (ex. Jean 17:4).
@@ -69,7 +72,7 @@ class DocumentControlsOverlay extends StatefulWidget {
   /// Numéro du dernier verset (si plage de versets).
   final int? lastVerseNumber;
 
-  const DocumentControlsOverlay({super.key, required this.publication, required this.notesController, required this.handleBackPress, required this.jumpToPage, required this.jumpToBlockId, required this.wordsSelected, this.followAudio, this.initialTitle, this.isAlert = false, this.reloadContent, this.firstVerseNumber, this.lastVerseNumber});
+  const DocumentControlsOverlay({super.key, required this.publication, required this.notesController, required this.handleBackPress, required this.jumpToPage, required this.jumpToBlockId, required this.wordsSelected, this.followAudio, this.initialTitle, this.isAlert = false, this.fromWorkship = false, this.reloadContent, this.firstVerseNumber, this.lastVerseNumber});
 
   @override
   DocumentControlsOverlayState createState() => DocumentControlsOverlayState();
@@ -427,7 +430,7 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
 
   /// Sélecteur du titre : saute à la semaine / au chapitre choisi (et au verset pour la Bible).
   Future<void> _openDocumentNavigator() async {
-    final res = await showDocumentNavigatorDialog(context, widget.publication);
+    final res = await showDocumentNavigatorDialog(context, widget.publication, fromWorkship: widget.fromWorkship);
     if (res == null || !mounted) return;
     final dm = widget.publication.documentsManager;
     if (dm == null) return;
@@ -740,19 +743,6 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                         },
                       ),
                     
-                    // MENU
-                    IconTextButton(
-                      text: i18n().action_display_menu,
-                      icon: const Icon(JwIcons.list_thumbnail),
-                      onPressed: (anchorContext) {
-                        if (widget.publication.documentsManager?.online == true && !widget.publication.isDownloadedNotifier.value) {
-                          showOnlinePublicationMenu(widget.publication);
-                        } else {
-                          widget.publication.showMenu(context);
-                        }
-                      },
-                    ),
-                    
                     // HISTORIQUE
                     IconTextButton(
                       text: i18n().action_history,
@@ -803,7 +793,7 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                       ),
 
                     // AJOUTER À L'ÉCRAN D'ACCUEIL (widget qui ouvre ce document)
-                    if (_currentDocument != null && HomeWidgetService().isSupported)
+                    if (_currentDocument != null && HomeWidgetService().canPin)
                       IconTextButton(
                         text: i18n().widget_add_to_home,
                         icon: const Icon(JwIcons.article),

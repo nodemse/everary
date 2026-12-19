@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
 
@@ -82,7 +83,7 @@ class _RectanglePublicationItemState extends State<RectanglePublicationItem> {
             getPubDownloadItem(context, widget.publication),
             getPubLanguagesItem(context, i18n().label_languages_more, widget.publication),
             getPubShareItem(context, widget.publication),
-            getPubAddToHomeItem(context, widget.publication),
+            if (HomeWidgetService().canPin) getPubAddToHomeItem(context, widget.publication),
           ],
         ),
       ),

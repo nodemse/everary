@@ -301,7 +301,7 @@ class DailyTextControlsOverlayState extends State<DailyTextControlsOverlay> {
                       ),
                       
                       // WIDGET ÉCRAN D'ACCUEIL : texte du jour
-                      if (HomeWidgetService().isSupported)
+                      if (HomeWidgetService().canPin)
                         IconTextButton(
                           text: i18n().widget_add_to_home,
                           icon: const Icon(JwIcons.article),

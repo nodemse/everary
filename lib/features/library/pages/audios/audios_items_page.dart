@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:everary/features/widgets/services/home_widget_service.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
@@ -465,7 +466,7 @@ class _AudioActions extends StatelessWidget {
           padding: const EdgeInsets.only(right: AppSpacing.s5),
           itemBuilder: (context) => [
             getMediaShareItem(context, audio),
-            getMediaAddToHomeItem(context, audio),
+            if (HomeWidgetService().canPin) getMediaAddToHomeItem(context, audio),
             getMediaAddPlaylistItem(context, audio),
             getAudioLanguagesItem(context, audio),
             getMediaFavoriteItem(audio),

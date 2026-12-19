@@ -1,4 +1,5 @@
 import 'dart:core';
+import 'package:everary/features/widgets/services/home_widget_service.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:html/parser.dart';
@@ -537,7 +538,7 @@ class _DocumentMediasViewState extends State<DocumentMediasView> {
                           ),
                           itemBuilder: (context) => [
                             getMediaShareItem(context, video),
-                            getMediaAddToHomeItem(context, video),
+                            if (HomeWidgetService().canPin) getMediaAddToHomeItem(context, video),
                             getMediaAddPlaylistItem(context, video),
                             getVideoDownloadItem(context, video),
                           ],

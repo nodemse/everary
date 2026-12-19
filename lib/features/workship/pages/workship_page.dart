@@ -453,7 +453,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
             },
           ),
           // Widget écran d'accueil : prochaine réunion (mobile uniquement)
-          if (HomeWidgetService().isSupported)
+          if (HomeWidgetService().canPin)
             IconTextButton(
               text: i18n().widget_add_to_home,
               icon: const Icon(JwIcons.article),

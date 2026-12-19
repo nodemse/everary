@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
 
 import 'package:everary/core/ui/app_colors.dart';
@@ -174,7 +175,7 @@ class RectangleTopicItem extends StatelessWidget {
           icon: Icon(JwIcons.three_dots_horizontal, color: AppColors.greyC0C0C0),
           itemBuilder: (context) => [
             getPubShareItem(context, publication),
-            getPubAddToHomeItem(context, publication),
+            if (HomeWidgetService().canPin) getPubAddToHomeItem(context, publication),
             getPubLanguagesItem(context, i18n().label_languages_more, publication),
             getPubFavoriteItem(publication),
             getPubDownloadItem(context, publication),

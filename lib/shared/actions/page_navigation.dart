@@ -1433,6 +1433,7 @@ Future<void> showPageDocument(
   String? path,
   String? title,
   String? subtitle,
+  bool fromWorkship = false, // ouvert depuis la page Culte (sélecteur de semaine par jour)
 }) async {
   // Une publication non téléchargée doit passer par le lecteur en ligne, même si
   // le changement de langue a renvoyé une instance sans DocumentsManager.
@@ -1495,6 +1496,7 @@ Future<void> showPageDocument(
       textTag: textTag,
       wordsSelected: wordsSelected ?? [],
       initialTitle: title,
+      fromWorkship: fromWorkship,
     ),
   );
 }

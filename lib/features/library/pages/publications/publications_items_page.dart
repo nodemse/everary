@@ -239,7 +239,7 @@ class _PublicationsItemsBody extends StatelessWidget {
           // Masque les éléments ni téléchargés ni catalogués
           final Map<PublicationAttribute, List<Publication>> displayMap = {};
           itemsController.filteredPublications.forEach((attribute, list) {
-            final visible = list.where((p) => p.catalogedOn.isNotEmpty || p.isDownloadedNotifier.value).toList(growable: false);
+            final visible = list.where((p) => itemsController.isInCatalog(p) || p.isDownloadedNotifier.value).toList(growable: false);
             if (visible.isNotEmpty) displayMap[attribute] = visible;
           });
           final Map<PublicationAttribute, List<PdfPublication>> pdfMap = itemsController.filteredPdfs;

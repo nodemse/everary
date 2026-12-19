@@ -379,7 +379,7 @@ class _BibleChapterPageState extends State<BibleChapterPage> {
               );
             },
           ),
-          if (HomeWidgetService().isSupported)
+          if (HomeWidgetService().canPin)
             IconTextButton(
               text: i18n().widget_add_to_home,
               icon: const Icon(JwIcons.article),

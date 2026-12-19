@@ -1,5 +1,6 @@
 
 import 'package:everary/core/ui/jw_design_theme.dart';
+import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -499,7 +500,7 @@ class _RectanglePlaylistItemItemState extends State<RectanglePlaylistItemItem> {
                 if (media != null && media is Video) {
                   items.addAll([
                     getMediaShareItem(context, media),
-                    getMediaAddToHomeItem(context, media),
+                    if (HomeWidgetService().canPin) getMediaAddToHomeItem(context, media),
                     getMediaAddPlaylistItem(context, media),
                     getVideoAddNoteItem(context, media),
                     getVideoLanguagesItem(context, media),
@@ -513,7 +514,7 @@ class _RectanglePlaylistItemItemState extends State<RectanglePlaylistItemItem> {
                 if (media != null && media is Audio) {
                   items.addAll([
                     getMediaShareItem(context, media),
-                    getMediaAddToHomeItem(context, media),
+                    if (HomeWidgetService().canPin) getMediaAddToHomeItem(context, media),
                     getMediaAddPlaylistItem(context, media),
                     getAudioLanguagesItem(context, media),
                     getMediaFavoriteItem(media),

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
 import 'dart:io';
 
@@ -1116,7 +1117,7 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
 
     items.addAll([
       getMediaShareItem(context, video),
-      getMediaAddToHomeItem(context, video),
+      if (HomeWidgetService().canPin) getMediaAddToHomeItem(context, video),
       getMediaAddPlaylistItem(context, video),
       getVideoLanguagesItem(context, video),
       getMediaFavoriteItem(video),

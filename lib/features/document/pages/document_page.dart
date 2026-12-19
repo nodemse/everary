@@ -117,6 +117,9 @@ class DocumentPage extends StatefulWidget {
   /// langue, historique et taille du texte.
   final bool isAlert;
 
+  /// Ouvert depuis la page Culte : le titre propose le calendrier (semaine par jour) pour les réunions.
+  final bool fromWorkship;
+
   const DocumentPage({
     super.key,
     required this.publication,
@@ -134,6 +137,7 @@ class DocumentPage extends StatefulWidget {
     this.wordsSelected = const [],
     this.followAudio,
     this.initialTitle,
+    this.fromWorkship = false,
   });
 
   // Constructeur nommé pour une Bible
@@ -2463,6 +2467,7 @@ class DocumentPageState extends State<DocumentPage>
             followAudio: widget.followAudio,
             initialTitle: widget.initialTitle,
             isAlert: widget.isAlert,
+            fromWorkship: widget.fromWorkship,
             reloadContent: reloadContent,
             firstVerseNumber: widget.firstVerseNumber,
             lastVerseNumber: widget.lastVerseNumber,

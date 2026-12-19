@@ -445,7 +445,7 @@ class _SignLanguageDocumentPageState extends State<SignLanguageDocumentPage> {
         ),
 
       // AJOUTER À L'ÉCRAN D'ACCUEIL
-      if (document != null && !_isExtract && HomeWidgetService().isSupported)
+      if (document != null && !_isExtract && HomeWidgetService().canPin)
         IconTextButton(
           text: i18n().widget_add_to_home,
           icon: const Icon(JwIcons.article),

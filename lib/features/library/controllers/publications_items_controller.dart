@@ -30,6 +30,11 @@ class PublicationsItemsController with ChangeNotifier {
   final Map<Publication, String> _normSymbol = HashMap.identity();
   final Map<int, String> _attributeNames = {};
   List<Listenable> _volatileNotifiers = const [];
+  // Publications téléchargées ABSENTES du catalogue (jwpub importés...) : elles disparaissent de la liste
+  // dès qu'on les supprime. (CatalogedOn ne suffit pas : une publication téléchargée porte la sienne.)
+  final Set<Publication> _notInCatalog = HashSet.identity();
+
+  bool isInCatalog(Publication pub) => !_notInCatalog.contains(pub);
 
   bool _isSearching = false;
   bool _isLoading = true;
@@ -120,6 +125,7 @@ class PublicationsItemsController with ChangeNotifier {
 
     final Map<PublicationAttribute, List<Publication>> grouped = {};
     final Set<String> seen = {};
+    final Set<Publication> notInCatalog = HashSet.identity();
 
     // 1. Publications du catalogue
     for (final list in rawPublications.values) {
@@ -138,6 +144,7 @@ class PublicationsItemsController with ChangeNotifier {
       if (pub.attributes.isEmpty) continue;
       if (!seen.add(_pubKey(pub))) continue;
 
+      notInCatalog.add(pub);
       grouped.putIfAbsent(_resolveAttribute(pub, fromDownloads: true), () => []).add(pub);
     }
 
@@ -166,6 +173,9 @@ class PublicationsItemsController with ChangeNotifier {
 
     _publications = {for (final k in keys) if (grouped[k] != null) k: grouped[k]!};
     _pdfs = groupedPdfs;
+    _notInCatalog
+      ..clear()
+      ..addAll(notInCatalog);
 
     // Caches de recherche / tri
     _normTitle.clear();
@@ -174,7 +184,7 @@ class PublicationsItemsController with ChangeNotifier {
     for (final list in _publications.values) {
       for (final pub in list) {
         _normTitle[pub] = normalize(pub.title);
-        if (pub.catalogedOn.isEmpty) volatile.add(pub.isDownloadedNotifier);
+        if (!isInCatalog(pub)) volatile.add(pub.isDownloadedNotifier);
       }
     }
     _volatileNotifiers = volatile;

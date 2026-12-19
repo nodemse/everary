@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -814,7 +815,7 @@ Future<void> showVideoFloatingMenuAtPosition(BuildContext context, String link, 
 
   final List<PopupMenuEntry<dynamic>> items = <PopupMenuEntry<dynamic>>[
     getMediaShareItem(context, video),
-    getMediaAddToHomeItem(context, video),
+    if (HomeWidgetService().canPin) getMediaAddToHomeItem(context, video),
     getMediaAddPlaylistItem(context, video),
     getVideoLanguagesItem(context, video),
     getMediaFavoriteItem(video),
@@ -953,7 +954,7 @@ Widget buildMediaTile(BuildContext context, Media media) {
           itemBuilder: (context) => media is Audio
               ? [
             getMediaShareItem(context, media),
-            getMediaAddToHomeItem(context, media),
+            if (HomeWidgetService().canPin) getMediaAddToHomeItem(context, media),
             getMediaAddPlaylistItem(context, media),
             getAudioLanguagesItem(context, media),
             getMediaFavoriteItem(media),
@@ -962,7 +963,7 @@ Widget buildMediaTile(BuildContext context, Media media) {
             getCopyLyricsItem(media)
           ] : media is Video ? [
             getMediaShareItem(context, media),
-            getMediaAddToHomeItem(context, media),
+            if (HomeWidgetService().canPin) getMediaAddToHomeItem(context, media),
             getMediaAddPlaylistItem(context, media),
             getVideoLanguagesItem(context, media),
             getMediaFavoriteItem(media),

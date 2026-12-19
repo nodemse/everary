@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.3.7 (19/12/2026)](#v237-19122026)
 - [v2.3.6 (18/12/2026)](#v236-18122026)
 - [v2.3.5 (18/12/2026)](#v235-18122026)
 - [v2.3.4 (18/12/2026)](#v234-18122026)
@@ -84,6 +85,18 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.3.7 (19/12/2026)
+
+- **Navigateur de la Bible** – Le dialog prend maintenant la taille de son contenu : plus de grand vide sous les cases des chapitres (un livre de 28 chapitres affiche toutes ses cases, et le dialog défile si besoin). Pour les livres, si les noms complets ne tiennent pas sur une ligne, ce sont les abréviations qui s'affichent (cases carrées, 6 par ligne minimum, comme le menu de la Bible) : abréviation standard (« Gen. »), ou la plus courte (« Gn ») si elles ne tiennent pas, à condition que la publication soit dans la langue de l'application.
+- **Réunions : sélecteur de semaine** – Le calendrier (choix d'une semaine par un jour) du cahier Vie et ministère et de la Tour de Garde d'étude n'est proposé que si le document a été ouvert depuis la page Culte. Ouvert depuis la bibliothèque, le titre affiche la liste des semaines de la publication.
+- **Menu des publications dans le sélecteur** – « Afficher le menu » disparaît du menu du document : toucher le titre (chevron) ouvre le menu de la publication (onglets, listes…) dans un dialog, comme pour la Bible, et choisir un élément saute directement au document. Exceptions : le texte du jour propose un calendrier pour choisir un jour, et les réunions (cahier, Tour de Garde d'étude) une semaine.
+- **Créer une publication = JWPub Creator** – Réglages > Créer une publication ouvre directement la version web du JWPub Creator (nodemse.github.io/jwpub-creator) dans l'application.
+- **Dialogs : casque des versets** – Le casque est toujours collé tout à droite de l'en-tête (le conteneur du titre occupe désormais toute la largeur, ce que le thème empêchait). Pour un passage de plusieurs versets, ou à cheval sur plusieurs chapitres, le casque s'affiche dès qu'un audio existe pour une partie du passage, et lance cette partie.
+- **Dialogs : décalage avec le lecteur audio** – Quand on ouvre ou ferme le lecteur audio (ou le widget de note) pendant qu'un dialog ou une note est ouvert, la feuille du bas et la barre latérale se recalent tout de suite. Avant, elles gardaient l'ancienne hauteur et laissaient un écart.
+- **Ajouter à l'écran d'accueil** – L'entrée n'apparaît plus que sur les appareils dont le lanceur accepte vraiment l'épinglage d'un widget.
+- **Nouveautés : étoile et marque-page** – Sur la ligne d'un document, l'étoile de sa publication en favoris n'est plus affichée. Ni étoile ni marque-page tant que la publication (ou le document) n'est pas téléchargée. Le marque-page n'est au-dessus de l'étoile que s'il y a aussi une étoile, sinon il prend la place de l'étoile / du nuage. Même règle sur les tuiles de document du menu d'une publication.
+- **Publications supprimées** – Une publication hors catalogue (importée) disparaît de la liste des publications dès qu'on la supprime. Une publication supprimée affiche sa taille du catalogue au lieu de 0 octet.
 
 ## v2.3.6 (18/12/2026)
 

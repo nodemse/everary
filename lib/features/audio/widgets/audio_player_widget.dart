@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:everary/features/widgets/services/home_widget_service.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart';
@@ -390,7 +391,7 @@ class _MediaPlayerWidgetState extends State<MediaPlayerWidget> {
                                     if (_currentMedia != null) {
                                       if(_currentMedia is Audio) {
                                         items.add(getMediaShareItem(context, _currentMedia as Audio));
-                                        items.add(getMediaAddToHomeItem(context, _currentMedia as Audio));
+                                        if (HomeWidgetService().canPin) items.add(getMediaAddToHomeItem(context, _currentMedia as Audio));
                                         items.add(getMediaAddPlaylistItem(context, _currentMedia as Audio));
                                         // Paroles : voir / copier
                                         items.add(getAudioLyricsItem(context, _currentMedia as Audio));
@@ -398,7 +399,7 @@ class _MediaPlayerWidgetState extends State<MediaPlayerWidget> {
                                       }
                                       else if(_currentMedia is Video) {
                                         items.add(getMediaShareItem(context, _currentMedia as Video));
-                                        items.add(getMediaAddToHomeItem(context, _currentMedia as Video));
+                                        if (HomeWidgetService().canPin) items.add(getMediaAddToHomeItem(context, _currentMedia as Video));
                                         items.add(getMediaAddPlaylistItem(context, _currentMedia as Video));
                                       }
                                     }

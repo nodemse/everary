@@ -63,12 +63,20 @@ class PublicationMenuPage extends StatefulWidget {
   /// true : publication non téléchargée, lue en ligne (WOL). Même page, même affichage.
   final bool online;
 
+  /// true : menu affiché seul (sans barre d'app), par ex. dans le dialog du sélecteur de document.
+  final bool embedded;
+
+  /// Appelé à la place de l'ouverture d'une nouvelle page quand un document est choisi (mode [embedded]).
+  final void Function(int mepsDocumentId)? onDocumentSelected;
+
   const PublicationMenuPage({
     super.key,
     required this.publication,
     this.showAppBar = true,
     this.canPop = true,
     this.online = false,
+    this.embedded = false,
+    this.onDocumentSelected,
   });
 
   @override
@@ -177,7 +185,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
       await Future<void>.delayed(const Duration(milliseconds: 400));
       _model.startBackgroundLoad();
       if (_online && mounted) _loadRemainingTabs();
-      if (mounted && widget.showAppBar) {
+      if (mounted && widget.showAppBar && !widget.embedded) {
         _model.initAudio().then((_) {
           if (mounted) setState(() {});
         });
@@ -188,7 +196,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
           publication,
         );
       }
-      if (widget.showAppBar && !_online) {
+      if (widget.showAppBar && !widget.embedded && !_online) {
         publication.getPubVideos().then((videos) {
           if (mounted) setState(() => _pubVideos = videos);
         });
@@ -403,7 +411,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
     }
 
     final bool isBible = widget.publication.isBible() || !widget.canPop;
-    final bool showHeader = !isBible;
+    final bool showHeader = !isBible && !widget.embedded;
     final bool hasMultipleTabs = _tabController != null;
     final bool isRtl = widget.publication.mepsLanguage.isRtl;
     final double screenWidth = MediaQuery.of(context).size.width;
@@ -793,6 +801,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
           : null,
       showImage: item.showImage,
       audioResolver: (audios) => _audioFor(audios, item.mepsDocumentId),
+      onTap: widget.onDocumentSelected == null ? null : () => widget.onDocumentSelected!(item.mepsDocumentId),
       qrTitle: item.title,
       onPresentationChanged: () {
         if (mounted) setState(() {});
@@ -845,10 +854,12 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
                   child: Material(
                     color: AppColors.grey757575,
                     child: InkWell(
-                      onTap: () => showPageDocument(
-                        widget.publication,
-                        item.mepsDocumentId,
-                      ),
+                      onTap: () => widget.onDocumentSelected != null
+                          ? widget.onDocumentSelected!(item.mepsDocumentId)
+                          : showPageDocument(
+                              widget.publication,
+                              item.mepsDocumentId,
+                            ),
                       child: Center(
                         child: Text(
                           item.title,
@@ -1292,6 +1303,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
 
   @override
   Widget build(BuildContext context) {
+    if (widget.embedded) return _buildMenu();
     return !widget.showAppBar
         ? _buildCircuitMenu()
         : AppPage(
@@ -1408,7 +1420,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
                   onPressed: (anchorContext) =>
                       showPublicationShareDialog(context, widget.publication),
                 ),
-                if (HomeWidgetService().isSupported)
+                if (HomeWidgetService().canPin)
                   IconTextButton(
                     text: i18n().widget_add_to_home,
                     icon: const Icon(JwIcons.article),

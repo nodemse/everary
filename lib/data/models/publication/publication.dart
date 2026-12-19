@@ -623,6 +623,24 @@ class Publication {
 
     await removePublication(this);
 
+    // Une publication téléchargée ne porte pas la taille du catalogue (0 octet) : on la relit dans le catalogue
+    // pour que le nuage de téléchargement affiche la vraie taille une fois la publication supprimée.
+    if (size == 0 || expandedSize == 0) {
+      try {
+        final Publication? catalogPub = await CatalogDatabase().searchPubInCatalog(
+          keySymbol,
+          issueTagNumber,
+          mepsLanguage.languageId,
+        );
+        if (catalogPub != null) {
+          if (size == 0) size = catalogPub.size;
+          if (expandedSize == 0) expandedSize = catalogPub.expandedSize;
+        }
+      } catch (e) {
+        AppLogger.logger.w('Taille du catalogue indisponible pour $keySymbol : $e');
+      }
+    }
+
     hash = null;
     path = null;
     databasePath = null;

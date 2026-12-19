@@ -163,7 +163,7 @@ class _DocumentTileState extends State<DocumentTile> {
           child: Material(
             color: Colors.transparent,
             child: InkWell(
-              onTap: widget.onTap ?? () => showPageDocument(widget.publication, widget.mepsDocumentId),
+              onTap: widget.onTap ?? () => showPageDocument(widget.publication, widget.mepsDocumentId, fromWorkship: widget.isWorkship),
               child: Stack(
                 children: [
                   Row(
@@ -306,14 +306,21 @@ class _DocumentTileState extends State<DocumentTile> {
   /// Étoile (document favori, sauf si sa publication l'est) et marque-page.
   Widget _buildFavoriteStar(bool isDark) {
     final publication = widget.publication;
-    return DocumentMarkers(
-      keySymbol: publication.keySymbol,
-      issueTagNumber: publication.issueTagNumber,
-      mepsLanguageId: publication.mepsLanguage.languageId,
-      languageSymbol: publication.mepsLanguage.symbol,
-      mepsDocumentId: widget.mepsDocumentId,
-      title: widget.title,
-      color: isDark ? AppColors.grey8E8E8E : AppColors.grey757575,
+    // Ni étoile ni marque-page tant que la publication (donc le document) n'est pas téléchargée
+    return ValueListenableBuilder<bool>(
+      valueListenable: publication.isDownloadedNotifier,
+      builder: (context, downloaded, _) {
+        if (!downloaded) return const SizedBox.shrink();
+        return DocumentMarkers(
+          keySymbol: publication.keySymbol,
+          issueTagNumber: publication.issueTagNumber,
+          mepsLanguageId: publication.mepsLanguage.languageId,
+          languageSymbol: publication.mepsLanguage.symbol,
+          mepsDocumentId: widget.mepsDocumentId,
+          title: widget.title,
+          color: isDark ? AppColors.grey8E8E8E : AppColors.grey757575,
+        );
+      },
     );
   }
 
@@ -428,7 +435,7 @@ class _DocumentTileState extends State<DocumentTile> {
             onTap: () async {
               await publication.setUserVideoPresentation(isTextMode ? 'video' : 'text');
               widget.onPresentationChanged?.call();
-              showPageDocument(publication, id);
+              showPageDocument(publication, id, fromWorkship: widget.isWorkship);
             },
           ));
         }
