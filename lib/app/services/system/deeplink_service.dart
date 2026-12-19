@@ -36,6 +36,7 @@ import 'package:everary/shared/actions/media_import_service.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/actions/publication_actions.dart';
 import 'package:everary/shared/dialogs/app_dialogs.dart';
+import 'package:everary/shared/dialogs/confirm_dialog.dart';
 import 'package:everary/shared/dialogs/messages.dart';
 import 'package:everary/shared/widgets/state_widgets.dart';
 
@@ -826,12 +827,15 @@ class DeeplinkService {
     String fileName = path.basename(file.path);
 
     BuildContext? dialogContext = await showJwImport(context, fileName);
-    Publication? jwpub = await jwpubUnzip(file.readAsBytesSync());
+    Publication? jwpub = await jwpubUnzip(
+      file.readAsBytesSync(),
+      onUnofficialSignature: (result) => showJwpubUnofficialSignatureDialog(context, result: result),
+    );
     if (dialogContext != null) Navigator.of(dialogContext).pop();
 
     if (jwpub == null) {
       showImportFileError(context, '.jwpub');
-    } 
+    }
     else {
       if (keySymbol.isNotEmpty && keySymbol != jwpub.keySymbol) {
         showJwPubNotGoodFile(keySymbol);
@@ -876,7 +880,10 @@ Future<void> importFiles(BuildContext context, List<XFile> files) async {
     else {
       if (ext == '.jwpub') {
         BuildContext? dialogContext = await showJwImport(context, path.basename(file.path));
-        Publication? jwpub = await jwpubUnzip(file.readAsBytesSync());
+        Publication? jwpub = await jwpubUnzip(
+          file.readAsBytesSync(),
+          onUnofficialSignature: (result) => showJwpubUnofficialSignatureDialog(context, result: result),
+        );
         if (dialogContext != null) Navigator.of(dialogContext).pop();
 
         if (jwpub != null) {

@@ -30,11 +30,11 @@ class PublicationsItemsController with ChangeNotifier {
   final Map<Publication, String> _normSymbol = HashMap.identity();
   final Map<int, String> _attributeNames = {};
   List<Listenable> _volatileNotifiers = const [];
-  // Publications téléchargées ABSENTES du catalogue (jwpub importés...) : elles disparaissent de la liste
-  // dès qu'on les supprime. (CatalogedOn ne suffit pas : une publication téléchargée porte la sienne.)
-  final Set<Publication> _notInCatalog = HashSet.identity();
+  // Clés des publications téléchargées ABSENTES du catalogue (jwpub importés...) : elles disparaissent de la liste
+  // dès qu'on les supprime. On utilise une clé plutôt que l'identité d'objet pour éviter les problèmes de cache.
+  final Set<String> _notInCatalogKeys = {};
 
-  bool isInCatalog(Publication pub) => !_notInCatalog.contains(pub);
+  bool isInCatalog(Publication pub) => !_notInCatalogKeys.contains(_pubKey(pub));
 
   bool _isSearching = false;
   bool _isLoading = true;
@@ -125,7 +125,7 @@ class PublicationsItemsController with ChangeNotifier {
 
     final Map<PublicationAttribute, List<Publication>> grouped = {};
     final Set<String> seen = {};
-    final Set<Publication> notInCatalog = HashSet.identity();
+    final Set<String> notInCatalogKeys = {};
 
     // 1. Publications du catalogue
     for (final list in rawPublications.values) {
@@ -144,7 +144,7 @@ class PublicationsItemsController with ChangeNotifier {
       if (pub.attributes.isEmpty) continue;
       if (!seen.add(_pubKey(pub))) continue;
 
-      notInCatalog.add(pub);
+      notInCatalogKeys.add(_pubKey(pub));
       grouped.putIfAbsent(_resolveAttribute(pub, fromDownloads: true), () => []).add(pub);
     }
 
@@ -173,9 +173,9 @@ class PublicationsItemsController with ChangeNotifier {
 
     _publications = {for (final k in keys) if (grouped[k] != null) k: grouped[k]!};
     _pdfs = groupedPdfs;
-    _notInCatalog
+    _notInCatalogKeys
       ..clear()
-      ..addAll(notInCatalog);
+      ..addAll(notInCatalogKeys);
 
     // Caches de recherche / tri
     _normTitle.clear();

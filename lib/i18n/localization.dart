@@ -10105,6 +10105,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Écritures grecques chrétiennes'**
   String get label_greek_scriptures;
+
+  /// No description provided for @message_jwpub_unofficial_signature_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publication non officielle'**
+  String get message_jwpub_unofficial_signature_title;
+
+  /// No description provided for @message_jwpub_unofficial_signature_no_signature.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette publication n\'a pas pu être vérifiée comme provenant officiellement de JW. Voulez-vous quand même l\'importer ?'**
+  String get message_jwpub_unofficial_signature_no_signature;
+
+  /// No description provided for @message_jwpub_unofficial_signature_invalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette publication n\'est pas reconnue comme officielle : elle a peut-être été modifiée depuis sa publication d\'origine. Voulez-vous quand même l\'importer ?'**
+  String get message_jwpub_unofficial_signature_invalid;
 }
 
 class _AppLocalizationsDelegate

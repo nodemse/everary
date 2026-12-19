@@ -15,13 +15,42 @@ import 'package:everary/app/services/system/path_service.dart';
 import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/data/databases/catalog_database.dart';
 import 'package:everary/data/databases/pub_collections_database.dart';
+import 'package:everary/data/jwpub/jwpub_signature.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/data/repositories/publication_repository.dart';
 import 'package:everary/features/publication/pages/publication_menu_page.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/actions/publication_actions.dart';
+import 'package:everary/shared/dialogs/confirm_dialog.dart';
 
-Future<Publication?> jwpubUnzip(Uint8List bytes, {Publication? publication, bool update = false, bool refreshUi = true}) async {
+/// Importe un .jwpub depuis ses octets bruts.
+///
+/// [onUnofficialSignature] est appelé UNIQUEMENT si la signature JASPER (voir
+/// jwpub_signature.dart) n'est pas valide. Il reçoit le résultat détaillé de la
+/// vérification et doit renvoyer `true` pour importer quand même, `false` pour
+/// annuler. Si non fourni (ex. téléchargement officiel depuis le CDN JW dans
+/// jw_api.dart, déjà vérifié par checksum), l'import se poursuit normalement et
+/// un simple avertissement est journalisé — aucun blocage.
+Future<Publication?> jwpubUnzip(
+  Uint8List bytes, {
+  Publication? publication,
+  bool update = false,
+  bool refreshUi = true,
+  Future<bool> Function(JwpubSignatureResult result)? onUnofficialSignature,
+}) async {
+  // Vérifier la signature JASPER avant toute extraction (pb/h.java, p319z9/a.java
+  // côté app officielle). Ne dépend que de la clé PUBLIQUE embarquée : ne peut
+  // jamais re-signer un fichier modifié, seulement détecter qu'il ne correspond
+  // plus à ce que JW a publié.
+  final sigResult = await verifyJwpubSignatureAsync(bytes);
+  if (!sigResult.isOfficial) {
+    AppLogger.logger.w('Signature JASPER non valide (${sigResult.status.name}) :\n${sigResult.steps.join('\n')}');
+    if (onUnofficialSignature != null) {
+      final proceed = await onUnofficialSignature(sigResult);
+      if (!proceed) return null;
+    }
+  }
+
   // Décoder l'archive principale
   final archive = ZipDecoder().decodeBytes(bytes);
 
@@ -141,7 +170,10 @@ Future<void> importJwpubPlatformFiles(BuildContext context, List<PlatformFile> f
             File file = File(filePath);
             String fileName = path.basename(file.path);
             BuildContext? dialogContext = await showJwImport(context, fileName);
-            Publication? jwpub = await jwpubUnzip(file.readAsBytesSync());
+            Publication? jwpub = await jwpubUnzip(
+              file.readAsBytesSync(),
+              onUnofficialSignature: (result) => showJwpubUnofficialSignatureDialog(context, result: result),
+            );
 
             if (dialogContext != null) Navigator.of(dialogContext).pop();
 

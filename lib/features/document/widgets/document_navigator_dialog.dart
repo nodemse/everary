@@ -69,7 +69,8 @@ Future<DocumentNavigatorResult?> showDocumentNavigatorDialog(
   final bool daily = _isDailyText(publication);
   final bool meeting = _isMeeting(publication);
   if (!daily && !meeting) return _showPublicationMenuDialog(context, publication);
-  final weeks = (daily || fromWorkship) ? await _loadWeeks(publication) : null;
+  // Calendrier par jour uniquement pour le texte du jour ; les réunions ont toujours une liste de semaines.
+  final weeks = daily ? await _loadWeeks(publication) : null;
   if (weeks != null && weeks.isNotEmpty && context.mounted) {
     final int cur = dm.selectedDocumentId;
     final Document? curDoc = (cur >= 0 && cur < dm.documents.length) ? dm.documents[cur] : null;

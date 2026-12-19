@@ -5514,4 +5514,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get label_greek_scriptures => 'Christian Greek Scriptures';
+
+  @override
+  String get message_jwpub_unofficial_signature_title =>
+      'Unofficial Publication';
+
+  @override
+  String get message_jwpub_unofficial_signature_no_signature =>
+      'This publication could not be verified as officially coming from JW. Do you want to import it anyway?';
+
+  @override
+  String get message_jwpub_unofficial_signature_invalid =>
+      'This publication is not recognized as official: it may have been modified since its original publication. Do you want to import it anyway?';
 }

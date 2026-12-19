@@ -5438,4 +5438,16 @@ class AppLocalizationsYue extends AppLocalizations {
 
   @override
   String get label_greek_scriptures => 'Écritures grecques chrétiennes';
+
+  @override
+  String get message_jwpub_unofficial_signature_title =>
+      'Publication non officielle';
+
+  @override
+  String get message_jwpub_unofficial_signature_no_signature =>
+      'Cette publication n\'a pas pu être vérifiée comme provenant officiellement de JW. Voulez-vous quand même l\'importer ?';
+
+  @override
+  String get message_jwpub_unofficial_signature_invalid =>
+      'Cette publication n\'est pas reconnue comme officielle : elle a peut-être été modifiée depuis sa publication d\'origine. Voulez-vous quand même l\'importer ?';
 }

@@ -1615,5 +1615,8 @@
   "widget_reading_none": "Download the meeting workbook",
   "widget_yeartext_none": "Yeartext unavailable",
   "label_hebrew_scriptures": "Hebrew Scriptures",
-  "label_greek_scriptures": "Christian Greek Scriptures"
+  "label_greek_scriptures": "Christian Greek Scriptures",
+  "message_jwpub_unofficial_signature_title": "Unofficial Publication",
+  "message_jwpub_unofficial_signature_no_signature": "This publication could not be verified as officially coming from JW. Do you want to import it anyway?",
+  "message_jwpub_unofficial_signature_invalid": "This publication is not recognized as official: it may have been modified since its original publication. Do you want to import it anyway?"
 }
