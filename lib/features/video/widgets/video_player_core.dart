@@ -263,6 +263,9 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
     _claimNotificationFocus();
   }
 
+  /// Délai avant la 1re commande envoyée à libmpv sous Linux (0 ailleurs).
+  static final Duration _linuxMpvSettleDelay = (!kIsWeb && Platform.isLinux) ? const Duration(milliseconds: 600) : Duration.zero;
+
   @override
   void initState() {
     super.initState();
@@ -278,11 +281,6 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
     // Réglages vidéo mémorisés : vitesse, sous-titres, volume, répétition
     final AppSharedPreferences prefs = AppSharedPreferences();
     _subtitlesEnabledNotifier.value = prefs.getVideoSubtitlesEnabled();
-    _player.setSubtitleTrack(
-      _subtitlesEnabledNotifier.value
-          ? SubtitleTrack.auto()
-          : SubtitleTrack.no(),
-    );
 
     final double savedSpeed = prefs.getVideoPlaybackSpeed();
     _speedNotifier.value = savedSpeed;
@@ -292,14 +290,25 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
           savedLoop; // en playlist, c'est l'action de fin qui décide
     }
 
-    // Player réutilisé (vidéo réduite puis rouverte) : il a déjà ses réglages, on ne touche à rien.
-    if (widget.existingPlayer == null) {
-      _player.setRate(savedSpeed);
-      _player.setVolume(prefs.getVideoVolume());
-      if (widget.queue == null) {
-        _player.setPlaylistMode(PlaylistMode.values[savedLoop]);
+    // Réglages envoyés à libmpv. Sous Linux, libmpv est encore en train de créer son contexte de rendu à ce moment :
+    // lui envoyer des commandes en même temps fait échouer son assertion interne (`mp_dispatch_queue_process:
+    // !queue->locked`, application tuée). On attend donc un peu avant, comme pour l'ouverture du média.
+    Future<void> applyPlayerSettings() async {
+      if (_linuxMpvSettleDelay > Duration.zero) await Future<void>.delayed(_linuxMpvSettleDelay);
+      if (!mounted) return;
+      _player.setSubtitleTrack(
+        _subtitlesEnabledNotifier.value ? SubtitleTrack.auto() : SubtitleTrack.no(),
+      );
+      // Player réutilisé (vidéo réduite puis rouverte) : il a déjà ses réglages, on ne touche à rien.
+      if (widget.existingPlayer == null) {
+        _player.setRate(savedSpeed);
+        _player.setVolume(prefs.getVideoVolume());
+        if (widget.queue == null) {
+          _player.setPlaylistMode(PlaylistMode.values[savedLoop]);
+        }
       }
     }
+    applyPlayerSettings();
 
     if (isMobile()) {
       initGoogleCast();
@@ -374,6 +383,9 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
 
   Future<void> _initMedia(VideoPlayerCoreMedia coreMedia) async {
     final media = coreMedia.media;
+    // Linux : laisse libmpv finir de créer son contexte de rendu avant la première commande (voir applyPlayerSettings)
+    if (_linuxMpvSettleDelay > Duration.zero) await Future<void>.delayed(_linuxMpvSettleDelay);
+    if (!mounted) return;
     if (widget.recordHistory) HistoryDatabase().insertMedia(media);
 
     if (media.isDownloadedNotifier.value) {
@@ -2198,6 +2210,25 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
                       return _buildAudioCover(context);
                     }
 
+                    // Image (playlist) : tout l'espace disponible, quel que soit son format (portrait compris),
+                    // au lieu d'une boîte 16/9 dans laquelle une image en portrait paraît minuscule.
+                    if (_currentCoreMedia.isImage) {
+                      return LayoutBuilder(
+                        builder: (context, constraints) {
+                          final Size screen = MediaQuery.sizeOf(context);
+                          return SizedBox(
+                            width: constraints.hasBoundedWidth ? constraints.maxWidth : screen.width,
+                            height: constraints.hasBoundedHeight ? constraints.maxHeight : screen.height,
+                            child: Image.file(
+                              File(_currentCoreMedia.imagePath!),
+                              key: ValueKey(_currentCoreMedia.imagePath),
+                              fit: BoxFit.contain,
+                            ),
+                          );
+                        },
+                      );
+                    }
+
                     // On récupère le ratio réel de la vidéo (ex: 16/9)
                     // S'il n'est pas dispo, on met 16/9 par défaut.
                     final double aspectRatio = 16.0 / 9.0;
@@ -2249,7 +2280,7 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
                                         .bottom;
                                     final controlsPadding =
                                         systemPadding +
-                                        kBottomNavigationBarHeight +
+                                        (isDesktop() ? 0 : kBottomNavigationBarHeight) +
                                         80;
 
                                     // 2. Calcul de la hauteur de l'espace vide sous la vidéo
@@ -2771,9 +2802,7 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
                       kToolbarHeight + AppDimensions.getTopPadding();
                   final double bottomZone =
                       AppDimensions.getBottomPadding() +
-                      (AppDimensions.isLargeScreen() && isDesktop()
-                          ? 0
-                          : kBottomNavigationBarHeight) +
+                      (isDesktop() ? 0 : kBottomNavigationBarHeight) +
                       120.0;
                   final double screenWidth = MediaQuery.of(context).size.width;
                   final double panelWidth = (screenWidth * 0.62)
@@ -2838,7 +2867,9 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
                       padding: EdgeInsets.only(
                         bottom:
                             AppDimensions.getBottomPadding() +
-                            (controlsVisible ? kBottomNavigationBarHeight : 0),
+                            (controlsVisible && !isDesktop()
+                                ? kBottomNavigationBarHeight
+                                : 0),
                       ),
                       child: child,
                     ),
@@ -2914,7 +2945,7 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
                 final double contentpadding = AppDimensions.getContentPadding();
                 final double bottomPadding = stacked
                     ? 0
-                    : (AppDimensions.isLargeScreen() && isDesktop()
+                    : (isDesktop()
                           ? 0
                           : kBottomNavigationBarHeight + systemBottomPadding);
 
@@ -3357,7 +3388,7 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
               top: AppSpacing.s16,
               left: AppSpacing.s16,
               right: AppSpacing.s16,
-              bottom: 16 + kBottomNavigationBarHeight,
+              bottom: 16 + (isDesktop() ? 0 : kBottomNavigationBarHeight),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,

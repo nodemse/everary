@@ -272,7 +272,7 @@ class _WolSearchTabState extends State<WolSearchTab> {
                               title: title,
                               subtitle: pub.getTitle(),
                               imageUrl: imageUrl ?? '', // image affichée à côté
-                              icon: pub.category.icon,
+                              icon: JwIcons.document_text,
                               link: uri,
                             );
                           },

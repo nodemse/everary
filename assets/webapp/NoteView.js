@@ -2479,6 +2479,32 @@ if (STANDALONE) {
         else if (data.autoFocus && !card.editor.textContent.trim()) setTimeout(() => card.editor.focus(), 50);   // note NEUVE uniquement (autoFocus venant de Flutter) : sinon le clavier s'ouvrait à chaque ouverture
         updateToolbar(card);
         notifyRendered();
+
+        // Mémorise le scroll (envoyé à Flutter) et restaure celui d'une ouverture précédente de la même note
+        const sc = document.getElementById('ne-scroll');
+        if (sc) {
+            if (!sc._scrollHooked) {
+                sc._scrollHooked = true;
+                let pending = false;
+                sc.addEventListener('scroll', () => {
+                    if (pending || !sc._restored) return;
+                    pending = true;
+                    requestAnimationFrame(() => { pending = false; callFlutter('onNoteScroll', sc.scrollTop); });
+                }, { passive: true });
+            }
+            sc._restored = false;
+            const target = Number(data.scrollTop) || 0;
+            if (target > 0 && !data.searchQuery) {
+                // La mise en page (polices, images) peut finir après : on réessaie quelques fois jusqu'à atteindre la position
+                [0, 60, 150, 350, 700].forEach(d => setTimeout(() => {
+                    if (!sc._restored) sc.scrollTop = target;
+                    if (d === 700 || Math.abs(sc.scrollTop - target) < 2) sc._restored = true;
+                }, d));
+                setTimeout(() => { sc._restored = true; }, 800);
+            } else {
+                sc._restored = true;
+            }
+        }
     };
     // Appelé par Flutter (après requestFocus natif) pour une note neuve : curseur dans le contenu
     window.focusNoteContent = function () {

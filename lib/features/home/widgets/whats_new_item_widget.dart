@@ -413,7 +413,8 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
               title: _item.title,
               subtitle: publication?.getTitle() ?? _item.contextTitle,
               imageUrl: _item.imageLink,
-              icon: publication?.category.icon ?? JwIcons.document_text,
+              // Un document sans image : icône de document ; une publication entière : icône de sa catégorie
+              icon: docId != null ? JwIcons.document_text : (publication?.category.icon ?? JwIcons.document_text),
               link: link,
             );
           },

@@ -13,6 +13,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path/path.dart' as p;
 
 import 'package:everary/app/services/config/app_config_service.dart';
+import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/app/services/system/path_service.dart';
 import 'package:everary/core/api/jw_api.dart';
@@ -60,6 +61,9 @@ class EveraryAutoUpdater {
   static Future<void> promptIfNewer(AppInfo app, {bool showBannerNoUpdate = false, bool urgent = false}) async {
     // En debug : jamais de dialog de mise à jour automatique (vérification manuelle toujours possible)
     if (kDebugMode && !showBannerNoUpdate) return;
+
+    // `app.adminOnlyUpdate` : mise à jour réservée aux administrateurs (les autres ne voient rien, même en manuel)
+    if (app.adminOnlyUpdate && !EverarySettings().isAdmin) return;
 
     // Une seule invitation par session et par version (le filet de sécurité « urgent » ne double pas la normale).
     if (!showBannerNoUpdate && _promptedVersion == app.lastVersion) return;

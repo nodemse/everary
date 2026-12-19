@@ -859,9 +859,7 @@ class AllSearchTab extends StatelessWidget {
                                           imageUrl:
                                               article['imageUrl'] as String? ??
                                               '',
-                                          icon:
-                                              publication?.category.icon ??
-                                              JwIcons.document_text,
+                                          icon: JwIcons.document_text,
                                           link: shareLink,
                                         ),
                                       ),

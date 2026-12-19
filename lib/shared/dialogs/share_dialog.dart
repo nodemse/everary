@@ -138,6 +138,18 @@ class _ShareDialogContent extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 12),
+              ] else ...[
+                // Pas d'image : on affiche l'icône à la place, dans une vignette de même taille
+                Container(
+                  width: imageSize,
+                  height: imageSize,
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF3A3A3A) : const Color(0xFFE0E0E0),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Icon(icon, size: 28, color: Theme.of(context).brightness == Brightness.dark ? Colors.white70 : Colors.black54),
+                ),
+                const SizedBox(width: 12),
               ],
               Expanded(
                 child: Column(

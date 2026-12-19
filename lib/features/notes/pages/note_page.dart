@@ -202,6 +202,7 @@ class _NotePageState extends State<NotePage> {
       'isDark': isDark,
       'fontSize': WebViewSettingsService().fontSize,
       'searchQuery': widget.searchQuery,
+      'scrollTop': noteController.scrollOffsets[_note.guid] ?? 0,
       'autoFocus': _shouldFocusContent,
       'tags': _tagsController.tags.map((t) => t.toMap()).toList(),
       'bible': await buildNoteBibleConfig(),
@@ -361,6 +362,16 @@ class _NotePageState extends State<NotePage> {
             Future.delayed(Duration(milliseconds: ms), give);
           }
         }
+      },
+    );
+
+    // Position de scroll de la note : mémorisée pour la retrouver quand on rouvre la note depuis le widget
+    controller.addJavaScriptHandler(
+      handlerName: 'onNoteScroll',
+      callback: (args) {
+        if (args.isEmpty) return;
+        final double? top = double.tryParse(args[0].toString());
+        if (top != null) noteController.scrollOffsets[_note.guid] = top;
       },
     );
 

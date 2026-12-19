@@ -6,7 +6,8 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
-- [v2.3.8 (19/12/2026)](#v238-19122026)
+- [v2.3.9 (20/12/2026)](#v239-20122026)
+- [v2.3.8 (20/12/2026)](#v238-20122026)
 - [v2.3.7 (19/12/2026)](#v237-19122026)
 - [v2.3.6 (18/12/2026)](#v236-18122026)
 - [v2.3.5 (18/12/2026)](#v235-18122026)
@@ -87,7 +88,18 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 
 ---
 
-## v2.3.8 (19/12/2026)
+## v2.3.9 (20/12/2026)
+
+- **Publications supprimées** – Une publication supprimée qui n'est pas téléchargeable (hors catalogue, ou entrée de catalogue sans fichier, 0 octet) disparaît immédiatement de la liste des publications, sans devoir quitter et rouvrir la page (la liste n'écoutait en réalité aucune publication : sa liste d'écoute était figée avant la fin du chargement).
+- **Playlists : images en portrait** – Dans le lecteur, une image prend maintenant toute la place disponible (au lieu d'une petite boîte 16/9), y compris en portrait.
+- **Mise à jour réservée aux administrateurs** – Nouveau paramètre `app.adminOnlyUpdate` dans `app_config.json` : s'il est à `true`, le dialog de mise à jour n'est proposé qu'aux administrateurs (pratique pour tester une version avant de la déployer). Par défaut `false` (tout le monde).
+- **Créer une publication réservé aux admins** – L'entrée « Créer une publication » des Réglages n'apparaît plus que pour les administrateurs.
+- **Notes : position de scroll retenue** – Quand on réduit une note avec le chevron vers le bas puis qu'on la rouvre depuis le widget de note, la page retrouve l'endroit où on en était. La position est oubliée quand on ferme le widget (croix).
+- **Dialog Partager** – Quand l'élément n'a pas d'image, une vignette avec l'icône correspondante s'affiche à la place, au lieu d'un en-tête sans visuel. Pour un document (page de document, tuile de document, résultats de recherche, Nouveautés), c'est l'icône de document.
+- **Lecteur vidéo sur desktop** – Sur desktop, la barre de navigation est latérale : le lecteur ne réserve plus la place d'une barre de navigation en bas, quelle que soit la largeur de la fenêtre. Les contrôles et la vidéo utilisent tout l'espace.
+- **Linux : plantage à l'ouverture d'une vidéo** – Les réglages du lecteur (vitesse, volume, sous-titres, boucle) et l'ouverture du média étaient envoyés à libmpv au moment même où il créait son contexte de rendu, ce qui pouvait déclencher son assertion `mp_dispatch_queue_process: !queue->locked` (« core dumped »). Sous Linux, ces premières commandes sont maintenant décalées de 0,6 s.
+
+## v2.3.8 (20/12/2026)
 
 - **Import de publications (.jwpub)** – Avant d'extraire un fichier .jwpub (import manuel, lien reçu, glisser-déposer), l'application vérifie maintenant son authenticité. Si la publication n'est pas reconnue comme officielle, une confirmation est demandée avant de poursuivre l'import.
 

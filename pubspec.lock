@@ -1061,13 +1061,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.12.0"
-  jwpub_builder:
-    dependency: "direct main"
-    description:
-      path: "packages/jwpub_builder"
-      relative: true
-    source: path
-    version: "1.0.0"
   leak_tracker:
     dependency: transitive
     description:
@@ -2175,10 +2168,10 @@ packages:
     dependency: "direct main"
     description:
       name: webview_plus
-      sha256: d73349c0719ed88839ae5dd93798c21a04f3083a8829a282a6ff9b90023b778d
+      sha256: eb8416c9ea32fe646a3c156875fa6ef8c6dd77a3163a2e947fdb5fbe0e069941
       url: "https://pub.dev"
     source: hosted
-    version: "1.0.7"
+    version: "1.0.8"
   win32:
     dependency: transitive
     description:

@@ -479,7 +479,7 @@ class _DocumentTileState extends State<DocumentTile> {
               title: widget.qrTitle ?? widget.title,
               subtitle: publication.getTitle(),
               imageUrl: widget.imagePath ?? publication.imageSqr ?? '',
-              icon: publication.category.icon,
+              icon: JwIcons.document_text,
               link: uri,
             );
           },

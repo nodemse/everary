@@ -64,6 +64,10 @@ class PlatformDownloads {
 class AppInfo {
   final bool enabled;
   final bool mandatory;
+
+  /// Si vrai, le dialog de mise à jour n'est proposé qu'aux administrateurs (utile pour tester une version
+  /// avant de la déployer à tout le monde). Défaut : faux (tout le monde).
+  final bool adminOnlyUpdate;
   final List<String> blacklistedDevices;
   final String disabledMessage;
 
@@ -79,6 +83,7 @@ class AppInfo {
   const AppInfo({
     required this.enabled,
     required this.mandatory,
+    this.adminOnlyUpdate = false,
     required this.blacklistedDevices,
     required this.disabledMessage,
     required this.lastVersion,
@@ -200,6 +205,7 @@ class AppConfig {
       app: AppInfo(
         enabled: _bool(app['enabled'], true),
         mandatory: _bool(app['mandatory'], false),
+        adminOnlyUpdate: _bool(app['adminOnlyUpdate'], false),
         blacklistedDevices: (app['blacklistedDevices'] is List)
             ? (app['blacklistedDevices'] as List).map((e) => e.toString().trim()).where((e) => e.isNotEmpty).toList()
             : const [],

@@ -29,12 +29,18 @@ class PublicationsItemsController with ChangeNotifier {
   final Map<Publication, String> _normTitle = HashMap.identity();
   final Map<Publication, String> _normSymbol = HashMap.identity();
   final Map<int, String> _attributeNames = {};
-  List<Listenable> _volatileNotifiers = const [];
+  List<ValueNotifier<bool>> _volatileNotifiers = const [];
   // Clés des publications téléchargées ABSENTES du catalogue (jwpub importés...) : elles disparaissent de la liste
   // dès qu'on les supprime. On utilise une clé plutôt que l'identité d'objet pour éviter les problèmes de cache.
   final Set<String> _notInCatalogKeys = {};
 
   bool isInCatalog(Publication pub) => !_notInCatalogKeys.contains(_pubKey(pub));
+
+  /// Faut-il afficher la publication ? Toujours si elle est téléchargée ; sinon seulement si elle est
+  /// réellement téléchargeable : présente au catalogue ET avec une taille (une entrée de catalogue sans fichier,
+  /// 0 octet, ne sert à rien : par ex. une édition annoncée mais pas encore publiée dans cette langue).
+  bool isVisible(Publication pub) =>
+      pub.isDownloadedNotifier.value || (isInCatalog(pub) && pub.size > 0);
 
   bool _isSearching = false;
   bool _isLoading = true;
@@ -65,6 +71,10 @@ class PublicationsItemsController with ChangeNotifier {
   /// (non cataloguées). Évite d'écouter des centaines de notifiers inutilement.
   Listenable get volatileListenable => Listenable.merge(_volatileNotifiers);
 
+  /// Le contrôleur écoute lui-même ces notifiers (et se re-notifie) : la page, construite avant la fin du
+  /// chargement, n'a donc pas besoin de reconstruire sa liste d'écoute.
+  void _onVolatileChanged() => _notify();
+
   /// Nom d'attribut déjà résolu (synchrone), avec repli sur le nom par défaut.
   String attributeName(PublicationAttribute attribute) => _attributeNames[attribute.id] ?? attribute.getName();
 
@@ -75,6 +85,9 @@ class PublicationsItemsController with ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    for (final n in _volatileNotifiers) {
+      n.removeListener(_onVolatileChanged);
+    }
     super.dispose();
   }
 
@@ -180,12 +193,22 @@ class PublicationsItemsController with ChangeNotifier {
     // Caches de recherche / tri
     _normTitle.clear();
     _normSymbol.clear();
-    final List<Listenable> volatile = [];
+    final List<ValueNotifier<bool>> volatile = [];
     for (final list in _publications.values) {
       for (final pub in list) {
         _normTitle[pub] = normalize(pub.title);
-        if (!isInCatalog(pub)) volatile.add(pub.isDownloadedNotifier);
+        // Une publication téléchargée peut être supprimée (donc devenir invisible) pendant que la page est ouverte :
+        // on écoute aussi celles-là, sinon la liste ne se met pas à jour après la suppression.
+        if (pub.isDownloadedNotifier.value || !isInCatalog(pub) || pub.size <= 0) {
+          volatile.add(pub.isDownloadedNotifier);
+        }
       }
+    }
+    for (final n in _volatileNotifiers) {
+      n.removeListener(_onVolatileChanged);
+    }
+    for (final n in volatile) {
+      n.addListener(_onVolatileChanged);
     }
     _volatileNotifiers = volatile;
 

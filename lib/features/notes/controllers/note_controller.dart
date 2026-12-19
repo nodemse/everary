@@ -11,6 +11,10 @@ class NoteController extends ChangeNotifier {
   String? _currentNoteGuid;
   bool _isVisible = false;
 
+  /// Position de scroll mémorisée par note (guid → pixels) : quand on réduit la note (chevron bas) puis qu'on la
+  /// rouvre depuis le widget, la page retrouve l'endroit où on en était.
+  final Map<String, double> scrollOffsets = {};
+
   // Getters
   String? get currentNoteguid => _currentNoteGuid;
   bool get isVisible => _isVisible && _currentNoteGuid != null;
@@ -29,6 +33,10 @@ class NoteController extends ChangeNotifier {
   /// Cache le widget
   void hide() {
     _isVisible = false;
+    if (_currentNoteGuid != null) {
+      // le widget est fermé : plus besoin de retenir le scroll de cette note
+      scrollOffsets.remove(_currentNoteGuid);
+    }
     _currentNoteGuid = null;
     
     // Met à jour la visibilité globale pour le padding

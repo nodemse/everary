@@ -614,7 +614,7 @@ class _PublicationSearchPageState extends State<PublicationSearchPage> with Sing
               title: title,
               subtitle: widget.publication.getTitle(),
               imageUrl: imagePath ?? widget.publication.imageSqr ?? '',
-              icon: widget.publication.category.icon,
+              icon: JwIcons.document_text,
               link: uri,
             );
         }));

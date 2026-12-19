@@ -229,8 +229,8 @@ class _PublicationsItemsBody extends StatelessWidget {
     return Directionality(
       textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
       child: ListenableBuilder(
-        // Modèle + uniquement les publications dont la visibilité dépend du téléchargement
-        listenable: Listenable.merge([itemsController, itemsController.volatileListenable]),
+        // Le contrôleur se re-notifie lui-même quand une publication est téléchargée / supprimée
+        listenable: itemsController,
         builder: (context, _) {
           if (itemsController.isLoading) {
             return getLoadingWidget(Theme.of(context).primaryColor);
@@ -239,7 +239,7 @@ class _PublicationsItemsBody extends StatelessWidget {
           // Masque les éléments ni téléchargés ni catalogués
           final Map<PublicationAttribute, List<Publication>> displayMap = {};
           itemsController.filteredPublications.forEach((attribute, list) {
-            final visible = list.where((p) => itemsController.isInCatalog(p) || p.isDownloadedNotifier.value).toList(growable: false);
+            final visible = list.where(itemsController.isVisible).toList(growable: false);
             if (visible.isNotEmpty) displayMap[attribute] = visible;
           });
           final Map<PublicationAttribute, List<PdfPublication>> pdfMap = itemsController.filteredPdfs;

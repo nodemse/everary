@@ -1248,7 +1248,8 @@ class _SettingsPageState extends State<SettingsPage>
           onTap: () => showPage(const WidgetsPage()),
         ),
 
-      // Éditeur de publications .jwpub (écriture visuelle + génération du fichier)
+      // Éditeur de publications .jwpub (écriture visuelle + génération du fichier) : réservé aux administrateurs
+      if (EverarySettings().isAdmin)
       SettingsTile(
         title: 'Créer une publication',
         subtitle: 'Écrire une publication avec le JWPub Creator et générer un fichier .jwpub',

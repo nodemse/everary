@@ -762,7 +762,7 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                           title: _currentDocument!.getDisplayTitle(),
                           subtitle: widget.publication.getTitle(),
                           imageUrl: widget.publication.imageSqr ?? '',
-                          icon: widget.publication.category.icon,
+                          icon: JwIcons.document_text,
                           link: _currentDocument!.share(hide: true),
                         );
                       },
