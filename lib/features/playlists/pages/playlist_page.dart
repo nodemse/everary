@@ -149,7 +149,7 @@ class _PlaylistPageState extends State<PlaylistPage> {
         }
 
         if (dialogContext != null) {
-          Navigator.of(dialogContext).pop();
+          closeJwImport(dialogContext);
         }
       }
 
@@ -259,7 +259,7 @@ class _PlaylistPageState extends State<PlaylistPage> {
           }
 
           if (dialogContext != null) {
-            Navigator.of(dialogContext).pop();
+            closeJwImport(dialogContext);
           }
         }
 

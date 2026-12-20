@@ -175,7 +175,7 @@ Future<void> importJwpubPlatformFiles(BuildContext context, List<PlatformFile> f
               onUnofficialSignature: (result) => showJwpubUnofficialSignatureDialog(context, result: result),
             );
 
-            if (dialogContext != null) Navigator.of(dialogContext).pop();
+            closeJwImport(dialogContext);
 
             if (jwpub == null) {
               showImportFileError(context, '.jwpub');

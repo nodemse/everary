@@ -364,7 +364,7 @@ class _LyricsPageState extends State<LyricsPage> with WebviewReaderActions<Lyric
   /// Centralise la mise à jour de la barre de navigation globale de manière sécurisée
   void _updateGlobalNavBarVisibility() {
     // Le ?. s'assure que si MainPage est temporairement démontée, l'app ne crashe pas.
-    GlobalKeyService.mainPageKey.currentState?.toggleNavBarVisibility(_controlsVisible.value, isWebview: true);
+    GlobalKeyService.mainPageKey.currentState?.toggleNavBarVisibility(_controlsVisible.value, isWebview: true, keepSystemBars: WebViewSettingsService().keepSystemBars.value);
   }
 
   void toggleControls(bool visible) {

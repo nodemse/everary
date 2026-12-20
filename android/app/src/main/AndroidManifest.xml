@@ -204,6 +204,33 @@
                 <data android:mimeType="application/x-zip-compressed" />
             </intent-filter>
 
+            <!-- 3d) Fichiers .bin / .zip (JW renommés ou reconnus comme binaire / ZIP) : Everary est proposé.
+                 Le vrai type (jwpub, jwlibrary, jwlplaylist) est reconnu côté Dart d'après le contenu de l'archive ;
+                 un fichier qui n'est pas un fichier JW affiche un message d'erreur. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="application/zip" />
+                <data android:mimeType="application/x-zip-compressed" />
+                <data android:mimeType="application/x-zip" />
+                <data android:mimeType="application/x-binary" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:mimeType="*/*" />
+                <data android:pathPattern=".*\\.bin" />
+                <data android:pathPattern=".*\\..*\\.bin" />
+                <data android:pathPattern=".*\\.zip" />
+                <data android:pathPattern=".*\\..*\\.zip" />
+            </intent-filter>
+
             <!-- 4) Audio / vidéo : import du média -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

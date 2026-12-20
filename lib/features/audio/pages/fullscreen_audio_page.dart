@@ -182,6 +182,9 @@ class _FullscreenAudioPageState extends State<FullscreenAudioPage> {
 
     return AppPage(
       isWebview: true,
+      // Pas de bandes grises sous les barres système : la couleur dominante de la pochette passe dessous.
+      reserveSystemBars: false,
+      backgroundColor: _dominantColor,
       body: Container(
         padding: EdgeInsets.only(top: AppDimensions.getTopPadding()),
         decoration: BoxDecoration(

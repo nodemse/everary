@@ -1781,6 +1781,20 @@ Future<T?> showPage<T>(Widget page) async {
     }
   }
 
+  // Page plein écran (vidéo, image, audio…) : la barre du bas devient transparente (et la vidéo la masque) AVANT que la
+  // page soit ajoutée. Sinon la barre grise et le lecteur audio restaient visibles ~1 s par-dessus le lecteur.
+  if (mainPageState != null &&
+      (page is VideoPlayerPage ||
+          page is SignLanguageDocumentPage ||
+          page is PlaylistPlayerPage ||
+          page is FullScreenImagePage ||
+          page is FullscreenAudioPage)) {
+    mainPageState.toggleNavBarTransparent(true);
+    if (page is VideoPlayerPage || page is SignLanguageDocumentPage) {
+      mainPageState.toggleBottomNavBarVisibility(false);
+    }
+  }
+
   GlobalKeyService.mainPageKey.currentState!.addPageToTab(page);
 
   // 1. Détecter le type de page pour gérer la transparence et les contrôles

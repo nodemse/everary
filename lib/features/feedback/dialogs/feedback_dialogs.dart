@@ -177,6 +177,7 @@ Future<void> showFeedbackFormDialog(
   String priority = existing?['Priority'] ?? 'normal';
 
   final List<File> newImages = [];
+  File? newVideo;
   final List<Map<String, dynamic>> keptAttachments = ((existing?['Attachments'] as List?) ?? const [])
       .map((e) => Map<String, dynamic>.from(e as Map))
       .toList();
@@ -290,7 +291,7 @@ Future<void> showFeedbackFormDialog(
                 // --- IMAGES ---
                 const SizedBox(height: AppSpacing.s16),
                 Text(
-                  'Captures d\'écran ($totalImages/${FeedbackService.maxImages})',
+                  'Captures d\'écran ($totalImages/${FeedbackService.maxImages}) et une vidéo (50 Mo max)',
                   style: const TextStyle(fontSize: 12, color: Colors.grey),
                 ),
                 const SizedBox(height: AppSpacing.s6),
@@ -300,7 +301,9 @@ Future<void> showFeedbackFormDialog(
                   children: [
                     for (final att in keptAttachments)
                       thumb(
-                        image: Image.network(
+                        image: att['FileType'] == 'video'
+                            ? Container(color: Colors.black12, child: const Icon(Icons.videocam, color: Colors.grey))
+                            : Image.network(
                           att['Url'] as String,
                           fit: BoxFit.cover,
                           errorBuilder: (context, error, stack) => const Icon(Icons.broken_image),
@@ -314,6 +317,33 @@ Future<void> showFeedbackFormDialog(
                       thumb(
                         image: Image.file(file, fit: BoxFit.cover),
                         onRemove: () => setDialogState(() => newImages.remove(file)),
+                      ),
+                    if (newVideo != null)
+                      thumb(
+                        image: Container(color: Colors.black12, child: const Icon(Icons.videocam, color: Colors.grey)),
+                        onRemove: () => setDialogState(() => newVideo = null),
+                      ),
+                    if (newVideo == null && !keptAttachments.any((a) => a['FileType'] == 'video'))
+                      InkWell(
+                        onTap: () async {
+                          final picked = await ImagePicker().pickVideo(source: ImageSource.gallery);
+                          if (picked == null) return;
+                          final file = File(picked.path);
+                          if (await file.length() > FeedbackService.maxVideoBytes) {
+                            error.value = 'Vidéo trop lourde (50 Mo maximum)';
+                            return;
+                          }
+                          setDialogState(() => newVideo = file);
+                        },
+                        child: Container(
+                          width: 72,
+                          height: 72,
+                          decoration: BoxDecoration(
+                            border: Border.all(color: Colors.grey.withValues(alpha: 0.6)),
+                            borderRadius: BorderRadius.circular(AppRadius.r4),
+                          ),
+                          child: const Icon(Icons.video_call, color: Colors.grey),
+                        ),
                       ),
                     if (totalImages < FeedbackService.maxImages)
                       InkWell(
@@ -401,6 +431,9 @@ Future<void> showFeedbackFormDialog(
               if (newImages.isNotEmpty) {
                 await service.addAttachments(ex['Id'], newImages);
               }
+              if (newVideo != null) {
+                await service.addVideo(ex['Id'], newVideo!);
+              }
             } else {
               await service.addFeedback(
                 title: title,
@@ -409,6 +442,7 @@ Future<void> showFeedbackFormDialog(
                 userId: userId,
                 priority: isAdmin ? priority : 'normal',
                 imageFiles: newImages.isEmpty ? null : newImages,
+                videoFile: newVideo,
               );
             }
 

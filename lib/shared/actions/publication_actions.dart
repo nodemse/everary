@@ -166,6 +166,20 @@ Future<BuildContext?> showJwImport(BuildContext context, String fileName) async 
   return completer.future;
 }
 
+/// Ferme le dialog de progression d'import ouvert par [showJwImport], et SEULEMENT celui-là.
+/// `Navigator.pop()` fermait la fenêtre du dessus : si un autre dialog (mise à jour…) s'ouvrait pendant l'import,
+/// c'est lui qui disparaissait et le dialog de progression restait affiché.
+void closeJwImport(BuildContext? dialogContext) {
+  if (dialogContext == null || !dialogContext.mounted) return;
+  final route = ModalRoute.of(dialogContext);
+  final navigator = Navigator.of(dialogContext);
+  if (route != null && route.isActive) {
+    navigator.removeRoute(route);
+  } else {
+    navigator.pop();
+  }
+}
+
 void showJwPubNotGoodFile(String keySymbol) {
   final BuildContext context = GlobalKeyService.mainPageKey.currentState!.getCurrentState().context;
 

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:webview_plus/webview_plus.dart';
 
+import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/uri/jworg_uri.dart';
@@ -89,27 +90,80 @@ mixin WebviewReaderActions<T extends StatefulWidget> on State<T> {
         },
       ),
 
-      // MODE PLEIN ÉCRAN
-      if (isMobile())
-        IconTextButton(
-          text: i18n().action_full_screen,
-          icon: const Icon(JwIcons.square_stack),
-          isSwitch: WebViewSettingsService().isFullScreenMode,
-          onSwitchChange: (value) async {
-            await AppSharedPreferences().setFullscreenMode(value);
-            WebViewSettingsService().updateFullscreen(value);
+      // PARAMÈTRES D'AFFICHAGE : même sous-menu que la page document
+      IconTextButton(
+        text: i18n().action_settings,
+        icon: const Icon(JwIcons.gear),
+        onPressed: (anchorContext) => showSubActionsDialog(
+          context,
+          i18n().action_settings,
+          [
+            // MODE PLEIN ÉCRAN
+            if (isMobile())
+              IconTextButton(
+                text: i18n().action_full_screen,
+                icon: const Icon(JwIcons.square_stack),
+                isSwitch: WebViewSettingsService().isFullScreenMode,
+                onSwitchChange: (value) async {
+                  await AppSharedPreferences().setFullscreenMode(value);
+                  WebViewSettingsService().updateFullscreen(value);
 
-            // Appliqué aussi directement à CETTE WebView (idempotent si le service s'en charge déjà)
-            await _runReaderJs('changeFullScreenMode($value);');
-            if (!value) {
-              // On quitte le plein écran : les barres doivent redevenir visibles (JS + Flutter)
-              await _runReaderJs('controlsVisible = true;');
-              showReaderControls();
-            }
-
-            if (mounted) setState(() {});
-          },
+                  // Appliqué aussi directement à CETTE WebView (idempotent si le service s'en charge déjà)
+                  await _runReaderJs('changeFullScreenMode($value);');
+                  if (!value) {
+                    // On quitte le plein écran : les barres doivent redevenir visibles (JS + Flutter)
+                    await _runReaderJs('controlsVisible = true;');
+                    showReaderControls();
+                  }
+                },
+              ),
+            // BARRES SYSTÈME CONSERVÉES AU SCROLL
+            if (isMobile())
+              IconTextButton(
+                text: i18n().action_keep_system_bars,
+                icon: const Icon(JwIcons.square_stack),
+                isSwitch: WebViewSettingsService().keepSystemBars.value,
+                onSwitchChange: (value) async {
+                  await AppSharedPreferences().setKeepSystemBars(value);
+                  WebViewSettingsService().keepSystemBars.value = value;
+                  GlobalKeyService.mainPageKey.currentState?.toggleNavBarVisibility(true, isWebview: true, keepSystemBars: value);
+                  showReaderControls();
+                },
+              ),
+            // MODE LECTURE
+            IconTextButton(
+              text: i18n().action_reading_mode,
+              icon: const Icon(JwIcons.scroll),
+              isSwitch: WebViewSettingsService().isReadingMode,
+              onSwitchChange: (value) async {
+                await AppSharedPreferences().setReadingMode(value);
+                WebViewSettingsService().updateReadingMode(value);
+              },
+            ),
+            // MASQUER LES SURLIGNAGES
+            IconTextButton(
+              text: i18n().action_hide_highlights,
+              icon: const Icon(JwIcons.highlighter),
+              isSwitch: WebViewSettingsService().hideHighlights,
+              onSwitchChange: (value) async {
+                await AppSharedPreferences().setHideHighlights(value);
+                WebViewSettingsService().updateHideHighlights(value);
+              },
+            ),
+            // BLOQUER LE DÉFILEMENT HORIZONTAL
+            if (isMobile())
+              IconTextButton(
+                text: i18n().action_blocking_horizontally_mode,
+                icon: const Icon(JwIcons.clip_chevrons_outward_line),
+                isSwitch: WebViewSettingsService().isBlockingHorizontallyMode,
+                onSwitchChange: (value) async {
+                  await AppSharedPreferences().setBlockingHorizontallyMode(value);
+                  WebViewSettingsService().updatePreparingMode(value);
+                },
+              ),
+          ],
         ),
+      ),
     ];
   }
 }

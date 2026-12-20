@@ -1,3 +1,6 @@
+import 'package:everary/shared/dialogs/messages.dart';
+import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
 
@@ -115,7 +118,26 @@ class _FeedBackPageState extends State<FeedBackPage> {
   @override
   Widget build(BuildContext context) {
     return AppPage(
-      appBar: MainAppBar(title: i18n().feedback_title),
+      appBar: MainAppBar(
+        title: i18n().feedback_title,
+        actions: [
+          // Admin : tout le forum en Markdown dans le presse-papiers, à donner à l'IA
+          if (_isAdmin)
+            IconTextButton(
+              icon: const Icon(JwIcons.document_stack),
+              text: 'Exporter pour l\'IA',
+              onPressed: (anchorContext) async {
+                try {
+                  final md = await _service.exportAllAsMarkdown();
+                  await Clipboard.setData(ClipboardData(text: md));
+                  showBottomMessage('Export copié (${md.length} caractères)');
+                } catch (e) {
+                  showBottomMessage('Export impossible : $e');
+                }
+              },
+            ),
+        ],
+      ),
       body: StreamBuilder<List<Map<String, dynamic>>>(
         stream: _stream,
         builder: (context, snapshot) {

@@ -302,7 +302,7 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
             page is FullScreenImagePage ||
             page is FullscreenAudioPage;
 
-        if (PageTransitionOverride.suppressed || (!isBottomTransition && !isRightTransition)) {
+        if (PageTransitionOverride.shouldSuppress(state.pageKey.value) || (!isBottomTransition && !isRightTransition)) {
           return CustomTransitionPage<void>(
             child: wrappedPage,
             transitionsBuilder: (context, anim, secAnim, child) => child,

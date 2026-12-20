@@ -1006,6 +1006,50 @@ class _SettingsPageState extends State<SettingsPage>
         color: _bibleSelectedColor!,
         onTap: () => showColorSelectionDialog(false),
       ),
+      SettingsTile(
+        title: i18n().settings_show_preaching_tab,
+        subtitle: i18n().settings_show_preaching_tab_subtitle,
+        trailing: ValueListenableBuilder<bool>(
+          valueListenable: EverarySettings().showPreachingTab,
+          builder: (context, value, _) => AppSwitch(
+            value: value,
+            onChanged: (bool newValue) {
+              AppSharedPreferences().setShowPreachingTab(newValue);
+              EverarySettings().showPreachingTab.value = newValue;
+            },
+          ),
+        ),
+      ),
+      SettingsTile(
+        title: i18n().settings_new_design,
+        subtitle: i18n().settings_new_design_subtitle,
+        trailing: ValueListenableBuilder<bool>(
+          valueListenable: EverarySettings().newDesign,
+          builder: (context, value, _) => AppSwitch(
+            value: value,
+            onChanged: (bool newValue) {
+              AppSharedPreferences().setNewDesign(newValue);
+              EverarySettings().newDesign.value = newValue;
+            },
+          ),
+        ),
+      ),
+      // Widgets de l'écran d'accueil (mobile uniquement) : rangés avec l'apparence
+      if (HomeWidgetService().isSupported)
+        SettingsTile(
+          title: i18n().widget_add_to_home,
+          subtitle: i18n().widget_settings_subtitle,
+          onTap: () => showPage(const WidgetsPage()),
+        ),
+
+      // Éditeur de publications .jwpub (écriture visuelle + génération du fichier) : réservé aux administrateurs
+      if (EverarySettings().isAdmin)
+      SettingsTile(
+        title: 'Créer une publication',
+        subtitle: 'Écrire une publication avec le JWPub Creator et générer un fichier .jwpub',
+        onTap: () => showPage(const JwpubCreatorPage()),
+      ),
+
       const Divider(),
 
       if (isDesktop() || _availableDisplays.isNotEmpty) ...[
@@ -1193,67 +1237,6 @@ class _SettingsPageState extends State<SettingsPage>
             EverarySettings().autoOpenSingleDocument = value;
           },
         ),
-      ),
-
-      const Divider(),
-
-      SettingsSectionHeader(i18n().settings_display_preferences_upper),
-      SettingsTile(
-        title: i18n().settings_show_preaching_tab,
-        subtitle: i18n().settings_show_preaching_tab_subtitle,
-        trailing: ValueListenableBuilder<bool>(
-          valueListenable: EverarySettings().showPreachingTab,
-          builder: (context, value, _) => AppSwitch(
-            value: value,
-            onChanged: (bool newValue) {
-              AppSharedPreferences().setShowPreachingTab(newValue);
-              EverarySettings().showPreachingTab.value = newValue;
-            },
-          ),
-        ),
-      ),
-      SettingsTile(
-        title: i18n().settings_first_dialog_docked,
-        subtitle: i18n().settings_first_dialog_docked_subtitle,
-        trailing: StatefulBuilder(
-          builder: (context, setLocalState) => AppSwitch(
-            value: EverarySettings().firstDialogDocked,
-            onChanged: (bool newValue) {
-              AppSharedPreferences().setFirstDialogDocked(newValue);
-              EverarySettings().firstDialogDocked = newValue;
-              setLocalState(() {});
-            },
-          ),
-        ),
-      ),
-      SettingsTile(
-        title: i18n().settings_new_design,
-        subtitle: i18n().settings_new_design_subtitle,
-        trailing: ValueListenableBuilder<bool>(
-          valueListenable: EverarySettings().newDesign,
-          builder: (context, value, _) => AppSwitch(
-            value: value,
-            onChanged: (bool newValue) {
-              AppSharedPreferences().setNewDesign(newValue);
-              EverarySettings().newDesign.value = newValue;
-            },
-          ),
-        ),
-      ),
-      // Widgets de l'écran d'accueil (mobile uniquement) : rangés avec l'apparence
-      if (HomeWidgetService().isSupported)
-        SettingsTile(
-          title: i18n().widget_add_to_home,
-          subtitle: i18n().widget_settings_subtitle,
-          onTap: () => showPage(const WidgetsPage()),
-        ),
-
-      // Éditeur de publications .jwpub (écriture visuelle + génération du fichier) : réservé aux administrateurs
-      if (EverarySettings().isAdmin)
-      SettingsTile(
-        title: 'Créer une publication',
-        subtitle: 'Écrire une publication avec le JWPub Creator et générer un fichier .jwpub',
-        onTap: () => showPage(const JwpubCreatorPage()),
       ),
 
       const Divider(),

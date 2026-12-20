@@ -446,6 +446,7 @@ class _SubtitlesPageState extends State<SubtitlesPage>
     GlobalKeyService.mainPageKey.currentState?.toggleNavBarVisibility(
       _controlsVisible.value,
       isWebview: true,
+      keepSystemBars: WebViewSettingsService().keepSystemBars.value,
     );
   }
 

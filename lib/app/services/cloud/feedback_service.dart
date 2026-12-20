@@ -22,6 +22,10 @@ typedef Rows = List<Map<String, dynamic>>;
 class FeedbackService {
   static const int maxImages = 5;
 
+  /// Une seule vidéo par retour, 50 Mo maximum (limite par défaut du stockage Supabase).
+  static const int maxVideoBytes = 50 * 1024 * 1024;
+  static const String videoBucket = 'feedback-videos';
+
   /// À appeler au démarrage de l'app (comme avant).
   static Future<void> initialize() async {
     await Supabase.initialize(
@@ -255,6 +259,7 @@ class FeedbackService {
     required String userId,
     String priority = 'normal',
     List<File>? imageFiles,
+    File? videoFile,
   }) async {
     final info = await _collectDeviceInfo();
 
@@ -277,6 +282,9 @@ class FeedbackService {
 
     if (imageFiles != null && imageFiles.isNotEmpty) {
       await addAttachments(id, imageFiles);
+    }
+    if (videoFile != null) {
+      await addVideo(id, videoFile);
     }
     return id;
   }
@@ -436,6 +444,87 @@ class FeedbackService {
         });
       }
     }
+  }
+
+  /// Envoie une vidéo dans le bucket public Supabase `feedback-videos` (à créer une fois, voir
+  /// scripts/feedback_videos_bucket.sql) puis la rattache au retour (FileType = 'video').
+  Future<void> addVideo(String feedbackId, File file) async {
+    if (await file.length() > maxVideoBytes) {
+      throw Exception('Vidéo trop lourde (50 Mo maximum)');
+    }
+    final String ext = file.path.contains('.') ? file.path.split('.').last.toLowerCase() : 'mp4';
+    final String path = '$feedbackId/${DateTime.now().millisecondsSinceEpoch}.$ext';
+    await _db.storage.from(videoBucket).upload(path, file);
+    final String url = _db.storage.from(videoBucket).getPublicUrl(path);
+    await _db.from('Attachments').insert({
+      'FeedbackId': feedbackId,
+      'Url': url,
+      'FileType': 'video',
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // EXPORT (admin)
+  // ---------------------------------------------------------------------------
+
+  /// Tout le forum en Markdown (retours, réponses officielles, commentaires, pièces jointes), prêt à
+  /// être donné à une IA pour savoir ce qui a été demandé et ce qui a été fait.
+  Future<String> exportAllAsMarkdown() async {
+    final Rows feedbacks = List<Map<String, dynamic>>.from(await _db.from('Feedbacks').select());
+    final Rows comments = List<Map<String, dynamic>>.from(await _db.from('Comments').select());
+    final Rows attachments = List<Map<String, dynamic>>.from(await _db.from('Attachments').select());
+    await _ensureUsers([
+      ...feedbacks.map((e) => e['UserId'] as String),
+      ...comments.map((e) => e['UserId'] as String),
+    ]);
+
+    String author(Map<String, dynamic> row) {
+      final name = _withUser(row)['UserName'].toString();
+      return name.isEmpty ? 'Anonyme' : name;
+    }
+
+    feedbacks.sort((a, b) => '${a['CreatedAt']}'.compareTo('${b['CreatedAt']}'));
+    final buf = StringBuffer()
+      ..writeln('# Retours des utilisateurs (export du ${DateTime.now().toIso8601String()})')
+      ..writeln()
+      ..writeln('${feedbacks.length} retours. Statuts : pending = en attente, planned = prévu, done / fixed = fait.')
+      ..writeln();
+
+    for (final f in feedbacks) {
+      final id = f['Id'];
+      buf
+        ..writeln('## ${f['Title']}')
+        ..writeln('- Type : ${f['Type']} | Statut : ${f['Status'] ?? 'pending'} | Priorité : ${f['Priority'] ?? 'normal'} | Votes : ${f['Votes'] ?? 0}')
+        ..writeln('- Auteur : ${author(f)} | Créé : ${f['CreatedAt']} | Version : ${f['AppVersion'] ?? '?'} | OS : ${f['OS'] ?? '?'} | Appareil : ${f['DeviceInfo'] ?? '?'}')
+        ..writeln()
+        ..writeln('${f['Description'] ?? ''}'.trim())
+        ..writeln();
+
+      final response = (f['AdminResponse'] ?? '').toString().trim();
+      if (response.isNotEmpty) buf..writeln('**Réponse officielle :** $response')..writeln();
+
+      final atts = attachments.where((a) => a['FeedbackId'] == id).toList();
+      if (atts.isNotEmpty) {
+        buf.writeln('Pièces jointes :');
+        for (final a in atts) {
+          buf.writeln('- ${a['FileType'] ?? 'image'} : ${a['Url']}');
+        }
+        buf.writeln();
+      }
+
+      final cs = comments.where((c) => c['FeedbackId'] == id).toList()
+        ..sort((x, y) => '${x['CreatedAt']}'.compareTo('${y['CreatedAt']}'));
+      if (cs.isNotEmpty) {
+        buf.writeln('Commentaires :');
+        for (final c in cs) {
+          buf.writeln('- ${author(c)} : ${'${c['Content'] ?? ''}'.replaceAll('\n', ' ')}');
+        }
+        buf.writeln();
+      }
+      buf.writeln('---');
+      buf.writeln();
+    }
+    return buf.toString();
   }
 
   /// Supprime la pièce jointe de la base.

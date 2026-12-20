@@ -1,3 +1,4 @@
+import 'package:url_launcher/url_launcher.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
@@ -495,7 +496,8 @@ class _FeedbackDetailPageState extends State<FeedbackDetailPage> {
     final attachments = (item['Attachments'] as List?) ?? const [];
     if (attachments.isEmpty) return const SizedBox.shrink();
 
-    final urls = attachments.map((a) => a['Url'] as String).toList();
+    final urls = attachments.where((a) => a['FileType'] != 'video').map((a) => a['Url'] as String).toList();
+    final videoUrls = attachments.where((a) => a['FileType'] == 'video').map((a) => a['Url'] as String).toList();
 
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.s12),
@@ -504,9 +506,25 @@ class _FeedbackDetailPageState extends State<FeedbackDetailPage> {
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
-          itemCount: urls.length,
+          itemCount: urls.length + videoUrls.length,
           separatorBuilder: (context, index) => const SizedBox(width: AppSpacing.s8),
           itemBuilder: (context, index) {
+            if (index >= urls.length) {
+              final videoUrl = videoUrls[index - urls.length];
+              // Vidéo jointe : ouverte dans le lecteur du système
+              return GestureDetector(
+                onTap: () => launchUrl(Uri.parse(videoUrl), mode: LaunchMode.externalApplication),
+                child: Container(
+                  width: 220,
+                  height: 150,
+                  decoration: BoxDecoration(
+                    color: Colors.black,
+                    borderRadius: BorderRadius.circular(AppRadius.r4),
+                  ),
+                  child: const Icon(Icons.play_circle_outline, color: Colors.white, size: 56),
+                ),
+              );
+            }
             return GestureDetector(
               onTap: () {
                 final multimedias = urls.map((url) => Multimedia(filePath: url)).toList();

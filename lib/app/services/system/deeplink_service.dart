@@ -795,7 +795,7 @@ class DeeplinkService {
         buttonAxisAlignment: MainAxisAlignment.end,
       );
 
-      if (dialogContext != null) Navigator.of(dialogContext!).pop();
+      closeJwImport(dialogContext);
       GlobalKeyService.personalKey.currentState?.reloadData();
     }
   }
@@ -809,7 +809,7 @@ class DeeplinkService {
 
     BuildContext? dialogContext = await showJwImport(context, fileName);
     Playlist? playlist = await UserdataDatabase().importPlaylistFromFile(file);
-    if (dialogContext != null) Navigator.of(dialogContext).pop();
+    closeJwImport(dialogContext);
 
     if (playlist == null) {
       showImportFileError(context, '.jwplaylist');
@@ -831,7 +831,7 @@ class DeeplinkService {
       file.readAsBytesSync(),
       onUnofficialSignature: (result) => showJwpubUnofficialSignatureDialog(context, result: result),
     );
-    if (dialogContext != null) Navigator.of(dialogContext).pop();
+    closeJwImport(dialogContext);
 
     if (jwpub == null) {
       showImportFileError(context, '.jwpub');
@@ -884,7 +884,7 @@ Future<void> importFiles(BuildContext context, List<XFile> files) async {
           file.readAsBytesSync(),
           onUnofficialSignature: (result) => showJwpubUnofficialSignatureDialog(context, result: result),
         );
-        if (dialogContext != null) Navigator.of(dialogContext).pop();
+        closeJwImport(dialogContext);
 
         if (jwpub != null) {
           if (jwpub.keySymbol == 'S-34') refreshPublicTalks();

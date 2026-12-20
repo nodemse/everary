@@ -82,7 +82,8 @@ class EverarySettings {
   bool get isNewDesign => newDesign.value;
 
   /// Première fenêtre du document ancrée en bas (portrait) plutôt que flottante.
-  bool firstDialogDocked = AppSharedPreferences().getFirstDialogDocked();
+  /// Le premier dialog est toujours ancré (en bas) : la préférence a été retirée des réglages.
+  bool firstDialogDocked = true;
 
   bool notificationDownload = AppSharedPreferences().getDownloadNotification();
 

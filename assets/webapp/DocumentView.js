@@ -8489,8 +8489,15 @@ function scrollToNoteIndicator(noteGuid) {
         if (primary) indicator = primary;
     }
 
-    closeDialogsIfPortrait();
-    indicator.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    // Le dialog reste ouvert : on amène juste la note dans la partie visible (au-dessus du dialog du bas en portrait).
+    const bottomDialogOpen = window.innerHeight > window.innerWidth && dialogWindowsHistory.some(w => w && w.isVisible && !w.isIconified());
+    if (bottomDialogOpen) {
+        indicator.style.scrollMarginTop = '110px';
+        indicator.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => { indicator.style.scrollMarginTop = ''; }, 1500);
+    } else {
+        indicator.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
 
     // Animation de mise en évidence (flash)
     indicator.classList.add('note-highlight-flash');
@@ -12724,6 +12731,10 @@ function addNoteWithGuid(article, paragraphInfo, userMarkGuid, noteGuid, colorIn
     const articleElement = article.querySelector('article');
     const isRtl = articleElement.classList.contains('dir-rtl') ?? false;
 
+    // Une note n'a qu'UNE icône par article : si elle existe déjà (rafraîchissement, ajout en double), on la remplace
+    // au lieu d'en empiler une seconde (la note paraissait « doublée » alors qu'il n'y en avait qu'une).
+    articleElement.querySelectorAll(`.note-indicator[${noteAttr}="${noteGuid}"]`).forEach(old => old.remove());
+
     // Chercher le premier élément surligné si userMarkGuid est donné
     let firstBlockRangeElement = null;
     if (userMarkGuid) {
@@ -12812,7 +12823,9 @@ function addNoteWithGuid(article, paragraphInfo, userMarkGuid, noteGuid, colorIn
         }
     };
 
+    let lastPointerType = 'mouse';
     noteIndicator.addEventListener('pointerdown', (e) => {
+        lastPointerType = e.pointerType || 'mouse';
         if (e.pointerType === 'mouse' && e.button !== 0) return;
         longPressTriggered = false;
         pressStartX = e.clientX;
@@ -12848,6 +12861,9 @@ function addNoteWithGuid(article, paragraphInfo, userMarkGuid, noteGuid, colorIn
     // "contextmenu" : dans ce cas on ne fait rien de plus (la liste est déjà ouverte).
     noteIndicator.addEventListener('contextmenu', (e) => {
         e.preventDefault();
+        // Tactile / stylet : l'appui long est déjà géré par le minuteur ci-dessus. Le « contextmenu » du navigateur
+        // arrive en même temps et ouvrait une SECONDE fenêtre (liste des notes en double).
+        if (lastPointerType !== 'mouse') return;
         if (longPressTriggered) return;
         openNotesList(true);
     });
@@ -15168,7 +15184,7 @@ async function onLongPressEnd() {
             });
 
             // Tri des tokens pour garantir l'ordre logique (début -> fin)
-            const tempArray = Array.from(tempBlockRangesElements).sort((a, b) =>
+            let tempArray = Array.from(tempBlockRangesElements).sort((a, b) =>
                 a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
             );
 
@@ -15211,6 +15227,12 @@ async function onLongPressEnd() {
             });
 
             oldStylesMap.clear();
+
+            // Les anciens surlignages fusionnés (étendus) font partie du nouveau : on reconstruit la liste des mots,
+            // sinon seuls les mots nouvellement sélectionnés étaient envoyés alors que les anciens blocs étaient supprimés.
+            tempArray = Array.from(tempBlockRangesElements).sort((a, b) =>
+                a === b ? 0 : (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1)
+            );
 
             // Affichage de la toolbar à la position du premier mot
             if (SEL_DEBUG) console.log('[JWSEL] onLongPressEnd', { dialog: !!selCtx, mots: tempArray.length, guid: longPressGuid });

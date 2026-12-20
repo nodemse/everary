@@ -622,9 +622,7 @@ Future<void> importPlaylist(BuildContext context) async {
       );
     } finally {
       // Toujours fermer le dialogue, même en cas d'erreur : sinon il bloque les imports suivants.
-      if (dialogContext != null && dialogContext.mounted) {
-        Navigator.of(dialogContext).pop();
-      }
+      closeJwImport(dialogContext);
     }
   }
 

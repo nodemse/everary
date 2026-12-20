@@ -221,7 +221,14 @@ class MainPageState extends State<MainPage> {
         stale = true;
       }
     }
-    if (!stale) return;
+    if (!stale) {
+      // Retour d'une page de document défilée : la page web avait masqué les barres, et rien ne les a remises.
+      if (!controlsVisible.value || BarsScroll.instance.progress.value < 1.0) {
+        BarsScroll.instance.forceState(true);
+        toggleNavBarVisibility(true);
+      }
+      return;
+    }
     navBarIsTransparentNotifier.value = List<bool>.filled(list.length, false);
     toggleNavBarVisibility(true);
     _updateSystemUiMode(true, false);
