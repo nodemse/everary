@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.4.0 (20/12/2026)](#v240-20122026)
 - [v2.3.9 (20/12/2026)](#v239-20122026)
 - [v2.3.8 (20/12/2026)](#v238-20122026)
 - [v2.3.7 (19/12/2026)](#v237-19122026)
@@ -87,6 +88,19 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.4.0 (20/12/2026)
+
+- **Surlignage** – Étendre un surlignage en reprenant son dernier mot ne supprime plus le reste : l'ancien bloc est fusionné dans le nouveau.
+- **Notes** – Un appui long sur l'icône d'une note n'ouvre plus la liste des notes en double (une fenêtre de plus). Une note n'a plus qu'une seule icône par page : plus de note « doublée ». Appuyer sur une note dans le dialog de base ne le ferme plus, la page défile jusqu'à la note.
+- **Barres** – Retour d'une page de document défilée : la barre du bas revient. À l'ouverture d'une vidéo (ou d'une image / d'un audio plein écran), la barre grise et le lecteur audio ne s'affichent plus une seconde par-dessus.
+- **Lecteur audio plein écran** – Les barres système ont la couleur du fond.
+- **Sous-titres et paroles** – Menu « Paramètres » comme sur la page document (plein écran, barres système, mode lecture, masquer les surlignages, blocage horizontal). Les barres suivent le réglage « conserver les barres système ».
+- **Page document** – Les réglages d'affichage sont dans un seul sous-menu.
+- **Réglages** – Les deux menus « Affichage » sont fusionnés. Le choix entre fenêtre et panneau du bas est supprimé : c'est toujours le panneau du bas.
+- **Retours (bugs et suggestions)** – Une vidéo (50 Mo maximum) peut être jointe. Les administrateurs ont un bouton « Exporter pour l'IA » qui copie tout le forum en Markdown. Le bucket Supabase `feedback-videos` doit être créé une fois (`scripts/feedback_videos_bucket.sql`).
+- **Imports** – Le dialog de progression d'un import se ferme toujours lui-même, même si un autre dialog (mise à jour) s'est ouvert entre-temps. Android propose Everary pour les fichiers `.bin` et `.zip` (le type est reconnu d'après le contenu).
+- **Animations de page** – Ouvrir l'app depuis un widget ne supprime l'animation que pour la première page ; les suivantes sont animées normalement.
 
 ## v2.3.9 (20/12/2026)
 
