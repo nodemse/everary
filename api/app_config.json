@@ -3,51 +3,51 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "2.3.8",
+    "lastVersion": "2.3.9",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-3-8-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.8/everary-2-3-8-arm64-v8a.apk"
+          "name": "everary-2-3-9-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.9/everary-2-3-9-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-3-8-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.8/everary-2-3-8-armeabi-v7a.apk"
+          "name": "everary-2-3-9-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.9/everary-2-3-9-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-3-8-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.8/everary-2-3-8-x86_64.apk"
+          "name": "everary-2-3-9-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.9/everary-2-3-9-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-3-8.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.3.8/everary-2-3-8.msix",
+        "name": "everary-2-3-9.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.3.9/everary-2-3-9.msix",
         "setup": {
-          "name": "everary-2-3-8-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.8/everary-2-3-8-windows-setup.exe"
+          "name": "everary-2-3-9-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.9/everary-2-3-9-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-3-8-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.8/everary-2-3-8-windows-portable.exe"
+          "name": "everary-2-3-9-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.9/everary-2-3-9-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-3-8.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.8/everary-2-3-8.msix"
+          "name": "everary-2-3-9.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.3.9/everary-2-3-9.msix"
         }
       },
       "linux": {
-        "name": "everary-2-3-8.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.3.8/everary-2-3-8.AppImage"
+        "name": "everary-2-3-9.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.3.9/everary-2-3-9.AppImage"
       },
       "macos": {
-        "name": "everary-2-3-8.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.3.8/everary-2-3-8.dmg"
+        "name": "everary-2-3-9.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.3.9/everary-2-3-9.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.3.8 (19/12/2026)\n\n- **Import de publications (.jwpub)** – Avant d'extraire un fichier .jwpub (import manuel, lien reçu, glisser-déposer), l'application vérifie maintenant son authenticité. Si la publication n'est pas reconnue comme officielle, une confirmation est demandée avant de poursuivre l'import."
+    "changelog": "##### 📢 Mise à jour – v2.3.9 (20/12/2026)\n\n- **Publications supprimées** – Une publication supprimée qui n'est pas téléchargeable (hors catalogue, ou entrée de catalogue sans fichier, 0 octet) disparaît immédiatement de la liste des publications, sans devoir quitter et rouvrir la page (la liste n'écoutait en réalité aucune publication : sa liste d'écoute était figée avant la fin du chargement).\n- **Playlists : images en portrait** – Dans le lecteur, une image prend maintenant toute la place disponible (au lieu d'une petite boîte 16/9), y compris en portrait.\n- **Mise à jour réservée aux administrateurs** – Nouveau paramètre `app.adminOnlyUpdate` dans `app_config.json` : s'il est à `true`, le dialog de mise à jour n'est proposé qu'aux administrateurs (pratique pour tester une version avant de la déployer). Par défaut `false` (tout le monde).\n- **Créer une publication réservé aux admins** – L'entrée « Créer une publication » des Réglages n'apparaît plus que pour les administrateurs.\n- **Notes : position de scroll retenue** – Quand on réduit une note avec le chevron vers le bas puis qu'on la rouvre depuis le widget de note, la page retrouve l'endroit où on en était. La position est oubliée quand on ferme le widget (croix).\n- **Dialog Partager** – Quand l'élément n'a pas d'image, une vignette avec l'icône correspondante s'affiche à la place, au lieu d'un en-tête sans visuel. Pour un document (page de document, tuile de document, résultats de recherche, Nouveautés), c'est l'icône de document.\n- **Lecteur vidéo sur desktop** – Sur desktop, la barre de navigation est latérale : le lecteur ne réserve plus la place d'une barre de navigation en bas, quelle que soit la largeur de la fenêtre. Les contrôles et la vidéo utilisent tout l'espace.\n- **Linux : plantage à l'ouverture d'une vidéo** – Les réglages du lecteur (vitesse, volume, sous-titres, boucle) et l'ouverture du média étaient envoyés à libmpv au moment même où il créait son contexte de rendu, ce qui pouvait déclencher son assertion `mp_dispatch_queue_process: !queue->locked` (« core dumped »). Sous Linux, ces premières commandes sont maintenant décalées de 0,6 s."
   },
   "resources": {
     "fonts": {
