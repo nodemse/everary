@@ -3,51 +3,51 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "2.3.9",
+    "lastVersion": "2.4.0",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-3-9-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.9/everary-2-3-9-arm64-v8a.apk"
+          "name": "everary-2-4-0-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.4.0/everary-2-4-0-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-3-9-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.9/everary-2-3-9-armeabi-v7a.apk"
+          "name": "everary-2-4-0-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.4.0/everary-2-4-0-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-3-9-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.9/everary-2-3-9-x86_64.apk"
+          "name": "everary-2-4-0-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.4.0/everary-2-4-0-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-3-9.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.3.9/everary-2-3-9.msix",
+        "name": "everary-2-4-0.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.4.0/everary-2-4-0.msix",
         "setup": {
-          "name": "everary-2-3-9-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.9/everary-2-3-9-windows-setup.exe"
+          "name": "everary-2-4-0-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.4.0/everary-2-4-0-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-3-9-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.9/everary-2-3-9-windows-portable.exe"
+          "name": "everary-2-4-0-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.4.0/everary-2-4-0-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-3-9.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.3.9/everary-2-3-9.msix"
+          "name": "everary-2-4-0.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.4.0/everary-2-4-0.msix"
         }
       },
       "linux": {
-        "name": "everary-2-3-9.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.3.9/everary-2-3-9.AppImage"
+        "name": "everary-2-4-0.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.4.0/everary-2-4-0.AppImage"
       },
       "macos": {
-        "name": "everary-2-3-9.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.3.9/everary-2-3-9.dmg"
+        "name": "everary-2-4-0.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.4.0/everary-2-4-0.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.3.9 (20/12/2026)\n\n- **Publications supprimées** – Une publication supprimée qui n'est pas téléchargeable (hors catalogue, ou entrée de catalogue sans fichier, 0 octet) disparaît immédiatement de la liste des publications, sans devoir quitter et rouvrir la page (la liste n'écoutait en réalité aucune publication : sa liste d'écoute était figée avant la fin du chargement).\n- **Playlists : images en portrait** – Dans le lecteur, une image prend maintenant toute la place disponible (au lieu d'une petite boîte 16/9), y compris en portrait.\n- **Mise à jour réservée aux administrateurs** – Nouveau paramètre `app.adminOnlyUpdate` dans `app_config.json` : s'il est à `true`, le dialog de mise à jour n'est proposé qu'aux administrateurs (pratique pour tester une version avant de la déployer). Par défaut `false` (tout le monde).\n- **Créer une publication réservé aux admins** – L'entrée « Créer une publication » des Réglages n'apparaît plus que pour les administrateurs.\n- **Notes : position de scroll retenue** – Quand on réduit une note avec le chevron vers le bas puis qu'on la rouvre depuis le widget de note, la page retrouve l'endroit où on en était. La position est oubliée quand on ferme le widget (croix).\n- **Dialog Partager** – Quand l'élément n'a pas d'image, une vignette avec l'icône correspondante s'affiche à la place, au lieu d'un en-tête sans visuel. Pour un document (page de document, tuile de document, résultats de recherche, Nouveautés), c'est l'icône de document.\n- **Lecteur vidéo sur desktop** – Sur desktop, la barre de navigation est latérale : le lecteur ne réserve plus la place d'une barre de navigation en bas, quelle que soit la largeur de la fenêtre. Les contrôles et la vidéo utilisent tout l'espace.\n- **Linux : plantage à l'ouverture d'une vidéo** – Les réglages du lecteur (vitesse, volume, sous-titres, boucle) et l'ouverture du média étaient envoyés à libmpv au moment même où il créait son contexte de rendu, ce qui pouvait déclencher son assertion `mp_dispatch_queue_process: !queue->locked` (« core dumped »). Sous Linux, ces premières commandes sont maintenant décalées de 0,6 s."
+    "changelog": "##### 📢 Mise à jour – v2.4.0 (20/12/2026)\n\n- **Surlignage** – Étendre un surlignage en reprenant son dernier mot ne supprime plus le reste : l'ancien bloc est fusionné dans le nouveau.\n- **Notes** – Un appui long sur l'icône d'une note n'ouvre plus la liste des notes en double (une fenêtre de plus). Une note n'a plus qu'une seule icône par page : plus de note « doublée ». Appuyer sur une note dans le dialog de base ne le ferme plus, la page défile jusqu'à la note.\n- **Barres** – Retour d'une page de document défilée : la barre du bas revient. À l'ouverture d'une vidéo (ou d'une image / d'un audio plein écran), la barre grise et le lecteur audio ne s'affichent plus une seconde par-dessus.\n- **Lecteur audio plein écran** – Les barres système ont la couleur du fond.\n- **Sous-titres et paroles** – Menu « Paramètres » comme sur la page document (plein écran, barres système, mode lecture, masquer les surlignages, blocage horizontal). Les barres suivent le réglage « conserver les barres système ».\n- **Page document** – Les réglages d'affichage sont dans un seul sous-menu.\n- **Réglages** – Les deux menus « Affichage » sont fusionnés. Le choix entre fenêtre et panneau du bas est supprimé : c'est toujours le panneau du bas.\n- **Retours (bugs et suggestions)** – Une vidéo (50 Mo maximum) peut être jointe. Les administrateurs ont un bouton « Exporter pour l'IA » qui copie tout le forum en Markdown. Le bucket Supabase `feedback-videos` doit être créé une fois (`scripts/feedback_videos_bucket.sql`).\n- **Imports** – Le dialog de progression d'un import se ferme toujours lui-même, même si un autre dialog (mise à jour) s'est ouvert entre-temps. Android propose Everary pour les fichiers `.bin` et `.zip` (le type est reconnu d'après le contenu).\n- **Animations de page** – Ouvrir l'app depuis un widget ne supprime l'animation que pour la première page ; les suivantes sont animées normalement."
   },
   "resources": {
     "fonts": {
