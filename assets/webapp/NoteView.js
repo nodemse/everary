@@ -343,6 +343,8 @@ function createCard(container, options) {
             // 2e clic d'un double-clic : on annule le simple clic en attente (aller à l'indicateur) ;
             // c'est le double-clic (pointerup) qui ouvre l'édition.
             if (card._clickTimer) { clearTimeout(card._clickTimer); card._clickTimer = null; return; }
+            // Fin d'un appui long (la note vient de s'ouvrir dans une nouvelle fenêtre) : pas de clic
+            if (card._longPressed) { card._longPressed = false; return; }
             // Ignorer si la carte est en mode édition
             if (card.editing) return;
             // Ignorer si le clic est sur un élément interactif (menu, lien, bouton, tag)
@@ -357,7 +359,35 @@ function createCard(container, options) {
         });
     }
 
+    // Appui long sur la carte (hors édition) : la note s'ouvre dans une nouvelle fenêtre
+    if (!STANDALONE && hooks.onCardLongPress) wireLongPress(card, guid);
+
     return el;
+}
+
+function wireLongPress(card, guid) {
+    const el = card.el;
+    let timer = null, x = 0, y = 0;
+    const cancel = () => { clearTimeout(timer); timer = null; };
+    el.addEventListener('pointerdown', e => {
+        cancel();
+        card._longPressed = false;
+        if (card.editing || e.button > 0) return;
+        if (e.target.closest('.note-menu-btn, a, button, .note-tags, .note-tag-item, .tag-close-btn, .tag-input-field, .add-tag-btn, .ne-tag, .tag-input')) return;
+        x = e.clientX; y = e.clientY;
+        timer = setTimeout(() => {
+            timer = null;
+            if (card.editing || !el.isConnected) return;
+            card._longPressed = true;
+            if (card._clickTimer) { clearTimeout(card._clickTimer); card._clickTimer = null; }
+            try { getSelection().removeAllRanges(); } catch (_) { /* ignoré */ }
+            hooks.onCardLongPress(guid);
+        }, 450);
+    }, { passive: true });
+    el.addEventListener('pointermove', e => { if (timer && Math.hypot(e.clientX - x, e.clientY - y) > 10) cancel(); }, { passive: true });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => el.addEventListener(n, cancel, { passive: true }));
+    // Menu de sélection natif (appui long) : pas sur une carte en lecture seule
+    el.addEventListener('contextmenu', e => { if (!card.editing && (timer || card._longPressed)) { e.preventDefault(); e.stopPropagation(); } });
 }
 
 // Mode lecture global de l'hôte (forcé par setReadOnly, sinon hooks.isReadOnly)

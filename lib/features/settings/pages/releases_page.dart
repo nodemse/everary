@@ -7,6 +7,7 @@ import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/app/shell/app_page.dart';
 import 'package:everary/app/shell/main_app_bar.dart';
 import 'package:everary/app/startup/auto_update.dart';
+import 'package:everary/shared/services/bars_scroll.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
@@ -14,45 +15,6 @@ import 'package:everary/core/utils/platform_utils.dart';
 import 'package:everary/core/utils/string_utils.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/widgets/state_widgets.dart';
-
-/// AppBar qui se replie (hauteur -> 0) sans jamais modifier la taille du
-/// contenu : elle est dans le Stack d'AppPage, donc aucun re-layout de la liste
-/// (c'est ce re-layout qui causait les saccades / boucles de scroll).
-class _CollapsibleAppBar extends StatelessWidget implements PreferredSizeWidget {
-  final ValueListenable<bool> visible;
-  final Widget child;
-
-  const _CollapsibleAppBar({required this.visible, required this.child});
-
-  @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
-
-  @override
-  Widget build(BuildContext context) {
-    return ValueListenableBuilder<bool>(
-      valueListenable: visible,
-      child: child,
-      builder: (context, isVisible, child) {
-        return IgnorePointer(
-          ignoring: !isVisible,
-          child: ClipRect(
-            child: TweenAnimationBuilder<double>(
-              tween: Tween<double>(end: isVisible ? 1.0 : 0.0),
-              duration: const Duration(milliseconds: 200),
-              curve: Curves.easeOut,
-              child: child,
-              builder: (context, factor, child) => Align(
-                alignment: Alignment.topCenter,
-                heightFactor: factor,
-                child: child,
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
 
 class ReleasesPage extends StatefulWidget {
   const ReleasesPage({super.key});
@@ -71,9 +33,8 @@ class _ReleasesPageState extends State<ReleasesPage> {
   // --- Gestion du masquage AppBar / barre de navigation ---
   final ValueNotifier<bool> _controlsVisible = ValueNotifier<bool>(true);
 
-  // Distance cumulée (dans un même sens) avant de basculer l'état des barres
-  static const double _scrollToggleThreshold = 32.0;
-  double _scrollAccum = 0;
+  // Position des barres, 0..1 : elles suivent le doigt puis se calent, comme sur la page document
+  double _barsProgress = 1.0;
 
   void _setControls(bool visible) {
     if (_controlsVisible.value == visible) return;
@@ -84,38 +45,38 @@ class _ReleasesPageState extends State<ReleasesPage> {
     );
   }
 
+  void _sendBars(bool settle) {
+    BarsScroll.instance.onJsProgress(
+      _barsProgress,
+      settle,
+      topTravel: kToolbarHeight + AppDimensions.getTopPadding(),
+      bottomTravel: kBottomNavigationBarHeight + AppDimensions.getBottomPadding(),
+      onShow: () => _setControls(true),
+      onHidden: () => _setControls(false),
+    );
+  }
+
   bool _onScrollNotification(ScrollNotification n) {
     // Sur desktop (Windows, etc.) les barres restent toujours affichées
     if (isDesktop()) return false;
     if (n.depth != 0 || n.metrics.axis != Axis.vertical) return false;
+
+    // Fin du geste : les barres se calent entièrement visibles ou masquées
+    if (n is ScrollEndNotification) {
+      _barsProgress = _barsProgress >= 0.5 ? 1.0 : 0.0;
+      _sendBars(true);
+      return false;
+    }
     if (n is! ScrollUpdateNotification) return false;
 
     final m = n.metrics;
-
-    // En haut de la liste (ou overscroll iOS) : toujours visible
-    if (m.pixels <= 0) {
-      _scrollAccum = 0;
-      _setControls(true);
-      return false;
-    }
-
     // Ignore le rebond en bas de liste
-    if (m.pixels >= m.maxScrollExtent) return false;
+    if (m.pixels >= m.maxScrollExtent && m.pixels > 0) return false;
 
     final delta = n.scrollDelta ?? 0;
-    if (delta == 0) return false;
-
-    // Changement de sens : on repart de zéro
-    if (_scrollAccum != 0 && delta.sign != _scrollAccum.sign) _scrollAccum = 0;
-    _scrollAccum += delta;
-
-    if (_scrollAccum > _scrollToggleThreshold) {
-      _setControls(false);
-      _scrollAccum = 0;
-    } else if (_scrollAccum < -_scrollToggleThreshold) {
-      _setControls(true);
-      _scrollAccum = 0;
-    }
+    final double travel = kToolbarHeight + AppDimensions.getTopPadding();
+    _barsProgress = m.pixels <= 0 ? 1.0 : (_barsProgress - delta / travel).clamp(0.0, 1.0);
+    _sendBars(false);
     return false;
   }
 
@@ -295,11 +256,8 @@ class _ReleasesPageState extends State<ReleasesPage> {
 
     return AppPage(
       isWebview: true,
-      appBar: _CollapsibleAppBar(
-        visible: _controlsVisible,
-        child: MainAppBar(title: i18n().releases_title),
-      ),
-      body: Row(
+      body: Stack(children: [
+        Positioned.fill(child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           // --- SIDE PANEL GAUCHE (tablette / paysage / desktop) ---
@@ -551,7 +509,22 @@ class _ReleasesPageState extends State<ReleasesPage> {
             ),
           ),
         ],
-      ),
+      )),
+        // App bar par-dessus le contenu : elle glisse avec le défilement, comme sur la page document
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          child: BarsScrollTranslate(
+            fromTop: true,
+            child: Container(
+              padding: EdgeInsets.only(top: topSystemPadding),
+              color: theme.appBarTheme.backgroundColor ?? theme.scaffoldBackgroundColor,
+              child: MainAppBar(title: i18n().releases_title),
+            ),
+          ),
+        ),
+      ]),
     );
   }
 }

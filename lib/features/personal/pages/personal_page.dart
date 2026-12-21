@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/app_popup_menu_item.dart';
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
@@ -38,7 +39,6 @@ import 'package:everary/shared/dialogs/tag_dialogs.dart';
 import 'package:everary/shared/widgets/empty_message.dart';
 import 'package:everary/shared/widgets/popup_menu_item_row.dart';
 import 'package:provider/provider.dart';
-import 'package:everary/shared/widgets/app_popup_menu_item.dart';
 
 class PersonalPage extends StatefulWidget {
   const PersonalPage({super.key});
@@ -268,20 +268,20 @@ class PersonalPageState extends State<PersonalPage> {
             color: Theme.of(context).primaryColor,
             size: 25,
           ),
+          // Navigateur racine : le menu passe AU-DESSUS de la barre du bas
+          useRootNavigator: true,
+          onOpened: () => GlobalKeyService.mainPageKey.currentState?.togglePopMenuOpen(true),
+          onCanceled: () => GlobalKeyService.mainPageKey.currentState?.togglePopMenuOpen(false),
           itemBuilder: (ctx) => [
-            AppPopupMenuItem<void>(
-              child: Text(i18n().action_create_a_playlist),
-              onTap: () async {
-                await showAddTagDialog(context, true);
-                initPlaylist();
-              },
-            ),
-            AppPopupMenuItem<void>(
-              child: Text(i18n().action_import_playlist),
-              onTap: () async {
-                await importPlaylist(context);
-              },
-            ),
+            buildPopupMenuItem(JwIcons.plus, i18n().action_create_a_playlist, () async {
+              GlobalKeyService.mainPageKey.currentState?.togglePopMenuOpen(false);
+              await showAddTagDialog(context, true);
+              initPlaylist();
+            }),
+            buildPopupMenuItem(JwIcons.document, i18n().action_import_playlist, () async {
+              GlobalKeyService.mainPageKey.currentState?.togglePopMenuOpen(false);
+              await importPlaylist(context);
+            }),
           ],
         )
       ],

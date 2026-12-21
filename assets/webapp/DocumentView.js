@@ -1413,7 +1413,9 @@ NoteUI.configure({
     changeColor: (guid, colorIndex) => changeNoteColor(guid, colorIndex),
     openLink: openNoteLink,
     // Clic simple sur une note (hors édition) : scroll vers l'indicateur de note dans la page
-    onCardClick: (guid) => scrollToNoteIndicator(guid)
+    onCardClick: (guid) => scrollToNoteIndicator(guid),
+    // Appui long sur une note d'un dialog : ouverture dans un nouveau dialog
+    onCardLongPress: (guid) => showNoteDialog(pageCenter, guid, true)
 });
 let inputFields;
 let bookmarks;
@@ -5668,6 +5670,9 @@ class DialogWindows {
         const container = this.dialogElement?._zones?.contentContainer;
         const tab = this.getCurrentTab();
         if (!tab || !container || !isRendered(container)) return;
+        // Contenu de cet onglet en cours de redessin : le conteneur est vidé (scrollTop = 0), la position déjà
+        // enregistrée est la bonne. Sans cette garde, ouvrir un lien depuis un onglet défilé l'écrasait par 0.
+        if (this._redrawingTab === tab) return;
 
         tab.savedScrollTop = container.scrollTop;
         // Dialog de base : la position vaut pour UNE page du document (on ne la réapplique pas sur une autre)
@@ -5781,7 +5786,9 @@ class DialogWindows {
             && bs.renderedIndex === currentIndex && zones.contentContainer.childElementCount > 0;
 
         // 1. Vider et injecter le nouveau contenu (en attendant la fin si c'est asynchrone)
+        this._redrawingTab = null;
         if (!reuseBase) {
+            if (!isBaseTab) { tab.savedScrollTop = keepScroll; this._redrawingTab = tab; }
             zones.contentContainer.innerHTML = '';
             // Nouvel onglet (jamais affiché) : on part toujours tout en haut, sans hériter du défilement de l'onglet précédent
             // (pas pour le dialog de base : son défilement par page est géré par baseDialogViewState, et un scroll
@@ -5825,6 +5832,7 @@ class DialogWindows {
             // posé trop tôt est ramené à la hauteur du moment (la position de l'onglet était alors perdue).
             restoreScrollWithRetry(zones.contentContainer, keepScroll, () => renderId !== this._renderSeq);
         }
+        this._redrawingTab = null;
         // Dialog de base : sa position est normalement rétablie par baseDialogViewState (par page). Filet de sécurité :
         // si, une fois le dessin terminé, on est encore tout en haut alors que cet onglet avait une position enregistrée
         // pour CETTE page (retour d'un onglet ouvert depuis le guide de recherche...), on la rétablit.

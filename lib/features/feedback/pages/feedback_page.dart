@@ -16,6 +16,9 @@ import 'package:everary/features/feedback/models/feedback_info.dart';
 import 'package:everary/features/feedback/pages/feedback_detail_page.dart';
 import 'package:everary/features/feedback/utils/feedback_helpers.dart';
 import 'package:everary/features/feedback/widgets/feedback_badges.dart';
+import 'package:everary/features/feedback/widgets/polls_section.dart';
+import 'package:everary/app/services/cloud/feedback_notifier.dart';
+import 'package:collection/collection.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/widgets/state_widgets.dart';
@@ -35,7 +38,7 @@ class _FeedBackPageState extends State<FeedBackPage> {
 
   String _searchText = '';
   String _typeFilter = 'all'; // all | bug | suggestion | improvement | other
-  String _statusFilter = 'pending'; // par défaut : seulement les retours pas encore traités (all | pending | planned | ...)
+  String _statusFilter = 'open'; // par défaut : tout ce qui n'est pas résolu (open | all | pending | planned | ...)
   bool _onlyMine = false;
   String _sort = 'popular'; // popular | recent | comments | updated
 
@@ -49,6 +52,7 @@ class _FeedBackPageState extends State<FeedBackPage> {
     super.initState();
     _stream = _service.feedbackStream;
     _loadMe();
+    FeedbackNotifier.instance.start();
   }
 
   @override
@@ -80,7 +84,12 @@ class _FeedBackPageState extends State<FeedBackPage> {
         if (!haystack.contains(q)) return false;
       }
       if (_typeFilter != 'all' && item['Type'] != _typeFilter) return false;
-      if (_statusFilter != 'all' && (item['Status'] ?? 'pending') != _statusFilter) return false;
+      final status = item['Status'] ?? 'pending';
+      if (_statusFilter == 'open') {
+        if (status == 'resolved') return false;
+      } else if (_statusFilter != 'all' && status != _statusFilter) {
+        return false;
+      }
       if (_onlyMine && item['UserId'] != _myId) return false;
       return true;
     }).toList();
@@ -121,7 +130,13 @@ class _FeedBackPageState extends State<FeedBackPage> {
       appBar: MainAppBar(
         title: i18n().feedback_title,
         actions: [
-          // Admin : tout le forum en Markdown dans le presse-papiers, à donner à l'IA
+          if (_isAdmin)
+            IconTextButton(
+              icon: const Icon(JwIcons.chart_graph),
+              text: 'Nouveau sondage',
+              onPressed: (anchorContext) => showPollFormDialog(context, service: _service, userId: _myId),
+            ),
+          // Admin : ce qui reste à faire, en Markdown dans le presse-papiers, à donner à l'IA
           if (_isAdmin)
             IconTextButton(
               icon: const Icon(JwIcons.document_stack),
@@ -185,6 +200,9 @@ class _FeedBackPageState extends State<FeedBackPage> {
         // --- 2. BANDEAU ADMIN / STATS ---
         SliverToBoxAdapter(child: _buildHeaderInfo(all, isDark, bg)),
 
+        // --- SONDAGES ---
+        SliverToBoxAdapter(child: PollsSection(service: _service, userId: _myId, isAdmin: _isAdmin)),
+
         // --- 3. FILTRES (restent collés en haut pendant le scroll) ---
         SliverPersistentHeader(
           pinned: true,
@@ -211,18 +229,28 @@ class _FeedBackPageState extends State<FeedBackPage> {
             ),
           )
         else
+          // Cartes à la hauteur de leur contenu, rangées en colonnes sur les grands écrans
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
-            sliver: SliverGrid(
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: columns,
-                crossAxisSpacing: itemSpace,
-                mainAxisSpacing: itemSpace,
-                mainAxisExtent: 370,
-              ),
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 88),
+            sliver: SliverList(
               delegate: SliverChildBuilderDelegate(
-                (context, index) => _buildCard(context, items[index], isDark),
-                childCount: items.length,
+                (context, row) => Padding(
+                  padding: EdgeInsets.only(bottom: itemSpace + 6),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (int c = 0; c < columns; c++) ...[
+                        if (c > 0) SizedBox(width: itemSpace + 6),
+                        Expanded(
+                          child: row * columns + c < items.length
+                              ? _buildCard(context, items[row * columns + c], isDark)
+                              : const SizedBox.shrink(),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                childCount: (items.length + columns - 1) ~/ columns,
               ),
             ),
           ),
@@ -302,7 +330,7 @@ class _FeedBackPageState extends State<FeedBackPage> {
         child: Container(
           margin: const EdgeInsets.symmetric(horizontal: 3),
           padding: const EdgeInsets.symmetric(vertical: AppSpacing.s8),
-          color: cardColor,
+          decoration: BoxDecoration(color: cardColor, borderRadius: BorderRadius.circular(10)),
           child: Column(
             children: [
               Text(value, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: color)),
@@ -405,6 +433,11 @@ class _FeedBackPageState extends State<FeedBackPage> {
                 onTap: () => setState(() => _onlyMine = !_onlyMine),
               ),
               _chip(
+                label: 'Non résolus (${all.length - countStatus('resolved')})',
+                selected: _statusFilter == 'open',
+                onTap: () => setState(() => _statusFilter = 'open'),
+              ),
+              _chip(
                 label: i18n().feedback_filter_all_statuses,
                 selected: _statusFilter == 'all',
                 onTap: () => setState(() => _statusFilter = 'all'),
@@ -445,7 +478,7 @@ class _FeedBackPageState extends State<FeedBackPage> {
           visualDensity: VisualDensity.compact,
           materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.r4),
+            borderRadius: BorderRadius.circular(20),
             side: BorderSide(color: selected ? base : Colors.grey.withValues(alpha: 0.4)),
           ),
           onSelected: (_) => onTap(),
@@ -466,206 +499,163 @@ class _FeedBackPageState extends State<FeedBackPage> {
     final List<dynamic> likedBy = List<dynamic>.from(item['LikedBy'] ?? const []);
     final bool isLiked = likedBy.contains(_myId);
     final List<dynamic> attachments = (item['Attachments'] as List?) ?? const [];
-    final String? firstImageUrl = attachments.isNotEmpty ? attachments.first['Url'] as String? : null;
+    final String? firstImageUrl = attachments.where((a) => a['FileType'] != 'video').map((a) => a['Url'] as String?).firstOrNull;
     final bool hasOfficial = (item['AdminResponse'] ?? '').toString().trim().isNotEmpty;
     final String priority = item['Priority'] ?? 'normal';
     final iconColor = feedbackIconColor(context);
 
+    final bool isDarkCard = isDarkMode(context);
+    Widget pill({required IconData icon, required String text, required Color color, VoidCallback? onTap}) {
+      return InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(20),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          decoration: BoxDecoration(
+            color: color.withValues(alpha: 0.12),
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 16, color: color),
+              const SizedBox(width: AppSpacing.s6),
+              Text(text, style: const TextStyle(fontWeight: FontWeight.bold)),
+            ],
+          ),
+        ),
+      );
+    }
+
     return Card(
       clipBehavior: Clip.antiAlias,
       margin: EdgeInsets.zero,
-      elevation: isPinned ? 6 : 2,
+      elevation: isDarkCard ? 0 : 1,
       color: feedbackCardColor(context),
       shape: RoundedRectangleBorder(
-        side: isPinned ? const BorderSide(color: Colors.amber, width: 2) : BorderSide.none,
-        borderRadius: BorderRadius.circular(0),
+        side: isPinned ? const BorderSide(color: Colors.amber, width: 2) : BorderSide(color: Colors.grey.withValues(alpha: 0.18)),
+        borderRadius: BorderRadius.circular(14),
       ),
       child: InkWell(
         onTap: () => showPage(FeedbackDetailPage(feedbackId: item['Id'], isAdmin: _isAdmin)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // --- HEADER : type & actions ---
-            Container(
-              height: 38,
-              padding: const EdgeInsets.only(left: AppSpacing.s12, right: AppSpacing.s4),
-              color: type.color.withValues(alpha: 0.5),
-              child: Row(
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.s12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // --- AUTEUR, DATE, ACTIONS ---
+              Row(
                 children: [
-                  Icon(type.icon, size: 14, color: iconColor),
-                  const SizedBox(width: AppSpacing.s8),
-                  Text(
-                    type.label,
-                    style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: iconColor),
+                  CircleAvatar(
+                    radius: 17,
+                    backgroundColor: type.color.withValues(alpha: 0.18),
+                    child: Icon(type.icon, size: 17, color: type.color),
                   ),
-                  if (isPinned) ...[
-                    const SizedBox(width: AppSpacing.s8),
-                    const Icon(Icons.push_pin, size: 14, color: Colors.amber),
-                  ],
-                  if (isLocked) ...[
-                    const SizedBox(width: AppSpacing.s6),
-                    Icon(JwIcons.lock, size: 13, color: iconColor),
-                  ],
-                  const Spacer(),
+                  const SizedBox(width: AppSpacing.s10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Flexible(
+                              child: Text(
+                                displayName(item),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+                              ),
+                            ),
+                            if (item['AuthorIsAdmin'] == true) ...[
+                              const SizedBox(width: AppSpacing.s4),
+                              const AdminBadge(fontSize: 7),
+                            ],
+                          ],
+                        ),
+                        Text(
+                          '${type.label} · ${formatRelativeDate(item['CreatedAt'])}',
+                          style: const TextStyle(fontSize: 11, color: Colors.grey),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (isPinned) const Icon(Icons.push_pin, size: 16, color: Colors.amber),
+                  if (isLocked) const Icon(JwIcons.lock, size: 14, color: Colors.grey),
                   if (_isAdmin)
                     _buildAdminMenu(context, item, isPinned, isLocked, iconColor)
                   else if (isMine) ...[
-                    _headerIcon(
-                      JwIcons.pencil,
-                      iconColor,
-                      () => FeedbackActions.edit(context, _service, item, _myId, false),
-                    ),
-                    _headerIcon(
-                      JwIcons.trash,
-                      iconColor,
-                      () => FeedbackActions.delete(context, _service, item, _myId, false),
-                    ),
+                    _headerIcon(JwIcons.pencil, iconColor, () => FeedbackActions.edit(context, _service, item, _myId, false)),
+                    _headerIcon(JwIcons.trash, iconColor, () => FeedbackActions.delete(context, _service, item, _myId, false)),
                   ],
                 ],
               ),
-            ),
+              const SizedBox(height: AppSpacing.s10),
 
-            // --- IMAGE (la première) ---
-            if (firstImageUrl != null)
-              Stack(
+              // --- TITRE, ÉTAT, TEXTE ---
+              Text(item['Title'] ?? '', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              const SizedBox(height: AppSpacing.s6),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
                 children: [
-                  Image.network(
-                    firstImageUrl,
-                    height: 120,
-                    width: double.infinity,
-                    fit: BoxFit.contain,
-                    errorBuilder: (context, error, stack) => const SizedBox(height: 120),
-                  ),
-                  if (attachments.length > 1)
-                    Positioned(
-                      right: 8,
-                      bottom: 8,
-                      child: Container(
-                        padding: const EdgeInsets.all(AppSpacing.s4),
-                        decoration: BoxDecoration(
-                          color: AppColors.grey121212,
-                          borderRadius: BorderRadius.circular(AppRadius.r4),
-                        ),
-                        child: Text(
-                          '+${attachments.length - 1}',
-                          style: const TextStyle(color: AppColors.white, fontSize: 10),
-                        ),
-                      ),
-                    ),
+                  StatusBadge(status: item['Status']),
+                  if (priority == 'high' || priority == 'critical' || priority == 'low') PriorityBadge(priority: priority),
+                  if (hasOfficial)
+                    FeedbackBadge(label: i18n().feedback_answered_uppercase, color: Colors.green, icon: JwIcons.check_circle__fill),
                 ],
               ),
-
-            // --- CORPS ---
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.s10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      item['Title'] ?? '',
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                      maxLines: firstImageUrl != null ? 1 : 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: AppSpacing.s6),
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 4,
-                      children: [
-                        StatusBadge(status: item['Status']),
-                        if (priority == 'high' || priority == 'critical' || priority == 'low')
-                          PriorityBadge(priority: priority),
-                        if (hasOfficial)
-                          FeedbackBadge(label: i18n().feedback_answered_uppercase, color: Colors.green, icon: JwIcons.check_circle__fill),
-                      ],
-                    ),
-                    const SizedBox(height: AppSpacing.s6),
-                    Text(
-                      item['Description'] ?? '',
-                      maxLines: firstImageUrl != null ? 2 : 6,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 12, color: Colors.grey),
-                    ),
-                    const Spacer(),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Expanded(
-                          child: Row(
-                            children: [
-                              const Icon(JwIcons.person_circle, size: 12, color: Colors.grey),
-                              const SizedBox(width: AppSpacing.s4),
-                              Flexible(
-                                child: Text(
-                                  displayName(item),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(fontSize: 10, color: Colors.grey),
-                                ),
-                              ),
-                              if (item['AuthorIsAdmin'] == true) ...[
-                                const SizedBox(width: AppSpacing.s4),
-                                const AdminBadge(fontSize: 7),
-                              ],
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.s8),
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(osIcon(item['OS']), size: 12, color: Colors.grey),
-                            const SizedBox(width: AppSpacing.s4),
-                            Text(
-                              '${item['OS'] ?? ''} ${item['AppVersion'] ?? ''}'.trim(),
-                              style: const TextStyle(fontSize: 10, color: Colors.grey),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ],
+              if ((item['Description'] ?? '').toString().trim().isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.s8),
+                Text(
+                  item['Description'],
+                  maxLines: 4,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 13, height: 1.35, color: Colors.grey),
                 ),
-              ),
-            ),
+              ],
 
-            const Divider(height: 1),
+              // --- IMAGE (la première) ---
+              if (firstImageUrl != null) ...[
+                const SizedBox(height: AppSpacing.s10),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: Image.network(
+                    firstImageUrl,
+                    height: 160,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stack) => const SizedBox.shrink(),
+                  ),
+                ),
+              ],
+              const SizedBox(height: AppSpacing.s10),
 
-            // --- FOOTER : votes, commentaires, date ---
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s10, vertical: AppSpacing.s10),
-              child: Row(
+              // --- VOTES, COMMENTAIRES, VERSION ---
+              Row(
                 children: [
-                  GestureDetector(
-                    behavior: HitTestBehavior.opaque,
+                  pill(
+                    icon: isLiked ? JwIcons.star__fill : JwIcons.star,
+                    text: '${asInt(item['Votes'])}',
+                    color: isLiked ? Colors.amber : Colors.grey,
                     onTap: () => _service.toggleLike(item['Id'], _myId, likedBy),
-                    child: Row(
-                      children: [
-                        Icon(isLiked ? JwIcons.star__fill : JwIcons.star, size: 20, color: iconColor),
-                        const SizedBox(width: AppSpacing.s4),
-                        Text('${asInt(item['Votes'])}'),
-                      ],
-                    ),
                   ),
-                  const SizedBox(width: AppSpacing.s16),
-                  Row(
-                    children: [
-                      Icon(JwIcons.speech_balloon, size: 18, color: iconColor),
-                      const SizedBox(width: AppSpacing.s4),
-                      Text('${asInt(item['CommentCount'])}'),
-                    ],
-                  ),
+                  const SizedBox(width: AppSpacing.s8),
+                  pill(icon: JwIcons.speech_balloon, text: '${asInt(item['CommentCount'])}', color: Colors.grey),
                   const Spacer(),
-                  Text(
-                    formatRelativeDate(item['CreatedAt']),
-                    style: const TextStyle(fontSize: 10, color: Colors.grey),
+                  Icon(osIcon(item['OS']), size: 12, color: Colors.grey),
+                  const SizedBox(width: AppSpacing.s4),
+                  Flexible(
+                    child: Text(
+                      '${item['OS'] ?? ''} ${item['AppVersion'] ?? ''}'.trim(),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 10, color: Colors.grey),
+                    ),
                   ),
                 ],
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

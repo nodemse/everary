@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.4.1 (21/12/2026)](#v241-21122026)
 - [v2.4.0 (20/12/2026)](#v240-20122026)
 - [v2.3.9 (20/12/2026)](#v239-20122026)
 - [v2.3.8 (20/12/2026)](#v238-20122026)
@@ -88,6 +89,22 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.4.1 (21/12/2026)
+
+### Forum
+- **Sondages** – Un administrateur crée un sondage (2 à 10 choix, choix unique ou multiple), le clôture ou le supprime ; tout le monde vote depuis le haut du forum.
+- **Notifications** – « J'aime » et commentaires sont signalés tant que l'application tourne, et à sa réouverture.
+- **Présentation** – Cartes à la hauteur de leur contenu, avec auteur, état, image et boutons.
+- **Non résolus par défaut**, et l'export pour l'IA ne contient que les retours en attente ou planifiés.
+
+### Fenêtres et navigation
+- **Position de chaque onglet** – Ouvrir un lien ne ramène plus l'onglet précédent tout en haut.
+- **Appui long sur une note** dans une fenêtre : elle s'ouvre dans une nouvelle fenêtre.
+- **Retour sur un document** : la barre du bas ne disparaît plus une seconde.
+- **Sous-titres et versions** : les barres glissent avec le défilement, comme sur un document.
+- **Réunions** : le titre ouvre un sélecteur de semaines (dates de chaque semaine).
+- **Playlists** : le menu « + » passe au-dessus de la barre du bas et a ses icônes.
 
 ## v2.4.0 (20/12/2026)
 

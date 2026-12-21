@@ -17,6 +17,7 @@ import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/app/shell/app_page.dart';
 import 'package:everary/app/shell/app_search_bar.dart';
+import 'package:everary/shared/services/bars_scroll.dart';
 import 'package:everary/core/api/jw_api.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
@@ -558,6 +559,21 @@ class _SubtitlesPageState extends State<SubtitlesPage>
                     },
                   );
 
+                  // Barres qui suivent le doigt (même animation que la page document)
+                  controller.addJavaScriptHandler(
+                    handlerName: 'onBarsProgress',
+                    callback: (args) {
+                      BarsScroll.instance.onJsProgress(
+                        (args[0] as num).toDouble(),
+                        args[1] == true,
+                        topTravel: args.length > 2 ? (args[2] as num?)?.toDouble() : null,
+                        bottomTravel: args.length > 3 ? (args[3] as num?)?.toDouble() : null,
+                        onShow: () => toggleOnScroll(true),
+                        onHidden: () => toggleOnScroll(false),
+                      );
+                    },
+                  );
+
                   controller.addJavaScriptHandler(
                     handlerName: 'onScroll',
                     callback: (args) {
@@ -657,6 +673,8 @@ class _SubtitlesPageState extends State<SubtitlesPage>
                     'platform': getCurrentPlatform(),
 
                     'isFullscreenMode': isFullscreenMode,
+                    'progressiveBars': true,
+                    'keepSystemBars': webViewData.keepSystemBars.value,
                     'isReadingMode': webViewData.isReadingMode,
                     'isBlockingHorizontallyMode':
                         webViewData.isBlockingHorizontallyMode,
@@ -709,10 +727,13 @@ class _SubtitlesPageState extends State<SubtitlesPage>
             top: 0,
             left: 0,
             right: 0,
-            child: ValueListenableBuilder(
+            child: BarsScrollTranslate(
+              fromTop: true,
+              child: ValueListenableBuilder(
               valueListenable: _controlsVisible,
               builder: (context, visible, child) {
                 return Visibility(
+                  maintainState: true,
                   visible: visible,
                   child: Container(
                     padding: EdgeInsets.only(
@@ -765,6 +786,7 @@ class _SubtitlesPageState extends State<SubtitlesPage>
                   ),
                 );
               },
+              ),
             ),
           ),
 

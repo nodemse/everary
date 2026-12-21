@@ -213,6 +213,89 @@ class FeedbackService {
   }
 
   // ---------------------------------------------------------------------------
+  // SONDAGES
+  // ---------------------------------------------------------------------------
+
+  /// Sondages (du plus récent au plus ancien), chacun avec ses votes, en temps réel.
+  Stream<Rows> get pollsStream {
+    late final StreamController<Rows> controller;
+    final subs = <StreamSubscription>[];
+    Rows? polls;
+    Rows? votes;
+
+    void emit() {
+      final p = polls;
+      final v = votes;
+      if (p == null || v == null || controller.isClosed) return;
+      final list = p
+          .map<Map<String, dynamic>>((e) => {...e, 'Votes': v.where((x) => x['PollId'] == e['Id']).toList()})
+          .toList()
+        ..sort((a, b) => '${b['CreatedAt']}'.compareTo('${a['CreatedAt']}'));
+      controller.add(list);
+    }
+
+    controller = StreamController<Rows>(
+      onListen: () {
+        subs.add(_db.from('Polls').stream(primaryKey: ['Id']).listen((rows) {
+          polls = rows;
+          emit();
+        }, onError: controller.addError));
+        subs.add(_db.from('PollVotes').stream(primaryKey: ['PollId', 'UserId', 'Option']).listen((rows) {
+          votes = rows;
+          emit();
+        }, onError: controller.addError));
+      },
+      onCancel: () async {
+        for (final s in subs) {
+          await s.cancel();
+        }
+        subs.clear();
+      },
+    );
+    return controller.stream;
+  }
+
+  Future<void> createPoll({
+    required String userId,
+    required String question,
+    required List<String> options,
+    bool multiple = false,
+  }) async {
+    await _db.from('Polls').insert({
+      'UserId': userId,
+      'Question': question.trim(),
+      'Options': options,
+      'Multiple': multiple,
+    });
+  }
+
+  /// Ajoute / retire un vote ; en choix unique, le nouveau choix remplace l'ancien.
+  Future<void> vote({
+    required String pollId,
+    required String userId,
+    required int option,
+    required bool multiple,
+    required bool selected,
+  }) async {
+    var remove = _db.from('PollVotes').delete().eq('PollId', pollId).eq('UserId', userId);
+    if (multiple || selected) remove = remove.eq('Option', option);
+    if (selected) {
+      await remove;
+      return;
+    }
+    if (!multiple) await remove;
+    await _db.from('PollVotes').upsert({'PollId': pollId, 'UserId': userId, 'Option': option});
+  }
+
+  Future<void> setPollClosed(String pollId, bool closed) async {
+    await _db.from('Polls').update({'IsClosed': closed}).eq('Id', pollId);
+  }
+
+  Future<void> deletePoll(String pollId) async {
+    await _db.from('Polls').delete().eq('Id', pollId);
+  }
+
+  // ---------------------------------------------------------------------------
   // RETOURS : création / modification / suppression
   // ---------------------------------------------------------------------------
 
@@ -467,10 +550,13 @@ class FeedbackService {
   // EXPORT (admin)
   // ---------------------------------------------------------------------------
 
-  /// Tout le forum en Markdown (retours, réponses officielles, commentaires, pièces jointes), prêt à
-  /// être donné à une IA pour savoir ce qui a été demandé et ce qui a été fait.
+  /// Les retours en attente ou planifiés en Markdown (réponses officielles, commentaires, pièces jointes),
+  /// prêts à être donnés à une IA pour savoir ce qui reste à faire.
   Future<String> exportAllAsMarkdown() async {
-    final Rows feedbacks = List<Map<String, dynamic>>.from(await _db.from('Feedbacks').select());
+    // Seulement ce qui reste à faire : en attente ou planifié
+    final Rows feedbacks = List<Map<String, dynamic>>.from(await _db.from('Feedbacks').select())
+        .where((f) => const ['pending', 'planned'].contains(f['Status'] ?? 'pending'))
+        .toList();
     final Rows comments = List<Map<String, dynamic>>.from(await _db.from('Comments').select());
     final Rows attachments = List<Map<String, dynamic>>.from(await _db.from('Attachments').select());
     await _ensureUsers([
@@ -487,7 +573,7 @@ class FeedbackService {
     final buf = StringBuffer()
       ..writeln('# Retours des utilisateurs (export du ${DateTime.now().toIso8601String()})')
       ..writeln()
-      ..writeln('${feedbacks.length} retours. Statuts : pending = en attente, planned = prévu, done / fixed = fait.')
+      ..writeln('${feedbacks.length} retours pas encore faits. Statuts : pending = en attente, planned = planifié.')
       ..writeln();
 
     for (final f in feedbacks) {

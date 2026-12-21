@@ -4,6 +4,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
+import 'package:everary/app/services/cloud/feedback_notifier.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/uri/jworg_uri.dart';
@@ -109,6 +110,11 @@ class NotificationService {
     // Certaines notifications (ex. rapport de prédication) n'ont pas de lien à ouvrir
     if (response.payload == null || response.payload!.isEmpty) return;
 
+    if (response.payload!.startsWith(FeedbackNotifier.payloadPrefix)) {
+      FeedbackNotifier.instance.open(response.payload!);
+      return;
+    }
+
     try {
       final uri = JwOrgUri.parse(response.payload!);
       handleUri(uri);
@@ -168,6 +174,38 @@ class NotificationService {
       print('Notification envoyée avec succès');
     } catch (e) {
       print('Erreur lors de l\'affichage de la notification: $e');
+    }
+  }
+
+  /// « J'aime » / commentaire sur le forum ; [payload] = « feedback:<id> ».
+  Future<void> showFeedbackNotification({
+    required int id,
+    required String title,
+    required String body,
+    required String payload,
+  }) async {
+    try {
+      if (!await _checkNotificationPermission()) return;
+      await notificationPlugin.show(
+        id: id,
+        title: title,
+        body: body,
+        payload: payload,
+        notificationDetails: const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'feedback_channel_id',
+            'Forum',
+            channelDescription: "J'aime et commentaires du forum",
+            importance: Importance.high,
+            priority: Priority.high,
+          ),
+          iOS: DarwinNotificationDetails(),
+          macOS: DarwinNotificationDetails(),
+          linux: LinuxNotificationDetails(),
+        ),
+      );
+    } catch (e) {
+      print('Erreur notification forum: $e');
     }
   }
 

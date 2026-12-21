@@ -1,3 +1,4 @@
+import 'package:everary/app/services/cloud/feedback_notifier.dart';
 import 'package:everary/app/services/media/media_kit_setup.dart';
 import 'package:everary/shared/services/bars_scroll.dart';
 
@@ -140,6 +141,8 @@ class MainPageState extends State<MainPage> {
     });
 
     _checkPendingNotification();
+    // « J'aime » et commentaires du forum (après le démarrage : Supabase doit être initialisé)
+    Future<void>.delayed(const Duration(seconds: 4), FeedbackNotifier.instance.start);
 
     // Filet de sécurité de la barre du bas (voir _resetStaleTransparency)
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -241,7 +244,11 @@ class MainPageState extends State<MainPage> {
       if (pendingUrl != null && pendingUrl.isNotEmpty) {
         await prefs.remove('pending_notification_url');
         await Future.delayed(const Duration(milliseconds: 500));
-        DeeplinkService().processJwOrgUrl(pendingUrl);
+        if (pendingUrl.startsWith(FeedbackNotifier.payloadPrefix)) {
+          FeedbackNotifier.instance.open(pendingUrl);
+        } else {
+          DeeplinkService().processJwOrgUrl(pendingUrl);
+        }
       }
     });
   }

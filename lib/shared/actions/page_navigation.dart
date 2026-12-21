@@ -1844,14 +1844,21 @@ Future<T?> showPage<T>(Widget page) async {
 
   // 3. Après le retour en arrière (pop de l'utilisateur) : Restaurer l'état de la barre
   if (mainPageState != null) {
+    // Retour sur une page normale : les barres reviennent VISIBLES d'un coup (les restaurer masquées puis les
+    // réafficher faisait disparaître la barre du bas une seconde). Vidéo / image : on garde l'état d'origine.
+    final bool restoreVisible = isTransparent ? isControlsVisible : true;
     mainPageState.toggleNavBarVisibility(
-      isControlsVisible,
+      restoreVisible,
       isWebview: previousKeepsSystemBars,
       keepSystemBars: previousKeepsSystemBars,
     );
     mainPageState.toggleNavBarTransparent(isTransparent);
     // La page précédente retrouve ses barres exactement comme avant (aucun pilotage de scroll resté en cours)
-    BarsScroll.instance.forceState(isControlsVisible);
+    if (isTransparent) {
+      BarsScroll.instance.forceState(restoreVisible);
+    } else {
+      BarsScroll.instance.holdVisible();
+    }
 
     // Une page vidéo / image programme des réglages de barre du bas APRÈS sa fermeture (callbacks de fin de frame, retour d'orientation) :
     // ils pouvaient remettre la barre transparente sur la page document. On réapplique l'état d'origine une fois tout cela passé.
@@ -1867,6 +1874,19 @@ Future<T?> showPage<T>(Widget page) async {
   }
 
   GlobalKeyService.mainPageKey.currentState!.removePageFromTab(page);
+
+  // Retour sur un document / le texte du jour : sa barre du haut revient en même temps que celle du bas
+  final st = GlobalKeyService.mainPageKey.currentState!;
+  if (!st.navBarIsTransparentNotifier.value[st.currentNavigationBottomBarIndex.value]) {
+    for (final key in [...st.webViewPageKeys[st.currentNavigationBottomBarIndex.value]]) {
+      final state = key.currentState;
+      if (state is DocumentPageState) {
+        state.controlsKey.currentState?.toggleOnScroll(true);
+      } else if (state is DailyTextPageState) {
+        state.controlsKey.currentState?.toggleOnScroll(true);
+      }
+    }
+  }
 
   // On retourne le résultat récupéré
   return result;

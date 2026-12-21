@@ -29,6 +29,13 @@ class BarsScroll {
 
   Timer? _settleTimer;
   Timer? _watchdog;
+  DateTime _holdUntil = DateTime.fromMillisecondsSinceEpoch(0);
+
+  /// Barres tenues visibles pendant [duration] (retour d'une autre page).
+  void holdVisible([Duration duration = const Duration(milliseconds: 900)]) {
+    forceState(true);
+    _holdUntil = DateTime.now().add(duration);
+  }
 
   static const Duration _settleDuration = Duration(milliseconds: 120);
   static const Duration _frame = Duration(milliseconds: 16);
@@ -52,6 +59,9 @@ class BarsScroll {
     double? bottomTravel,
   }) {
     final target = value.clamp(0.0, 1.0);
+    // Juste après un retour sur la page : la WebView se redimensionne et envoie un « faux » défilement
+    // qui masquait la barre du bas une seconde. On ignore les demandes de masquage pendant ce court délai.
+    if (target < 1.0 && DateTime.now().isBefore(_holdUntil)) return;
     _driving = true;
     if (topTravel != null && topTravel > 0) this.topTravel = topTravel;
     if (bottomTravel != null && bottomTravel > 0) this.bottomTravel = bottomTravel;

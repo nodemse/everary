@@ -1,4 +1,6 @@
 import 'package:collection/collection.dart';
+import 'package:intl/intl.dart';
+import 'package:everary/core/utils/format_utils.dart';
 import 'package:everary/core/constants/bible_clues_info.dart';
 import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/data/databases/catalog_database.dart';
@@ -69,8 +71,11 @@ Future<DocumentNavigatorResult?> showDocumentNavigatorDialog(
   final bool daily = _isDailyText(publication);
   final bool meeting = _isMeeting(publication);
   if (!daily && !meeting) return _showPublicationMenuDialog(context, publication);
-  // Calendrier par jour uniquement pour le texte du jour ; les réunions ont toujours une liste de semaines.
-  final weeks = daily ? await _loadWeeks(publication) : null;
+  // Texte du jour : calendrier. Réunions : sélecteur de semaines (dates de chaque semaine).
+  final weeks = await _loadWeeks(publication);
+  if (meeting && weeks != null && weeks.isNotEmpty && context.mounted) {
+    return _showWeekSelector(context, publication, weeks);
+  }
   if (weeks != null && weeks.isNotEmpty && context.mounted) {
     final int cur = dm.selectedDocumentId;
     final Document? curDoc = (cur >= 0 && cur < dm.documents.length) ? dm.documents[cur] : null;
@@ -103,6 +108,92 @@ Future<DocumentNavigatorResult?> showDocumentNavigatorDialog(
     content: _WeekList(documents: dm.documents, currentIndex: dm.selectedDocumentId),
     buttons: [AppDialogButton(label: i18n().action_cancel_uppercase)],
   );
+}
+
+/// Sélecteur de semaines d'un cahier / d'une Tour de Garde d'étude : une ligne par semaine (dates + titre),
+/// la semaine affichée en évidence, et « autre semaine » pour les autres numéros.
+Future<DocumentNavigatorResult?> _showWeekSelector(BuildContext context, Publication publication, List<_Week> weeks) async {
+  final dm = publication.documentsManager!;
+  final List<_Week> sorted = [...weeks]..sort((a, b) => a.start.compareTo(b.start));
+  final int cur = dm.selectedDocumentId;
+  final int? curMepsId = (cur >= 0 && cur < dm.documents.length) ? dm.documents[cur].mepsDocumentId : null;
+  int selected = sorted.indexWhere((w) => w.mepsDocumentId == curMepsId);
+  if (selected < 0) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    selected = sorted.indexWhere((w) => !today.isBefore(w.start) && !today.isAfter(w.end));
+  }
+  bool otherWeek = false;
+
+  String label(_Week w) {
+    final String locale = getSafeLocale();
+    final String start = DateFormat(w.start.month == w.end.month ? 'd' : 'd MMMM', locale).format(w.start);
+    return '$start – ${DateFormat('d MMMM', locale).format(w.end)}';
+  }
+
+  final result = await showAppDialog<DocumentNavigatorResult>(
+    context: context,
+    titleText: publication.getShortTitle(),
+    useHorizontalPadding: true,
+    content: Builder(
+      builder: (dialogContext) {
+        final Color primary = Theme.of(dialogContext).primaryColor;
+        return SizedBox(
+          width: double.maxFinite,
+          height: (sorted.length * 64.0 + 56).clamp(120.0, _dialogContentHeight(dialogContext)),
+          child: ListView(
+            controller: ScrollController(initialScrollOffset: ((selected - 1) * 64.0).clamp(0.0, double.infinity)),
+            children: [
+              for (int i = 0; i < sorted.length; i++)
+                SizedBox(
+                  height: 64,
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+                    selected: i == selected,
+                    selectedTileColor: primary.withValues(alpha: 0.12),
+                    title: Text(label(sorted[i]), style: TextStyle(fontWeight: FontWeight.bold, color: i == selected ? primary : null)),
+                    subtitle: Text(
+                      () {
+                        final int idx = dm.getIndexFromMepsDocumentId(sorted[i].mepsDocumentId);
+                        return idx >= 0 ? dm.documents[idx].getDisplayTitle() : '';
+                      }(),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    onTap: () {
+                      final int idx = dm.getIndexFromMepsDocumentId(sorted[i].mepsDocumentId);
+                      Navigator.of(dialogContext).pop(idx >= 0 ? DocumentNavigatorResult(idx) : null);
+                    },
+                  ),
+                ),
+              ListTile(
+                contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+                leading: Icon(JwIcons.calendar, color: primary),
+                title: Text(i18n().label_select_a_week, style: TextStyle(color: primary)),
+                onTap: () {
+                  otherWeek = true;
+                  Navigator.of(dialogContext).pop();
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    ),
+    buttons: [AppDialogButton(label: i18n().action_cancel_uppercase)],
+  );
+
+  if (!otherWeek || !context.mounted) return result;
+  final DateTime? picked = await showMonthCalendarDialog(context, selected >= 0 ? sorted[selected].start : DateTime.now());
+  if (picked == null) return null;
+  for (final w in sorted) {
+    if (!picked.isBefore(w.start) && !picked.isAfter(w.end)) {
+      final int idx = dm.getIndexFromMepsDocumentId(w.mepsDocumentId);
+      if (idx >= 0) return DocumentNavigatorResult(idx);
+    }
+  }
+  if (context.mounted) await _openOtherIssueForDate(context, publication, picked);
+  return null;
 }
 
 /// Menu de la publication (onglets, listes...) dans un dialog ; le choix d'un document y saute directement.
