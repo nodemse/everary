@@ -775,5 +775,9 @@
   "settings_terms_of_use": "Imiqathango",
   "settings_video_display": "Indlela Ongayidlala Ngayo Ividiyo",
   "settings_video_display_uppercase": "INDLELA ONGAYIDLALA NGAYO IVIDIYO",
-  "meps_language": "XO"
+  "meps_language": "XO",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

@@ -1617,5 +1617,9 @@
   "widget_meeting_none": "Planlaşdırılmış yığıncaq yoxdur",
   "widget_meeting_none_hint": "Yığıncaqlar bölməsində yığıncağınızı əlavə edin",
   "widget_reading_none": "Yığıncaq üçün iş dəftərini yükləyin",
-  "widget_yeartext_none": "İlin ayəsi mövcud deyil"
+  "widget_yeartext_none": "İlin ayəsi mövcud deyil",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

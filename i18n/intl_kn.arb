@@ -782,5 +782,9 @@
   "settings_terms_of_use": "ಬಳಕೆಯ ಶರತ್ತುಗಳು",
   "settings_video_display": "ವಿಡಿಯೋ ಡಿಸ್ಪ್ಲೇ",
   "settings_video_display_uppercase": "ವಿಡಿಯೋ ಡಿಸ್ಪ್ಲೇ",
-  "meps_language": "KA"
+  "meps_language": "KA",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

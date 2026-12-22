@@ -782,5 +782,9 @@
   "settings_terms_of_use": "விதிமுறைகள்",
   "settings_video_display": "வீடியோவைக் காட்ட",
   "settings_video_display_uppercase": "வீடியோவைக் காட்ட",
-  "meps_language": "TL"
+  "meps_language": "TL",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

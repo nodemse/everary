@@ -775,5 +775,9 @@
   "settings_terms_of_use": "Règ pou w ka itilize l",
   "settings_video_display": "Kote videyo a ap parèt",
   "settings_video_display_uppercase": "AFICHAJ VIDEYO",
-  "meps_language": "CR"
+  "meps_language": "CR",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

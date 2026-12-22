@@ -1617,5 +1617,9 @@
   "widget_meeting_none": "Planlanmış toplantı yok",
   "widget_meeting_none_hint": "Toplantılar sekmesinden cemaatinizi ekleyin",
   "widget_reading_none": "Toplantı çalışma kitapçığını indirin",
-  "widget_yeartext_none": "Yıllık ayet kullanılamıyor"
+  "widget_yeartext_none": "Yıllık ayet kullanılamıyor",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

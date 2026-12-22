@@ -774,5 +774,9 @@
   "settings_terms_of_use": "Ihe Ndị Ị Ga-eme na Ihe Ndị Ị Na-agaghị Eme",
   "settings_video_display": "Otú Vidio Ga-esi Egosi",
   "settings_video_display_uppercase": "OTÚ VIDIO GA-ESI EGOSI",
-  "meps_language": "IB"
+  "meps_language": "IB",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

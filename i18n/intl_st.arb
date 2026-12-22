@@ -775,5 +775,9 @@
   "settings_terms_of_use": "Melaoana ea Tšebeliso",
   "settings_video_display": "Ha u Bapala Video",
   "settings_video_display_uppercase": "HA U BAPALA VIDEO",
-  "meps_language": "SU"
+  "meps_language": "SU",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

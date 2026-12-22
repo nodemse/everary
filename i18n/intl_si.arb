@@ -782,5 +782,9 @@
   "settings_terms_of_use": "භාවිත කිරීමේ නීති",
   "settings_video_display": "වීඩියෝ",
   "settings_video_display_uppercase": "වීඩියෝ",
-  "meps_language": "SN"
+  "meps_language": "SN",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

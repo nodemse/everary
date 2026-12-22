@@ -775,5 +775,9 @@
   "settings_terms_of_use": "Melawana ya Tiriso",
   "settings_video_display": "Tsela e Bidio e Tlhagang ka Yone",
   "settings_video_display_uppercase": "TSELA E BIDIO E TLHAGANG KA YONE",
-  "meps_language": "TN"
+  "meps_language": "TN",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

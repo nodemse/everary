@@ -1617,5 +1617,9 @@
   "widget_meeting_none": "কোনো সভা নিৰ্ধাৰিত নাই",
   "widget_meeting_none_hint": "সভাসমূহ টেবত আপোনাৰ মণ্ডলী যোগ কৰক",
   "widget_reading_none": "সভাৰ কাৰ্যপুস্তিকা ডাউনল'ড কৰক",
-  "widget_yeartext_none": "বছৰৰ পদ উপলব্ধ নহয়"
+  "widget_yeartext_none": "বছৰৰ পদ উপলব্ধ নহয়",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

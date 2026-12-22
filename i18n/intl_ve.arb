@@ -775,5 +775,9 @@
   "settings_terms_of_use": "Milayo Ya Kushumisele",
   "settings_video_display": "Tambani Vidio Kha",
   "settings_video_display_uppercase": "TAMBANI VIDIO KHA",
-  "meps_language": "VE"
+  "meps_language": "VE",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

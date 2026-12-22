@@ -11,6 +11,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
   media_metadata
   open_device_settings
   open_file_linux
+  printing
   url_launcher_linux
   media_kit_video
   webview_plus

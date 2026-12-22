@@ -1617,5 +1617,9 @@
   "widget_meeting_none": "Nincs tervezett összejövetel",
   "widget_meeting_none_hint": "Add hozzá a gyülekezetedet az Összejövetelek fülön",
   "widget_reading_none": "Töltsd le az összejövetel füzetét",
-  "widget_yeartext_none": "Az évszöveg nem érhető el"
+  "widget_yeartext_none": "Az évszöveg nem érhető el",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

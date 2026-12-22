@@ -782,5 +782,9 @@
   "settings_terms_of_use": "Умови використання",
   "settings_video_display": "Відтворення відео",
   "settings_video_display_uppercase": "ВІДТВОРЕННЯ ВІДЕО",
-  "meps_language": "K"
+  "meps_language": "K",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

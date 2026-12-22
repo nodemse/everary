@@ -782,5 +782,9 @@
   "settings_terms_of_use": "Колдонуу шарттары",
   "settings_video_display": "Видеону көрүү",
   "settings_video_display_uppercase": "ВИДЕОНУ КӨРҮҮ",
-  "meps_language": "KZ"
+  "meps_language": "KZ",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

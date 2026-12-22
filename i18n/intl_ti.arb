@@ -775,5 +775,9 @@
   "settings_terms_of_use": "ውዕል ኣጠቓቕማ",
   "settings_video_display": "መርኣዪ ቪድዮ",
   "settings_video_display_uppercase": "መርኣዪ ቪድዮ",
-  "meps_language": "TI"
+  "meps_language": "TI",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

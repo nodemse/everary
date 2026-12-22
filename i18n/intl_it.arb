@@ -1617,5 +1617,9 @@
   "widget_meeting_none": "Nessuna adunanza in programma",
   "widget_meeting_none_hint": "Aggiungi la tua congregazione nella scheda Adunanze",
   "widget_reading_none": "Scarica la guida per l'adunanza",
-  "widget_yeartext_none": "Testo dell'anno non disponibile"
+  "widget_yeartext_none": "Testo dell'anno non disponibile",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

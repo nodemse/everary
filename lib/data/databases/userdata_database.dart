@@ -43,6 +43,7 @@ import 'package:everary/data/controllers/tags_controller.dart';
 import 'package:everary/data/databases/catalog_database.dart';
 import 'package:everary/data/databases/mediator_database.dart';
 import 'package:everary/data/databases/userdata_backup_isolates.dart';
+import 'package:everary/data/everary/everary_store.dart';
 import 'package:everary/data/meps/meps_languages.dart';
 import 'package:everary/data/models/media/audio.dart';
 import 'package:everary/data/models/media/media.dart';
@@ -241,6 +242,8 @@ class UserdataDatabase {
         }
       }
     );
+    // Fonctionnalités Everary : table ajoutée sans changement de version de schéma
+    await EveraryStore.ensureTable(database);
     _ready = true;
   }
 

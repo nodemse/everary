@@ -775,5 +775,9 @@
   "settings_terms_of_use": "Milawu Yo Tirhisa",
   "settings_video_display": "Kombisa Vhidiyo",
   "settings_video_display_uppercase": "KOMBISA VHIDIYO",
-  "meps_language": "TS"
+  "meps_language": "TS",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

@@ -782,5 +782,9 @@
   "settings_terms_of_use": "Услови за користење",
   "settings_video_display": "Прикажување видеоклип",
   "settings_video_display_uppercase": "ПРИКАЖУВАЊЕ ВИДЕОКЛИП",
-  "meps_language": "MC"
+  "meps_language": "MC",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

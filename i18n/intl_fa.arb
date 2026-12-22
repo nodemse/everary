@@ -1617,5 +1617,9 @@
   "widget_meeting_none": "جلسه‌ای برنامه‌ریزی نشده است",
   "widget_meeting_none_hint": "جماعت خود را در زبانهٔ جلسات اضافه کنید",
   "widget_reading_none": "دفترچهٔ جلسه را دانلود کنید",
-  "widget_yeartext_none": "آیهٔ سال در دسترس نیست"
+  "widget_yeartext_none": "آیهٔ سال در دسترس نیست",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

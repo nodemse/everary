@@ -775,5 +775,9 @@
   "settings_terms_of_use": "Telerau Defnyddio",
   "settings_video_display": "Chwarae Fideos",
   "settings_video_display_uppercase": "CHWARAE FIDEOS",
-  "meps_language": "W"
+  "meps_language": "W",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

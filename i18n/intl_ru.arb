@@ -1617,5 +1617,9 @@
   "widget_meeting_none": "Встреч не запланировано",
   "widget_meeting_none_hint": "Добавьте своё собрание на вкладке «Встречи»",
   "widget_reading_none": "Скачайте рабочую тетрадь для встречи",
-  "widget_yeartext_none": "Годовой текст недоступен"
+  "widget_yeartext_none": "Годовой текст недоступен",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

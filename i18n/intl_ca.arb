@@ -782,5 +782,9 @@
   "settings_terms_of_use": "Condicions d'ús",
   "settings_video_display": "Visualització del vídeo",
   "settings_video_display_uppercase": "VISUALITZACIÓ DEL VÍDEO",
-  "meps_language": "AN"
+  "meps_language": "AN",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

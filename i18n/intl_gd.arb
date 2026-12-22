@@ -775,5 +775,9 @@
   "settings_terms_of_use": "Teirmichean Cleachdaidh",
   "settings_video_display": "Taisbeanadh Bhidio",
   "settings_video_display_uppercase": "TAISBEANADH BHIDIO",
-  "meps_language": "GCS"
+  "meps_language": "GCS",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

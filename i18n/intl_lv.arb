@@ -782,5 +782,9 @@
   "settings_terms_of_use": "Lietošanas noteikumi",
   "settings_video_display": "Video atskaņošana",
   "settings_video_display_uppercase": "VIDEO ATSKAŅOŠANA",
-  "meps_language": "LT"
+  "meps_language": "LT",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

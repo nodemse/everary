@@ -781,5 +781,9 @@
   "settings_terms_of_use": "ເງື່ອນໄຂການນຳໃຊ້",
   "settings_video_display": "ການເປີດວິດີໂອ",
   "settings_video_display_uppercase": "ການເປີດວິດີໂອ",
-  "meps_language": "LA"
+  "meps_language": "LA",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

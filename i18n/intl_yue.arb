@@ -775,5 +775,9 @@
   "settings_terms_of_use": "使用条款",
   "settings_video_display": "播放影片",
   "settings_video_display_uppercase": "播放影片",
-  "meps_language": "CNS"
+  "meps_language": "CNS",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

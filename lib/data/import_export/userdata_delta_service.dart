@@ -95,6 +95,7 @@ const List<_Spec> _specs = [
   _Spec(entity: 'MinistryTimeEntry', table: 'MinistryTimeEntry', idCol: 'MinistryTimeEntryId', cols: ['Date', 'DurationTicks', 'CreditTicks', 'Notes'], refs: {'PersonId': 'Person'}, cascade: [['MinistryTimeEntryPerson', 'MinistryTimeEntryId'], ['MinistryTimeEntryBibleStudent', 'MinistryTimeEntryId']]),
   _Spec(entity: 'MinistryTimeEntryPerson', table: 'MinistryTimeEntryPerson', refs: {'MinistryTimeEntryId': 'MinistryTimeEntry', 'PersonId': 'Person'}, keyCols: ['MinistryTimeEntryId', 'PersonId']),
   _Spec(entity: 'MinistryTimeEntryBibleStudent', table: 'MinistryTimeEntryBibleStudent', refs: {'MinistryTimeEntryId': 'MinistryTimeEntry', 'PersonId': 'Person'}, keyCols: ['MinistryTimeEntryId', 'PersonId']),
+  _Spec(entity: 'EveraryItem', table: 'EveraryItem', idCol: 'ItemId', cols: ['Type', 'ParentGuid', 'Date', 'Status', 'Position', 'Data', 'LastModified'], tsCol: 'LastModified'),
 ];
 
 /// Entités toujours appliquées (nécessaires à la résolution des références).
@@ -109,6 +110,7 @@ const List<DeltaCategory> deltaCategories = [
   DeltaCategory('inputs', 'Champs de saisie', ['InputField']),
   DeltaCategory('people', 'Personnes, visites, études', ['Congregation', 'Person', 'PersonStatus', 'PersonRole', 'NewVisit', 'NewVisitMap', 'BibleStudy', 'BibleStudyMap']),
   DeltaCategory('ministry', 'Temps de ministère', ['MinistryTimeEntry', 'MinistryTimeEntryPerson', 'MinistryTimeEntryBibleStudent']),
+  DeltaCategory('everary', 'Territoires, courrier, étude et agenda', ['EveraryItem']),
 ];
 
 // -----------------------------------------------------------------------------

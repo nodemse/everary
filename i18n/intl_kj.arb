@@ -775,5 +775,9 @@
   "settings_terms_of_use": "Omaufomhango e na sha nelongifo",
   "settings_video_display": "Nghee wa hala okuulika okavidio",
   "settings_video_display_uppercase": "NGHEE WA HALA OKUULIKA OKAVIDIO",
-  "meps_language": "KY"
+  "meps_language": "KY",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

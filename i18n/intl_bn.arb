@@ -782,5 +782,9 @@
   "settings_terms_of_use": "ব্যবহারের শর্ত",
   "settings_video_display": "ভিডিও প্রদর্শন",
   "settings_video_display_uppercase": "ভিডিও প্রদর্শন",
-  "meps_language": "BE"
+  "meps_language": "BE",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

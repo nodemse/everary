@@ -782,5 +782,9 @@
   "settings_terms_of_use": "Условия за ползане",
   "settings_video_display": "Видео",
   "settings_video_display_uppercase": "ВИДЕО",
-  "meps_language": "BL"
+  "meps_language": "BL",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

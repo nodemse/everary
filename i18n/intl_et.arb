@@ -782,5 +782,9 @@
   "settings_terms_of_use": "Kasutustingimused",
   "settings_video_display": "Video näitamine",
   "settings_video_display_uppercase": "VIDEO NÄITAMINE",
-  "meps_language": "ST"
+  "meps_language": "ST",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

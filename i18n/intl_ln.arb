@@ -775,5 +775,9 @@
   "settings_terms_of_use": "Ndenge ya kosalela",
   "settings_video_display": "Lakisá video",
   "settings_video_display_uppercase": "LAKISÁ VIDEO",
-  "meps_language": "LI"
+  "meps_language": "LI",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

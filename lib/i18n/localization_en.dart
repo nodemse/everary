@@ -5526,4 +5526,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get message_jwpub_unofficial_signature_invalid =>
       'This publication is not recognized as official: it may have been modified since its original publication. Do you want to import it anyway?';
+
+  @override
+  String everary_delete_confirm(String name) {
+    return 'Delete “$name”? This cannot be undone.';
+  }
+
+  @override
+  String get everary_field_required => 'Required field';
+
+  @override
+  String get everary_save_uppercase => 'SAVE';
+
+  @override
+  String get everary_save => 'Save';
 }

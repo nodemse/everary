@@ -1617,5 +1617,9 @@
   "widget_meeting_none": "No hay ninguna reunión programada",
   "widget_meeting_none_hint": "Añade tu congregación en la pestaña Reuniones",
   "widget_reading_none": "Descarga la guía de actividades de la reunión",
-  "widget_yeartext_none": "Texto del año no disponible"
+  "widget_yeartext_none": "Texto del año no disponible",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

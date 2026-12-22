@@ -123,6 +123,13 @@ dependencies:
   async: any
   synchronized: ^3.6.1
   pdfrx: ^3.7.1
+  flutter_map: ^8.4.0
+  latlong2: ^0.10.1
+  flutter_tts: ^4.2.5
+  pdf: ^3.14.0
+  printing: ^6.0.0
+  local_auth: ^3.0.4
+  geolocator: ^14.2.0
 
 dependency_overrides:
   # PR media-kit/media-kit#1466 (fork freeKC) : rendu H/W sur Linux avec

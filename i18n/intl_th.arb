@@ -782,5 +782,9 @@
   "settings_terms_of_use": "เงื่อนไขการใช้งาน",
   "settings_video_display": "การเล่นวีดีโอ",
   "settings_video_display_uppercase": "การเล่นวีดีโอ",
-  "meps_language": "SI"
+  "meps_language": "SI",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

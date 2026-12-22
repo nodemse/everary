@@ -775,5 +775,9 @@
   "settings_terms_of_use": "Zoyenera Kutsatira",
   "settings_video_display": "Kusewera Mavidiyo",
   "settings_video_display_uppercase": "KUSEWERA MAVIDIYO",
-  "meps_language": "CN"
+  "meps_language": "CN",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

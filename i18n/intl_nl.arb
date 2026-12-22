@@ -1617,5 +1617,9 @@
   "widget_meeting_none": "Geen vergadering gepland",
   "widget_meeting_none_hint": "Voeg je gemeente toe op het tabblad Vergaderingen",
   "widget_reading_none": "Download het werkboek voor de vergadering",
-  "widget_yeartext_none": "Jaartekst niet beschikbaar"
+  "widget_yeartext_none": "Jaartekst niet beschikbaar",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

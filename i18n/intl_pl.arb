@@ -1556,5 +1556,9 @@
   "label_research_all": "WSZYSTKIE",
   "label_research_bible": "BIBLIA",
   "label_research_notes": "NOTATKI",
-  "settings_cloud_userdata_upper": "CHMURA"
+  "settings_cloud_userdata_upper": "CHMURA",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

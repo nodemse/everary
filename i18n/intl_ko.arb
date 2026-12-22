@@ -1617,5 +1617,9 @@
   "widget_meeting_none": "예정된 집회가 없습니다",
   "widget_meeting_none_hint": "집회 탭에서 회중을 추가하세요",
   "widget_reading_none": "집회 워크북을 다운로드하세요",
-  "widget_yeartext_none": "연간 성구를 사용할 수 없습니다"
+  "widget_yeartext_none": "연간 성구를 사용할 수 없습니다",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

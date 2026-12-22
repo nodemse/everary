@@ -1617,5 +1617,9 @@
   "widget_meeting_none": "Geen vergadering geskeduleer nie",
   "widget_meeting_none_hint": "Voeg jou gemeente by in die Vergaderings-oortjie",
   "widget_reading_none": "Laai die vergaderingwerkboek af",
-  "widget_yeartext_none": "Jaarteks nie beskikbaar nie"
+  "widget_yeartext_none": "Jaarteks nie beskikbaar nie",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

@@ -9,11 +9,15 @@ list(APPEND FLUTTER_PLUGIN_LIST
   desktop_drop
   file_selector_windows
   flutter_secure_storage_windows
+  flutter_tts
   gal
+  geolocator_windows
+  local_auth_windows
   media_kit_libs_windows_video
   media_metadata
   open_device_settings
   permission_handler_windows
+  printing
   url_launcher_windows
   share_plus
   media_kit_video

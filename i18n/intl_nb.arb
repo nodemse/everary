@@ -775,5 +775,9 @@
   "settings_terms_of_use": "Vilkår for bruk",
   "settings_video_display": "Videoavspilling",
   "settings_video_display_uppercase": "VIDEOAVSPILLING",
-  "meps_language": "N"
+  "meps_language": "N",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

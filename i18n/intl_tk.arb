@@ -775,5 +775,9 @@
   "settings_terms_of_use": "Ulanmagyň şertleri",
   "settings_video_display": "Wideony görmek",
   "settings_video_display_uppercase": "WIDEONY GÖRMEK",
-  "meps_language": "TMR"
+  "meps_language": "TMR",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

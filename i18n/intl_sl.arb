@@ -782,5 +782,9 @@
   "settings_terms_of_use": "Pogoji uporabe",
   "settings_video_display": "Prikazovanje videoposnetka",
   "settings_video_display_uppercase": "PRIKAZOVANJE VIDEOPOSNETKA",
-  "meps_language": "SV"
+  "meps_language": "SV",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

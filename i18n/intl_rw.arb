@@ -775,5 +775,9 @@
   "settings_terms_of_use": "Amategeko agenga imikoreshereze",
   "settings_video_display": "Uko wafungura Videwo",
   "settings_video_display_uppercase": "UKO WAFUNGURA VIDEWO",
-  "meps_language": "YW"
+  "meps_language": "YW",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

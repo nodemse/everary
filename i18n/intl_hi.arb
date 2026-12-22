@@ -782,5 +782,9 @@
   "settings_terms_of_use": "इस्तेमाल की शर्तें",
   "settings_video_display": "वीडियो चलाएँ",
   "settings_video_display_uppercase": "वीडियो चलाएँ",
-  "meps_language": "HI"
+  "meps_language": "HI",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

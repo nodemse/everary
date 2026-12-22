@@ -782,5 +782,9 @@
   "settings_terms_of_use": "სარგებლობის წესები",
   "settings_video_display": "ვიდეოჩვენება",
   "settings_video_display_uppercase": "ᲕᲘᲓᲔᲝᲩᲕᲔᲜᲔᲑᲐ",
-  "meps_language": "GE"
+  "meps_language": "GE",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

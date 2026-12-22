@@ -775,5 +775,9 @@
   "settings_terms_of_use": "Lege ti sara kua na ni",
   "settings_video_display": "Joué vidéo ni",
   "settings_video_display_uppercase": "JOUÉ VIDÉO NI",
-  "meps_language": "SG"
+  "meps_language": "SG",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

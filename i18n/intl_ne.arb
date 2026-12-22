@@ -1617,5 +1617,9 @@
   "widget_meeting_none": "कुनै सभा तोकिएको छैन",
   "widget_meeting_none_hint": "सभाहरू ट्याबमा आफ्नो मण्डली थप्नुहोस्",
   "widget_reading_none": "सभाको कार्यपुस्तिका डाउनलोड गर्नुहोस्",
-  "widget_yeartext_none": "वर्षको पद उपलब्ध छैन"
+  "widget_yeartext_none": "वर्षको पद उपलब्ध छैन",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

@@ -775,5 +775,9 @@
   "settings_terms_of_use": "Walii Galtee",
   "settings_video_display": "Iddoo Viidiyoon Mulʼatu",
   "settings_video_display_uppercase": "IDDOO VIIDIYOON MULʼATU",
-  "meps_language": "OA"
+  "meps_language": "OA",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

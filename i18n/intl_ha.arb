@@ -775,5 +775,9 @@
   "settings_terms_of_use": "Ƙa'idodin Amfani",
   "settings_video_display": "Inda Za A Nuna Bidiyo",
   "settings_video_display_uppercase": "INDA ZA A NUNA BIDIYO",
-  "meps_language": "HA"
+  "meps_language": "HA",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

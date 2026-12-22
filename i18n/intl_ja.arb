@@ -1617,5 +1617,9 @@
   "widget_meeting_none": "予定されている集会はありません",
   "widget_meeting_none_hint": "「集会」タブで会衆を追加してください",
   "widget_reading_none": "集会用のワークブックをダウンロードしてください",
-  "widget_yeartext_none": "年句は利用できません"
+  "widget_yeartext_none": "年句は利用できません",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

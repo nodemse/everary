@@ -775,5 +775,9 @@
   "settings_terms_of_use": "Mawatho ma Ũhũthĩri",
   "settings_video_display": "Kuonania Video",
   "settings_video_display_uppercase": "KUONANIA VIDEO",
-  "meps_language": "KQ"
+  "meps_language": "KQ",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }

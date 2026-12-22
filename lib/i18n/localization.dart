@@ -10123,6 +10123,30 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Cette publication n\'est pas reconnue comme officielle : elle a peut-être été modifiée depuis sa publication d\'origine. Voulez-vous quand même l\'importer ?'**
   String get message_jwpub_unofficial_signature_invalid;
+
+  /// No description provided for @everary_delete_confirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer « {name} » ? Cette action est irréversible.'**
+  String everary_delete_confirm(String name);
+
+  /// No description provided for @everary_field_required.
+  ///
+  /// In fr, this message translates to:
+  /// **'Champ obligatoire'**
+  String get everary_field_required;
+
+  /// No description provided for @everary_save_uppercase.
+  ///
+  /// In fr, this message translates to:
+  /// **'ENREGISTRER'**
+  String get everary_save_uppercase;
+
+  /// No description provided for @everary_save.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get everary_save;
 }
 
 class _AppLocalizationsDelegate

@@ -775,5 +775,9 @@
   "settings_terms_of_use": "Makatu‘unga Hono Ngāue‘akí",
   "settings_video_display": "Playback ‘a e Vitiō",
   "settings_video_display_uppercase": "PLAYBACK ‘A E VITIŌ",
-  "meps_language": "TO"
+  "meps_language": "TO",
+  "everary_delete_confirm": "Delete “{name}”? This cannot be undone.",
+  "everary_field_required": "Required field",
+  "everary_save_uppercase": "SAVE",
+  "everary_save": "Save"
 }
