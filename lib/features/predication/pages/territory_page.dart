@@ -1,154 +1,110 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
-import 'package:everary/app/shell/app_page.dart';
-import 'package:everary/app/shell/main_app_bar.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
-import 'package:everary/data/repositories/predication_repository.dart';
+import 'package:everary/data/everary/everary_item.dart';
+import 'package:everary/data/everary/everary_store.dart';
+import 'package:everary/features/predication/pages/territory_detail_page.dart';
+import 'package:everary/features/predication/pages/territory_map_page.dart';
 import 'package:everary/i18n/i18n.dart';
-import 'package:everary/shared/dialogs/app_dialogs.dart';
-import 'package:everary/shared/widgets/app_refresh_indicator.dart';
+import 'package:everary/shared/actions/page_navigation.dart';
+import 'package:everary/shared/dialogs/everary_form.dart';
+import 'package:everary/shared/widgets/everary_ui.dart';
+import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
 import 'package:everary/shared/widgets/state_widgets.dart';
-import 'package:everary/shared/widgets/app_popup_menu_item.dart';
 
-class TerritoryPage extends StatefulWidget {
-  const TerritoryPage({super.key});
-
-  @override
-  TerritoryPageState createState() => TerritoryPageState();
+String formatItemDate(BuildContext context, String? iso) {
+  final date = iso == null ? null : DateTime.tryParse(iso);
+  return date == null ? '' : DateFormat.yMMMd(Localizations.localeOf(context).toString()).format(date);
 }
 
-class TerritoryPageState extends State<TerritoryPage> {
-  final _repository = PredicationRepository();
-  List<Map<String, dynamic>> _territories = [];
-  bool _loading = true;
+/// Dialogue de création / modification d'un territoire.
+Future<EveraryItem?> editTerritory(BuildContext context, [EveraryItem? existing]) async {
+  final values = await showEveraryForm(
+    context,
+    title: existing == null ? i18n().terr_new : i18n().terr_edit,
+    fields: [
+      FormFieldSpec('number', i18n().terr_number, required: true, initial: existing?.text('number')),
+      FormFieldSpec('name', i18n().terr_name, initial: existing?.text('name')),
+      FormFieldSpec('notes', i18n().terr_notes, kind: FieldKind.multiline, initial: existing?.text('notes')),
+    ],
+  );
+  if (values == null) return null;
+  final item = existing ?? EveraryItem(type: EveraryTypes.territory);
+  item.data.addAll(values);
+  // Tri naturel : 2 avant 10
+  item.position = int.tryParse(RegExp(r'\d+').firstMatch(item.text('number'))?.group(0) ?? '') ?? 0;
+  return EveraryStore.instance.save(item);
+}
 
-  @override
-  void initState() {
-    super.initState();
-    _loadTerritories();
-  }
+class TerritoryPage extends StatelessWidget {
+  const TerritoryPage({super.key});
 
-  Future<void> _loadTerritories() async {
-    setState(() => _loading = true);
-    //final letters = await _repository.getTerritories();
-    List<Map<String, dynamic>> territories = [];
-    if (!mounted) return;
-    setState(() {
-      _territories = territories;
-      _loading = false;
-    });
-  }
-
-  Future<void> _confirmDelete(Map<String, dynamic> study) async {
-    final confirmed = await showAppDialog<bool>(
-      context: context,
-      titleText: i18n().territory_delete_confirm_title,
-      contentText: i18n().territory_delete_confirm_message,
-      buttons: [
-        AppDialogButton(label: i18n().action_cancel_uppercase, closeDialog: true),
-        AppDialogButton(label: i18n().action_delete_uppercase, closeDialog: false, onPressed: (ctx) => Navigator.pop(ctx, true)),
-      ],
-    );
-
-    if (confirmed == true) {
-      await _repository.deleteBibleStudy(study['BibleStudyId'] as int);
-      await _loadTerritories();
+  Future<(List<EveraryItem>, Map<String, List<EveraryItem>>)> _load() async {
+    final territories = await EveraryStore.instance.list(EveraryTypes.territory);
+    final addresses = await EveraryStore.instance.list(EveraryTypes.address);
+    final byParent = <String, List<EveraryItem>>{};
+    for (final address in addresses) {
+      byParent.putIfAbsent(address.parentGuid ?? '', () => []).add(address);
     }
+    return (territories, byParent);
   }
 
   @override
   Widget build(BuildContext context) {
-    return AppPage(
-      appBar: MainAppBar(
-        title: i18n().predication_territories,
-        actions: const [],
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: null,
-        child: const Icon(JwIcons.plus),
-      ),
-      body: SafeArea(
-        left: false,
-        right: false,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: kMaxMenuItemWidth),
-            child: _loading
-                ? getLoadingWidget(Theme.of(context).primaryColor)
-                : _territories.isEmpty
-                    ? emptyStateWidget(i18n().predication_no_territory_created, JwIcons.home)
-                    : AppRefreshIndicator(
-                        onRefresh: _loadTerritories,
-                        child: ListView.separated(
-                          padding: const EdgeInsets.symmetric(vertical: AppSpacing.s16),
-                          itemCount: _territories.length,
-                          separatorBuilder: (context, index) => const Divider(indent: 72, height: 1),
-                          itemBuilder: (context, index) => _buildTerritoryTile(context, _territories[index]),
-                        ),
-                      ),
-          ),
+    return EveraryPage(
+      title: i18n().predication_territories,
+      actions: [
+        IconTextButton(
+          text: i18n().terr_all_map,
+          icon: const Icon(JwIcons.globe_lands),
+          onPressed: (_) => showPage(const TerritoryMapPage()),
         ),
-      ),
-    );
-  }
-
-  Widget _buildTerritoryTile(BuildContext context, Map<String, dynamic> letter) {
-    final title = letter['Title'] as String?;
-    final date = letter['Date'] as String?;
-    final lastLocationTitle = letter['LastLocationTitle'] as String?;
-
-    String subtitle = '';
-    if (date != null && date.isNotEmpty) {
-      final letterDate = DateTime.tryParse(date);
-      if (letterDate != null) {
-        subtitle = DateFormat.yMMMMd(Localizations.localeOf(context).toString()).format(letterDate);
-      }
-    }
-
-    final theme = Theme.of(context);
-
-    return Card(
-      margin: const EdgeInsets.symmetric(vertical: AppSpacing.s6, horizontal: AppSpacing.s16),
-      elevation: 1,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.r12)),
-      child: ListTile(
-        contentPadding: const EdgeInsets.all(AppSpacing.s12),
-        leading: CircleAvatar(
-          radius: 22,
-          backgroundColor: theme.colorScheme.primary.withValues(alpha: 0.1),
-          foregroundColor: theme.colorScheme.primary,
-          child: Text(
-            title ?? '',
-            style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.bold),
-          ),
-        ),
-        title: Text(title ?? "", style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17)),
-        subtitle: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (lastLocationTitle != null && lastLocationTitle.isNotEmpty)
-              Text(lastLocationTitle, style: TextStyle(color: theme.colorScheme.primary, fontSize: 12), maxLines: 1, overflow: TextOverflow.ellipsis),
-            Text(subtitle, style: theme.textTheme.bodySmall),
-          ],
-        ),
-        isThreeLine: lastLocationTitle != null && lastLocationTitle.isNotEmpty,
-        trailing: PopupMenuButton<String>(
-          onSelected: (value) {
-            if (value == 'delete') _confirmDelete(letter);
-          },
-          itemBuilder: (context) => [
-            AppPopupMenuItem(value: 'delete', child: Text(i18n().action_delete)),
-          ],
-        ),
-        onTap: () {
-          /*
-          showPage(LetterDetailPage(
-            letterId: letter['LetterId'] as int,
-            title: title,
-          ));
-          */
+      ],
+      onAdd: () async {
+        final created = await editTerritory(context);
+        if (created != null) showPage(TerritoryDetailPage(guid: created.guid));
+      },
+      body: EveraryListBuilder(
+        load: _load,
+        builder: (context, data) {
+          final (territories, addresses) = data;
+          if (territories.isEmpty) return emptyStateWidget(i18n().predication_no_territory_created, JwIcons.home);
+          return ListView.builder(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.s8),
+            itemCount: territories.length,
+            itemBuilder: (context, index) {
+              final territory = territories[index];
+              final list = addresses[territory.guid] ?? const <EveraryItem>[];
+              final visited = list.where((a) => a.status != 0).length;
+              final number = territory.text('number');
+              final state = territory.status == 1
+                  ? [territory.text('assignee'), i18n().terr_out(formatItemDate(context, territory.date))]
+                      .where((s) => s.isNotEmpty)
+                      .join(' · ')
+                  : i18n().terr_available;
+              final count = list.isEmpty ? i18n().terr_no_address : i18n().terr_progress('$visited', '${list.length}');
+              final due = DateTime.tryParse(territory.text('dueDate'));
+              final late = territory.status == 1 && due != null && due.isBefore(DateTime.now());
+              return EveraryTile(
+                leading: Container(
+                  width: kPredicationCardHeight,
+                  height: kPredicationCardHeight,
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    color: (late ? Colors.orange : Theme.of(context).primaryColor).withValues(alpha: 0.15),
+                    borderRadius: BorderRadius.circular(AppRadius.r10),
+                  ),
+                  child: FittedBox(child: Text(number, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold))),
+                ),
+                title: territory.text('name').isEmpty ? number : territory.text('name'),
+                subtitle: '$state\n$count',
+                onTap: () => showPage(TerritoryDetailPage(guid: territory.guid)),
+              );
+            },
+          );
         },
       ),
     );

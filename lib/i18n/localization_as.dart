@@ -5555,4 +5555,296 @@ class AppLocalizationsAs extends AppLocalizations {
 
   @override
   String get everary_save => 'Save';
+
+  @override
+  String get terr_new => 'New territory';
+
+  @override
+  String get terr_edit => 'Edit territory';
+
+  @override
+  String get terr_number => 'Number';
+
+  @override
+  String get terr_name => 'Name or area';
+
+  @override
+  String get terr_notes => 'Notes';
+
+  @override
+  String get terr_available => 'Available';
+
+  @override
+  String terr_out(String date) {
+    return 'Checked out since $date';
+  }
+
+  @override
+  String terr_due(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get terr_assignee => 'Assigned to';
+
+  @override
+  String get terr_checkout => 'Check out';
+
+  @override
+  String get terr_return => 'Mark as returned';
+
+  @override
+  String get terr_checkout_date => 'Check-out date';
+
+  @override
+  String get terr_due_date => 'Due date';
+
+  @override
+  String get terr_returned_date => 'Return date';
+
+  @override
+  String get terr_history => 'History';
+
+  @override
+  String terr_history_line(String name, String from, String to) {
+    return '$name — $from to $to';
+  }
+
+  @override
+  String terr_history_open(String name, String from) {
+    return '$name — since $from';
+  }
+
+  @override
+  String get terr_map => 'Map';
+
+  @override
+  String get terr_all_map => 'All territories map';
+
+  @override
+  String get terr_photo_add => 'Add a picture of the map';
+
+  @override
+  String get terr_photo_change => 'Change picture';
+
+  @override
+  String get terr_photo_remove => 'Remove picture';
+
+  @override
+  String get terr_addresses => 'Addresses';
+
+  @override
+  String get terr_no_address => 'No address';
+
+  @override
+  String get terr_address_new => 'New address';
+
+  @override
+  String get terr_address_edit => 'Edit address';
+
+  @override
+  String get terr_street => 'Address (number and street)';
+
+  @override
+  String get terr_householder => 'Householder name';
+
+  @override
+  String get terr_status => 'Status';
+
+  @override
+  String get terr_status_todo => 'To do';
+
+  @override
+  String get terr_status_absent => 'Not at home';
+
+  @override
+  String get terr_status_done => 'Visited';
+
+  @override
+  String get terr_status_revisit => 'Return visit';
+
+  @override
+  String get terr_status_no => 'Do not call';
+
+  @override
+  String terr_progress(String done, String total) {
+    return '$done / $total addresses done';
+  }
+
+  @override
+  String get terr_count_one => '1 address';
+
+  @override
+  String terr_count_other(String count) {
+    return '$count addresses';
+  }
+
+  @override
+  String get terr_reset => 'Reset statuses';
+
+  @override
+  String get terr_to_visit => 'Create a return visit';
+
+  @override
+  String get terr_visit_created => 'Return visit created';
+
+  @override
+  String get terr_directions => 'Directions';
+
+  @override
+  String get terr_draw => 'Draw area';
+
+  @override
+  String get terr_draw_hint => 'Tap the map to place the area points';
+
+  @override
+  String get terr_draw_undo => 'Remove last point';
+
+  @override
+  String get terr_draw_clear => 'Clear area';
+
+  @override
+  String get terr_draw_save => 'Save area';
+
+  @override
+  String get terr_map_hint => 'Long press the map to add an address';
+
+  @override
+  String get terr_search_place => 'Search a place';
+
+  @override
+  String get terr_search_info =>
+      'The search sends the typed text to OpenStreetMap.';
+
+  @override
+  String get terr_my_location => 'My location';
+
+  @override
+  String get terr_location_unavailable => 'Location unavailable';
+
+  @override
+  String get terr_not_found => 'Place not found';
+
+  @override
+  String get terr_place_on_map => 'Place on map';
+
+  @override
+  String get terr_tap_to_place => 'Tap the map where the address is';
+
+  @override
+  String get let_new => 'New letter';
+
+  @override
+  String get let_templates => 'Letter templates';
+
+  @override
+  String get let_template_new => 'New template';
+
+  @override
+  String get let_template_name => 'Template name';
+
+  @override
+  String get let_template_body => 'Template text';
+
+  @override
+  String get let_template_help =>
+      'Variables: [name], [address], [date], [verse], [text], [link], [myname]';
+
+  @override
+  String get let_template_choose => 'Choose a template';
+
+  @override
+  String get let_blank => 'Blank letter';
+
+  @override
+  String get let_recipient => 'Recipient';
+
+  @override
+  String get let_address => 'Recipient address';
+
+  @override
+  String get let_subject => 'Subject';
+
+  @override
+  String get let_body => 'Letter';
+
+  @override
+  String get let_verse => 'Verse (e.g. John 3:16)';
+
+  @override
+  String get let_verse_insert => 'Insert verse text';
+
+  @override
+  String get let_verse_not_found => 'Verse not found';
+
+  @override
+  String get let_link => 'jw.org link';
+
+  @override
+  String get let_qr => 'QR code';
+
+  @override
+  String get let_qr_quick => 'Create a QR code';
+
+  @override
+  String get let_print => 'Print / PDF';
+
+  @override
+  String get let_share_pdf => 'Share as PDF';
+
+  @override
+  String get let_status_draft => 'Draft';
+
+  @override
+  String get let_status_sent => 'Sent';
+
+  @override
+  String get let_status_replied => 'Reply received';
+
+  @override
+  String get let_status_follow => 'To follow up';
+
+  @override
+  String get let_mark_sent => 'Mark as sent';
+
+  @override
+  String get let_mark_replied => 'Reply received';
+
+  @override
+  String get let_mark_follow => 'Follow up';
+
+  @override
+  String get let_mark_draft => 'Back to draft';
+
+  @override
+  String let_sent_on(String date) {
+    return 'Sent $date';
+  }
+
+  @override
+  String get let_all => 'All';
+
+  @override
+  String get let_scan_link => 'Scan to learn more';
+
+  @override
+  String get let_tpl_visit_name => 'First letter';
+
+  @override
+  String get let_tpl_visit_body =>
+      'Hello [name],\n\nI am writing because I was not able to meet you at home. I wanted to share an encouraging thought from the Bible with you:\n\n[text] ([verse])\n\nYou will find answers to many questions at [link].\n\nKind regards,\n[myname]';
+
+  @override
+  String get let_tpl_comfort_name => 'Comfort';
+
+  @override
+  String get let_tpl_comfort_body =>
+      'Hello [name],\n\nIn hard times everyone needs comfort. The Bible says:\n\n[text] ([verse])\n\nI hope these words will encourage you.\n\n[myname]';
+
+  @override
+  String get let_tpl_invite_name => 'Meeting invitation';
+
+  @override
+  String get let_tpl_invite_body =>
+      'Hello [name],\n\nYou are warmly invited to attend our meetings. Admission is free and no collections are taken.\n\nLearn more: [link]\n\nSee you soon,\n[myname]';
 }

@@ -5631,4 +5631,299 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get everary_save => 'Enregistrer';
+
+  @override
+  String get terr_new => 'Nouveau territoire';
+
+  @override
+  String get terr_edit => 'Modifier le territoire';
+
+  @override
+  String get terr_number => 'Numéro';
+
+  @override
+  String get terr_name => 'Nom ou zone';
+
+  @override
+  String get terr_notes => 'Notes';
+
+  @override
+  String get terr_available => 'Disponible';
+
+  @override
+  String terr_out(String date) {
+    return 'En cours depuis le $date';
+  }
+
+  @override
+  String terr_due(String date) {
+    return 'À rendre avant le $date';
+  }
+
+  @override
+  String get terr_assignee => 'Attribué à';
+
+  @override
+  String get terr_checkout => 'Sortir le territoire';
+
+  @override
+  String get terr_return => 'Marquer comme rendu';
+
+  @override
+  String get terr_checkout_date => 'Date de sortie';
+
+  @override
+  String get terr_due_date => 'Retour prévu';
+
+  @override
+  String get terr_returned_date => 'Date de retour';
+
+  @override
+  String get terr_history => 'Historique';
+
+  @override
+  String terr_history_line(String name, String from, String to) {
+    return '$name — du $from au $to';
+  }
+
+  @override
+  String terr_history_open(String name, String from) {
+    return '$name — depuis le $from';
+  }
+
+  @override
+  String get terr_map => 'Carte';
+
+  @override
+  String get terr_all_map => 'Carte de tous les territoires';
+
+  @override
+  String get terr_photo_add => 'Ajouter une photo du plan';
+
+  @override
+  String get terr_photo_change => 'Changer la photo';
+
+  @override
+  String get terr_photo_remove => 'Retirer la photo';
+
+  @override
+  String get terr_addresses => 'Adresses';
+
+  @override
+  String get terr_no_address => 'Aucune adresse';
+
+  @override
+  String get terr_address_new => 'Nouvelle adresse';
+
+  @override
+  String get terr_address_edit => 'Modifier l’adresse';
+
+  @override
+  String get terr_street => 'Adresse (numéro et rue)';
+
+  @override
+  String get terr_householder => 'Nom de la personne';
+
+  @override
+  String get terr_status => 'Statut';
+
+  @override
+  String get terr_status_todo => 'À faire';
+
+  @override
+  String get terr_status_absent => 'Absent';
+
+  @override
+  String get terr_status_done => 'Visité';
+
+  @override
+  String get terr_status_revisit => 'À revisiter';
+
+  @override
+  String get terr_status_no => 'Ne pas visiter';
+
+  @override
+  String terr_progress(String done, String total) {
+    return '$done / $total adresses faites';
+  }
+
+  @override
+  String get terr_count_one => '1 adresse';
+
+  @override
+  String terr_count_other(String count) {
+    return '$count adresses';
+  }
+
+  @override
+  String get terr_reset => 'Réinitialiser les statuts';
+
+  @override
+  String get terr_to_visit => 'Créer une nouvelle visite';
+
+  @override
+  String get terr_visit_created => 'Nouvelle visite créée';
+
+  @override
+  String get terr_directions => 'Itinéraire';
+
+  @override
+  String get terr_draw => 'Dessiner la zone';
+
+  @override
+  String get terr_draw_hint =>
+      'Touchez la carte pour placer les points de la zone';
+
+  @override
+  String get terr_draw_undo => 'Retirer le dernier point';
+
+  @override
+  String get terr_draw_clear => 'Effacer la zone';
+
+  @override
+  String get terr_draw_save => 'Enregistrer la zone';
+
+  @override
+  String get terr_map_hint =>
+      'Appui long sur la carte pour ajouter une adresse';
+
+  @override
+  String get terr_search_place => 'Chercher un lieu';
+
+  @override
+  String get terr_search_info =>
+      'La recherche envoie le texte saisi à OpenStreetMap.';
+
+  @override
+  String get terr_my_location => 'Ma position';
+
+  @override
+  String get terr_location_unavailable => 'Position indisponible';
+
+  @override
+  String get terr_not_found => 'Lieu introuvable';
+
+  @override
+  String get terr_place_on_map => 'Placer sur la carte';
+
+  @override
+  String get terr_tap_to_place =>
+      'Touchez la carte à l’emplacement de l’adresse';
+
+  @override
+  String get let_new => 'Nouvelle lettre';
+
+  @override
+  String get let_templates => 'Modèles de lettres';
+
+  @override
+  String get let_template_new => 'Nouveau modèle';
+
+  @override
+  String get let_template_name => 'Nom du modèle';
+
+  @override
+  String get let_template_body => 'Texte du modèle';
+
+  @override
+  String get let_template_help =>
+      'Variables : [nom], [adresse], [date], [verset], [texte], [lien], [monnom]';
+
+  @override
+  String get let_template_choose => 'Choisir un modèle';
+
+  @override
+  String get let_blank => 'Lettre vierge';
+
+  @override
+  String get let_recipient => 'Destinataire';
+
+  @override
+  String get let_address => 'Adresse du destinataire';
+
+  @override
+  String get let_subject => 'Objet';
+
+  @override
+  String get let_body => 'Lettre';
+
+  @override
+  String get let_verse => 'Verset (ex. Jean 3:16)';
+
+  @override
+  String get let_verse_insert => 'Insérer le texte du verset';
+
+  @override
+  String get let_verse_not_found => 'Verset introuvable';
+
+  @override
+  String get let_link => 'Lien jw.org';
+
+  @override
+  String get let_qr => 'Code QR';
+
+  @override
+  String get let_qr_quick => 'Créer un code QR';
+
+  @override
+  String get let_print => 'Imprimer / PDF';
+
+  @override
+  String get let_share_pdf => 'Partager en PDF';
+
+  @override
+  String get let_status_draft => 'Brouillon';
+
+  @override
+  String get let_status_sent => 'Envoyée';
+
+  @override
+  String get let_status_replied => 'Réponse reçue';
+
+  @override
+  String get let_status_follow => 'À relancer';
+
+  @override
+  String get let_mark_sent => 'Marquer comme envoyée';
+
+  @override
+  String get let_mark_replied => 'Réponse reçue';
+
+  @override
+  String get let_mark_follow => 'À relancer';
+
+  @override
+  String get let_mark_draft => 'Repasser en brouillon';
+
+  @override
+  String let_sent_on(String date) {
+    return 'Envoyée le $date';
+  }
+
+  @override
+  String get let_all => 'Toutes';
+
+  @override
+  String get let_scan_link => 'Scannez pour en savoir plus';
+
+  @override
+  String get let_tpl_visit_name => 'Première lettre';
+
+  @override
+  String get let_tpl_visit_body =>
+      'Bonjour [nom],\n\nJe me permets de vous écrire car je n’ai pas pu vous rencontrer chez vous. Je souhaitais partager avec vous une pensée encourageante de la Bible :\n\n[texte] ([verset])\n\nVous trouverez des réponses à de nombreuses questions sur [lien].\n\nBien cordialement,\n[monnom]';
+
+  @override
+  String get let_tpl_comfort_name => 'Réconfort';
+
+  @override
+  String get let_tpl_comfort_body =>
+      'Bonjour [nom],\n\nDans les moments difficiles, chacun a besoin de réconfort. La Bible dit :\n\n[texte] ([verset])\n\nJ’espère que ces paroles vous feront du bien.\n\n[monnom]';
+
+  @override
+  String get let_tpl_invite_name => 'Invitation à une réunion';
+
+  @override
+  String get let_tpl_invite_body =>
+      'Bonjour [nom],\n\nVous êtes chaleureusement invité à assister à nos réunions. L’entrée est libre et il n’y a pas de quête.\n\nPour en savoir plus : [lien]\n\nÀ bientôt,\n[monnom]';
 }

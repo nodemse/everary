@@ -266,6 +266,7 @@ class UserdataDatabase {
     final blockRangesController = context.read<BlockRangesController>();
 
     await initialize();
+    EveraryStore.instance.refresh();
 
     blockRangesController.clearAll();
     notesController.clearAll();

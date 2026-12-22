@@ -10147,6 +10147,552 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Enregistrer'**
   String get everary_save;
+
+  /// No description provided for @terr_new.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau territoire'**
+  String get terr_new;
+
+  /// No description provided for @terr_edit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le territoire'**
+  String get terr_edit;
+
+  /// No description provided for @terr_number.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro'**
+  String get terr_number;
+
+  /// No description provided for @terr_name.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom ou zone'**
+  String get terr_name;
+
+  /// No description provided for @terr_notes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notes'**
+  String get terr_notes;
+
+  /// No description provided for @terr_available.
+  ///
+  /// In fr, this message translates to:
+  /// **'Disponible'**
+  String get terr_available;
+
+  /// No description provided for @terr_out.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours depuis le {date}'**
+  String terr_out(String date);
+
+  /// No description provided for @terr_due.
+  ///
+  /// In fr, this message translates to:
+  /// **'À rendre avant le {date}'**
+  String terr_due(String date);
+
+  /// No description provided for @terr_assignee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Attribué à'**
+  String get terr_assignee;
+
+  /// No description provided for @terr_checkout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sortir le territoire'**
+  String get terr_checkout;
+
+  /// No description provided for @terr_return.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marquer comme rendu'**
+  String get terr_return;
+
+  /// No description provided for @terr_checkout_date.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date de sortie'**
+  String get terr_checkout_date;
+
+  /// No description provided for @terr_due_date.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour prévu'**
+  String get terr_due_date;
+
+  /// No description provided for @terr_returned_date.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date de retour'**
+  String get terr_returned_date;
+
+  /// No description provided for @terr_history.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique'**
+  String get terr_history;
+
+  /// No description provided for @terr_history_line.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} — du {from} au {to}'**
+  String terr_history_line(String name, String from, String to);
+
+  /// No description provided for @terr_history_open.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} — depuis le {from}'**
+  String terr_history_open(String name, String from);
+
+  /// No description provided for @terr_map.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte'**
+  String get terr_map;
+
+  /// No description provided for @terr_all_map.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte de tous les territoires'**
+  String get terr_all_map;
+
+  /// No description provided for @terr_photo_add.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une photo du plan'**
+  String get terr_photo_add;
+
+  /// No description provided for @terr_photo_change.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer la photo'**
+  String get terr_photo_change;
+
+  /// No description provided for @terr_photo_remove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer la photo'**
+  String get terr_photo_remove;
+
+  /// No description provided for @terr_addresses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresses'**
+  String get terr_addresses;
+
+  /// No description provided for @terr_no_address.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune adresse'**
+  String get terr_no_address;
+
+  /// No description provided for @terr_address_new.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle adresse'**
+  String get terr_address_new;
+
+  /// No description provided for @terr_address_edit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier l’adresse'**
+  String get terr_address_edit;
+
+  /// No description provided for @terr_street.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse (numéro et rue)'**
+  String get terr_street;
+
+  /// No description provided for @terr_householder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de la personne'**
+  String get terr_householder;
+
+  /// No description provided for @terr_status.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statut'**
+  String get terr_status;
+
+  /// No description provided for @terr_status_todo.
+  ///
+  /// In fr, this message translates to:
+  /// **'À faire'**
+  String get terr_status_todo;
+
+  /// No description provided for @terr_status_absent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absent'**
+  String get terr_status_absent;
+
+  /// No description provided for @terr_status_done.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visité'**
+  String get terr_status_done;
+
+  /// No description provided for @terr_status_revisit.
+  ///
+  /// In fr, this message translates to:
+  /// **'À revisiter'**
+  String get terr_status_revisit;
+
+  /// No description provided for @terr_status_no.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ne pas visiter'**
+  String get terr_status_no;
+
+  /// No description provided for @terr_progress.
+  ///
+  /// In fr, this message translates to:
+  /// **'{done} / {total} adresses faites'**
+  String terr_progress(String done, String total);
+
+  /// No description provided for @terr_count_one.
+  ///
+  /// In fr, this message translates to:
+  /// **'1 adresse'**
+  String get terr_count_one;
+
+  /// No description provided for @terr_count_other.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} adresses'**
+  String terr_count_other(String count);
+
+  /// No description provided for @terr_reset.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réinitialiser les statuts'**
+  String get terr_reset;
+
+  /// No description provided for @terr_to_visit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer une nouvelle visite'**
+  String get terr_to_visit;
+
+  /// No description provided for @terr_visit_created.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle visite créée'**
+  String get terr_visit_created;
+
+  /// No description provided for @terr_directions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Itinéraire'**
+  String get terr_directions;
+
+  /// No description provided for @terr_draw.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dessiner la zone'**
+  String get terr_draw;
+
+  /// No description provided for @terr_draw_hint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez la carte pour placer les points de la zone'**
+  String get terr_draw_hint;
+
+  /// No description provided for @terr_draw_undo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer le dernier point'**
+  String get terr_draw_undo;
+
+  /// No description provided for @terr_draw_clear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer la zone'**
+  String get terr_draw_clear;
+
+  /// No description provided for @terr_draw_save.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer la zone'**
+  String get terr_draw_save;
+
+  /// No description provided for @terr_map_hint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appui long sur la carte pour ajouter une adresse'**
+  String get terr_map_hint;
+
+  /// No description provided for @terr_search_place.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chercher un lieu'**
+  String get terr_search_place;
+
+  /// No description provided for @terr_search_info.
+  ///
+  /// In fr, this message translates to:
+  /// **'La recherche envoie le texte saisi à OpenStreetMap.'**
+  String get terr_search_info;
+
+  /// No description provided for @terr_my_location.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ma position'**
+  String get terr_my_location;
+
+  /// No description provided for @terr_location_unavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Position indisponible'**
+  String get terr_location_unavailable;
+
+  /// No description provided for @terr_not_found.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lieu introuvable'**
+  String get terr_not_found;
+
+  /// No description provided for @terr_place_on_map.
+  ///
+  /// In fr, this message translates to:
+  /// **'Placer sur la carte'**
+  String get terr_place_on_map;
+
+  /// No description provided for @terr_tap_to_place.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez la carte à l’emplacement de l’adresse'**
+  String get terr_tap_to_place;
+
+  /// No description provided for @let_new.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle lettre'**
+  String get let_new;
+
+  /// No description provided for @let_templates.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modèles de lettres'**
+  String get let_templates;
+
+  /// No description provided for @let_template_new.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau modèle'**
+  String get let_template_new;
+
+  /// No description provided for @let_template_name.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du modèle'**
+  String get let_template_name;
+
+  /// No description provided for @let_template_body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte du modèle'**
+  String get let_template_body;
+
+  /// No description provided for @let_template_help.
+  ///
+  /// In fr, this message translates to:
+  /// **'Variables : [nom], [adresse], [date], [verset], [texte], [lien], [monnom]'**
+  String get let_template_help;
+
+  /// No description provided for @let_template_choose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir un modèle'**
+  String get let_template_choose;
+
+  /// No description provided for @let_blank.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lettre vierge'**
+  String get let_blank;
+
+  /// No description provided for @let_recipient.
+  ///
+  /// In fr, this message translates to:
+  /// **'Destinataire'**
+  String get let_recipient;
+
+  /// No description provided for @let_address.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse du destinataire'**
+  String get let_address;
+
+  /// No description provided for @let_subject.
+  ///
+  /// In fr, this message translates to:
+  /// **'Objet'**
+  String get let_subject;
+
+  /// No description provided for @let_body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lettre'**
+  String get let_body;
+
+  /// No description provided for @let_verse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Verset (ex. Jean 3:16)'**
+  String get let_verse;
+
+  /// No description provided for @let_verse_insert.
+  ///
+  /// In fr, this message translates to:
+  /// **'Insérer le texte du verset'**
+  String get let_verse_insert;
+
+  /// No description provided for @let_verse_not_found.
+  ///
+  /// In fr, this message translates to:
+  /// **'Verset introuvable'**
+  String get let_verse_not_found;
+
+  /// No description provided for @let_link.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien jw.org'**
+  String get let_link;
+
+  /// No description provided for @let_qr.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code QR'**
+  String get let_qr;
+
+  /// No description provided for @let_qr_quick.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un code QR'**
+  String get let_qr_quick;
+
+  /// No description provided for @let_print.
+  ///
+  /// In fr, this message translates to:
+  /// **'Imprimer / PDF'**
+  String get let_print;
+
+  /// No description provided for @let_share_pdf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager en PDF'**
+  String get let_share_pdf;
+
+  /// No description provided for @let_status_draft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillon'**
+  String get let_status_draft;
+
+  /// No description provided for @let_status_sent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyée'**
+  String get let_status_sent;
+
+  /// No description provided for @let_status_replied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse reçue'**
+  String get let_status_replied;
+
+  /// No description provided for @let_status_follow.
+  ///
+  /// In fr, this message translates to:
+  /// **'À relancer'**
+  String get let_status_follow;
+
+  /// No description provided for @let_mark_sent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marquer comme envoyée'**
+  String get let_mark_sent;
+
+  /// No description provided for @let_mark_replied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse reçue'**
+  String get let_mark_replied;
+
+  /// No description provided for @let_mark_follow.
+  ///
+  /// In fr, this message translates to:
+  /// **'À relancer'**
+  String get let_mark_follow;
+
+  /// No description provided for @let_mark_draft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Repasser en brouillon'**
+  String get let_mark_draft;
+
+  /// No description provided for @let_sent_on.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyée le {date}'**
+  String let_sent_on(String date);
+
+  /// No description provided for @let_all.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes'**
+  String get let_all;
+
+  /// No description provided for @let_scan_link.
+  ///
+  /// In fr, this message translates to:
+  /// **'Scannez pour en savoir plus'**
+  String get let_scan_link;
+
+  /// No description provided for @let_tpl_visit_name.
+  ///
+  /// In fr, this message translates to:
+  /// **'Première lettre'**
+  String get let_tpl_visit_name;
+
+  /// No description provided for @let_tpl_visit_body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonjour [nom],\n\nJe me permets de vous écrire car je n’ai pas pu vous rencontrer chez vous. Je souhaitais partager avec vous une pensée encourageante de la Bible :\n\n[texte] ([verset])\n\nVous trouverez des réponses à de nombreuses questions sur [lien].\n\nBien cordialement,\n[monnom]'**
+  String get let_tpl_visit_body;
+
+  /// No description provided for @let_tpl_comfort_name.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réconfort'**
+  String get let_tpl_comfort_name;
+
+  /// No description provided for @let_tpl_comfort_body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonjour [nom],\n\nDans les moments difficiles, chacun a besoin de réconfort. La Bible dit :\n\n[texte] ([verset])\n\nJ’espère que ces paroles vous feront du bien.\n\n[monnom]'**
+  String get let_tpl_comfort_body;
+
+  /// No description provided for @let_tpl_invite_name.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitation à une réunion'**
+  String get let_tpl_invite_name;
+
+  /// No description provided for @let_tpl_invite_body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonjour [nom],\n\nVous êtes chaleureusement invité à assister à nos réunions. L’entrée est libre et il n’y a pas de quête.\n\nPour en savoir plus : [lien]\n\nÀ bientôt,\n[monnom]'**
+  String get let_tpl_invite_body;
 }
 
 class _AppLocalizationsDelegate
