@@ -6014,4 +6014,246 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get theme_reset_color => 'Couleur d’origine';
+
+  @override
+  String get study_section => 'Étude personnelle';
+
+  @override
+  String get rp_title => 'Plan de lecture';
+
+  @override
+  String get rp_subtitle => 'Lire la Bible à votre rythme';
+
+  @override
+  String get rp_new => 'Nouveau plan';
+
+  @override
+  String get rp_empty =>
+      'Aucun plan de lecture. Choisissez un programme ou créez le vôtre.';
+
+  @override
+  String get rp_canonical => 'La Bible en un an';
+
+  @override
+  String get rp_chrono =>
+      'La Bible en un an, livres dans l’ordre chronologique';
+
+  @override
+  String get rp_nt => 'Les Écritures grecques en six mois';
+
+  @override
+  String get rp_gospels => 'Les Évangiles en un mois';
+
+  @override
+  String get rp_wisdom => 'Psaumes et Proverbes en trois mois';
+
+  @override
+  String get rp_custom => 'Plan personnalisé';
+
+  @override
+  String get rp_name => 'Nom du plan';
+
+  @override
+  String get rp_from_book => 'Du livre';
+
+  @override
+  String get rp_to_book => 'Au livre';
+
+  @override
+  String get rp_days => 'Nombre de jours';
+
+  @override
+  String get rp_start => 'Date de début';
+
+  @override
+  String get rp_today => 'Lecture du jour';
+
+  @override
+  String rp_day(String n) {
+    return 'Jour $n';
+  }
+
+  @override
+  String get rp_read => 'Lire';
+
+  @override
+  String get rp_mark => 'Marquer comme lu';
+
+  @override
+  String get rp_done => 'Plan terminé, bravo !';
+
+  @override
+  String rp_late(String n) {
+    return '$n jour(s) de retard';
+  }
+
+  @override
+  String rp_ahead(String n) {
+    return '$n jour(s) d’avance';
+  }
+
+  @override
+  String get rp_on_time => 'À jour';
+
+  @override
+  String get rp_active => 'Plan actif (notification)';
+
+  @override
+  String get rp_set_active => 'Utiliser pour la notification';
+
+  @override
+  String get rp_restart => 'Recommencer';
+
+  @override
+  String rp_progress(String done, String total) {
+    return '$done sur $total jours';
+  }
+
+  @override
+  String get rp_no_bible => 'Téléchargez d’abord une Bible';
+
+  @override
+  String get mem_title => 'Mémorisation';
+
+  @override
+  String get mem_subtitle => 'Apprendre des versets par cœur';
+
+  @override
+  String get mem_empty => 'Ajoutez un verset à apprendre.';
+
+  @override
+  String get mem_add => 'Ajouter un verset';
+
+  @override
+  String get mem_reference => 'Référence (ex. : Jean 3:16)';
+
+  @override
+  String get mem_bad_reference => 'Référence non reconnue';
+
+  @override
+  String mem_review(String n) {
+    return 'Réviser ($n)';
+  }
+
+  @override
+  String get mem_review_all => 'Tout réviser';
+
+  @override
+  String mem_next(String date) {
+    return 'Prochaine révision : $date';
+  }
+
+  @override
+  String get mem_due => 'À réviser';
+
+  @override
+  String get mem_cards => 'Carte';
+
+  @override
+  String get mem_blanks => 'Texte à trous';
+
+  @override
+  String get mem_initials => 'Initiales';
+
+  @override
+  String get mem_show => 'Afficher la réponse';
+
+  @override
+  String get mem_again => 'À revoir';
+
+  @override
+  String get mem_known => 'Je le sais';
+
+  @override
+  String get mem_finished => 'Révision terminée !';
+
+  @override
+  String get mem_tap_word => 'Touchez un trou pour révéler le mot';
+
+  @override
+  String get col_title => 'Collections d’étude';
+
+  @override
+  String get col_subtitle => 'Rassembler versets, textes et liens par sujet';
+
+  @override
+  String get col_new => 'Nouvelle collection';
+
+  @override
+  String get col_name => 'Sujet';
+
+  @override
+  String get col_description => 'Description';
+
+  @override
+  String get col_empty => 'Aucune collection pour le moment.';
+
+  @override
+  String get col_entry_empty => 'Cette collection est vide.';
+
+  @override
+  String get col_add_verse => 'Ajouter un verset';
+
+  @override
+  String get col_add_text => 'Ajouter un paragraphe';
+
+  @override
+  String get col_add_link => 'Ajouter un lien jw.org (article, vidéo)';
+
+  @override
+  String get col_add_note => 'Ajouter une de mes notes';
+
+  @override
+  String get col_text => 'Texte';
+
+  @override
+  String get col_link => 'Lien';
+
+  @override
+  String get col_link_title => 'Titre';
+
+  @override
+  String get col_source => 'Source';
+
+  @override
+  String get col_export => 'Exporter en PDF';
+
+  @override
+  String get col_copy => 'Copier le texte';
+
+  @override
+  String get col_choose => 'Ajouter à quelle collection ?';
+
+  @override
+  String get col_added => 'Ajouté à la collection';
+
+  @override
+  String get va_title => 'Outils du verset';
+
+  @override
+  String get va_memorize => 'Mémoriser';
+
+  @override
+  String get va_collect => 'Ajouter à une collection';
+
+  @override
+  String get va_image => 'Créer une image';
+
+  @override
+  String get va_memorized => 'Ajouté à la mémorisation';
+
+  @override
+  String get img_title => 'Image d’un verset';
+
+  @override
+  String get img_style => 'Style';
+
+  @override
+  String get img_square => 'Carré';
+
+  @override
+  String get img_story => 'Story';
+
+  @override
+  String get img_share => 'Partager l’image';
 }

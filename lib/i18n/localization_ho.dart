@@ -5975,4 +5975,245 @@ class AppLocalizationsHo extends AppLocalizations {
 
   @override
   String get theme_reset_color => 'Original color';
+
+  @override
+  String get study_section => 'Personal study';
+
+  @override
+  String get rp_title => 'Reading plan';
+
+  @override
+  String get rp_subtitle => 'Read the Bible at your own pace';
+
+  @override
+  String get rp_new => 'New plan';
+
+  @override
+  String get rp_empty =>
+      'No reading plan yet. Pick a program or create your own.';
+
+  @override
+  String get rp_canonical => 'The Bible in one year';
+
+  @override
+  String get rp_chrono => 'The Bible in one year, books in chronological order';
+
+  @override
+  String get rp_nt => 'Greek Scriptures in six months';
+
+  @override
+  String get rp_gospels => 'The Gospels in one month';
+
+  @override
+  String get rp_wisdom => 'Psalms and Proverbs in three months';
+
+  @override
+  String get rp_custom => 'Custom plan';
+
+  @override
+  String get rp_name => 'Plan name';
+
+  @override
+  String get rp_from_book => 'From book';
+
+  @override
+  String get rp_to_book => 'To book';
+
+  @override
+  String get rp_days => 'Number of days';
+
+  @override
+  String get rp_start => 'Start date';
+
+  @override
+  String get rp_today => 'Today’s reading';
+
+  @override
+  String rp_day(String n) {
+    return 'Day $n';
+  }
+
+  @override
+  String get rp_read => 'Read';
+
+  @override
+  String get rp_mark => 'Mark as read';
+
+  @override
+  String get rp_done => 'Plan completed, well done!';
+
+  @override
+  String rp_late(String n) {
+    return '$n day(s) behind';
+  }
+
+  @override
+  String rp_ahead(String n) {
+    return '$n day(s) ahead';
+  }
+
+  @override
+  String get rp_on_time => 'On track';
+
+  @override
+  String get rp_active => 'Active plan (notification)';
+
+  @override
+  String get rp_set_active => 'Use for the notification';
+
+  @override
+  String get rp_restart => 'Restart';
+
+  @override
+  String rp_progress(String done, String total) {
+    return '$done of $total days';
+  }
+
+  @override
+  String get rp_no_bible => 'Download a Bible first';
+
+  @override
+  String get mem_title => 'Memorization';
+
+  @override
+  String get mem_subtitle => 'Learn verses by heart';
+
+  @override
+  String get mem_empty => 'Add a verse to learn.';
+
+  @override
+  String get mem_add => 'Add a verse';
+
+  @override
+  String get mem_reference => 'Reference (e.g. John 3:16)';
+
+  @override
+  String get mem_bad_reference => 'Reference not recognized';
+
+  @override
+  String mem_review(String n) {
+    return 'Review ($n)';
+  }
+
+  @override
+  String get mem_review_all => 'Review all';
+
+  @override
+  String mem_next(String date) {
+    return 'Next review: $date';
+  }
+
+  @override
+  String get mem_due => 'Due now';
+
+  @override
+  String get mem_cards => 'Card';
+
+  @override
+  String get mem_blanks => 'Fill in the blanks';
+
+  @override
+  String get mem_initials => 'First letters';
+
+  @override
+  String get mem_show => 'Show answer';
+
+  @override
+  String get mem_again => 'Again';
+
+  @override
+  String get mem_known => 'I know it';
+
+  @override
+  String get mem_finished => 'Review finished!';
+
+  @override
+  String get mem_tap_word => 'Tap a blank to reveal the word';
+
+  @override
+  String get col_title => 'Study collections';
+
+  @override
+  String get col_subtitle => 'Gather verses, texts and links by topic';
+
+  @override
+  String get col_new => 'New collection';
+
+  @override
+  String get col_name => 'Topic';
+
+  @override
+  String get col_description => 'Description';
+
+  @override
+  String get col_empty => 'No collection yet.';
+
+  @override
+  String get col_entry_empty => 'This collection is empty.';
+
+  @override
+  String get col_add_verse => 'Add a verse';
+
+  @override
+  String get col_add_text => 'Add a paragraph';
+
+  @override
+  String get col_add_link => 'Add a jw.org link (article, video)';
+
+  @override
+  String get col_add_note => 'Add one of my notes';
+
+  @override
+  String get col_text => 'Text';
+
+  @override
+  String get col_link => 'Link';
+
+  @override
+  String get col_link_title => 'Title';
+
+  @override
+  String get col_source => 'Source';
+
+  @override
+  String get col_export => 'Export as PDF';
+
+  @override
+  String get col_copy => 'Copy text';
+
+  @override
+  String get col_choose => 'Add to which collection?';
+
+  @override
+  String get col_added => 'Added to the collection';
+
+  @override
+  String get va_title => 'Verse tools';
+
+  @override
+  String get va_memorize => 'Memorize';
+
+  @override
+  String get va_collect => 'Add to a collection';
+
+  @override
+  String get va_image => 'Create an image';
+
+  @override
+  String get va_memorized => 'Added to memorization';
+
+  @override
+  String get img_title => 'Verse image';
+
+  @override
+  String get img_style => 'Style';
+
+  @override
+  String get img_square => 'Square';
+
+  @override
+  String get img_story => 'Story';
+
+  @override
+  String get img_share => 'Share image';
 }

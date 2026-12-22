@@ -10867,6 +10867,462 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Couleur d’origine'**
   String get theme_reset_color;
+
+  /// No description provided for @study_section.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étude personnelle'**
+  String get study_section;
+
+  /// No description provided for @rp_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plan de lecture'**
+  String get rp_title;
+
+  /// No description provided for @rp_subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lire la Bible à votre rythme'**
+  String get rp_subtitle;
+
+  /// No description provided for @rp_new.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau plan'**
+  String get rp_new;
+
+  /// No description provided for @rp_empty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun plan de lecture. Choisissez un programme ou créez le vôtre.'**
+  String get rp_empty;
+
+  /// No description provided for @rp_canonical.
+  ///
+  /// In fr, this message translates to:
+  /// **'La Bible en un an'**
+  String get rp_canonical;
+
+  /// No description provided for @rp_chrono.
+  ///
+  /// In fr, this message translates to:
+  /// **'La Bible en un an, livres dans l’ordre chronologique'**
+  String get rp_chrono;
+
+  /// No description provided for @rp_nt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les Écritures grecques en six mois'**
+  String get rp_nt;
+
+  /// No description provided for @rp_gospels.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les Évangiles en un mois'**
+  String get rp_gospels;
+
+  /// No description provided for @rp_wisdom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Psaumes et Proverbes en trois mois'**
+  String get rp_wisdom;
+
+  /// No description provided for @rp_custom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plan personnalisé'**
+  String get rp_custom;
+
+  /// No description provided for @rp_name.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du plan'**
+  String get rp_name;
+
+  /// No description provided for @rp_from_book.
+  ///
+  /// In fr, this message translates to:
+  /// **'Du livre'**
+  String get rp_from_book;
+
+  /// No description provided for @rp_to_book.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au livre'**
+  String get rp_to_book;
+
+  /// No description provided for @rp_days.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nombre de jours'**
+  String get rp_days;
+
+  /// No description provided for @rp_start.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date de début'**
+  String get rp_start;
+
+  /// No description provided for @rp_today.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecture du jour'**
+  String get rp_today;
+
+  /// No description provided for @rp_day.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour {n}'**
+  String rp_day(String n);
+
+  /// No description provided for @rp_read.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lire'**
+  String get rp_read;
+
+  /// No description provided for @rp_mark.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marquer comme lu'**
+  String get rp_mark;
+
+  /// No description provided for @rp_done.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plan terminé, bravo !'**
+  String get rp_done;
+
+  /// No description provided for @rp_late.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} jour(s) de retard'**
+  String rp_late(String n);
+
+  /// No description provided for @rp_ahead.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} jour(s) d’avance'**
+  String rp_ahead(String n);
+
+  /// No description provided for @rp_on_time.
+  ///
+  /// In fr, this message translates to:
+  /// **'À jour'**
+  String get rp_on_time;
+
+  /// No description provided for @rp_active.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plan actif (notification)'**
+  String get rp_active;
+
+  /// No description provided for @rp_set_active.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utiliser pour la notification'**
+  String get rp_set_active;
+
+  /// No description provided for @rp_restart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recommencer'**
+  String get rp_restart;
+
+  /// No description provided for @rp_progress.
+  ///
+  /// In fr, this message translates to:
+  /// **'{done} sur {total} jours'**
+  String rp_progress(String done, String total);
+
+  /// No description provided for @rp_no_bible.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargez d’abord une Bible'**
+  String get rp_no_bible;
+
+  /// No description provided for @mem_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mémorisation'**
+  String get mem_title;
+
+  /// No description provided for @mem_subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Apprendre des versets par cœur'**
+  String get mem_subtitle;
+
+  /// No description provided for @mem_empty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez un verset à apprendre.'**
+  String get mem_empty;
+
+  /// No description provided for @mem_add.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un verset'**
+  String get mem_add;
+
+  /// No description provided for @mem_reference.
+  ///
+  /// In fr, this message translates to:
+  /// **'Référence (ex. : Jean 3:16)'**
+  String get mem_reference;
+
+  /// No description provided for @mem_bad_reference.
+  ///
+  /// In fr, this message translates to:
+  /// **'Référence non reconnue'**
+  String get mem_bad_reference;
+
+  /// No description provided for @mem_review.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réviser ({n})'**
+  String mem_review(String n);
+
+  /// No description provided for @mem_review_all.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout réviser'**
+  String get mem_review_all;
+
+  /// No description provided for @mem_next.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prochaine révision : {date}'**
+  String mem_next(String date);
+
+  /// No description provided for @mem_due.
+  ///
+  /// In fr, this message translates to:
+  /// **'À réviser'**
+  String get mem_due;
+
+  /// No description provided for @mem_cards.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte'**
+  String get mem_cards;
+
+  /// No description provided for @mem_blanks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte à trous'**
+  String get mem_blanks;
+
+  /// No description provided for @mem_initials.
+  ///
+  /// In fr, this message translates to:
+  /// **'Initiales'**
+  String get mem_initials;
+
+  /// No description provided for @mem_show.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher la réponse'**
+  String get mem_show;
+
+  /// No description provided for @mem_again.
+  ///
+  /// In fr, this message translates to:
+  /// **'À revoir'**
+  String get mem_again;
+
+  /// No description provided for @mem_known.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je le sais'**
+  String get mem_known;
+
+  /// No description provided for @mem_finished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Révision terminée !'**
+  String get mem_finished;
+
+  /// No description provided for @mem_tap_word.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez un trou pour révéler le mot'**
+  String get mem_tap_word;
+
+  /// No description provided for @col_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Collections d’étude'**
+  String get col_title;
+
+  /// No description provided for @col_subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rassembler versets, textes et liens par sujet'**
+  String get col_subtitle;
+
+  /// No description provided for @col_new.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle collection'**
+  String get col_new;
+
+  /// No description provided for @col_name.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sujet'**
+  String get col_name;
+
+  /// No description provided for @col_description.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get col_description;
+
+  /// No description provided for @col_empty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune collection pour le moment.'**
+  String get col_empty;
+
+  /// No description provided for @col_entry_empty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette collection est vide.'**
+  String get col_entry_empty;
+
+  /// No description provided for @col_add_verse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un verset'**
+  String get col_add_verse;
+
+  /// No description provided for @col_add_text.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un paragraphe'**
+  String get col_add_text;
+
+  /// No description provided for @col_add_link.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un lien jw.org (article, vidéo)'**
+  String get col_add_link;
+
+  /// No description provided for @col_add_note.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une de mes notes'**
+  String get col_add_note;
+
+  /// No description provided for @col_text.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte'**
+  String get col_text;
+
+  /// No description provided for @col_link.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien'**
+  String get col_link;
+
+  /// No description provided for @col_link_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre'**
+  String get col_link_title;
+
+  /// No description provided for @col_source.
+  ///
+  /// In fr, this message translates to:
+  /// **'Source'**
+  String get col_source;
+
+  /// No description provided for @col_export.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter en PDF'**
+  String get col_export;
+
+  /// No description provided for @col_copy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier le texte'**
+  String get col_copy;
+
+  /// No description provided for @col_choose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter à quelle collection ?'**
+  String get col_choose;
+
+  /// No description provided for @col_added.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouté à la collection'**
+  String get col_added;
+
+  /// No description provided for @va_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Outils du verset'**
+  String get va_title;
+
+  /// No description provided for @va_memorize.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mémoriser'**
+  String get va_memorize;
+
+  /// No description provided for @va_collect.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter à une collection'**
+  String get va_collect;
+
+  /// No description provided for @va_image.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer une image'**
+  String get va_image;
+
+  /// No description provided for @va_memorized.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouté à la mémorisation'**
+  String get va_memorized;
+
+  /// No description provided for @img_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Image d’un verset'**
+  String get img_title;
+
+  /// No description provided for @img_style.
+  ///
+  /// In fr, this message translates to:
+  /// **'Style'**
+  String get img_style;
+
+  /// No description provided for @img_square.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carré'**
+  String get img_square;
+
+  /// No description provided for @img_story.
+  ///
+  /// In fr, this message translates to:
+  /// **'Story'**
+  String get img_story;
+
+  /// No description provided for @img_share.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager l’image'**
+  String get img_share;
 }
 
 class _AppLocalizationsDelegate

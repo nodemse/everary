@@ -10023,7 +10023,6 @@ async function addVerseStudyTabs(article, dialogContent, textPanel, dialogData, 
         ['versions', 'jwi-bible-comparison'],
         ['notes', 'jwi-text-pencil'],
     ].filter(([key]) => key === 'text' || (study[key] || []).length > 0);
-    if (tabs.length < 2) return;
 
     const bar = document.createElement('div');
     bar.className = 'verse-info-tab-bar verse-study-tab-bar';
@@ -10054,6 +10053,12 @@ async function addVerseStudyTabs(article, dialogContent, textPanel, dialogData, 
         button.addEventListener('click', () => show(key));
         bar.appendChild(button);
     });
+
+    // Outils : mémoriser, ajouter à une collection, créer une image
+    const tools = document.createElement('button');
+    tools.classList.add('jwf-jw-icons-all', 'jwi-three-dots-horizontal', 'verse-info-tab-btn');
+    tools.addEventListener('click', () => window.webview_plus?.callHandler('everaryVerseTools', request));
+    bar.appendChild(tools);
 
     dialogContent.insertBefore(bar, textPanel);
     dialogContent.appendChild(panel);

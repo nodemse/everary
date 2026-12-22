@@ -1,4 +1,5 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:everary/data/everary/everary_links.dart';
 import 'package:everary/core/constants/constants.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:timezone/data/latest.dart' as tz;
@@ -112,6 +113,11 @@ class NotificationService {
 
     if (response.payload!.startsWith(FeedbackNotifier.payloadPrefix)) {
       FeedbackNotifier.instance.open(response.payload!);
+      return;
+    }
+
+    if (response.payload!.startsWith(EveraryLinks.scheme)) {
+      EveraryLinks.open(response.payload!);
       return;
     }
 
@@ -421,11 +427,7 @@ class NotificationService {
           title: i18n().notification_bible_reading_title,
           body: i18n().notification_bible_reading_body,
           matchDateTimeComponents: DateTimeComponents.time,
-          payload: JwOrgUri.bibleBook(
-            wtlocale: bible.mepsLanguage.symbol,
-            pub: bible.keySymbol,
-            book: 1,
-          ).toString(),
+          payload: EveraryLinks.reading,
         );
       }
       else {

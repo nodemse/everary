@@ -1,3 +1,4 @@
+import 'package:everary/features/study/study_section.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
 import 'dart:io';
 
@@ -490,6 +491,9 @@ class PersonalPageState extends State<PersonalPage> {
             // En-tête : mon nom, prénom et mon statut de prédicateur
             // (tap = changer de statut / définir un objectif personnalisé)
             MeStatusHeader(key: meStatusHeaderKey),
+            const Divider(height: 24, thickness: 0.5),
+
+            const StudySection(),
             const Divider(height: 24, thickness: 0.5),
 
             // Header Lecture de la Bible

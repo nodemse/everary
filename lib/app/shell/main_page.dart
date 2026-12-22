@@ -1,3 +1,4 @@
+import 'package:everary/data/everary/everary_links.dart';
 import 'package:everary/app/services/cloud/feedback_notifier.dart';
 import 'package:everary/app/services/media/media_kit_setup.dart';
 import 'package:everary/shared/services/bars_scroll.dart';
@@ -246,6 +247,8 @@ class MainPageState extends State<MainPage> {
         await Future.delayed(const Duration(milliseconds: 500));
         if (pendingUrl.startsWith(FeedbackNotifier.payloadPrefix)) {
           FeedbackNotifier.instance.open(pendingUrl);
+        } else if (pendingUrl.startsWith(EveraryLinks.scheme)) {
+          EveraryLinks.open(pendingUrl);
         } else {
           DeeplinkService().processJwOrgUrl(pendingUrl);
         }

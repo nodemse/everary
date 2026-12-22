@@ -1,3 +1,4 @@
+import 'package:everary/features/study/verse_tools.dart';
 import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/data/jwpub/verse_study_queries.dart';
 import 'package:everary/shared/actions/dialog_audio_actions.dart';
@@ -3161,6 +3162,11 @@ class DocumentPageState extends State<DocumentPage>
       callback: (args) {
         _openFullScreenImageView(args[0]); // Gérer l'affichage de l'image
       },
+    );
+
+    controller.addJavaScriptHandler(
+      handlerName: 'everaryVerseTools',
+      callback: (args) => showVerseTools(context, Map<String, dynamic>.from(args[0] as Map)),
     );
 
     controller.addJavaScriptHandler(
