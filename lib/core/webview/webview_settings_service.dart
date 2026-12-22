@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/app/services/config/app_settings_controller.dart';
 import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/app/services/system/path_service.dart';
@@ -49,7 +50,7 @@ class WebViewSettingsService {
   void initialize(BuildContext context) {
     final isDark = AppSettingsController().themeMode == ThemeMode.system ? MediaQuery.of(context).platformBrightness == Brightness.dark : AppSettingsController().themeMode == ThemeMode.dark;
     theme = isDark ? 'cc-theme--dark' : 'cc-theme--light';
-    backgroundColor = isDark ? '#121212' : '#ffffff';
+    backgroundColor = EveraryThemes.webBackground(isDark);
   }
 
   void initWebAppPath() {
@@ -59,7 +60,7 @@ class WebViewSettingsService {
 
   void updateTheme(bool isDark) {
     theme = isDark ? 'cc-theme--dark' : 'cc-theme--light';
-    backgroundColor = isDark ? '#121212' : '#ffffff';
+    backgroundColor = EveraryThemes.webBackground(isDark);
     themeChanges.value++;
 
     if(GlobalKeyService.mainPageKey.currentState == null) return;

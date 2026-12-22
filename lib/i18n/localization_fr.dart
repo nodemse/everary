@@ -5926,4 +5926,92 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get let_tpl_invite_body =>
       'Bonjour [nom],\n\nVous êtes chaleureusement invité à assister à nos réunions. L’entrée est libre et il n’y a pas de quête.\n\nPour en savoir plus : [lien]\n\nÀ bientôt,\n[monnom]';
+
+  @override
+  String get theme_label => 'Thème';
+
+  @override
+  String get theme_subtitle => 'Couleurs et style de l’application';
+
+  @override
+  String get theme_classic => 'Classique';
+
+  @override
+  String get theme_new => 'Nouveau design';
+
+  @override
+  String get theme_sepia => 'Sépia';
+
+  @override
+  String get theme_oled => 'Noir OLED';
+
+  @override
+  String get theme_midnight => 'Bleu nuit';
+
+  @override
+  String get theme_forest => 'Forêt';
+
+  @override
+  String get theme_rose => 'Rose poudré';
+
+  @override
+  String get theme_manage => 'Créer et gérer les thèmes';
+
+  @override
+  String get theme_mine => 'Mes thèmes';
+
+  @override
+  String get theme_ready => 'Thèmes prêts';
+
+  @override
+  String get theme_new_custom => 'Nouveau thème';
+
+  @override
+  String get theme_edit => 'Modifier le thème';
+
+  @override
+  String get theme_name => 'Nom du thème';
+
+  @override
+  String get theme_base => 'Style de base';
+
+  @override
+  String get theme_light_part => 'Mode clair';
+
+  @override
+  String get theme_dark_part => 'Mode sombre';
+
+  @override
+  String get theme_accent => 'Couleur principale';
+
+  @override
+  String get theme_background => 'Fond';
+
+  @override
+  String get theme_surface => 'Cartes et fenêtres';
+
+  @override
+  String get theme_preview => 'Aperçu';
+
+  @override
+  String get theme_preview_text =>
+      'Un texte d’exemple pour juger du contraste.';
+
+  @override
+  String get theme_apply => 'Utiliser ce thème';
+
+  @override
+  String get theme_share => 'Exporter le thème';
+
+  @override
+  String get theme_import => 'Importer un thème';
+
+  @override
+  String get theme_import_error => 'Ce fichier n’est pas un thème Everary';
+
+  @override
+  String get theme_duplicate => 'Dupliquer';
+
+  @override
+  String get theme_reset_color => 'Couleur d’origine';
 }

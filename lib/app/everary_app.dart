@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/app/shell/page_transition_override.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
@@ -345,7 +346,7 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
     // Cache de l'API (synchrone) : blocage, mémorial, boîte à outils... dispo dès le 1er frame, même hors-ligne.
     AppConfigService().loadFromCache();
     AppConfigService().access.addListener(_onAccessChanged);
-    EverarySettings().newDesign.addListener(_onNewDesignChanged);
+    EveraryThemes.changes.addListener(_onNewDesignChanged);
     _loadKnownKeyboardHeights();
     initializeData();
     WidgetsBinding.instance.addObserver(this);
@@ -353,7 +354,7 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
     if (isDesktop()) SmoothWheelScroll.install();
   }
 
-  /// Option « Nouveau design » : reconstruit les deux thèmes avec/sans la couche JW.
+  /// Changement de thème : reconstruit les deux thèmes et met à jour les pages ouvertes.
   void _onNewDesignChanged() {
     final bool nd = EverarySettings().isNewDesign;
     final ThemeData light = AppTheme.getLightTheme(EverarySettings().lightPrimaryColor, newDesign: nd);
@@ -366,13 +367,28 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
       _lightTheme = light;
       _darkTheme = dark;
     });
+    final pageState = GlobalKeyService.mainPageKey.currentState;
+    if (pageState == null) return;
+    final css = EveraryThemes.webCss();
+    for (var keys in pageState.webViewPageKeys) {
+      for (var key in keys) {
+        final state = key.currentState;
+        if (state is DocumentPageState) {
+          state.changeThemeCss(css);
+          state.changePrimaryColor(EverarySettings().lightPrimaryColor, EverarySettings().darkPrimaryColor);
+        } else if (state is DailyTextPageState) {
+          state.changeThemeCss(css);
+          state.changePrimaryColor(EverarySettings().lightPrimaryColor, EverarySettings().darkPrimaryColor);
+        }
+      }
+    }
   }
 
   @override
   void dispose() {
     _keyboardSettleTimer?.cancel();
     AppConfigService().access.removeListener(_onAccessChanged);
-    EverarySettings().newDesign.removeListener(_onNewDesignChanged);
+    EveraryThemes.changes.removeListener(_onNewDesignChanged);
     _initialized.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();

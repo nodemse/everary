@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/ui/app_theme.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
@@ -56,9 +57,9 @@ class EverarySettings {
 
   /// Couleur principale choisie par l'utilisateur. En nouveau design elle n'existe plus :
   /// tout l'app (thème, pages web, widgets Android) utilise le bleu « lien » commun.
-  Color get lightPrimaryColor => isNewDesign ? JwDesignColors.light.link : _lightPrimaryColor;
+  Color get lightPrimaryColor => EveraryThemes.current.light.accent ?? (isNewDesign ? JwDesignColors.light.link : _lightPrimaryColor);
   set lightPrimaryColor(Color value) => _lightPrimaryColor = value;
-  Color get darkPrimaryColor => isNewDesign ? JwDesignColors.dark.link : _darkPrimaryColor;
+  Color get darkPrimaryColor => EveraryThemes.current.dark.accent ?? (isNewDesign ? JwDesignColors.dark.link : _darkPrimaryColor);
   set darkPrimaryColor(Color value) => _darkPrimaryColor = value;
   Color bibleColor = AppSharedPreferences().getBibleColor();
 

@@ -1,3 +1,4 @@
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/data/jwpub/verse_study_queries.dart';
 import 'package:everary/shared/actions/dialog_audio_actions.dart';
 import 'package:everary/shared/services/bars_scroll.dart';
@@ -396,6 +397,10 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
     );
   }
 
+  Future<void> changeThemeCss(String css) async {
+    await _controller.evaluateJavascript("setThemeCss(${jsonEncode(css)});");
+  }
+
   Future<void> changeTheme(bool isDark) async {
     await _controller.evaluateJavascript("changeTheme($isDark);");
     preloadDocumentWebview(isDark: isDark); // voir DocumentPage.changeTheme
@@ -596,6 +601,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
                       'newDesign': EverarySettings().isNewDesign,
             'progressiveBars': true,
             'keepSystemBars': WebViewSettingsService().keepSystemBars.value,
+            'themeCss': EveraryThemes.webCss(),
             'firstDialogDocked': EverarySettings().firstDialogDocked,
                       'fontSize': webViewData.fontSize,
                       'isRtl': publication.mepsLanguage.isRtl,

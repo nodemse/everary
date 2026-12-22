@@ -10693,6 +10693,180 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Bonjour [nom],\n\nVous êtes chaleureusement invité à assister à nos réunions. L’entrée est libre et il n’y a pas de quête.\n\nPour en savoir plus : [lien]\n\nÀ bientôt,\n[monnom]'**
   String get let_tpl_invite_body;
+
+  /// No description provided for @theme_label.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème'**
+  String get theme_label;
+
+  /// No description provided for @theme_subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couleurs et style de l’application'**
+  String get theme_subtitle;
+
+  /// No description provided for @theme_classic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Classique'**
+  String get theme_classic;
+
+  /// No description provided for @theme_new.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau design'**
+  String get theme_new;
+
+  /// No description provided for @theme_sepia.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sépia'**
+  String get theme_sepia;
+
+  /// No description provided for @theme_oled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Noir OLED'**
+  String get theme_oled;
+
+  /// No description provided for @theme_midnight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bleu nuit'**
+  String get theme_midnight;
+
+  /// No description provided for @theme_forest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Forêt'**
+  String get theme_forest;
+
+  /// No description provided for @theme_rose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rose poudré'**
+  String get theme_rose;
+
+  /// No description provided for @theme_manage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer et gérer les thèmes'**
+  String get theme_manage;
+
+  /// No description provided for @theme_mine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes thèmes'**
+  String get theme_mine;
+
+  /// No description provided for @theme_ready.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thèmes prêts'**
+  String get theme_ready;
+
+  /// No description provided for @theme_new_custom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau thème'**
+  String get theme_new_custom;
+
+  /// No description provided for @theme_edit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le thème'**
+  String get theme_edit;
+
+  /// No description provided for @theme_name.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du thème'**
+  String get theme_name;
+
+  /// No description provided for @theme_base.
+  ///
+  /// In fr, this message translates to:
+  /// **'Style de base'**
+  String get theme_base;
+
+  /// No description provided for @theme_light_part.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode clair'**
+  String get theme_light_part;
+
+  /// No description provided for @theme_dark_part.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode sombre'**
+  String get theme_dark_part;
+
+  /// No description provided for @theme_accent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couleur principale'**
+  String get theme_accent;
+
+  /// No description provided for @theme_background.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fond'**
+  String get theme_background;
+
+  /// No description provided for @theme_surface.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cartes et fenêtres'**
+  String get theme_surface;
+
+  /// No description provided for @theme_preview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aperçu'**
+  String get theme_preview;
+
+  /// No description provided for @theme_preview_text.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un texte d’exemple pour juger du contraste.'**
+  String get theme_preview_text;
+
+  /// No description provided for @theme_apply.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utiliser ce thème'**
+  String get theme_apply;
+
+  /// No description provided for @theme_share.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter le thème'**
+  String get theme_share;
+
+  /// No description provided for @theme_import.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer un thème'**
+  String get theme_import;
+
+  /// No description provided for @theme_import_error.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce fichier n’est pas un thème Everary'**
+  String get theme_import_error;
+
+  /// No description provided for @theme_duplicate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dupliquer'**
+  String get theme_duplicate;
+
+  /// No description provided for @theme_reset_color.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couleur d’origine'**
+  String get theme_reset_color;
 }
 
 class _AppLocalizationsDelegate

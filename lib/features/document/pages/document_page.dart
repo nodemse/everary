@@ -1,3 +1,4 @@
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/data/jwpub/verse_study_queries.dart';
 import 'package:everary/shared/actions/dialog_audio_actions.dart';
 import 'package:everary/shared/services/bars_scroll.dart';
@@ -2066,6 +2067,10 @@ class DocumentPageState extends State<DocumentPage>
     }
   }
 
+  Future<void> changeThemeCss(String css) async {
+    await _controller.evaluateJavascript("setThemeCss(${jsonEncode(css)});");
+  }
+
   Future<void> changeTheme(bool isDark) async {
     await _controller.evaluateJavascript("changeTheme($isDark);");
     // Le thème du document change la couleur de départ : on re-précharge la
@@ -2358,6 +2363,7 @@ class DocumentPageState extends State<DocumentPage>
             'newDesign': EverarySettings().isNewDesign,
             'progressiveBars': true,
             'keepSystemBars': WebViewSettingsService().keepSystemBars.value,
+            'themeCss': EveraryThemes.webCss(),
             'firstDialogDocked': EverarySettings().firstDialogDocked,
             'fontSize': webViewData.fontSize,
             'isRtl': publication.mepsLanguage.isRtl,

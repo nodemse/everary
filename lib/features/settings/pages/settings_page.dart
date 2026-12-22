@@ -1,5 +1,8 @@
 import 'dart:io';
 
+import 'package:everary/core/ui/everary_theme.dart';
+import 'package:everary/features/settings/pages/themes_page.dart';
+import 'package:everary/shared/widgets/everary_ui.dart';
 import 'package:everary/features/publication_editor/jwpub_creator_page.dart';
 import 'package:everary/app/startup/copy_assets.dart';
 import 'package:material_ui/material_ui.dart';
@@ -990,10 +993,10 @@ class _SettingsPageState extends State<SettingsPage>
           },
         ),
       ),
-      // Nouveau design : une seule couleur (le bleu de l'app), plus de choix de couleur principale
-      ValueListenableBuilder<bool>(
-        valueListenable: EverarySettings().newDesign,
-        builder: (context, newDesign, _) => newDesign
+      // La couleur principale n'est réglable ici que si le thème ne l'impose pas
+      ValueListenableBuilder<int>(
+        valueListenable: EveraryThemes.changes,
+        builder: (context, _, _) => EveraryThemes.current.newDesign || EveraryThemes.current.light.accent != null
             ? const SizedBox.shrink()
             : SettingsColorTile(
                 title: i18n().settings_main_color,
@@ -1021,15 +1024,34 @@ class _SettingsPageState extends State<SettingsPage>
         ),
       ),
       SettingsTile(
-        title: i18n().settings_new_design,
-        subtitle: i18n().settings_new_design_subtitle,
-        trailing: ValueListenableBuilder<bool>(
-          valueListenable: EverarySettings().newDesign,
-          builder: (context, value, _) => AppSwitch(
-            value: value,
-            onChanged: (bool newValue) {
-              AppSharedPreferences().setNewDesign(newValue);
-              EverarySettings().newDesign.value = newValue;
+        title: i18n().theme_label,
+        subtitle: i18n().theme_subtitle,
+        onTap: () => showPage(const ThemesPage()),
+        trailing: ValueListenableBuilder<int>(
+          valueListenable: EveraryThemes.changes,
+          builder: (context, _, _) => EveraryListBuilder<List<EveraryTheme>>(
+            load: loadCustomThemes,
+            builder: (context, custom) {
+              final themes = [...EveraryThemes.builtIn, ...custom];
+              final current = EveraryThemes.current;
+              return AppDropdownMenu<String>(
+                key: ValueKey(current.id),
+                width: 180,
+                requestFocusOnTap: false,
+                initialSelection: themes.any((t) => t.id == current.id) ? current.id : null,
+                dropdownMenuEntries: [
+                  for (final theme in themes) DropdownMenuEntry(value: theme.id, label: theme.label),
+                  DropdownMenuEntry(value: '', label: i18n().theme_manage),
+                ],
+                onSelected: (id) {
+                  if (id == null) return;
+                  if (id.isEmpty) {
+                    showPage(const ThemesPage());
+                  } else {
+                    applyTheme(context, themes.firstWhere((t) => t.id == id));
+                  }
+                },
+              );
             },
           ),
         ),

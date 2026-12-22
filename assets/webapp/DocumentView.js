@@ -1925,6 +1925,7 @@ function _initFromFlutterNow(data) {
 
         document.body.style.fontSize = `${fontSize}px`;
         document.body.classList.add(isDark ? 'cc-theme--dark' : 'cc-theme--light');
+        setThemeCss(data.themeCss);
         document.body.classList.add('jw-new-design'); // design des fenêtres : toujours le nouveau (plus d'option)
         firstDialogDocked = !!data.firstDialogDocked;
         progressiveBars = !isDesktop && !!data.progressiveBars;
@@ -2154,6 +2155,17 @@ function changeTheme(isDarkMode) {
     // Rafraîchir les indicateurs de notes empilées (les couleurs changent selon le thème)
     const articleElement = pageCenter?.querySelector('article');
     if (articleElement) refreshAllStackedIndicators(articleElement);
+}
+
+// Fonds et surfaces du thème choisi dans l'application
+function setThemeCss(css) {
+    let style = document.getElementById('everary-theme');
+    if (!style) {
+        style = document.createElement('style');
+        style.id = 'everary-theme';
+        document.head.appendChild(style);
+    }
+    style.textContent = css || '';
 }
 
 function changeStyleAndColorIndex(styleIndex, colorIndex) {

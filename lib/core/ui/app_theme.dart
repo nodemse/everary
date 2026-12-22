@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/fluent_theme.dart';
@@ -246,10 +247,10 @@ class AppTheme {
     );
 
     // Nouveau design (option Paramètres > Affichage) : remplace aussi la couche Fluent.
-    if (newDesign) return JwDesignTheme.apply(theme, primary: primaryColor);
+    if (newDesign) return EveraryThemes.overlay(JwDesignTheme.apply(theme, primary: primaryColor));
     // Les menus contextuels gardent toujours le style du nouveau design (même option désactivée).
     final ThemeData legacy = desktop ? FluentDesktopTheme.apply(theme, primary: primaryColor) : theme;
-    return legacy.copyWith(popupMenuTheme: JwDesignTheme.popupMenuThemeFor(legacy));
+    return EveraryThemes.overlay(legacy.copyWith(popupMenuTheme: JwDesignTheme.popupMenuThemeFor(legacy)));
   }
 
   static ThemeData getDarkTheme(Color primaryColor, {bool newDesign = false}) {
@@ -500,10 +501,10 @@ class AppTheme {
     );
 
     // Nouveau design (option Paramètres > Affichage) : remplace aussi la couche Fluent.
-    if (newDesign) return JwDesignTheme.apply(theme, primary: primaryColor);
+    if (newDesign) return EveraryThemes.overlay(JwDesignTheme.apply(theme, primary: primaryColor));
     // Les menus contextuels gardent toujours le style du nouveau design (même option désactivée).
     final ThemeData legacy = desktop ? FluentDesktopTheme.apply(theme, primary: primaryColor) : theme;
-    return legacy.copyWith(popupMenuTheme: JwDesignTheme.popupMenuThemeFor(legacy));
+    return EveraryThemes.overlay(legacy.copyWith(popupMenuTheme: JwDesignTheme.popupMenuThemeFor(legacy)));
   }
 
   static Color getWebviewBackgroundColor(bool isDark, {bool isWhite = true}) {

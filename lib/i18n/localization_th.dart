@@ -5846,4 +5846,91 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get let_tpl_invite_body =>
       'Hello [name],\n\nYou are warmly invited to attend our meetings. Admission is free and no collections are taken.\n\nLearn more: [link]\n\nSee you soon,\n[myname]';
+
+  @override
+  String get theme_label => 'Theme';
+
+  @override
+  String get theme_subtitle => 'App colors and style';
+
+  @override
+  String get theme_classic => 'Classic';
+
+  @override
+  String get theme_new => 'New design';
+
+  @override
+  String get theme_sepia => 'Sepia';
+
+  @override
+  String get theme_oled => 'OLED black';
+
+  @override
+  String get theme_midnight => 'Midnight blue';
+
+  @override
+  String get theme_forest => 'Forest';
+
+  @override
+  String get theme_rose => 'Dusty rose';
+
+  @override
+  String get theme_manage => 'Create and manage themes';
+
+  @override
+  String get theme_mine => 'My themes';
+
+  @override
+  String get theme_ready => 'Built-in themes';
+
+  @override
+  String get theme_new_custom => 'New theme';
+
+  @override
+  String get theme_edit => 'Edit theme';
+
+  @override
+  String get theme_name => 'Theme name';
+
+  @override
+  String get theme_base => 'Base style';
+
+  @override
+  String get theme_light_part => 'Light mode';
+
+  @override
+  String get theme_dark_part => 'Dark mode';
+
+  @override
+  String get theme_accent => 'Accent color';
+
+  @override
+  String get theme_background => 'Background';
+
+  @override
+  String get theme_surface => 'Cards and dialogs';
+
+  @override
+  String get theme_preview => 'Preview';
+
+  @override
+  String get theme_preview_text => 'Sample text to check the contrast.';
+
+  @override
+  String get theme_apply => 'Use this theme';
+
+  @override
+  String get theme_share => 'Export theme';
+
+  @override
+  String get theme_import => 'Import a theme';
+
+  @override
+  String get theme_import_error => 'This file is not an Everary theme';
+
+  @override
+  String get theme_duplicate => 'Duplicate';
+
+  @override
+  String get theme_reset_color => 'Original color';
 }
