@@ -338,7 +338,7 @@ class _HomeAppBarState extends State<HomeAppBar> {
           ),
           additionalActions: [
             IconTextButton(
-              icon: const Icon(JwIcons.magnifying_glass),
+              icon: const Icon(JwIcons.square_magnifying_glass),
               text: i18n().qs_title,
               onPressed: (anchorContext) => showQuickSearch(context),
             ),

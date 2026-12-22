@@ -1772,7 +1772,6 @@ Widget _guard(Widget page) {
 }
 
 Future<T?> showPage<T>(Widget page) async {
-  page = _guard(page);
   // 0. On mémorise l'état des barres (nav bar + système) de la page ACTUELLE avant toute modification :
   //    la nouvelle page (ex: une vidéo qui force l'affichage de ses contrôles dans son initState) ne doit
   //    pas pouvoir fausser cette valeur. C'est elle qu'on restaure au retour.
@@ -1871,7 +1870,7 @@ Future<T?> showPage<T>(Widget page) async {
 
     // IMPORTANT : On récupère le résultat retourné par le push de GoRouter lorsqu'il fait un pop avec une valeur
     result = await GoRouter.of(context)
-        .push<T>('$rootBranch/sub-page', extra: page);
+        .push<T>('$rootBranch/sub-page', extra: _guard(page));
   }
 
   // 3. Après le retour en arrière (pop de l'utilisateur) : Restaurer l'état de la barre

@@ -296,6 +296,7 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
         final bool isBottomTransition =
             page is FullscreenAudioPage ||
             page is NotePage ||
+            (page is LockGate && page.child is NotePage) ||
             EverarySettings().pageTransition == 'bottom';
         final bool isRightTransition =
             EverarySettings().pageTransition == 'right';

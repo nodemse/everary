@@ -73,6 +73,9 @@ class _AutoBackupPageState extends State<AutoBackupPage> {
     }
   }
 
+  String _size(int bytes) =>
+      bytes < 1024 * 1024 ? '${(bytes / 1024).ceil()} Ko' : '${(bytes / 1024 / 1024).toStringAsFixed(1)} Mo';
+
   @override
   Widget build(BuildContext context) {
     final prefs = AppSharedPreferences().sharedPreferences;
@@ -123,7 +126,7 @@ class _AutoBackupPageState extends State<AutoBackupPage> {
           for (final file in _files)
             EveraryTile(
               title: DateFormat.yMMMEd(locale).add_Hm().format(file.lastModifiedSync()),
-              subtitle: '${(file.lengthSync() / 1024 / 1024).toStringAsFixed(1)} Mo',
+              subtitle: _size(file.lengthSync()),
               icon: JwIcons.arrow_circular_left_clock,
               dense: true,
               trailing: EveraryMenu(

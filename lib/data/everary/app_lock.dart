@@ -94,7 +94,7 @@ abstract final class AppLock {
     SecureVault.activeKeyId = null;
     await _rewrite();
     for (final keyring in await EveraryStore.instance.list(EveraryTypes.keyring)) {
-      await _secure.delete(key: 'everary_bio_${keyring.guid}');
+      await _forgetBiometricKey(keyring.guid);
       await EveraryStore.instance.delete(keyring.guid);
     }
     await AppSharedPreferences().sharedPreferences.remove(_keyPref);
@@ -122,15 +122,31 @@ abstract final class AppLock {
     }
   }
 
+  /// Le trousseau du système peut manquer (Linux sans service de secrets) : ce n'est pas bloquant.
+  static Future<void> _forgetBiometricKey(String keyId) async {
+    // Jamais sans biométrie : sous Linux sans service de secrets, l'appel arrête l'application
+    if (!biometric) return;
+    try {
+      await _secure.delete(key: 'everary_bio_$keyId');
+    } catch (e) {
+      AppLogger.logger.w('Trousseau du système : $e');
+    }
+  }
+
   static Future<bool> setBiometric(bool value) async {
     final keyId = SecureVault.activeKeyId;
     if (keyId == null) return false;
     if (value) {
       final key = SecureVault.keyOf(keyId);
       if (key == null || !await _authenticate()) return false;
-      await _secure.write(key: 'everary_bio_$keyId', value: base64Encode(key));
+      try {
+        await _secure.write(key: 'everary_bio_$keyId', value: base64Encode(key));
+      } catch (e) {
+        AppLogger.logger.w('Trousseau du système : $e');
+        return false;
+      }
     } else {
-      await _secure.delete(key: 'everary_bio_$keyId');
+      await _forgetBiometricKey(keyId);
     }
     await AppSharedPreferences().sharedPreferences.setBool(_bioPref, value);
     return true;

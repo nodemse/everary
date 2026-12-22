@@ -38,8 +38,12 @@ class _LockPageState extends State<LockPage> {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (warning != null) Text(warning),
+            if (warning != null) const SizedBox(height: AppSpacing.s16),
             for (var i = 0; i < labels.length; i++)
-              TextField(controller: controllers[i], obscureText: true, decoration: InputDecoration(labelText: labels[i])),
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.s8),
+                child: TextField(controller: controllers[i], obscureText: true, decoration: InputDecoration(labelText: labels[i])),
+              ),
           ],
         ),
       ),
