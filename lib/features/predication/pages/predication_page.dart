@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
+import 'package:everary/features/predication/pages/presentations_page.dart';
+import 'package:everary/features/predication/pages/agenda_page.dart';
+import 'package:everary/features/predication/pages/preaching_timer_page.dart';
 import 'package:everary/app/shell/app_page.dart';
 import 'package:everary/app/shell/main_app_bar.dart';
 import 'package:everary/core/ui/app_colors.dart';
@@ -500,6 +503,36 @@ class PredicationPageState extends State<PredicationPage> {
                   icon: JwIcons.chart_graph,
                   onTap: () {
                     showPage(const PredicationStatsPage());
+                  },
+                ),
+                _buildSimpleTile(
+                  context,
+                  greyColor,
+                  title: i18n().tm_title,
+                  subtitle: i18n().tm_subtitle,
+                  icon: JwIcons.stopwatch,
+                  onTap: () {
+                    showPage(const PreachingTimerPage());
+                  },
+                ),
+                _buildSimpleTile(
+                  context,
+                  greyColor,
+                  title: i18n().ag_title,
+                  subtitle: i18n().ag_subtitle,
+                  icon: JwIcons.calendar,
+                  onTap: () {
+                    showPage(const AgendaPage());
+                  },
+                ),
+                _buildSimpleTile(
+                  context,
+                  greyColor,
+                  title: i18n().pr_title,
+                  subtitle: i18n().pr_subtitle,
+                  icon: JwIcons.persons,
+                  onTap: () {
+                    showPage(const PresentationsPage());
                   },
                 ),
                 _buildSimpleTile(

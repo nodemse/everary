@@ -403,6 +403,18 @@
                 android:resource="@xml/widget_meeting_info" />
         </receiver>
 
+        <!-- Widget Chrono de prédication -->
+        <receiver android:name="TimerWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_timer_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_timer_info" />
+        </receiver>
+
         <!-- Widget Service -->
         <receiver android:name="MinistryWidgetProvider"
             android:exported="true"

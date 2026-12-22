@@ -43,4 +43,5 @@
     <string name="w_meetings">Worship</string>
     <string name="w_media">Library</string>
     <string name="w_search">Search</string>
+    <string name="widget_timer_label">Ministry timer</string>
 </resources>

@@ -1,0 +1,209 @@
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'package:everary/core/storage/app_shared_preferences.dart';
+import 'package:everary/core/ui/app_dimens.dart';
+import 'package:everary/core/ui/icons.dart';
+import 'package:everary/data/everary/everary_item.dart';
+import 'package:everary/data/everary/everary_store.dart';
+import 'package:everary/data/repositories/predication_repository.dart';
+import 'package:everary/features/predication/pages/agenda_notifications.dart';
+import 'package:everary/i18n/i18n.dart';
+import 'package:everary/shared/dialogs/app_dialogs.dart';
+import 'package:everary/shared/dialogs/everary_form.dart';
+import 'package:everary/shared/widgets/everary_ui.dart';
+
+Map<String, String> _kinds() => {
+  'outing': i18n().ag_outing,
+  'visit': i18n().ag_visit,
+  'study': i18n().ag_study,
+  'other': i18n().ag_other,
+};
+
+const Map<String, IconData> _icons = {
+  'outing': JwIcons.persons,
+  'visit': JwIcons.home,
+  'study': JwIcons.bible,
+  'other': JwIcons.calendar,
+};
+
+/// Choix de plusieurs contacts ; renvoie leurs noms.
+Future<List<String>?> _pickContacts(BuildContext context) async {
+  final persons = await PredicationRepository().getPersonsDirectory();
+  if (!context.mounted) return null;
+  final names = [for (final p in persons) '${p['FirstName'] ?? ''} ${p['LastName'] ?? ''}'.trim()]..removeWhere((n) => n.isEmpty);
+  final selected = <String>{};
+  final ok = await showAppDialog<bool>(
+    context: context,
+    titleText: i18n().ag_with,
+    content: StatefulBuilder(
+      builder: (context, setState) => SizedBox(
+        width: 400,
+        height: 350,
+        child: ListView(
+          children: [
+            for (final name in names)
+              CheckboxListTile(
+                title: Text(name),
+                value: selected.contains(name),
+                onChanged: (v) => setState(() => v == true ? selected.add(name) : selected.remove(name)),
+              ),
+          ],
+        ),
+      ),
+    ),
+    buttons: [
+      AppDialogButton(label: i18n().action_cancel_uppercase, result: false),
+      AppDialogButton(label: i18n().action_ok.toUpperCase(), result: true),
+    ],
+  );
+  return ok == true ? selected.toList() : null;
+}
+
+Future<void> editEvent(BuildContext context, {EveraryItem? item, DateTime? day}) async {
+  final event = item ?? EveraryItem(type: EveraryTypes.agendaEvent, data: {'reminder': true});
+  final values = await showEveraryForm(
+    context,
+    title: i18n().ag_new,
+    fields: [
+      FormFieldSpec('kind', i18n().ag_kind, kind: FieldKind.choice, choices: _kinds(), initial: item?.text('kind') ?? 'outing'),
+      FormFieldSpec('title', i18n().ag_name, initial: item?.text('title') ?? i18n().ag_outing, required: true),
+      FormFieldSpec('date', i18n().ag_date, kind: FieldKind.date, initial: item?.date ?? DateFormat('yyyy-MM-dd').format(day ?? DateTime.now()), required: true),
+      FormFieldSpec('time', i18n().ag_time, kind: FieldKind.time, initial: item?.text('time') ?? '09:30'),
+      FormFieldSpec('with', i18n().ag_with, initial: item?.text('with')),
+      FormFieldSpec('contacts', i18n().ag_with_pick, kind: FieldKind.toggle),
+      FormFieldSpec('place', i18n().ag_place, initial: item?.text('place')),
+      FormFieldSpec('notes', i18n().ag_notes, kind: FieldKind.multiline, initial: item?.text('notes')),
+      FormFieldSpec('reminder', i18n().ag_reminder, kind: FieldKind.toggle, initial: event.flag('reminder')),
+    ],
+  );
+  if (values == null) return;
+  if (values.remove('contacts') == true && context.mounted) {
+    final names = await _pickContacts(context);
+    if (names != null) {
+      values['with'] = {...'${values['with']}'.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty), ...names}.join(', ');
+    }
+  }
+  event.date = '${values.remove('date')}';
+  event.data.addAll(values);
+  await EveraryStore.instance.save(event);
+  await AgendaNotifications.reschedule();
+}
+
+class AgendaPage extends StatefulWidget {
+  const AgendaPage({super.key});
+
+  @override
+  State<AgendaPage> createState() => _AgendaPageState();
+}
+
+class _AgendaPageState extends State<AgendaPage> {
+  DateTime _selected = DateTime.now();
+
+  Widget _tile(BuildContext context, EveraryItem event) {
+    final date = event.dateTime ?? DateTime.now();
+    final locale = Localizations.localeOf(context).toString();
+    return EveraryTile(
+      title: event.locked ? '•••' : event.text('title'),
+      subtitle: [
+        '${DateFormat.MMMEd(locale).format(date)} ${event.text('time')}',
+        if (event.text('with').isNotEmpty) i18n().ag_notif_with(event.text('with')),
+        event.text('place'),
+      ].where((s) => s.isNotEmpty).join(' · '),
+      icon: _icons[event.text('kind')] ?? JwIcons.calendar,
+      dense: true,
+      onTap: () => editEvent(context, item: event),
+      trailing: EveraryMenu(
+        entries: {
+          i18n().action_delete: () async {
+            await EveraryStore.instance.delete(event.guid);
+            await AgendaNotifications.reschedule();
+          },
+        },
+      ),
+    );
+  }
+
+  Widget _settings(BuildContext context) {
+    final prefs = AppSharedPreferences().sharedPreferences;
+    return EveraryCard(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.s4),
+      child: Column(
+        children: [
+          SwitchListTile(
+            title: Text(i18n().ag_notifications),
+            subtitle: Text(i18n().ag_notifications_sub),
+            value: AgendaNotifications.enabled,
+            onChanged: (value) async {
+              await prefs.setBool(AgendaNotifications.enabledKey, value);
+              setState(() {});
+              await AgendaNotifications.reschedule();
+            },
+          ),
+          if (AgendaNotifications.enabled)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: Wrap(
+                spacing: AppSpacing.s8,
+                children: [
+                  for (final (value, label) in [
+                    ('hour', i18n().ag_lead_hour),
+                    ('evening', i18n().ag_lead_evening),
+                    ('both', i18n().ag_lead_both),
+                  ])
+                    ChoiceChip(
+                      label: Text(label),
+                      selected: AgendaNotifications.lead == value,
+                      onSelected: (_) async {
+                        await prefs.setString(AgendaNotifications.leadKey, value);
+                        setState(() {});
+                        await AgendaNotifications.reschedule();
+                      },
+                    ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return EveraryPage(
+      title: i18n().ag_title,
+      subTitle: i18n().ag_subtitle,
+      onAdd: () => editEvent(context, day: _selected),
+      body: EveraryListBuilder<List<EveraryItem>>(
+        load: () => EveraryStore.instance.list(EveraryTypes.agendaEvent),
+        builder: (context, events) {
+          final today = DateFormat('yyyy-MM-dd').format(DateTime.now());
+          final day = DateFormat('yyyy-MM-dd').format(_selected);
+          int order(EveraryItem a, EveraryItem b) => '${a.date} ${a.text('time')}'.compareTo('${b.date} ${b.text('time')}');
+          final sorted = [...events]..sort(order);
+          final ofDay = sorted.where((e) => e.date == day).toList();
+          final upcoming = sorted.where((e) => (e.date ?? '').compareTo(today) >= 0 && e.date != day).toList();
+          final past = sorted.where((e) => (e.date ?? '').compareTo(today) < 0 && e.date != day).toList().reversed.take(20).toList();
+          return ListView(
+            padding: const EdgeInsets.only(bottom: 90),
+            children: [
+              CalendarDatePicker(
+                initialDate: _selected,
+                firstDate: DateTime(2020),
+                lastDate: DateTime(2100),
+                onDateChanged: (date) => setState(() => _selected = date),
+              ),
+              for (final event in ofDay) _tile(context, event),
+              if (events.isEmpty) Padding(padding: const EdgeInsets.all(20), child: Text(i18n().ag_empty, textAlign: TextAlign.center)),
+              if (upcoming.isNotEmpty) EverarySectionTitle(i18n().ag_upcoming),
+              for (final event in upcoming) _tile(context, event),
+              if (past.isNotEmpty) EverarySectionTitle(i18n().ag_past),
+              for (final event in past) _tile(context, event),
+              _settings(context),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}

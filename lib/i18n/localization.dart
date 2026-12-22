@@ -11509,6 +11509,552 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{n} min'**
   String stats_minutes(String n);
+
+  /// No description provided for @tm_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chrono de prédication'**
+  String get tm_title;
+
+  /// No description provided for @tm_subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compter son temps et l’ajouter au rapport'**
+  String get tm_subtitle;
+
+  /// No description provided for @tm_start.
+  ///
+  /// In fr, this message translates to:
+  /// **'Démarrer'**
+  String get tm_start;
+
+  /// No description provided for @tm_pause.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pause'**
+  String get tm_pause;
+
+  /// No description provided for @tm_resume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reprendre'**
+  String get tm_resume;
+
+  /// No description provided for @tm_finish.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminer et ajouter au rapport'**
+  String get tm_finish;
+
+  /// No description provided for @tm_discard.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abandonner'**
+  String get tm_discard;
+
+  /// No description provided for @tm_hours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures'**
+  String get tm_hours;
+
+  /// No description provided for @tm_minutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Minutes'**
+  String get tm_minutes;
+
+  /// No description provided for @tm_note.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remarque'**
+  String get tm_note;
+
+  /// No description provided for @tm_added.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouté au rapport'**
+  String get tm_added;
+
+  /// No description provided for @tm_running.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get tm_running;
+
+  /// No description provided for @tm_paused.
+  ///
+  /// In fr, this message translates to:
+  /// **'En pause'**
+  String get tm_paused;
+
+  /// No description provided for @ag_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Agenda'**
+  String get ag_title;
+
+  /// No description provided for @ag_subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visites, cours bibliques et sorties'**
+  String get ag_subtitle;
+
+  /// No description provided for @ag_new.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau rendez-vous'**
+  String get ag_new;
+
+  /// No description provided for @ag_kind.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type'**
+  String get ag_kind;
+
+  /// No description provided for @ag_outing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sortie en prédication'**
+  String get ag_outing;
+
+  /// No description provided for @ag_visit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle visite'**
+  String get ag_visit;
+
+  /// No description provided for @ag_study.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cours biblique'**
+  String get ag_study;
+
+  /// No description provided for @ag_other.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get ag_other;
+
+  /// No description provided for @ag_name.
+  ///
+  /// In fr, this message translates to:
+  /// **'Intitulé'**
+  String get ag_name;
+
+  /// No description provided for @ag_date.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date'**
+  String get ag_date;
+
+  /// No description provided for @ag_time.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heure'**
+  String get ag_time;
+
+  /// No description provided for @ag_place.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lieu'**
+  String get ag_place;
+
+  /// No description provided for @ag_with.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec qui'**
+  String get ag_with;
+
+  /// No description provided for @ag_with_pick.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir dans mes contacts'**
+  String get ag_with_pick;
+
+  /// No description provided for @ag_notes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notes'**
+  String get ag_notes;
+
+  /// No description provided for @ag_reminder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Me le rappeler'**
+  String get ag_reminder;
+
+  /// No description provided for @ag_upcoming.
+  ///
+  /// In fr, this message translates to:
+  /// **'À venir'**
+  String get ag_upcoming;
+
+  /// No description provided for @ag_past.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passés'**
+  String get ag_past;
+
+  /// No description provided for @ag_empty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun rendez-vous.'**
+  String get ag_empty;
+
+  /// No description provided for @ag_notifications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications « avec qui je prêche »'**
+  String get ag_notifications;
+
+  /// No description provided for @ag_notifications_sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un rappel avant chaque rendez-vous'**
+  String get ag_notifications_sub;
+
+  /// No description provided for @ag_lead.
+  ///
+  /// In fr, this message translates to:
+  /// **'Me prévenir'**
+  String get ag_lead;
+
+  /// No description provided for @ag_lead_hour.
+  ///
+  /// In fr, this message translates to:
+  /// **'1 heure avant'**
+  String get ag_lead_hour;
+
+  /// No description provided for @ag_lead_evening.
+  ///
+  /// In fr, this message translates to:
+  /// **'La veille à 19 h'**
+  String get ag_lead_evening;
+
+  /// No description provided for @ag_lead_both.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les deux'**
+  String get ag_lead_both;
+
+  /// No description provided for @ag_notif_with.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec {names}'**
+  String ag_notif_with(String names);
+
+  /// No description provided for @pr_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Présentations'**
+  String get pr_title;
+
+  /// No description provided for @pr_subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Préparer ce que vous montrerez à chaque personne'**
+  String get pr_subtitle;
+
+  /// No description provided for @pr_new.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle présentation'**
+  String get pr_new;
+
+  /// No description provided for @pr_person.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personne'**
+  String get pr_person;
+
+  /// No description provided for @pr_topic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sujet'**
+  String get pr_topic;
+
+  /// No description provided for @pr_question.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question à poser'**
+  String get pr_question;
+
+  /// No description provided for @pr_verse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Verset'**
+  String get pr_verse;
+
+  /// No description provided for @pr_publication.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publication ou vidéo'**
+  String get pr_publication;
+
+  /// No description provided for @pr_link.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien jw.org'**
+  String get pr_link;
+
+  /// No description provided for @pr_open_verse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir le verset'**
+  String get pr_open_verse;
+
+  /// No description provided for @pr_open_link.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montrer la publication'**
+  String get pr_open_link;
+
+  /// No description provided for @pr_letter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire une lettre'**
+  String get pr_letter;
+
+  /// No description provided for @pr_empty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune présentation préparée.'**
+  String get pr_empty;
+
+  /// No description provided for @as_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes attributions'**
+  String get as_title;
+
+  /// No description provided for @as_subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sujets, dates, rappels et minuteur'**
+  String get as_subtitle;
+
+  /// No description provided for @as_new.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle attribution'**
+  String get as_new;
+
+  /// No description provided for @as_type.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type'**
+  String get as_type;
+
+  /// No description provided for @as_reading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecture de la Bible'**
+  String get as_reading;
+
+  /// No description provided for @as_initial.
+  ///
+  /// In fr, this message translates to:
+  /// **'Engager la conversation'**
+  String get as_initial;
+
+  /// No description provided for @as_follow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entretenir l’intérêt'**
+  String get as_follow;
+
+  /// No description provided for @as_disciples.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faire des disciples'**
+  String get as_disciples;
+
+  /// No description provided for @as_beliefs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Expliquer ses croyances'**
+  String get as_beliefs;
+
+  /// No description provided for @as_talk.
+  ///
+  /// In fr, this message translates to:
+  /// **'Discours'**
+  String get as_talk;
+
+  /// No description provided for @as_other.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get as_other;
+
+  /// No description provided for @as_topic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sujet'**
+  String get as_topic;
+
+  /// No description provided for @as_week.
+  ///
+  /// In fr, this message translates to:
+  /// **'Semaine'**
+  String get as_week;
+
+  /// No description provided for @as_duration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée (min)'**
+  String get as_duration;
+
+  /// No description provided for @as_assistant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Interlocuteur'**
+  String get as_assistant;
+
+  /// No description provided for @as_lesson.
+  ///
+  /// In fr, this message translates to:
+  /// **'Leçon'**
+  String get as_lesson;
+
+  /// No description provided for @as_prep.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notes de préparation'**
+  String get as_prep;
+
+  /// No description provided for @as_time.
+  ///
+  /// In fr, this message translates to:
+  /// **'{date} à {time}'**
+  String as_time(String date, String time);
+
+  /// No description provided for @as_around.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passage vers {time}'**
+  String as_around(String time);
+
+  /// No description provided for @as_no_congregation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez le jour et l’heure de la réunion de semaine dans votre assemblée'**
+  String get as_no_congregation;
+
+  /// No description provided for @as_timer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Minuteur'**
+  String get as_timer;
+
+  /// No description provided for @as_empty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune attribution à venir.'**
+  String get as_empty;
+
+  /// No description provided for @as_from_program.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir dans le programme'**
+  String get as_from_program;
+
+  /// No description provided for @as_program.
+  ///
+  /// In fr, this message translates to:
+  /// **'Horaire de la réunion de semaine'**
+  String get as_program;
+
+  /// No description provided for @as_program_sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures estimées d’après le cahier de la semaine'**
+  String get as_program_sub;
+
+  /// No description provided for @as_program_none.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le cahier de cette semaine n’est pas téléchargé'**
+  String get as_program_none;
+
+  /// No description provided for @as_reminder_body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Attribution le {date}'**
+  String as_reminder_body(String date);
+
+  /// No description provided for @an_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cahier d’assemblée'**
+  String get an_title;
+
+  /// No description provided for @an_subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notes par discours et bilan'**
+  String get an_subtitle;
+
+  /// No description provided for @an_new_event.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle assemblée'**
+  String get an_new_event;
+
+  /// No description provided for @an_event_name.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get an_event_name;
+
+  /// No description provided for @an_theme.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème'**
+  String get an_theme;
+
+  /// No description provided for @an_new_talk.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau discours'**
+  String get an_new_talk;
+
+  /// No description provided for @an_talk_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre du discours'**
+  String get an_talk_title;
+
+  /// No description provided for @an_speaker.
+  ///
+  /// In fr, this message translates to:
+  /// **'Orateur'**
+  String get an_speaker;
+
+  /// No description provided for @an_notes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notes'**
+  String get an_notes;
+
+  /// No description provided for @an_verses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versets (séparés par ;)'**
+  String get an_verses;
+
+  /// No description provided for @an_empty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune assemblée pour le moment.'**
+  String get an_empty;
+
+  /// No description provided for @an_takeaway.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que je veux appliquer'**
+  String get an_takeaway;
 }
 
 class _AppLocalizationsDelegate

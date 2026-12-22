@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:app_links/app_links.dart';
+import 'package:everary/features/predication/pages/preaching_timer_page.dart';
 import 'package:everary/app/shell/page_transition_override.dart';
 import 'package:archive/archive.dart';
 import 'package:material_ui/material_ui.dart';
@@ -369,6 +370,9 @@ class DeeplinkService {
           wtlocale: EverarySettings().workshipLanguage.value.symbol,
           date: convertDateTimeToIntDate(DateTime.now()).toString(),
         ).toString());
+        break;
+      case 'timer':
+        showPage(const PreachingTimerPage());
         break;
       case 'ministry':
         // L'onglet prédication peut être masqué dans les réglages : on retombe sur l'accueil

@@ -48,4 +48,5 @@
     <string name="w_meetings">Culte</string>
     <string name="w_media">Bibliothèque</string>
     <string name="w_search">Rechercher</string>
+    <string name="widget_timer_label">Chrono de prédication</string>
 </resources>

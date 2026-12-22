@@ -1,3 +1,4 @@
+import 'package:everary/features/predication/pages/agenda_page.dart';
 import 'package:everary/features/study/reading_plan.dart';
 import 'package:everary/features/study/reading_plan_page.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
@@ -6,8 +7,13 @@ import 'package:everary/shared/actions/page_navigation.dart';
 abstract final class EveraryLinks {
   static const String scheme = 'everary://';
   static const String reading = '${scheme}reading';
+  static const String agenda = '${scheme}agenda';
 
   static Future<void> open(String link) async {
+    if (link == agenda) {
+      showPage(const AgendaPage());
+      return;
+    }
     if (link != reading) return;
     final plan = await ReadingPlan.current();
     if (plan == null) {

@@ -6319,4 +6319,286 @@ class AppLocalizationsTl extends AppLocalizations {
   String stats_minutes(String n) {
     return '$n min';
   }
+
+  @override
+  String get tm_title => 'Ministry timer';
+
+  @override
+  String get tm_subtitle => 'Track your time and add it to the report';
+
+  @override
+  String get tm_start => 'Start';
+
+  @override
+  String get tm_pause => 'Pause';
+
+  @override
+  String get tm_resume => 'Resume';
+
+  @override
+  String get tm_finish => 'Finish and add to report';
+
+  @override
+  String get tm_discard => 'Discard';
+
+  @override
+  String get tm_hours => 'Hours';
+
+  @override
+  String get tm_minutes => 'Minutes';
+
+  @override
+  String get tm_note => 'Note';
+
+  @override
+  String get tm_added => 'Added to the report';
+
+  @override
+  String get tm_running => 'Running';
+
+  @override
+  String get tm_paused => 'Paused';
+
+  @override
+  String get ag_title => 'Schedule';
+
+  @override
+  String get ag_subtitle => 'Visits, studies and field service';
+
+  @override
+  String get ag_new => 'New appointment';
+
+  @override
+  String get ag_kind => 'Type';
+
+  @override
+  String get ag_outing => 'Field service';
+
+  @override
+  String get ag_visit => 'Return visit';
+
+  @override
+  String get ag_study => 'Bible study';
+
+  @override
+  String get ag_other => 'Other';
+
+  @override
+  String get ag_name => 'Title';
+
+  @override
+  String get ag_date => 'Date';
+
+  @override
+  String get ag_time => 'Time';
+
+  @override
+  String get ag_place => 'Place';
+
+  @override
+  String get ag_with => 'With';
+
+  @override
+  String get ag_with_pick => 'Pick from my contacts';
+
+  @override
+  String get ag_notes => 'Notes';
+
+  @override
+  String get ag_reminder => 'Remind me';
+
+  @override
+  String get ag_upcoming => 'Upcoming';
+
+  @override
+  String get ag_past => 'Past';
+
+  @override
+  String get ag_empty => 'No appointment.';
+
+  @override
+  String get ag_notifications => '“Who I’m going with” notifications';
+
+  @override
+  String get ag_notifications_sub => 'A reminder before each appointment';
+
+  @override
+  String get ag_lead => 'Notify me';
+
+  @override
+  String get ag_lead_hour => '1 hour before';
+
+  @override
+  String get ag_lead_evening => 'The day before at 7 pm';
+
+  @override
+  String get ag_lead_both => 'Both';
+
+  @override
+  String ag_notif_with(String names) {
+    return 'With $names';
+  }
+
+  @override
+  String get pr_title => 'Presentations';
+
+  @override
+  String get pr_subtitle => 'Prepare what to show each person';
+
+  @override
+  String get pr_new => 'New presentation';
+
+  @override
+  String get pr_person => 'Person';
+
+  @override
+  String get pr_topic => 'Topic';
+
+  @override
+  String get pr_question => 'Question to ask';
+
+  @override
+  String get pr_verse => 'Verse';
+
+  @override
+  String get pr_publication => 'Publication or video';
+
+  @override
+  String get pr_link => 'jw.org link';
+
+  @override
+  String get pr_open_verse => 'Open the verse';
+
+  @override
+  String get pr_open_link => 'Show the publication';
+
+  @override
+  String get pr_letter => 'Write a letter';
+
+  @override
+  String get pr_empty => 'No presentation yet.';
+
+  @override
+  String get as_title => 'My assignments';
+
+  @override
+  String get as_subtitle => 'Topics, dates, reminders and timer';
+
+  @override
+  String get as_new => 'New assignment';
+
+  @override
+  String get as_type => 'Type';
+
+  @override
+  String get as_reading => 'Bible reading';
+
+  @override
+  String get as_initial => 'Starting a conversation';
+
+  @override
+  String get as_follow => 'Following up';
+
+  @override
+  String get as_disciples => 'Making disciples';
+
+  @override
+  String get as_beliefs => 'Explaining your beliefs';
+
+  @override
+  String get as_talk => 'Talk';
+
+  @override
+  String get as_other => 'Other';
+
+  @override
+  String get as_topic => 'Topic';
+
+  @override
+  String get as_week => 'Week';
+
+  @override
+  String get as_duration => 'Duration (min)';
+
+  @override
+  String get as_assistant => 'Assistant';
+
+  @override
+  String get as_lesson => 'Lesson';
+
+  @override
+  String get as_prep => 'Preparation notes';
+
+  @override
+  String as_time(String date, String time) {
+    return '$date at $time';
+  }
+
+  @override
+  String as_around(String time) {
+    return 'Your part around $time';
+  }
+
+  @override
+  String get as_no_congregation =>
+      'Set the midweek meeting day and time in your congregation';
+
+  @override
+  String get as_timer => 'Timer';
+
+  @override
+  String get as_empty => 'No upcoming assignment.';
+
+  @override
+  String get as_from_program => 'Pick from the program';
+
+  @override
+  String get as_program => 'Midweek meeting timetable';
+
+  @override
+  String get as_program_sub => 'Estimated times from this week’s workbook';
+
+  @override
+  String get as_program_none => 'This week’s workbook is not downloaded';
+
+  @override
+  String as_reminder_body(String date) {
+    return 'Assignment on $date';
+  }
+
+  @override
+  String get an_title => 'Assembly notebook';
+
+  @override
+  String get an_subtitle => 'Notes per talk and summary';
+
+  @override
+  String get an_new_event => 'New assembly';
+
+  @override
+  String get an_event_name => 'Name';
+
+  @override
+  String get an_theme => 'Theme';
+
+  @override
+  String get an_new_talk => 'New talk';
+
+  @override
+  String get an_talk_title => 'Talk title';
+
+  @override
+  String get an_speaker => 'Speaker';
+
+  @override
+  String get an_notes => 'Notes';
+
+  @override
+  String get an_verses => 'Verses (separated by ;)';
+
+  @override
+  String get an_empty => 'No assembly yet.';
+
+  @override
+  String get an_takeaway => 'What I want to apply';
 }

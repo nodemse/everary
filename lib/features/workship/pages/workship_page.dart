@@ -1,4 +1,6 @@
 import 'package:collection/collection.dart';
+import 'package:everary/features/workship/pages/assembly_notes_page.dart';
+import 'package:everary/features/workship/pages/assignments_page.dart';
 import 'package:everary/features/study/meeting_prep_page.dart';
 import 'package:everary/shared/dialogs/share_dialog.dart';
 import 'package:material_ui/material_ui.dart';
@@ -667,12 +669,22 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
             ),
           ],
         ),
-        Center(
-          child: OutlinedButton.icon(
-            icon: const Icon(JwIcons.check),
-            label: Text(i18n().prep_title),
-            onPressed: () => showPage(const MeetingPrepPage()),
-          ),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: AppSpacing.s8,
+          runSpacing: AppSpacing.s8,
+          children: [
+            OutlinedButton.icon(
+              icon: const Icon(JwIcons.check),
+              label: Text(i18n().prep_title),
+              onPressed: () => showPage(const MeetingPrepPage()),
+            ),
+            OutlinedButton.icon(
+              icon: const Icon(JwIcons.microphone),
+              label: Text(i18n().as_title),
+              onPressed: () => showPage(const AssignmentsPage()),
+            ),
+          ],
         ),
         const SizedBox(height: AppSpacing.s15),
         if (memorialDay != null) ...[
@@ -803,6 +815,14 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+          Center(
+            child: OutlinedButton.icon(
+              icon: const Icon(JwIcons.text_pencil),
+              label: Text(i18n().an_title),
+              onPressed: () => showPage(const AssemblyNotesPage()),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.s16),
         orderedCards[0],
         const SizedBox(height: 25),
         orderedCards[1],
