@@ -6223,4 +6223,106 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get img_share => 'Share image';
+
+  @override
+  String get resume_title => 'Resume reading';
+
+  @override
+  String get home_customize => 'Customize home';
+
+  @override
+  String get home_customize_hint => 'Drag to reorder, switch off to hide';
+
+  @override
+  String get home_banner => 'Banner';
+
+  @override
+  String get home_daily => 'Daily text';
+
+  @override
+  String get home_resume => 'Resume reading';
+
+  @override
+  String get home_articles => 'Articles';
+
+  @override
+  String get home_favorites => 'Favorites';
+
+  @override
+  String get home_frequent => 'Frequently used';
+
+  @override
+  String get home_toolbox => 'Teaching toolbox';
+
+  @override
+  String get home_news => 'What’s new';
+
+  @override
+  String get home_online => 'Online';
+
+  @override
+  String get tts_title => 'Read aloud';
+
+  @override
+  String get tts_speed => 'Speed';
+
+  @override
+  String get tts_nothing => 'No text to read on this page';
+
+  @override
+  String get prep_title => 'Prepare the meetings';
+
+  @override
+  String get prep_subtitle => 'The week on one screen';
+
+  @override
+  String prep_percent(String n) {
+    return '$n% prepared';
+  }
+
+  @override
+  String get prep_open => 'Open';
+
+  @override
+  String get prep_none =>
+      'This week’s content is not downloaded. Open the Meetings tab to download it.';
+
+  @override
+  String prep_week_total(String n) {
+    return 'Week $n% prepared';
+  }
+
+  @override
+  String get stats_title => 'Study statistics';
+
+  @override
+  String get stats_subtitle => 'Reading time, streaks and goal';
+
+  @override
+  String get stats_today => 'Today';
+
+  @override
+  String get stats_week => 'Last 7 days';
+
+  @override
+  String get stats_month => 'Last 30 days';
+
+  @override
+  String get stats_streak => 'Current streak';
+
+  @override
+  String get stats_best => 'Best streak';
+
+  @override
+  String stats_days(String n) {
+    return '$n d';
+  }
+
+  @override
+  String get stats_goal => 'Daily goal';
+
+  @override
+  String stats_minutes(String n) {
+    return '$n min';
+  }
 }

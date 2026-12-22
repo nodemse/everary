@@ -1,4 +1,5 @@
 import 'package:collection/collection.dart';
+import 'package:everary/features/study/meeting_prep_page.dart';
 import 'package:everary/shared/dialogs/share_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
@@ -665,6 +666,13 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
               icon: Icon(JwIcons.chevron_right),
             ),
           ],
+        ),
+        Center(
+          child: OutlinedButton.icon(
+            icon: const Icon(JwIcons.check),
+            label: Text(i18n().prep_title),
+            onPressed: () => showPage(const MeetingPrepPage()),
+          ),
         ),
         const SizedBox(height: AppSpacing.s15),
         if (memorialDay != null) ...[

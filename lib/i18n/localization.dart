@@ -11323,6 +11323,192 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Partager l’image'**
   String get img_share;
+
+  /// No description provided for @resume_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reprendre la lecture'**
+  String get resume_title;
+
+  /// No description provided for @home_customize.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personnaliser l’accueil'**
+  String get home_customize;
+
+  /// No description provided for @home_customize_hint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Glissez pour réordonner, désactivez pour masquer'**
+  String get home_customize_hint;
+
+  /// No description provided for @home_banner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bannière'**
+  String get home_banner;
+
+  /// No description provided for @home_daily.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte du jour'**
+  String get home_daily;
+
+  /// No description provided for @home_resume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reprendre la lecture'**
+  String get home_resume;
+
+  /// No description provided for @home_articles.
+  ///
+  /// In fr, this message translates to:
+  /// **'Articles'**
+  String get home_articles;
+
+  /// No description provided for @home_favorites.
+  ///
+  /// In fr, this message translates to:
+  /// **'Favoris'**
+  String get home_favorites;
+
+  /// No description provided for @home_frequent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publications fréquentes'**
+  String get home_frequent;
+
+  /// No description provided for @home_toolbox.
+  ///
+  /// In fr, this message translates to:
+  /// **'Instruments pour enseigner'**
+  String get home_toolbox;
+
+  /// No description provided for @home_news.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveautés'**
+  String get home_news;
+
+  /// No description provided for @home_online.
+  ///
+  /// In fr, this message translates to:
+  /// **'En ligne'**
+  String get home_online;
+
+  /// No description provided for @tts_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecture vocale'**
+  String get tts_title;
+
+  /// No description provided for @tts_speed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vitesse'**
+  String get tts_speed;
+
+  /// No description provided for @tts_nothing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun texte à lire sur cette page'**
+  String get tts_nothing;
+
+  /// No description provided for @prep_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Préparer les réunions'**
+  String get prep_title;
+
+  /// No description provided for @prep_subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'La semaine sur un seul écran'**
+  String get prep_subtitle;
+
+  /// No description provided for @prep_percent.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} % préparé'**
+  String prep_percent(String n);
+
+  /// No description provided for @prep_open.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir'**
+  String get prep_open;
+
+  /// No description provided for @prep_none.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le contenu de cette semaine n’est pas téléchargé. Ouvrez l’onglet Réunions pour le télécharger.'**
+  String get prep_none;
+
+  /// No description provided for @prep_week_total.
+  ///
+  /// In fr, this message translates to:
+  /// **'Semaine préparée à {n} %'**
+  String prep_week_total(String n);
+
+  /// No description provided for @stats_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statistiques d’étude'**
+  String get stats_title;
+
+  /// No description provided for @stats_subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Temps de lecture, séries et objectif'**
+  String get stats_subtitle;
+
+  /// No description provided for @stats_today.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd’hui'**
+  String get stats_today;
+
+  /// No description provided for @stats_week.
+  ///
+  /// In fr, this message translates to:
+  /// **'7 derniers jours'**
+  String get stats_week;
+
+  /// No description provided for @stats_month.
+  ///
+  /// In fr, this message translates to:
+  /// **'30 derniers jours'**
+  String get stats_month;
+
+  /// No description provided for @stats_streak.
+  ///
+  /// In fr, this message translates to:
+  /// **'Série en cours'**
+  String get stats_streak;
+
+  /// No description provided for @stats_best.
+  ///
+  /// In fr, this message translates to:
+  /// **'Meilleure série'**
+  String get stats_best;
+
+  /// No description provided for @stats_days.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} j'**
+  String stats_days(String n);
+
+  /// No description provided for @stats_goal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Objectif quotidien'**
+  String get stats_goal;
+
+  /// No description provided for @stats_minutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} min'**
+  String stats_minutes(String n);
 }
 
 class _AppLocalizationsDelegate

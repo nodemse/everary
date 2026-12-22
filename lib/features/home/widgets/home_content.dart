@@ -1,5 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/shared/actions/page_navigation.dart';
+import 'package:everary/i18n/i18n.dart';
+import 'package:everary/features/home/widgets/resume_reading_card.dart';
+import 'package:everary/features/home/pages/customize_home_page.dart';
+import 'package:everary/features/home/home_layout.dart';
+import 'package:everary/core/ui/icons.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/utils/user_activity.dart';
@@ -38,6 +44,23 @@ class HomeContent extends StatelessWidget {
               : SizedBox(height: h),
         );
 
+    final Widget line = SliverToBoxAdapter(
+      child: Divider(height: 0.8, thickness: 1, color: isDark ? Colors.grey[800] : Colors.grey[400]),
+    );
+
+    // Sections : ordre et visibilité choisis par l'utilisateur
+    final Map<String, List<Widget>> sections = {
+      'banner': [_section(const AppBanner()), _section(const LinearProgress())],
+      'daily': [_section(const DailyTextWidget()), line],
+      'resume': [_section(const ResumeReadingCard())],
+      'articles': [_section(const ArticlesWidget()), gap(AppSpacing.s30)],
+      'favorites': [_section(const FavoritesSection())],
+      'frequent': [_section(FrequentlyUsedSection(sizeDivider: sizeDivider)), gap(sizeDivider)],
+      'toolbox': [_section(const TeachingToolboxSection()), gap(sizeDivider)],
+      'news': [_section(const WhatsNewSection()), const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.s4)), gap(sizeDivider)],
+      'online': [_section(const OnlineSection())],
+    };
+
     // Chaque section gère elle-même son skeleton (chargement + debugForceSkeletons).
     return NotificationListener<ScrollUpdateNotification>(
       // Les travaux lourds du démarrage attendent que l'utilisateur arrête de faire défiler
@@ -45,32 +68,28 @@ class HomeContent extends StatelessWidget {
         UserActivity.markScroll();
         return false;
       },
-      child: CustomScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        slivers: [
-          _section(const AppBanner()),
-          _section(const LinearProgress()),
-          _section(const DailyTextWidget()),
-          SliverToBoxAdapter(
-            child: Divider(
-              height: 0.8,
-              thickness: 1,
-              color: isDark ? Colors.grey[800] : Colors.grey[400],
-            ),
-          ),
-          _section(const ArticlesWidget()),
-          gap(AppSpacing.s30),
-          _section(const FavoritesSection()),
-          _section(FrequentlyUsedSection(sizeDivider: sizeDivider)),
-          gap(sizeDivider),
-          _section(const TeachingToolboxSection()),
-          gap(sizeDivider),
-          _section(const WhatsNewSection()),
-          const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.s4)),
-          gap(sizeDivider),
-          _section(const OnlineSection()),
-          SliverToBoxAdapter(child: SizedBox(height: contentPadding)),
-        ],
+      child: ValueListenableBuilder<int>(
+        valueListenable: HomeLayout.changes,
+        builder: (context, _, _) {
+          final layout = HomeLayout.load();
+          return CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              for (final id in layout.order)
+                if (!layout.hidden.contains(id)) ...sections[id]!,
+              SliverToBoxAdapter(
+                child: Center(
+                  child: TextButton.icon(
+                    icon: const Icon(JwIcons.gear),
+                    label: Text(i18n().home_customize),
+                    onPressed: () => showPage(const CustomizeHomePage()),
+                  ),
+                ),
+              ),
+              SliverToBoxAdapter(child: SizedBox(height: contentPadding)),
+            ],
+          );
+        },
       ),
     );
   }

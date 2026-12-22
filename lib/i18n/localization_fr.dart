@@ -6256,4 +6256,107 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get img_share => 'Partager l’image';
+
+  @override
+  String get resume_title => 'Reprendre la lecture';
+
+  @override
+  String get home_customize => 'Personnaliser l’accueil';
+
+  @override
+  String get home_customize_hint =>
+      'Glissez pour réordonner, désactivez pour masquer';
+
+  @override
+  String get home_banner => 'Bannière';
+
+  @override
+  String get home_daily => 'Texte du jour';
+
+  @override
+  String get home_resume => 'Reprendre la lecture';
+
+  @override
+  String get home_articles => 'Articles';
+
+  @override
+  String get home_favorites => 'Favoris';
+
+  @override
+  String get home_frequent => 'Publications fréquentes';
+
+  @override
+  String get home_toolbox => 'Instruments pour enseigner';
+
+  @override
+  String get home_news => 'Nouveautés';
+
+  @override
+  String get home_online => 'En ligne';
+
+  @override
+  String get tts_title => 'Lecture vocale';
+
+  @override
+  String get tts_speed => 'Vitesse';
+
+  @override
+  String get tts_nothing => 'Aucun texte à lire sur cette page';
+
+  @override
+  String get prep_title => 'Préparer les réunions';
+
+  @override
+  String get prep_subtitle => 'La semaine sur un seul écran';
+
+  @override
+  String prep_percent(String n) {
+    return '$n % préparé';
+  }
+
+  @override
+  String get prep_open => 'Ouvrir';
+
+  @override
+  String get prep_none =>
+      'Le contenu de cette semaine n’est pas téléchargé. Ouvrez l’onglet Réunions pour le télécharger.';
+
+  @override
+  String prep_week_total(String n) {
+    return 'Semaine préparée à $n %';
+  }
+
+  @override
+  String get stats_title => 'Statistiques d’étude';
+
+  @override
+  String get stats_subtitle => 'Temps de lecture, séries et objectif';
+
+  @override
+  String get stats_today => 'Aujourd’hui';
+
+  @override
+  String get stats_week => '7 derniers jours';
+
+  @override
+  String get stats_month => '30 derniers jours';
+
+  @override
+  String get stats_streak => 'Série en cours';
+
+  @override
+  String get stats_best => 'Meilleure série';
+
+  @override
+  String stats_days(String n) {
+    return '$n j';
+  }
+
+  @override
+  String get stats_goal => 'Objectif quotidien';
+
+  @override
+  String stats_minutes(String n) {
+    return '$n min';
+  }
 }

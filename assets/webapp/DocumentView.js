@@ -2168,6 +2168,28 @@ function setThemeCss(css) {
     style.textContent = css || '';
 }
 
+// Lecture vocale : paragraphes de la page affichée, sans les appels de notes ni de renvois
+function getReadingText() {
+    const article = pageCenter?.querySelector('article');
+    if (!article) return [];
+    const nodes = Array.from(article.querySelectorAll('[data-pid]'));
+    return (nodes.length ? nodes : [article]).map((node, index) => {
+        const copy = node.cloneNode(true);
+        copy.querySelectorAll('a.fn, a.b, a.m, sup, textarea, input, .note-indicator').forEach(el => el.remove());
+        return { index, text: (copy.textContent || '').replace(/\s+/g, ' ').trim() };
+    }).filter(p => p.text);
+}
+
+function highlightReading(index) {
+    document.querySelectorAll('.everary-reading').forEach(el => el.classList.remove('everary-reading'));
+    const article = pageCenter?.querySelector('article');
+    if (!article || index < 0) return;
+    const node = article.querySelectorAll('[data-pid]')[index];
+    if (!node) return;
+    node.classList.add('everary-reading');
+    node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
 function changeStyleAndColorIndex(styleIndex, colorIndex) {
     currentStyleIndex = styleIndex;
     setColorIndex(styleIndex, colorIndex);

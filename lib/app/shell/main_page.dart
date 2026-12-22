@@ -1,3 +1,4 @@
+import 'package:everary/features/study/study_tracker.dart';
 import 'package:everary/data/everary/everary_links.dart';
 import 'package:everary/app/services/cloud/feedback_notifier.dart';
 import 'package:everary/app/services/media/media_kit_setup.dart';
@@ -239,6 +240,7 @@ class MainPageState extends State<MainPage> {
   }
 
   void _checkPendingNotification() {
+    StudyTracker.start();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final prefs = AppSharedPreferences().sharedPreferences;
       final pendingUrl = prefs.getString('pending_notification_url');

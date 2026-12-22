@@ -1,3 +1,4 @@
+import 'package:everary/features/study/read_aloud.dart';
 import 'package:everary/features/widgets/services/home_widget_pin.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:everary/shared/services/bars_scroll.dart';
@@ -850,6 +851,14 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                         },
                       ),
                     
+                    // LECTURE VOCALE
+                    if (ReadAloud.supported)
+                      IconTextButton(
+                        text: i18n().tts_title,
+                        icon: const Icon(JwIcons.speaker),
+                        onPressed: (anchorContext) => ReadAloud.start(context, _controller, widget.publication.mepsLanguage.primaryIetfCode ?? ''),
+                      ),
+
                     // PARAMÈTRES TEXTE
                     IconTextButton(
                       text: i18n().action_text_settings,

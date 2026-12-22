@@ -1,3 +1,4 @@
+import 'package:everary/features/study/read_aloud.dart';
 import 'package:everary/shared/services/bars_scroll.dart';
 import 'package:collection/collection.dart';
 import 'package:everary/shared/dialogs/share_dialog.dart';
@@ -350,6 +351,12 @@ class DailyTextControlsOverlayState extends State<DailyTextControlsOverlay> {
                         ),
                       
                       // PARAMÈTRES TEXTE
+                      if (ReadAloud.supported)
+                        IconTextButton(
+                          text: i18n().tts_title,
+                          icon: const Icon(JwIcons.speaker),
+                          onPressed: (anchorContext) => ReadAloud.start(context, _controller, widget.publication.mepsLanguage.primaryIetfCode ?? ''),
+                        ),
                       IconTextButton(
                         text: i18n().action_text_settings,
                         icon: const Icon(JwIcons.text_size),

@@ -159,6 +159,7 @@ class HistoryDatabase {
         "Type": "document",
         "NavigationBottomBarIndex": GlobalKeyService.mainPageKey.currentState!.currentNavigationBottomBarIndex.value
       });
+      changes.value++;
     }
   }
 
@@ -196,6 +197,7 @@ class HistoryDatabase {
         "Type": "chapter",
         "NavigationBottomBarIndex": GlobalKeyService.mainPageKey.currentState!.currentNavigationBottomBarIndex.value
       });
+      changes.value++;
     }
   }
 
@@ -228,6 +230,7 @@ class HistoryDatabase {
         "Type": "datedText",
         "NavigationBottomBarIndex": GlobalKeyService.mainPageKey.currentState!.currentNavigationBottomBarIndex.value
       });
+      changes.value++;
     }
   }
 
@@ -301,6 +304,7 @@ class HistoryDatabase {
         "Type": "video",
         "NavigationBottomBarIndex": GlobalKeyService.mainPageKey.currentState!.currentNavigationBottomBarIndex.value,
       });
+      changes.value++;
     }
   }
   
@@ -366,6 +370,7 @@ class HistoryDatabase {
         "Type": "audio",
         "NavigationBottomBarIndex": GlobalKeyService.mainPageKey.currentState!.currentNavigationBottomBarIndex.value
       });
+      changes.value++;
     }
   }
 
@@ -490,61 +495,7 @@ class HistoryDatabase {
                         onTap: () async {
                           Navigator.of(context).pop();
                     
-                          if (item["Type"] == "video") {
-                            final video = await MediatorDatabase().getMediaItem(
-                              keySymbol: item['KeySymbol'] as String?,
-                              track: item['Track'] as int?,
-                              documentId: item['DocumentId'] as int?,
-                              issueTagNumber: item['IssueTagNumber'] as int?,
-                              mepsLanguage: item['MepsLanguageId'],
-                              isVideo: true,
-                            );
-                            video?.showPlayer(mainContext);
-                          } else if (item["Type"] == "audio") {
-                            final audio = await MediatorDatabase().getMediaItem(
-                              keySymbol: item['KeySymbol'] as String?,
-                              track: item['Track'] as int?,
-                              documentId: item['DocumentId'] as int?,
-                              issueTagNumber: item['IssueTagNumber'] as int?,
-                              mepsLanguage: item['MepsLanguageId'],
-                              isVideo: false,
-                            );
-                            audio?.showPlayer(mainContext);
-                          } else if (item["Type"] == "chapter") {
-                            showChapterView(
-                              mainContext,
-                              item["KeySymbol"],
-                              item["MepsLanguageId"],
-                              item["BookNumber"],
-                              item["ChapterNumber"],
-                              firstVerseNumber: item["StartBlockIdentifier"],
-                              lastVerseNumber: item["EndBlockIdentifier"],
-                            );
-                          } else if (item["Type"] == "document" && '${item["ArticleLink"] ?? ''}'.isNotEmpty) {
-                            // Article jw.org : même lecteur que la recherche, les nouveautés, les liens…
-                            showPageArticle(
-                              item["DisplayTitle"] ?? '',
-                              item["ArticleLink"],
-                              language: MepsLanguages.fromId(item["MepsLanguageId"] as int?),
-                            );
-                          } else if (item["Type"] == "document") {
-                            showDocumentPage(
-                              mainContext,
-                              item["DocumentId"],
-                              item["MepsLanguageId"],
-                              startParagraphId: item["StartBlockIdentifier"],
-                              endParagraphId: item["EndBlockIdentifier"],
-                              launchInWeb: false,
-                            );
-                          } else if (item["Type"] == "datedText") {
-                            showDailyText(
-                              mainContext,
-                              item["FirstDatedTextOffset"],
-                              item["LastDatedTextOffset"],
-                              item["KeySymbol"],
-                              item["MepsLanguageId"],
-                            );
-                          }
+                          await openHistoryItem(mainContext, item);
                         },
                         child: Directionality(
                           textDirection: item["IsRTL"] == 1 ? TextDirection.rtl : TextDirection.ltr,
@@ -617,6 +568,68 @@ class HistoryDatabase {
         ),
       ],
     );
+  }
+
+  /// Incrémenté à chaque nouvelle entrée (carte « Reprendre la lecture »).
+  static final ValueNotifier<int> changes = ValueNotifier<int>(0);
+
+  /// Rouvre une entrée de l'historique là où elle se trouvait.
+  static Future<void> openHistoryItem(BuildContext mainContext, Map<String, dynamic> item) async {
+                          if (item["Type"] == "video") {
+                            final video = await MediatorDatabase().getMediaItem(
+                              keySymbol: item['KeySymbol'] as String?,
+                              track: item['Track'] as int?,
+                              documentId: item['DocumentId'] as int?,
+                              issueTagNumber: item['IssueTagNumber'] as int?,
+                              mepsLanguage: item['MepsLanguageId'],
+                              isVideo: true,
+                            );
+                            video?.showPlayer(mainContext);
+                          } else if (item["Type"] == "audio") {
+                            final audio = await MediatorDatabase().getMediaItem(
+                              keySymbol: item['KeySymbol'] as String?,
+                              track: item['Track'] as int?,
+                              documentId: item['DocumentId'] as int?,
+                              issueTagNumber: item['IssueTagNumber'] as int?,
+                              mepsLanguage: item['MepsLanguageId'],
+                              isVideo: false,
+                            );
+                            audio?.showPlayer(mainContext);
+                          } else if (item["Type"] == "chapter") {
+                            showChapterView(
+                              mainContext,
+                              item["KeySymbol"],
+                              item["MepsLanguageId"],
+                              item["BookNumber"],
+                              item["ChapterNumber"],
+                              firstVerseNumber: item["StartBlockIdentifier"],
+                              lastVerseNumber: item["EndBlockIdentifier"],
+                            );
+                          } else if (item["Type"] == "document" && '${item["ArticleLink"] ?? ''}'.isNotEmpty) {
+                            // Article jw.org : même lecteur que la recherche, les nouveautés, les liens…
+                            showPageArticle(
+                              item["DisplayTitle"] ?? '',
+                              item["ArticleLink"],
+                              language: MepsLanguages.fromId(item["MepsLanguageId"] as int?),
+                            );
+                          } else if (item["Type"] == "document") {
+                            showDocumentPage(
+                              mainContext,
+                              item["DocumentId"],
+                              item["MepsLanguageId"],
+                              startParagraphId: item["StartBlockIdentifier"],
+                              endParagraphId: item["EndBlockIdentifier"],
+                              launchInWeb: false,
+                            );
+                          } else if (item["Type"] == "datedText") {
+                            showDailyText(
+                              mainContext,
+                              item["FirstDatedTextOffset"],
+                              item["LastDatedTextOffset"],
+                              item["KeySymbol"],
+                              item["MepsLanguageId"],
+                            );
+                          }
   }
 
   IconData getIcon(Map item, Publication? pub) {

@@ -2348,3 +2348,9 @@ body.no-highlights [block-range-id] {
     content-visibility: auto;
     contain-intrinsic-size: auto 140px;
 }
+
+/* Paragraphe en cours de lecture vocale */
+.everary-reading {
+    background-color: rgba(128, 160, 220, 0.18);
+    border-radius: 6px;
+}
