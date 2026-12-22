@@ -9932,26 +9932,146 @@ function attachDialogAudioButton(group, beforeNode, item) {
     } catch (e) { /* sans audio : rien à afficher */ }
 }
 
+// Les vidéos du guide de recherche (type 4) sont présentées avec les médias
+function moveGuideVideosToMedias(verseInfo) {
+    if (!Array.isArray(verseInfo.guide)) return;
+    const guides = [];
+    verseInfo.guide.forEach(guideGroup => {
+        if (guideGroup.commentaryType === 4 && Array.isArray(guideGroup.items)) {
+            if (!verseInfo.medias) verseInfo.medias = [];
+            guideGroup.items.forEach(item => {
+                verseInfo.medias.push({
+                    ...item,
+                    label: item.label || '',
+                    imagePath: item.imagePath || '',
+                    href: item.href || null,
+                    linkHref: null,
+                    isVideo: true,
+                });
+            });
+        }
+        else {
+            guides.push(guideGroup);
+        }
+    });
+    verseInfo.guide = guides;
+}
+
+// Renvois d'un verset (onglet « Renvois »)
+function createVerseRefsBlock(item) {
+    const block = document.createElement('div');
+    block.style.cssText = 'padding: 10px 16px 6px;';
+
+    const title = document.createElement('div');
+    title.className = 'article-header-bar-subtitle';
+    title.textContent = item.title;
+    block.appendChild(title);
+
+    const list = document.createElement('div');
+    list.style.cssText = 'display:flex; flex-direction:column; gap:10px; padding:8px 0; font-size:1.1em;';
+    (item.refs || []).forEach(ref => {
+        const link = document.createElement('a');
+        link.className = 'b base-link';
+        link.setAttribute('href', ref.href);
+        link.textContent = ref.text;
+        list.appendChild(link);
+    });
+    block.appendChild(list);
+    setupLinksListeners(block, null);
+    return block;
+}
+
+// Onglets de la fenêtre d'un verset. Les données sont chargées après l'affichage du texte,
+// et seuls les onglets qui ont du contenu apparaissent.
+async function addVerseStudyTabs(article, dialogContent, textPanel, dialogData, tabState) {
+    const verse = (dialogData.verses || []).find(v => v.isVerseExisting && v.bookNumber != null && v.firstVerseNumber != null);
+    if (!verse) return;
+
+    const request = {
+        keySymbol: verse.keySymbol,
+        mepsLanguageId: verse.mepsLanguageId,
+        bookNumber: verse.bookNumber,
+        chapterNumber: verse.chapterNumber,
+        firstVerse: verse.firstVerseNumber,
+        lastVerse: verse.lastChapterNumber && verse.lastChapterNumber !== verse.chapterNumber
+            ? verse.firstVerseNumber
+            : verse.lastVerseNumber
+    };
+    const study = await window.webview_plus?.callHandler('fetchVerseStudy', request);
+    if (!study || !textPanel.isConnected) return;
+    moveGuideVideosToMedias(study);
+
+    const tabs = [
+        ['text', 'jwi-bible'],
+        ['commentary', 'jwi-bible-speech-balloon'],
+        ['refs', 'jwi-cross-reference'],
+        ['guide', 'jwi-publications-pile'],
+        ['medias', 'jwi-image-stack'],
+        ['footnotes', 'jwi-bible-quote'],
+        ['versions', 'jwi-bible-comparison'],
+        ['notes', 'jwi-text-pencil'],
+    ].filter(([key]) => key === 'text' || (study[key] || []).length > 0);
+    if (tabs.length < 2) return;
+
+    const bar = document.createElement('div');
+    bar.className = 'verse-info-tab-bar verse-study-tab-bar';
+    const panel = document.createElement('div');
+    const href = `verse-study-${verse.bookNumber}-${verse.chapterNumber}-${verse.firstVerseNumber}`;
+
+    const show = (key) => {
+        tabState.current = key;
+        bar.querySelectorAll('button').forEach(b => b.classList.toggle('is-active', b.dataset.tab === key));
+        textPanel.style.display = key === 'text' ? '' : 'none';
+        panel.style.display = key === 'text' ? 'none' : '';
+        panel.innerHTML = '';
+        if (key === 'text') {
+            repositionAllNotes(textPanel);
+            return;
+        }
+        tabState.expanded = tabState.expanded || {};
+        buildVerseInfoDialogOptions(article, study, href, verse.firstVerseNumber, false, {
+            dialogState: { currentTab: key, expandedStates: tabState.expanded },
+            singleTab: key,
+        }).contentRenderer(panel);
+    };
+
+    tabs.forEach(([key, iconClass]) => {
+        const button = document.createElement('button');
+        button.classList.add('jwf-jw-icons-all', iconClass, 'verse-info-tab-btn');
+        button.dataset.tab = key;
+        button.addEventListener('click', () => show(key));
+        bar.appendChild(button);
+    });
+
+    dialogContent.insertBefore(bar, textPanel);
+    dialogContent.appendChild(panel);
+    show(tabs.some(([key]) => key === tabState.current) ? tabState.current : 'text');
+}
+
 function showVerseDialog(article, dialogData, payload, replace, linkRect, isNewWindow) {
     showDialog(buildVerseDialogOptions(article, dialogData, payload, replace, linkRect, isNewWindow));
 }
 
 // Construit les options du dialogue des versets (aussi utilisé pour le rafraîchissement)
-function buildVerseDialogOptions(article, dialogData, payload, replace, linkRect, isNewWindow) {
+function buildVerseDialogOptions(article, dialogData, payload, replace, linkRect, isNewWindow, tabState = { current: 'text' }) {
     return {
         title: dialogData.title,
         allTitles: dialogData.allTitles,
         type: 'verse',
         refreshOptions: async () => {
             const freshData = await fetchVersesData(payload);
-            return freshData ? buildVerseDialogOptions(article, freshData, payload, true, linkRect, false) : null;
+            return freshData ? buildVerseDialogOptions(article, freshData, payload, true, linkRect, false, tabState) : null;
         },
         article: article,
         replace: replace,
         isNewWindow: isNewWindow,
         href: payload.clicked,
         linkRect: linkRect,
-        contentRenderer: (contentContainer) => {
+        contentRenderer: (dialogContent) => {
+            const contentContainer = document.createElement('div');
+            dialogContent.appendChild(contentContainer);
+            addVerseStudyTabs(article, dialogContent, contentContainer, dialogData, tabState);
+
             const twoVerseContainer = document.createElement('div');
             twoVerseContainer.className = 'bibleVerseContainer2Columns';
         
@@ -10332,6 +10452,12 @@ function buildVerseInfoDialogOptions(article, verseInfo, href, pid, replace, opt
                     label: t('label_commentary')
                 },
                 {
+                    key: 'refs',
+                    iconClass: 'jwi-cross-reference',
+                    i18nKey: 'marginalReferences',
+                    label: t('marginalReferences')
+                },
+                {
                     key: 'medias',
                     iconClass: 'jwi-image-stack',
                     i18nKey: 'label_medias',
@@ -10363,37 +10489,12 @@ function buildVerseInfoDialogOptions(article, verseInfo, href, pid, replace, opt
                 },
             ];
 
-            // --- EXTRACTION : Si le groupe a un commentaryType === 4, on déplace tout vers medias ---
-            if (Array.isArray(verseInfo.guide)) {
-                const originalGuides = [];
-                
-                verseInfo.guide.forEach(guideGroup => {
-                    if (guideGroup.commentaryType === 4 && Array.isArray(guideGroup.items)) {
-                        if (!verseInfo.medias) verseInfo.medias = [];
-        
-                        guideGroup.items.forEach(item => {
-                            verseInfo.medias.push({
-                            ...item,
-                            label: item.label || "",
-                            imagePath: item.imagePath || "",
-                            href: item.href || null,
-                            linkHref: null,
-                            isVideo: true,
-                            });
-                        });
-                    } 
-                    else {
-                        originalGuides.push(guideGroup);
-                    }
-                });
-        
-                verseInfo.guide = originalGuides;
-            }
+            moveGuideVideosToMedias(verseInfo);
 
             // 1. Filtrer les onglets pour n'afficher que ceux qui ont du contenu.
             const filteredTabs = tabsDefinition.filter(tab => {
                 const items = verseInfo[tab.key] || [];
-                return items.length > 0;
+                return items.length > 0 && (!opts.singleTab || tab.key === opts.singleTab);
             });
 
             const hasTabBar = filteredTabs.length > 1;
@@ -10482,7 +10583,10 @@ function buildVerseInfoDialogOptions(article, verseInfo, href, pid, replace, opt
                     items.forEach((item) => {
                         let isLast = items.indexOf(item) === items.length - 1;
 
-                        if (key === 'commentary') {
+                        if (key === 'refs') {
+                            dynamicContent.appendChild(createVerseRefsBlock(item));
+                        }
+                        else if (key === 'commentary') {
                             const articleCommentary = document.createElement('div');
                             articleCommentary.id = 'commentary-dialog';
                             articleCommentary.dataset.studyNote = '1'; // toucher une note d'étude n'ouvre plus le document

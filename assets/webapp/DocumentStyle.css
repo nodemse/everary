@@ -694,6 +694,17 @@ body.cc-theme--dark .publication-extract-cover.is-icon {
     border-bottom: 2px solid var(--verse-tab-btn-color);
 }
 
+.verse-study-tab-bar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.verse-study-tab-bar .verse-info-tab-btn {
+    padding: 8px 2px;
+    font-size: 24px;
+}
+
 .verse-info-section-header {
     padding: 10px 12px 6px;
     font-size: 11px;

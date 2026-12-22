@@ -1636,3 +1636,50 @@ Future<int> _marginalSymbolCount(dynamic db) async {
 
 /// 1..N -> 1..N, puis N+1 -> 1 (a), N+2 -> 2 (b), etc.
 int _wrapMarginalSymbolId(int index, int count) => ((index - 1) % count) + 1;
+
+/// Renvois marginaux d'un seul verset, au format [{text, href}] (dialog d'un verset).
+Future<List<Map<String, dynamic>>> fetchSingleVerseMarginalRefs(
+  Database db,
+  Publication bible,
+  int book,
+  int chapter,
+  int verse,
+) async {
+  try {
+    final ids = await _getChapterIds(db, bible, book, chapter);
+    if (ids == null || ids.firstCitationId == null || ids.lastCitationId == null) return [];
+    if (!await checkIfColumnsExists(db, 'BibleCitation', ['MarginalClassification'])) return [];
+
+    final rows = await db.rawQuery(
+      '''
+      SELECT FirstBibleVerseId, LastBibleVerseId
+      FROM BibleCitation
+      WHERE BibleCitationId BETWEEN ? AND ? AND BlockNumber = ? AND MarginalClassification BETWEEN 1 AND 3
+      ORDER BY BibleCitationId
+    ''',
+      [ids.firstCitationId, ids.lastCitationId, verse],
+    );
+    if (rows.isEmpty) return [];
+
+    final chapters = await _getBibleChapters(db, bible);
+    List<int>? locate(int id) {
+      for (final row in chapters) {
+        if (id >= row[0] && id <= row[1]) return [row[2], row[3], id - row[0] + 1];
+      }
+      return null;
+    }
+
+    final cited = <List<int>>[];
+    for (final row in rows) {
+      final first = row['FirstBibleVerseId'] as int?;
+      if (first == null) continue;
+      final from = locate(first);
+      final to = locate(row['LastBibleVerseId'] as int? ?? first);
+      if (from != null && to != null) cited.add([...from, ...to]);
+    }
+    return _buildMarginalRefs(cited, bible, bible.mepsLanguage.primaryIetfCode ?? '');
+  } catch (e) {
+    debugPrint('Verset : renvois : $e');
+    return [];
+  }
+}
