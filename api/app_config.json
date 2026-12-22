@@ -3,51 +3,51 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "2.4.0",
+    "lastVersion": "2.4.1",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-4-0-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.4.0/everary-2-4-0-arm64-v8a.apk"
+          "name": "everary-2-4-1-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.4.1/everary-2-4-1-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-4-0-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.4.0/everary-2-4-0-armeabi-v7a.apk"
+          "name": "everary-2-4-1-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.4.1/everary-2-4-1-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-4-0-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.4.0/everary-2-4-0-x86_64.apk"
+          "name": "everary-2-4-1-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.4.1/everary-2-4-1-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-4-0.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.4.0/everary-2-4-0.msix",
+        "name": "everary-2-4-1.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.4.1/everary-2-4-1.msix",
         "setup": {
-          "name": "everary-2-4-0-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.4.0/everary-2-4-0-windows-setup.exe"
+          "name": "everary-2-4-1-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.4.1/everary-2-4-1-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-4-0-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.4.0/everary-2-4-0-windows-portable.exe"
+          "name": "everary-2-4-1-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.4.1/everary-2-4-1-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-4-0.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.4.0/everary-2-4-0.msix"
+          "name": "everary-2-4-1.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.4.1/everary-2-4-1.msix"
         }
       },
       "linux": {
-        "name": "everary-2-4-0.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.4.0/everary-2-4-0.AppImage"
+        "name": "everary-2-4-1.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.4.1/everary-2-4-1.AppImage"
       },
       "macos": {
-        "name": "everary-2-4-0.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.4.0/everary-2-4-0.dmg"
+        "name": "everary-2-4-1.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.4.1/everary-2-4-1.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.4.0 (20/12/2026)\n\n- **Surlignage** – Étendre un surlignage en reprenant son dernier mot ne supprime plus le reste : l'ancien bloc est fusionné dans le nouveau.\n- **Notes** – Un appui long sur l'icône d'une note n'ouvre plus la liste des notes en double (une fenêtre de plus). Une note n'a plus qu'une seule icône par page : plus de note « doublée ». Appuyer sur une note dans le dialog de base ne le ferme plus, la page défile jusqu'à la note.\n- **Barres** – Retour d'une page de document défilée : la barre du bas revient. À l'ouverture d'une vidéo (ou d'une image / d'un audio plein écran), la barre grise et le lecteur audio ne s'affichent plus une seconde par-dessus.\n- **Lecteur audio plein écran** – Les barres système ont la couleur du fond.\n- **Sous-titres et paroles** – Menu « Paramètres » comme sur la page document (plein écran, barres système, mode lecture, masquer les surlignages, blocage horizontal). Les barres suivent le réglage « conserver les barres système ».\n- **Page document** – Les réglages d'affichage sont dans un seul sous-menu.\n- **Réglages** – Les deux menus « Affichage » sont fusionnés. Le choix entre fenêtre et panneau du bas est supprimé : c'est toujours le panneau du bas.\n- **Retours (bugs et suggestions)** – Une vidéo (50 Mo maximum) peut être jointe. Les administrateurs ont un bouton « Exporter pour l'IA » qui copie tout le forum en Markdown. Le bucket Supabase `feedback-videos` doit être créé une fois (`scripts/feedback_videos_bucket.sql`).\n- **Imports** – Le dialog de progression d'un import se ferme toujours lui-même, même si un autre dialog (mise à jour) s'est ouvert entre-temps. Android propose Everary pour les fichiers `.bin` et `.zip` (le type est reconnu d'après le contenu).\n- **Animations de page** – Ouvrir l'app depuis un widget ne supprime l'animation que pour la première page ; les suivantes sont animées normalement."
+    "changelog": "##### 📢 Mise à jour – v2.4.1 (21/12/2026)\n\n##### Forum\n- **Sondages** – Un administrateur crée un sondage (2 à 10 choix, choix unique ou multiple), le clôture ou le supprime ; tout le monde vote depuis le haut du forum.\n- **Notifications** – « J'aime » et commentaires sont signalés tant que l'application tourne, et à sa réouverture.\n- **Présentation** – Cartes à la hauteur de leur contenu, avec auteur, état, image et boutons.\n- **Non résolus par défaut**, et l'export pour l'IA ne contient que les retours en attente ou planifiés.\n\n##### Fenêtres et navigation\n- **Position de chaque onglet** – Ouvrir un lien ne ramène plus l'onglet précédent tout en haut.\n- **Appui long sur une note** dans une fenêtre : elle s'ouvre dans une nouvelle fenêtre.\n- **Retour sur un document** : la barre du bas ne disparaît plus une seconde.\n- **Sous-titres et versions** : les barres glissent avec le défilement, comme sur un document.\n- **Réunions** : le titre ouvre un sélecteur de semaines (dates de chaque semaine).\n- **Playlists** : le menu « + » passe au-dessus de la barre du bas et a ses icônes."
   },
   "resources": {
     "fonts": {
