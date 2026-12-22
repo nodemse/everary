@@ -1,3 +1,4 @@
+import 'package:everary/data/everary/sensitive_fields.dart';
 /// Modèles correspondant aux tables `NewVisit` et `NewVisitMap`.
 ///
 /// Chemin conseillé : lib/data/models/userdata/new_visit.dart
@@ -59,7 +60,7 @@ class NewVisitMap {
       blockType: (map['BlockType'] as int?) ?? 0,
       blockIdentifier: map['BlockIdentifier'] as int?,
       accompanyingPerson: map['AccompanyingPerson'] as int?,
-      notes: map['Notes'] as String?,
+      notes: SensitiveFields.open(map['Notes'] as String?),
     );
   }
 
@@ -72,7 +73,7 @@ class NewVisitMap {
       'BlockType': blockType,
       'BlockIdentifier': blockIdentifier,
       'AccompanyingPerson': accompanyingPerson,
-      'Notes': notes,
+      'Notes': SensitiveFields.seal(notes),
     };
   }
 }

@@ -9,7 +9,7 @@ import android.os.Looper
 import android.provider.OpenableColumns
 import android.view.ActionMode
 import android.view.Menu
-import com.ryanheise.audioservice.AudioServiceActivity
+import com.ryanheise.audioservice.AudioServiceFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
@@ -18,7 +18,7 @@ import java.io.InputStream
 import java.util.UUID
 import java.util.concurrent.Executors
 
-class MainActivity : AudioServiceActivity() {
+class MainActivity : AudioServiceFragmentActivity() {
 
     companion object {
         // ⚠️ Doit être identique à DeeplinkService.platform côté Dart

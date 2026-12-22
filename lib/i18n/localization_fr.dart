@@ -6643,4 +6643,138 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get an_takeaway => 'Ce que je veux appliquer';
+
+  @override
+  String get lock_title => 'Verrouillage et chiffrement';
+
+  @override
+  String get lock_subtitle =>
+      'Code ou empreinte pour la prédication et les notes';
+
+  @override
+  String get lock_enable => 'Activer le verrouillage';
+
+  @override
+  String get lock_disable => 'Désactiver le verrouillage';
+
+  @override
+  String get lock_code => 'Code (4 caractères minimum)';
+
+  @override
+  String get lock_code_again => 'Confirmer le code';
+
+  @override
+  String get lock_current => 'Code actuel';
+
+  @override
+  String get lock_wrong => 'Code incorrect';
+
+  @override
+  String get lock_mismatch => 'Les deux codes sont différents';
+
+  @override
+  String get lock_short => 'Le code est trop court';
+
+  @override
+  String get lock_warning =>
+      'Sans ce code, les données chiffrées sont perdues définitivement : personne ne peut les récupérer. Notez-le en lieu sûr.';
+
+  @override
+  String get lock_scope =>
+      'Sont chiffrés : adresses, téléphones, e-mails et remarques des contacts, notes de visites, de cours et de prédication, territoires, lettres, présentations et agenda. Les noms et vos notes d’étude ne sont pas chiffrés.';
+
+  @override
+  String get lock_predication => 'Protéger la prédication';
+
+  @override
+  String get lock_notes => 'Protéger la page Personnel et les notes';
+
+  @override
+  String get lock_biometric => 'Déverrouiller avec l’empreinte ou le visage';
+
+  @override
+  String get lock_now => 'Verrouiller maintenant';
+
+  @override
+  String get lock_enter => 'Saisissez votre code';
+
+  @override
+  String get lock_unlock => 'Déverrouiller';
+
+  @override
+  String get lock_working => 'Chiffrement en cours…';
+
+  @override
+  String get bk_title => 'Sauvegarde automatique';
+
+  @override
+  String get bk_subtitle => 'Copies régulières avec historique';
+
+  @override
+  String get bk_frequency => 'Fréquence';
+
+  @override
+  String get bk_never => 'Désactivée';
+
+  @override
+  String get bk_daily => 'Chaque jour';
+
+  @override
+  String get bk_weekly => 'Chaque semaine';
+
+  @override
+  String get bk_drive => 'Envoyer aussi sur Google Drive';
+
+  @override
+  String get bk_drive_sub =>
+      'Remplace la sauvegarde Drive par la dernière copie';
+
+  @override
+  String get bk_now => 'Sauvegarder maintenant';
+
+  @override
+  String get bk_done => 'Sauvegarde créée';
+
+  @override
+  String get bk_failed => 'La sauvegarde a échoué';
+
+  @override
+  String get bk_history => 'Historique';
+
+  @override
+  String get bk_empty => 'Aucune sauvegarde pour le moment.';
+
+  @override
+  String get bk_restore => 'Restaurer';
+
+  @override
+  String get bk_restore_confirm =>
+      'Les données actuelles seront remplacées par cette sauvegarde. Continuer ?';
+
+  @override
+  String get bk_restored => 'Sauvegarde restaurée';
+
+  @override
+  String get bk_local =>
+      'Les copies restent dans l’application : désinstaller Everary les efface. Exportez-en une ou activez Google Drive pour la garder ailleurs.';
+
+  @override
+  String get bk_export => 'Exporter';
+
+  @override
+  String get qs_title => 'Recherche rapide';
+
+  @override
+  String get qs_hint => 'Jean 3:16, publication, fonction…';
+
+  @override
+  String get qs_verse => 'Ouvrir le verset';
+
+  @override
+  String qs_everywhere(String query) {
+    return 'Rechercher « $query » partout';
+  }
+
+  @override
+  String get qs_feature => 'Fonction';
 }

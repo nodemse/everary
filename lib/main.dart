@@ -5,6 +5,7 @@ import 'dart:ui' show FlutterView;
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:everary/data/everary/app_lock.dart';
 import 'package:everary/core/ui/linux_smooth_wheel.dart';
 import 'package:everary/core/utils/linux_desktop_integration.dart';
 import 'package:flutter/src/foundation/_features.dart' show isWindowingEnabled;
@@ -229,6 +230,7 @@ Future<void> _initializeServices(bool isMainWindow) async {
 
   SharedPreferences.setPrefix(_kSharedPrefsPrefix);
   await AppSharedPreferences().initialize();
+  AppLock.init();
 
   if (isMainWindow) {
     // N'attend plus que la base MEPS : la webapp et le thumbnail sont copiés en arrière-plan.

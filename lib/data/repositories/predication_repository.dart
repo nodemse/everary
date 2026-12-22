@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:sqflite/sqflite.dart';
 
+import 'package:everary/data/everary/secure_vault.dart';
+import 'package:everary/data/everary/sensitive_fields.dart';
 import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/data/models/ministry_goal_status.dart';
 import 'package:everary/data/models/userdata/bible_study.dart';
@@ -100,7 +102,7 @@ class PredicationRepository {
       args.add(congregationId);
     }
 
-    return _db.rawQuery('''
+    return SensitiveFields.openRows(await _db.rawQuery('''
       SELECT p.*, c.Name AS CongregationName, pcl.DeviceContactId,
         (SELECT s.StatusType FROM PersonStatus s
           WHERE s.PersonId = p.PersonId
@@ -116,7 +118,7 @@ class PredicationRepository {
       LEFT JOIN PersonContactLink pcl ON pcl.PersonId = p.PersonId
       WHERE ${where.join(' AND ')}
       ORDER BY p.LastName ASC, p.FirstName ASC
-    ''', args);
+    ''', args));
   }
 
   Future<List<Map<String, dynamic>>> getBibleStudentsDirectory({
@@ -133,7 +135,7 @@ class PredicationRepository {
       args.addAll(['%${search.trim()}%', '%${search.trim()}%']);
     }
 
-    return _db.rawQuery('''
+    return SensitiveFields.openRows(await _db.rawQuery('''
       SELECT 
         p.*, 
         c.Name AS CongregationName, 
@@ -144,15 +146,15 @@ class PredicationRepository {
       LEFT JOIN PersonContactLink pcl ON pcl.PersonId = p.PersonId
       WHERE ${where.join(' AND ')}
       ORDER BY p.LastName ASC, p.FirstName ASC
-    ''', args);
+    ''', args));
   }
 
   Future<List<Map<String, dynamic>>> getCongregationsRaw() async {
-    return _db.query(
+    return SensitiveFields.openRows(await _db.query(
       'Congregation',
       columns: ['CongregationId', 'Name'],
       orderBy: 'Name ASC',
-    );
+    ));
   }
 
   Future<void> linkPersonToDeviceContact(
@@ -174,12 +176,12 @@ class PredicationRepository {
   }
 
   Future<String?> getLinkedDeviceContactId(int personId) async {
-    final rows = await _db.query(
+    final rows = SensitiveFields.openRows(await _db.query(
       'PersonContactLink',
       where: 'PersonId = ?',
       whereArgs: [personId],
       limit: 1,
-    );
+    ));
     return rows.isEmpty ? null : rows.first['DeviceContactId'] as String?;
   }
 
@@ -211,12 +213,12 @@ class PredicationRepository {
   }
 
   Future<bool> _isDeviceContactAlreadyLinked(String deviceContactId) async {
-    final rows = await _db.query(
+    final rows = SensitiveFields.openRows(await _db.query(
       'PersonContactLink',
       where: 'DeviceContactId = ?',
       whereArgs: [deviceContactId],
       limit: 1,
-    );
+    ));
     return rows.isNotEmpty;
   }
 
@@ -306,12 +308,12 @@ class PredicationRepository {
   // ---------------------------------------------------------------------
 
   Future<List<PersonStatus>> getPersonStatuses(int personId) async {
-    final rows = await _db.query(
+    final rows = SensitiveFields.openRows(await _db.query(
       'PersonStatus',
       where: 'PersonId = ?',
       whereArgs: [personId],
       orderBy: 'StartDate DESC',
-    );
+    ));
     return rows.map(PersonStatus.fromMap).toList();
   }
 
@@ -334,31 +336,31 @@ class PredicationRepository {
   /// Donne le statut "Proclamateur baptisé" (sans date de début) si la
   /// personne n'a encore aucun statut.
   Future<void> ensureDefaultStatus(int personId) async {
-    final rows = await _db.query(
+    final rows = SensitiveFields.openRows(await _db.query(
       'PersonStatus',
       where: 'PersonId = ?',
       whereArgs: [personId],
       limit: 1,
-    );
+    ));
     if (rows.isEmpty) await addPersonStatus(personId, defaultStatusType);
   }
 
-  Future<List<Map<String, dynamic>>> getPersonStatusRows(int personId) {
-    return _db.query(
+  Future<List<Map<String, dynamic>>> getPersonStatusRows(int personId) async {
+    return SensitiveFields.openRows(await _db.query(
       'PersonStatus',
       where: 'PersonId = ?',
       whereArgs: [personId],
       orderBy: 'EndDate IS NULL DESC, StartDate DESC',
-    );
+    ));
   }
 
-  Future<List<Map<String, dynamic>>> getPersonRoleRows(int personId) {
-    return _db.query(
+  Future<List<Map<String, dynamic>>> getPersonRoleRows(int personId) async {
+    return SensitiveFields.openRows(await _db.query(
       'PersonRole',
       where: 'PersonId = ?',
       whereArgs: [personId],
       orderBy: 'EndDate IS NULL DESC, StartDate DESC',
-    );
+    ));
   }
 
   Future<void> updatePersonStatusPeriod(
@@ -497,12 +499,12 @@ class PredicationRepository {
   // ---------------------------------------------------------------------
 
   Future<int> getBibleStudyCount() async {
-    final rows = await _db.rawQuery('SELECT COUNT(*) AS c FROM BibleStudy');
+    final rows = SensitiveFields.openRows(await _db.rawQuery('SELECT COUNT(*) AS c FROM BibleStudy'));
     return Sqflite.firstIntValue(rows) ?? 0;
   }
 
   Future<List<Map<String, dynamic>>> getBibleStudiesWithStudents() async {
-    return _db.rawQuery('''
+    return SensitiveFields.openRows(await _db.rawQuery('''
       SELECT bs.*, p.FirstName, p.LastName, p.Address, p.PhoneNumber,
         (SELECT l.Title FROM BibleStudyMap bsm
          JOIN Location l ON l.LocationId = bsm.LocationId
@@ -511,7 +513,7 @@ class PredicationRepository {
       FROM BibleStudy bs
       JOIN Person p ON p.PersonId = bs.StudentId
       ORDER BY bs.Date DESC, p.LastName ASC
-    ''');
+    '''));
   }
 
   /// Crée (ou récupère si déjà existant) le cours biblique d'une personne.
@@ -562,7 +564,7 @@ class PredicationRepository {
   Future<List<Map<String, dynamic>>> getBibleStudySessions(
     int bibleStudyId,
   ) async {
-    return _db.rawQuery(
+    return SensitiveFields.openRows(await _db.rawQuery(
       '''
       SELECT bsm.*, l.Title AS LocationTitle, l.KeySymbol, l.IssueTagNumber, l.MepsLanguage, l.DocumentId
       FROM BibleStudyMap bsm
@@ -571,7 +573,7 @@ class PredicationRepository {
       ORDER BY bsm.Date DESC, bsm.BibleStudyMapId DESC
     ''',
       [bibleStudyId],
-    );
+    ));
   }
 
   /// Enregistre une séance dont la publication/document/repère viennent
@@ -615,7 +617,7 @@ class PredicationRepository {
     String? notes,
     bool isCompleted = false,
   }) async {
-    final locationId = await _insertFreeTextLocation(notes ?? 'Séance');
+    final locationId = await _insertFreeTextLocation(SecureVault.activeKeyId == null ? notes ?? 'Séance' : 'Séance');
 
     await _db.insert(
       'BibleStudyMap',
@@ -650,7 +652,7 @@ class PredicationRepository {
         'Date': dateTime.toIso8601String(),
         'DurationTicks': durationToTicks(duration),
         'IsCompleted': isCompleted ? 1 : 0,
-        'Notes': notes,
+        'Notes': SensitiveFields.seal(notes),
       },
       where: 'BibleStudyMapId = ?',
       whereArgs: [bibleStudyMapId],
@@ -672,13 +674,13 @@ class PredicationRepository {
   }
 
   Future<void> _recomputeBibleStudyAggregates(int bibleStudyId) async {
-    final rows = await _db.rawQuery(
+    final rows = SensitiveFields.openRows(await _db.rawQuery(
       '''
       SELECT COALESCE(SUM(DurationTicks), 0) AS total, MAX(Date) AS lastDate
       FROM BibleStudyMap WHERE BibleStudyId = ?
     ''',
       [bibleStudyId],
-    );
+    ));
 
     final total = (rows.first['total'] as int?) ?? 0;
     final lastDate = rows.first['lastDate'] as String?;
@@ -718,12 +720,12 @@ class PredicationRepository {
   // ---------------------------------------------------------------------
 
   Future<int> getNewVisitCount() async {
-    final rows = await _db.rawQuery('SELECT COUNT(*) AS c FROM NewVisit');
+    final rows = SensitiveFields.openRows(await _db.rawQuery('SELECT COUNT(*) AS c FROM NewVisit'));
     return Sqflite.firstIntValue(rows) ?? 0;
   }
 
   Future<List<Map<String, dynamic>>> getVisitsWithPersons() async {
-    return _db.rawQuery('''
+    return SensitiveFields.openRows(await _db.rawQuery('''
       SELECT nv.*, p.FirstName, p.LastName, p.Address, p.PhoneNumber,
         (SELECT MAX(Date) FROM NewVisitMap WHERE NewVisitId = nv.NewVisitId) AS LastVisitDate,
         (SELECT COUNT(*) FROM NewVisitMap WHERE NewVisitId = nv.NewVisitId) AS VisitCount,
@@ -734,7 +736,7 @@ class PredicationRepository {
       FROM NewVisit nv
       JOIN Person p ON p.PersonId = nv.PersonId
       ORDER BY LastVisitDate DESC, p.LastName ASC
-    ''');
+    '''));
   }
 
   Future<int> createOrGetVisitForPerson(int personId) async {
@@ -775,16 +777,16 @@ class PredicationRepository {
     final me = await getOrCreateMePerson();
     final todayStr = DateTime.now().toIso8601String().split('T').first;
 
-    return _db.query(
+    return SensitiveFields.openRows(await _db.query(
       'PersonStatus',
       where: 'PersonId = ? AND StartDate > ?',
       whereArgs: [me.personId, todayStr],
       orderBy: 'StartDate ASC',
-    );
+    ));
   }
 
   Future<List<Map<String, dynamic>>> getVisitSessions(int newVisitId) async {
-    return _db.rawQuery(
+    return SensitiveFields.openRows(await _db.rawQuery(
       '''
       SELECT nvm.*, l.Title AS LocationTitle, l.KeySymbol, l.IssueTagNumber, l.MepsLanguage, l.DocumentId
       FROM NewVisitMap nvm
@@ -793,7 +795,7 @@ class PredicationRepository {
       ORDER BY nvm.Date DESC, nvm.NewVisitMapId DESC
     ''',
       [newVisitId],
-    );
+    ));
   }
 
   /// Enregistre une visite dont la publication/document/repère viennent
@@ -828,7 +830,7 @@ class PredicationRepository {
     required DateTime dateTime,
     String? notes,
   }) async {
-    final locationId = await _insertFreeTextLocation(notes ?? 'Visite');
+    final locationId = await _insertFreeTextLocation(SecureVault.activeKeyId == null ? notes ?? 'Visite' : 'Visite');
 
     await _db.insert(
       'NewVisitMap',
@@ -850,7 +852,7 @@ class PredicationRepository {
   }) async {
     await _db.update(
       'NewVisitMap',
-      {'Date': dateTime.toIso8601String(), 'Notes': notes},
+      {'Date': dateTime.toIso8601String(), 'Notes': SensitiveFields.seal(notes)},
       where: 'NewVisitMapId = ?',
       whereArgs: [newVisitMapId],
     );
@@ -987,7 +989,7 @@ class PredicationRepository {
       'Date': date.toIso8601String(),
       'DurationTicks': _ticksFromHoursMinutes(hours, minutes),
       'CreditTicks': _ticksFromHoursMinutes(creditHours, creditMinutes),
-      'Notes': notes,
+      'Notes': SensitiveFields.seal(notes),
     });
 
     // Insertion des compagnons avec qui on a prêché
@@ -1028,7 +1030,7 @@ class PredicationRepository {
         'Date': date.toIso8601String(),
         'DurationTicks': _ticksFromHoursMinutes(hours, minutes),
         'CreditTicks': _ticksFromHoursMinutes(creditHours, creditMinutes),
-        'Notes': notes,
+        'Notes': SensitiveFields.seal(notes),
       },
       where: 'MinistryTimeEntryId = ?',
       whereArgs: [ministryTimeEntryId],
@@ -1064,24 +1066,24 @@ class PredicationRepository {
 
   /// Récupère la liste des IDs des personnes accompagnantes pour une entrée
   Future<List<int>> getCompanionsForEntry(int ministryTimeEntryId) async {
-    final rows = await _db.query(
+    final rows = SensitiveFields.openRows(await _db.query(
       'MinistryTimeEntryPerson',
       columns: ['PersonId'],
       where: 'MinistryTimeEntryId = ?',
       whereArgs: [ministryTimeEntryId],
-    );
+    ));
     return rows.map((r) => r['PersonId'] as int).toList();
   }
 
   /// Récupère l'ID de l'étudiant biblique associé à une entrée (s'il y en a un)
   Future<int?> getBibleStudentForEntry(int ministryTimeEntryId) async {
-    final rows = await _db.query(
+    final rows = SensitiveFields.openRows(await _db.query(
       'MinistryTimeEntryBibleStudent',
       columns: ['PersonId'],
       where: 'MinistryTimeEntryId = ?',
       whereArgs: [ministryTimeEntryId],
       limit: 1,
-    );
+    ));
     return rows.isEmpty ? null : rows.first['PersonId'] as int;
   }
 
@@ -1131,12 +1133,12 @@ class PredicationRepository {
   Future<Map<String, dynamic>?> getMinistryTimeEntry(
     int ministryTimeEntryId,
   ) async {
-    final rows = await _db.query(
+    final rows = SensitiveFields.openRows(await _db.query(
       'MinistryTimeEntry',
       where: 'MinistryTimeEntryId = ?',
       whereArgs: [ministryTimeEntryId],
       limit: 1,
-    );
+    ));
     return rows.isEmpty ? null : rows.first;
   }
 
@@ -1149,19 +1151,19 @@ class PredicationRepository {
     final pid = personId ?? (await getOrCreateMePerson()).personId!;
     final start = DateTime(year, month, 1);
     final end = DateTime(year, month + 1, 1);
-    return _db.query(
+    return SensitiveFields.openRows(await _db.query(
       'MinistryTimeEntry',
       where: 'PersonId = ? AND Date >= ? AND Date < ?',
       whereArgs: [pid, start.toIso8601String(), end.toIso8601String()],
       orderBy: 'Date ASC',
-    );
+    ));
   }
 
   /// Nombre d'étudiants bibliques DIFFÉRENTS avec qui une période de service a été notée ce mois-ci
   /// (c'est la définition du « nombre de cours bibliques » du rapport mensuel).
   Future<int> getMonthlyBibleStudiesCount(int year, int month, {int? personId}) async {
     final pid = personId ?? (await getOrCreateMePerson()).personId!;
-    final rows = await _db.rawQuery(
+    final rows = SensitiveFields.openRows(await _db.rawQuery(
       '''
       SELECT COUNT(DISTINCT bs.PersonId) AS total
       FROM MinistryTimeEntryBibleStudent bs
@@ -1169,19 +1171,19 @@ class PredicationRepository {
       WHERE e.PersonId = ? AND e.Date >= ? AND e.Date < ?
     ''',
       [pid, DateTime(year, month, 1).toIso8601String(), DateTime(year, month + 1, 1).toIso8601String()],
-    );
+    ));
     return (rows.first['total'] as int?) ?? 0;
   }
 
   Future<double> _sumHours(int personId, DateTime start, DateTime end) async {
-    final rows = await _db.rawQuery(
+    final rows = SensitiveFields.openRows(await _db.rawQuery(
       '''
       SELECT COALESCE(SUM(DurationTicks + COALESCE(CreditTicks, 0)), 0) AS total
       FROM MinistryTimeEntry
       WHERE PersonId = ? AND Date >= ? AND Date < ?
     ''',
       [personId, start.toIso8601String(), end.toIso8601String()],
-    );
+    ));
     final ticks = (rows.first['total'] as int?) ?? 0;
     return ticksToHours(ticks);
   }
@@ -1278,24 +1280,24 @@ class PredicationRepository {
   // ---------------------------------------------------------------------
 
   Future<bool> isBibleStudent(int personId) async {
-    final rows = await _db.query(
+    final rows = SensitiveFields.openRows(await _db.query(
       'BibleStudy',
       where: 'StudentId = ?',
       whereArgs: [personId],
       limit: 1,
-    );
+    ));
     return rows.isNotEmpty;
   }
 
   /// Heures (hors crédit) et nombre de sorties faites avec une personne.
   Future<({double hours, int outings})> getPreachingWithPerson(int personId) async {
     final me = await getOrCreateMePerson();
-    final rows = await _db.rawQuery('''
+    final rows = SensitiveFields.openRows(await _db.rawQuery('''
       SELECT COALESCE(SUM(e.DurationTicks), 0) AS total, COUNT(*) AS cnt
       FROM MinistryTimeEntry e
       JOIN MinistryTimeEntryPerson ep ON ep.MinistryTimeEntryId = e.MinistryTimeEntryId
       WHERE ep.PersonId = ? AND e.PersonId = ?
-    ''', [personId, me.personId]);
+    ''', [personId, me.personId]));
     final ticks = (rows.first['total'] as int?) ?? 0;
     final count = (rows.first['cnt'] as int?) ?? 0;
     return (hours: ticksToHours(ticks), outings: count);
@@ -1314,7 +1316,7 @@ class PredicationRepository {
       where.add('e.Date < ?');
       args.add(end.toIso8601String());
     }
-    return _db.rawQuery('''
+    return SensitiveFields.openRows(await _db.rawQuery('''
       SELECT p.PersonId, p.FirstName, p.LastName,
         COALESCE(SUM(e.DurationTicks), 0) AS TotalTicks,
         COUNT(*) AS Outings,
@@ -1326,13 +1328,13 @@ class PredicationRepository {
       WHERE ${where.join(' AND ')}
       GROUP BY p.PersonId
       ORDER BY TotalTicks DESC, Outings DESC
-    ''', args);
+    ''', args));
   }
 
   /// Détail mensuel (clé "YYYY-MM") : ticks de prédication, crédit, sorties, jours actifs.
   Future<List<Map<String, dynamic>>> getMonthlyBreakdown(DateTime start, DateTime end) async {
     final me = await getOrCreateMePerson();
-    return _db.rawQuery('''
+    return SensitiveFields.openRows(await _db.rawQuery('''
       SELECT substr(Date, 1, 7) AS Month,
         COALESCE(SUM(DurationTicks), 0) AS Ticks,
         COALESCE(SUM(CreditTicks), 0) AS Credit,
@@ -1342,19 +1344,19 @@ class PredicationRepository {
       WHERE PersonId = ? AND Date >= ? AND Date < ?
       GROUP BY Month
       ORDER BY Month ASC
-    ''', [me.personId, start.toIso8601String(), end.toIso8601String()]);
+    ''', [me.personId, start.toIso8601String(), end.toIso8601String()]));
   }
 
   /// Ticks de prédication passés sur des périodes liées à un étudiant biblique.
   Future<int> getBibleStudyMinistryTicks(DateTime start, DateTime end) async {
     final me = await getOrCreateMePerson();
-    final rows = await _db.rawQuery('''
+    final rows = SensitiveFields.openRows(await _db.rawQuery('''
       SELECT COALESCE(SUM(e.DurationTicks), 0) AS total
       FROM MinistryTimeEntry e
       WHERE e.PersonId = ? AND e.Date >= ? AND e.Date < ?
         AND EXISTS (SELECT 1 FROM MinistryTimeEntryBibleStudent b
                     WHERE b.MinistryTimeEntryId = e.MinistryTimeEntryId)
-    ''', [me.personId, start.toIso8601String(), end.toIso8601String()]);
+    ''', [me.personId, start.toIso8601String(), end.toIso8601String()]));
     return (rows.first['total'] as int?) ?? 0;
   }
 
@@ -1387,7 +1389,7 @@ class PredicationRepository {
   Future<List<Map<String, dynamic>>> getActiveStudiesForPublication(
     PublicationDocumentSelection publication,
   ) async {
-    return _db.rawQuery(
+    return SensitiveFields.openRows(await _db.rawQuery(
       '''
       SELECT DISTINCT bs.BibleStudyId AS BibleStudyId, p.FirstName, p.LastName
       FROM BibleStudyMap bsm
@@ -1398,7 +1400,7 @@ class PredicationRepository {
         AND l.KeySymbol = ? AND l.IssueTagNumber = ?
       ''',
       [publication.keySymbol, publication.issueTagNumber],
-    );
+    ));
   }
 
   /// Enregistre un clic sur un paragraphe / verset pour un cours biblique.

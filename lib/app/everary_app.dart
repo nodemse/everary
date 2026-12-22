@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:everary/shared/widgets/lock_gate.dart';
 import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/app/shell/page_transition_override.dart';
 import 'package:material_ui/material_ui.dart';
@@ -193,11 +194,11 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
             routes: [
               _buildMainPageRoute(
                 path: '/predication',
-                pageBuilder: () => PredicationPage(
+                pageBuilder: () => LockGate(child: PredicationPage(
                   key: GlobalKeyService.getKey<PredicationPageState>(
                     PageType.predication,
                   ),
-                ),
+                )),
               ),
             ],
           ),
@@ -206,11 +207,11 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
             routes: [
               _buildMainPageRoute(
                 path: '/personal',
-                pageBuilder: () => PersonalPage(
+                pageBuilder: () => LockGate(notes: true, child: PersonalPage(
                   key: GlobalKeyService.getKey<PersonalPageState>(
                     PageType.personal,
                   ),
-                ),
+                )),
               ),
             ],
           ),

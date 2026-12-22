@@ -1,4 +1,22 @@
 import 'dart:async';
+import 'package:everary/features/notes/pages/tag_page.dart';
+import 'package:everary/features/notes/pages/notes_categories_page.dart';
+import 'package:everary/features/workship/pages/brothers_and_sisters_page.dart';
+import 'package:everary/features/predication/pages/visits_page.dart';
+import 'package:everary/features/predication/pages/visits_detail_page.dart';
+import 'package:everary/features/predication/pages/territory_page.dart';
+import 'package:everary/features/predication/pages/territory_map_page.dart';
+import 'package:everary/features/predication/pages/territory_detail_page.dart';
+import 'package:everary/features/predication/pages/presentations_page.dart';
+import 'package:everary/features/predication/pages/predication_stats_page.dart';
+import 'package:everary/features/predication/pages/person_detail_page.dart';
+import 'package:everary/features/predication/pages/monthly_report_page.dart';
+import 'package:everary/features/predication/pages/letter_editor_page.dart';
+import 'package:everary/features/predication/pages/letter_and_qr_page.dart';
+import 'package:everary/features/predication/pages/bible_study_page.dart';
+import 'package:everary/features/predication/pages/bible_study_detail_page.dart';
+import 'package:everary/features/predication/pages/agenda_page.dart';
+import 'package:everary/shared/widgets/lock_gate.dart';
 import 'package:everary/shared/services/bars_scroll.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
@@ -1740,7 +1758,21 @@ Future<void> showPageDailyText(
   );
 }
 
+/// Pages de la prédication et des notes masquées par le verrouillage.
+Widget _guard(Widget page) {
+  if (page is AgendaPage || page is BibleStudyDetailPage || page is BibleStudyPage || page is LettersAndQrPage ||
+      page is LetterTemplatesPage || page is LetterEditorPage || page is MonthlyReportPage || page is PersonDetailPage ||
+      page is PredicationStatsPage || page is PresentationsPage || page is PresentationViewPage ||
+      page is TerritoryDetailPage || page is TerritoryMapPage || page is TerritoryPage || page is VisitDetailPage ||
+      page is VisitsPage || page is BrothersAndSistersPage) {
+    return LockGate(child: page);
+  }
+  if (page is NotePage || page is NotesTagsPage || page is TagPage) return LockGate(notes: true, child: page);
+  return page;
+}
+
 Future<T?> showPage<T>(Widget page) async {
+  page = _guard(page);
   // 0. On mémorise l'état des barres (nav bar + système) de la page ACTUELLE avant toute modification :
   //    la nouvelle page (ex: une vidéo qui force l'affichage de ses contrôles dans son initState) ne doit
   //    pas pouvoir fausser cette valeur. C'est elle qu'on restaure au retour.

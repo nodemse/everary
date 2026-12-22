@@ -8,6 +8,7 @@
 /// - [BibleStudyMap] = une séance individuelle du cours (date+heure, durée,
 ///   publication/paragraphe de départ et de fin, notes).
 library;
+import 'package:everary/data/everary/sensitive_fields.dart';
 
 /// 10 000 000 ticks = 1 seconde (comme dans les fichiers de sauvegarde JW Library).
 const int ticksPerSecond = 10000000;
@@ -109,7 +110,7 @@ class BibleStudyMap {
       date: (map['Date'] as String?) ?? '',
       accompanyingPerson: map['AccompanyingPerson'] as int?,
       isCompleted: ((map['IsCompleted'] as int?) ?? 0) == 1,
-      notes: map['Notes'] as String?,
+      notes: SensitiveFields.open(map['Notes'] as String?),
     );
   }
 
@@ -124,7 +125,7 @@ class BibleStudyMap {
       'Date': date,
       'AccompanyingPerson': accompanyingPerson,
       'IsCompleted': isCompleted ? 1 : 0,
-      'Notes': notes,
+      'Notes': SensitiveFields.seal(notes),
     };
   }
 }

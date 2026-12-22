@@ -1,3 +1,4 @@
+import 'package:everary/data/everary/sensitive_fields.dart';
 /// Modèle correspondant à la table `Person` de la base userdata.
 ///
 /// Chemin conseillé : lib/data/models/userdata/person.dart
@@ -45,11 +46,11 @@ class Person {
       lastName: (map['LastName'] as String?) ?? '',
       dateOfBirthDay: map['DateOfBirthDay'] as String?,
       congregationId: map['CongregationId'] as int?,
-      address: map['Address'] as String?,
-      phoneNumber: map['PhoneNumber'] as String?,
-      email: map['Email'] as String?,
+      address: SensitiveFields.open(map['Address'] as String?),
+      phoneNumber: SensitiveFields.open(map['PhoneNumber'] as String?),
+      email: SensitiveFields.open(map['Email'] as String?),
       dateBaptism: map['DateBaptism'] as String?,
-      comment: map['Comment'] as String?,
+      comment: SensitiveFields.open(map['Comment'] as String?),
       me: ((map['Me'] as int?) ?? 0) == 1,
     );
   }
@@ -61,11 +62,11 @@ class Person {
       'LastName': lastName,
       'DateOfBirthDay': dateOfBirthDay,
       'CongregationId': congregationId,
-      'Address': address,
-      'PhoneNumber': phoneNumber,
-      'Email': email,
+      'Address': SensitiveFields.seal(address),
+      'PhoneNumber': SensitiveFields.seal(phoneNumber),
+      'Email': SensitiveFields.seal(email),
       'DateBaptism': dateBaptism,
-      'Comment': comment,
+      'Comment': SensitiveFields.seal(comment),
       'Me': me ? 1 : 0,
     };
   }

@@ -6601,4 +6601,136 @@ class AppLocalizationsTl extends AppLocalizations {
 
   @override
   String get an_takeaway => 'What I want to apply';
+
+  @override
+  String get lock_title => 'Lock and encryption';
+
+  @override
+  String get lock_subtitle => 'Passcode or fingerprint for ministry and notes';
+
+  @override
+  String get lock_enable => 'Turn on the lock';
+
+  @override
+  String get lock_disable => 'Turn off the lock';
+
+  @override
+  String get lock_code => 'Passcode (at least 4 characters)';
+
+  @override
+  String get lock_code_again => 'Confirm passcode';
+
+  @override
+  String get lock_current => 'Current passcode';
+
+  @override
+  String get lock_wrong => 'Wrong passcode';
+
+  @override
+  String get lock_mismatch => 'The passcodes do not match';
+
+  @override
+  String get lock_short => 'The passcode is too short';
+
+  @override
+  String get lock_warning =>
+      'Without this passcode the encrypted data is lost for good: nobody can recover it. Keep it somewhere safe.';
+
+  @override
+  String get lock_scope =>
+      'Encrypted: contacts’ addresses, phones, emails and comments, visit, study and ministry notes, territories, letters, presentations and schedule. Names and your study notes are not encrypted.';
+
+  @override
+  String get lock_predication => 'Protect the ministry';
+
+  @override
+  String get lock_notes => 'Protect the Personal page and notes';
+
+  @override
+  String get lock_biometric => 'Unlock with fingerprint or face';
+
+  @override
+  String get lock_now => 'Lock now';
+
+  @override
+  String get lock_enter => 'Enter your passcode';
+
+  @override
+  String get lock_unlock => 'Unlock';
+
+  @override
+  String get lock_working => 'Encrypting…';
+
+  @override
+  String get bk_title => 'Automatic backup';
+
+  @override
+  String get bk_subtitle => 'Regular copies with history';
+
+  @override
+  String get bk_frequency => 'Frequency';
+
+  @override
+  String get bk_never => 'Off';
+
+  @override
+  String get bk_daily => 'Daily';
+
+  @override
+  String get bk_weekly => 'Weekly';
+
+  @override
+  String get bk_drive => 'Also upload to Google Drive';
+
+  @override
+  String get bk_drive_sub => 'Replaces the Drive backup with the latest copy';
+
+  @override
+  String get bk_now => 'Back up now';
+
+  @override
+  String get bk_done => 'Backup created';
+
+  @override
+  String get bk_failed => 'The backup failed';
+
+  @override
+  String get bk_history => 'History';
+
+  @override
+  String get bk_empty => 'No backup yet.';
+
+  @override
+  String get bk_restore => 'Restore';
+
+  @override
+  String get bk_restore_confirm =>
+      'Current data will be replaced by this backup. Continue?';
+
+  @override
+  String get bk_restored => 'Backup restored';
+
+  @override
+  String get bk_local =>
+      'Copies stay inside the app: uninstalling Everary deletes them. Export one or turn on Google Drive to keep it elsewhere.';
+
+  @override
+  String get bk_export => 'Export';
+
+  @override
+  String get qs_title => 'Quick search';
+
+  @override
+  String get qs_hint => 'John 3:16, publication, feature…';
+
+  @override
+  String get qs_verse => 'Open the verse';
+
+  @override
+  String qs_everywhere(String query) {
+    return 'Search “$query” everywhere';
+  }
+
+  @override
+  String get qs_feature => 'Feature';
 }

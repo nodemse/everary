@@ -12055,6 +12055,258 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Ce que je veux appliquer'**
   String get an_takeaway;
+
+  /// No description provided for @lock_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Verrouillage et chiffrement'**
+  String get lock_title;
+
+  /// No description provided for @lock_subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code ou empreinte pour la prédication et les notes'**
+  String get lock_subtitle;
+
+  /// No description provided for @lock_enable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer le verrouillage'**
+  String get lock_enable;
+
+  /// No description provided for @lock_disable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactiver le verrouillage'**
+  String get lock_disable;
+
+  /// No description provided for @lock_code.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code (4 caractères minimum)'**
+  String get lock_code;
+
+  /// No description provided for @lock_code_again.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer le code'**
+  String get lock_code_again;
+
+  /// No description provided for @lock_current.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code actuel'**
+  String get lock_current;
+
+  /// No description provided for @lock_wrong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code incorrect'**
+  String get lock_wrong;
+
+  /// No description provided for @lock_mismatch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les deux codes sont différents'**
+  String get lock_mismatch;
+
+  /// No description provided for @lock_short.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le code est trop court'**
+  String get lock_short;
+
+  /// No description provided for @lock_warning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans ce code, les données chiffrées sont perdues définitivement : personne ne peut les récupérer. Notez-le en lieu sûr.'**
+  String get lock_warning;
+
+  /// No description provided for @lock_scope.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sont chiffrés : adresses, téléphones, e-mails et remarques des contacts, notes de visites, de cours et de prédication, territoires, lettres, présentations et agenda. Les noms et vos notes d’étude ne sont pas chiffrés.'**
+  String get lock_scope;
+
+  /// No description provided for @lock_predication.
+  ///
+  /// In fr, this message translates to:
+  /// **'Protéger la prédication'**
+  String get lock_predication;
+
+  /// No description provided for @lock_notes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Protéger la page Personnel et les notes'**
+  String get lock_notes;
+
+  /// No description provided for @lock_biometric.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déverrouiller avec l’empreinte ou le visage'**
+  String get lock_biometric;
+
+  /// No description provided for @lock_now.
+  ///
+  /// In fr, this message translates to:
+  /// **'Verrouiller maintenant'**
+  String get lock_now;
+
+  /// No description provided for @lock_enter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez votre code'**
+  String get lock_enter;
+
+  /// No description provided for @lock_unlock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déverrouiller'**
+  String get lock_unlock;
+
+  /// No description provided for @lock_working.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chiffrement en cours…'**
+  String get lock_working;
+
+  /// No description provided for @bk_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde automatique'**
+  String get bk_title;
+
+  /// No description provided for @bk_subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copies régulières avec historique'**
+  String get bk_subtitle;
+
+  /// No description provided for @bk_frequency.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fréquence'**
+  String get bk_frequency;
+
+  /// No description provided for @bk_never.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactivée'**
+  String get bk_never;
+
+  /// No description provided for @bk_daily.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque jour'**
+  String get bk_daily;
+
+  /// No description provided for @bk_weekly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque semaine'**
+  String get bk_weekly;
+
+  /// No description provided for @bk_drive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer aussi sur Google Drive'**
+  String get bk_drive;
+
+  /// No description provided for @bk_drive_sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remplace la sauvegarde Drive par la dernière copie'**
+  String get bk_drive_sub;
+
+  /// No description provided for @bk_now.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarder maintenant'**
+  String get bk_now;
+
+  /// No description provided for @bk_done.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde créée'**
+  String get bk_done;
+
+  /// No description provided for @bk_failed.
+  ///
+  /// In fr, this message translates to:
+  /// **'La sauvegarde a échoué'**
+  String get bk_failed;
+
+  /// No description provided for @bk_history.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique'**
+  String get bk_history;
+
+  /// No description provided for @bk_empty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune sauvegarde pour le moment.'**
+  String get bk_empty;
+
+  /// No description provided for @bk_restore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restaurer'**
+  String get bk_restore;
+
+  /// No description provided for @bk_restore_confirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les données actuelles seront remplacées par cette sauvegarde. Continuer ?'**
+  String get bk_restore_confirm;
+
+  /// No description provided for @bk_restored.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde restaurée'**
+  String get bk_restored;
+
+  /// No description provided for @bk_local.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les copies restent dans l’application : désinstaller Everary les efface. Exportez-en une ou activez Google Drive pour la garder ailleurs.'**
+  String get bk_local;
+
+  /// No description provided for @bk_export.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter'**
+  String get bk_export;
+
+  /// No description provided for @qs_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recherche rapide'**
+  String get qs_title;
+
+  /// No description provided for @qs_hint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jean 3:16, publication, fonction…'**
+  String get qs_hint;
+
+  /// No description provided for @qs_verse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir le verset'**
+  String get qs_verse;
+
+  /// No description provided for @qs_everywhere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher « {query} » partout'**
+  String qs_everywhere(String query);
+
+  /// No description provided for @qs_feature.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fonction'**
+  String get qs_feature;
 }
 
 class _AppLocalizationsDelegate

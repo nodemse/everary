@@ -3928,7 +3928,7 @@ class UserdataDatabase {
     }
   }
 
-  Future<File?> exportBackup({int levelCompression = DeflateLevel.defaultCompression, bool isJwLibrary = false}) async {
+  Future<File?> exportBackup({int levelCompression = DeflateLevel.defaultCompression, bool isJwLibrary = false, bool requestPermission = true}) async {
     // Vérifier que la base de données est ouverte
     if (!database.isOpen) {
       AppLogger.logger.w('La base de données n\'est pas ouverte. Impossible d\'exporter la sauvegarde.');
@@ -3936,10 +3936,12 @@ class UserdataDatabase {
     }
 
     // Demander la permission de stockage
-    PermissionStatus status = await Permission.manageExternalStorage.request();
-    if (!status.isGranted) {
-      AppLogger.logger.w('Permission de stockage non accordée. Impossible d\'exporter la sauvegarde.');
-      return null;
+    if (requestPermission) {
+      PermissionStatus status = await Permission.manageExternalStorage.request();
+      if (!status.isGranted) {
+        AppLogger.logger.w('Permission de stockage non accordée. Impossible d\'exporter la sauvegarde.');
+        return null;
+      }
     }
 
     // Créer un répertoire temporaire pour la sauvegarde

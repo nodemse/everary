@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/features/search/quick_search.dart';
 import 'package:everary/shared/dialogs/app_date_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:provider/provider.dart';
@@ -336,6 +337,11 @@ class _HomeAppBarState extends State<HomeAppBar> {
             },
           ),
           additionalActions: [
+            IconTextButton(
+              icon: const Icon(JwIcons.magnifying_glass),
+              text: i18n().qs_title,
+              onPressed: (anchorContext) => showQuickSearch(context),
+            ),
             IconTextButton(
               icon: const Icon(JwIcons.arrow_circular_left_clock),
               onPressed: onOpenHistory,

@@ -232,5 +232,7 @@
 			</dict>
 		</dict>
 	</array>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Everary utilise Face ID pour déverrouiller vos données protégées.</string>
 </dict>
 </plist>

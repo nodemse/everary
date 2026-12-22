@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:everary/features/backup/auto_backup_page.dart';
+import 'package:everary/features/settings/pages/lock_page.dart';
 import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/features/settings/pages/themes_page.dart';
 import 'package:everary/shared/widgets/everary_ui.dart';
@@ -1055,6 +1057,16 @@ class _SettingsPageState extends State<SettingsPage>
             },
           ),
         ),
+      ),
+      SettingsTile(
+        title: i18n().lock_title,
+        subtitle: i18n().lock_subtitle,
+        onTap: () => showPage(const LockPage()),
+      ),
+      SettingsTile(
+        title: i18n().bk_title,
+        subtitle: i18n().bk_subtitle,
+        onTap: () => showPage(const AutoBackupPage()),
       ),
       // Widgets de l'écran d'accueil (mobile uniquement) : rangés avec l'apparence
       if (HomeWidgetService().isSupported)

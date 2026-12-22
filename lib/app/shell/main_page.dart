@@ -1,3 +1,6 @@
+import 'package:everary/features/search/quick_search.dart';
+import 'package:everary/features/backup/auto_backup.dart';
+import 'package:everary/data/everary/app_lock.dart';
 import 'package:everary/features/study/study_tracker.dart';
 import 'package:everary/data/everary/everary_links.dart';
 import 'package:everary/app/services/cloud/feedback_notifier.dart';
@@ -239,8 +242,31 @@ class MainPageState extends State<MainPage> {
     _updateSystemUiMode(true, false);
   }
 
+  AppLifecycleListener? _lifecycle;
+
+  /// Ctrl+K (⌘K sur Mac) : recherche rapide.
+  bool _onQuickSearchKey(KeyEvent event) {
+    final keyboard = HardwareKeyboard.instance;
+    if (event is! KeyDownEvent ||
+        event.logicalKey != LogicalKeyboardKey.keyK ||
+        !(keyboard.isControlPressed || keyboard.isMetaPressed)) {
+      return false;
+    }
+    final navigator = GlobalKeyService.rootNavigatorKey.currentContext;
+    if (navigator != null) showQuickSearch(navigator);
+    return true;
+  }
+
   void _checkPendingNotification() {
     StudyTracker.start();
+    HardwareKeyboard.instance.addHandler(_onQuickSearchKey);
+    _lifecycle = AppLifecycleListener(
+      onHide: AppLock.onPaused,
+      onShow: AppLock.onResumed,
+      onResume: AutoBackup.runIfDue,
+    );
+    // Laisse le démarrage se terminer avant de compresser les données
+    Future.delayed(const Duration(seconds: 20), AutoBackup.runIfDue);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final prefs = AppSharedPreferences().sharedPreferences;
       final pendingUrl = prefs.getString('pending_notification_url');
@@ -292,6 +318,8 @@ class MainPageState extends State<MainPage> {
     }
 
     // 3. On libère nos ValueNotifier
+    _lifecycle?.dispose();
+    HardwareKeyboard.instance.removeHandler(_onQuickSearchKey);
     currentNavigationBottomBarIndex.dispose();
     isVideoFloating.dispose();
     floatingMediaController.dispose();
