@@ -12,6 +12,7 @@
 // Quand l'option est désactivée, ce fichier n'est jamais appelé : l'ancien design
 // reste strictement inchangé.
 
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
@@ -114,14 +115,17 @@ class JwDesignTheme {
   /// Transforme un ThemeData existant en thème "nouveau design".
   /// La couleur d'accent choisie par l'utilisateur est ignorée : le nouveau design utilise partout
   /// le bleu « lien » (boutons, cases, progression...).
-  static ThemeData apply(ThemeData base, {required Color primary}) =>
-      _build(base, JwDesignColors.forBrightness(base.brightness).link);
+  static ThemeData apply(ThemeData base, {required Color primary}) {
+    // Un thème qui définit sa couleur d'accent l'emporte sur le bleu du design
+    final theme = base.brightness == Brightness.dark ? EveraryThemes.current.dark : EveraryThemes.current.light;
+    return _build(base, theme.accent ?? JwDesignColors.forBrightness(base.brightness).link, tinted: theme.accent != null);
+  }
 
-  static ThemeData _build(ThemeData base, Color primary) {
+  static ThemeData _build(ThemeData base, Color primary, {bool tinted = false}) {
     final bool isDark = base.brightness == Brightness.dark;
     final JwDesignColors c = JwDesignColors.forBrightness(base.brightness);
     final Color onPrimary = ThemeData.estimateBrightnessForColor(primary) == Brightness.dark ? Colors.white : Colors.black;
-    final Color accent = isDark ? c.link : primary;
+    final Color accent = isDark && !tinted ? c.link : primary;
 
     final RoundedRectangleBorder controlShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(JwDesignRadius.control),
@@ -137,7 +141,7 @@ class JwDesignTheme {
       // Toute l'app lit `Theme.of(context).primaryColor` pour ses icônes et ses libellés :
       // en nouveau design ils deviennent noirs (clair) / blancs (sombre).
       // La couleur d'accent choisie par l'utilisateur reste dans colorScheme.primary.
-      primaryColor: c.text,
+      primaryColor: tinted ? primary : c.text,
       colorScheme: base.colorScheme.copyWith(primary: primary, onPrimary: onPrimary, surface: c.background),
       iconButtonTheme: IconButtonThemeData(
         style: ButtonStyle(
@@ -167,7 +171,7 @@ class JwDesignTheme {
       // Barre de navigation du bas : icône + libellé, sans pastille
       bottomNavigationBarTheme: base.bottomNavigationBarTheme.copyWith(
         backgroundColor: c.background,
-        selectedItemColor: c.text,
+        selectedItemColor: tinted ? primary : c.text,
         unselectedItemColor: c.textSubdued,
         elevation: 0,
         type: BottomNavigationBarType.fixed,
@@ -265,8 +269,8 @@ class JwDesignTheme {
         unselectedLabelStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w400, letterSpacing: 0),
         labelColor: c.text,
         unselectedLabelColor: c.text,
-        indicatorColor: c.link,
-        indicator: UnderlineTabIndicator(borderSide: BorderSide(color: c.link, width: 2)),
+        indicatorColor: tinted ? primary : c.link,
+        indicator: UnderlineTabIndicator(borderSide: BorderSide(color: tinted ? primary : c.link, width: 2)),
         dividerColor: isDark ? const Color(0xFF3C3C3C) : const Color(0xFFD8D8D8),
         dividerHeight: 1,
         overlayColor: WidgetStateProperty.all(Colors.transparent),
@@ -306,7 +310,7 @@ class JwDesignTheme {
         trackOutlineWidth: WidgetStateProperty.all(1.5),
       ),
       floatingActionButtonTheme: base.floatingActionButtonTheme.copyWith(
-        backgroundColor: c.text,
+        backgroundColor: tinted ? primary : c.text,
         foregroundColor: c.background,
         elevation: 0,
         hoverElevation: 0,
