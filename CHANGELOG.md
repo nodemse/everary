@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.5.0 (22/12/2026)](#v250-22122026)
 - [v2.4.1 (21/12/2026)](#v241-21122026)
 - [v2.4.0 (20/12/2026)](#v240-20122026)
 - [v2.3.9 (20/12/2026)](#v239-20122026)
@@ -89,6 +90,32 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.5.0 (22/12/2026)
+
+> Les nouveaux textes sont en français et en anglais ; les autres langues affichent l'anglais.
+
+### Lecture et étude
+- **Fenêtre d'un verset** – Des onglets réunissent le texte, les notes d'étude et commentaires, les médias, le guide de recherche et les références.
+- **Plans de lecture** – Programmes intégrés ou personnalisés, progression enregistrée dans les données personnelles ; la notification de lecture de la Bible ouvre le bon passage.
+- **Mémorisation de versets** par répétition espacée, **collections d'étude** et **image de verset** à partager.
+- **Préparation des réunions** – La semaine sur un écran, avec le pourcentage préparé.
+- **Reprendre la lecture** depuis l'accueil, **lecture vocale** (documents et texte du jour) et **statistiques d'étude** (temps, séries, objectif).
+
+### Prédication et assemblée
+- **Territoires** – Attribution, adresses, historique et vraie carte avec zones dessinées.
+- **Lettres et codes QR** – Modèles, rédaction et export PDF.
+- **Chronomètre de prédication** (avec widget Android), **agenda** avec rappel « avec qui je prêche » et **présentations**.
+- **Mes attributions** avec les horaires estimés de la réunion de semaine, et **cahier d'assemblées**.
+
+### Apparence et confort
+- **Thèmes** – Un menu remplace l'interrupteur « nouveau design » ; on peut créer, exporter et importer ses thèmes.
+- **Accueil personnalisable** – Sections réordonnables et masquables.
+- **Recherche rapide** (Ctrl+K) : un verset, une publication ou une fonction.
+
+### Données
+- **Verrouillage** par code ou biométrie de la prédication et des notes, avec chiffrement des coordonnées, des notes de visites et de prédication, des territoires, lettres, présentations et de l'agenda. Les noms et les notes d'étude ne sont pas chiffrés. Sans le code, les données chiffrées sont perdues.
+- **Sauvegarde automatique** avec historique, et envoi facultatif sur Google Drive.
 
 ## v2.4.1 (21/12/2026)
 

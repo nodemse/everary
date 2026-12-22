@@ -111,6 +111,8 @@ Elle vise à :
 - **Texte du jour** et sélection d'**articles**, avec les nouveautés de jw.org.
 - **Boîte à outils d'enseignement**, éléments **Favoris**, **Fréquemment utilisés** et **Nouveautés** sur la page d'accueil.
 - Taille du texte, thème clair / sombre, surlignage (y compris dans les fenêtres) et recherche dans la page.
+- **Onglets sur les versets** (texte, notes d'étude, médias, guide de recherche, références).
+- **Plans de lecture**, **mémorisation**, **collections d'étude**, **images de versets**, **préparation des réunions**, **lecture vocale** et **statistiques d'étude**.
 
 ### 📚 Bibliothèque
 - Publications, vidéos et audios classés par catégories.
@@ -138,8 +140,11 @@ Une recherche unifiée avec des onglets dédiés : Tout, Bible, Publications, Ve
 - **Territoire**, **Lettres et codes QR**.
 - **Personnes et contacts**, fiches des assemblées locales, **assistants** / attributions pour les réunions.
 - Import de contacts depuis l'appareil.
+- **Chronomètre**, **agenda** avec rappels, **présentations**, **attributions** et **cahier d'assemblées**.
 
 ### ⚙️ Divers
+- **Thèmes** personnalisables, accueil réorganisable et **recherche rapide** (Ctrl+K).
+- **Verrouillage et chiffrement** des données sensibles, **sauvegarde automatique** avec historique.
 - Interface en **127 langues**.
 - Liens profonds (ouverture directe de liens jw.org dans l'application), notifications pour le texte du jour, la lecture de la bible et le rapport de prédication.
 - Page de **retours / suggestions** intégrée à l'application.
