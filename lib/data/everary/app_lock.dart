@@ -1,5 +1,7 @@
 import 'dart:convert';
+import 'dart:io';
 
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:material_ui/material_ui.dart';
@@ -106,6 +108,8 @@ abstract final class AppLock {
 
   static Future<bool> get biometricAvailable async {
     try {
+      // Avant Android 9, la fenêtre d'empreinte exige un thème AppCompat que l'app n'utilise pas
+      if (Platform.isAndroid && (await DeviceInfoPlugin().androidInfo).version.sdkInt < 28) return false;
       final auth = LocalAuthentication();
       return await auth.isDeviceSupported() && await auth.canCheckBiometrics;
     } catch (_) {
