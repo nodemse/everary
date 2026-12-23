@@ -3,47 +3,51 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "2.5.5",
+    "lastVersion": "2.5.6",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-5-5-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.5/everary-2-5-5-arm64-v8a.apk"
+          "name": "everary-2-5-6-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.6/everary-2-5-6-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-5-5-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.5/everary-2-5-5-armeabi-v7a.apk"
+          "name": "everary-2-5-6-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.6/everary-2-5-6-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-5-5-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.5/everary-2-5-5-x86_64.apk"
+          "name": "everary-2-5-6-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.6/everary-2-5-6-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-5-5.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.5.5/everary-2-5-5.msix",
+        "name": "everary-2-5-6.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.5.6/everary-2-5-6.msix",
         "setup": {
-          "name": "everary-2-5-5-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.5/everary-2-5-5-windows-setup.exe"
+          "name": "everary-2-5-6-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.6/everary-2-5-6-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-5-5-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.5/everary-2-5-5-windows-portable.exe"
+          "name": "everary-2-5-6-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.6/everary-2-5-6-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-5-5.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.5/everary-2-5-5.msix"
+          "name": "everary-2-5-6.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.6/everary-2-5-6.msix"
         }
       },
       "linux": {
-        "name": "everary-2-5-5.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.5.5/everary-2-5-5.AppImage"
+        "name": "everary-2-5-6.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.5.6/everary-2-5-6.AppImage"
+      },
+      "macos": {
+        "name": "everary-2-5-6.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.5.6/everary-2-5-6.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.5.5 (23/12/2026)\n\n- **Collections** : ajoutez-y un paragraphe, un verset, une publication, une vidéo ou un audio.\n- **Recherche** : elle propose aussi les personnes, catégories, notes, collections, territoires et types de publications, et garde l'historique de vos recherches.\n- **Quiz** : les versets s'enchaînent sans fin, en trois niveaux selon leur notoriété, ou avec vos versets.\n- **Étude biblique** : progression question par question d'après vos surlignages et vos cases remplies ; sections repliables.\n- **Courrier** : destinataire facultatif, formats A4, A5, A6 et Letter.\n- **Agenda** : choix des personnes, sélecteurs de date et d'heure de l'application.\n- **Polices** : Noto Sans dans toute l'application ; texte du jour dans les polices de la webapp pour plus d'écritures.\n- **Pack de polices** réparé (arménien, bengali, devanagari).\n- **Corrections** : profil illisible quand le verrou est actif, extraits sans les couleurs du thème, barre des versets trop large, note cachée par le signet, barres illisibles après une image, squelettes de l'accueil, en-têtes des onglets.\n- **Retiré** : le cahier d'assemblée.\n- **macOS** : pas de fichier pour cette version ; la 2.5.4 reste disponible."
+    "changelog": "##### 📢 Mise à jour – v2.5.6 (23/12/2026)\n\n- **JW Hub** : connectez-vous depuis la page Personnel pour y voir votre profil et vos évènements (en français).\n- **Assemblées** : la semaine d'une assemblée, son programme remplace les réunions.\n- **JW Documents** : une fois connecté, les documents apparaissent dans les catégories des publications et s'ouvrent dans le lecteur ; les fichiers joints se téléchargent depuis le menu du document.\n- **Sous-titres et paroles** : le fond suit le thème."
   },
   "resources": {
     "fonts": {
