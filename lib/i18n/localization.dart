@@ -12529,6 +12529,174 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Y aller'**
   String get terr_go;
+
+  /// No description provided for @layout_customize.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personnaliser'**
+  String get layout_customize;
+
+  /// No description provided for @layout_status.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon statut'**
+  String get layout_status;
+
+  /// No description provided for @layout_study.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étude personnelle'**
+  String get layout_study;
+
+  /// No description provided for @layout_notes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notes et catégories'**
+  String get layout_notes;
+
+  /// No description provided for @layout_summary.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes heures'**
+  String get layout_summary;
+
+  /// No description provided for @layout_congregation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon assemblée'**
+  String get layout_congregation;
+
+  /// No description provided for @layout_week.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choix de la semaine'**
+  String get layout_week;
+
+  /// No description provided for @theme_ocean.
+  ///
+  /// In fr, this message translates to:
+  /// **'Océan'**
+  String get theme_ocean;
+
+  /// No description provided for @theme_lavender.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lavande'**
+  String get theme_lavender;
+
+  /// No description provided for @theme_sunset.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coucher de soleil'**
+  String get theme_sunset;
+
+  /// No description provided for @theme_cherry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cerise'**
+  String get theme_cherry;
+
+  /// No description provided for @theme_sand.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sable'**
+  String get theme_sand;
+
+  /// No description provided for @theme_slate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ardoise'**
+  String get theme_slate;
+
+  /// No description provided for @theme_coffee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Café'**
+  String get theme_coffee;
+
+  /// No description provided for @theme_mint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Menthe'**
+  String get theme_mint;
+
+  /// No description provided for @theme_night.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nuit dorée'**
+  String get theme_night;
+
+  /// No description provided for @theme_contrast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contraste élevé'**
+  String get theme_contrast;
+
+  /// No description provided for @theme_paper.
+  ///
+  /// In fr, this message translates to:
+  /// **'Papier'**
+  String get theme_paper;
+
+  /// No description provided for @theme_graphite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Graphite'**
+  String get theme_graphite;
+
+  /// No description provided for @theme_bar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Barres du haut et du bas'**
+  String get theme_bar;
+
+  /// No description provided for @theme_text.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte'**
+  String get theme_text;
+
+  /// No description provided for @theme_corners.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coins'**
+  String get theme_corners;
+
+  /// No description provided for @theme_default.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par défaut'**
+  String get theme_default;
+
+  /// No description provided for @theme_corners_square.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carrés'**
+  String get theme_corners_square;
+
+  /// No description provided for @theme_corners_round.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrondis'**
+  String get theme_corners_round;
+
+  /// No description provided for @theme_corners_very.
+  ///
+  /// In fr, this message translates to:
+  /// **'Très arrondis'**
+  String get theme_corners_very;
+
+  /// No description provided for @theme_font.
+  ///
+  /// In fr, this message translates to:
+  /// **'Police'**
+  String get theme_font;
+
+  /// No description provided for @theme_font_reading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecture'**
+  String get theme_font_reading;
 }
 
 class _AppLocalizationsDelegate

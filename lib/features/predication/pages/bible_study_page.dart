@@ -1,22 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
-import 'package:everary/app/shell/app_page.dart';
-import 'package:everary/app/shell/main_app_bar.dart';
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/repositories/predication_repository.dart';
 import 'package:everary/features/predication/pages/bible_study_detail_page.dart';
-import 'package:everary/features/predication/widgets/predication_tiles.dart';
 import 'package:everary/features/workship/dialogs/person_form_dialog.dart';
 import 'package:everary/features/workship/pages/person_picker_page.dart';
 import 'package:everary/i18n/i18n.dart';
+import 'package:everary/shared/widgets/everary_ui.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/dialogs/app_dialogs.dart';
-import 'package:everary/shared/widgets/app_refresh_indicator.dart';
 import 'package:everary/shared/widgets/app_safe_area.dart';
 import 'package:everary/shared/widgets/state_widgets.dart';
-import 'package:everary/shared/widgets/app_popup_menu_item.dart';
 
 class BibleStudyPage extends StatefulWidget {
   const BibleStudyPage({super.key});
@@ -120,40 +117,18 @@ class BibleStudyPageState extends State<BibleStudyPage> {
 
   @override
   Widget build(BuildContext context) {
-    final double contentPadding = AppDimensions.getContentPadding();
-    final double itemSpacing = AppDimensions.itemSpacing();
-
-    return AppPage(
-      appBar: MainAppBar(
-        title: i18n().predication_bible_studies,
-        actions: const [],
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _showAddOptions,
-        child: const Icon(JwIcons.plus),
-      ),
-      body: SafeArea(
-        left: false,
-        right: false,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: kMaxMenuItemWidth),
-            child: _loading
-                ? getLoadingWidget(Theme.of(context).primaryColor)
-                : _studies.isEmpty
-                    ? emptyStateWidget(i18n().predication_no_bible_studies, JwIcons.persons_bible_study)
-                    : AppRefreshIndicator(
-                        onRefresh: _loadStudies,
-                        child: ListView.separated(
-                          padding: EdgeInsets.all(contentPadding),
-                          itemCount: _studies.length,
-                          separatorBuilder: (context, index) => SizedBox(height: itemSpacing),
-                          itemBuilder: (context, index) => _buildStudentTile(context, _studies[index]),
-                        ),
-                      ),
-          ),
-        ),
-      ),
+    return EveraryPage(
+      title: i18n().predication_bible_studies,
+      onAdd: _showAddOptions,
+      body: _loading
+          ? getLoadingWidget(Theme.of(context).primaryColor)
+          : _studies.isEmpty
+              ? emptyStateWidget(i18n().predication_no_bible_studies, JwIcons.persons_bible_study)
+              : ListView.builder(
+                  padding: const EdgeInsets.only(bottom: 90),
+                  itemCount: _studies.length,
+                  itemBuilder: (context, index) => _buildStudentTile(context, _studies[index]),
+                ),
     );
   }
 
@@ -180,28 +155,24 @@ class BibleStudyPageState extends State<BibleStudyPage> {
       }
     }
 
-    final initials = firstName.isNotEmpty ? firstName[0].toUpperCase() : '?';
-
-    return PredicationPersonTile(
-      initials: initials,
+    final accent = Theme.of(context).primaryColor;
+    return EveraryTile(
       title: '$firstName $lastName'.trim(),
-      highlightedSubtitle: lastLocationTitle,
-      subtitle: subtitle,
-      menuItems: [
-        AppPopupMenuItem(
-          value: 'delete', 
-          child: Row(
-            children: [
-              const Icon(JwIcons.trash),
-              const SizedBox(width: AppSpacing.s8),
-              Text(i18n().action_delete),
-            ],
-          ),
+      subtitle: [
+        if (lastLocationTitle != null && lastLocationTitle.isNotEmpty) lastLocationTitle,
+        subtitle,
+      ].join('\n'),
+      leading: Container(
+        width: kPredicationCardHeight,
+        height: kPredicationCardHeight,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(color: accent.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(EveraryThemes.radius(AppRadius.r10))),
+        child: Text(
+          firstName.isNotEmpty ? firstName[0].toUpperCase() : '?',
+          style: TextStyle(color: accent, fontWeight: FontWeight.bold, fontSize: 24),
         ),
-      ],
-      onMenuSelected: (value) {
-        if (value == 'delete') _confirmDelete(study);
-      },
+      ),
+      trailing: EveraryMenu(entries: {i18n().action_delete: () => _confirmDelete(study)}),
       onTap: () {
         showPage(BibleStudyDetailPage(
           bibleStudyId: study['BibleStudyId'] as int,

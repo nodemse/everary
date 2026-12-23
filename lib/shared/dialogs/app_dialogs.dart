@@ -5,6 +5,7 @@ import 'package:intl/intl.dart' show DateFormat;
 import 'package:open_device_settings/open_device_settings.dart';
 import 'package:open_device_settings/settings_panel.dart';
 
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/core/ui/app_colors.dart';
@@ -375,6 +376,7 @@ class AppDialogContent extends StatelessWidget {
 
   Widget _buildJw(BuildContext context, bool isDark) {
     final JwDesignColors c = JwDesignColors.forBrightness(isDark ? Brightness.dark : Brightness.light);
+    final ThemeColors own = EveraryThemes.colorsFor(isDark ? Brightness.dark : Brightness.light);
     final List<AppDialogButton> allLeft = leftButtons;
     final List<AppDialogButton> allRight = buttons;
     final AppDialogButton? primaryBtn = resolveAppDefaultButton(allLeft, allRight);
@@ -391,7 +393,7 @@ class AppDialogContent extends StatelessWidget {
 
     Widget? headerTitle = title ??
         (titleText != null
-            ? Text(titleText!, style: TextStyle(color: c.text, fontSize: 22, fontWeight: FontWeight.bold))
+            ? Text(titleText!, style: TextStyle(color: own.text ?? c.text, fontSize: 22, fontWeight: FontWeight.bold))
             : null);
 
     final Widget contentBody = content == null
@@ -405,11 +407,11 @@ class AppDialogContent extends StatelessWidget {
           );
 
     return Material(
-      color: c.surface,
+      color: own.surface ?? c.surface,
       elevation: 8,
       shadowColor: Colors.black54,
       surfaceTintColor: Colors.transparent,
-      borderRadius: BorderRadius.circular(JwDesignRadius.dialog),
+      borderRadius: BorderRadius.circular(EveraryThemes.radius(JwDesignRadius.dialog)),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,

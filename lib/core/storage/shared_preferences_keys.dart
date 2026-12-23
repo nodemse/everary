@@ -23,10 +23,6 @@ class SharedPreferencesKeys {
     'page_transition',
     (Platform.isIOS || Platform.isMacOS ? 'right' : 'default'),
   );
-  static const hasFrequentlyUsedPublications = PrefKey(
-    'has_frequently_used_publications',
-    false,
-  );
   static const primaryColor = PrefKey('primary_color', null);
   static const bibleColor = PrefKey('bible_color', null);
 

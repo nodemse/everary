@@ -6828,4 +6828,88 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get terr_go => 'Go there';
+
+  @override
+  String get layout_customize => 'Customize';
+
+  @override
+  String get layout_status => 'My status';
+
+  @override
+  String get layout_study => 'Personal study';
+
+  @override
+  String get layout_notes => 'Notes and tags';
+
+  @override
+  String get layout_summary => 'My hours';
+
+  @override
+  String get layout_congregation => 'My congregation';
+
+  @override
+  String get layout_week => 'Week selector';
+
+  @override
+  String get theme_ocean => 'Ocean';
+
+  @override
+  String get theme_lavender => 'Lavender';
+
+  @override
+  String get theme_sunset => 'Sunset';
+
+  @override
+  String get theme_cherry => 'Cherry';
+
+  @override
+  String get theme_sand => 'Sand';
+
+  @override
+  String get theme_slate => 'Slate';
+
+  @override
+  String get theme_coffee => 'Coffee';
+
+  @override
+  String get theme_mint => 'Mint';
+
+  @override
+  String get theme_night => 'Golden night';
+
+  @override
+  String get theme_contrast => 'High contrast';
+
+  @override
+  String get theme_paper => 'Paper';
+
+  @override
+  String get theme_graphite => 'Graphite';
+
+  @override
+  String get theme_bar => 'Top and bottom bars';
+
+  @override
+  String get theme_text => 'Text';
+
+  @override
+  String get theme_corners => 'Corners';
+
+  @override
+  String get theme_default => 'Default';
+
+  @override
+  String get theme_corners_square => 'Square';
+
+  @override
+  String get theme_corners_round => 'Rounded';
+
+  @override
+  String get theme_corners_very => 'Very rounded';
+
+  @override
+  String get theme_font => 'Font';
+
+  @override
+  String get theme_font_reading => 'Reading';
 }

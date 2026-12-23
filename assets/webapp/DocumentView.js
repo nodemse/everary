@@ -4544,6 +4544,12 @@ function showToolbar(article, paragraphInfo, pid, hasAudio, type) {
         buttons = [
             pid !== 0 ? ['jwi-gem', () => fetchVerseInfo(paragraphs[0], pid)] : [null, null],
             ['jwi-note-plus', () => addNote(paragraphInfo, pid, true, '')],
+            // Lecture personnelle : « j'ai fini à ce verset », la prochaine lecture reprend ensuite
+            pid !== 0 ? ['jwi-check', () => callHandler('finishReading', {
+                id: pid,
+                bookNumber: paragraphInfo?.bookId ?? null,
+                chapterNumber: paragraphInfo?.chapterId ?? null,
+            })] : [null, null],
             ['jwi-bookmark', () => callHandler('bookmark', { snippet: allParagraphsText, id: pid })],
             ['jwi-document-stack', () => callHandler('copyText', { text: allParagraphsText })],
             ['jwi-bible-gem', () => callHandler('searchVerse', { query: pid })],

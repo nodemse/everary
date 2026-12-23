@@ -3168,6 +3168,17 @@ class DocumentPageState extends State<DocumentPage>
     );
 
     controller.addJavaScriptHandler(
+      handlerName: 'finishReading',
+      callback: (args) {
+        final values = Map<String, dynamic>.from(args[0] as Map);
+        final document = widget.publication.documentsManager!.getCurrentDocument();
+        values['bookNumber'] ??= document.bookNumber;
+        values['chapterNumber'] ??= document.chapterNumberBible;
+        finishReadingAt(values);
+      },
+    );
+
+    controller.addJavaScriptHandler(
       handlerName: 'everaryVerseTools',
       callback: (args) => showVerseTools(context, Map<String, dynamic>.from(args[0] as Map)),
     );

@@ -112,20 +112,6 @@ class AppSharedPreferences {
   
   // --- FREQUENTLY USED PUBLICATIONS ---
 
-  bool hasFrequentlyUsedPublications() {
-    return sharedPreferences.getBool(
-          SharedPreferencesKeys.hasFrequentlyUsedPublications.key,
-        ) ??
-        SharedPreferencesKeys.hasFrequentlyUsedPublications.defaultValue;
-  }
-
-  Future<void> setHasFrequentlyUsedPublications(bool value) async {
-    await sharedPreferences.setBool(
-      SharedPreferencesKeys.hasFrequentlyUsedPublications.key,
-      value,
-    );
-  }
-
   // --- COULEUR PRIMAIRE ---
 
   Color getPrimaryColor(ThemeMode theme) {

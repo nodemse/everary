@@ -36,8 +36,6 @@ class EverarySettings {
   String secondaryDisplayScreenId = AppSharedPreferences()
       .getSecondaryDisplayId();
   String pageTransition = AppSharedPreferences().getPageTransition();
-  bool hasFrequentlyUsedPublications = AppSharedPreferences()
-      .hasFrequentlyUsedPublications();
   ThemeData lightData = AppTheme.getLightTheme(
     AppSharedPreferences().getPrimaryColor(ThemeMode.light),
     newDesign: AppSharedPreferences().getNewDesign(),

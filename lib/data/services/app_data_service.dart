@@ -497,7 +497,7 @@ class AppDataService {
     final bool loadLatest = isAll || type == 'latest';
     final bool loadLibrary = isAll || type == 'library';
     final bool loadArticles = isAll || type == 'articles';
-    final bool loadFrequentlyUsed = settings.hasFrequentlyUsedPublications && (isFirst || type == 'frequentlyUsed');
+    final bool loadFrequentlyUsed = (isFirst || type == 'frequentlyUsed');
     final bool refreshMeetings = (!isFirst && isAll) || type == 'workship';
 
     final MepsLanguage libraryLanguage = settings.libraryLanguage.value;
@@ -505,7 +505,6 @@ class AppDataService {
 
     // Option désactivée : rien à charger, donc plus de squelette (sinon la section « Fréquemment
     // utilisés » restait en squelette jusqu'à la fin du chargement du catalogue, voire à jamais).
-    if (!settings.hasFrequentlyUsedPublications) frequentlyUsedLoaded.value = true;
 
     // ① Tâches indépendantes du catalogue : lancées tout de suite, sans attendre.
     final Future<AppLocalizations>? localizations = isFirst ? i18nLocale(settings.locale) : null;

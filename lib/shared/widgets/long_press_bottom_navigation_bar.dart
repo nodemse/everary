@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 
 /// A [BottomNavigationBar] that adds [onLongPress] support.
@@ -85,10 +86,11 @@ class LongPressBottomNavBar extends StatelessWidget {
     // Barre transparente (vidéo / image plein écran) : icônes claires, comme en thème sombre.
     final bool overMedia = backgroundColor != null && backgroundColor!.a == 0;
     final bool isDark = overMedia || Theme.of(context).brightness == Brightness.dark;
-    final Color active = isDark ? Colors.white : const Color(0xFF121212);
-    final Color inactive = isDark ? const Color(0xFFC0C0C0) : const Color(0xFF626262);
+    final ThemeColors colors = EveraryThemes.colorsFor(Theme.of(context).brightness);
+    final Color active = colors.accent ?? colors.text ?? (isDark ? Colors.white : const Color(0xFF121212));
+    final Color inactive = colors.text?.withValues(alpha: 0.7) ?? (isDark ? const Color(0xFFC0C0C0) : const Color(0xFF626262));
     final Color border = isDark ? const Color(0xFF3C3C3C) : const Color(0xFFD8D8D8);
-    final Color bg = backgroundColor ?? Theme.of(context).scaffoldBackgroundColor;
+    final Color bg = backgroundColor ?? colors.bar ?? Theme.of(context).scaffoldBackgroundColor;
 
     // Colonne + trait (et non une bordure de DecoratedBox, qui serait recouverte par la barre).
     return ColoredBox(

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:everary/shared/dialogs/everary_form.dart';
 import 'package:everary/features/study/reading_plan.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/everary/bible_ref.dart';
@@ -56,15 +55,11 @@ Future<void> showVerseTools(BuildContext context, Map<String, dynamic> request) 
   }
 }
 
-/// Bouton de la barre d'un chapitre : « j'ai fini au verset … », la prochaine lecture reprendra ensuite.
-Future<void> finishReadingInChapter(BuildContext context, int book, int chapter) async {
-  final values = await showEveraryForm(
-    context,
-    title: i18n().rp_finish_here,
-    fields: [FormFieldSpec('verse', i18n().rp_finish_verse, kind: FieldKind.number, required: true)],
-  );
-  final verse = num.tryParse('${values?['verse']}')?.toInt();
-  if (verse == null || verse < 1) return;
+/// Barre d'un verset : « j'ai fini à ce verset », la prochaine lecture reprendra ensuite.
+Future<void> finishReadingAt(Map<String, dynamic> args) async {
+  int? read(String key) => num.tryParse('${args[key]}')?.toInt();
+  final book = read('bookNumber'), chapter = read('chapterNumber'), verse = read('id');
+  if (book == null || chapter == null || verse == null) return;
   final next = await PersonalReading.finishAt(BibleRef(book, chapter, verse));
   showBottomMessage(i18n().rp_personal_next(next.label));
 }

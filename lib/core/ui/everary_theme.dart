@@ -3,28 +3,47 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/core/storage/app_shared_preferences.dart';
+import 'package:everary/core/ui/text_styles.dart';
 import 'package:everary/i18n/i18n.dart';
 
 /// Couleurs d'un thème pour un mode (clair ou sombre). null = couleur du style de base.
 class ThemeColors {
-  const ThemeColors({this.accent, this.background, this.surface});
+  const ThemeColors({this.accent, this.background, this.surface, this.bar, this.text});
 
   final Color? accent;
   final Color? background;
   final Color? surface;
 
+  /// Barre du haut et barre de navigation.
+  final Color? bar;
+  final Color? text;
+
   Map<String, dynamic> toJson() => {
     'accent': accent?.toARGB32(),
     'background': background?.toARGB32(),
     'surface': surface?.toARGB32(),
+    'bar': bar?.toARGB32(),
+    'text': text?.toARGB32(),
   };
 
   factory ThemeColors.fromJson(Object? json) {
     final map = json is Map ? json : const {};
     Color? color(String key) => map[key] is int ? Color(map[key] as int) : null;
-    return ThemeColors(accent: color('accent'), background: color('background'), surface: color('surface'));
+    return ThemeColors(
+      accent: color('accent'),
+      background: color('background'),
+      surface: color('surface'),
+      bar: color('bar'),
+      text: color('text'),
+    );
   }
+
+  /// Copie avec une seule couleur changée (null = couleur du style).
+  ThemeColors replace(String key, Color? color) => ThemeColors.fromJson(toJson()..[key] = color?.toARGB32());
 }
+
+/// Police de lecture des publications, utilisable dans toute l'application.
+const String kReadingFont = 'Wt-ClearText';
 
 class EveraryTheme {
   const EveraryTheme({
@@ -33,6 +52,8 @@ class EveraryTheme {
     this.newDesign = true,
     this.light = const ThemeColors(),
     this.dark = const ThemeColors(),
+    this.radius,
+    this.font,
   });
 
   final String id;
@@ -43,12 +64,20 @@ class EveraryTheme {
   final ThemeColors light;
   final ThemeColors dark;
 
+  /// Arrondi des cartes, fenêtres et boutons ; null = celui du style.
+  final double? radius;
+
+  /// Police de l'application ; null = police habituelle.
+  final String? font;
+
   Map<String, dynamic> toJson() => {
     'id': id,
     'name': name,
     'newDesign': newDesign,
     'light': light.toJson(),
     'dark': dark.toJson(),
+    'radius': radius,
+    'font': font,
   };
 
   factory EveraryTheme.fromJson(Map<String, dynamic> json) => EveraryTheme(
@@ -57,6 +86,8 @@ class EveraryTheme {
     newDesign: json['newDesign'] != false,
     light: ThemeColors.fromJson(json['light']),
     dark: ThemeColors.fromJson(json['dark']),
+    radius: (json['radius'] as num?)?.toDouble(),
+    font: json['font'] == kReadingFont ? kReadingFont : null,
   );
 
   String get label => switch (id) {
@@ -67,6 +98,18 @@ class EveraryTheme {
     'midnight' => i18n().theme_midnight,
     'forest' => i18n().theme_forest,
     'rose' => i18n().theme_rose,
+    'ocean' => i18n().theme_ocean,
+    'lavender' => i18n().theme_lavender,
+    'sunset' => i18n().theme_sunset,
+    'cherry' => i18n().theme_cherry,
+    'sand' => i18n().theme_sand,
+    'slate' => i18n().theme_slate,
+    'coffee' => i18n().theme_coffee,
+    'mint' => i18n().theme_mint,
+    'night' => i18n().theme_night,
+    'contrast' => i18n().theme_contrast,
+    'paper' => i18n().theme_paper,
+    'graphite' => i18n().theme_graphite,
     _ => name,
   };
 }
@@ -101,6 +144,79 @@ abstract final class EveraryThemes {
       light: ThemeColors(accent: Color(0xFF9C4668), background: Color(0xFFFBF2F4), surface: Color(0xFFFFFFFF)),
       dark: ThemeColors(accent: Color(0xFFEBA9C0), background: Color(0xFF1B1215), surface: Color(0xFF2A1D22)),
     ),
+    EveraryTheme(
+      id: 'ocean',
+      light: ThemeColors(accent: Color(0xFF006C84), background: Color(0xFFEFF7F9), surface: Color(0xFFFFFFFF), bar: Color(0xFFDCEEF2)),
+      dark: ThemeColors(accent: Color(0xFF6FD3E8), background: Color(0xFF07171C), surface: Color(0xFF10252C), bar: Color(0xFF0B1F26)),
+    ),
+    EveraryTheme(
+      id: 'lavender',
+      radius: 20,
+      light: ThemeColors(accent: Color(0xFF6A4FA3), background: Color(0xFFF6F3FB), surface: Color(0xFFFFFFFF), bar: Color(0xFFEAE3F6)),
+      dark: ThemeColors(accent: Color(0xFFC3AEF0), background: Color(0xFF14101D), surface: Color(0xFF211B2F), bar: Color(0xFF1A1527)),
+    ),
+    EveraryTheme(
+      id: 'sunset',
+      radius: 12,
+      light: ThemeColors(accent: Color(0xFFB4501E), background: Color(0xFFFFF5EE), surface: Color(0xFFFFFFFF), bar: Color(0xFFFFE4D3)),
+      dark: ThemeColors(accent: Color(0xFFFFAE7A), background: Color(0xFF1C110C), surface: Color(0xFF2B1C14), bar: Color(0xFF24160F)),
+    ),
+    EveraryTheme(
+      id: 'cherry',
+      radius: 12,
+      light: ThemeColors(accent: Color(0xFFA8203A), background: Color(0xFFFFF4F4), surface: Color(0xFFFFFFFF), bar: Color(0xFFFBE0E3)),
+      dark: ThemeColors(accent: Color(0xFFFF8FA0), background: Color(0xFF1A0D10), surface: Color(0xFF2A171B), bar: Color(0xFF220F14)),
+    ),
+    EveraryTheme(
+      id: 'sand',
+      radius: 4,
+      light: ThemeColors(accent: Color(0xFF7A6328), background: Color(0xFFF3ECDD), surface: Color(0xFFFBF7ED), bar: Color(0xFFE8DCC0), text: Color(0xFF3A3222)),
+      dark: ThemeColors(accent: Color(0xFFDCC277), background: Color(0xFF1A1710), surface: Color(0xFF262117), bar: Color(0xFF211C12), text: Color(0xFFEDE6D5)),
+    ),
+    EveraryTheme(
+      id: 'slate',
+      radius: 4,
+      light: ThemeColors(accent: Color(0xFF3D5A73), background: Color(0xFFEEF1F4), surface: Color(0xFFFFFFFF), bar: Color(0xFFDDE3E9)),
+      dark: ThemeColors(accent: Color(0xFFA6C3DE), background: Color(0xFF15191E), surface: Color(0xFF20262D), bar: Color(0xFF1B2027)),
+    ),
+    EveraryTheme(
+      id: 'coffee',
+      radius: 12,
+      font: kReadingFont,
+      light: ThemeColors(accent: Color(0xFF6F4730), background: Color(0xFFF5EDE6), surface: Color(0xFFFCF7F2), bar: Color(0xFFE9D9CC), text: Color(0xFF3B2A20)),
+      dark: ThemeColors(accent: Color(0xFFD7A98C), background: Color(0xFF17100C), surface: Color(0xFF251B15), bar: Color(0xFF1F1611), text: Color(0xFFEFE3DA)),
+    ),
+    EveraryTheme(
+      id: 'mint',
+      radius: 20,
+      light: ThemeColors(accent: Color(0xFF0F766E), background: Color(0xFFEFFAF6), surface: Color(0xFFFFFFFF), bar: Color(0xFFD8F3E9)),
+      dark: ThemeColors(accent: Color(0xFF5EEAD4), background: Color(0xFF081512), surface: Color(0xFF11231F), bar: Color(0xFF0D1D19)),
+    ),
+    EveraryTheme(
+      id: 'night',
+      radius: 12,
+      light: ThemeColors(accent: Color(0xFF8A6A00), background: Color(0xFFF7F8FC), surface: Color(0xFFFFFFFF), bar: Color(0xFFE6E9F5)),
+      dark: ThemeColors(accent: Color(0xFFF2C94C), background: Color(0xFF0B1022), surface: Color(0xFF161D36), bar: Color(0xFF111830)),
+    ),
+    EveraryTheme(
+      id: 'contrast',
+      radius: 0,
+      light: ThemeColors(accent: Color(0xFF0033CC), background: Color(0xFFFFFFFF), surface: Color(0xFFFFFFFF), bar: Color(0xFFFFFFFF), text: Color(0xFF000000)),
+      dark: ThemeColors(accent: Color(0xFFFFD500), background: Color(0xFF000000), surface: Color(0xFF0D0D0D), bar: Color(0xFF000000), text: Color(0xFFFFFFFF)),
+    ),
+    EveraryTheme(
+      id: 'paper',
+      radius: 0,
+      font: kReadingFont,
+      light: ThemeColors(accent: Color(0xFF333333), background: Color(0xFFFAF7F0), surface: Color(0xFFFFFDF8), bar: Color(0xFFF1ECE0), text: Color(0xFF222222)),
+      dark: ThemeColors(accent: Color(0xFFE0D8C8), background: Color(0xFF131210), surface: Color(0xFF1E1C19), bar: Color(0xFF191815), text: Color(0xFFE8E3D8)),
+    ),
+    EveraryTheme(
+      id: 'graphite',
+      radius: 20,
+      light: ThemeColors(accent: Color(0xFF444A52), background: Color(0xFFECEDEF), surface: Color(0xFFFFFFFF), bar: Color(0xFFDFE1E4)),
+      dark: ThemeColors(accent: Color(0xFFC9CED6), background: Color(0xFF1A1B1E), surface: Color(0xFF26282C), bar: Color(0xFF202225)),
+    ),
   ];
 
   static EveraryTheme? _current;
@@ -126,24 +242,105 @@ abstract final class EveraryThemes {
     await AppSharedPreferences().setNewDesign(theme.newDesign);
   }
 
-  /// Applique les fonds et surfaces du thème courant sur un ThemeData déjà construit.
+  /// Couleurs du thème courant pour la luminosité d'un ThemeData.
+  static ThemeColors colorsFor(Brightness brightness) => brightness == Brightness.dark ? current.dark : current.light;
+
+  /// Arrondi voulu par le thème, sinon [fallback].
+  static double radius(double fallback) => current.radius ?? fallback;
+
+  /// Applique le thème courant (couleurs, arrondis, police) sur un ThemeData déjà construit.
   static ThemeData overlay(ThemeData base) {
-    final colors = base.brightness == Brightness.dark ? current.dark : current.light;
+    final colors = colorsFor(base.brightness);
+    var theme = base;
     final background = colors.background;
     final surface = colors.surface;
-    if (background == null && surface == null) return base;
-    return base.copyWith(
-      scaffoldBackgroundColor: background,
-      canvasColor: background,
-      cardColor: surface,
-      appBarTheme: base.appBarTheme.copyWith(backgroundColor: background),
-      bottomNavigationBarTheme: base.bottomNavigationBarTheme.copyWith(backgroundColor: surface ?? background),
-      cardTheme: base.cardTheme.copyWith(color: surface),
-      dialogTheme: base.dialogTheme.copyWith(backgroundColor: surface),
-      popupMenuTheme: base.popupMenuTheme.copyWith(color: surface),
-      bottomSheetTheme: base.bottomSheetTheme.copyWith(backgroundColor: surface),
-      colorScheme: base.colorScheme.copyWith(surface: surface ?? background),
-    );
+    final bar = colors.bar ?? background;
+    if (background != null || surface != null || bar != null) {
+      theme = theme.copyWith(
+        scaffoldBackgroundColor: background,
+        canvasColor: background,
+        cardColor: surface,
+        appBarTheme: theme.appBarTheme.copyWith(backgroundColor: bar),
+        bottomNavigationBarTheme: theme.bottomNavigationBarTheme.copyWith(backgroundColor: colors.bar ?? surface ?? background),
+        cardTheme: theme.cardTheme.copyWith(color: surface),
+        dialogTheme: theme.dialogTheme.copyWith(backgroundColor: surface),
+        popupMenuTheme: theme.popupMenuTheme.copyWith(color: surface),
+        bottomSheetTheme: theme.bottomSheetTheme.copyWith(backgroundColor: surface),
+        colorScheme: theme.colorScheme.copyWith(surface: surface ?? background),
+      );
+    }
+
+    final accent = colors.accent;
+    if (accent != null && current.newDesign) {
+      theme = theme.copyWith(
+        switchTheme: theme.switchTheme.copyWith(
+          thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? theme.scaffoldBackgroundColor : accent),
+          trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? accent : Colors.transparent),
+          trackOutlineColor: WidgetStatePropertyAll(accent),
+        ),
+      );
+    }
+
+    final text = colors.text;
+    final font = current.font;
+    if (text != null || font != null) {
+      TextStyle style(TextStyle s) => s.copyWith(color: text, fontFamily: font);
+      final styles = theme.extension<EveraryThemeStyles>();
+      theme = theme.copyWith(
+        textTheme: theme.textTheme.apply(fontFamily: font, bodyColor: text, displayColor: text),
+        primaryTextTheme: theme.primaryTextTheme.apply(fontFamily: font),
+        extensions: [
+          if (styles != null)
+            styles.copyWith(
+              appBarTitle: style(styles.appBarTitle),
+              appBarSubTitle: styles.appBarSubTitle.copyWith(fontFamily: font),
+              squareTitle: style(styles.squareTitle),
+              rectanglePublicationTitle: style(styles.rectanglePublicationTitle),
+              rectanglePublicationContext: styles.rectanglePublicationContext.copyWith(fontFamily: font),
+              rectanglePublicationSubtitle: styles.rectanglePublicationSubtitle.copyWith(fontFamily: font),
+              rectangleMediaItemTitle: style(styles.rectangleMediaItemTitle),
+              rectangleMediaItemSubTitle: styles.rectangleMediaItemSubTitle.copyWith(fontFamily: font),
+              rectangleMediaItemLargeTitle: style(styles.rectangleMediaItemLargeTitle),
+              categoryTitle: styles.categoryTitle.copyWith(fontFamily: font),
+              labelTitle: style(styles.labelTitle),
+            ),
+        ],
+      );
+    }
+    if (text != null) {
+      theme = theme.copyWith(
+        // Sans couleur d'accent, les icônes et titres de l'app suivent la couleur du texte
+        primaryColor: colors.accent == null && current.newDesign ? text : null,
+        secondaryHeaderColor: text,
+        iconTheme: theme.iconTheme.copyWith(color: colors.accent ?? text),
+        listTileTheme: theme.listTileTheme.copyWith(textColor: text),
+        appBarTheme: theme.appBarTheme.copyWith(
+          foregroundColor: text,
+          iconTheme: IconThemeData(color: text),
+          actionsIconTheme: IconThemeData(color: text),
+        ),
+      );
+    }
+
+    final corner = current.radius;
+    if (corner != null) {
+      final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(corner));
+      final sheet = RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(corner)));
+      ButtonStyle rounded(ButtonStyle? style) =>
+          (style ?? const ButtonStyle()).copyWith(shape: WidgetStatePropertyAll<OutlinedBorder>(shape));
+      theme = theme.copyWith(
+        cardTheme: theme.cardTheme.copyWith(shape: shape),
+        dialogTheme: theme.dialogTheme.copyWith(shape: shape),
+        popupMenuTheme: theme.popupMenuTheme.copyWith(shape: shape),
+        bottomSheetTheme: theme.bottomSheetTheme.copyWith(shape: sheet),
+        chipTheme: theme.chipTheme.copyWith(shape: shape),
+        elevatedButtonTheme: ElevatedButtonThemeData(style: rounded(theme.elevatedButtonTheme.style)),
+        filledButtonTheme: FilledButtonThemeData(style: rounded(theme.filledButtonTheme.style)),
+        outlinedButtonTheme: OutlinedButtonThemeData(style: rounded(theme.outlinedButtonTheme.style)),
+        textButtonTheme: TextButtonThemeData(style: rounded(theme.textButtonTheme.style)),
+      );
+    }
+    return theme;
   }
 
   static String hex(Color color) => '#${(color.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
@@ -165,6 +362,10 @@ abstract final class EveraryThemes {
       final selector = 'body.cc-theme--$mode';
       final background = colors.background;
       final surface = colors.surface;
+      final text = colors.text;
+      final accent = colors.accent;
+      if (text != null) css.write('$selector,$selector .page article{color:${hex(text)} !important;}');
+      if (accent != null) css.write('$selector .page article a{color:${hex(accent)} !important;}');
       if (background != null) {
         css.write('$selector{background-color:${hex(background)} !important;--verse-tab-bar-bg:${hex(background)} !important;}');
         // La feuille des publications peint aussi l'article : il laisse voir le fond du thème

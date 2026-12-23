@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.5.3 (23/12/2026)](#v253-23122026)
 - [v2.5.0 (23/12/2026)](#v250-23122026)
 - [v2.4.1 (21/12/2026)](#v241-21122026)
 - [v2.4.0 (20/12/2026)](#v240-20122026)
@@ -88,6 +89,18 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.5.3 (23/12/2026)
+
+- **Thèmes** : 12 thèmes de plus ; chaque thème règle maintenant aussi les barres, le texte, les coins et la police, et les liens des documents suivent sa couleur.
+- **Personnalisation** : les pages Personnel, Prédication et Culte se réorganisent comme l'accueil (bouton « Personnaliser » en bas).
+- **Lecture de la Bible** : « J'ai fini à ce verset » est dans la barre du verset touché ; la reprise s'ouvre directement sur le bon verset.
+- **Visites et cours bibliques** : même présentation que les territoires.
+- **Profil** : libellés aux couleurs du thème ; les « / » s'ajoutent seuls quand on tape une date.
+- **Accueil** : les publications fréquentes sont affichées par défaut et se masquent avec « Personnaliser ».
+- Alignement corrigé dans « Étude personnelle ».
 
 ---
 

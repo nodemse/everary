@@ -1,4 +1,5 @@
 import 'package:collection/collection.dart';
+import 'package:everary/shared/layout/page_layout.dart';
 import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/features/workship/pages/assembly_notes_page.dart';
 import 'package:everary/features/workship/pages/assignments_page.dart';
@@ -542,9 +543,12 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
     final bool hasMemorialMidweek = memorialDay != null && memorialDay.weekday <= DateTime.friday;
     final bool hasMemorialWeekend = memorialDay != null && memorialDay.weekday >= DateTime.saturday;
 
-    return Column(
+    return ListenableBuilder(
+      listenable: PageLayout.worship.changes,
+      builder: (context, _) => Column(
       children: [
-        ValueListenableBuilder(
+        ...PageLayout.worship.arrange({
+        'congregation': [ValueListenableBuilder(
           valueListenable: _dateOfMeetingValue,
           builder: (context, dateValue, child) {
             return ValueListenableBuilder(
@@ -631,8 +635,9 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
             );
           },
         ),
+        ],
         // Sélecteur de semaine
-        Row(
+        'week': [Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             IconButton(
@@ -676,8 +681,13 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
             ),
           ],
         ),
+        const SizedBox(height: AppSpacing.s8),
+        ],
+        'prep': [
         const MeetingPrepCard(),
         const SizedBox(height: AppSpacing.s15),
+        ],
+        'midweek': [
         if (memorialDay != null) ...[
           _buildMemorialBanner(context, isDark, memorialDay, menuItemHeight),
           const SizedBox(height: 25),
@@ -693,6 +703,8 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
           ),
           const SizedBox(height: 25),
         ],
+        ],
+        'weekend': [
         if (!hasMemorialWeekend) ...[
           _buildMeetingCard(
             context: context,
@@ -702,6 +714,8 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
           ),
           const SizedBox(height: 25),
         ],
+        ],
+        'publications': [
         Divider(height: 1, thickness: 1, color: isDark ? AppColors.grey5B5B5B : AppColors.greyC0C0C0),
         const SizedBox(height: 25),
         _buildExpandableCard(
@@ -713,7 +727,11 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
           onToggle: () => setState(() => _isOtherPublicationsToggle = !_isOtherPublicationsToggle),
           isExpandable: true
         ),
+        ],
+        }),
+        CustomizeLayoutButton(PageLayout.worship),
       ],
+    ),
     );
   }
 

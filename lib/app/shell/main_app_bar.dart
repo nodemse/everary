@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/core/ui/app_colors.dart';
@@ -60,6 +61,7 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
     // Couleur de fond avec repli explicite : on ne laisse jamais `null`,
     // sinon Material 3 applique colorScheme.surface (blanc en thème clair).
     final Color bgColor = backgroundColor ??
+        EveraryThemes.colorsFor(theme.brightness).bar ??
         (isDesktop()
             ? (isDark ? AppColors.grey121212 : AppColors.greyF1F1F1)
             : (theme.appBarTheme.backgroundColor ??

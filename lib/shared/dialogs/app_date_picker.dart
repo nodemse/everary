@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
@@ -404,6 +405,7 @@ class _AppDatePickerContent extends StatelessWidget {
         return Padding(
           padding: const EdgeInsets.only(top: AppSpacing.s10, bottom: AppSpacing.s10),
           child: TextField(
+            inputFormatters: [DateSeparatorFormatter(MaterialLocalizations.of(context))],
             controller: controller.textController,
             autofocus: true,
             keyboardType: keyboardType,
@@ -701,5 +703,27 @@ class _AppYearGridState extends State<_AppYearGrid> {
         );
       },
     );
+  }
+}
+/// Le clavier numérique de certains téléphones n'a pas de « / » : les séparateurs du format de la langue
+/// s'insèrent pendant la frappe (22112000 devient 22/11/2000). Ceux tapés à la main sont gardés.
+class DateSeparatorFormatter extends TextInputFormatter {
+  DateSeparatorFormatter(MaterialLocalizations l) : template = l.formatCompactDate(DateTime(2044, 11, 22));
+
+  final String template;
+
+  @override
+  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
+    if (newValue.text.length <= oldValue.text.length || newValue.selection.end != newValue.text.length) return newValue;
+    final digit = RegExp(r'\d');
+    final buffer = StringBuffer();
+    for (final char in newValue.text.split('')) {
+      while (buffer.length < template.length && !digit.hasMatch(template[buffer.length]) && digit.hasMatch(char)) {
+        buffer.write(template[buffer.length]);
+      }
+      buffer.write(char);
+    }
+    final text = buffer.toString();
+    return TextEditingValue(text: text, selection: TextSelection.collapsed(offset: text.length));
   }
 }

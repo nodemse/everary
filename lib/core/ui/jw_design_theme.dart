@@ -91,24 +91,26 @@ class JwDesignTheme {
   static ThemeData dialogInputTheme(ThemeData base) {
     final bool isDark = base.brightness == Brightness.dark;
     final JwDesignColors c = JwDesignColors.forBrightness(base.brightness);
+    final ThemeColors own = EveraryThemes.colorsFor(base.brightness);
+    final Color link = own.accent ?? c.link;
     OutlineInputBorder border(BorderSide side) =>
         OutlineInputBorder(borderRadius: BorderRadius.circular(JwDesignRadius.control), borderSide: side);
     final BorderSide normal = isDark ? BorderSide.none : BorderSide(color: c.border);
     return base.copyWith(
       inputDecorationTheme: base.inputDecorationTheme.copyWith(
         filled: true,
-        fillColor: isDark ? const Color(0xFF121212) : Colors.white,
+        fillColor: own.background ?? (isDark ? const Color(0xFF121212) : Colors.white),
         isDense: true,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         hintStyle: TextStyle(color: c.textSubdued, fontSize: 16),
         border: border(normal),
         enabledBorder: border(normal),
         disabledBorder: border(normal),
-        focusedBorder: border(BorderSide(color: c.link, width: 1.5)),
+        focusedBorder: border(BorderSide(color: link, width: 1.5)),
         errorBorder: border(const BorderSide(color: Color(0xFFD32F2F))),
         focusedErrorBorder: border(const BorderSide(color: Color(0xFFD32F2F), width: 1.5)),
       ),
-      textSelectionTheme: base.textSelectionTheme.copyWith(cursorColor: c.link),
+      textSelectionTheme: base.textSelectionTheme.copyWith(cursorColor: link),
     );
   }
 
@@ -142,7 +144,15 @@ class JwDesignTheme {
       // en nouveau design ils deviennent noirs (clair) / blancs (sombre).
       // La couleur d'accent choisie par l'utilisateur reste dans colorScheme.primary.
       primaryColor: tinted ? primary : c.text,
-      colorScheme: base.colorScheme.copyWith(primary: primary, onPrimary: onPrimary, surface: c.background),
+      colorScheme: base.colorScheme.copyWith(
+        primary: primary,
+        onPrimary: onPrimary,
+        secondary: primary,
+        onSecondary: onPrimary,
+        tertiary: primary,
+        onTertiary: onPrimary,
+        surface: c.background,
+      ),
       iconButtonTheme: IconButtonThemeData(
         style: ButtonStyle(
           iconColor: WidgetStateProperty.all(c.text),
@@ -256,6 +266,13 @@ class JwDesignTheme {
           borderSide: BorderSide(color: c.text, width: 2),
         ),
         hintStyle: TextStyle(color: c.textSubdued),
+        floatingLabelStyle: TextStyle(color: accent),
+        prefixIconColor: WidgetStateColor.resolveWith((s) => s.contains(WidgetState.focused) ? accent : c.textSubdued),
+      ),
+      textSelectionTheme: base.textSelectionTheme.copyWith(
+        cursorColor: accent,
+        selectionColor: accent.withValues(alpha: 0.3),
+        selectionHandleColor: accent,
       ),
 
       // Onglets : soulignement fin, texte discret
@@ -333,7 +350,9 @@ class JwDesignTheme {
 /// `primaryColor` devient noir/blanc (icônes), l'accent reste dans colorScheme.primary.
 Color jwAccentFill(BuildContext context) {
   final ThemeData t = Theme.of(context);
-  return EverarySettings().isNewDesign ? JwDesignColors.forBrightness(t.brightness).link : t.primaryColor;
+  return EverarySettings().isNewDesign
+      ? EveraryThemes.colorsFor(t.brightness).accent ?? JwDesignColors.forBrightness(t.brightness).link
+      : t.primaryColor;
 }
 
 /// Couleur des icônes « ⋯ » et autres icônes secondaires : en nouveau design elles

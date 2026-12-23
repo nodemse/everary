@@ -101,7 +101,7 @@ class BibleRef {
   Future<bool> open() async {
     final publication = bible();
     if (publication == null) return false;
-    await showPageBibleChapter(publication, book, chapter, firstVerse: verse, lastVerse: lastVerse);
+    await showPageBibleChapter(publication, book, chapter, firstVerse: verse, lastVerse: lastVerse ?? verse);
     return true;
   }
 }

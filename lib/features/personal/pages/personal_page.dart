@@ -1,4 +1,6 @@
 import 'package:everary/features/study/study_section.dart';
+import 'package:everary/core/ui/everary_theme.dart';
+import 'package:everary/shared/layout/page_layout.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
 import 'dart:io';
 
@@ -485,66 +487,17 @@ class PersonalPageState extends State<PersonalPage> {
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(contentpadding),
-        child: Column(
+        child: ListenableBuilder(
+          listenable: PageLayout.personal.changes,
+          builder: (context, _) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            ...PageLayout.personal.arrange({
             // En-tête : mon nom, prénom et mon statut de prédicateur
             // (tap = changer de statut / définir un objectif personnalisé)
-            MeStatusHeader(key: meStatusHeaderKey),
-            const Divider(height: 24, thickness: 0.5),
-
-            const StudySection(),
-            const Divider(height: 24, thickness: 0.5),
-
-            // Header Lecture de la Bible
-            //buildSectionHeaderBibleReading(),
-
-            // Lecture de la bible
-            /*
-            Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
-                child: InkWell(
-                  onTap: () {
-                    showChapterView(context, 'nwtsty', 3, 43, 3, firstVerseNumber: 16, lastVerseNumber: 16);
-                  },
-                  child: Card(
-                    color: Theme.of(context).brightness == Brightness.light ? AppColors.white : AppColors.black,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(AppRadius.r16),
-                    ),
-                    elevation: 2,
-                    child: Padding(
-                      padding: const EdgeInsets.all(AppSpacing.s10),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "Jean 3:16",
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: Theme.of(context).colorScheme.secondary,
-                            ),
-                          ),
-                          SizedBox(height: AppSpacing.s4),
-                          Text(
-                            "Car Dieu a tant aimé le monde qu’il a donné son Fils unique, "
-                                "afin que tout homme qui exerce la foi en lui ne soit pas détruit, "
-                                "mais ait la vie éternelle.",
-                            style: TextStyle(
-                              fontSize: 14,
-                              height: 1.4,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                )
-            ),
-
-            */
-
+            'status': [MeStatusHeader(key: meStatusHeaderKey)],
+            'study': [const StudySection()],
+            'notes': [
             // Header Notes et Catégories
             buildSectionHeaderNotesTags(context, notesController),
 
@@ -579,7 +532,7 @@ class PersonalPageState extends State<PersonalPage> {
                                 ),
                                 shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                                   RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(AppRadius.r16),
+                                    borderRadius: BorderRadius.circular(EveraryThemes.radius(AppRadius.r16)),
                                   ),
                                 ),
                               ),
@@ -650,8 +603,8 @@ class PersonalPageState extends State<PersonalPage> {
                   },
                 ),
 
-            SizedBox(height: AppSpacing.s10),
-
+            ],
+            'playlists': [
             // Header Listes de lectures
             buildSectionHeaderPlaylist(context),
 
@@ -758,7 +711,11 @@ class PersonalPageState extends State<PersonalPage> {
                 );
               },
             ),
+            ],
+            }, separator: const Divider(height: 24, thickness: 0.5)),
+            CustomizeLayoutButton(PageLayout.personal),
           ],
+        ),
         ),
       )
     );

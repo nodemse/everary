@@ -96,6 +96,8 @@ class ThemesPage extends StatelessWidget {
                     newDesign: theme.newDesign,
                     light: theme.light,
                     dark: theme.dark,
+                    radius: theme.radius,
+                    font: theme.font,
                   ),
                 ),
               ),
@@ -141,7 +143,7 @@ class ThemesPage extends StatelessWidget {
 }
 
 /// Couleurs effectivement affichées pour un mode d'un thème.
-({Color accent, Color background, Color surface, Color text}) _resolve(EveraryTheme theme, bool dark) {
+({Color accent, Color background, Color surface, Color bar, Color text}) _resolve(EveraryTheme theme, bool dark) {
   final colors = dark ? theme.dark : theme.light;
   final design = dark ? JwDesignColors.dark : JwDesignColors.light;
   final background = colors.background ?? (dark ? const Color(0xFF121212) : Colors.white);
@@ -149,7 +151,8 @@ class ThemesPage extends StatelessWidget {
     accent: colors.accent ?? (theme.newDesign ? design.link : const Color(0xFF4A6DA7)),
     background: background,
     surface: colors.surface ?? (dark ? const Color(0xFF1D1D1D) : const Color(0xFFF1F1F1)),
-    text: background.computeLuminance() < 0.4 ? Colors.white : const Color(0xFF222222),
+    bar: colors.bar ?? background,
+    text: colors.text ?? (background.computeLuminance() < 0.4 ? Colors.white : const Color(0xFF222222)),
   );
 }
 
@@ -162,7 +165,13 @@ class _ThemeSwatch extends StatelessWidget {
     return Expanded(
       child: ColoredBox(
         color: c.background,
-        child: Center(child: CircleAvatar(radius: 6, backgroundColor: c.accent)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(height: 10, child: ColoredBox(color: c.bar)),
+            Expanded(child: Center(child: CircleAvatar(radius: 6, backgroundColor: c.accent))),
+          ],
+        ),
       ),
     );
   }
@@ -174,11 +183,11 @@ class _ThemeSwatch extends StatelessWidget {
       height: 46,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(theme.newDesign ? AppRadius.r10 : 0),
+        borderRadius: BorderRadius.circular(theme.radius ?? (theme.newDesign ? AppRadius.r10 : 0)),
         border: Border.all(color: Colors.grey.withValues(alpha: 0.4)),
       ),
       foregroundDecoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(theme.newDesign ? AppRadius.r10 : 0),
+        borderRadius: BorderRadius.circular(theme.radius ?? (theme.newDesign ? AppRadius.r10 : 0)),
         border: Border.all(color: Colors.grey.withValues(alpha: 0.4)),
       ),
       child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [_half(false), _half(true)]),
@@ -194,7 +203,7 @@ class _ThemePreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = _resolve(theme, dark);
-    final radius = theme.newDesign ? AppRadius.r10 : 0.0;
+    final radius = theme.radius ?? (theme.newDesign ? AppRadius.r10 : 0.0);
     return Expanded(
       child: Container(
         padding: const EdgeInsets.all(AppSpacing.s8),
@@ -206,7 +215,12 @@ class _ThemePreview extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(dark ? i18n().theme_dark_part : i18n().theme_light_part, style: TextStyle(color: c.text, fontWeight: FontWeight.bold, fontSize: 13)),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(AppSpacing.s6),
+              decoration: BoxDecoration(color: c.bar, borderRadius: BorderRadius.circular(radius)),
+              child: Text(dark ? i18n().theme_dark_part : i18n().theme_light_part, style: TextStyle(fontFamily: theme.font, color: c.text, fontWeight: FontWeight.bold, fontSize: 13)),
+            ),
             const SizedBox(height: 8),
             Container(
               width: double.infinity,
@@ -215,7 +229,7 @@ class _ThemePreview extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(i18n().theme_preview_text, style: TextStyle(color: c.text, fontSize: 12)),
+                  Text(i18n().theme_preview_text, style: TextStyle(fontFamily: theme.font, color: c.text, fontSize: 12)),
                   const SizedBox(height: 6),
                   Text('Jean 3:16', style: TextStyle(color: c.accent, fontSize: 13, fontWeight: FontWeight.w600)),
                 ],
@@ -243,6 +257,8 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
   late bool _newDesign = widget.theme?.newDesign ?? true;
   late ThemeColors _light = widget.theme?.light ?? const ThemeColors();
   late ThemeColors _dark = widget.theme?.dark ?? const ThemeColors();
+  late double? _radius = widget.theme?.radius;
+  late String? _font = widget.theme?.font;
 
   @override
   void dispose() {
@@ -256,6 +272,8 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
     newDesign: _newDesign,
     light: _light,
     dark: _dark,
+    radius: _radius,
+    font: _font,
   );
 
   Future<void> _save({required bool apply}) async {
@@ -299,7 +317,7 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
     final colors = dark ? _dark : _light;
     final resolved = _resolve(_theme, dark);
     void update(ThemeColors next) => dark ? _dark = next : _light = next;
-    Widget row(String title, Color? own, Color shown, ThemeColors Function(Color?) change) => ListTile(
+    Widget row(String title, String key, Color? own, Color shown) => ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
       title: Text(title),
       trailing: CircleAvatar(
@@ -307,17 +325,16 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
         backgroundColor: Colors.grey.withValues(alpha: 0.5),
         child: CircleAvatar(radius: 15, backgroundColor: own ?? shown),
       ),
-      onTap: () => _pick(title, own ?? shown, (color) => update(change(color))),
+      onTap: () => _pick(title, own ?? shown, (color) => update((dark ? _dark : _light).replace(key, color))),
     );
 
     return [
       EverarySectionTitle(dark ? i18n().theme_dark_part : i18n().theme_light_part),
-      row(i18n().theme_accent, colors.accent, resolved.accent,
-          (c) => ThemeColors(accent: c, background: colors.background, surface: colors.surface)),
-      row(i18n().theme_background, colors.background, resolved.background,
-          (c) => ThemeColors(accent: colors.accent, background: c, surface: colors.surface)),
-      row(i18n().theme_surface, colors.surface, resolved.surface,
-          (c) => ThemeColors(accent: colors.accent, background: colors.background, surface: c)),
+      row(i18n().theme_accent, 'accent', colors.accent, resolved.accent),
+      row(i18n().theme_background, 'background', colors.background, resolved.background),
+      row(i18n().theme_surface, 'surface', colors.surface, resolved.surface),
+      row(i18n().theme_bar, 'bar', colors.bar, resolved.bar),
+      row(i18n().theme_text, 'text', colors.text, resolved.text),
     ];
   }
 
@@ -351,6 +368,38 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
               children: [
                 ChoiceChip(label: Text(i18n().theme_classic), selected: !_newDesign, onSelected: (_) => setState(() => _newDesign = false)),
                 ChoiceChip(label: Text(i18n().theme_new), selected: _newDesign, onSelected: (_) => setState(() => _newDesign = true)),
+              ],
+            ),
+          ),
+          EverarySectionTitle(i18n().theme_corners),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
+            child: Wrap(
+              spacing: AppSpacing.s8,
+              runSpacing: AppSpacing.s8,
+              children: [
+                for (final (value, label) in [
+                  (null, i18n().theme_default),
+                  (0.0, i18n().theme_corners_square),
+                  (12.0, i18n().theme_corners_round),
+                  (20.0, i18n().theme_corners_very),
+                ])
+                  ChoiceChip(label: Text(label), selected: _radius == value, onSelected: (_) => setState(() => _radius = value)),
+              ],
+            ),
+          ),
+          EverarySectionTitle(i18n().theme_font),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
+            child: Wrap(
+              spacing: AppSpacing.s8,
+              children: [
+                ChoiceChip(label: Text(i18n().theme_default), selected: _font == null, onSelected: (_) => setState(() => _font = null)),
+                ChoiceChip(
+                  label: Text(i18n().theme_font_reading, style: const TextStyle(fontFamily: kReadingFont)),
+                  selected: _font == kReadingFont,
+                  onSelected: (_) => setState(() => _font = kReadingFont),
+                ),
               ],
             ),
           ),

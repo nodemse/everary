@@ -1,10 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:everary/shared/actions/page_navigation.dart';
-import 'package:everary/i18n/i18n.dart';
-import 'package:everary/features/home/pages/customize_home_page.dart';
-import 'package:everary/features/home/home_layout.dart';
-import 'package:everary/core/ui/icons.dart';
+import 'package:everary/shared/layout/page_layout.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/utils/user_activity.dart';
@@ -67,23 +63,15 @@ class HomeContent extends StatelessWidget {
         return false;
       },
       child: ValueListenableBuilder<int>(
-        valueListenable: HomeLayout.changes,
+        valueListenable: PageLayout.home.changes,
         builder: (context, _, _) {
-          final layout = HomeLayout.load();
+          final layout = PageLayout.home.load();
           return CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
               for (final id in layout.order)
                 if (!layout.hidden.contains(id)) ...sections[id]!,
-              SliverToBoxAdapter(
-                child: Center(
-                  child: TextButton.icon(
-                    icon: const Icon(JwIcons.gear),
-                    label: Text(i18n().home_customize),
-                    onPressed: () => showPage(const CustomizeHomePage()),
-                  ),
-                ),
-              ),
+              SliverToBoxAdapter(child: CustomizeLayoutButton(PageLayout.home)),
               SliverToBoxAdapter(child: SizedBox(height: contentPadding)),
             ],
           );

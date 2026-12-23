@@ -1,0 +1,158 @@
+import 'dart:convert';
+
+import 'package:material_ui/material_ui.dart';
+
+import 'package:everary/core/storage/app_shared_preferences.dart';
+import 'package:everary/core/ui/icons.dart';
+import 'package:everary/i18n/i18n.dart';
+import 'package:everary/shared/actions/page_navigation.dart';
+import 'package:everary/shared/widgets/everary_ui.dart';
+
+/// Ordre et visibilité des sections d'une page, réglés par l'utilisateur.
+class PageLayout {
+  PageLayout._(this._key, this._title, this._sections);
+
+  final String _key;
+  final String Function() _title;
+
+  /// Identifiant de section → libellé, dans l'ordre par défaut.
+  final Map<String, String Function()> _sections;
+
+  /// Incrémenté à chaque modification.
+  final ValueNotifier<int> changes = ValueNotifier<int>(0);
+
+  String get title => _title();
+  String label(String id) => _sections[id]!();
+
+  static final PageLayout home = PageLayout._('everary_home_layout', () => i18n().navigation_home, {
+    'banner': () => i18n().home_banner,
+    'daily': () => i18n().home_daily,
+    'articles': () => i18n().home_articles,
+    'favorites': () => i18n().home_favorites,
+    'frequent': () => i18n().home_frequent,
+    'toolbox': () => i18n().home_toolbox,
+    'news': () => i18n().home_news,
+    'online': () => i18n().home_online,
+  });
+
+  static final PageLayout personal = PageLayout._('everary_personal_layout', () => i18n().navigation_personal, {
+    'status': () => i18n().layout_status,
+    'study': () => i18n().layout_study,
+    'notes': () => i18n().layout_notes,
+    'playlists': () => i18n().navigation_playlists,
+  });
+
+  static final PageLayout predication = PageLayout._('everary_predication_layout', () => i18n().navigation_predication, {
+    'summary': () => i18n().layout_summary,
+    'visits': () => i18n().predication_new_visits,
+    'studies': () => i18n().predication_bible_studies,
+    'stats': () => i18n().predication_stats_menu_title,
+    'timer': () => i18n().tm_title,
+    'agenda': () => i18n().ag_title,
+    'presentations': () => i18n().pr_title,
+    'territories': () => i18n().predication_territories_menu_title,
+    'letters': () => i18n().predication_letters_menu_title,
+    'forebears': () => i18n().predication_forebears_menu_title,
+  });
+
+  static final PageLayout worship = PageLayout._('everary_worship_layout', () => i18n().navigation_workship, {
+    'congregation': () => i18n().layout_congregation,
+    'week': () => i18n().layout_week,
+    'prep': () => i18n().prep_title,
+    'midweek': () => i18n().navigation_workship_life_and_ministry,
+    'weekend': () => i18n().navigation_workship_watchtower_study,
+    'publications': () => i18n().label_other_meeting_publications,
+  });
+
+  ({List<String> order, Set<String> hidden}) load() {
+    final ids = _sections.keys.toList();
+    var order = <String>[];
+    var hidden = <String>{};
+    try {
+      final raw = AppSharedPreferences().sharedPreferences.getString(_key);
+      if (raw != null) {
+        final json = jsonDecode(raw) as Map<String, dynamic>;
+        order = (json['order'] as List).cast<String>().where(ids.contains).toList();
+        hidden = (json['hidden'] as List).cast<String>().toSet();
+      }
+    } catch (_) {}
+    // Les sections ajoutées par une mise à jour gardent leur place par défaut
+    for (var i = 0; i < ids.length; i++) {
+      if (!order.contains(ids[i])) order.insert(i.clamp(0, order.length), ids[i]);
+    }
+    return (order: order, hidden: hidden);
+  }
+
+  Future<void> save(List<String> order, Set<String> hidden) async {
+    await AppSharedPreferences().sharedPreferences.setString(_key, jsonEncode({'order': order, 'hidden': hidden.toList()}));
+    changes.value++;
+  }
+
+  /// Les widgets des sections visibles, dans l'ordre choisi.
+  List<Widget> arrange(Map<String, List<Widget>> sections, {Widget? separator}) {
+    final layout = load();
+    final children = <Widget>[];
+    for (final id in layout.order) {
+      if (layout.hidden.contains(id) || (sections[id]?.isEmpty ?? true)) continue;
+      if (children.isNotEmpty && separator != null) children.add(separator);
+      children.addAll(sections[id]!);
+    }
+    return children;
+  }
+}
+
+/// Bouton « Personnaliser » en bas d'une page.
+class CustomizeLayoutButton extends StatelessWidget {
+  const CustomizeLayoutButton(this.layout, {super.key});
+  final PageLayout layout;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: TextButton.icon(
+      icon: const Icon(JwIcons.gear),
+      label: Text(i18n().layout_customize),
+      onPressed: () => showPage(CustomizeLayoutPage(layout)),
+    ),
+  );
+}
+
+class CustomizeLayoutPage extends StatefulWidget {
+  const CustomizeLayoutPage(this.layout, {super.key});
+  final PageLayout layout;
+
+  @override
+  State<CustomizeLayoutPage> createState() => _CustomizeLayoutPageState();
+}
+
+class _CustomizeLayoutPageState extends State<CustomizeLayoutPage> {
+  late final List<String> _order = widget.layout.load().order;
+  late final Set<String> _hidden = widget.layout.load().hidden;
+
+  @override
+  Widget build(BuildContext context) {
+    return EveraryPage(
+      title: i18n().layout_customize,
+      subTitle: '${widget.layout.title} · ${i18n().home_customize_hint}',
+      body: ReorderableListView(
+        buildDefaultDragHandles: false,
+        onReorderItem: (from, to) {
+          setState(() => _order.insert(to, _order.removeAt(from)));
+          widget.layout.save(_order, _hidden);
+        },
+        children: [
+          for (var i = 0; i < _order.length; i++)
+            SwitchListTile(
+              key: ValueKey(_order[i]),
+              title: Text(widget.layout.label(_order[i])),
+              secondary: ReorderableDragStartListener(index: i, child: const Icon(JwIcons.six_dots_vertical)),
+              value: !_hidden.contains(_order[i]),
+              onChanged: (value) {
+                setState(() => value ? _hidden.remove(_order[i]) : _hidden.add(_order[i]));
+                widget.layout.save(_order, _hidden);
+              },
+            ),
+        ],
+      ),
+    );
+  }
+}

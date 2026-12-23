@@ -117,7 +117,7 @@ class _StudySectionState extends State<StudySection> {
           ),
         ),
         for (final item in _recent)
-          EveraryTile(dense: true, title: item.title, subtitle: item.subtitle, icon: item.icon, onTap: item.open),
+          EveraryTile(dense: true, padding: const EdgeInsets.symmetric(vertical: AppSpacing.s8), title: item.title, subtitle: item.subtitle, icon: item.icon, onTap: item.open),
       ],
     );
   }

@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/core/ui/everary_theme.dart';
+import 'package:everary/shared/layout/page_layout.dart';
 import 'package:intl/intl.dart';
 
 import 'package:everary/features/predication/pages/presentations_page.dart';
@@ -333,9 +335,13 @@ class PredicationPageState extends State<PredicationPage> {
             constraints: BoxConstraints(
               maxWidth: kMaxMenuItemWidth,
             ),
-            child: Column(
+            child: ListenableBuilder(
+              listenable: PageLayout.predication.changes,
+              builder: (context, _) => Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                ...PageLayout.predication.arrange({
+                'summary': [
                 /// 1. RÉSUMÉ : LE MOIS EN HAUT, L'ANNÉE EN BAS
                 InkWell(
                   onTap: () async {
@@ -470,8 +476,8 @@ class PredicationPageState extends State<PredicationPage> {
 
                 const Divider(height: 32, thickness: 0.5, indent: 10, endIndent: 10),
 
-                /// 2. GESTION DES ACTIVITÉS
-                _buildSimpleTile(
+                ],
+                'visits': [_buildSimpleTile(
                   context,
                   greyColor,
                   title: i18n().predication_new_visits,
@@ -482,8 +488,8 @@ class PredicationPageState extends State<PredicationPage> {
                   onTap: () {
                     showPage(const VisitsPage()).then((_) => _loadCounts());
                   },
-                ),
-                _buildSimpleTile(
+                ),],
+                'studies': [_buildSimpleTile(
                   context,
                   greyColor,
                   title: i18n().predication_bible_studies,
@@ -494,8 +500,8 @@ class PredicationPageState extends State<PredicationPage> {
                   onTap: () {
                     showPage(const BibleStudyPage()).then((_) => _loadCounts());
                   },
-                ),
-                _buildSimpleTile(
+                ),],
+                'stats': [_buildSimpleTile(
                   context,
                   greyColor,
                   title: i18n().predication_stats_menu_title,
@@ -504,8 +510,8 @@ class PredicationPageState extends State<PredicationPage> {
                   onTap: () {
                     showPage(const PredicationStatsPage());
                   },
-                ),
-                _buildSimpleTile(
+                ),],
+                'timer': [_buildSimpleTile(
                   context,
                   greyColor,
                   title: i18n().tm_title,
@@ -514,8 +520,8 @@ class PredicationPageState extends State<PredicationPage> {
                   onTap: () {
                     showPage(const PreachingTimerPage());
                   },
-                ),
-                _buildSimpleTile(
+                ),],
+                'agenda': [_buildSimpleTile(
                   context,
                   greyColor,
                   title: i18n().ag_title,
@@ -524,8 +530,8 @@ class PredicationPageState extends State<PredicationPage> {
                   onTap: () {
                     showPage(const AgendaPage());
                   },
-                ),
-                _buildSimpleTile(
+                ),],
+                'presentations': [_buildSimpleTile(
                   context,
                   greyColor,
                   title: i18n().pr_title,
@@ -534,8 +540,8 @@ class PredicationPageState extends State<PredicationPage> {
                   onTap: () {
                     showPage(const PresentationsPage());
                   },
-                ),
-                _buildSimpleTile(
+                ),],
+                'territories': [_buildSimpleTile(
                   context,
                   greyColor,
                   title: i18n().predication_territories_menu_title,
@@ -544,8 +550,8 @@ class PredicationPageState extends State<PredicationPage> {
                   onTap: () {
                     showPage(const TerritoryPage()).then((_) => _loadCounts());
                   },
-                ),
-                _buildSimpleTile(
+                ),],
+                'letters': [_buildSimpleTile(
                   context,
                   greyColor,
                   title: i18n().predication_letters_menu_title,
@@ -554,8 +560,8 @@ class PredicationPageState extends State<PredicationPage> {
                   onTap: () {
                     showPage(const LettersAndQrPage()).then((_) => _loadCounts());
                   },
-                ),
-                _buildSimpleTile(
+                ),],
+                'forebears': [_buildSimpleTile(
                   context,
                   greyColor,
                   title: i18n().predication_forebears_menu_title,
@@ -567,7 +573,11 @@ class PredicationPageState extends State<PredicationPage> {
                     }
                   },
                 ),
+                ],
+                }),
+                CustomizeLayoutButton(PageLayout.predication),
               ],
+            ),
             ),
           ),
         ),
@@ -593,7 +603,7 @@ class PredicationPageState extends State<PredicationPage> {
               height: kPredicationCardHeight,
               decoration: BoxDecoration(
                 color: Colors.grey.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(AppRadius.r10),
+                borderRadius: BorderRadius.circular(EveraryThemes.radius(AppRadius.r10)),
               ),
               alignment: Alignment.center,
               child: Icon(

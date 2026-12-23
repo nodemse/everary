@@ -6891,4 +6891,88 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get terr_go => 'Y aller';
+
+  @override
+  String get layout_customize => 'Personnaliser';
+
+  @override
+  String get layout_status => 'Mon statut';
+
+  @override
+  String get layout_study => 'Étude personnelle';
+
+  @override
+  String get layout_notes => 'Notes et catégories';
+
+  @override
+  String get layout_summary => 'Mes heures';
+
+  @override
+  String get layout_congregation => 'Mon assemblée';
+
+  @override
+  String get layout_week => 'Choix de la semaine';
+
+  @override
+  String get theme_ocean => 'Océan';
+
+  @override
+  String get theme_lavender => 'Lavande';
+
+  @override
+  String get theme_sunset => 'Coucher de soleil';
+
+  @override
+  String get theme_cherry => 'Cerise';
+
+  @override
+  String get theme_sand => 'Sable';
+
+  @override
+  String get theme_slate => 'Ardoise';
+
+  @override
+  String get theme_coffee => 'Café';
+
+  @override
+  String get theme_mint => 'Menthe';
+
+  @override
+  String get theme_night => 'Nuit dorée';
+
+  @override
+  String get theme_contrast => 'Contraste élevé';
+
+  @override
+  String get theme_paper => 'Papier';
+
+  @override
+  String get theme_graphite => 'Graphite';
+
+  @override
+  String get theme_bar => 'Barres du haut et du bas';
+
+  @override
+  String get theme_text => 'Texte';
+
+  @override
+  String get theme_corners => 'Coins';
+
+  @override
+  String get theme_default => 'Par défaut';
+
+  @override
+  String get theme_corners_square => 'Carrés';
+
+  @override
+  String get theme_corners_round => 'Arrondis';
+
+  @override
+  String get theme_corners_very => 'Très arrondis';
+
+  @override
+  String get theme_font => 'Police';
+
+  @override
+  String get theme_font_reading => 'Lecture';
 }

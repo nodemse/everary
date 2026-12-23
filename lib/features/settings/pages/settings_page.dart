@@ -81,7 +81,6 @@ class _SettingsPageState extends State<SettingsPage>
   // Cache des données pour éviter les recalculs
   ThemeMode _theme = EverarySettings().themeMode;
   String _pageTransition = 'default';
-  bool _hasFrequentlyUsedPublications = false;
   bool _transparentSystemBars = EverarySettings().areSystemBarsTransparent;
   Locale _selectedLocale = const Locale('en');
   String _selectedLocaleVernacular = 'English';
@@ -299,8 +298,6 @@ class _SettingsPageState extends State<SettingsPage>
     final secondaryDisplayId = sharedPreferences.getSecondaryDisplayId();
 
     final pageTransition = sharedPreferences.getPageTransition();
-    final hasFrequentlyUsedPublications = sharedPreferences
-        .hasFrequentlyUsedPublications();
     final transparentSystemBars = sharedPreferences.getTransparentSystemBars();
     final selectedLanguage = sharedPreferences.getLocale();
     final primaryColor = sharedPreferences.getPrimaryColor(_theme);
@@ -362,7 +359,6 @@ class _SettingsPageState extends State<SettingsPage>
         _selectedDisplayId = secondaryDisplayId;
 
         _pageTransition = pageTransition;
-        _hasFrequentlyUsedPublications = hasFrequentlyUsedPublications;
         _transparentSystemBars = transparentSystemBars;
         _selectedLocale = Locale(selectedLanguage);
         _selectedColor = primaryColor;
@@ -968,33 +964,6 @@ class _SettingsPageState extends State<SettingsPage>
             },
           ),
         ),
-      SettingsTile(
-        title: i18n().settings_appearance_frequently_used,
-        subtitle: i18n().settings_appearance_frequently_used_subtitle,
-        trailing: AppSwitch(
-          value: _hasFrequentlyUsedPublications,
-          onChanged: (bool value) async {
-            setState(() {
-              _hasFrequentlyUsedPublications = value;
-            });
-
-            await AppSharedPreferences().setHasFrequentlyUsedPublications(
-              value,
-            );
-            EverarySettings().hasFrequentlyUsedPublications = value;
-
-            if (value) {
-              await AppDataService().loadAllContentData(
-                isFirst: false,
-                library: false,
-                type: 'frequentlyUsed',
-              );
-            } else {
-              AppDataService().frequentlyUsed.value = [];
-            }
-          },
-        ),
-      ),
       // La couleur principale n'est réglable ici que si le thème ne l'impose pas
       ValueListenableBuilder<int>(
         valueListenable: EveraryThemes.changes,
