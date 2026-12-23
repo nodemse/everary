@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
@@ -73,7 +74,7 @@ class DailyTextWidget extends StatelessWidget {
       width: double.infinity,
       height: height,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s2),
-      color: Theme.of(context).brightness == Brightness.dark ? AppColors.grey121212 : AppColors.white,
+      color: EveraryThemes.pageBackground(context, Theme.of(context).brightness == Brightness.dark ? AppColors.grey121212 : AppColors.white),
       child: const Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -93,7 +94,7 @@ class DailyTextWidget extends StatelessWidget {
       width: double.infinity,
       height: height,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s2),
-      color: Theme.of(context).brightness == Brightness.dark ? AppColors.grey121212 : AppColors.white,
+      color: EveraryThemes.pageBackground(context, Theme.of(context).brightness == Brightness.dark ? AppColors.grey121212 : AppColors.white),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -127,7 +128,7 @@ class DailyTextWidget extends StatelessWidget {
         width: double.infinity,
         height: height,
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s2),
-        color: isDark ? AppColors.grey121212 : AppColors.white,
+        color: EveraryThemes.pageBackground(context, isDark ? AppColors.grey121212 : AppColors.white),
         child: Stack(
           alignment: Alignment.center,
           clipBehavior: Clip.none,
@@ -222,9 +223,7 @@ class _WelcomeSection extends StatelessWidget {
     return Container(
       width: double.infinity,
       height: dailyTextItemHeight,
-      color: Theme.of(context).brightness == Brightness.dark
-              ? AppColors.grey121212
-              : AppColors.white,
+      color: EveraryThemes.pageBackground(context, Theme.of(context).brightness == Brightness.dark ? AppColors.grey121212 : AppColors.white),
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s2),
       alignment: Alignment.center,
       child: Column(

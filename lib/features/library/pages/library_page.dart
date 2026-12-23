@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/app/shell/app_page.dart';
 import 'package:everary/app/shell/main_app_bar.dart';
@@ -281,7 +282,7 @@ class LibraryPageState extends State<LibraryPage> with TickerProviderStateMixin 
       body: Column(
         children: [
           ColoredBox(
-            color: isDark ? AppColors.grey121212 : AppColors.white,
+            color: EveraryThemes.pageBackground(context, isDark ? AppColors.grey121212 : AppColors.white),
             child: TabBar(
               controller: controller,
               isScrollable: true,

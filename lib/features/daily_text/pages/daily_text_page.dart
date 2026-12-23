@@ -476,7 +476,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
   Widget build(BuildContext context) {
     return AppPage(
         isWebview: true,
-        backgroundColor: Theme.of(context).brightness == Brightness.dark ? AppColors.grey121212 : AppColors.white,
+        backgroundColor: EveraryThemes.pageBackground(context, Theme.of(context).brightness == Brightness.dark ? AppColors.grey121212 : AppColors.white),
         body: Stack(
             children: [
               Padding(

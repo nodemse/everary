@@ -1,7 +1,8 @@
 import 'package:collection/collection.dart';
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/features/workship/pages/assembly_notes_page.dart';
 import 'package:everary/features/workship/pages/assignments_page.dart';
-import 'package:everary/features/study/meeting_prep_page.dart';
+import 'package:everary/features/study/meeting_prep_card.dart';
 import 'package:everary/shared/dialogs/share_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
@@ -455,6 +456,12 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
               showShareDialog(context, title: formatWeekRange(_dateOfMeetingValue.value), link: uri);
             },
           ),
+          IconTextButton(
+            text: i18n().as_title,
+            icon: const Icon(JwIcons.microphone),
+            inMenu: true,
+            onPressed: (anchorContext) => showPage(const AssignmentsPage()),
+          ),
           // Widget écran d'accueil : prochaine réunion (mobile uniquement)
           if (HomeWidgetService().canPin)
             IconTextButton(
@@ -498,7 +505,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
           // 3. Le TabBar est injecté ici pour qu'il scrolle avec le contenu
           SliverToBoxAdapter(
             child: Container(
-              color: isDark ? AppColors.grey121212 : AppColors.white,
+              color: EveraryThemes.pageBackground(context, isDark ? AppColors.grey121212 : AppColors.white),
               child: tabBarWidget,
             ),
           ),
@@ -669,23 +676,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
             ),
           ],
         ),
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: AppSpacing.s8,
-          runSpacing: AppSpacing.s8,
-          children: [
-            OutlinedButton.icon(
-              icon: const Icon(JwIcons.check),
-              label: Text(i18n().prep_title),
-              onPressed: () => showPage(const MeetingPrepPage()),
-            ),
-            OutlinedButton.icon(
-              icon: const Icon(JwIcons.microphone),
-              label: Text(i18n().as_title),
-              onPressed: () => showPage(const AssignmentsPage()),
-            ),
-          ],
-        ),
+        const MeetingPrepCard(),
         const SizedBox(height: AppSpacing.s15),
         if (memorialDay != null) ...[
           _buildMemorialBanner(context, isDark, memorialDay, menuItemHeight),

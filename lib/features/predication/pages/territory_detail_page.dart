@@ -215,6 +215,7 @@ class TerritoryDetailPage extends StatelessWidget {
                   ],
                 ),
               ),
+              TerritoryPlan(territory: territory, addresses: addresses),
               if (photoFile != null && photoFile.existsSync())
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s6),

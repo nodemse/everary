@@ -1,3 +1,4 @@
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/data/services/app_data_service.dart';
 import 'package:everary/shared/dialogs/language_dialogs.dart';
@@ -252,7 +253,7 @@ class _SearchPageState extends State<SearchPage> with SingleTickerProviderStateM
 
           // ── Onglets : mêmes bornes (largeur max + padding) que la barre de recherche ──
           Material(
-            color: isDark ? AppColors.grey121212 : AppColors.white,
+            color: EveraryThemes.pageBackground(context, isDark ? AppColors.grey121212 : AppColors.white),
             child: _constrained(
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: contentPadding),

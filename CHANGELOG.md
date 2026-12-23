@@ -91,6 +91,14 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 
 ---
 
+## v2.5.2 (23/12/2026)
+
+- **Réunions** – La préparation s'affiche dans une carte avec l'avancement de la semaine ; « Mes attributions » passe dans le menu « ⋯ ».
+- **Thèmes** – Le fond des documents, du texte du jour et des onglets suit le thème choisi.
+- **Territoires** – Le plan de la zone tracée s'affiche dans la fiche du territoire.
+
+---
+
 ## v2.5.1 (23/12/2026)
 
 - **Réunions** – Les heures de passage (1 h 45) s'affichent dans le cahier « Vie et ministère ». La préparation ne garde que les parties à remplir ou avec vidéo, l'étude biblique avec ses liens, et La Tour de Garde se coche d'après les surlignages.

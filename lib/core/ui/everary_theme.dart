@@ -148,6 +148,10 @@ abstract final class EveraryThemes {
 
   static String hex(Color color) => '#${(color.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
 
+  /// Fond de page du thème courant, ou [fallback] si le style de base s'applique.
+  static Color pageBackground(BuildContext context, Color fallback) =>
+      (Theme.of(context).brightness == Brightness.dark ? current.dark : current.light).background ?? fallback;
+
   /// Fond de page des WebViews pour un mode donné.
   static String webBackground(bool isDark) {
     final color = (isDark ? current.dark : current.light).background;
@@ -163,6 +167,8 @@ abstract final class EveraryThemes {
       final surface = colors.surface;
       if (background != null) {
         css.write('$selector{background-color:${hex(background)} !important;--verse-tab-bar-bg:${hex(background)} !important;}');
+        // La feuille des publications peint aussi l'article : il laisse voir le fond du thème
+        css.write('$selector .page article{background-color:transparent !important;}');
       }
       if (surface != null) {
         css.write('$selector{--dialog-bg:${hex(surface)} !important;--dialog-header-bg:${hex(surface)} !important;}');

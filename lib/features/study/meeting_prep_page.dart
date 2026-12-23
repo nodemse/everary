@@ -11,8 +11,8 @@ import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/widgets/everary_ui.dart';
 
-class _Meeting {
-  _Meeting(this.title, this.publication, this.documentId, this.watchtower, this.parts, this.done);
+class PrepMeeting {
+  PrepMeeting(this.title, this.publication, this.documentId, this.watchtower, this.parts, this.done);
   final String title;
   final Publication publication;
   final int documentId;
@@ -25,9 +25,9 @@ class _Meeting {
   double get progress => parts.isEmpty ? 0 : parts.where(isDone).length / parts.length;
 }
 
-Future<List<_Meeting>> _loadWeek() async {
+Future<List<PrepMeeting>> loadPrepWeek() async {
   final data = AppDataService();
-  final result = <_Meeting>[];
+  final result = <PrepMeeting>[];
   for (final (title, publication, meeting, watchtower) in [
     (i18n().navigation_workship_life_and_ministry, data.midweekMeetingPub.value, data.midweekMeeting.value, false),
     (i18n().navigation_workship_watchtower_study, data.weekendMeetingPub.value, data.weekendMeeting.value, true),
@@ -37,7 +37,7 @@ Future<List<_Meeting>> _loadWeek() async {
     final guid = 'prep-${publication.mepsLanguage.languageId}-$documentId';
     final done = await EveraryStore.instance.get(guid) ?? EveraryItem(guid: guid, type: EveraryTypes.meetingPrep);
     final parts = await loadPrepParts(publication, documentId, watchtower: watchtower);
-    result.add(_Meeting(title, publication, documentId, watchtower, parts, done));
+    result.add(PrepMeeting(title, publication, documentId, watchtower, parts, done));
   }
   return result;
 }
@@ -46,14 +46,14 @@ class MeetingPrepPage extends StatefulWidget {
   const MeetingPrepPage({super.key});
 
   @override
-  State<MeetingPrepPage> createState() => _MeetingPrepPageState();
+  State<MeetingPrepPage> createState() => PrepMeetingPrepPageState();
 }
 
-class _MeetingPrepPageState extends State<MeetingPrepPage> {
+class PrepMeetingPrepPageState extends State<MeetingPrepPage> {
   /// Change au retour d'un document : les surlignages et les cases remplies sont relus.
   int _reload = 0;
 
-  Future<void> _toggle(_Meeting meeting, int paragraph, bool value) async {
+  Future<void> _toggle(PrepMeeting meeting, int paragraph, bool value) async {
     final checked = meeting.checked;
     value ? checked.add(paragraph) : checked.remove(paragraph);
     meeting.done.data['done'] = checked.toList()..sort();
@@ -61,7 +61,7 @@ class _MeetingPrepPageState extends State<MeetingPrepPage> {
     await EveraryStore.instance.save(meeting.done);
   }
 
-  Future<void> _open(_Meeting meeting, {int? paragraph, int? documentId}) async {
+  Future<void> _open(PrepMeeting meeting, {int? paragraph, int? documentId}) async {
     await showDocumentPage(
       context,
       documentId ?? meeting.documentId,
@@ -72,7 +72,7 @@ class _MeetingPrepPageState extends State<MeetingPrepPage> {
     if (mounted) setState(() => _reload++);
   }
 
-  Widget _part(_Meeting meeting, PrepPart part) {
+  Widget _part(PrepMeeting meeting, PrepPart part) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -106,9 +106,9 @@ class _MeetingPrepPageState extends State<MeetingPrepPage> {
     return EveraryPage(
       title: i18n().prep_title,
       subTitle: i18n().prep_subtitle,
-      body: EveraryListBuilder<List<_Meeting>>(
+      body: EveraryListBuilder<List<PrepMeeting>>(
         key: ValueKey(_reload),
-        load: _loadWeek,
+        load: loadPrepWeek,
         builder: (context, meetings) {
           if (meetings.isEmpty) {
             return Center(

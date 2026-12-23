@@ -60,7 +60,9 @@ class ResponsiveAppBarActions extends StatelessWidget {
       }
     }
 
-    final finalVisibleCount = baseVisibleCount.clamp(0, allActions.length);
+    // Les actions « inMenu » restent dans le menu ⋯, quelle que soit la largeur
+    final barActions = allActions.where((a) => !a.inMenu).toList();
+    final finalVisibleCount = baseVisibleCount.clamp(0, barActions.length);
 
     if (finalVisibleCount >= allActions.length) {
       return Row(
@@ -77,8 +79,8 @@ class ResponsiveAppBarActions extends StatelessWidget {
       );
     }
 
-    final visibleIcons = allActions.take(finalVisibleCount).toList();
-    final menuItems = allActions.skip(finalVisibleCount).toList();
+    final visibleIcons = barActions.take(finalVisibleCount).toList();
+    final menuItems = [...barActions.skip(finalVisibleCount), ...allActions.where((a) => a.inMenu)];
 
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -159,7 +161,11 @@ class IconTextButton {
   final bool? isSwitch;
   final ValueChanged<bool>? onSwitchChange;
 
+  /// Toujours rangée dans le menu ⋯.
+  final bool inMenu;
+
   const IconTextButton({
+    this.inMenu = false,
     this.text,
     required this.icon,
     this.onPressed,

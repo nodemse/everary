@@ -357,3 +357,86 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
     );
   }
 }
+
+/// Plan du territoire : image fixe de la carte avec la zone tracée ; un tap ouvre la carte.
+class TerritoryPlan extends StatelessWidget {
+  const TerritoryPlan({super.key, required this.territory, required this.addresses});
+
+  final EveraryItem territory;
+  final List<EveraryItem> addresses;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = isTerritoryDone(territory) ? addressStatusColors[2] : Theme.of(context).primaryColor;
+    final zone = [
+      for (final point in territory.list<dynamic>('polygon'))
+        LatLng((point[0] as num).toDouble(), (point[1] as num).toDouble()),
+    ];
+    if (zone.length < 3) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s6),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(AppRadius.r10),
+        child: SizedBox(
+          height: 260,
+          child: Stack(
+            children: [
+              FlutterMap(
+                // La zone peut être redessinée : la carte se recadre alors
+                key: ValueKey(Object.hashAll(zone)),
+                options: MapOptions(
+                  initialCameraFit: CameraFit.coordinates(coordinates: zone, padding: const EdgeInsets.all(24), maxZoom: 18),
+                  interactionOptions: const InteractionOptions(flags: InteractiveFlag.none),
+                ),
+                children: [
+                  TileLayer(
+                    urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                    userAgentPackageName: _userAgentPackage,
+                    maxZoom: 19,
+                  ),
+                  PolygonLayer(
+                    polygons: [Polygon(points: zone, color: color.withValues(alpha: 0.18), borderColor: color, borderStrokeWidth: 3)],
+                  ),
+                  MarkerLayer(
+                    markers: [
+                      for (final address in addresses)
+                        if (address.decimal('lat') != null && address.decimal('lng') != null)
+                          Marker(
+                            point: LatLng(address.decimal('lat')!, address.decimal('lng')!),
+                            width: 12,
+                            height: 12,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: addressStatusColors[address.status.clamp(0, 4)],
+                                shape: BoxShape.circle,
+                                border: Border.all(color: Colors.white, width: 2),
+                              ),
+                            ),
+                          ),
+                    ],
+                  ),
+                  const Align(
+                    alignment: Alignment.bottomLeft,
+                    child: ColoredBox(
+                      color: Color(0xB3FFFFFF),
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                        child: Text('© OpenStreetMap', style: TextStyle(fontSize: 11, color: Colors.black)),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              Positioned.fill(
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => showPage(TerritoryMapPage(territoryGuid: territory.guid)),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
