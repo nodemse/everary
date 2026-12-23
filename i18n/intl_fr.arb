@@ -2019,5 +2019,6 @@
   "qs_verse": "Ouvrir le verset",
   "qs_everywhere": "Rechercher « {query} » partout",
   "@qs_everywhere": {"placeholders": {"query": {"type": "String"}}},
-  "qs_feature": "Fonction"
+  "qs_feature": "Fonction",
+  "prep_resume": "Reprendre là où j’en suis"
 }

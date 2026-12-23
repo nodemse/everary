@@ -1,3 +1,4 @@
+import 'package:everary/features/workship/pages/meeting_program.dart';
 import 'package:everary/features/study/verse_tools.dart';
 import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/data/jwpub/verse_study_queries.dart';
@@ -891,6 +892,8 @@ class DocumentPageState extends State<DocumentPage>
       }
 
       html = processImagesHtmlWithPublication(widget.publication, html);
+      // Cahier « Vie et ministère » : heures de passage selon la réunion de l'assemblée
+      if (widget.publication.keySymbol.startsWith('mwb')) html = await addMeetingTimes(html);
     }
 
     // Langue des signes : le document (ou chapitre) a une vidéo à marqueurs -> bouton vidéo dans la toolbar

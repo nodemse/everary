@@ -6717,4 +6717,7 @@ class AppLocalizationsIu extends AppLocalizations {
 
   @override
   String get qs_feature => 'Feature';
+
+  @override
+  String get prep_resume => 'Continue where I left off';
 }

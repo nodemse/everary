@@ -131,50 +131,11 @@ class AssignmentsPage extends StatelessWidget {
               if (data.meeting == null)
                 EveraryCard(child: Text(i18n().as_no_congregation)),
               EveraryTile(title: i18n().as_from_program, icon: JwIcons.sheep, dense: true, onTap: () => _fromProgram(context)),
-              EveraryTile(
-                title: i18n().as_program,
-                subtitle: i18n().as_program_sub,
-                icon: JwIcons.clock,
-                dense: true,
-                onTap: () => showPage(const MeetingTimetablePage()),
-              ),
               if (upcoming.isEmpty) Padding(padding: const EdgeInsets.all(20), child: Text(i18n().as_empty, textAlign: TextAlign.center)),
               if (upcoming.isNotEmpty) EverarySectionTitle(i18n().ag_upcoming),
               for (final item in upcoming) tile(item),
               if (past.isNotEmpty) EverarySectionTitle(i18n().ag_past),
               for (final item in past) tile(item),
-            ],
-          );
-        },
-      ),
-    );
-  }
-}
-
-class MeetingTimetablePage extends StatelessWidget {
-  const MeetingTimetablePage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return EveraryPage(
-      title: i18n().as_program,
-      body: EveraryListBuilder<({List<ProgramPart> parts, DateTime? meeting})>(
-        load: () async => (parts: await loadMidweekProgram(), meeting: await midweekMeetingOfWeek(DateTime.now())),
-        builder: (context, data) {
-          if (data.parts.isEmpty) return Center(child: Text(i18n().as_program_none));
-          final start = data.meeting;
-          return ListView(
-            children: [
-              if (start == null) EveraryCard(child: Text(i18n().as_no_congregation)),
-              for (final part in data.parts)
-                ListTile(
-                  leading: Text(
-                    start == null ? '+${part.offset}' : DateFormat('HH:mm').format(start.add(Duration(minutes: part.offset))),
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Theme.of(context).primaryColor),
-                  ),
-                  title: Text(part.title),
-                  subtitle: Text(i18n().stats_minutes('${part.minutes}')),
-                ),
             ],
           );
         },

@@ -6463,6 +6463,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get qs_feature => 'Feature';
+
+  @override
+  String get prep_resume => 'Continue where I left off';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -12886,6 +12889,9 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get qs_feature => 'Feature';
+
+  @override
+  String get prep_resume => 'Continue where I left off';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -19309,4 +19315,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get qs_feature => 'Feature';
+
+  @override
+  String get prep_resume => 'Continue where I left off';
 }

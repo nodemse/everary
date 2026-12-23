@@ -1138,5 +1138,6 @@
   "qs_hint": "John 3:16, publication, feature…",
   "qs_verse": "Open the verse",
   "qs_everywhere": "Search “{query}” everywhere",
-  "qs_feature": "Feature"
+  "qs_feature": "Feature",
+  "prep_resume": "Continue where I left off"
 }

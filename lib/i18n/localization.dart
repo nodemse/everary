@@ -12307,6 +12307,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Fonction'**
   String get qs_feature;
+
+  /// No description provided for @prep_resume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reprendre là où j’en suis'**
+  String get prep_resume;
 }
 
 class _AppLocalizationsDelegate

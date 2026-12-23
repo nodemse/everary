@@ -6777,4 +6777,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get qs_feature => 'Fonction';
+
+  @override
+  String get prep_resume => 'Reprendre là où j’en suis';
 }
