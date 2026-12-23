@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.5.4 (23/12/2026)](#v254-23122026)
 - [v2.5.3 (23/12/2026)](#v253-23122026)
 - [v2.5.0 (23/12/2026)](#v250-23122026)
 - [v2.4.1 (21/12/2026)](#v241-21122026)
@@ -89,6 +90,18 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.5.4 (23/12/2026)
+
+- **Thèmes** : ils ne changent plus que les couleurs. Les fenêtres des documents, l'écran de chargement, l'onglet Bible et la couleur des livres suivent le thème.
+- **Boutons** : tous ont la même forme.
+- **Culte** : nouvel ordre par défaut, et « Préparer les réunions » présenté comme les autres sections.
+- **Visites et cours bibliques** : le détail a la même présentation que la liste.
+- **Lecture vocale** : proposée seulement quand il n'y a pas d'audio, avec choix de la voix dans les paramètres.
+- **Mémorisation** : nouveau mode Quiz, un verset et trois références.
+- **Widget « Lecture de la Bible »** sur Android et iOS (sur iOS, c'est un raccourci sans le passage).
 
 ---
 

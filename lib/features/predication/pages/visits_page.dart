@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
-import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/utils/format_utils.dart';
@@ -162,7 +161,7 @@ class VisitsPageState extends State<VisitsPage> {
         width: kPredicationCardHeight,
         height: kPredicationCardHeight,
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: accent.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(EveraryThemes.radius(AppRadius.r10))),
+        decoration: BoxDecoration(color: accent.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(AppRadius.r10)),
         child: Text(
           firstName.isNotEmpty ? firstName[0].toUpperCase() : '?',
           style: TextStyle(color: accent, fontWeight: FontWeight.bold, fontSize: 24),

@@ -11,6 +11,8 @@ import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/utils/platform_utils.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/dialogs/messages.dart';
+import 'package:everary/shared/widgets/everary_ui.dart';
+import 'package:everary/shared/widgets/state_widgets.dart';
 
 /// Lecture vocale (synthèse du système) du texte affiché dans une WebView.
 class ReadAloud {
@@ -51,11 +53,31 @@ class ReadAloud {
     final reader = ReadAloud._(controller, paragraphs);
     await reader._tts.awaitSpeakCompletion(true);
     if (language.isNotEmpty) await reader._tts.setLanguage(language);
+    final voice = savedVoice(language);
+    if (voice != null) await reader._tts.setVoice(voice);
     if (!context.mounted) return;
     _active = reader;
     _entry = OverlayEntry(builder: (_) => _Player(reader: reader));
     Overlay.of(context, rootOverlay: true).insert(_entry!);
     reader.play();
+  }
+
+  static String _voiceKey(String language) => 'everary_tts_voice_${language.split(RegExp('[-_]')).first.toLowerCase()}';
+
+  /// Voix choisie dans les réglages pour la langue [language] (null = voix du système).
+  static Map<String, String>? savedVoice(String language) {
+    if (language.isEmpty) return null;
+    final raw = AppSharedPreferences().sharedPreferences.getString(_voiceKey(language));
+    return raw == null ? null : Map<String, String>.from(jsonDecode(raw) as Map);
+  }
+
+  static Future<void> saveVoice(String language, Map<String, String>? voice) async {
+    final preferences = AppSharedPreferences().sharedPreferences;
+    if (voice == null) {
+      await preferences.remove(_voiceKey(language));
+    } else {
+      await preferences.setString(_voiceKey(language), jsonEncode(voice));
+    }
   }
 
   static Future<void> stop() async {
@@ -166,6 +188,88 @@ class _PlayerState extends State<_Player> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Choix de la voix, parmi celles installées sur l'appareil pour la langue [language].
+class VoicePage extends StatefulWidget {
+  const VoicePage({super.key, required this.language});
+  final String language;
+
+  @override
+  State<VoicePage> createState() => _VoicePageState();
+}
+
+class _VoicePageState extends State<VoicePage> {
+  final FlutterTts _tts = FlutterTts();
+  List<Map<String, String>>? _voices;
+  late Map<String, String>? _selected = ReadAloud.savedVoice(widget.language);
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _tts.stop();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    final prefix = widget.language.split(RegExp('[-_]')).first.toLowerCase();
+    var voices = <Map<String, String>>[];
+    try {
+      voices = [
+        for (final voice in await _tts.getVoices as List)
+          if ('${(voice as Map)['locale']}'.toLowerCase().startsWith(prefix))
+            {'name': '${voice['name']}', 'locale': '${voice['locale']}'},
+      ]..sort((a, b) => '${a['locale']}${a['name']}'.compareTo('${b['locale']}${b['name']}'));
+    } catch (_) {}
+    if (mounted) setState(() => _voices = voices);
+  }
+
+  Future<void> _choose(Map<String, String>? voice) async {
+    await ReadAloud.saveVoice(widget.language, voice);
+    if (!mounted) return;
+    setState(() => _selected = voice);
+    // Écoute immédiate de la voix choisie
+    await _tts.stop();
+    if (voice == null) return;
+    await _tts.setVoice(voice);
+    await _tts.speak(i18n().tts_sample);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final voices = _voices;
+    return EveraryPage(
+      title: i18n().tts_voice,
+      body: voices == null
+          ? getLoadingWidget(Theme.of(context).primaryColor)
+          : ListView(
+              children: [
+                EveraryTile(
+                  title: i18n().tts_voice_default,
+                  dense: true,
+                  icon: JwIcons.speaker,
+                  trailing: _selected == null ? Icon(JwIcons.check, color: Theme.of(context).primaryColor) : null,
+                  onTap: () => _choose(null),
+                ),
+                for (final (i, voice) in voices.indexed)
+                  EveraryTile(
+                    title: '${i18n().tts_voice_number('${i + 1}')} · ${voice['locale']}',
+                    subtitle: voice['name']!,
+                    dense: true,
+                    icon: JwIcons.speaker,
+                    trailing: _selected?['name'] == voice['name'] ? Icon(JwIcons.check, color: Theme.of(context).primaryColor) : null,
+                    onTap: () => _choose(voice),
+                  ),
+                if (voices.isEmpty) Padding(padding: const EdgeInsets.all(AppSpacing.s20), child: Text(i18n().tts_no_voice, textAlign: TextAlign.center)),
+              ],
+            ),
     );
   }
 }

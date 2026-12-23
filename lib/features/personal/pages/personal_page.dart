@@ -1,5 +1,4 @@
 import 'package:everary/features/study/study_section.dart';
-import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/shared/layout/page_layout.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
 import 'dart:io';
@@ -532,7 +531,7 @@ class PersonalPageState extends State<PersonalPage> {
                                 ),
                                 shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                                   RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(EveraryThemes.radius(AppRadius.r16)),
+                                    borderRadius: BorderRadius.circular(AppRadius.r16),
                                   ),
                                 ),
                               ),

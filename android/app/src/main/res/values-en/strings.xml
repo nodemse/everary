@@ -44,4 +44,7 @@
     <string name="w_media">Library</string>
     <string name="w_search">Search</string>
     <string name="widget_timer_label">Ministry timer</string>
+    <string name="widget_reading_label">Bible reading</string>
+    <string name="widget_reading_desc">The next passage to read</string>
+    <string name="w_sample_passage">John 3</string>
 </resources>

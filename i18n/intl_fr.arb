@@ -2085,5 +2085,22 @@
   "theme_corners_round": "Arrondis",
   "theme_corners_very": "Très arrondis",
   "theme_font": "Police",
-  "theme_font_reading": "Lecture"
+  "theme_font_reading": "Lecture",
+  "tts_voice": "Voix de lecture",
+  "tts_voice_subtitle": "La voix utilisée quand un texte n'a pas d'audio",
+  "tts_voice_default": "Voix du système",
+  "tts_voice_number": "Voix {n}",
+  "@tts_voice_number": {"placeholders": {"n": {"type": "String"}}},
+  "tts_no_voice": "Aucune voix installée pour cette langue. Ajoutez-en dans les réglages de votre appareil.",
+  "tts_sample": "Voici la voix qui lira vos textes.",
+  "mem_quiz": "Quiz",
+  "mem_quiz_question": "De quel verset s'agit-il ?",
+  "mem_next_card": "Suivant",
+  "mem_good": "Bonne réponse !",
+  "mem_wrong": "C'était {ref}",
+  "@mem_wrong": {"placeholders": {"ref": {"type": "String"}}},
+  "layout_reading": "Lecture de la Bible",
+  "w_reading_title": "Lecture de la Bible",
+  "w_reading_desc": "Le prochain passage à lire, en un toucher",
+  "w_reading_none": "Choisissez un programme de lecture"
 }

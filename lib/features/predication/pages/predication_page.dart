@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/shared/layout/page_layout.dart';
 import 'package:intl/intl.dart';
 
@@ -603,7 +602,7 @@ class PredicationPageState extends State<PredicationPage> {
               height: kPredicationCardHeight,
               decoration: BoxDecoration(
                 color: Colors.grey.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(EveraryThemes.radius(AppRadius.r10)),
+                borderRadius: BorderRadius.circular(AppRadius.r10),
               ),
               alignment: Alignment.center,
               child: Icon(

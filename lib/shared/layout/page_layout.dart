@@ -56,11 +56,11 @@ class PageLayout {
   });
 
   static final PageLayout worship = PageLayout._('everary_worship_layout', () => i18n().navigation_workship, {
-    'congregation': () => i18n().layout_congregation,
     'week': () => i18n().layout_week,
-    'prep': () => i18n().prep_title,
+    'congregation': () => i18n().layout_congregation,
     'midweek': () => i18n().navigation_workship_life_and_ministry,
     'weekend': () => i18n().navigation_workship_watchtower_study,
+    'prep': () => i18n().prep_title,
     'publications': () => i18n().label_other_meeting_publications,
   });
 

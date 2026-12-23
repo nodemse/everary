@@ -1210,5 +1210,20 @@
   "theme_corners_round": "Rounded",
   "theme_corners_very": "Very rounded",
   "theme_font": "Font",
-  "theme_font_reading": "Reading"
+  "theme_font_reading": "Reading",
+  "tts_voice": "Reading voice",
+  "tts_voice_subtitle": "The voice used when a text has no audio",
+  "tts_voice_default": "System voice",
+  "tts_voice_number": "Voice {n}",
+  "tts_no_voice": "No voice installed for this language. Add one in your device settings.",
+  "tts_sample": "This is the voice that will read your texts.",
+  "mem_quiz": "Quiz",
+  "mem_quiz_question": "Which verse is this?",
+  "mem_next_card": "Next",
+  "mem_good": "Correct!",
+  "mem_wrong": "It was {ref}",
+  "layout_reading": "Bible reading",
+  "w_reading_title": "Bible reading",
+  "w_reading_desc": "The next passage to read, one tap away",
+  "w_reading_none": "Choose a reading plan"
 }

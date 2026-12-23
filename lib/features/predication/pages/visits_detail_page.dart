@@ -206,10 +206,9 @@ class VisitDetailPageState extends State<VisitDetailPage> {
                     ? emptyStateWidget(i18n().predication_no_visits_recorded, JwIcons.persons_doorstep)
                     : AppRefreshIndicator(
                         onRefresh: _loadSessions,
-                        child: ListView.separated(
-                          padding: const EdgeInsets.symmetric(vertical: AppSpacing.s8),
+                        child: ListView.builder(
+                          padding: const EdgeInsets.only(top: AppSpacing.s8, bottom: 90),
                           itemCount: _sessions.length,
-                          separatorBuilder: (context, index) => const Divider(indent: 16, height: 1),
                           itemBuilder: (context, index) => _buildSessionTile(context, _sessions[index]),
                         ),
                       ),

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/shared/widgets/everary_ui.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
 
 import 'package:everary/core/ui/app_colors.dart';
@@ -173,79 +174,54 @@ class PredicationSessionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = PredicationTheme.isDark(context);
-    final background = PredicationTheme.itemBackground(context);
-    final titleColor = PredicationTheme.titleColor(context);
-    final subtitleColor = PredicationTheme.subtitleColor(context);
+    final grey = subduedColor(context);
 
-    return Material(
-      color: background,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s10),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Rendre l'icône cliquable séparément du reste de la tuile
-              GestureDetector(
-                onTap: onIconTap, // <--- Intercepte le clic sur le cercle
-                behavior: HitTestBehavior.opaque,
-                child: Container(
-                  padding: const EdgeInsets.all(9),
-                  decoration: BoxDecoration(
-                    color: subtitleColor.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(AppRadius.r10),
-                  ),
-                  child: Icon(
-                    icon,
-                    color: iconColor ?? (isDark ? AppColors.greyC0C0C0 : AppColors.grey111111),
-                    size: 20,
-                  ),
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s8),
+        child: Row(
+          children: [
+            // Rendre l'icône cliquable séparément du reste de la tuile
+            GestureDetector(
+              onTap: onIconTap, // <--- Intercepte le clic sur le cercle
+              behavior: HitTestBehavior.opaque,
+              child: Container(
+                width: 46,
+                height: 46,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: Colors.grey.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(AppRadius.r10),
                 ),
+                child: Icon(icon, color: iconColor ?? (isDark ? AppColors.greyC0C0C0 : AppColors.grey111111), size: 26),
               ),
-              const SizedBox(width: AppSpacing.s12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      title,
-                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.5, color: titleColor),
-                    ),
-                    if (highlightedSubtitle != null && highlightedSubtitle!.isNotEmpty) ...[
-                      const SizedBox(height: AppSpacing.s2),
-                      Text(
-                        highlightedSubtitle!,
-                        style: TextStyle(color: titleColor.withValues(alpha: 0.85), fontSize: 12.5),
-                      ),
-                    ],
-                    if (notes != null && notes!.isNotEmpty) ...[
-                      const SizedBox(height: AppSpacing.s2),
-                      Text(notes!, style: TextStyle(color: subtitleColor, fontSize: 12.5)),
-                    ],
-                  ],
-                ),
-              ),
-              Stack(
-                clipBehavior: Clip.none,
+            ),
+            const SizedBox(width: AppSpacing.s16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  const SizedBox(width: 48, height: 48),
-                  PositionedDirectional(
-                    top: -5,
-                    end: -8,
-                    child: RepaintBoundary(
-                      child: PopupMenuButton<String>(
-                        icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, PredicationTheme.iconGrey)),
-                        onSelected: onMenuSelected,
-                        itemBuilder: (context) => menuItems,
-                      ),
-                    ),
-                  ),
+                  Text(title, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
+                  if (highlightedSubtitle != null && highlightedSubtitle!.isNotEmpty) ...[
+                    const SizedBox(height: 3),
+                    Text(highlightedSubtitle!, style: TextStyle(color: Theme.of(context).primaryColor, fontSize: 13)),
+                  ],
+                  if (notes != null && notes!.isNotEmpty) ...[
+                    const SizedBox(height: 3),
+                    Text(notes!, style: TextStyle(color: grey, fontSize: 13)),
+                  ],
                 ],
               ),
-            ],
-          ),
+            ),
+            PopupMenuButton<String>(
+              useRootNavigator: true,
+              icon: Icon(JwIcons.three_dots_horizontal, color: grey),
+              onSelected: onMenuSelected,
+              itemBuilder: (context) => menuItems,
+            ),
+          ],
         ),
       ),
     );

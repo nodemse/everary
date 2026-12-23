@@ -440,6 +440,18 @@
                 android:resource="@xml/widget_memorial_info" />
         </receiver>
 
+        <!-- Widget Lecture de la Bible -->
+        <receiver android:name="ReadingWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_reading_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_reading_info" />
+        </receiver>
+
         <!-- Widget Texte de l'année -->
         <receiver android:name="YearTextWidgetProvider"
             android:exported="true"

@@ -234,5 +234,16 @@
 	</array>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Everary utilise Face ID pour déverrouiller vos données protégées.</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>nodemse.app.everary</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>everary</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

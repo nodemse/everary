@@ -2,6 +2,7 @@ import 'dart:ui' show ImageFilter;
 import 'dart:io';
 import 'dart:math';
 
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/features/widgets/services/home_widget_pin.dart';
 import 'package:everary/shared/dialogs/share_dialog.dart';
 import 'package:material_ui/material_ui.dart';
@@ -887,9 +888,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
 
     return isBible
         ? Container(
-            color: Theme.of(context).brightness == Brightness.dark
-                ? AppColors.grey121212
-                : AppColors.white,
+            color: EveraryThemes.pageBackground(context, Theme.of(context).brightness == Brightness.dark ? AppColors.grey121212 : AppColors.white),
             child: TabBar(
               controller: _tabController,
               isScrollable: true,

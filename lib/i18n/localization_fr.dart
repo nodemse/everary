@@ -6975,4 +6975,55 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get theme_font_reading => 'Lecture';
+
+  @override
+  String get tts_voice => 'Voix de lecture';
+
+  @override
+  String get tts_voice_subtitle =>
+      'La voix utilisée quand un texte n\'a pas d\'audio';
+
+  @override
+  String get tts_voice_default => 'Voix du système';
+
+  @override
+  String tts_voice_number(String n) {
+    return 'Voix $n';
+  }
+
+  @override
+  String get tts_no_voice =>
+      'Aucune voix installée pour cette langue. Ajoutez-en dans les réglages de votre appareil.';
+
+  @override
+  String get tts_sample => 'Voici la voix qui lira vos textes.';
+
+  @override
+  String get mem_quiz => 'Quiz';
+
+  @override
+  String get mem_quiz_question => 'De quel verset s\'agit-il ?';
+
+  @override
+  String get mem_next_card => 'Suivant';
+
+  @override
+  String get mem_good => 'Bonne réponse !';
+
+  @override
+  String mem_wrong(String ref) {
+    return 'C\'était $ref';
+  }
+
+  @override
+  String get layout_reading => 'Lecture de la Bible';
+
+  @override
+  String get w_reading_title => 'Lecture de la Bible';
+
+  @override
+  String get w_reading_desc => 'Le prochain passage à lire, en un toucher';
+
+  @override
+  String get w_reading_none => 'Choisissez un programme de lecture';
 }

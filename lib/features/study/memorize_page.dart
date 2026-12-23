@@ -77,6 +77,14 @@ class MemorizePage extends StatelessWidget {
                   onPressed: () => showPage(ReviewPage(cards: (due.isEmpty ? [...cards] : due)..shuffle())),
                 ),
               ),
+              if (cards.isNotEmpty) Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
+                child: OutlinedButton.icon(
+                  icon: const Icon(JwIcons.bible_quote),
+                  label: Text(i18n().mem_quiz),
+                  onPressed: () => showPage(ReviewPage(cards: [...cards]..shuffle(), quiz: true)),
+                ),
+              ),
               for (final card in cards)
                 EveraryTile(
                   title: BibleRef.fromKey(card.text('ref'))?.label ?? card.text('ref'),
@@ -102,11 +110,12 @@ class MemorizePage extends StatelessWidget {
   }
 }
 
-enum _Mode { card, blanks, initials }
+enum _Mode { card, blanks, initials, quiz }
 
 class ReviewPage extends StatefulWidget {
-  const ReviewPage({super.key, required this.cards});
+  const ReviewPage({super.key, required this.cards, this.quiz = false});
   final List<EveraryItem> cards;
+  final bool quiz;
 
   @override
   State<ReviewPage> createState() => _ReviewPageState();
@@ -114,7 +123,12 @@ class ReviewPage extends StatefulWidget {
 
 class _ReviewPageState extends State<ReviewPage> {
   int _index = 0;
-  _Mode _mode = _Mode.card;
+  late _Mode _mode = widget.quiz ? _Mode.quiz : _Mode.card;
+  /// Les trois références proposées par le quiz, dans le désordre.
+  List<BibleRef> _choices = [];
+  BibleRef? _answer;
+  /// Autres références connues, pour les mauvaises réponses.
+  List<BibleRef> _others = [];
   bool _revealed = false;
   final Set<int> _shownWords = {};
   Set<int> _hidden = {};
@@ -123,6 +137,38 @@ class _ReviewPageState extends State<ReviewPage> {
   void initState() {
     super.initState();
     _prepare();
+    _loadOthers();
+  }
+
+  Future<void> _loadOthers() async {
+    final cards = await EveraryStore.instance.list(EveraryTypes.memoryCard);
+    final quoted = await mostQuotedVerses();
+    if (!mounted) return;
+    setState(() {
+      _others = [...cards.map((c) => BibleRef.fromKey(c.text('ref'))).nonNulls, ...quoted];
+      _prepareChoices();
+    });
+  }
+
+  void _prepareChoices() {
+    _answer = null;
+    _choices = [];
+    if (_index >= widget.cards.length) return;
+    final right = BibleRef.fromKey(widget.cards[_index].text('ref'));
+    if (right == null) return;
+    final random = Random();
+    final seen = {right.label};
+    final wrong = <BibleRef>[];
+    for (final ref in [..._others]..shuffle(random)) {
+      if (wrong.length == 2) break;
+      if (seen.add(ref.label)) wrong.add(ref);
+    }
+    // Sans Bible ni autres cartes : des références voisines
+    for (var offset = 1; wrong.length < 2; offset++) {
+      final ref = BibleRef(right.book, right.chapter + offset, right.verse, right.verse);
+      if (seen.add(ref.label)) wrong.add(ref);
+    }
+    _choices = [right, ...wrong]..shuffle(random);
   }
 
   List<String> get _words => widget.cards[_index].text('text').split(' ');
@@ -130,6 +176,7 @@ class _ReviewPageState extends State<ReviewPage> {
   void _prepare() {
     _revealed = false;
     _shownWords.clear();
+    _prepareChoices();
     if (_index >= widget.cards.length) return;
     final indexes = List<int>.generate(_words.length, (i) => i)..shuffle(Random());
     // Plus la carte est connue, plus il y a de trous
@@ -156,6 +203,8 @@ class _ReviewPageState extends State<ReviewPage> {
     final words = _words;
     if (_revealed) return Text(words.join(' '), style: style, textAlign: TextAlign.center);
     switch (_mode) {
+      case _Mode.quiz:
+        return Text(words.join(' '), style: style, textAlign: TextAlign.center);
       case _Mode.card:
         return const Text('…', style: style);
       case _Mode.initials:
@@ -195,6 +244,41 @@ class _ReviewPageState extends State<ReviewPage> {
     }
   }
 
+  List<Widget> _quizAnswers(BuildContext context) {
+    final right = BibleRef.fromKey(widget.cards[_index].text('ref'));
+    final answered = _answer != null;
+    final good = answered && _answer!.label == right?.label;
+    return [
+      for (final choice in _choices)
+        Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.s8),
+          child: SizedBox(
+            width: double.infinity,
+            child: OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(vertical: AppSpacing.s12),
+                // La bonne réponse en vert, l'erreur choisie en rouge
+                backgroundColor: !answered
+                    ? null
+                    : choice.label == right?.label
+                    ? Colors.green.withValues(alpha: 0.2)
+                    : choice.label == _answer!.label
+                    ? Colors.red.withValues(alpha: 0.2)
+                    : null,
+              ),
+              onPressed: answered ? null : () => setState(() => _answer = choice),
+              child: Text(choice.label),
+            ),
+          ),
+        ),
+      if (answered) ...[
+        Text(good ? i18n().mem_good : i18n().mem_wrong(right?.label ?? '')),
+        const SizedBox(height: AppSpacing.s8),
+        FilledButton(onPressed: () => _grade(good), child: Text(i18n().mem_next_card)),
+      ],
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final finished = _index >= widget.cards.length;
@@ -214,6 +298,7 @@ class _ReviewPageState extends State<ReviewPage> {
                         (_Mode.card, i18n().mem_cards),
                         (_Mode.blanks, i18n().mem_blanks),
                         (_Mode.initials, i18n().mem_initials),
+                        (_Mode.quiz, i18n().mem_quiz),
                       ])
                         ChoiceChip(
                           label: Text(label),
@@ -222,18 +307,21 @@ class _ReviewPageState extends State<ReviewPage> {
                             _mode = mode;
                             _revealed = false;
                             _shownWords.clear();
+                            _prepareChoices();
                           }),
                         ),
                     ],
                   ),
                   const SizedBox(height: AppSpacing.s20),
                   Text(
-                    BibleRef.fromKey(widget.cards[_index].text('ref'))?.label ?? '',
+                    _mode == _Mode.quiz ? i18n().mem_quiz_question : BibleRef.fromKey(widget.cards[_index].text('ref'))?.label ?? '',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Theme.of(context).primaryColor),
                   ),
                   const SizedBox(height: AppSpacing.s16),
                   Expanded(child: Center(child: SingleChildScrollView(child: _content(context)))),
-                  if (!_revealed)
+                  if (_mode == _Mode.quiz)
+                    ..._quizAnswers(context)
+                  else if (!_revealed)
                     FilledButton(onPressed: () => setState(() => _revealed = true), child: Text(i18n().mem_show))
                   else
                     Row(

@@ -12697,6 +12697,96 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Lecture'**
   String get theme_font_reading;
+
+  /// No description provided for @tts_voice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voix de lecture'**
+  String get tts_voice;
+
+  /// No description provided for @tts_voice_subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'La voix utilisée quand un texte n\'a pas d\'audio'**
+  String get tts_voice_subtitle;
+
+  /// No description provided for @tts_voice_default.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voix du système'**
+  String get tts_voice_default;
+
+  /// No description provided for @tts_voice_number.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voix {n}'**
+  String tts_voice_number(String n);
+
+  /// No description provided for @tts_no_voice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune voix installée pour cette langue. Ajoutez-en dans les réglages de votre appareil.'**
+  String get tts_no_voice;
+
+  /// No description provided for @tts_sample.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voici la voix qui lira vos textes.'**
+  String get tts_sample;
+
+  /// No description provided for @mem_quiz.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quiz'**
+  String get mem_quiz;
+
+  /// No description provided for @mem_quiz_question.
+  ///
+  /// In fr, this message translates to:
+  /// **'De quel verset s\'agit-il ?'**
+  String get mem_quiz_question;
+
+  /// No description provided for @mem_next_card.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivant'**
+  String get mem_next_card;
+
+  /// No description provided for @mem_good.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonne réponse !'**
+  String get mem_good;
+
+  /// No description provided for @mem_wrong.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'était {ref}'**
+  String mem_wrong(String ref);
+
+  /// No description provided for @layout_reading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecture de la Bible'**
+  String get layout_reading;
+
+  /// No description provided for @w_reading_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecture de la Bible'**
+  String get w_reading_title;
+
+  /// No description provided for @w_reading_desc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le prochain passage à lire, en un toucher'**
+  String get w_reading_desc;
+
+  /// No description provided for @w_reading_none.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez un programme de lecture'**
+  String get w_reading_none;
 }
 
 class _AppLocalizationsDelegate

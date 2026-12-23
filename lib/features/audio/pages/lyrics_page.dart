@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:html/dom.dart' as html;
 import 'package:html/parser.dart';
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/core/ui/smooth_wheel_scroll.dart';
 import 'package:everary/data/models/media/marker.dart';
 import 'package:everary/shared/actions/audio_actions.dart';
@@ -407,7 +408,7 @@ class _LyricsPageState extends State<LyricsPage> with WebviewReaderActions<Lyric
 
     return AppPage(
       isWebview: true,
-      backgroundColor: isDarkMode ? AppColors.grey121212 : AppColors.white,
+      backgroundColor: EveraryThemes.pageBackground(context, isDarkMode ? AppColors.grey121212 : AppColors.white),
       body: Stack(
         children: [
           Padding(

@@ -1,4 +1,5 @@
 import 'package:everary/core/utils/debug_utils.dart';
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/app/startup/copy_assets.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -503,7 +504,7 @@ class _SubtitlesPageState extends State<SubtitlesPage>
 
     return AppPage(
       isWebview: true,
-      backgroundColor: isDarkMode ? AppColors.grey121212 : AppColors.white,
+      backgroundColor: EveraryThemes.pageBackground(context, isDarkMode ? AppColors.grey121212 : AppColors.white),
       body: Stack(
         children: [
           Padding(

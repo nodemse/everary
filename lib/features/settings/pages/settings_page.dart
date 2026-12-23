@@ -1,3 +1,4 @@
+import 'package:everary/features/study/read_aloud.dart';
 import 'dart:io';
 
 import 'package:everary/features/backup/auto_backup_page.dart';
@@ -1241,6 +1242,13 @@ class _SettingsPageState extends State<SettingsPage>
           },
         ),
       ),
+
+      if (ReadAloud.supported)
+        SettingsTile(
+          title: i18n().tts_voice,
+          subtitle: i18n().tts_voice_subtitle,
+          onTap: () => showPage(VoicePage(language: EverarySettings().libraryLanguage.value.primaryIetfCode ?? '')),
+        ),
 
       const Divider(),
 

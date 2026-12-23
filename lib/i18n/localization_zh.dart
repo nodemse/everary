@@ -6661,6 +6661,56 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get theme_font_reading => 'Reading';
+
+  @override
+  String get tts_voice => 'Reading voice';
+
+  @override
+  String get tts_voice_subtitle => 'The voice used when a text has no audio';
+
+  @override
+  String get tts_voice_default => 'System voice';
+
+  @override
+  String tts_voice_number(String n) {
+    return 'Voice $n';
+  }
+
+  @override
+  String get tts_no_voice =>
+      'No voice installed for this language. Add one in your device settings.';
+
+  @override
+  String get tts_sample => 'This is the voice that will read your texts.';
+
+  @override
+  String get mem_quiz => 'Quiz';
+
+  @override
+  String get mem_quiz_question => 'Which verse is this?';
+
+  @override
+  String get mem_next_card => 'Next';
+
+  @override
+  String get mem_good => 'Correct!';
+
+  @override
+  String mem_wrong(String ref) {
+    return 'It was $ref';
+  }
+
+  @override
+  String get layout_reading => 'Bible reading';
+
+  @override
+  String get w_reading_title => 'Bible reading';
+
+  @override
+  String get w_reading_desc => 'The next passage to read, one tap away';
+
+  @override
+  String get w_reading_none => 'Choose a reading plan';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -13282,6 +13332,56 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get theme_font_reading => 'Reading';
+
+  @override
+  String get tts_voice => 'Reading voice';
+
+  @override
+  String get tts_voice_subtitle => 'The voice used when a text has no audio';
+
+  @override
+  String get tts_voice_default => 'System voice';
+
+  @override
+  String tts_voice_number(String n) {
+    return 'Voice $n';
+  }
+
+  @override
+  String get tts_no_voice =>
+      'No voice installed for this language. Add one in your device settings.';
+
+  @override
+  String get tts_sample => 'This is the voice that will read your texts.';
+
+  @override
+  String get mem_quiz => 'Quiz';
+
+  @override
+  String get mem_quiz_question => 'Which verse is this?';
+
+  @override
+  String get mem_next_card => 'Next';
+
+  @override
+  String get mem_good => 'Correct!';
+
+  @override
+  String mem_wrong(String ref) {
+    return 'It was $ref';
+  }
+
+  @override
+  String get layout_reading => 'Bible reading';
+
+  @override
+  String get w_reading_title => 'Bible reading';
+
+  @override
+  String get w_reading_desc => 'The next passage to read, one tap away';
+
+  @override
+  String get w_reading_none => 'Choose a reading plan';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -19903,4 +20003,54 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get theme_font_reading => 'Reading';
+
+  @override
+  String get tts_voice => 'Reading voice';
+
+  @override
+  String get tts_voice_subtitle => 'The voice used when a text has no audio';
+
+  @override
+  String get tts_voice_default => 'System voice';
+
+  @override
+  String tts_voice_number(String n) {
+    return 'Voice $n';
+  }
+
+  @override
+  String get tts_no_voice =>
+      'No voice installed for this language. Add one in your device settings.';
+
+  @override
+  String get tts_sample => 'This is the voice that will read your texts.';
+
+  @override
+  String get mem_quiz => 'Quiz';
+
+  @override
+  String get mem_quiz_question => 'Which verse is this?';
+
+  @override
+  String get mem_next_card => 'Next';
+
+  @override
+  String get mem_good => 'Correct!';
+
+  @override
+  String mem_wrong(String ref) {
+    return 'It was $ref';
+  }
+
+  @override
+  String get layout_reading => 'Bible reading';
+
+  @override
+  String get w_reading_title => 'Bible reading';
+
+  @override
+  String get w_reading_desc => 'The next passage to read, one tap away';
+
+  @override
+  String get w_reading_none => 'Choose a reading plan';
 }

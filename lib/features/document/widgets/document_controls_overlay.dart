@@ -852,7 +852,7 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                       ),
                     
                     // LECTURE VOCALE
-                    if (ReadAloud.supported)
+                    if (ReadAloud.supported && !_hasAudio)
                       IconTextButton(
                         text: i18n().tts_title,
                         icon: const Icon(JwIcons.speaker),

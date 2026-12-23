@@ -15,7 +15,8 @@ enum HomeWidgetType {
   studies('StudiesWidgetProvider'),
   memorial('MemorialWidgetProvider'),
   yearText('YearTextWidgetProvider'),
-  quickOpen('QuickOpenWidgetProvider');
+  quickOpen('QuickOpenWidgetProvider'),
+  reading('ReadingWidgetProvider');
 
   final String provider;
   const HomeWidgetType(this.provider);
@@ -208,6 +209,13 @@ class HomeWidgetService {
       });
 
   /// Texte de l'année.
+  Future<void> updateReading({required String passage, String detail = ''}) =>
+      _push(HomeWidgetType.reading, {
+        'reading_label': i18n().layout_reading,
+        'reading_passage': passage,
+        'reading_detail': detail,
+      });
+
   Future<void> updateYearText({required String text, String reference = ''}) =>
       _push(HomeWidgetType.yearText, {
         'yeartext_label': '${i18n().widget_yeartext} ${DateTime.now().year}',

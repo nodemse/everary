@@ -200,9 +200,6 @@ class BibleStudyDetailPageState extends State<BibleStudyDetailPage> {
     final totalTicks = _sessions.fold<int>(0, (sum, s) => sum + ((s['DurationTicks'] as int?) ?? 0));
     final totalDuration = ticksToDuration(totalTicks);
 
-    final double contentPadding = AppDimensions.getContentPadding();
-    final double itemSpacing = AppDimensions.itemSpacing();
-
     return AppPage(
       appBar: MainAppBar(
         title: widget.studentName,
@@ -244,10 +241,9 @@ class BibleStudyDetailPageState extends State<BibleStudyDetailPage> {
                             ? emptyStateWidget(i18n().predication_no_session, JwIcons.persons_bible_study)
                             : AppRefreshIndicator(
                                 onRefresh: _loadSessions,
-                                child: ListView.separated(
-                                  padding: EdgeInsets.all(contentPadding),
+                                child: ListView.builder(
+                                  padding: const EdgeInsets.only(top: AppSpacing.s8, bottom: 90),
                                   itemCount: _sessions.length,
-                                  separatorBuilder: (context, index) => SizedBox(height: itemSpacing),
                                   itemBuilder: (context, index) => _buildSessionTile(context, _sessions[index]),
                                 ),
                               ),

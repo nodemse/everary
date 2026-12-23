@@ -411,7 +411,7 @@ class AppDialogContent extends StatelessWidget {
       elevation: 8,
       shadowColor: Colors.black54,
       surfaceTintColor: Colors.transparent,
-      borderRadius: BorderRadius.circular(EveraryThemes.radius(JwDesignRadius.dialog)),
+      borderRadius: BorderRadius.circular(JwDesignRadius.dialog),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,

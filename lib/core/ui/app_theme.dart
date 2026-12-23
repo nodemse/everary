@@ -530,6 +530,7 @@ class AppTheme {
   }
 
   static Color getWebviewBackgroundColor(bool isDark, {bool isWhite = true}) {
-    return Color(isDark ? 0xFF121212 : isWhite ? 0xFFFFFFFF : 0xFFF1F1F1);
+    return (isDark ? EveraryThemes.current.dark : EveraryThemes.current.light).background ??
+        Color(isDark ? 0xFF121212 : isWhite ? 0xFFFFFFFF : 0xFFF1F1F1);
   }
 }

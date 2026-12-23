@@ -18,7 +18,7 @@ class WidgetRefreshReceiver : BroadcastReceiver() {
             MeetingWidgetProvider::class.java, MinistryWidgetProvider::class.java,
             MemorialWidgetProvider::class.java, YearTextWidgetProvider::class.java,
             QuickOpenWidgetProvider::class.java, VisitsWidgetProvider::class.java,
-            StudiesWidgetProvider::class.java
+            StudiesWidgetProvider::class.java, ReadingWidgetProvider::class.java
         ).forEach { WidgetUtils.updateAll(context, it) }
     }
 

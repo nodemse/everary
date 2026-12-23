@@ -1,3 +1,4 @@
+import 'package:everary/data/everary/everary_links.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -370,6 +371,9 @@ class DeeplinkService {
           wtlocale: EverarySettings().workshipLanguage.value.symbol,
           date: convertDateTimeToIntDate(DateTime.now()).toString(),
         ).toString());
+        break;
+      case 'reading':
+        await EveraryLinks.open(EveraryLinks.reading);
         break;
       case 'timer':
         showPage(const PreachingTimerPage());

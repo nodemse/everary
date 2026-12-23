@@ -19,6 +19,7 @@ class WidgetsPage extends StatelessWidget {
 
     final items = <_WidgetEntry>[
       _WidgetEntry(HomeWidgetType.dailyText, i18n().widget_daily_text, i18n().widget_daily_text_desc, JwIcons.calendar),
+      _WidgetEntry(HomeWidgetType.reading, i18n().w_reading_title, i18n().w_reading_desc, JwIcons.bible),
       _WidgetEntry(HomeWidgetType.meeting, i18n().widget_meeting, i18n().widget_meeting_desc, JwIcons.kingdom_hall),
       _WidgetEntry(HomeWidgetType.ministry, i18n().widget_ministry, i18n().widget_ministry_desc, JwIcons.hourglass),
       _WidgetEntry(HomeWidgetType.visits, i18n().predication_new_visits, i18n().widget_visits_desc, JwIcons.persons_doorstep),

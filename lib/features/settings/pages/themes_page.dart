@@ -96,8 +96,6 @@ class ThemesPage extends StatelessWidget {
                     newDesign: theme.newDesign,
                     light: theme.light,
                     dark: theme.dark,
-                    radius: theme.radius,
-                    font: theme.font,
                   ),
                 ),
               ),
@@ -183,11 +181,11 @@ class _ThemeSwatch extends StatelessWidget {
       height: 46,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(theme.radius ?? (theme.newDesign ? AppRadius.r10 : 0)),
+        borderRadius: BorderRadius.circular(theme.newDesign ? AppRadius.r10 : 0),
         border: Border.all(color: Colors.grey.withValues(alpha: 0.4)),
       ),
       foregroundDecoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(theme.radius ?? (theme.newDesign ? AppRadius.r10 : 0)),
+        borderRadius: BorderRadius.circular(theme.newDesign ? AppRadius.r10 : 0),
         border: Border.all(color: Colors.grey.withValues(alpha: 0.4)),
       ),
       child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [_half(false), _half(true)]),
@@ -203,7 +201,7 @@ class _ThemePreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = _resolve(theme, dark);
-    final radius = theme.radius ?? (theme.newDesign ? AppRadius.r10 : 0.0);
+    final radius = theme.newDesign ? AppRadius.r10 : 0.0;
     return Expanded(
       child: Container(
         padding: const EdgeInsets.all(AppSpacing.s8),
@@ -219,7 +217,7 @@ class _ThemePreview extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(AppSpacing.s6),
               decoration: BoxDecoration(color: c.bar, borderRadius: BorderRadius.circular(radius)),
-              child: Text(dark ? i18n().theme_dark_part : i18n().theme_light_part, style: TextStyle(fontFamily: theme.font, color: c.text, fontWeight: FontWeight.bold, fontSize: 13)),
+              child: Text(dark ? i18n().theme_dark_part : i18n().theme_light_part, style: TextStyle(color: c.text, fontWeight: FontWeight.bold, fontSize: 13)),
             ),
             const SizedBox(height: 8),
             Container(
@@ -229,7 +227,7 @@ class _ThemePreview extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(i18n().theme_preview_text, style: TextStyle(fontFamily: theme.font, color: c.text, fontSize: 12)),
+                  Text(i18n().theme_preview_text, style: TextStyle(color: c.text, fontSize: 12)),
                   const SizedBox(height: 6),
                   Text('Jean 3:16', style: TextStyle(color: c.accent, fontSize: 13, fontWeight: FontWeight.w600)),
                 ],
@@ -257,8 +255,6 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
   late bool _newDesign = widget.theme?.newDesign ?? true;
   late ThemeColors _light = widget.theme?.light ?? const ThemeColors();
   late ThemeColors _dark = widget.theme?.dark ?? const ThemeColors();
-  late double? _radius = widget.theme?.radius;
-  late String? _font = widget.theme?.font;
 
   @override
   void dispose() {
@@ -272,8 +268,6 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
     newDesign: _newDesign,
     light: _light,
     dark: _dark,
-    radius: _radius,
-    font: _font,
   );
 
   Future<void> _save({required bool apply}) async {
@@ -368,38 +362,6 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
               children: [
                 ChoiceChip(label: Text(i18n().theme_classic), selected: !_newDesign, onSelected: (_) => setState(() => _newDesign = false)),
                 ChoiceChip(label: Text(i18n().theme_new), selected: _newDesign, onSelected: (_) => setState(() => _newDesign = true)),
-              ],
-            ),
-          ),
-          EverarySectionTitle(i18n().theme_corners),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
-            child: Wrap(
-              spacing: AppSpacing.s8,
-              runSpacing: AppSpacing.s8,
-              children: [
-                for (final (value, label) in [
-                  (null, i18n().theme_default),
-                  (0.0, i18n().theme_corners_square),
-                  (12.0, i18n().theme_corners_round),
-                  (20.0, i18n().theme_corners_very),
-                ])
-                  ChoiceChip(label: Text(label), selected: _radius == value, onSelected: (_) => setState(() => _radius = value)),
-              ],
-            ),
-          ),
-          EverarySectionTitle(i18n().theme_font),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
-            child: Wrap(
-              spacing: AppSpacing.s8,
-              children: [
-                ChoiceChip(label: Text(i18n().theme_default), selected: _font == null, onSelected: (_) => setState(() => _font = null)),
-                ChoiceChip(
-                  label: Text(i18n().theme_font_reading, style: const TextStyle(fontFamily: kReadingFont)),
-                  selected: _font == kReadingFont,
-                  onSelected: (_) => setState(() => _font = kReadingFont),
-                ),
               ],
             ),
           ),

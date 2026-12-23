@@ -1,3 +1,5 @@
+import 'package:everary/features/study/reading_plan.dart';
+import 'package:everary/data/everary/everary_store.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -51,6 +53,7 @@ class HomeWidgetSync with WidgetsBindingObserver {
     data.weekendMeeting.addListener(() => _later('meetings', syncMeeting));
     AppConfigService().config.addListener(() => _later('memorial', syncMemorial));
     EverarySettings().yearTextLanguage.addListener(() => _later('year', syncYearText));
+    EveraryStore.instance.addListener(() => _later('reading', syncReading));
     PredicationRepository.ministryRevision.addListener(() {
       _later('ministry', syncMinistry);
       _later('people', syncPeople);
@@ -90,6 +93,7 @@ class HomeWidgetSync with WidgetsBindingObserver {
       _guard('people', syncPeople),
       _guard('memorial', syncMemorial),
       _guard('year', syncYearText),
+      _guard('reading', syncReading),
       _guard('quick', _service.updateQuickOpen),
     ]);
   }
@@ -115,6 +119,8 @@ class HomeWidgetSync with WidgetsBindingObserver {
         return syncMemorial();
       case HomeWidgetType.yearText:
         return syncYearText();
+      case HomeWidgetType.reading:
+        return syncReading();
       case HomeWidgetType.quickOpen:
         return _service.updateQuickOpen();
       case HomeWidgetType.publication:
@@ -357,6 +363,19 @@ class HomeWidgetSync with WidgetsBindingObserver {
   }
 
   // ───────────────────────── Texte de l'année ─────────────────────────
+
+  /// Le prochain passage : la lecture (programme ou personnelle) utilisée le plus récemment, comme le lien ouvert.
+  Future<void> syncReading() async {
+    final plan = await ReadingPlan.current();
+    final personal = await PersonalReading.load();
+    if (personal != null && (plan == null || (personal.item.lastModified ?? '').compareTo(plan.item.lastModified ?? '') > 0)) {
+      await _service.updateReading(passage: personal.next.label);
+    } else if (plan != null) {
+      await _service.updateReading(passage: plan.todayLabel ?? plan.name, detail: plan.todayLabel == null ? '' : plan.name);
+    } else {
+      await _service.updateReading(passage: i18n().w_reading_none);
+    }
+  }
 
   Future<void> syncYearText() async {
     final wtlocale = EverarySettings().yearTextLanguage.value.symbol;

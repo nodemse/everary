@@ -60,52 +60,33 @@ class _MeetingPrepCardState extends State<MeetingPrepCard> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final color = theme.primaryColor;
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 600),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
-          child: Material(
-            color: color.withValues(alpha: 0.12),
-            borderRadius: BorderRadius.circular(AppRadius.r10),
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: _open,
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.s16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Row(
-                      children: [
-                        Icon(JwIcons.check, color: color),
-                        const SizedBox(width: AppSpacing.s12),
-                        Expanded(
-                          child: Text(i18n().prep_title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
-                        ),
-                        Icon(JwIcons.chevron_right, color: color),
-                      ],
-                    ),
-                    for (final meeting in _meetings) ...[
-                      const SizedBox(height: AppSpacing.s12),
-                      Row(
-                        children: [
-                          Expanded(child: Text(meeting.title, maxLines: 1, overflow: TextOverflow.ellipsis)),
-                          Text('${(meeting.progress * 100).round()} %', style: TextStyle(color: color, fontWeight: FontWeight.bold)),
-                        ],
-                      ),
-                      const SizedBox(height: AppSpacing.s4),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(4),
-                        child: LinearProgressIndicator(value: meeting.progress, minHeight: 6, color: color, backgroundColor: color.withValues(alpha: 0.2)),
-                      ),
-                    ],
-                  ],
-                ),
+    final titleColor = theme.brightness == Brightness.dark ? Colors.white : Colors.black;
+    return InkWell(
+      onTap: _open,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Même titre que « Réunion de semaine », avec le chevron
+          Row(
+            children: [
+              Expanded(
+                child: Text(i18n().prep_title, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: titleColor)),
               ),
-            ),
+              Icon(JwIcons.chevron_right, color: titleColor, size: 28),
+            ],
           ),
-        ),
+          for (final meeting in _meetings) ...[
+            const SizedBox(height: AppSpacing.s12),
+            Row(
+              children: [
+                Expanded(child: Text(meeting.title, maxLines: 1, overflow: TextOverflow.ellipsis)),
+                Text('${(meeting.progress * 100).round()} %', style: TextStyle(color: color, fontWeight: FontWeight.bold)),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.s4),
+            LinearProgressIndicator(value: meeting.progress, minHeight: 4, color: color, backgroundColor: color.withValues(alpha: 0.2)),
+          ],
+        ],
       ),
     );
   }

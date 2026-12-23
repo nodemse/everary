@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/core/storage/app_shared_preferences.dart';
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/core/ui/text_styles.dart';
 import 'package:everary/i18n/i18n.dart';
 
@@ -42,9 +43,6 @@ class ThemeColors {
   ThemeColors replace(String key, Color? color) => ThemeColors.fromJson(toJson()..[key] = color?.toARGB32());
 }
 
-/// Police de lecture des publications, utilisable dans toute l'application.
-const String kReadingFont = 'Wt-ClearText';
-
 class EveraryTheme {
   const EveraryTheme({
     required this.id,
@@ -52,8 +50,6 @@ class EveraryTheme {
     this.newDesign = true,
     this.light = const ThemeColors(),
     this.dark = const ThemeColors(),
-    this.radius,
-    this.font,
   });
 
   final String id;
@@ -64,20 +60,12 @@ class EveraryTheme {
   final ThemeColors light;
   final ThemeColors dark;
 
-  /// Arrondi des cartes, fenêtres et boutons ; null = celui du style.
-  final double? radius;
-
-  /// Police de l'application ; null = police habituelle.
-  final String? font;
-
   Map<String, dynamic> toJson() => {
     'id': id,
     'name': name,
     'newDesign': newDesign,
     'light': light.toJson(),
     'dark': dark.toJson(),
-    'radius': radius,
-    'font': font,
   };
 
   factory EveraryTheme.fromJson(Map<String, dynamic> json) => EveraryTheme(
@@ -86,8 +74,6 @@ class EveraryTheme {
     newDesign: json['newDesign'] != false,
     light: ThemeColors.fromJson(json['light']),
     dark: ThemeColors.fromJson(json['dark']),
-    radius: (json['radius'] as num?)?.toDouble(),
-    font: json['font'] == kReadingFont ? kReadingFont : null,
   );
 
   String get label => switch (id) {
@@ -131,90 +117,77 @@ abstract final class EveraryThemes {
     ),
     EveraryTheme(
       id: 'midnight',
-      light: ThemeColors(accent: Color(0xFF2D4F8E), background: Color(0xFFF2F5FB), surface: Color(0xFFFFFFFF)),
+      light: ThemeColors(accent: Color(0xFF2D4F8E), background: Color(0xFFF2F5FB), surface: Color(0xFFF2F5FB)),
       dark: ThemeColors(accent: Color(0xFF9DBBF0), background: Color(0xFF0E1526), surface: Color(0xFF1A2339)),
     ),
     EveraryTheme(
       id: 'forest',
-      light: ThemeColors(accent: Color(0xFF2F6B45), background: Color(0xFFF2F7F2), surface: Color(0xFFFFFFFF)),
+      light: ThemeColors(accent: Color(0xFF2F6B45), background: Color(0xFFF2F7F2), surface: Color(0xFFF2F7F2)),
       dark: ThemeColors(accent: Color(0xFF8FCDA3), background: Color(0xFF0F1712), surface: Color(0xFF1B261F)),
     ),
     EveraryTheme(
       id: 'rose',
-      light: ThemeColors(accent: Color(0xFF9C4668), background: Color(0xFFFBF2F4), surface: Color(0xFFFFFFFF)),
+      light: ThemeColors(accent: Color(0xFF9C4668), background: Color(0xFFFBF2F4), surface: Color(0xFFFBF2F4)),
       dark: ThemeColors(accent: Color(0xFFEBA9C0), background: Color(0xFF1B1215), surface: Color(0xFF2A1D22)),
     ),
     EveraryTheme(
       id: 'ocean',
-      light: ThemeColors(accent: Color(0xFF006C84), background: Color(0xFFEFF7F9), surface: Color(0xFFFFFFFF), bar: Color(0xFFDCEEF2)),
+      light: ThemeColors(accent: Color(0xFF006C84), background: Color(0xFFEFF7F9), surface: Color(0xFFEFF7F9), bar: Color(0xFFDCEEF2)),
       dark: ThemeColors(accent: Color(0xFF6FD3E8), background: Color(0xFF07171C), surface: Color(0xFF10252C), bar: Color(0xFF0B1F26)),
     ),
     EveraryTheme(
       id: 'lavender',
-      radius: 20,
-      light: ThemeColors(accent: Color(0xFF6A4FA3), background: Color(0xFFF6F3FB), surface: Color(0xFFFFFFFF), bar: Color(0xFFEAE3F6)),
+      light: ThemeColors(accent: Color(0xFF6A4FA3), background: Color(0xFFF6F3FB), surface: Color(0xFFF6F3FB), bar: Color(0xFFEAE3F6)),
       dark: ThemeColors(accent: Color(0xFFC3AEF0), background: Color(0xFF14101D), surface: Color(0xFF211B2F), bar: Color(0xFF1A1527)),
     ),
     EveraryTheme(
       id: 'sunset',
-      radius: 12,
-      light: ThemeColors(accent: Color(0xFFB4501E), background: Color(0xFFFFF5EE), surface: Color(0xFFFFFFFF), bar: Color(0xFFFFE4D3)),
+      light: ThemeColors(accent: Color(0xFFB4501E), background: Color(0xFFFFF5EE), surface: Color(0xFFFFF5EE), bar: Color(0xFFFFE4D3)),
       dark: ThemeColors(accent: Color(0xFFFFAE7A), background: Color(0xFF1C110C), surface: Color(0xFF2B1C14), bar: Color(0xFF24160F)),
     ),
     EveraryTheme(
       id: 'cherry',
-      radius: 12,
-      light: ThemeColors(accent: Color(0xFFA8203A), background: Color(0xFFFFF4F4), surface: Color(0xFFFFFFFF), bar: Color(0xFFFBE0E3)),
+      light: ThemeColors(accent: Color(0xFFA8203A), background: Color(0xFFFFF4F4), surface: Color(0xFFFFF4F4), bar: Color(0xFFFBE0E3)),
       dark: ThemeColors(accent: Color(0xFFFF8FA0), background: Color(0xFF1A0D10), surface: Color(0xFF2A171B), bar: Color(0xFF220F14)),
     ),
     EveraryTheme(
       id: 'sand',
-      radius: 4,
       light: ThemeColors(accent: Color(0xFF7A6328), background: Color(0xFFF3ECDD), surface: Color(0xFFFBF7ED), bar: Color(0xFFE8DCC0), text: Color(0xFF3A3222)),
       dark: ThemeColors(accent: Color(0xFFDCC277), background: Color(0xFF1A1710), surface: Color(0xFF262117), bar: Color(0xFF211C12), text: Color(0xFFEDE6D5)),
     ),
     EveraryTheme(
       id: 'slate',
-      radius: 4,
-      light: ThemeColors(accent: Color(0xFF3D5A73), background: Color(0xFFEEF1F4), surface: Color(0xFFFFFFFF), bar: Color(0xFFDDE3E9)),
+      light: ThemeColors(accent: Color(0xFF3D5A73), background: Color(0xFFEEF1F4), surface: Color(0xFFEEF1F4), bar: Color(0xFFDDE3E9)),
       dark: ThemeColors(accent: Color(0xFFA6C3DE), background: Color(0xFF15191E), surface: Color(0xFF20262D), bar: Color(0xFF1B2027)),
     ),
     EveraryTheme(
       id: 'coffee',
-      radius: 12,
-      font: kReadingFont,
       light: ThemeColors(accent: Color(0xFF6F4730), background: Color(0xFFF5EDE6), surface: Color(0xFFFCF7F2), bar: Color(0xFFE9D9CC), text: Color(0xFF3B2A20)),
       dark: ThemeColors(accent: Color(0xFFD7A98C), background: Color(0xFF17100C), surface: Color(0xFF251B15), bar: Color(0xFF1F1611), text: Color(0xFFEFE3DA)),
     ),
     EveraryTheme(
       id: 'mint',
-      radius: 20,
-      light: ThemeColors(accent: Color(0xFF0F766E), background: Color(0xFFEFFAF6), surface: Color(0xFFFFFFFF), bar: Color(0xFFD8F3E9)),
+      light: ThemeColors(accent: Color(0xFF0F766E), background: Color(0xFFEFFAF6), surface: Color(0xFFEFFAF6), bar: Color(0xFFD8F3E9)),
       dark: ThemeColors(accent: Color(0xFF5EEAD4), background: Color(0xFF081512), surface: Color(0xFF11231F), bar: Color(0xFF0D1D19)),
     ),
     EveraryTheme(
       id: 'night',
-      radius: 12,
-      light: ThemeColors(accent: Color(0xFF8A6A00), background: Color(0xFFF7F8FC), surface: Color(0xFFFFFFFF), bar: Color(0xFFE6E9F5)),
+      light: ThemeColors(accent: Color(0xFF8A6A00), background: Color(0xFFF7F8FC), surface: Color(0xFFF7F8FC), bar: Color(0xFFE6E9F5)),
       dark: ThemeColors(accent: Color(0xFFF2C94C), background: Color(0xFF0B1022), surface: Color(0xFF161D36), bar: Color(0xFF111830)),
     ),
     EveraryTheme(
       id: 'contrast',
-      radius: 0,
       light: ThemeColors(accent: Color(0xFF0033CC), background: Color(0xFFFFFFFF), surface: Color(0xFFFFFFFF), bar: Color(0xFFFFFFFF), text: Color(0xFF000000)),
       dark: ThemeColors(accent: Color(0xFFFFD500), background: Color(0xFF000000), surface: Color(0xFF0D0D0D), bar: Color(0xFF000000), text: Color(0xFFFFFFFF)),
     ),
     EveraryTheme(
       id: 'paper',
-      radius: 0,
-      font: kReadingFont,
       light: ThemeColors(accent: Color(0xFF333333), background: Color(0xFFFAF7F0), surface: Color(0xFFFFFDF8), bar: Color(0xFFF1ECE0), text: Color(0xFF222222)),
       dark: ThemeColors(accent: Color(0xFFE0D8C8), background: Color(0xFF131210), surface: Color(0xFF1E1C19), bar: Color(0xFF191815), text: Color(0xFFE8E3D8)),
     ),
     EveraryTheme(
       id: 'graphite',
-      radius: 20,
-      light: ThemeColors(accent: Color(0xFF444A52), background: Color(0xFFECEDEF), surface: Color(0xFFFFFFFF), bar: Color(0xFFDFE1E4)),
+      light: ThemeColors(accent: Color(0xFF444A52), background: Color(0xFFECEDEF), surface: Color(0xFFECEDEF), bar: Color(0xFFDFE1E4)),
       dark: ThemeColors(accent: Color(0xFFC9CED6), background: Color(0xFF1A1B1E), surface: Color(0xFF26282C), bar: Color(0xFF202225)),
     ),
   ];
@@ -229,7 +202,10 @@ abstract final class EveraryThemes {
     if (cached != null) return cached;
     try {
       final raw = AppSharedPreferences().sharedPreferences.getString(_prefKey);
-      if (raw != null) return _current = EveraryTheme.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+      if (raw != null) {
+        final saved = EveraryTheme.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+        return _current = builtIn.firstWhere((t) => t.id == saved.id, orElse: () => saved);
+      }
       return _current = builtIn[AppSharedPreferences().getNewDesign() ? 1 : 0];
     } catch (_) {
       return builtIn[0];
@@ -245,10 +221,7 @@ abstract final class EveraryThemes {
   /// Couleurs du thème courant pour la luminosité d'un ThemeData.
   static ThemeColors colorsFor(Brightness brightness) => brightness == Brightness.dark ? current.dark : current.light;
 
-  /// Arrondi voulu par le thème, sinon [fallback].
-  static double radius(double fallback) => current.radius ?? fallback;
-
-  /// Applique le thème courant (couleurs, arrondis, police) sur un ThemeData déjà construit.
+  /// Applique le thème courant (couleurs) sur un ThemeData déjà construit.
   static ThemeData overlay(ThemeData base) {
     final colors = colorsFor(base.brightness);
     var theme = base;
@@ -271,6 +244,11 @@ abstract final class EveraryThemes {
     }
 
     final accent = colors.accent;
+    if (accent != null) {
+      theme = theme.copyWith(
+        chipTheme: theme.chipTheme.copyWith(selectedColor: accent.withValues(alpha: 0.25), checkmarkColor: accent),
+      );
+    }
     if (accent != null && current.newDesign) {
       theme = theme.copyWith(
         switchTheme: theme.switchTheme.copyWith(
@@ -282,26 +260,19 @@ abstract final class EveraryThemes {
     }
 
     final text = colors.text;
-    final font = current.font;
-    if (text != null || font != null) {
-      TextStyle style(TextStyle s) => s.copyWith(color: text, fontFamily: font);
+    if (text != null) {
       final styles = theme.extension<EveraryThemeStyles>();
+      TextStyle style(TextStyle s) => s.copyWith(color: text);
       theme = theme.copyWith(
-        textTheme: theme.textTheme.apply(fontFamily: font, bodyColor: text, displayColor: text),
-        primaryTextTheme: theme.primaryTextTheme.apply(fontFamily: font),
+        textTheme: theme.textTheme.apply(bodyColor: text, displayColor: text),
         extensions: [
           if (styles != null)
             styles.copyWith(
               appBarTitle: style(styles.appBarTitle),
-              appBarSubTitle: styles.appBarSubTitle.copyWith(fontFamily: font),
               squareTitle: style(styles.squareTitle),
               rectanglePublicationTitle: style(styles.rectanglePublicationTitle),
-              rectanglePublicationContext: styles.rectanglePublicationContext.copyWith(fontFamily: font),
-              rectanglePublicationSubtitle: styles.rectanglePublicationSubtitle.copyWith(fontFamily: font),
               rectangleMediaItemTitle: style(styles.rectangleMediaItemTitle),
-              rectangleMediaItemSubTitle: styles.rectangleMediaItemSubTitle.copyWith(fontFamily: font),
               rectangleMediaItemLargeTitle: style(styles.rectangleMediaItemLargeTitle),
-              categoryTitle: styles.categoryTitle.copyWith(fontFamily: font),
               labelTitle: style(styles.labelTitle),
             ),
         ],
@@ -322,24 +293,16 @@ abstract final class EveraryThemes {
       );
     }
 
-    final corner = current.radius;
-    if (corner != null) {
-      final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(corner));
-      final sheet = RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(corner)));
-      ButtonStyle rounded(ButtonStyle? style) =>
-          (style ?? const ButtonStyle()).copyWith(shape: WidgetStatePropertyAll<OutlinedBorder>(shape));
-      theme = theme.copyWith(
-        cardTheme: theme.cardTheme.copyWith(shape: shape),
-        dialogTheme: theme.dialogTheme.copyWith(shape: shape),
-        popupMenuTheme: theme.popupMenuTheme.copyWith(shape: shape),
-        bottomSheetTheme: theme.bottomSheetTheme.copyWith(shape: sheet),
-        chipTheme: theme.chipTheme.copyWith(shape: shape),
-        elevatedButtonTheme: ElevatedButtonThemeData(style: rounded(theme.elevatedButtonTheme.style)),
-        filledButtonTheme: FilledButtonThemeData(style: rounded(theme.filledButtonTheme.style)),
-        outlinedButtonTheme: OutlinedButtonThemeData(style: rounded(theme.outlinedButtonTheme.style)),
-        textButtonTheme: TextButtonThemeData(style: rounded(theme.textButtonTheme.style)),
-      );
-    }
+    // Tous les boutons ont la même forme (celle d'« Importer une publication »)
+    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(JwDesignRadius.control));
+    ButtonStyle squared(ButtonStyle? style) =>
+        (style ?? const ButtonStyle()).copyWith(shape: WidgetStatePropertyAll<OutlinedBorder>(shape));
+    theme = theme.copyWith(
+      elevatedButtonTheme: ElevatedButtonThemeData(style: squared(theme.elevatedButtonTheme.style)),
+      filledButtonTheme: FilledButtonThemeData(style: squared(theme.filledButtonTheme.style)),
+      outlinedButtonTheme: OutlinedButtonThemeData(style: squared(theme.outlinedButtonTheme.style)),
+      textButtonTheme: TextButtonThemeData(style: squared(theme.textButtonTheme.style)),
+    );
     return theme;
   }
 
@@ -359,20 +322,32 @@ abstract final class EveraryThemes {
   static String webCss() {
     final css = StringBuffer();
     for (final (mode, colors) in [('light', current.light), ('dark', current.dark)]) {
-      final selector = 'body.cc-theme--$mode';
+      final body = 'body.cc-theme--$mode';
       final background = colors.background;
-      final surface = colors.surface;
+      final surface = colors.surface ?? background;
+      final bar = colors.bar ?? surface;
       final text = colors.text;
       final accent = colors.accent;
-      if (text != null) css.write('$selector,$selector .page article{color:${hex(text)} !important;}');
-      if (accent != null) css.write('$selector .page article a{color:${hex(accent)} !important;}');
-      if (background != null) {
-        css.write('$selector{background-color:${hex(background)} !important;--verse-tab-bar-bg:${hex(background)} !important;}');
-        // La feuille des publications peint aussi l'article : il laisse voir le fond du thème
-        css.write('$selector .page article{background-color:transparent !important;}');
+      // Les éléments qui portent eux-mêmes la classe de mode redéfinissent les variables : on les vise aussi
+      final scopes = '$body,$body .cc-theme--$mode';
+      if (text != null) {
+        css.write('$body,$body .page article,$body .universal-dialog-window article{color:${hex(text)} !important;}');
+        css.write('$scopes{--title-color:${hex(text)} !important;}');
       }
-      if (surface != null) {
-        css.write('$selector{--dialog-bg:${hex(surface)} !important;--dialog-header-bg:${hex(surface)} !important;}');
+      if (accent != null) {
+        css.write('$body .page article a,$body .universal-dialog-window article a{color:${hex(accent)} !important;}');
+      }
+      if (background != null) {
+        css.write('$body{background-color:${hex(background)} !important;}');
+        // La feuille des publications peint aussi l'article : il laisse voir le fond du thème
+        css.write('$body .page article,$body .universal-dialog-window article{background-color:transparent !important;}');
+        css.write('$scopes{--verse-tab-bar-bg:${hex(background)} !important;--dialog-bg:${hex(background)} !important;'
+            '--color-surface:${hex(background)} !important;}');
+      }
+      if (bar != null) {
+        css.write('$scopes{--dialog-header-bg:${hex(bar)} !important;--dialog-header-bg-active:${hex(bar)} !important;'
+            '--article-header-bg:${hex(bar)} !important;--verse-guide-row-bg:${hex(bar)} !important;'
+            '--verse-xref-bg:${hex(bar)} !important;}');
       }
     }
     return css.toString();

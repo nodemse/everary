@@ -1,3 +1,4 @@
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
@@ -5,8 +6,8 @@ import 'package:everary/app/services/system/global_key_service.dart';
 
 class BibleColorGroup {
   static Color getGroupColorAt(int groupId) {
-    final Color bibleColor = EverarySettings().bibleColor;
     final bool isDark = Theme.of(GlobalKeyService.mainPageKey.currentContext!).brightness == Brightness.dark;
+    final Color bibleColor = (isDark ? EveraryThemes.current.dark : EveraryThemes.current.light).accent ?? EverarySettings().bibleColor;
 
     // Fonction utilitaire pour ajuster la luminosité
     // Valeur négative pour assombrir

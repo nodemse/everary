@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/app/shell/app_page.dart';
 import 'package:everary/app/shell/main_app_bar.dart';
 import 'package:everary/core/ui/app_colors.dart';
@@ -157,7 +156,7 @@ class EveraryTile extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: Colors.grey.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(EveraryThemes.radius(AppRadius.r10)),
+                    borderRadius: BorderRadius.circular(AppRadius.r10),
                   ),
                   child: Icon(icon, size: dense ? 26 : 34, color: iconColor ?? (isDark ? AppColors.greyC0C0C0 : AppColors.grey111111)),
                 ),
@@ -217,7 +216,7 @@ class EveraryCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s6),
       child: Material(
         color: Colors.grey.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(EveraryThemes.radius(AppRadius.r10)),
+        borderRadius: BorderRadius.circular(AppRadius.r10),
         clipBehavior: Clip.antiAlias,
         child: InkWell(onTap: onTap, child: Padding(padding: padding, child: child)),
       ),
