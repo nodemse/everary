@@ -3,51 +3,51 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "2.5.0",
+    "lastVersion": "2.5.1",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-5-0-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.0/everary-2-5-0-arm64-v8a.apk"
+          "name": "everary-2-5-1-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.1/everary-2-5-1-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-5-0-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.0/everary-2-5-0-armeabi-v7a.apk"
+          "name": "everary-2-5-1-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.1/everary-2-5-1-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-5-0-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.0/everary-2-5-0-x86_64.apk"
+          "name": "everary-2-5-1-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.1/everary-2-5-1-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-5-0.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.5.0/everary-2-5-0.msix",
+        "name": "everary-2-5-1.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.5.1/everary-2-5-1.msix",
         "setup": {
-          "name": "everary-2-5-0-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.0/everary-2-5-0-windows-setup.exe"
+          "name": "everary-2-5-1-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.1/everary-2-5-1-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-5-0-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.0/everary-2-5-0-windows-portable.exe"
+          "name": "everary-2-5-1-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.1/everary-2-5-1-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-5-0.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.0/everary-2-5-0.msix"
+          "name": "everary-2-5-1.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.1/everary-2-5-1.msix"
         }
       },
       "linux": {
-        "name": "everary-2-5-0.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.5.0/everary-2-5-0.AppImage"
+        "name": "everary-2-5-1.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.5.1/everary-2-5-1.AppImage"
       },
       "macos": {
-        "name": "everary-2-5-0.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.5.0/everary-2-5-0.dmg"
+        "name": "everary-2-5-1.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.5.1/everary-2-5-1.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.5.0 (23/12/2026)\n\n> Les nouveaux textes sont en français et en anglais ; les autres langues affichent l'anglais.\n\n##### Lecture et étude\n- **Fenêtre d'un verset** – Des onglets réunissent le texte, les notes d'étude et commentaires, les médias, le guide de recherche et les références.\n- **Plans de lecture** – Programmes intégrés ou personnalisés, progression enregistrée dans les données personnelles ; la notification de lecture de la Bible ouvre le bon passage.\n- **Mémorisation de versets** par répétition espacée, **collections d'étude** et **image de verset** à partager.\n- **Préparation des réunions** – La semaine sur un écran, avec le pourcentage préparé.\n- **Reprendre la lecture** depuis l'accueil, **lecture vocale** (documents et texte du jour) et **statistiques d'étude** (temps, séries, objectif).\n\n##### Prédication et assemblée\n- **Territoires** – Attribution, adresses, historique et vraie carte avec zones dessinées.\n- **Lettres et codes QR** – Modèles, rédaction et export PDF.\n- **Chronomètre de prédication** (avec widget Android), **agenda** avec rappel « avec qui je prêche » et **présentations**.\n- **Mes attributions** avec les horaires estimés de la réunion de semaine, et **cahier d'assemblées**.\n\n##### Apparence et confort\n- **Thèmes** – Un menu remplace l'interrupteur « nouveau design » ; on peut créer, exporter et importer ses thèmes.\n- **Accueil personnalisable** – Sections réordonnables et masquables.\n- **Recherche rapide** (Ctrl+K) : un verset, une publication ou une fonction.\n\n##### Données\n- **Verrouillage** par code ou biométrie de la prédication et des notes, avec chiffrement des coordonnées, des notes de visites et de prédication, des territoires, lettres, présentations et de l'agenda. Les noms et les notes d'étude ne sont pas chiffrés. Sans le code, les données chiffrées sont perdues.\n- **Sauvegarde automatique** avec historique, et envoi facultatif sur Google Drive."
+    "changelog": "##### 📢 Mise à jour – v2.5.1 (23/12/2026)\n\n- **Réunions** – Les heures de passage (1 h 45) s'affichent dans le cahier « Vie et ministère ». La préparation ne garde que les parties à remplir ou avec vidéo, l'étude biblique avec ses liens, et La Tour de Garde se coche d'après les surlignages.\n- **Lecture de la Bible** – Beaucoup plus de plans, par durée ou par chapitres par jour ; lecture personnelle avec « Finir à ce verset ».\n- **Étude personnelle** – La page Personnel montre les dernières activités ; un tap sur le titre ouvre tous les outils.\n- **Mémorisation** – Suggestions de versets parmi les plus cités.\n- **Recherche** – Une seule recherche, qui trouve aussi les versets et les fonctions.\n- **Territoires** – « En cours » ou « Terminé », zone à tracer et bouton « Y aller » vers Google Maps.\n- **Apparence** – Couleurs du thème respectées en mode classique, menu « ⋯ » de la couleur des autres icônes, accueil sans « Reprendre la lecture »."
   },
   "resources": {
     "fonts": {
