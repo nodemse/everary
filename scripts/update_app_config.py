@@ -1,5 +1,5 @@
 """Met à jour api/app_config.json (lastVersion, changelog + liens de téléchargement) : python update_app_config.py 2.0.1"""
-import json, re, sys
+import json, os, re, sys
 
 v = sys.argv[1]
 dash = v.replace(".", "-")
@@ -22,6 +22,9 @@ for abi in ("arm64-v8a", "armeabi-v7a", "x86_64"):
 for osn, ext in (("linux", "AppImage"), ("macos", "dmg")):
     n = "everary-%s.%s" % (dash, ext)
     dl[osn] = {"name": n, "url": base + n}
+# Version sans .dmg : aucune mise à jour proposée aux Mac
+if os.environ.get("MACOS_REPLI"):
+    dl.pop("macos", None)
 # Windows : 3 variantes (installeur .exe, .exe portable, .msix). name/url (msix) restent le repli des anciennes versions de l'app.
 win = {}
 for key, fname in (("setup", "everary-%s-windows-setup.exe" % dash), ("portable", "everary-%s-windows-portable.exe" % dash), ("msix", "everary-%s.msix" % dash)):

@@ -106,6 +106,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - **Pack de polices** réparé (arménien, bengali, devanagari).
 - **Corrections** : profil illisible quand le verrou est actif, extraits sans les couleurs du thème, barre des versets trop large, note cachée par le signet, barres illisibles après une image, squelettes de l'accueil, en-têtes des onglets.
 - **Retiré** : le cahier d'assemblée.
+- **macOS** : pas de fichier pour cette version ; la 2.5.4 reste disponible.
 
 ---
 

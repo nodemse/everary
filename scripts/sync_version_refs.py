@@ -5,6 +5,7 @@
 Usage : python scripts/sync_version_refs.py        (la version est lue dans pubspec.yaml)
 Appelé automatiquement par le workflow de release une fois la release publiée.
 """
+import os
 import re
 import subprocess
 import sys
@@ -38,17 +39,19 @@ LABELS = {
 
 
 def table_for(lab):
+    # Version sans .dmg : le lien Mac reste sur la précédente
+    mac = os.environ.get("MACOS_REPLI") or version
     rows = [
         (lab["android"], f"everary-{dash}-arm64-v8a.apk"),
         ("🪟 Windows", f"everary-{dash}.msix"),
         ("🪟 Windows (installeur .exe)", f"everary-{dash}-windows-setup.exe"),
         ("🪟 Windows (portable, .exe unique)", f"everary-{dash}-windows-portable.exe"),
-        ("🍎 macOS", f"everary-{dash}.dmg"),
+        ("🍎 macOS", f"everary-{mac.replace('.', '-')}.dmg"),
         ("🐧 Linux", f"everary-{dash}.AppImage"),
     ]
     return "\n".join(
         [lab["latest"].format(v=version, repo=REPO), "", lab["head"], "|---|---|---|"]
-        + [f"| {n} | `{f}` | [{lab['link']}]({dl}/{f}) |" for n, f in rows]
+        + [f"| {n} | `{f}` | [{lab['link']}]({f'{REPO}/releases/download/v{mac}' if f.endswith('.dmg') else dl}/{f}) |" for n, f in rows]
     )
 
 

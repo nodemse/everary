@@ -8,6 +8,7 @@ Ajouter une langue : copier un bloc de LANGS, traduire, ajouter _src/privacy_<co
 Aucune dépendance : bibliothèque standard uniquement.
 """
 import json
+import os
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent.parent
@@ -421,17 +422,20 @@ def home_page(code, t):
           <p>{b}</p>
         </div>""" for a, b in t["news"])
 
-    def card(os_, name, desc, file_, more=""):
+    mac = os.environ.get("MACOS_REPLI") or VERSION
+
+    def card(os_, name, desc, file_, more="", base=DL):
         return f"""        <div class="carte-os" data-os="{os_}">
           <span class="badge">{t['dl_badge']}</span>
           <h3>{name}</h3>
           <p class="fichier">{desc}</p>
-          <a class="bouton bouton-sombre" href="{DL}/{file_}">{t['dl_button']}</a>{f'{chr(10)}          <p class="autres">{more}</p>' if more else ''}
+          <a class="bouton bouton-sombre" href="{base}/{file_}">{t['dl_button']}</a>{f'{chr(10)}          <p class="autres">{more}</p>' if more else ''}
         </div>"""
     cards = "\n".join([
         card("android", "Android", t["dl_android"], f"everary-{DASH}-arm64-v8a.apk", t["dl_android_more"]),
         card("windows", "Windows", t["dl_windows"], f"everary-{DASH}-windows-setup.exe", t["dl_windows_more"]),
-        card("macos", "macOS", t["dl_macos"], f"everary-{DASH}.dmg"),
+        card("macos", "macOS", t["dl_macos"], f"everary-{mac.replace('.', '-')}.dmg",
+             base=f"https://github.com/nodemse/everary/releases/download/v{mac}"),
         card("linux", "Linux", t["dl_linux"], f"everary-{DASH}.AppImage", t["dl_linux_more"]),
     ])
     inst = []
