@@ -3,51 +3,51 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "2.4.1",
+    "lastVersion": "2.5.0",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-4-1-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.4.1/everary-2-4-1-arm64-v8a.apk"
+          "name": "everary-2-5-0-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.0/everary-2-5-0-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-4-1-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.4.1/everary-2-4-1-armeabi-v7a.apk"
+          "name": "everary-2-5-0-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.0/everary-2-5-0-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-4-1-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.4.1/everary-2-4-1-x86_64.apk"
+          "name": "everary-2-5-0-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.0/everary-2-5-0-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-4-1.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.4.1/everary-2-4-1.msix",
+        "name": "everary-2-5-0.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.5.0/everary-2-5-0.msix",
         "setup": {
-          "name": "everary-2-4-1-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.4.1/everary-2-4-1-windows-setup.exe"
+          "name": "everary-2-5-0-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.0/everary-2-5-0-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-4-1-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.4.1/everary-2-4-1-windows-portable.exe"
+          "name": "everary-2-5-0-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.0/everary-2-5-0-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-4-1.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.4.1/everary-2-4-1.msix"
+          "name": "everary-2-5-0.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.0/everary-2-5-0.msix"
         }
       },
       "linux": {
-        "name": "everary-2-4-1.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.4.1/everary-2-4-1.AppImage"
+        "name": "everary-2-5-0.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.5.0/everary-2-5-0.AppImage"
       },
       "macos": {
-        "name": "everary-2-4-1.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.4.1/everary-2-4-1.dmg"
+        "name": "everary-2-5-0.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.5.0/everary-2-5-0.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.4.1 (21/12/2026)\n\n##### Forum\n- **Sondages** – Un administrateur crée un sondage (2 à 10 choix, choix unique ou multiple), le clôture ou le supprime ; tout le monde vote depuis le haut du forum.\n- **Notifications** – « J'aime » et commentaires sont signalés tant que l'application tourne, et à sa réouverture.\n- **Présentation** – Cartes à la hauteur de leur contenu, avec auteur, état, image et boutons.\n- **Non résolus par défaut**, et l'export pour l'IA ne contient que les retours en attente ou planifiés.\n\n##### Fenêtres et navigation\n- **Position de chaque onglet** – Ouvrir un lien ne ramène plus l'onglet précédent tout en haut.\n- **Appui long sur une note** dans une fenêtre : elle s'ouvre dans une nouvelle fenêtre.\n- **Retour sur un document** : la barre du bas ne disparaît plus une seconde.\n- **Sous-titres et versions** : les barres glissent avec le défilement, comme sur un document.\n- **Réunions** : le titre ouvre un sélecteur de semaines (dates de chaque semaine).\n- **Playlists** : le menu « + » passe au-dessus de la barre du bas et a ses icônes."
+    "changelog": "##### 📢 Mise à jour – v2.5.0 (23/12/2026)\n\n> Les nouveaux textes sont en français et en anglais ; les autres langues affichent l'anglais.\n\n##### Lecture et étude\n- **Fenêtre d'un verset** – Des onglets réunissent le texte, les notes d'étude et commentaires, les médias, le guide de recherche et les références.\n- **Plans de lecture** – Programmes intégrés ou personnalisés, progression enregistrée dans les données personnelles ; la notification de lecture de la Bible ouvre le bon passage.\n- **Mémorisation de versets** par répétition espacée, **collections d'étude** et **image de verset** à partager.\n- **Préparation des réunions** – La semaine sur un écran, avec le pourcentage préparé.\n- **Reprendre la lecture** depuis l'accueil, **lecture vocale** (documents et texte du jour) et **statistiques d'étude** (temps, séries, objectif).\n\n##### Prédication et assemblée\n- **Territoires** – Attribution, adresses, historique et vraie carte avec zones dessinées.\n- **Lettres et codes QR** – Modèles, rédaction et export PDF.\n- **Chronomètre de prédication** (avec widget Android), **agenda** avec rappel « avec qui je prêche » et **présentations**.\n- **Mes attributions** avec les horaires estimés de la réunion de semaine, et **cahier d'assemblées**.\n\n##### Apparence et confort\n- **Thèmes** – Un menu remplace l'interrupteur « nouveau design » ; on peut créer, exporter et importer ses thèmes.\n- **Accueil personnalisable** – Sections réordonnables et masquables.\n- **Recherche rapide** (Ctrl+K) : un verset, une publication ou une fonction.\n\n##### Données\n- **Verrouillage** par code ou biométrie de la prédication et des notes, avec chiffrement des coordonnées, des notes de visites et de prédication, des territoires, lettres, présentations et de l'agenda. Les noms et les notes d'étude ne sont pas chiffrés. Sans le code, les données chiffrées sont perdues.\n- **Sauvegarde automatique** avec historique, et envoi facultatif sur Google Drive."
   },
   "resources": {
     "fonts": {
