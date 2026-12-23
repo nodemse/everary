@@ -6,7 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
-- [v2.5.0 (22/12/2026)](#v250-22122026)
+- [v2.5.0 (23/12/2026)](#v250-23122026)
 - [v2.4.1 (21/12/2026)](#v241-21122026)
 - [v2.4.0 (20/12/2026)](#v240-20122026)
 - [v2.3.9 (20/12/2026)](#v239-20122026)
@@ -91,7 +91,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 
 ---
 
-## v2.5.0 (22/12/2026)
+## v2.5.0 (23/12/2026)
 
 > Les nouveaux textes sont en français et en anglais ; les autres langues affichent l'anglais.
 
