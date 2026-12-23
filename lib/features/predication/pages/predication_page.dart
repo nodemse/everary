@@ -297,6 +297,7 @@ class PredicationPageState extends State<PredicationPage> {
     return AppPage(
       appBar: MainAppBar(
         title: i18n().navigation_predication,
+        subTitle: toBeginningOfSentenceCase(DateFormat.yMMMM(Localizations.localeOf(context).toString()).format(DateTime.now())),
         actions: [
           IconTextButton(
             icon: const Icon(JwIcons.calendar),

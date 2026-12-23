@@ -280,8 +280,8 @@ class _PublicationSearchPageState extends State<PublicationSearchPage> with Sing
     final Color linkColor = Theme.of(context).brightness == Brightness.dark ? AppColors.linkBlueDark : AppColors.linkBlueLight;
     final Color subtitleColor = Theme.of(context).brightness == Brightness.dark ? AppColors.greyC0C0C0 : AppColors.grey111111;
 
-    const TextStyle baseTextStyle = TextStyle(fontSize: 16.5, fontFamily: 'Roboto', height: 1.3);
-    const TextStyle boldTextStyle = TextStyle(fontSize: 16.5, fontFamily: 'Roboto', fontWeight: FontWeight.bold, height: 1.3);
+    const TextStyle baseTextStyle = TextStyle(fontSize: 16.5, fontFamily: 'NotoSans', height: 1.3);
+    const TextStyle boldTextStyle = TextStyle(fontSize: 16.5, fontFamily: 'NotoSans', fontWeight: FontWeight.bold, height: 1.3);
 
     return Card(
       color: Theme.of(context).brightness == Brightness.dark ? AppColors.grey292929 : Colors.white,
@@ -425,8 +425,8 @@ class _PublicationSearchPageState extends State<PublicationSearchPage> with Sing
     final Color linkColor = Theme.of(context).brightness == Brightness.dark ? AppColors.linkBlueDark : AppColors.linkBlueLight;
     final Color subtitleColor = Theme.of(context).brightness == Brightness.dark ? AppColors.greyC0C0C0 : AppColors.grey111111;
 
-    const TextStyle baseTextStyle = TextStyle(fontSize: 16.5, fontFamily: 'Roboto', height: 1.3);
-    const TextStyle boldTextStyle = TextStyle(fontSize: 16.5, fontFamily: 'Roboto', fontWeight: FontWeight.bold, height: 1.3);
+    const TextStyle baseTextStyle = TextStyle(fontSize: 16.5, fontFamily: 'NotoSans', height: 1.3);
+    const TextStyle boldTextStyle = TextStyle(fontSize: 16.5, fontFamily: 'NotoSans', fontWeight: FontWeight.bold, height: 1.3);
 
     String verseRef = BibleCluesInfo().getVerses(
       verse['bookNumber'], verse['chapterNumber'], verse['verseNumber'],

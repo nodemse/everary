@@ -1,7 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:everary/shared/layout/page_layout.dart';
 import 'package:everary/core/ui/everary_theme.dart';
-import 'package:everary/features/workship/pages/assembly_notes_page.dart';
 import 'package:everary/features/workship/pages/assignments_page.dart';
 import 'package:everary/features/study/meeting_prep_card.dart';
 import 'package:everary/shared/dialogs/share_dialog.dart';
@@ -824,14 +823,6 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-          Center(
-            child: OutlinedButton.icon(
-              icon: const Icon(JwIcons.text_pencil),
-              label: Text(i18n().an_title),
-              onPressed: () => showPage(const AssemblyNotesPage()),
-            ),
-          ),
-          const SizedBox(height: AppSpacing.s16),
         orderedCards[0],
         const SizedBox(height: 25),
         orderedCards[1],

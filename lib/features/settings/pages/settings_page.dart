@@ -1132,7 +1132,7 @@ class _SettingsPageState extends State<SettingsPage>
                   label:
                       "${display.name ?? i18n().settings_display_default_name} (${display.width.toInt()}x${display.height.toInt()}) ${isSelected ? '(${i18n().settings_display_selected})' : ''}",
                   style: MenuItemButton.styleFrom(
-                    textStyle: const TextStyle(fontSize: 14),
+                    textStyle: const TextStyle(fontFamily: 'NotoSans', fontSize: 14),
                   ),
                 );
               }).toList(),

@@ -267,7 +267,7 @@ class _SearchPageState extends State<SearchPage> with SingleTickerProviderStateM
                   labelColor: linkColor,
                   indicatorColor: linkColor,
                   // Recherche : onglet actif en bleu (texte normal), les autres noir/blanc
-                  labelStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w400),
+                  labelStyle: const TextStyle(fontFamily: 'NotoSans', fontSize: 16, fontWeight: FontWeight.w400),
                   unselectedLabelStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w400),
                   unselectedLabelColor: isDark ? AppColors.white : AppColors.black,
                   tabs: _visibleTabs.map((tab) => Tab(text: tab.label)).toList(),

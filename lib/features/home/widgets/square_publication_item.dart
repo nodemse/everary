@@ -1,3 +1,4 @@
+import 'package:everary/features/study/collections_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
 
@@ -41,6 +42,7 @@ class HomeSquarePublicationItem extends StatelessWidget {
               elevation: 8,
               itemBuilder: (context) => [
                 getPubFavoriteItem(publication),
+                getPubCollectionItem(publication),
                 getPubDownloadItem(context, publication),
                 getPubLanguagesItem(context, i18n().label_languages_more, publication),
                 getPubShareItem(context, publication),

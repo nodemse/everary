@@ -30,7 +30,7 @@ class HistoryDatabase {
 
   late Database database;
 
-  static const int _version = 2;
+  static const int _version = 3;
 
   Future<void> initialize() async {
     final historyFilePath = getHistoryDatabasePath();
@@ -40,15 +40,44 @@ class HistoryDatabase {
         version: _version,
         onCreate: (db, version) async {
           await createDbHistory(db);
+          await _createSearchHistory(db);
         },
         onUpgrade: (db, oldVersion, newVersion) async {
           // v2 : lien des articles jw.org (permet de les rouvrir depuis l'historique)
           if (oldVersion < 2) {
             await db.execute('ALTER TABLE "History" ADD COLUMN "ArticleLink" TEXT');
           }
+          // v3 : historique des recherches
+          if (oldVersion < 3) await _createSearchHistory(db);
         },
     );
   }
+
+  static Future<void> _createSearchHistory(Database db) => db.execute(
+    'CREATE TABLE IF NOT EXISTS "SearchHistory" ("Query" TEXT NOT NULL PRIMARY KEY COLLATE NOCASE, '
+    '"LastUsed" INTEGER NOT NULL, "UseCount" INTEGER NOT NULL DEFAULT 1)',
+  );
+
+  Future<void> addSearch(String query) async {
+    final text = query.trim();
+    if (text.length < 2) return;
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final updated = await database.rawUpdate(
+        'UPDATE SearchHistory SET Query = ?, LastUsed = ?, UseCount = UseCount + 1 WHERE Query = ?', [text, now, text]);
+    if (updated == 0) await database.insert('SearchHistory', {'Query': text, 'LastUsed': now});
+  }
+
+  /// Dernières recherches contenant [text] (toutes si vide).
+  Future<List<String>> searchHistory(String text, {int limit = 8}) async {
+    final rows = await database.query('SearchHistory',
+        where: text.isEmpty ? null : 'Query LIKE ?',
+        whereArgs: text.isEmpty ? null : ['%$text%'],
+        orderBy: 'LastUsed DESC',
+        limit: limit);
+    return [for (final row in rows) row['Query'] as String];
+  }
+
+  Future<void> clearSearchHistory() => database.delete('SearchHistory');
 
   Future<void> close() async {
     await database.close();
@@ -56,6 +85,7 @@ class HistoryDatabase {
 
   Future<void> deleteAllHistory() async {
     await database.delete("History");
+    await clearSearchHistory();
   }
 
   Future<List<Map<String, dynamic>>> loadAllHistory(int? bottomBarIndex) async {

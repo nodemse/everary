@@ -15,7 +15,6 @@ import 'package:everary/features/study/meeting_prep_page.dart';
 import 'package:everary/features/study/memorize_page.dart';
 import 'package:everary/features/study/reading_plan_page.dart';
 import 'package:everary/features/study/study_stats_page.dart';
-import 'package:everary/features/workship/pages/assembly_notes_page.dart';
 import 'package:everary/features/workship/pages/assignments_page.dart';
 import 'package:everary/i18n/i18n.dart';
 
@@ -32,7 +31,6 @@ List<({String label, IconData icon, Widget Function() page})> appFeatures() => [
   (label: i18n().predication_territories_menu_title, icon: JwIcons.home, page: () => const TerritoryPage()),
   (label: i18n().predication_letters_menu_title, icon: JwIcons.envelope, page: () => const LettersAndQrPage()),
   (label: i18n().as_title, icon: JwIcons.microphone, page: () => const AssignmentsPage()),
-  (label: i18n().an_title, icon: JwIcons.arena, page: () => const AssemblyNotesPage()),
   (label: i18n().theme_label, icon: JwIcons.gear, page: () => const ThemesPage()),
   (label: i18n().lock_title, icon: JwIcons.lock, page: () => const LockPage()),
   (label: i18n().bk_title, icon: JwIcons.arrow_circular_left_clock, page: () => const AutoBackupPage()),

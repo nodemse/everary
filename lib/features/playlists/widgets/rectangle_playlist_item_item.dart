@@ -1,3 +1,4 @@
+import 'package:everary/features/study/collections_page.dart';
 
 import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
@@ -505,6 +506,7 @@ class _RectanglePlaylistItemItemState extends State<RectanglePlaylistItemItem> {
                     getVideoAddNoteItem(context, media),
                     getVideoLanguagesItem(context, media),
                     getMediaFavoriteItem(media),
+                    getMediaCollectionItem(media),
                     if (media.isDownloadedNotifier.value && !media.isDownloadingNotifier.value) getVideoDownloadItem(context, media),
                     getShowSubtitlesItem(context, media),
                     getCopySubtitlesItem(context, media),
@@ -518,6 +520,7 @@ class _RectanglePlaylistItemItemState extends State<RectanglePlaylistItemItem> {
                     getMediaAddPlaylistItem(context, media),
                     getAudioLanguagesItem(context, media),
                     getMediaFavoriteItem(media),
+                    getMediaCollectionItem(media),
                     if (media.isDownloadedNotifier.value && !media.isDownloadingNotifier.value) getAudioDownloadItem(context, media),
                     getAudioLyricsItem(context, media),
                     getCopyLyricsItem(media),

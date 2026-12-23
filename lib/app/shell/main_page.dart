@@ -790,12 +790,9 @@ class MainPageState extends State<MainPage> {
     }
     return SystemUiOverlayStyle(
       statusBarColor: keepBars ? topColor : null,
-      statusBarIconBrightness: keepBars
-          ? (darkTop ? Brightness.light : Brightness.dark)
-          : null,
-      statusBarBrightness: keepBars
-          ? (darkTop ? Brightness.dark : Brightness.light)
-          : null,
+      // Toujours précisé : sinon les icônes blanches d'une image ou vidéo restent sur un fond clair
+      statusBarIconBrightness: darkTop ? Brightness.light : Brightness.dark,
+      statusBarBrightness: darkTop ? Brightness.dark : Brightness.light,
       systemNavigationBarColor: color,
       systemNavigationBarDividerColor: Colors.transparent,
       systemNavigationBarIconBrightness: darkBar

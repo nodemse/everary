@@ -349,7 +349,7 @@ class AppDialogContent extends StatelessWidget {
                 side: const BorderSide(color: Colors.transparent),
                 minimumSize: const Size(0, 44),
                 padding: btnPadding,
-                textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                textStyle: const TextStyle(fontFamily: 'NotoSans', fontSize: 16, fontWeight: FontWeight.w600),
               ),
               child: label,
             )
@@ -361,7 +361,7 @@ class AppDialogContent extends StatelessWidget {
                 shape: shape,
                 minimumSize: const Size(0, 44),
                 padding: btnPadding,
-                textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                textStyle: const TextStyle(fontFamily: 'NotoSans', fontSize: 16, fontWeight: FontWeight.w600),
               ),
               child: label,
             );
@@ -512,7 +512,7 @@ class AppDialogContent extends StatelessWidget {
     double widest = 0;
     for (final b in all) {
       final tp = TextPainter(
-        text: TextSpan(text: _desktopLabel(b.label), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+        text: TextSpan(text: _desktopLabel(b.label), style: const TextStyle(fontFamily: 'NotoSans', fontSize: 16, fontWeight: FontWeight.w600)),
         maxLines: 1,
         textDirection: Directionality.of(context),
         textScaler: MediaQuery.textScalerOf(context),

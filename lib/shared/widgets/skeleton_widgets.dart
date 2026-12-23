@@ -180,6 +180,18 @@ class SkeletonRow extends StatelessWidget {
     this.textLines = 2,
   });
 
+  /// Rangée de l'accueil aux dimensions des vraies vignettes (carrées ou 2:1 selon le design).
+  SkeletonRow.tiles({
+    super.key,
+    required double extra,
+    required this.padding,
+    required this.spacing,
+    this.count = 8,
+    this.textLines = 2,
+  }) : itemHeight = AppDimensions.itemImageHeight(),
+       itemWidth = AppDimensions.itemWidth(),
+       textHeight = AppDimensions.rowHeight(extra) - AppDimensions.itemImageHeight();
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(

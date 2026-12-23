@@ -4222,6 +4222,16 @@ function positionElementOverTargets(element, targets) {
     const viewportHeight = window.innerHeight;
     const margin = 10; // Marge de sécurité par rapport aux bords de l'écran
 
+    // Trop de boutons pour la largeur : ils passent à la ligne au lieu de sortir de l'écran
+    element.style.position = 'absolute';
+    element.style.left = '0px';
+    element.style.width = 'max-content';
+    element.style.maxWidth = `${viewportWidth - 2 * margin}px`;
+    element.style.boxSizing = 'border-box';
+    element.style.flexWrap = 'wrap';
+    element.style.justifyContent = 'center';
+    element.style.height = 'auto';
+
     // 2. Dimensions de la barre (on s'assure qu'elle est mesurable)
     const elementWidth = element.offsetWidth || 280; 
     const toolbarHeight = element.offsetHeight || 45;
@@ -4545,12 +4555,19 @@ function showToolbar(article, paragraphInfo, pid, hasAudio, type) {
             pid !== 0 ? ['jwi-gem', () => fetchVerseInfo(paragraphs[0], pid)] : [null, null],
             ['jwi-note-plus', () => addNote(paragraphInfo, pid, true, '')],
             // Lecture personnelle : « j'ai fini à ce verset », la prochaine lecture reprend ensuite
-            pid !== 0 ? ['jwi-check', () => callHandler('finishReading', {
+            pid !== 0 ? ['jwi-bible-checkbox', () => callHandler('finishReading', {
                 id: pid,
                 bookNumber: paragraphInfo?.bookId ?? null,
                 chapterNumber: paragraphInfo?.chapterId ?? null,
             })] : [null, null],
             ['jwi-bookmark', () => callHandler('bookmark', { snippet: allParagraphsText, id: pid })],
+            pid !== 0 ? ['jwi-folder', () => callHandler('collect', {
+                id: pid,
+                isBible: true,
+                snippet: allParagraphsText,
+                bookNumber: paragraphInfo?.bookId ?? null,
+                chapterNumber: paragraphInfo?.chapterId ?? null,
+            })] : [null, null],
             ['jwi-document-stack', () => callHandler('copyText', { text: allParagraphsText })],
             ['jwi-bible-gem', () => callHandler('searchVerse', { query: pid })],
             ['jwi-persons-doorstep', () => callHandler('visit', { id: pid, isBible: true })],
@@ -4590,6 +4607,7 @@ function showToolbar(article, paragraphInfo, pid, hasAudio, type) {
             hasParagraphInfo ? ['jwi-gem', () => fetchParagraphInfo(paragraphs, pid, paragraphLinksInfo)] : [null, null],
             ['jwi-note-plus', () => addNote(paragraphInfo, pid, false, '')],
             ['jwi-bookmark', () => callHandler('bookmark', { snippet: paragraphs[0].innerText, id: pid })],
+            ['jwi-folder', () => callHandler('collect', { id: pid, isBible: false, snippet: paragraphs[0].innerText })],
             ['jwi-persons-doorstep', () => callHandler('visit', { id: pid, isBible: false })],
             ['jwi-persons-bible-study', () => callHandler('bibleStudy', { id: pid, isBible: false })],
             ['jwi-share', () => callHandler('share', { id: pid })],
@@ -12388,6 +12406,25 @@ function updateBookmarkPosition(article, target, bookmark) {
     const topRelativeToPage = targetRect.top - pageRect.top + article.scrollTop;
 
     bookmark.style.top = `${topRelativeToPage + 3}px`;
+    bookmark.dataset.baseTop = topRelativeToPage + 3;
+    requestAnimationFrame(() => separateBookmarks(article));
+}
+
+// Une note et un signet au même endroit : le signet descend sous la note, qui reste facile à toucher
+function separateBookmarks(article) {
+    if (!article) return;
+    const notes = Array.from(article.querySelectorAll('.note-indicator'))
+        .filter(n => !n.classList.contains('note-hidden') && !n.classList.contains('note-stacked-secondary'));
+    article.querySelectorAll('.bookmark-icon').forEach(bookmark => {
+        if (bookmark.dataset.baseTop === undefined) return;
+        bookmark.style.top = `${bookmark.dataset.baseTop}px`;
+        notes.forEach(note => {
+            note.style.zIndex = '6';
+            const b = bookmark.getBoundingClientRect(), n = note.getBoundingClientRect();
+            const overlap = b.left < n.right && b.right > n.left && b.top < n.bottom && b.bottom > n.top;
+            if (overlap) bookmark.style.top = `${parseFloat(bookmark.style.top) + (n.bottom - b.top) + 4}px`;
+        });
+    });
 }
 
 function repositionAllBookmarks(article) {
@@ -12573,7 +12610,10 @@ function repositionAllNotes(container) {
     // Les icônes empilées (plusieurs notes au même endroit = une icône à plusieurs couleurs) sont recalculées à chaque
     // repositionnement : au chargement, l'empilement calculé note par note pouvait rester incomplet.
     const articleEl = container.matches?.('article') ? container : (container.querySelector('article') ?? container.closest?.('article'));
-    if (articleEl) refreshAllStackedIndicators(articleEl);
+    if (articleEl) {
+        refreshAllStackedIndicators(articleEl);
+        requestAnimationFrame(() => separateBookmarks(articleEl));
+    }
 }
 
 function repositionNote(article, noteGuid) {

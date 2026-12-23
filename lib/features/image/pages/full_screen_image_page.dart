@@ -1,3 +1,4 @@
+import 'package:everary/features/study/collections_page.dart';
 import 'dart:convert';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
@@ -1121,6 +1122,7 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
       getMediaAddPlaylistItem(context, video),
       getVideoLanguagesItem(context, video),
       getMediaFavoriteItem(video),
+      getMediaCollectionItem(video),
       getVideoAddNoteItem(context, video),
     ]);
     if (!video.isDownloadingNotifier.value) {

@@ -45,7 +45,6 @@ class TeachingToolboxSection extends StatelessWidget {
 
   Widget _buildSkeleton(BuildContext context) {
     final double contentPadding = AppDimensions.getContentPadding();
-    final double itemHeight = AppDimensions.itemHeight();
     final double itemSpacing = AppDimensions.itemSpacing();
 
     return Column(
@@ -54,19 +53,15 @@ class TeachingToolboxSection extends StatelessWidget {
         _buildHeader(context, contentPadding),
         const SizedBox(height: kSpacingTitle),
         // Rangée 1 : médias + publications (itemHeight + 40)
-        SkeletonRow(
-          itemHeight: itemHeight,
-          itemWidth: itemHeight,
-          textHeight: 40,
+        SkeletonRow.tiles(
+          extra: 40,
           padding: contentPadding,
           spacing: itemSpacing,
         ),
         const SizedBox(height: AppSpacing.s10),
         // Rangée 2 : tracts (itemHeight + 20, titre sur une ligne), comme la vraie liste
-        SkeletonRow(
-          itemHeight: itemHeight,
-          itemWidth: itemHeight,
-          textHeight: 20,
+        SkeletonRow.tiles(
+          extra: 20,
           textLines: 1,
           padding: contentPadding,
           spacing: itemSpacing,

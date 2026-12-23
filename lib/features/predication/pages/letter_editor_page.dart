@@ -36,6 +36,7 @@ class _LetterEditorPageState extends State<LetterEditorPage> {
   String _verseText = '';
   String _myName = '';
   bool _dirty = false;
+  String _format = 'A4';
 
   @override
   void initState() {
@@ -59,6 +60,7 @@ class _LetterEditorPageState extends State<LetterEditorPage> {
         _text[field]!.text = existing.text(field);
       }
       _verseText = existing.text('verseText');
+      if (pdfFormats.containsKey(existing.text('format'))) _format = existing.text('format');
     }
     setState(() {});
   }
@@ -80,6 +82,7 @@ class _LetterEditorPageState extends State<LetterEditorPage> {
       letter.data[field] = _text[field]!.text.trim();
     }
     letter.data['verseText'] = _verseText;
+    letter.data['format'] = _format;
     _dirty = false;
     await EveraryStore.instance.save(letter);
   }
@@ -96,7 +99,11 @@ class _LetterEditorPageState extends State<LetterEditorPage> {
       'lien': _text['link']!.text, 'link': _text['link']!.text,
       'monnom': _myName, 'myname': _myName,
     };
-    return _text['body']!.text.replaceAllMapped(RegExp(r'\[(\w+)\]'), (m) {
+    var body = _text['body']!.text;
+    // Sans destinataire : « Bonjour [nom], » devient « Bonjour, »
+    if (_text['recipient']!.text.trim().isEmpty) body = body.replaceAll(RegExp(r' ?\[(nom|name)\]', caseSensitive: false), '');
+    if (_text['address']!.text.trim().isEmpty) body = body.replaceAll(RegExp(r' ?\[(adresse|address)\]', caseSensitive: false), '');
+    return body.replaceAllMapped(RegExp(r'\[(\w+)\]'), (m) {
       final value = values[m.group(1)!.toLowerCase()];
       return value == null || value.isEmpty ? m.group(0)! : value;
     });
@@ -128,6 +135,7 @@ class _LetterEditorPageState extends State<LetterEditorPage> {
       body: _render(),
       qrData: _text['link']!.text.trim(),
       qrLabel: i18n().let_scan_link,
+      format: _format,
     );
     final recipient = _text['recipient']!.text.replaceAll(RegExp(r'[<>:"/\\|?*]'), '_').trim();
     return (bytes: bytes, name: recipient.isEmpty ? 'lettre.pdf' : '$recipient.pdf');
@@ -149,7 +157,9 @@ class _LetterEditorPageState extends State<LetterEditorPage> {
   Widget build(BuildContext context) {
     final link = _text['link']!.text.trim();
     return EveraryPage(
-      title: _text['recipient']!.text.isEmpty ? i18n().let_new : _text['recipient']!.text,
+      title: _text['recipient']!.text.isNotEmpty
+          ? _text['recipient']!.text
+          : (_text['subject']!.text.isNotEmpty ? _text['subject']!.text : i18n().let_new),
       actions: [
         IconTextButton(
           text: i18n().everary_save,
@@ -164,7 +174,7 @@ class _LetterEditorPageState extends State<LetterEditorPage> {
           icon: const Icon(JwIcons.printer),
           onPressed: (_) async {
             final pdf = await _pdf();
-            await Printing.layoutPdf(onLayout: (_) async => pdf.bytes, name: pdf.name);
+            await Printing.layoutPdf(onLayout: (_) async => pdf.bytes, name: pdf.name, format: pdfFormats[_format]!);
           },
         ),
         IconTextButton(
@@ -181,7 +191,22 @@ class _LetterEditorPageState extends State<LetterEditorPage> {
           : ListView(
               padding: const EdgeInsets.fromLTRB(AppSpacing.s16, AppSpacing.s16, AppSpacing.s16, 90),
               children: [
-                _input('recipient', i18n().let_recipient),
+                Wrap(
+                  spacing: AppSpacing.s8,
+                  children: [
+                    for (final format in pdfFormats.keys)
+                      ChoiceChip(
+                        label: Text(format),
+                        selected: _format == format,
+                        onSelected: (_) => setState(() {
+                          _format = format;
+                          _dirty = true;
+                        }),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.s12),
+                _input('recipient', '${i18n().let_recipient} (${i18n().let_optional})'),
                 _input('address', i18n().let_address, lines: 2),
                 _input('subject', i18n().let_subject),
                 _input('verse', i18n().let_verse,

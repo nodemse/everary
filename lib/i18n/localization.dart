@@ -12787,6 +12787,102 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Choisissez un programme de lecture'**
   String get w_reading_none;
+
+  /// No description provided for @let_optional.
+  ///
+  /// In fr, this message translates to:
+  /// **'facultatif'**
+  String get let_optional;
+
+  /// No description provided for @ag_other_name.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre nom'**
+  String get ag_other_name;
+
+  /// No description provided for @quiz_easy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facile'**
+  String get quiz_easy;
+
+  /// No description provided for @quiz_medium.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyen'**
+  String get quiz_medium;
+
+  /// No description provided for @quiz_hard.
+  ///
+  /// In fr, this message translates to:
+  /// **'Difficile'**
+  String get quiz_hard;
+
+  /// No description provided for @quiz_mine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes versets'**
+  String get quiz_mine;
+
+  /// No description provided for @quiz_score.
+  ///
+  /// In fr, this message translates to:
+  /// **'{good} bonnes sur {total}'**
+  String quiz_score(String good, String total);
+
+  /// No description provided for @quiz_empty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargez une Bible ou ajoutez des versets à mémoriser.'**
+  String get quiz_empty;
+
+  /// No description provided for @qs_person.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personne'**
+  String get qs_person;
+
+  /// No description provided for @qs_tag.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie'**
+  String get qs_tag;
+
+  /// No description provided for @qs_note.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note'**
+  String get qs_note;
+
+  /// No description provided for @qs_category.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publications'**
+  String get qs_category;
+
+  /// No description provided for @qs_recent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recherche récente'**
+  String get qs_recent;
+
+  /// No description provided for @qs_clear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer l\'historique de recherche'**
+  String get qs_clear;
+
+  /// No description provided for @prep_show_all.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout dérouler'**
+  String get prep_show_all;
+
+  /// No description provided for @prep_hide_all.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout replier'**
+  String get prep_hide_all;
 }
 
 class _AppLocalizationsDelegate

@@ -1,3 +1,5 @@
+import 'package:everary/data/everary/bible_ref.dart';
+import 'package:everary/features/study/collections_page.dart';
 import 'package:everary/features/workship/pages/meeting_program.dart';
 import 'package:everary/features/study/verse_tools.dart';
 import 'package:everary/core/ui/everary_theme.dart';
@@ -3175,6 +3177,28 @@ class DocumentPageState extends State<DocumentPage>
         values['bookNumber'] ??= document.bookNumber;
         values['chapterNumber'] ??= document.chapterNumberBible;
         finishReadingAt(values);
+      },
+    );
+
+    controller.addJavaScriptHandler(
+      handlerName: 'collect',
+      callback: (args) async {
+        final values = Map<String, dynamic>.from(args[0] as Map);
+        final document = widget.publication.documentsManager!.getCurrentDocument();
+        final int id = (values['id'] as num).toInt();
+        if (values['isBible'] == true) {
+          final book = (values['bookNumber'] as num?)?.toInt() ?? document.bookNumber;
+          final chapter = (values['chapterNumber'] as num?)?.toInt() ?? document.chapterNumberBible;
+          if (book == null || chapter == null) return;
+          await addVerseToCollection(context, BibleRef(book, chapter, id, id));
+          return;
+        }
+        await addToCollection(context, {
+          'kind': 'text',
+          'title': '${document.publication.getTitle()} · ${document.getDisplayTitle()}',
+          'text': '${values['snippet']}'.trim(),
+          'url': document.share(hide: true, id: id),
+        });
       },
     );
 

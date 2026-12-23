@@ -6711,6 +6711,56 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get w_reading_none => 'Choose a reading plan';
+
+  @override
+  String get let_optional => 'optional';
+
+  @override
+  String get ag_other_name => 'Other name';
+
+  @override
+  String get quiz_easy => 'Easy';
+
+  @override
+  String get quiz_medium => 'Medium';
+
+  @override
+  String get quiz_hard => 'Hard';
+
+  @override
+  String get quiz_mine => 'My verses';
+
+  @override
+  String quiz_score(String good, String total) {
+    return '$good right out of $total';
+  }
+
+  @override
+  String get quiz_empty => 'Download a Bible or add verses to memorize.';
+
+  @override
+  String get qs_person => 'Person';
+
+  @override
+  String get qs_tag => 'Tag';
+
+  @override
+  String get qs_note => 'Note';
+
+  @override
+  String get qs_category => 'Publications';
+
+  @override
+  String get qs_recent => 'Recent search';
+
+  @override
+  String get qs_clear => 'Clear search history';
+
+  @override
+  String get prep_show_all => 'Expand all';
+
+  @override
+  String get prep_hide_all => 'Collapse all';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -13382,6 +13432,56 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get w_reading_none => 'Choose a reading plan';
+
+  @override
+  String get let_optional => 'optional';
+
+  @override
+  String get ag_other_name => 'Other name';
+
+  @override
+  String get quiz_easy => 'Easy';
+
+  @override
+  String get quiz_medium => 'Medium';
+
+  @override
+  String get quiz_hard => 'Hard';
+
+  @override
+  String get quiz_mine => 'My verses';
+
+  @override
+  String quiz_score(String good, String total) {
+    return '$good right out of $total';
+  }
+
+  @override
+  String get quiz_empty => 'Download a Bible or add verses to memorize.';
+
+  @override
+  String get qs_person => 'Person';
+
+  @override
+  String get qs_tag => 'Tag';
+
+  @override
+  String get qs_note => 'Note';
+
+  @override
+  String get qs_category => 'Publications';
+
+  @override
+  String get qs_recent => 'Recent search';
+
+  @override
+  String get qs_clear => 'Clear search history';
+
+  @override
+  String get prep_show_all => 'Expand all';
+
+  @override
+  String get prep_hide_all => 'Collapse all';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -20053,4 +20153,54 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get w_reading_none => 'Choose a reading plan';
+
+  @override
+  String get let_optional => 'optional';
+
+  @override
+  String get ag_other_name => 'Other name';
+
+  @override
+  String get quiz_easy => 'Easy';
+
+  @override
+  String get quiz_medium => 'Medium';
+
+  @override
+  String get quiz_hard => 'Hard';
+
+  @override
+  String get quiz_mine => 'My verses';
+
+  @override
+  String quiz_score(String good, String total) {
+    return '$good right out of $total';
+  }
+
+  @override
+  String get quiz_empty => 'Download a Bible or add verses to memorize.';
+
+  @override
+  String get qs_person => 'Person';
+
+  @override
+  String get qs_tag => 'Tag';
+
+  @override
+  String get qs_note => 'Note';
+
+  @override
+  String get qs_category => 'Publications';
+
+  @override
+  String get qs_recent => 'Recent search';
+
+  @override
+  String get qs_clear => 'Clear search history';
+
+  @override
+  String get prep_show_all => 'Expand all';
+
+  @override
+  String get prep_hide_all => 'Collapse all';
 }

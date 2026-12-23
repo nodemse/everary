@@ -80,8 +80,8 @@ class JwDesignTheme {
       surfaceTintColor: Colors.transparent,
       elevation: 4,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      textStyle: TextStyle(color: c.text, fontSize: 16),
-      labelTextStyle: WidgetStatePropertyAll(TextStyle(color: c.text, fontSize: 16)),
+      textStyle: TextStyle(fontFamily: 'NotoSans', color: c.text, fontSize: 16),
+      labelTextStyle: WidgetStatePropertyAll(TextStyle(fontFamily: 'NotoSans', color: c.text, fontSize: 16)),
       menuPadding: const EdgeInsets.symmetric(vertical: 8),
     );
   }
@@ -102,7 +102,7 @@ class JwDesignTheme {
         fillColor: own.background ?? (isDark ? const Color(0xFF121212) : Colors.white),
         isDense: true,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        hintStyle: TextStyle(color: c.textSubdued, fontSize: 16),
+        hintStyle: TextStyle(fontFamily: 'NotoSans', color: c.textSubdued, fontSize: 16),
         border: border(normal),
         enabledBorder: border(normal),
         disabledBorder: border(normal),
@@ -200,8 +200,8 @@ class JwDesignTheme {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(JwDesignRadius.dialog)),
-        titleTextStyle: TextStyle(color: c.text, fontSize: 20, fontWeight: FontWeight.bold),
-        contentTextStyle: TextStyle(color: c.textSubdued, fontSize: 16),
+        titleTextStyle: TextStyle(fontFamily: 'NotoSans', color: c.text, fontSize: 20, fontWeight: FontWeight.bold),
+        contentTextStyle: TextStyle(fontFamily: 'NotoSans', color: c.textSubdued, fontSize: 16),
       ),
       popupMenuTheme: popupMenuThemeFor(base),
       bottomSheetTheme: base.bottomSheetTheme.copyWith(
@@ -265,7 +265,7 @@ class JwDesignTheme {
           borderRadius: BorderRadius.circular(JwDesignRadius.control),
           borderSide: BorderSide(color: c.text, width: 2),
         ),
-        hintStyle: TextStyle(color: c.textSubdued),
+        hintStyle: TextStyle(fontFamily: 'NotoSans', color: c.textSubdued),
         floatingLabelStyle: TextStyle(color: accent),
         prefixIconColor: WidgetStateColor.resolveWith((s) => s.contains(WidgetState.focused) ? accent : c.textSubdued),
       ),
@@ -282,7 +282,7 @@ class JwDesignTheme {
         tabAlignment: TabAlignment.start,
         indicatorSize: TabBarIndicatorSize.label,
         // Onglet actif en gras (noir/blanc) avec trait bleu dessous ; seule la recherche garde le texte bleu.
-        labelStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, letterSpacing: 0),
+        labelStyle: const TextStyle(fontFamily: 'NotoSans', fontSize: 16, fontWeight: FontWeight.w700, letterSpacing: 0),
         unselectedLabelStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w400, letterSpacing: 0),
         labelColor: c.text,
         unselectedLabelColor: c.text,
@@ -296,7 +296,7 @@ class JwDesignTheme {
       listTileTheme: base.listTileTheme.copyWith(
         textColor: c.text,
         iconColor: c.textSubdued,
-        subtitleTextStyle: TextStyle(color: c.textSubdued, fontSize: 14),
+        subtitleTextStyle: TextStyle(fontFamily: 'NotoSans', color: c.textSubdued, fontSize: 14),
       ),
 
       // Cases, interrupteurs et radios : accent unique

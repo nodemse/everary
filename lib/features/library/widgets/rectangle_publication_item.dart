@@ -1,3 +1,4 @@
+import 'package:everary/features/study/collections_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:everary/app/services/config/settings_service.dart';
@@ -80,6 +81,7 @@ class _RectanglePublicationItemState extends State<RectanglePublicationItem> {
           icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, greyColor)),
           itemBuilder: (context) => [
             getPubFavoriteItem(widget.publication),
+            getPubCollectionItem(widget.publication),
             getPubDownloadItem(context, widget.publication),
             getPubLanguagesItem(context, i18n().label_languages_more, widget.publication),
             getPubShareItem(context, widget.publication),

@@ -1,3 +1,4 @@
+import 'package:everary/features/study/collections_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
@@ -431,6 +432,7 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
       context,
       (context) => [
         getPubFavoriteItem(publication),
+        getPubCollectionItem(publication),
         getPubDownloadItem(context, publication),
         getPubLanguagesItem(context, i18n().label_languages_more, publication),
         getPubShareItem(context, publication),

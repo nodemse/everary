@@ -27,23 +27,40 @@ const Map<String, IconData> _icons = {
   'other': JwIcons.calendar,
 };
 
-/// Choix de plusieurs contacts ; renvoie leurs noms.
-Future<List<String>?> _pickContacts(BuildContext context) async {
+/// Choix de personnes (contacts ou nom libre) ; renvoie leurs noms séparés par des virgules.
+Future<String?> _pickPersons(BuildContext context, String current) async {
   final persons = await PredicationRepository().getPersonsDirectory();
   if (!context.mounted) return null;
-  final names = [for (final p in persons) '${p['FirstName'] ?? ''} ${p['LastName'] ?? ''}'.trim()]..removeWhere((n) => n.isEmpty);
-  final selected = <String>{};
+  final selected = current.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty).toSet();
+  final names = <String>{
+    ...selected,
+    for (final p in persons) '${p['FirstName'] ?? ''} ${p['LastName'] ?? ''}'.trim(),
+  }.where((n) => n.isNotEmpty).toList();
+  final other = TextEditingController();
   final ok = await showAppDialog<bool>(
     context: context,
     titleText: i18n().ag_with,
+    useHorizontalPadding: true,
     content: StatefulBuilder(
       builder: (context, setState) => SizedBox(
         width: 400,
         height: 350,
         child: ListView(
           children: [
+            TextField(
+              controller: other,
+              decoration: InputDecoration(labelText: i18n().ag_other_name, suffixIcon: const Icon(JwIcons.plus)),
+              onSubmitted: (value) => setState(() {
+                final name = value.trim();
+                if (name.isEmpty) return;
+                if (!names.contains(name)) names.insert(0, name);
+                selected.add(name);
+                other.clear();
+              }),
+            ),
             for (final name in names)
               CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
                 title: Text(name),
                 value: selected.contains(name),
                 onChanged: (v) => setState(() => v == true ? selected.add(name) : selected.remove(name)),
@@ -57,7 +74,10 @@ Future<List<String>?> _pickContacts(BuildContext context) async {
       AppDialogButton(label: i18n().action_ok.toUpperCase(), result: true),
     ],
   );
-  return ok == true ? selected.toList() : null;
+  if (ok != true) return null;
+  // Un nom saisi sans valider compte aussi
+  if (other.text.trim().isNotEmpty) selected.add(other.text.trim());
+  return selected.join(', ');
 }
 
 Future<void> editEvent(BuildContext context, {EveraryItem? item, DateTime? day}) async {
@@ -70,20 +90,13 @@ Future<void> editEvent(BuildContext context, {EveraryItem? item, DateTime? day})
       FormFieldSpec('title', i18n().ag_name, initial: item?.text('title') ?? i18n().ag_outing, required: true),
       FormFieldSpec('date', i18n().ag_date, kind: FieldKind.date, initial: item?.date ?? DateFormat('yyyy-MM-dd').format(day ?? DateTime.now()), required: true),
       FormFieldSpec('time', i18n().ag_time, kind: FieldKind.time, initial: item?.text('time') ?? '09:30'),
-      FormFieldSpec('with', i18n().ag_with, initial: item?.text('with')),
-      FormFieldSpec('contacts', i18n().ag_with_pick, kind: FieldKind.toggle),
+      FormFieldSpec('with', i18n().ag_with, kind: FieldKind.pick, initial: item?.text('with'), onPick: _pickPersons),
       FormFieldSpec('place', i18n().ag_place, initial: item?.text('place')),
       FormFieldSpec('notes', i18n().ag_notes, kind: FieldKind.multiline, initial: item?.text('notes')),
       FormFieldSpec('reminder', i18n().ag_reminder, kind: FieldKind.toggle, initial: event.flag('reminder')),
     ],
   );
   if (values == null) return;
-  if (values.remove('contacts') == true && context.mounted) {
-    final names = await _pickContacts(context);
-    if (names != null) {
-      values['with'] = {...'${values['with']}'.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty), ...names}.join(', ');
-    }
-  }
   event.date = '${values.remove('date')}';
   event.data.addAll(values);
   await EveraryStore.instance.save(event);

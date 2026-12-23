@@ -7026,4 +7026,55 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get w_reading_none => 'Choisissez un programme de lecture';
+
+  @override
+  String get let_optional => 'facultatif';
+
+  @override
+  String get ag_other_name => 'Autre nom';
+
+  @override
+  String get quiz_easy => 'Facile';
+
+  @override
+  String get quiz_medium => 'Moyen';
+
+  @override
+  String get quiz_hard => 'Difficile';
+
+  @override
+  String get quiz_mine => 'Mes versets';
+
+  @override
+  String quiz_score(String good, String total) {
+    return '$good bonnes sur $total';
+  }
+
+  @override
+  String get quiz_empty =>
+      'Téléchargez une Bible ou ajoutez des versets à mémoriser.';
+
+  @override
+  String get qs_person => 'Personne';
+
+  @override
+  String get qs_tag => 'Catégorie';
+
+  @override
+  String get qs_note => 'Note';
+
+  @override
+  String get qs_category => 'Publications';
+
+  @override
+  String get qs_recent => 'Recherche récente';
+
+  @override
+  String get qs_clear => 'Effacer l\'historique de recherche';
+
+  @override
+  String get prep_show_all => 'Tout dérouler';
+
+  @override
+  String get prep_hide_all => 'Tout replier';
 }

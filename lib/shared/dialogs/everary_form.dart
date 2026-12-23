@@ -4,9 +4,11 @@ import 'package:intl/intl.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/i18n/i18n.dart';
+import 'package:everary/shared/dialogs/app_date_picker.dart';
 import 'package:everary/shared/dialogs/app_dialogs.dart';
+import 'package:everary/shared/dialogs/app_time_picker.dart';
 
-enum FieldKind { text, multiline, number, date, time, choice, toggle }
+enum FieldKind { text, multiline, number, date, time, choice, toggle, pick }
 
 class FormFieldSpec {
   const FormFieldSpec(
@@ -16,6 +18,7 @@ class FormFieldSpec {
     this.choices = const {},
     this.required = false,
     this.initial,
+    this.onPick,
   });
 
   final String key;
@@ -28,6 +31,9 @@ class FormFieldSpec {
 
   /// String (date : yyyy-MM-dd, heure : HH:mm), num ou bool.
   final Object? initial;
+
+  /// Pour [FieldKind.pick] : ouvre le sélecteur et renvoie la nouvelle valeur (null = inchangée).
+  final Future<String?> Function(BuildContext context, String current)? onPick;
 }
 
 /// Formulaire en dialogue. Renvoie les valeurs par clé, ou null si annulé.
@@ -131,6 +137,18 @@ Widget _buildField(
         value: values[field.key] == true,
         onChanged: (v) => setState(() => values[field.key] = v),
       );
+    case FieldKind.pick:
+      final current = values[field.key]?.toString() ?? '';
+      return InkWell(
+        onTap: () async {
+          final picked = await field.onPick!(context, current);
+          if (picked != null) setState(() => values[field.key] = picked);
+        },
+        child: InputDecorator(
+          decoration: InputDecoration(labelText: field.label, suffixIcon: const Icon(JwIcons.chevron_right)),
+          child: Text(current.isEmpty ? '—' : current),
+        ),
+      );
     case FieldKind.date:
     case FieldKind.time:
       final isDate = field.kind == FieldKind.date;
@@ -145,7 +163,7 @@ Widget _buildField(
         builder: (state) => InkWell(
           onTap: () async {
             if (isDate) {
-              final picked = await showDatePicker(
+              final picked = await showAppDatePicker(
                 context: context,
                 initialDate: DateTime.tryParse(raw) ?? DateTime.now(),
                 firstDate: DateTime(2000),
@@ -154,7 +172,7 @@ Widget _buildField(
               if (picked != null) setState(() => values[field.key] = DateFormat('yyyy-MM-dd').format(picked));
             } else {
               final parts = raw.split(':');
-              final picked = await showTimePicker(
+              final picked = await showAppTimePicker(
                 context: context,
                 initialTime: parts.length == 2
                     ? TimeOfDay(hour: int.tryParse(parts[0]) ?? 9, minute: int.tryParse(parts[1]) ?? 0)

@@ -141,7 +141,7 @@ class _LettersAndQrPageState extends State<LettersAndQrPage> {
     final recipient = letter.text('recipient');
     return EveraryTile(
       icon: letter.status == 2 ? JwIcons.document_check : JwIcons.envelope,
-      title: recipient.isNotEmpty ? recipient : letter.text('subject'),
+      title: recipient.isNotEmpty ? recipient : (letter.text('subject').isNotEmpty ? letter.text('subject') : i18n().let_new),
       subtitle: [
         letter.text('subject'),
         '${labels[letter.status.clamp(0, 3)]} · ${formatItemDate(context, letter.date)}',

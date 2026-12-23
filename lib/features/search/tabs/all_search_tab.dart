@@ -1,3 +1,4 @@
+import 'package:everary/features/study/collections_page.dart';
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
@@ -74,7 +75,7 @@ class AllSearchTab extends StatelessWidget {
         : AppColors.linkBlueLight;
     final TextStyle baseTextStyle = TextStyle(
       fontSize: 16.5,
-      fontFamily: 'Roboto',
+      fontFamily: 'NotoSans',
       height: 1.3,
       color: isDark ? AppColors.white : AppColors.black,
     );
@@ -796,6 +797,7 @@ class AllSearchTab extends StatelessWidget {
                                         getDocumentFavoriteItem(publication, mepsDocumentId!, title)
                                       else
                                         getPubFavoriteItem(publication),
+                                        getPubCollectionItem(publication),
                                       getPubDownloadItem(context, publication),
                                       getPubLanguagesItem(
                                         context,

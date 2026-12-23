@@ -64,3 +64,11 @@ class HomeSectionTitleRow extends StatelessWidget {
     );
   }
 }
+
+/// En-têtes des autres onglets : mêmes titres que l'accueil avec le nouveau design.
+TextStyle tabSectionTitleStyle(BuildContext context) => EverarySettings().isNewDesign
+    ? context.appStyles.labelTitle.copyWith(fontSize: 20)
+    : TextStyle(color: Theme.of(context).primaryColor, fontSize: 23, fontWeight: FontWeight.bold);
+
+Color tabSectionChevronColor(BuildContext context) =>
+    EverarySettings().isNewDesign ? Theme.of(context).secondaryHeaderColor : Theme.of(context).primaryColor;

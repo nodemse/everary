@@ -1,3 +1,4 @@
+import 'package:everary/shared/dialogs/app_time_picker.dart';
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -168,7 +169,7 @@ class _CongregationsPageState extends State<CongregationsPage> {
         hour: int.tryParse(parts.isNotEmpty ? parts[0] : '') ?? 19,
         minute: parts.length > 1 ? (int.tryParse(parts[1]) ?? 0) : 0,
       );
-      final picked = await showTimePicker(context: ctx, initialTime: initial);
+      final picked = await showAppTimePicker(context: ctx, initialTime: initial);
       if (picked == null) return null;
       return '${picked.hour.toString().padLeft(2, '0')}:${picked.minute.toString().padLeft(2, '0')}';
     }

@@ -379,7 +379,7 @@ class FluentDesktopTheme {
     // ---- Police : Segoe UI Variable sur Windows uniquement --------------
     final bool isWindows = defaultTargetPlatform == TargetPlatform.windows;
     TextTheme font(TextTheme t) => isWindows
-        ? t.apply(fontFamily: 'Segoe UI Variable', fontFamilyFallback: const ['Segoe UI', 'Roboto'])
+        ? t.apply(fontFamily: 'NotoSans', fontFamilyFallback: const ['Segoe UI'])
         : t;
 
     return base.copyWith(

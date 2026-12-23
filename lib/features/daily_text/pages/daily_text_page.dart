@@ -1,3 +1,4 @@
+import 'package:everary/features/study/collections_page.dart';
 import 'package:everary/features/study/verse_tools.dart';
 import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/data/jwpub/verse_study_queries.dart';
@@ -1341,6 +1342,18 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
       callback: (args) {
         _openFullScreenImageView(args[0]); // Gérer l'affichage de l'image
       }
+    );
+
+    controller.addJavaScriptHandler(
+      handlerName: 'collect',
+      callback: (args) async {
+        final values = Map<String, dynamic>.from(args[0] as Map);
+        await addToCollection(context, {
+          'kind': 'text',
+          'title': widget.publication.getTitle(),
+          'text': '${values['snippet']}'.trim(),
+        });
+      },
     );
 
     controller.addJavaScriptHandler(

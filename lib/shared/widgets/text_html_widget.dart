@@ -37,7 +37,7 @@ class TextHtmlWidget extends StatelessWidget {
       textAlign: textAlign ?? TextAlign.start,
       text: TextSpan(
         style: style.copyWith(
-          fontFamily: 'Roboto',
+          fontFamily: 'NotoSans',
         ),
         children: _parseHtml(context, cleanedText, style, inOneLine),
       ),

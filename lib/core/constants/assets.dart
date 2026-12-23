@@ -7,10 +7,9 @@ class Assets {
   static const String mepsManifest = 'assets/meps/manifest.json';
   static const String fontsJwIcons = 'assets/fonts/JwIcons.ttf';
   static const String fontsNotoSansBold = 'assets/fonts/NotoSans-Bold.ttf';
-  static const String fontsRobotoBold = 'assets/fonts/Roboto-Bold.ttf';
-  static const String fontsRobotoBoldItalic = 'assets/fonts/Roboto-BoldItalic.ttf';
-  static const String fontsRobotoItalic = 'assets/fonts/Roboto-Italic.ttf';
-  static const String fontsRobotoRegular = 'assets/fonts/Roboto-Regular.ttf';
+  static const String fontsNotoSansBoldItalic = 'assets/fonts/NotoSans-BoldItalic.ttf';
+  static const String fontsNotoSansItalic = 'assets/fonts/NotoSans-Italic.ttf';
+  static const String fontsNotoSansRegular = 'assets/fonts/NotoSans-Regular.ttf';
   static const String iconsIcHelp = 'assets/icons/ic_help.png';
   static const String iconsIcLauncher = 'assets/icons/ic_launcher.png';
   static const String iconsEverary = 'assets/icons/everary.png';

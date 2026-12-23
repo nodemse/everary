@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.5.5 (23/12/2026)](#v255-23122026)
 - [v2.5.4 (23/12/2026)](#v254-23122026)
 - [v2.5.3 (23/12/2026)](#v253-23122026)
 - [v2.5.0 (23/12/2026)](#v250-23122026)
@@ -90,6 +91,21 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.5.5 (23/12/2026)
+
+- **Collections** : ajoutez-y un paragraphe, un verset, une publication, une vidéo ou un audio.
+- **Recherche** : elle propose aussi les personnes, catégories, notes, collections, territoires et types de publications, et garde l'historique de vos recherches.
+- **Quiz** : les versets s'enchaînent sans fin, en trois niveaux selon leur notoriété, ou avec vos versets.
+- **Étude biblique** : progression question par question d'après vos surlignages et vos cases remplies ; sections repliables.
+- **Courrier** : destinataire facultatif, formats A4, A5, A6 et Letter.
+- **Agenda** : choix des personnes, sélecteurs de date et d'heure de l'application.
+- **Polices** : Noto Sans dans toute l'application ; texte du jour dans les polices de la webapp pour plus d'écritures.
+- **Pack de polices** réparé (arménien, bengali, devanagari).
+- **Corrections** : profil illisible quand le verrou est actif, extraits sans les couleurs du thème, barre des versets trop large, note cachée par le signet, barres illisibles après une image, squelettes de l'accueil, en-têtes des onglets.
+- **Retiré** : le cahier d'assemblée.
 
 ---
 

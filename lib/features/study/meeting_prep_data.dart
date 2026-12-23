@@ -2,15 +2,27 @@ import 'dart:typed_data';
 
 import 'package:html/dom.dart' as dom;
 import 'package:html/parser.dart' as html_parser;
+import 'package:sqflite/sqflite.dart';
 
+import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/data/jwpub/jwpub_decode.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/features/document/controllers/documents_manager.dart';
+import 'package:everary/shared/actions/page_navigation.dart';
 
 /// Élément à préparer : une partie du cahier ou une question de La Tour de Garde.
 class PrepPart {
-  PrepPart({required this.paragraph, required this.title, this.startParagraph});
+  PrepPart({required this.paragraph, required this.title, this.startParagraph, this.documentId});
+
+  /// Document de la question quand il n'est pas celui de la réunion (étude biblique).
+  final int? documentId;
+
+  /// Questions des textes étudiés, affichées en déroulant la partie.
+  final List<PrepPart> children = [];
+
+  /// Identifiant de la case cochée.
+  String get key => documentId == null ? '$paragraph' : '$documentId:$paragraph';
 
   /// Identifiant du titre ou de la question (sert à enregistrer la case cochée).
   final int paragraph;
@@ -21,14 +33,14 @@ class PrepPart {
 
   final List<String> fields = [];
   bool video = false;
-  final List<({String label, int documentId})> links = [];
+  final List<({String label, int documentId, int? first, int? last})> links = [];
 
   /// Déduit des surlignages ou des cases déjà remplies.
   bool prepared = false;
 }
 
 final RegExp _spaces = RegExp(r'[\s\u00a0]+');
-final RegExp _publicationLink = RegExp(r'^jwpub://p/[A-Za-z]+:(\d+)');
+final RegExp _publicationLink = RegExp(r'^jwpub://p/[A-Za-z]+:(\d+)(?:/(\d+)(?:-(\d+))?)?');
 
 String _text(dom.Element node) => node.text.replaceAll(_spaces, ' ').trim();
 
@@ -54,7 +66,14 @@ List<PrepPart> midweekParts(dom.DocumentFragment html) {
       current?.video = true;
     } else {
       final match = _publicationLink.firstMatch(node.attributes['href'] ?? '');
-      if (match != null) current?.links.add((label: _text(node), documentId: int.parse(match.group(1)!)));
+      if (match != null) {
+        current?.links.add((
+          label: _text(node).replaceAll(RegExp(r'[,;]$'), ''),
+          documentId: int.parse(match.group(1)!),
+          first: int.tryParse(match.group(2) ?? ''),
+          last: int.tryParse(match.group(3) ?? match.group(2) ?? ''),
+        ));
+      }
     }
   }
   for (final part in all) {
@@ -63,22 +82,92 @@ List<PrepPart> midweekParts(dom.DocumentFragment html) {
   return [for (final part in all) if (part.fields.isNotEmpty || part.video || part == study) part];
 }
 
-/// La Tour de Garde : chaque question avec ses paragraphes ; surligner un mot suffit à la préparer.
-List<PrepPart> watchtowerParts(dom.DocumentFragment html, Set<int> highlighted) {
+/// Questions d'un texte d'étude, avec les paragraphes et les cases de chacune.
+/// Une question est préparée dès qu'un mot est surligné dans ses paragraphes ou qu'une de ses cases est remplie.
+List<PrepPart> questionParts(
+  dom.DocumentFragment html,
+  Set<int> highlighted,
+  Set<String> filled, {
+  int? documentId,
+  int? first,
+  int? last,
+}) {
   final paragraphs = html.querySelectorAll('p[data-rel-pid]');
-  return [
-    for (final question in html.querySelectorAll('p.qu[data-pid]'))
-      () {
-        final pid = int.tryParse(question.attributes['data-pid'] ?? '') ?? 0;
-        final related = [
-          for (final paragraph in paragraphs)
-            if (RegExp('\\b$pid\\b').hasMatch(paragraph.attributes['data-rel-pid'] ?? ''))
-              int.tryParse(paragraph.attributes['data-pid'] ?? '') ?? 0,
-        ];
-        return PrepPart(paragraph: pid, title: _text(question), startParagraph: related.firstOrNull ?? pid)
-          ..prepared = related.any(highlighted.contains);
-      }(),
-  ];
+  final result = <PrepPart>[];
+  PrepPart? current;
+  for (final node in html.querySelectorAll('p.qu[data-pid], textarea')) {
+    if (node.localName == 'textarea') {
+      final id = node.attributes['id'];
+      if (id == null) continue;
+      current?.fields.add(id);
+      if (filled.contains(id)) current?.prepared = true;
+      continue;
+    }
+    final pid = int.tryParse(node.attributes['data-pid'] ?? '') ?? 0;
+    final related = [
+      for (final paragraph in paragraphs)
+        if (RegExp('\\b$pid\\b').hasMatch(paragraph.attributes['data-rel-pid'] ?? ''))
+          int.tryParse(paragraph.attributes['data-pid'] ?? '') ?? 0,
+    ];
+    final start = related.firstOrNull ?? pid;
+    // Seule une partie du chapitre est étudiée
+    if (first != null && (start < first || start > (last ?? first))) {
+      current = null;
+      continue;
+    }
+    current = PrepPart(paragraph: pid, title: _text(node), startParagraph: start, documentId: documentId)
+      ..prepared = related.any(highlighted.contains);
+    result.add(current);
+  }
+  return result;
+}
+
+Future<Set<int>> _highlighted(int documentId, int mepsLanguageId) async {
+  final ranges = await UserdataDatabase().getBlockRangesFromDocumentId(documentId, mepsLanguageId);
+  return {for (final range in ranges) range.identifier};
+}
+
+Future<Set<String>> _filled(int documentId) async => {
+  for (final field in await UserdataDatabase().getInputFieldsFromDocumentId(documentId))
+    if ('${field['Value'] ?? ''}'.trim().isNotEmpty) '${field['TextTag']}',
+};
+
+Future<dom.DocumentFragment?> _documentHtml(Database database, Publication publication, int documentId) async {
+  final rows = await database.rawQuery('SELECT Content FROM Document WHERE MepsDocumentId = ?', [documentId]);
+  if (rows.isEmpty || rows.first['Content'] == null) return null;
+  return html_parser.parseFragment(decodeBlobContent(rows.first['Content'] as Uint8List, publication.hash!));
+}
+
+/// Étude biblique : les questions des textes liés (si leur publication est téléchargée).
+Future<void> _loadStudy(PrepPart study, int mepsLanguageId) async {
+  for (final link in study.links) {
+    final highlighted = await _highlighted(link.documentId, mepsLanguageId);
+    final filled = await _filled(link.documentId);
+    var questions = <PrepPart>[];
+    Database? database;
+    try {
+      final publication = await getPublication(link.documentId, mepsLanguageId);
+      if (publication != null && publication.isDownloadedNotifier.value) {
+        database = await openReadOnlyDatabase(publication.databasePath!, singleInstance: false);
+        final html = await _documentHtml(database, publication, link.documentId);
+        if (html != null) {
+          questions = questionParts(html, highlighted, filled,
+              documentId: link.documentId, first: link.first, last: link.last);
+        }
+      }
+    } catch (e) {
+      AppLogger.logger.w('Étude biblique : $e');
+    } finally {
+      await database?.close();
+    }
+    // Texte sans question (ou pas téléchargé) : une ligne pour le texte entier
+    study.children.addAll(questions.isNotEmpty
+        ? questions
+        : [
+            PrepPart(paragraph: 0, title: link.label, startParagraph: link.first, documentId: link.documentId)
+              ..prepared = highlighted.isNotEmpty || filled.isNotEmpty,
+          ]);
+  }
 }
 
 Future<List<PrepPart>> loadPrepParts(Publication publication, int documentId, {required bool watchtower}) async {
@@ -86,23 +175,19 @@ Future<List<PrepPart>> loadPrepParts(Publication publication, int documentId, {r
     publication.documentsManager = DocumentsManager(publication: publication);
     await publication.documentsManager!.initializeDatabaseAndData();
   }
-  final rows = await publication.documentsManager!.database
-      .rawQuery('SELECT Content FROM Document WHERE MepsDocumentId = ?', [documentId]);
-  if (rows.isEmpty || rows.first['Content'] == null) return [];
-  final html = html_parser.parseFragment(decodeBlobContent(rows.first['Content'] as Uint8List, publication.hash!));
+  final html = await _documentHtml(publication.documentsManager!.database, publication, documentId);
+  if (html == null) return [];
+  final language = publication.mepsLanguage.languageId;
+  final filled = await _filled(documentId);
 
   if (watchtower) {
-    final ranges = await UserdataDatabase().getBlockRangesFromDocumentId(documentId, publication.mepsLanguage.languageId);
-    final parts = watchtowerParts(html, {for (final range in ranges) range.identifier});
+    final parts = questionParts(html, await _highlighted(documentId, language), filled);
     if (parts.isNotEmpty) return parts;
   }
   final parts = midweekParts(html);
-  final filled = {
-    for (final field in await UserdataDatabase().getInputFieldsFromDocumentId(documentId))
-      if ('${field['Value'] ?? ''}'.trim().isNotEmpty) '${field['TextTag']}',
-  };
   for (final part in parts) {
     part.prepared = part.fields.any(filled.contains);
+    if (part.links.isNotEmpty) await _loadStudy(part, language);
   }
   return parts;
 }

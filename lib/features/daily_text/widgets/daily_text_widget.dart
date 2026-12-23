@@ -1,3 +1,4 @@
+import 'package:everary/core/ui/app_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
@@ -159,7 +160,7 @@ class DailyTextWidget extends StatelessWidget {
                   htmlText,
                   maxLines: 4,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 17, height: 1.2, fontFamily: 'Wt-ClearText-Italic', color: isDark ? AppColors.white : AppColors.black)
+                  style: TextStyle(fontSize: 17, height: 1.2, fontFamily: 'Wt-ClearText-Italic', fontFamilyFallback: kVerseFontFallback, color: isDark ? AppColors.white : AppColors.black)
                 )
                     : Text(
                   i18n().message_download_daily_text(

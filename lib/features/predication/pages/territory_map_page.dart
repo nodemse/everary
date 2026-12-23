@@ -268,7 +268,7 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
                               borderColor: isTerritoryDone(territory) ? addressStatusColors[2] : color,
                               borderStrokeWidth: 3,
                               label: widget.territoryGuid == null ? territory.text('number') : null,
-                              labelStyle: const TextStyle(color: Colors.black, fontSize: 18, fontWeight: FontWeight.bold),
+                              labelStyle: const TextStyle(fontFamily: 'NotoSans', color: Colors.black, fontSize: 18, fontWeight: FontWeight.bold),
                             ),
                         if (_drawing && _points.length > 2)
                           Polygon(points: _points, color: color.withValues(alpha: 0.2), borderColor: color, borderStrokeWidth: 3),

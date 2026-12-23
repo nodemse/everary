@@ -35,10 +35,19 @@ WEBAPP_LOCAL_WOFF2 = {
 
 # Polices .ttf attendues dans assets/fonts/ (en plus de jw-icons-all.ttf)
 ASSETS_LOCAL_TTF = {
-    "Roboto-Bold.ttf",
-    "Roboto-BoldItalic.ttf",
-    "Roboto-Italic.ttf",
-    "Roboto-Regular.ttf",
+    "NotoSans-Bold.ttf",
+    "NotoSans-BoldItalic.ttf",
+    "NotoSans-Italic.ttf",
+    "NotoSans-Regular.ttf",
+    "Wt-ClearTextGeorgian-Medium.ttf",
+    "Wt-ClearTextJapanese-Medium.ttf",
+    "NotoSerifArmenian-Regular.ttf",
+    "NotoSerifBengali-Regular.ttf",
+    "NotoSerifDevanagari-Regular.ttf",
+    "NotoSerifGujarati-Regular.ttf",
+    "NotoSerifHebrew-Regular.ttf",
+    "NotoSerifKannada-Regular.ttf",
+    "NotoSerifSinhala-Regular.ttf",
     "Wt-ClearText-Bold.ttf",
     "Wt-ClearText-Medium.ttf",
     "Wt-ClearText-MediumItalic.ttf",

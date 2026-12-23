@@ -334,8 +334,14 @@ abstract final class EveraryThemes {
         css.write('$body,$body .page article,$body .universal-dialog-window article{color:${hex(text)} !important;}');
         css.write('$scopes{--title-color:${hex(text)} !important;}');
       }
+      // Extraits : la feuille du nouveau design fixe ses propres couleurs sur la publication citée
+      if (text != null) {
+        css.write('$body .article-header-bar-subtitle,$body .article-dialog,$body .article-dialog p{color:${hex(text)} !important;}');
+      }
       if (accent != null) {
-        css.write('$body .page article a,$body .universal-dialog-window article a{color:${hex(accent)} !important;}');
+        css.write('$body .page article a,$body .universal-dialog-window article a,$body .article-dialog a,'
+            '$body .article-dialog a *,$body.jw-new-design .article-header-bar-title,$body .article-header-bar-title'
+            '{color:${hex(accent)} !important;}');
       }
       if (background != null) {
         css.write('$body{background-color:${hex(background)} !important;}');

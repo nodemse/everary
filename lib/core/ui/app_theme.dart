@@ -43,7 +43,7 @@ class AppTheme {
     Color handleColor = AppColors.handleColorLight;
 
     final ThemeData theme = ThemeData(
-      fontFamily: 'Roboto',
+      fontFamily: 'NotoSans',
       brightness: Brightness.light,
       cardColor: AppColors.greyF1F1F1,
       canvasColor: containerColor,
@@ -83,7 +83,7 @@ class AppTheme {
       tabBarTheme: TabBarThemeData(
         tabAlignment: TabAlignment.start,
         indicatorSize: TabBarIndicatorSize.tab,
-        labelStyle: const TextStyle(fontSize: 15, letterSpacing: 1.0, fontWeight: FontWeight.bold),
+        labelStyle: const TextStyle(fontFamily: 'NotoSans', fontSize: 15, letterSpacing: 1.0, fontWeight: FontWeight.bold),
         unselectedLabelStyle: const TextStyle(fontSize: 15, letterSpacing: 1.0),
         labelColor: primaryColor,
         unselectedLabelColor: AppColors.grey5B5B5B,
@@ -174,12 +174,12 @@ class AppTheme {
           // Flèche en noir en mode clair
           suffixIconColor: Colors.black,
         ),
-        textStyle: const TextStyle(color: AppColors.grey212121, fontSize: 15),
+        textStyle: const TextStyle(fontFamily: 'NotoSans', color: AppColors.grey212121, fontSize: 15),
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: containerColor,
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(0.0))),
-        titleTextStyle: const TextStyle(color: AppColors.grey212121, fontSize: 20, fontWeight: FontWeight.bold),
+        titleTextStyle: const TextStyle(fontFamily: 'NotoSans', color: AppColors.grey212121, fontSize: 20, fontWeight: FontWeight.bold),
       ),
       searchBarTheme: SearchBarThemeData(
         backgroundColor: WidgetStateProperty.all(containerColor),
@@ -243,7 +243,7 @@ class AppTheme {
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s8, vertical: AppSpacing.s8),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.r8)),
         backgroundColor: Colors.transparent,
-        labelStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.black),
+        labelStyle: const TextStyle(fontFamily: 'NotoSans', fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.black),
       ),
       textSelectionTheme: TextSelectionThemeData(
         cursorColor: handleColor,
@@ -285,7 +285,7 @@ class AppTheme {
     Color handleColor = AppColors.handleColorDark;
 
     final ThemeData theme = ThemeData(
-        fontFamily: 'Roboto',
+        fontFamily: 'NotoSans',
         brightness: Brightness.dark,
         primaryColor: primaryColor,
         secondaryHeaderColor: AppColors.white,
@@ -326,7 +326,7 @@ class AppTheme {
         tabBarTheme: TabBarThemeData(
           tabAlignment: TabAlignment.start,
           indicatorSize: TabBarIndicatorSize.tab,
-          labelStyle: const TextStyle(fontSize: 15, letterSpacing: 1.0, fontWeight: FontWeight.bold),
+          labelStyle: const TextStyle(fontFamily: 'NotoSans', fontSize: 15, letterSpacing: 1.0, fontWeight: FontWeight.bold),
           unselectedLabelStyle: const TextStyle(fontSize: 15, letterSpacing: 1.0),
           labelColor: primaryColor,
           unselectedLabelColor: AppColors.white,
@@ -429,7 +429,7 @@ class AppTheme {
         dialogTheme: DialogThemeData(
           backgroundColor: otherColor,
           shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(0.0))),
-          titleTextStyle: const TextStyle(color: AppColors.white, fontSize: 20, fontWeight: FontWeight.bold),
+          titleTextStyle: const TextStyle(fontFamily: 'NotoSans', color: AppColors.white, fontSize: 20, fontWeight: FontWeight.bold),
         ),
         searchBarTheme: SearchBarThemeData(
           backgroundColor: WidgetStateProperty.all(searchBarColor),
@@ -441,8 +441,8 @@ class AppTheme {
           elevation: WidgetStateProperty.all(0),
           constraints: const BoxConstraints(maxHeight: 48, minHeight: 48),
           padding: WidgetStateProperty.all(const EdgeInsets.symmetric(horizontal: AppSpacing.s10)),
-          textStyle: WidgetStateProperty.all(const TextStyle(color: AppColors.white, decoration: TextDecoration.none)),
-          hintStyle: WidgetStateProperty.all(const TextStyle(color: AppColors.greyC0C0C0, decoration: TextDecoration.none)),
+          textStyle: WidgetStateProperty.all(const TextStyle(fontFamily: 'NotoSans', color: AppColors.white, decoration: TextDecoration.none)),
+          hintStyle: WidgetStateProperty.all(const TextStyle(fontFamily: 'NotoSans', color: AppColors.greyC0C0C0, decoration: TextDecoration.none)),
         ),
         searchViewTheme: SearchViewThemeData(
           backgroundColor: containerColor,
@@ -497,7 +497,7 @@ class AppTheme {
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s8, vertical: AppSpacing.s8),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.r8)),
       backgroundColor: Colors.transparent,
-      labelStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.white),
+      labelStyle: const TextStyle(fontFamily: 'NotoSans', fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.white),
     ),
         textSelectionTheme: TextSelectionThemeData(
           cursorColor: handleColor,

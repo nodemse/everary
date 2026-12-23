@@ -29,7 +29,6 @@ class FrequentlyUsedSection extends StatelessWidget {
         final bool loaded = data.frequentlyUsedLoaded.value;
 
         final double contentPadding = AppDimensions.getContentPadding();
-        final double itemHeight = AppDimensions.itemHeight();
         final double itemSpacing = AppDimensions.itemSpacing();
 
         // Squelette tant que la liste n'est pas lue (ou en mode debugForceSkeletons).
@@ -43,10 +42,8 @@ class FrequentlyUsedSection extends StatelessWidget {
             _buildHeader(context, contentPadding),
             const SizedBox(height: kSpacingTitle),
             if (showSkeleton)
-              SkeletonRow(
-                itemHeight: itemHeight,
-                itemWidth: itemHeight,
-                textHeight: 40,
+              SkeletonRow.tiles(
+                extra: 40,
                 padding: contentPadding,
                 spacing: itemSpacing,
               )

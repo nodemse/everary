@@ -2000,5 +2000,21 @@
   "layout_reading": "Bible reading",
   "w_reading_title": "Bible reading",
   "w_reading_desc": "The next passage to read, one tap away",
-  "w_reading_none": "Choose a reading plan"
+  "w_reading_none": "Choose a reading plan",
+  "let_optional": "optional",
+  "ag_other_name": "Other name",
+  "quiz_easy": "Easy",
+  "quiz_medium": "Medium",
+  "quiz_hard": "Hard",
+  "quiz_mine": "My verses",
+  "quiz_score": "{good} right out of {total}",
+  "quiz_empty": "Download a Bible or add verses to memorize.",
+  "qs_person": "Person",
+  "qs_tag": "Tag",
+  "qs_note": "Note",
+  "qs_category": "Publications",
+  "qs_recent": "Recent search",
+  "qs_clear": "Clear search history",
+  "prep_show_all": "Expand all",
+  "prep_hide_all": "Collapse all"
 }

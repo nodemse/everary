@@ -7,12 +7,15 @@ import 'package:everary/i18n/i18n.dart';
 
 /// Masque [child] tant que le code (ou l'empreinte) n'a pas été donné.
 class LockGate extends StatefulWidget {
-  const LockGate({super.key, required this.child, this.notes = false});
+  const LockGate({super.key, required this.child, this.notes = false, this.always = false});
 
   final Widget child;
 
   /// true : protège les notes ; false : la prédication.
   final bool notes;
+
+  /// Page qui affiche des données chiffrées : sans code elle ne pourrait montrer que du texte illisible.
+  final bool always;
 
   @override
   State<LockGate> createState() => _LockGateState();
@@ -23,7 +26,7 @@ class _LockGateState extends State<LockGate> {
   bool _wrong = false;
   bool _working = false;
 
-  bool get _protected => AppLock.enabled && (widget.notes ? AppLock.protectNotes : AppLock.protectPredication);
+  bool get _protected => AppLock.enabled && (widget.always || (widget.notes ? AppLock.protectNotes : AppLock.protectPredication));
 
   @override
   void initState() {

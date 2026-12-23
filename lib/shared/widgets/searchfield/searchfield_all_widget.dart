@@ -1,4 +1,5 @@
-import 'package:everary/features/search/app_features.dart';
+import 'package:everary/data/databases/history_database.dart';
+import 'package:everary/features/search/local_search.dart';
 import 'package:everary/data/everary/bible_ref.dart';
 import 'package:everary/shared/widgets/searchfield/decoration.dart';
 import 'package:everary/shared/widgets/searchfield/searchfield.dart';
@@ -73,11 +74,18 @@ class _SearchFieldAllState extends State<SearchFieldAll> {
 
   List<SuggestionItem> _suggestions = [];
   int _latestRequestId = 0;
+  final LocalSearch _local = LocalSearch();
 
   @override
   void initState() {
     super.initState();
     _controller = TextEditingController(text: widget.initialText);
+    // Recherches récentes proposées dès l'ouverture du champ
+    if (_controller.text.isEmpty) {
+      _local.recent().then((items) {
+        if (mounted && _controller.text.isEmpty) setState(() => _suggestions = items);
+      });
+    }
     if (widget.focusOnShortcut)
       SearchFocusService.requests.addListener(_onFocusRequest);
     _focusNode.addListener(() {
@@ -195,6 +203,7 @@ class _SearchFieldAllState extends State<SearchFieldAll> {
               },
               onSuggestionTap: _handleTap,
               onSubmit: (text) {
+                HistoryDatabase().addSearch(text);
                 widget.onClose?.call();
                 showPage(SearchPage(query: text));
               },
@@ -214,6 +223,7 @@ class _SearchFieldAllState extends State<SearchFieldAll> {
   }
 
   void onSubmitText() {
+    HistoryDatabase().addSearch(_controller.text);
     widget.onClose?.call();
     showPage(SearchPage(query: _controller.text));
   }
@@ -383,59 +393,45 @@ class _SearchFieldAllState extends State<SearchFieldAll> {
     );
   }
 
-  /// Verset tapé et fonctions de l'application : proposés en premier, même hors ligne.
-  List<SuggestionItem> _localSuggestions(String query) {
-    final plain = plainSearch(query.trim());
-    if (plain.length < 2) return [];
-    final ref = BibleRef.parse(query);
-    return [
-      if (ref != null)
-        SuggestionItem(type: 'verse', query: ref, title: ref.label, subtitle: i18n().qs_verse, icon: JwIcons.bible),
-      for (final feature in appFeatures().where((f) => plainSearch(f.label).contains(plain)).take(3))
-        SuggestionItem(type: 'feature', query: feature.page, title: feature.label, subtitle: i18n().qs_feature, icon: feature.icon),
-    ];
+  /// Propositions du site, sans retarder les résultats de l'appareil (abandonnées après 2 secondes).
+  Future<List<SuggestionItem>> _onlineSuggestions(String query, MepsLanguage language) async {
+    try {
+      final response = await JwApi.httpGetUri(JwApi.wolSuggestionsUri(language: language, query: query))
+          .timeout(const Duration(seconds: 2));
+      if (response.statusCode != 200) return [];
+      return [
+        for (final item in (response.data['items'] as List).take(2))
+          if (item['type'] != 2)
+            SuggestionItem(
+              type: item['type'] == 1
+                  ? 'bible'
+                  : item['type'] == 3
+                  ? 'wolTopic'
+                  : 'word',
+              query: item['query'],
+              title: item['caption'],
+              label: item['label'],
+            ),
+      ];
+    } catch (e) {
+      AppLogger.logger.w('Suggestions en ligne : $e');
+      return [];
+    }
   }
 
   Future<List<SuggestionItem>> _fetchSuggestions(String query) async {
-    List<SuggestionItem> newSuggestions = _localSuggestions(query);
-
     final trimmedQuery = query.trim();
-
     final requestId = ++_latestRequestId;
+
+    final List<SuggestionItem> newSuggestions = await _local.search(query);
+    if (trimmedQuery.isEmpty) {
+      if (mounted && requestId == _latestRequestId) setState(() => _suggestions = newSuggestions);
+      return newSuggestions;
+    }
 
     String normalizedQuery = normalize(query).toLowerCase();
     MepsLanguage mepsLanguage = EverarySettings().libraryLanguage.value;
-
-    Uri apiWol = JwApi.wolSuggestionsUri(language: mepsLanguage, query: query);
-    // Hors ligne, les résultats locaux restent proposés
-    try {
-      final response = await JwApi.httpGetUri(apiWol);
-
-      if (response.statusCode == 200) {
-        final items = (response.data['items'] as List).take(
-          2,
-        ); // prend seulement les 2 premiers
-
-        for (var item in items) {
-          if (item['type'] != 2) {
-            newSuggestions.add(
-              SuggestionItem(
-                type: item['type'] == 1
-                    ? 'bible'
-                    : item['type'] == 3
-                    ? 'wolTopic'
-                    : 'word',
-                query: item['query'],
-                title: item['caption'],
-                label: item['label'],
-              ),
-            );
-          }
-        }
-      }
-    } catch (e) {
-      AppLogger.logger.w('Suggestions en ligne : $e');
-    }
+    final online = _onlineSuggestions(query, mepsLanguage);
 
     // 🔎 Recherches dans les publications téléchargées avec sujets
     final pubsWithTopics = PublicationRepository()
@@ -641,6 +637,8 @@ class _SearchFieldAllState extends State<SearchFieldAll> {
       }
     }
 
+    newSuggestions.addAll(await online);
+
     if (mounted && requestId == _latestRequestId) {
       setState(() => _suggestions = newSuggestions);
       return newSuggestions;
@@ -655,6 +653,11 @@ class _SearchFieldAllState extends State<SearchFieldAll> {
 
     SuggestionItem? selected = item.item;
     if (selected == null) return;
+    if (selected.type == 'clear') {
+      await HistoryDatabase().clearSearchHistory();
+      return;
+    }
+    await HistoryDatabase().addSearch(selected.title);
     BuildContext context = GlobalKeyService.mainPageKey.currentState!
         .getCurrentState()
         .context;
@@ -715,6 +718,8 @@ class _SearchFieldAllState extends State<SearchFieldAll> {
         await (selected.query as BibleRef).open();
       case 'feature':
         showPage((selected.query as Widget Function())());
+      case 'history':
+        showPage(SearchPage(query: selected.query as String));
       case 'topic':
         await showDocumentPage(
           context,

@@ -90,7 +90,7 @@ class BibleSearchTab extends StatelessWidget {
         : AppColors.linkBlueLight;
     final TextStyle baseTextStyle = TextStyle(
       fontSize: 16.5,
-      fontFamily: 'Roboto',
+      fontFamily: 'NotoSans',
       height: 1.3,
       color: isDark ? AppColors.white : AppColors.black,
     );

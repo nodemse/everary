@@ -326,7 +326,7 @@ class EveraryAutoUpdater {
                     // Utilisation correcte de heading avec HeadingStyle
                     styleSheet: GptMarkdownStyleSheet(
                       heading: HeadingStyle(
-                        textStyle: TextStyle(
+                        textStyle: TextStyle(fontFamily: 'NotoSans', 
                           color: isDark ? AppColors.white : AppColors.black,
                           fontWeight: FontWeight.bold,
                         ),
@@ -692,7 +692,7 @@ class AppProgressDialog {
                       // Utilisation correcte de heading avec HeadingStyle
                       styleSheet: GptMarkdownStyleSheet(
                         heading: HeadingStyle(
-                          textStyle: TextStyle(
+                          textStyle: TextStyle(fontFamily: 'NotoSans', 
                             color: isDark ? AppColors.white : AppColors.black,
                             fontWeight: FontWeight.bold,
                           ),

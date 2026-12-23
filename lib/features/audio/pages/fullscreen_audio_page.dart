@@ -1,3 +1,4 @@
+import 'package:everary/features/study/collections_page.dart';
 import 'dart:async';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'dart:io';
@@ -224,6 +225,7 @@ class _FullscreenAudioPageState extends State<FullscreenAudioPage> {
                                   getMediaAddPlaylistItem(context, _currentMedia as Audio),
                                   getAudioLanguagesItem(context, _currentMedia as Audio),
                                   getMediaFavoriteItem(_currentMedia as Audio),
+                                  getMediaCollectionItem(_currentMedia as Audio),
                                 ]);
                                 if (_currentMedia!.isDownloadedNotifier.value && !_currentMedia!.isDownloadingNotifier.value) {
                                   items.add(getAudioDownloadItem(context, _currentMedia as Audio));

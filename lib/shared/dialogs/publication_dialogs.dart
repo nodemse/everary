@@ -1,3 +1,4 @@
+import 'package:everary/features/study/collections_page.dart';
 import 'dart:convert';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'dart:io';
@@ -819,6 +820,7 @@ Future<void> showVideoFloatingMenuAtPosition(BuildContext context, String link, 
     getMediaAddPlaylistItem(context, video),
     getVideoLanguagesItem(context, video),
     getMediaFavoriteItem(video),
+    getMediaCollectionItem(video),
     if (!video.isDownloadingNotifier.value) getVideoDownloadItem(context, video, tapPosition: tapPosition),
     getShowSubtitlesItem(context, video),
     getCopySubtitlesItem(context, video),
@@ -958,6 +960,7 @@ Widget buildMediaTile(BuildContext context, Media media) {
             getMediaAddPlaylistItem(context, media),
             getAudioLanguagesItem(context, media),
             getMediaFavoriteItem(media),
+            getMediaCollectionItem(media),
             if (media.isDownloadedNotifier.value && !media.isDownloadingNotifier.value) getAudioDownloadItem(context, media),
             getAudioLyricsItem(context, media),
             getCopyLyricsItem(media)
@@ -967,6 +970,7 @@ Widget buildMediaTile(BuildContext context, Media media) {
             getMediaAddPlaylistItem(context, media),
             getVideoLanguagesItem(context, media),
             getMediaFavoriteItem(media),
+            getMediaCollectionItem(media),
             if (!media.isDownloadingNotifier.value) getVideoDownloadItem(context, media),
             getShowSubtitlesItem(context, media),
             getCopySubtitlesItem(context, media),

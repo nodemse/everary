@@ -2102,5 +2102,22 @@
   "layout_reading": "Lecture de la Bible",
   "w_reading_title": "Lecture de la Bible",
   "w_reading_desc": "Le prochain passage à lire, en un toucher",
-  "w_reading_none": "Choisissez un programme de lecture"
+  "w_reading_none": "Choisissez un programme de lecture",
+  "let_optional": "facultatif",
+  "ag_other_name": "Autre nom",
+  "quiz_easy": "Facile",
+  "quiz_medium": "Moyen",
+  "quiz_hard": "Difficile",
+  "quiz_mine": "Mes versets",
+  "quiz_score": "{good} bonnes sur {total}",
+  "@quiz_score": {"placeholders": {"good": {"type": "String"}, "total": {"type": "String"}}},
+  "quiz_empty": "Téléchargez une Bible ou ajoutez des versets à mémoriser.",
+  "qs_person": "Personne",
+  "qs_tag": "Catégorie",
+  "qs_note": "Note",
+  "qs_category": "Publications",
+  "qs_recent": "Recherche récente",
+  "qs_clear": "Effacer l'historique de recherche",
+  "prep_show_all": "Tout dérouler",
+  "prep_hide_all": "Tout replier"
 }

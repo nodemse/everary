@@ -1,3 +1,4 @@
+import 'package:everary/features/home/widgets/home_section_title.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/core/ui/app_dimens.dart';
@@ -96,7 +97,6 @@ class _StudySectionState extends State<StudySection> {
 
   @override
   Widget build(BuildContext context) {
-    final color = Theme.of(context).primaryColor;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -108,10 +108,10 @@ class _StudySectionState extends State<StudySection> {
             child: Row(
               children: [
                 Flexible(
-                  child: Text(i18n().study_section, style: TextStyle(color: color, fontSize: 23, fontWeight: FontWeight.bold)),
+                  child: Text(i18n().study_section, style: tabSectionTitleStyle(context)),
                 ),
                 const SizedBox(width: AppSpacing.s8),
-                Icon(JwIcons.chevron_right, color: color, size: 24),
+                Icon(JwIcons.chevron_right, color: tabSectionChevronColor(context), size: 24),
               ],
             ),
           ),

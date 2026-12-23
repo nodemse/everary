@@ -1,3 +1,4 @@
+import 'package:everary/features/study/collections_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
 
@@ -41,6 +42,7 @@ class HomeSquareMediaItemItem extends StatelessWidget {
           getMediaAddPlaylistItem(context, media as Audio),
           getAudioLanguagesItem(context, media as Audio),
           getMediaFavoriteItem(media as Audio),
+          getMediaCollectionItem(media as Audio),
           if (media.isDownloadedNotifier.value && !media.isDownloadingNotifier.value) getAudioDownloadItem(context, media as Audio),
           getAudioLyricsItem(context, media as Audio),
           getCopyLyricsItem(media as Audio)
@@ -52,6 +54,7 @@ class HomeSquareMediaItemItem extends StatelessWidget {
           getVideoAddNoteItem(context, media as Video),
           getVideoLanguagesItem(context, media as Video),
           getMediaFavoriteItem(media as Video),
+          getMediaCollectionItem(media as Video),
           if (media.isDownloadedNotifier.value && ! media.isDownloadingNotifier.value) getVideoDownloadItem(context, media as Video),
           getShowSubtitlesItem(context, media as Video),
           getCopySubtitlesItem(context, media as Video),

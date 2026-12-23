@@ -1,3 +1,4 @@
+import 'package:everary/features/study/collections_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:provider/provider.dart';
@@ -348,6 +349,7 @@ class _MediaItemItemWidgetState extends State<MediaItemItemWidget> {
             getMediaAddPlaylistItem(context, widget.media as Audio),
             getAudioLanguagesItem(context, widget.media as Audio),
             getMediaFavoriteItem(widget.media as Audio),
+            getMediaCollectionItem(widget.media as Audio),
             if (widget.media.isDownloadedNotifier.value && ! widget.media.isDownloadingNotifier.value) getAudioDownloadItem(context, widget.media as Audio),
             getAudioLyricsItem(context, widget.media as Audio, query: widget.query),
             getCopyLyricsItem(widget.media as Audio),
@@ -358,6 +360,7 @@ class _MediaItemItemWidgetState extends State<MediaItemItemWidget> {
             getVideoAddNoteItem(context, widget.media as Video),
             getVideoLanguagesItem(context, widget.media as Video),
             getMediaFavoriteItem(widget.media as Video),
+            getMediaCollectionItem(widget.media as Video),
             if (widget.media.isDownloadedNotifier.value && ! widget.media.isDownloadingNotifier.value) getVideoDownloadItem(context, widget.media as Video),
             getShowSubtitlesItem(context, widget.media as Video, query: widget.query),
             getCopySubtitlesItem(context, widget.media as Video),

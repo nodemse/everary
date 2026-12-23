@@ -1,3 +1,9 @@
+import 'package:everary/shared/widgets/app_popup_menu_item.dart';
+import 'package:everary/data/models/publication/publication.dart';
+import 'package:everary/data/models/media/media.dart';
+import 'package:everary/core/uri/jworg_uri.dart';
+import 'package:everary/core/ui/app_dimens.dart';
+import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:printing/printing.dart';
@@ -40,8 +46,8 @@ Future<void> _addEntry(String collection, Map<String, dynamic> data) async {
   );
 }
 
-/// Ajoute un verset à une collection choisie par l'utilisateur.
-Future<void> addVerseToCollection(BuildContext context, BibleRef ref) async {
+/// Ajoute un élément (verset, paragraphe, publication, vidéo…) à une collection choisie par l'utilisateur.
+Future<void> addToCollection(BuildContext context, Map<String, dynamic> data) async {
   final collections = await EveraryStore.instance.list(EveraryTypes.collection);
   if (!context.mounted) return;
   final choice = await showAppDialog<String>(
@@ -63,9 +69,38 @@ Future<void> addVerseToCollection(BuildContext context, BibleRef ref) async {
   if (choice == null || !context.mounted) return;
   final guid = choice.isEmpty ? (await _editCollection(context))?.guid : choice;
   if (guid == null) return;
-  await _addEntry(guid, {'kind': 'verse', 'ref': ref.key, 'text': await ref.text()});
+  await _addEntry(guid, data);
   showBottomMessage(i18n().col_added);
 }
+
+Future<void> addVerseToCollection(BuildContext context, BibleRef ref) async {
+  final text = await ref.text();
+  if (!context.mounted) return;
+  await addToCollection(context, {'kind': 'verse', 'ref': ref.key, 'text': text});
+}
+
+AppPopupMenuItem _collectionItem(Future<Map<String, dynamic>> Function() data) => AppPopupMenuItem(
+  child: Row(
+    children: [const Icon(JwIcons.folder), const SizedBox(width: AppSpacing.s8), Text(i18n().va_collect)],
+  ),
+  onTap: () async {
+    final entry = await data();
+    final context = GlobalKeyService.mainPageKey.currentContext;
+    if (context != null && context.mounted) await addToCollection(context, entry);
+  },
+);
+
+AppPopupMenuItem getPubCollectionItem(Publication pub) =>
+    _collectionItem(() async => {'kind': 'link', 'title': pub.getTitle(), 'url': pub.shareLink(hide: true)});
+
+AppPopupMenuItem getMediaCollectionItem(Media media) => _collectionItem(() async {
+  final key = await media.getNaturalKey();
+  return {
+    'kind': 'link',
+    'title': media.title,
+    'url': key.isEmpty ? '' : JwOrgUri.mediaItem(wtlocale: media.mepsLanguage.symbol, lank: key).toString(),
+  };
+});
 
 String _entryTitle(EveraryItem entry) => entry.text('kind') == 'verse'
     ? (BibleRef.fromKey(entry.text('ref'))?.label ?? entry.text('ref'))
@@ -201,8 +236,8 @@ class CollectionPage extends StatelessWidget {
     switch (entry.text('kind')) {
       case 'verse':
         BibleRef.fromKey(entry.text('ref'))?.open();
-      case 'link':
-        DeeplinkService().processJwOrgUrl(entry.text('url'));
+      default:
+        if (entry.text('url').isNotEmpty) DeeplinkService().processJwOrgUrl(entry.text('url'));
     }
   }
 

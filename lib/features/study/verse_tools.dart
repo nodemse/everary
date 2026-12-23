@@ -29,7 +29,7 @@ Future<void> showVerseTools(BuildContext context, Map<String, dynamic> request) 
         mainAxisSize: MainAxisSize.min,
         children: [
           for (final (value, label, icon) in [
-            ('finish', i18n().rp_finish_here, JwIcons.check),
+            ('finish', i18n().rp_finish_here, JwIcons.bible_checkbox),
             ('memorize', i18n().va_memorize, JwIcons.star),
             ('collect', i18n().va_collect, JwIcons.folder),
             ('image', i18n().va_image, JwIcons.image),

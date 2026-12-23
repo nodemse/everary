@@ -1,3 +1,4 @@
+import 'package:everary/features/study/collections_page.dart';
 import 'dart:async';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
 
@@ -470,6 +471,7 @@ class _AudioActions extends StatelessWidget {
             getMediaAddPlaylistItem(context, audio),
             getAudioLanguagesItem(context, audio),
             getMediaFavoriteItem(audio),
+            getMediaCollectionItem(audio),
             if (audio.isDownloadedNotifier.value && !audio.isDownloadingNotifier.value)
               getAudioDownloadItem(context, audio),
             getAudioLyricsItem(context, audio),

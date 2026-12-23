@@ -73,10 +73,8 @@ class FavoritesSection extends StatelessWidget {
       children: [
         _buildHeader(context, contentPadding),
         const SizedBox(height: kSpacingTitle),
-        SkeletonRow(
-          itemHeight: itemHeight,
-          itemWidth: itemHeight,
-          textHeight: 40,
+        SkeletonRow.tiles(
+          extra: 40,
           padding: contentPadding,
           spacing: itemSpacing,
         ),

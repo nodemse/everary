@@ -2,6 +2,7 @@
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:everary/core/ui/app_fonts.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:material_ui/material_ui.dart';
 // API multi-fenêtres (expérimentale) de Flutter 3.50 : WindowController / Window.
@@ -242,6 +243,7 @@ class _YearTextView extends StatelessWidget {
 
           final TextStyle style = TextStyle(
             fontFamily: _kBoldFont,
+            fontFamilyFallback: kVerseFontFallback,
             fontSize: fontSize,
             color: _kTextColor,
             letterSpacing: -0.16,
@@ -328,6 +330,7 @@ class _VerseView extends StatelessWidget {
 
         final TextStyle titleStyle = TextStyle(
           fontFamily: _kVerseFont,
+          fontFamilyFallback: kVerseFontFallback,
           fontSize: titleSize,
           color: _kVerseTitleColor,
         );
@@ -338,6 +341,7 @@ class _VerseView extends StatelessWidget {
         // Le verset est réduit tant qu'il dépasse de l'écran (comme avant, min. 15).
         final TextStyle bodyBase = const TextStyle(
           fontFamily: _kVerseFont,
+          fontFamilyFallback: kVerseFontFallback,
           color: _kTextColor,
           height: 1.3,
         );

@@ -1,3 +1,4 @@
+import 'package:everary/features/study/collections_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:everary/app/services/config/settings_service.dart';
@@ -218,6 +219,7 @@ class RectangleMediaItemItem extends StatelessWidget {
             getMediaAddPlaylistItem(context, media as Audio),
             getAudioLanguagesItem(context, media as Audio),
             getMediaFavoriteItem(media as Audio),
+            getMediaCollectionItem(media as Audio),
              if (media.isDownloadedNotifier.value && ! media.isDownloadingNotifier.value) getAudioDownloadItem(context, media as Audio),
             getAudioLyricsItem(context, media as Audio, query: query),
             getCopyLyricsItem(media as Audio)
@@ -228,6 +230,7 @@ class RectangleMediaItemItem extends StatelessWidget {
             getVideoAddNoteItem(context, media as Video),
             getVideoLanguagesItem(context, media as Video),
             getMediaFavoriteItem(media as Video),
+            getMediaCollectionItem(media as Video),
             if (media.isDownloadedNotifier.value && ! media.isDownloadingNotifier.value) getVideoDownloadItem(context, media as Video),
             getShowSubtitlesItem(context, media as Video, query: query),
             getCopySubtitlesItem(context, media as Video),

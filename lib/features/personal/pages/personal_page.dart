@@ -1,3 +1,5 @@
+import 'package:everary/app/services/config/settings_service.dart';
+import 'package:everary/features/home/widgets/home_section_title.dart';
 import 'package:everary/features/study/study_section.dart';
 import 'package:everary/shared/layout/page_layout.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
@@ -191,16 +193,12 @@ class PersonalPageState extends State<PersonalPage> {
             children: [
               Text(
                 i18n().navigation_notes_and_tag,
-                style: TextStyle(
-                  color: Theme.of(context).primaryColor,
-                  fontSize: 23,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: tabSectionTitleStyle(context),
               ),
               SizedBox(width: kSpacingTitle),
               Icon(
                 JwIcons.chevron_right,
-                color: Theme.of(context).primaryColor,
+                color: tabSectionChevronColor(context),
                 size: 24,
               ),
             ],
@@ -249,16 +247,12 @@ class PersonalPageState extends State<PersonalPage> {
             children: [
               Text(
                 i18n().navigation_playlists,
-                style: TextStyle(
-                  color: Theme.of(context).primaryColor,
-                  fontSize: 23,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: tabSectionTitleStyle(context),
               ),
               SizedBox(width: kSpacingTitle),
               Icon(
                 JwIcons.chevron_right,
-                color: Theme.of(context).primaryColor,
+                color: tabSectionChevronColor(context),
                 size: 24,
               ),
             ],
@@ -380,6 +374,7 @@ class PersonalPageState extends State<PersonalPage> {
     return AppPage(
       appBar: MainAppBar(
         title: i18n().navigation_personal,
+        subTitle: EverarySettings().libraryLanguage.value.vernacular,
         actions: [
           IconTextButton(
               icon: const Icon(JwIcons.cloud_arrow_up),

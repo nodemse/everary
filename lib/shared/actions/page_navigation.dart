@@ -1,3 +1,4 @@
+import 'package:everary/features/personal/pages/edit_me_page.dart';
 import 'dart:async';
 import 'package:everary/features/notes/pages/tag_page.dart';
 import 'package:everary/features/notes/pages/notes_categories_page.dart';
@@ -1760,6 +1761,7 @@ Future<void> showPageDailyText(
 
 /// Pages de la prédication et des notes masquées par le verrouillage.
 Widget _guard(Widget page) {
+  if (page is EditMyProfilePage) return LockGate(always: true, child: page);
   if (page is AgendaPage || page is BibleStudyDetailPage || page is BibleStudyPage || page is LettersAndQrPage ||
       page is LetterTemplatesPage || page is LetterEditorPage || page is MonthlyReportPage || page is PersonDetailPage ||
       page is PredicationStatsPage || page is PresentationsPage || page is PresentationViewPage ||

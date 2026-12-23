@@ -20,9 +20,16 @@ class PrepMeeting {
   final List<PrepPart> parts;
   final EveraryItem done;
 
-  Set<int> get checked => done.list<num>('done').map((e) => e.toInt()).toSet();
-  bool isDone(PrepPart part) => part.prepared || checked.contains(part.paragraph);
-  double get progress => parts.isEmpty ? 0 : parts.where(isDone).length / parts.length;
+  Set<String> get checked => done.list<dynamic>('done').map((e) => '${e is num ? e.toInt() : e}').toSet();
+  bool isDone(PrepPart part) => part.prepared || checked.contains(part.key);
+
+  /// De 0 à 1 ; une partie avec des questions avance question par question.
+  double score(PrepPart part) {
+    if (part.children.isEmpty || checked.contains(part.key)) return isDone(part) ? 1 : 0;
+    return part.children.where(isDone).length / part.children.length;
+  }
+
+  double get progress => parts.isEmpty ? 0 : parts.fold<double>(0, (sum, p) => sum + score(p)) / parts.length;
 }
 
 Future<List<PrepMeeting>> loadPrepWeek() async {
@@ -53,9 +60,13 @@ class PrepMeetingPrepPageState extends State<MeetingPrepPage> {
   /// Change au retour d'un document : les surlignages et les cases remplies sont relus.
   int _reload = 0;
 
-  Future<void> _toggle(PrepMeeting meeting, int paragraph, bool value) async {
+  /// Sections repliées et parties déroulées (conservées d'une relecture à l'autre).
+  final Set<int> _closed = {};
+  final Set<String> _expanded = {};
+
+  Future<void> _toggle(PrepMeeting meeting, PrepPart part, bool value) async {
     final checked = meeting.checked;
-    value ? checked.add(paragraph) : checked.remove(paragraph);
+    value ? checked.add(part.key) : checked.remove(part.key);
     meeting.done.data['done'] = checked.toList()..sort();
     meeting.done.date = DateTime.now().toIso8601String();
     await EveraryStore.instance.save(meeting.done);
@@ -72,31 +83,47 @@ class PrepMeetingPrepPageState extends State<MeetingPrepPage> {
     if (mounted) setState(() => _reload++);
   }
 
-  Widget _part(PrepMeeting meeting, PrepPart part) {
+  Widget _part(PrepMeeting meeting, PrepPart part, {bool child = false}) {
+    final expanded = _expanded.contains(part.key);
+    final answered = part.children.where(meeting.isDone).length;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ListTile(
+          contentPadding: EdgeInsetsDirectional.only(start: child ? 48 : 16, end: 8),
           leading: Checkbox(
-            value: meeting.isDone(part),
+            value: meeting.score(part) >= 1,
             // Préparé d'après les surlignages ou les cases remplies : rien à cocher
-            onChanged: part.prepared ? null : (value) => _toggle(meeting, part.paragraph, value ?? false),
+            onChanged: part.prepared ? null : (value) => _toggle(meeting, part, value ?? false),
           ),
           title: Text(part.title, maxLines: 3, overflow: TextOverflow.ellipsis),
-          trailing: part.video ? const Icon(JwIcons.video, size: 20) : null,
-          onTap: () => _open(meeting, paragraph: part.startParagraph),
+          subtitle: part.children.isEmpty ? null : Text('$answered / ${part.children.length}'),
+          trailing: part.children.isNotEmpty
+              ? IconButton(
+                  icon: Icon(expanded ? JwIcons.chevron_up : JwIcons.chevron_down),
+                  onPressed: () => setState(() => expanded ? _expanded.remove(part.key) : _expanded.add(part.key)),
+                )
+              : part.video
+              ? const Icon(JwIcons.video, size: 20)
+              : null,
+          onTap: () => _open(meeting, paragraph: part.startParagraph, documentId: part.documentId),
         ),
-        if (part.links.isNotEmpty)
+        if (part.links.isNotEmpty && !child)
           Padding(
             padding: const EdgeInsetsDirectional.only(start: 72, end: AppSpacing.s16),
             child: Wrap(
               spacing: AppSpacing.s8,
               children: [
                 for (final link in part.links)
-                  ActionChip(label: Text(link.label.replaceAll(RegExp(r'[,;]$'), '')), onPressed: () => _open(meeting, documentId: link.documentId)),
+                  ActionChip(
+                    label: Text(link.label),
+                    onPressed: () => _open(meeting, documentId: link.documentId, paragraph: link.first),
+                  ),
               ],
             ),
           ),
+        if (expanded)
+          for (final question in part.children) _part(meeting, question, child: true),
       ],
     );
   }
@@ -107,7 +134,7 @@ class PrepMeetingPrepPageState extends State<MeetingPrepPage> {
       title: i18n().prep_title,
       subTitle: i18n().prep_subtitle,
       body: EveraryListBuilder<List<PrepMeeting>>(
-        key: ValueKey(_reload),
+        refreshKey: _reload,
         load: loadPrepWeek,
         builder: (context, meetings) {
           if (meetings.isEmpty) {
@@ -123,10 +150,25 @@ class PrepMeetingPrepPageState extends State<MeetingPrepPage> {
               for (final meeting in meetings) ...[
                 EverarySectionTitle(
                   meeting.title,
-                  trailing: TextButton.icon(
-                    icon: const Icon(JwIcons.chevron_right),
-                    label: Text(i18n().prep_open),
-                    onPressed: () => _open(meeting),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      TextButton(onPressed: () => _open(meeting), child: Text(i18n().prep_open)),
+                      IconButton(
+                        tooltip: _closed.contains(meeting.documentId) ? i18n().prep_show_all : i18n().prep_hide_all,
+                        icon: Icon(_closed.contains(meeting.documentId) ? JwIcons.chevron_down : JwIcons.chevron_up),
+                        // Déplie ou replie la section et toutes ses questions
+                        onPressed: () => setState(() {
+                          final keys = [for (final p in meeting.parts) if (p.children.isNotEmpty) p.key];
+                          if (_closed.remove(meeting.documentId)) {
+                            _expanded.addAll(keys);
+                          } else {
+                            _closed.add(meeting.documentId);
+                            _expanded.removeAll(keys);
+                          }
+                        }),
+                      ),
+                    ],
                   ),
                 ),
                 Padding(
@@ -141,7 +183,8 @@ class PrepMeetingPrepPageState extends State<MeetingPrepPage> {
                       child: Text(i18n().prep_resume),
                     ),
                   ),
-                for (final part in meeting.parts) _part(meeting, part),
+                if (!_closed.contains(meeting.documentId))
+                  for (final part in meeting.parts) _part(meeting, part),
               ],
             ],
           );
