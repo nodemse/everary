@@ -1,4 +1,4 @@
-import 'package:everary/features/search/quick_search.dart';
+import 'package:everary/app/services/system/search_focus_service.dart';
 import 'package:everary/features/backup/auto_backup.dart';
 import 'package:everary/data/everary/app_lock.dart';
 import 'package:everary/features/study/study_tracker.dart';
@@ -252,8 +252,9 @@ class MainPageState extends State<MainPage> {
         !(keyboard.isControlPressed || keyboard.isMetaPressed)) {
       return false;
     }
-    final navigator = GlobalKeyService.rootNavigatorKey.currentContext;
-    if (navigator != null) showQuickSearch(navigator);
+    // Une seule recherche : celle de l'accueil
+    changeNavBarIndex(0);
+    WidgetsBinding.instance.addPostFrameCallback((_) => SearchFocusService.request());
     return true;
   }
 

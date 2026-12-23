@@ -16,6 +16,14 @@ abstract final class EveraryLinks {
     }
     if (link != reading) return;
     final plan = await ReadingPlan.current();
+    final personal = await PersonalReading.load();
+    // La plus récemment utilisée des deux lectures
+    if (personal != null &&
+        (plan == null || (personal.item.lastModified ?? '').compareTo(plan.item.lastModified ?? '') > 0)) {
+      showPage(const ReadingPlanPage());
+      await personal.next.open();
+      return;
+    }
     if (plan == null) {
       showPage(const ReadingPlanPage());
       return;

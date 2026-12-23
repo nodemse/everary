@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/data/everary/bible_ref.dart';
 import 'package:everary/core/constants/bible_clues_info.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
@@ -18,12 +19,15 @@ Future<void> _newPlan(BuildContext context) async {
     context: context,
     titleText: i18n().rp_new,
     content: Builder(
-      builder: (dialogContext) => Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (final id in [...builtInPlans.keys, 'custom'])
-            ListTile(title: Text(builtInPlanName(id)), onTap: () => Navigator.pop(dialogContext, id)),
-        ],
+      builder: (dialogContext) => ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(dialogContext).height * 0.6),
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            for (final id in ['custom', ...builtInPlans.keys])
+              ListTile(title: Text(builtInPlanName(id)), onTap: () => Navigator.pop(dialogContext, id)),
+          ],
+        ),
       ),
     ),
     buttons: [AppDialogButton(label: i18n().action_cancel_uppercase)],
@@ -46,25 +50,84 @@ Future<void> _newPlan(BuildContext context) async {
       if (builtIn == null) ...[
         FormFieldSpec('from', i18n().rp_from_book, kind: FieldKind.choice, choices: books, initial: '1'),
         FormFieldSpec('to', i18n().rp_to_book, kind: FieldKind.choice, choices: books, initial: '66'),
-        FormFieldSpec('days', i18n().rp_days, kind: FieldKind.number, initial: 90, required: true),
       ],
+      FormFieldSpec('mode', i18n().rp_mode, kind: FieldKind.choice, choices: {'days': i18n().rp_days, 'chapters': i18n().rp_per_day}, initial: 'days'),
+      FormFieldSpec('amount', i18n().rp_amount, kind: FieldKind.number, initial: builtIn?.days ?? 90, required: true),
       FormFieldSpec('start', i18n().rp_start, kind: FieldKind.date, initial: today),
     ],
   );
   if (values == null) return;
 
   var selected = builtIn?.books ?? <int>[];
-  var days = builtIn?.days ?? 1;
   if (builtIn == null) {
     final from = int.tryParse('${values['from']}') ?? 1;
     final to = int.tryParse('${values['to']}') ?? 66;
     selected = [for (var b = from < to ? from : to; b <= (from < to ? to : from); b++) b];
-    final chapters = selected.fold<int>(0, (sum, b) => sum + bibleChapterCounts[b - 1]);
-    days = (num.tryParse('${values['days']}')?.toInt() ?? 90).clamp(1, chapters);
   }
+  final days = planDays(selected, perDay: values['mode'] == 'chapters', amount: num.tryParse('${values['amount']}')?.toInt() ?? 90);
   final start = '${values['start']}';
   final plan = await ReadingPlan.create(name: '${values['name']}', books: selected, days: days, start: start.isEmpty ? today : start);
   showPage(ReadingPlanDetailPage(guid: plan.item.guid));
+}
+
+/// Choix du verset où commence la lecture personnelle.
+Future<void> _setPersonalStart(BuildContext context, BibleRef? current) async {
+  final values = await showEveraryForm(
+    context,
+    title: i18n().rp_personal,
+    fields: [FormFieldSpec('ref', i18n().rp_personal_ref, initial: current?.label ?? '', required: true)],
+  );
+  if (values == null) return;
+  final ref = BibleRef.parse('${values['ref']}');
+  if (ref == null) {
+    showBottomMessage(i18n().rp_personal_invalid);
+    return;
+  }
+  await PersonalReading.startAt(ref);
+}
+
+/// Carte « Ma lecture » : où reprendre, sans calendrier.
+class _PersonalReadingCard extends StatelessWidget {
+  const _PersonalReadingCard();
+
+  @override
+  Widget build(BuildContext context) {
+    return EveraryListBuilder<({PersonalReading? reading})>(
+      load: () async => (reading: await PersonalReading.load()),
+      builder: (context, data) {
+        final next = data.reading?.next;
+        return EveraryCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(i18n().rp_personal, style: TextStyle(color: subduedColor(context))),
+              const SizedBox(height: AppSpacing.s4),
+              Text(
+                next == null ? i18n().rp_personal_hint : i18n().rp_personal_next(next.label),
+                style: TextStyle(fontSize: next == null ? 14 : 20, fontWeight: next == null ? null : FontWeight.bold),
+              ),
+              const SizedBox(height: AppSpacing.s12),
+              Wrap(
+                spacing: AppSpacing.s8,
+                runSpacing: AppSpacing.s8,
+                children: [
+                  if (next != null)
+                    FilledButton.icon(
+                      icon: const Icon(JwIcons.bible),
+                      label: Text(i18n().rp_read),
+                      onPressed: () async {
+                        if (!await next.open()) showBottomMessage(i18n().rp_no_bible);
+                      },
+                    ),
+                  OutlinedButton(onPressed: () => _setPersonalStart(context, next), child: Text(i18n().rp_personal_choose)),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
 }
 
 class ReadingPlanPage extends StatelessWidget {
@@ -79,24 +142,21 @@ class ReadingPlanPage extends StatelessWidget {
       body: EveraryListBuilder<List<ReadingPlan>>(
         load: ReadingPlan.all,
         builder: (context, plans) {
-          if (plans.isEmpty) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.s20),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(i18n().rp_empty, textAlign: TextAlign.center, style: TextStyle(color: subduedColor(context))),
-                    const SizedBox(height: AppSpacing.s16),
-                    FilledButton(onPressed: () => _newPlan(context), child: Text(i18n().rp_new)),
-                  ],
-                ),
-              ),
-            );
-          }
           return ListView(
             padding: const EdgeInsets.only(bottom: 90),
             children: [
+              const _PersonalReadingCard(),
+              if (plans.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.all(AppSpacing.s20),
+                  child: Column(
+                    children: [
+                      Text(i18n().rp_empty, textAlign: TextAlign.center, style: TextStyle(color: subduedColor(context))),
+                      const SizedBox(height: AppSpacing.s16),
+                      FilledButton(onPressed: () => _newPlan(context), child: Text(i18n().rp_new)),
+                    ],
+                  ),
+                ),
               for (final plan in plans)
                 EveraryCard(
                   onTap: () => showPage(ReadingPlanDetailPage(guid: plan.item.guid)),

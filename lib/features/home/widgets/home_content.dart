@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/i18n/i18n.dart';
-import 'package:everary/features/home/widgets/resume_reading_card.dart';
 import 'package:everary/features/home/pages/customize_home_page.dart';
 import 'package:everary/features/home/home_layout.dart';
 import 'package:everary/core/ui/icons.dart';
@@ -52,7 +51,6 @@ class HomeContent extends StatelessWidget {
     final Map<String, List<Widget>> sections = {
       'banner': [_section(const AppBanner()), _section(const LinearProgress())],
       'daily': [_section(const DailyTextWidget()), line],
-      'resume': [_section(const ResumeReadingCard())],
       'articles': [_section(const ArticlesWidget()), gap(AppSpacing.s30)],
       'favorites': [_section(const FavoritesSection())],
       'frequent': [_section(FrequentlyUsedSection(sizeDivider: sizeDivider)), gap(sizeDivider)],

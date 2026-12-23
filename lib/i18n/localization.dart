@@ -12313,6 +12313,192 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Reprendre là où j’en suis'**
   String get prep_resume;
+
+  /// No description provided for @rp_six_months.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bible entière en 6 mois'**
+  String get rp_six_months;
+
+  /// No description provided for @rp_two_years.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bible entière en 2 ans'**
+  String get rp_two_years;
+
+  /// No description provided for @rp_ninety.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bible entière en 90 jours'**
+  String get rp_ninety;
+
+  /// No description provided for @rp_hebrew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écritures hébraïques'**
+  String get rp_hebrew;
+
+  /// No description provided for @rp_gospels_acts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Évangiles et Actes'**
+  String get rp_gospels_acts;
+
+  /// No description provided for @rp_acts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actes des apôtres'**
+  String get rp_acts;
+
+  /// No description provided for @rp_paul.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lettres de Paul'**
+  String get rp_paul;
+
+  /// No description provided for @rp_letters.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lettres de Jacques à Jude'**
+  String get rp_letters;
+
+  /// No description provided for @rp_revelation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Révélation'**
+  String get rp_revelation;
+
+  /// No description provided for @rp_genesis.
+  ///
+  /// In fr, this message translates to:
+  /// **'Genèse'**
+  String get rp_genesis;
+
+  /// No description provided for @rp_pentateuch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les cinq premiers livres'**
+  String get rp_pentateuch;
+
+  /// No description provided for @rp_history.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livres historiques'**
+  String get rp_history;
+
+  /// No description provided for @rp_kings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les rois d’Israël'**
+  String get rp_kings;
+
+  /// No description provided for @rp_job.
+  ///
+  /// In fr, this message translates to:
+  /// **'Job'**
+  String get rp_job;
+
+  /// No description provided for @rp_psalms.
+  ///
+  /// In fr, this message translates to:
+  /// **'Psaumes'**
+  String get rp_psalms;
+
+  /// No description provided for @rp_proverbs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proverbes, un chapitre par jour'**
+  String get rp_proverbs;
+
+  /// No description provided for @rp_poetry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livres poétiques'**
+  String get rp_poetry;
+
+  /// No description provided for @rp_major_prophets.
+  ///
+  /// In fr, this message translates to:
+  /// **'Grands prophètes'**
+  String get rp_major_prophets;
+
+  /// No description provided for @rp_minor_prophets.
+  ///
+  /// In fr, this message translates to:
+  /// **'Petits prophètes'**
+  String get rp_minor_prophets;
+
+  /// No description provided for @rp_prophets.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les prophètes'**
+  String get rp_prophets;
+
+  /// No description provided for @rp_mode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je choisis'**
+  String get rp_mode;
+
+  /// No description provided for @rp_per_day.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chapitres par jour'**
+  String get rp_per_day;
+
+  /// No description provided for @rp_amount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Combien'**
+  String get rp_amount;
+
+  /// No description provided for @rp_personal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ma lecture de la Bible'**
+  String get rp_personal;
+
+  /// No description provided for @rp_personal_hint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indique le verset où tu en es, puis utilise « Finir à ce verset » pendant ta lecture.'**
+  String get rp_personal_hint;
+
+  /// No description provided for @rp_personal_choose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir le verset'**
+  String get rp_personal_choose;
+
+  /// No description provided for @rp_personal_ref.
+  ///
+  /// In fr, this message translates to:
+  /// **'Verset (ex. Genèse 3:1)'**
+  String get rp_personal_ref;
+
+  /// No description provided for @rp_personal_invalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Référence non reconnue'**
+  String get rp_personal_invalid;
+
+  /// No description provided for @rp_personal_next.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prochaine lecture : {ref}'**
+  String rp_personal_next(String ref);
+
+  /// No description provided for @rp_finish_here.
+  ///
+  /// In fr, this message translates to:
+  /// **'Finir à ce verset'**
+  String get rp_finish_here;
+
+  /// No description provided for @rp_finish_verse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernier verset lu'**
+  String get rp_finish_verse;
 }
 
 class _AppLocalizationsDelegate

@@ -9,6 +9,28 @@ import 'package:everary/core/ui/text_styles.dart';
 import 'package:everary/core/utils/platform_utils.dart';
 
 class AppTheme {
+  /// Mode classique : boutons, cases, puces et curseurs suivent la couleur choisie, et non le violet
+  /// par défaut de Material.
+  static ThemeData _tinted(ThemeData theme, Color primary) {
+    final onPrimary = ThemeData.estimateBrightnessForColor(primary) == Brightness.dark ? Colors.white : Colors.black;
+    final seed = ColorScheme.fromSeed(seedColor: primary, brightness: theme.brightness);
+    return theme.copyWith(
+      colorScheme: theme.colorScheme.copyWith(
+        primary: primary,
+        onPrimary: onPrimary,
+        primaryContainer: primary,
+        onPrimaryContainer: onPrimary,
+        secondary: primary,
+        onSecondary: onPrimary,
+        secondaryContainer: seed.secondaryContainer,
+        onSecondaryContainer: seed.onSecondaryContainer,
+        tertiary: primary,
+        onTertiary: onPrimary,
+        surfaceTint: Colors.transparent,
+      ),
+    );
+  }
+
   static ThemeData getLightTheme(Color primaryColor, {bool newDesign = false}) {
     // Desktop : seuls les widgets de base (boutons, dialogues, menus...) passent en Fluent,
     // via FluentDesktopTheme.apply() en bas. Les couleurs de l'app ne changent pas.
@@ -250,7 +272,7 @@ class AppTheme {
     if (newDesign) return EveraryThemes.overlay(JwDesignTheme.apply(theme, primary: primaryColor));
     // Les menus contextuels gardent toujours le style du nouveau design (même option désactivée).
     final ThemeData legacy = desktop ? FluentDesktopTheme.apply(theme, primary: primaryColor) : theme;
-    return EveraryThemes.overlay(legacy.copyWith(popupMenuTheme: JwDesignTheme.popupMenuThemeFor(legacy)));
+    return EveraryThemes.overlay(_tinted(legacy, primaryColor).copyWith(popupMenuTheme: JwDesignTheme.popupMenuThemeFor(legacy)));
   }
 
   static ThemeData getDarkTheme(Color primaryColor, {bool newDesign = false}) {
@@ -504,7 +526,7 @@ class AppTheme {
     if (newDesign) return EveraryThemes.overlay(JwDesignTheme.apply(theme, primary: primaryColor));
     // Les menus contextuels gardent toujours le style du nouveau design (même option désactivée).
     final ThemeData legacy = desktop ? FluentDesktopTheme.apply(theme, primary: primaryColor) : theme;
-    return EveraryThemes.overlay(legacy.copyWith(popupMenuTheme: JwDesignTheme.popupMenuThemeFor(legacy)));
+    return EveraryThemes.overlay(_tinted(legacy, primaryColor).copyWith(popupMenuTheme: JwDesignTheme.popupMenuThemeFor(legacy)));
   }
 
   static Color getWebviewBackgroundColor(bool isDark, {bool isWhite = true}) {

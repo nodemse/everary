@@ -1,3 +1,5 @@
+import 'package:everary/features/search/app_features.dart';
+import 'package:everary/data/everary/bible_ref.dart';
 import 'package:everary/shared/widgets/searchfield/decoration.dart';
 import 'package:everary/shared/widgets/searchfield/searchfield.dart';
 import 'package:everary/shared/widgets/searchfield/searchfield_list_item.dart';
@@ -242,9 +244,7 @@ class _SearchFieldAllState extends State<SearchFieldAll> {
                       width: 32,
                       height: 32,
                       child: Icon(
-                        item.type == 'bible'
-                            ? JwIcons.bible
-                            : JwIcons.magnifying_glass,
+                        item.icon ?? (item.type == 'bible' ? JwIcons.bible : JwIcons.magnifying_glass),
                         size: 16,
                         color: c.textSecondary,
                       ),
@@ -327,9 +327,7 @@ class _SearchFieldAllState extends State<SearchFieldAll> {
                         width: 40,
                         height: 40,
                         child: Icon(
-                          item.type == 'bible'
-                              ? JwIcons.bible
-                              : JwIcons.magnifying_glass,
+                          item.icon ?? (item.type == 'bible' ? JwIcons.bible : JwIcons.magnifying_glass),
                           color: Colors.grey,
                         ),
                       ),
@@ -385,8 +383,21 @@ class _SearchFieldAllState extends State<SearchFieldAll> {
     );
   }
 
+  /// Verset tapé et fonctions de l'application : proposés en premier, même hors ligne.
+  List<SuggestionItem> _localSuggestions(String query) {
+    final plain = plainSearch(query.trim());
+    if (plain.length < 2) return [];
+    final ref = BibleRef.parse(query);
+    return [
+      if (ref != null)
+        SuggestionItem(type: 'verse', query: ref, title: ref.label, subtitle: i18n().qs_verse, icon: JwIcons.bible),
+      for (final feature in appFeatures().where((f) => plainSearch(f.label).contains(plain)).take(3))
+        SuggestionItem(type: 'feature', query: feature.page, title: feature.label, subtitle: i18n().qs_feature, icon: feature.icon),
+    ];
+  }
+
   Future<List<SuggestionItem>> _fetchSuggestions(String query) async {
-    List<SuggestionItem> newSuggestions = [];
+    List<SuggestionItem> newSuggestions = _localSuggestions(query);
 
     final trimmedQuery = query.trim();
 
@@ -396,29 +407,34 @@ class _SearchFieldAllState extends State<SearchFieldAll> {
     MepsLanguage mepsLanguage = EverarySettings().libraryLanguage.value;
 
     Uri apiWol = JwApi.wolSuggestionsUri(language: mepsLanguage, query: query);
-    final response = await JwApi.httpGetUri(apiWol);
+    // Hors ligne, les résultats locaux restent proposés
+    try {
+      final response = await JwApi.httpGetUri(apiWol);
 
-    if (response.statusCode == 200) {
-      final items = (response.data['items'] as List).take(
-        2,
-      ); // prend seulement les 2 premiers
+      if (response.statusCode == 200) {
+        final items = (response.data['items'] as List).take(
+          2,
+        ); // prend seulement les 2 premiers
 
-      for (var item in items) {
-        if (item['type'] != 2) {
-          newSuggestions.add(
-            SuggestionItem(
-              type: item['type'] == 1
-                  ? 'bible'
-                  : item['type'] == 3
-                  ? 'wolTopic'
-                  : 'word',
-              query: item['query'],
-              title: item['caption'],
-              label: item['label'],
-            ),
-          );
+        for (var item in items) {
+          if (item['type'] != 2) {
+            newSuggestions.add(
+              SuggestionItem(
+                type: item['type'] == 1
+                    ? 'bible'
+                    : item['type'] == 3
+                    ? 'wolTopic'
+                    : 'word',
+                query: item['query'],
+                title: item['caption'],
+                label: item['label'],
+              ),
+            );
+          }
         }
       }
+    } catch (e) {
+      AppLogger.logger.w('Suggestions en ligne : $e');
     }
 
     // 🔎 Recherches dans les publications téléchargées avec sujets
@@ -695,6 +711,10 @@ class _SearchFieldAllState extends State<SearchFieldAll> {
     }
 
     switch (selected.type) {
+      case 'verse':
+        await (selected.query as BibleRef).open();
+      case 'feature':
+        showPage((selected.query as Widget Function())());
       case 'topic':
         await showDocumentPage(
           context,

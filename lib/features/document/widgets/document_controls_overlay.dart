@@ -1,3 +1,4 @@
+import 'package:everary/features/study/verse_tools.dart';
 import 'package:everary/features/study/read_aloud.dart';
 import 'package:everary/features/widgets/services/home_widget_pin.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
@@ -548,6 +549,14 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                             chapterNumber: _currentDocument!.isBibleChapter() ? _currentDocument!.chapterNumberBible : null,
                           );
                         },
+                      ),
+                    // LECTURE PERSONNELLE : reprendre après le dernier verset lu
+                    if (_currentDocument?.isBibleChapter() ?? false)
+                      IconTextButton(
+                        text: i18n().rp_finish_here,
+                        icon: const Icon(JwIcons.check),
+                        onPressed: (anchorContext) => finishReadingInChapter(
+                          context, _currentDocument!.bookNumber!, _currentDocument!.chapterNumberBible!),
                       ),
                     if (_hasAudio) 
                     IconTextButton(

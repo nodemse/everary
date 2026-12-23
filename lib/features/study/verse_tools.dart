@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/shared/dialogs/everary_form.dart';
+import 'package:everary/features/study/reading_plan.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/everary/bible_ref.dart';
 import 'package:everary/features/study/collections_page.dart';
@@ -28,6 +30,7 @@ Future<void> showVerseTools(BuildContext context, Map<String, dynamic> request) 
         mainAxisSize: MainAxisSize.min,
         children: [
           for (final (value, label, icon) in [
+            ('finish', i18n().rp_finish_here, JwIcons.check),
             ('memorize', i18n().va_memorize, JwIcons.star),
             ('collect', i18n().va_collect, JwIcons.folder),
             ('image', i18n().va_image, JwIcons.image),
@@ -40,6 +43,9 @@ Future<void> showVerseTools(BuildContext context, Map<String, dynamic> request) 
   );
   if (!context.mounted) return;
   switch (choice) {
+    case 'finish':
+      final next = await PersonalReading.finishAt(BibleRef(book, chapter, ref.lastVerse));
+      showBottomMessage(i18n().rp_personal_next(next.label));
     case 'memorize':
       await addMemoryCard(ref);
       showBottomMessage(i18n().va_memorized);
@@ -48,4 +54,17 @@ Future<void> showVerseTools(BuildContext context, Map<String, dynamic> request) 
     case 'image':
       showPage(VerseImagePage(reference: ref));
   }
+}
+
+/// Bouton de la barre d'un chapitre : « j'ai fini au verset … », la prochaine lecture reprendra ensuite.
+Future<void> finishReadingInChapter(BuildContext context, int book, int chapter) async {
+  final values = await showEveraryForm(
+    context,
+    title: i18n().rp_finish_here,
+    fields: [FormFieldSpec('verse', i18n().rp_finish_verse, kind: FieldKind.number, required: true)],
+  );
+  final verse = num.tryParse('${values?['verse']}')?.toInt();
+  if (verse == null || verse < 1) return;
+  final next = await PersonalReading.finishAt(BibleRef(book, chapter, verse));
+  showBottomMessage(i18n().rp_personal_next(next.label));
 }

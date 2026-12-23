@@ -6780,4 +6780,100 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get prep_resume => 'Reprendre là où j’en suis';
+
+  @override
+  String get rp_six_months => 'Bible entière en 6 mois';
+
+  @override
+  String get rp_two_years => 'Bible entière en 2 ans';
+
+  @override
+  String get rp_ninety => 'Bible entière en 90 jours';
+
+  @override
+  String get rp_hebrew => 'Écritures hébraïques';
+
+  @override
+  String get rp_gospels_acts => 'Évangiles et Actes';
+
+  @override
+  String get rp_acts => 'Actes des apôtres';
+
+  @override
+  String get rp_paul => 'Lettres de Paul';
+
+  @override
+  String get rp_letters => 'Lettres de Jacques à Jude';
+
+  @override
+  String get rp_revelation => 'Révélation';
+
+  @override
+  String get rp_genesis => 'Genèse';
+
+  @override
+  String get rp_pentateuch => 'Les cinq premiers livres';
+
+  @override
+  String get rp_history => 'Livres historiques';
+
+  @override
+  String get rp_kings => 'Les rois d’Israël';
+
+  @override
+  String get rp_job => 'Job';
+
+  @override
+  String get rp_psalms => 'Psaumes';
+
+  @override
+  String get rp_proverbs => 'Proverbes, un chapitre par jour';
+
+  @override
+  String get rp_poetry => 'Livres poétiques';
+
+  @override
+  String get rp_major_prophets => 'Grands prophètes';
+
+  @override
+  String get rp_minor_prophets => 'Petits prophètes';
+
+  @override
+  String get rp_prophets => 'Tous les prophètes';
+
+  @override
+  String get rp_mode => 'Je choisis';
+
+  @override
+  String get rp_per_day => 'Chapitres par jour';
+
+  @override
+  String get rp_amount => 'Combien';
+
+  @override
+  String get rp_personal => 'Ma lecture de la Bible';
+
+  @override
+  String get rp_personal_hint =>
+      'Indique le verset où tu en es, puis utilise « Finir à ce verset » pendant ta lecture.';
+
+  @override
+  String get rp_personal_choose => 'Choisir le verset';
+
+  @override
+  String get rp_personal_ref => 'Verset (ex. Genèse 3:1)';
+
+  @override
+  String get rp_personal_invalid => 'Référence non reconnue';
+
+  @override
+  String rp_personal_next(String ref) {
+    return 'Prochaine lecture : $ref';
+  }
+
+  @override
+  String get rp_finish_here => 'Finir à ce verset';
+
+  @override
+  String get rp_finish_verse => 'Dernier verset lu';
 }

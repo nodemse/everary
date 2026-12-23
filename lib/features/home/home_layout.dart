@@ -9,7 +9,7 @@ import 'package:everary/i18n/i18n.dart';
 abstract final class HomeLayout {
   static const String _key = 'everary_home_layout';
   static const List<String> ids = [
-    'banner', 'daily', 'resume', 'articles', 'favorites', 'frequent', 'toolbox', 'news', 'online',
+    'banner', 'daily', 'articles', 'favorites', 'frequent', 'toolbox', 'news', 'online',
   ];
 
   static final ValueNotifier<int> changes = ValueNotifier<int>(0);
@@ -17,7 +17,6 @@ abstract final class HomeLayout {
   static String label(String id) => switch (id) {
     'banner' => i18n().home_banner,
     'daily' => i18n().home_daily,
-    'resume' => i18n().home_resume,
     'articles' => i18n().home_articles,
     'favorites' => i18n().home_favorites,
     'frequent' => i18n().home_frequent,

@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+
 import 'package:everary/core/constants/bible_clues_info.dart';
 import 'package:everary/data/everary/bible_ref.dart';
 import 'package:everary/data/everary/everary_item.dart';
@@ -17,23 +19,108 @@ const List<int> _chronologicalBooks = [
   65, 66, 62, 63, 64,
 ];
 
-/// Programmes intégrés : livres lus dans l'ordre et durée en jours.
+/// Programmes intégrés : livres lus dans l'ordre et durée proposée (modifiable).
 final Map<String, ({List<int> books, int days})> builtInPlans = {
   'canonical': (books: _range(1, 66), days: 365),
   'chrono': (books: _chronologicalBooks, days: 365),
+  'six_months': (books: _range(1, 66), days: 180),
+  'two_years': (books: _range(1, 66), days: 730),
+  'ninety': (books: _range(1, 66), days: 90),
+  'hebrew': (books: _range(1, 39), days: 365),
   'nt': (books: _range(40, 66), days: 180),
   'gospels': (books: _range(40, 43), days: 30),
+  'gospels_acts': (books: _range(40, 44), days: 60),
+  'acts': (books: [44], days: 14),
+  'paul': (books: _range(45, 58), days: 60),
+  'letters': (books: _range(59, 65), days: 14),
+  'revelation': (books: [66], days: 14),
+  'genesis': (books: [1], days: 30),
+  'pentateuch': (books: _range(1, 5), days: 60),
+  'history': (books: _range(6, 17), days: 90),
+  'kings': (books: _range(9, 14), days: 60),
+  'job': (books: [18], days: 21),
+  'psalms': (books: [19], days: 75),
+  'proverbs': (books: [20], days: 31),
   'wisdom': (books: [19, 20], days: 90),
+  'poetry': (books: _range(18, 22), days: 90),
+  'major_prophets': (books: _range(23, 27), days: 60),
+  'minor_prophets': (books: _range(28, 39), days: 30),
+  'prophets': (books: _range(23, 39), days: 90),
 };
 
 String builtInPlanName(String id) => switch (id) {
   'canonical' => i18n().rp_canonical,
   'chrono' => i18n().rp_chrono,
+  'six_months' => i18n().rp_six_months,
+  'two_years' => i18n().rp_two_years,
+  'ninety' => i18n().rp_ninety,
+  'hebrew' => i18n().rp_hebrew,
   'nt' => i18n().rp_nt,
   'gospels' => i18n().rp_gospels,
+  'gospels_acts' => i18n().rp_gospels_acts,
+  'acts' => i18n().rp_acts,
+  'paul' => i18n().rp_paul,
+  'letters' => i18n().rp_letters,
+  'revelation' => i18n().rp_revelation,
+  'genesis' => i18n().rp_genesis,
+  'pentateuch' => i18n().rp_pentateuch,
+  'history' => i18n().rp_history,
+  'kings' => i18n().rp_kings,
+  'job' => i18n().rp_job,
+  'psalms' => i18n().rp_psalms,
+  'proverbs' => i18n().rp_proverbs,
   'wisdom' => i18n().rp_wisdom,
+  'poetry' => i18n().rp_poetry,
+  'major_prophets' => i18n().rp_major_prophets,
+  'minor_prophets' => i18n().rp_minor_prophets,
+  'prophets' => i18n().rp_prophets,
   _ => i18n().rp_custom,
 };
+
+/// Durée d'un plan d'après la quantité voulue : un nombre de jours, ou des chapitres par jour.
+/// Jamais plus de jours que de chapitres.
+int planDays(List<int> books, {required bool perDay, required int amount}) {
+  final chapters = books.fold<int>(0, (sum, b) => sum + bibleChapterCounts[b - 1]);
+  final value = amount < 1 ? 1 : amount;
+  return (perDay ? (chapters / value).ceil() : value).clamp(1, chapters);
+}
+
+/// Lecture personnelle, sans calendrier : on repart toujours du verset qui suit le dernier lu.
+class PersonalReading {
+  PersonalReading(this.item);
+  final EveraryItem item;
+
+  static const String _guid = 'personal-reading';
+
+  BibleRef get next => BibleRef(item.integer('book', 1), item.integer('chapter', 1), item.integer('verse', 1));
+
+  static Future<PersonalReading?> load() async {
+    final item = await EveraryStore.instance.get(_guid);
+    return item == null ? null : PersonalReading(item);
+  }
+
+  /// La prochaine lecture commencera à [ref].
+  static Future<void> startAt(BibleRef ref) async {
+    final item = await EveraryStore.instance.get(_guid) ?? EveraryItem(guid: _guid, type: EveraryTypes.personalReading);
+    item.date = DateFormat('yyyy-MM-dd').format(DateTime.now());
+    item.data.addAll({'book': ref.book, 'chapter': ref.chapter, 'verse': ref.verse ?? 1});
+    await EveraryStore.instance.save(item);
+  }
+
+  /// Lecture terminée sur [last] : reprise au verset suivant, au chapitre suivant s'il le faut.
+  static Future<BibleRef> finishAt(BibleRef last) async {
+    var next = BibleRef(last.book, last.chapter, (last.verse ?? 1) + 1);
+    try {
+      final info = BibleCluesInfo();
+      final segments = await info.getBibleVerseId(last.book, last.chapter, last.verse ?? 1);
+      final id = segments['NWTR']?['start'] ?? 0;
+      final following = id > 0 ? await info.getVerseCoordinates(id + 1) : null;
+      if (following != null) next = BibleRef(following.book, following.chapter, following.verse < 1 ? 1 : following.verse);
+    } catch (_) {}
+    await startAt(next);
+    return next;
+  }
+}
 
 class ReadingPlan {
   ReadingPlan(this.item);
@@ -98,6 +185,9 @@ class ReadingPlan {
     item.data['done'] = read.toList()..sort();
     await EveraryStore.instance.save(item);
   }
+
+  /// Lecture du prochain jour ; null quand le plan est terminé.
+  String? get todayLabel => nextDay == null ? null : label(nextDay!);
 
   Future<bool> openDay(int day) {
     final first = chaptersOf(day).first;
