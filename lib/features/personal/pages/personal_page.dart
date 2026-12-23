@@ -17,7 +17,7 @@ import 'package:everary/data/import_export/userdata_import_export.dart';
 import 'package:everary/data/import_export/userdata_delta_handlers.dart';
 import 'package:everary/data/models/userdata/playlist.dart';
 import 'package:everary/features/backup/pages/transfer_backup_page.dart';
-import 'package:everary/features/personal/pages/me_status_header.dart';
+import 'package:everary/features/jwhub/jwhub_banner.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
@@ -56,8 +56,6 @@ class PersonalPageState extends State<PersonalPage> {
 
   /// false tant que les playlists ne sont pas lues : squelette au lieu du message « aucune playlist ».
   bool playlistsLoaded = false;
-
-  final GlobalKey<MeStatusHeaderState> meStatusHeaderKey = GlobalKey();
 
   @override
   void initState() {
@@ -107,19 +105,11 @@ class PersonalPageState extends State<PersonalPage> {
     setState(() {});
   }
 
-  void clearProfile() {
-    meStatusHeaderKey.currentState?.clearProfile();
-  }
-
   Future<void> refreshPlaylist() async {
     playlists = await UserdataDatabase().getPlaylists(limit: 20);
     playlistsLoaded = true;
     if (!mounted) return;
     setState(() {});
-  }
-
-  Future<void> refreshProfile() async {
-    meStatusHeaderKey.currentState?.loadProfile();
   }
 
   Future<void> refreshTag() async {
@@ -487,9 +477,8 @@ class PersonalPageState extends State<PersonalPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ...PageLayout.personal.arrange({
-            // En-tête : mon nom, prénom et mon statut de prédicateur
-            // (tap = changer de statut / définir un objectif personnalisé)
-            'status': [MeStatusHeader(key: meStatusHeaderKey)],
+            // En-tête : mon compte JW Hub
+            'status': [const JwHubBanner()],
             'study': [const StudySection()],
             'notes': [
             // Header Notes et Catégories

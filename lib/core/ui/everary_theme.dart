@@ -346,7 +346,8 @@ abstract final class EveraryThemes {
       if (background != null) {
         css.write('$body{background-color:${hex(background)} !important;}');
         // La feuille des publications peint aussi l'article : il laisse voir le fond du thème
-        css.write('$body .page article,$body .universal-dialog-window article{background-color:transparent !important;}');
+        css.write('$body .page article,$body .universal-dialog-window article,$body #simple-page article'
+            '{background-color:transparent !important;}');
         css.write('$scopes{--verse-tab-bar-bg:${hex(background)} !important;--dialog-bg:${hex(background)} !important;'
             '--color-surface:${hex(background)} !important;}');
       }

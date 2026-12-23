@@ -18,6 +18,9 @@ import 'package:everary/data/models/publication/pdf_publication.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/data/models/publication/publication_attribute.dart';
 import 'package:everary/data/models/publication/publication_category.dart';
+import 'package:everary/features/jwhub/jwhub_docs.dart';
+import 'package:everary/features/jwhub/jwhub_docs_page.dart';
+import 'package:everary/features/jwhub/jwhub_service.dart';
 import 'package:everary/features/library/controllers/publications_items_controller.dart';
 import 'package:everary/features/library/widgets/rectangle_pdf_item.dart';
 import 'package:everary/features/library/widgets/rectangle_publication_item.dart';
@@ -42,6 +45,12 @@ class _PublicationsItemsPageState extends State<PublicationsItemsPage> {
   late final PublicationsItemsController _model;
   final _pageTitle = ValueNotifier<String>('');
   Timer? _searchDebounce;
+  final _query = ValueNotifier<String>('');
+
+  /// Catégorie identique de JW Documents, si le compte est connecté.
+  late final JwDocsCategory? _docs = JwHubService.instance.isConnected
+      ? kJwDocsCategories.where((c) => c.categoryId == widget.category.id).firstOrNull
+      : null;
 
   @override
   void initState() {
@@ -63,6 +72,7 @@ class _PublicationsItemsPageState extends State<PublicationsItemsPage> {
     PdfPublicationsDatabase().revision.removeListener(_onPdfsChanged);
     _searchDebounce?.cancel();
     _pageTitle.dispose();
+    _query.dispose();
     _model.dispose();
     super.dispose();
   }
@@ -80,12 +90,16 @@ class _PublicationsItemsPageState extends State<PublicationsItemsPage> {
 
   void _onSearchChanged(String text) {
     _searchDebounce?.cancel();
-    _searchDebounce = Timer(const Duration(milliseconds: 150), () => _model.filterPublications(text));
+    _searchDebounce = Timer(const Duration(milliseconds: 150), () {
+      _model.filterPublications(text);
+      _query.value = text;
+    });
   }
 
   void _onSearchSubmit(String text) {
     _searchDebounce?.cancel();
     _model.filterPublications(text);
+    _query.value = text;
   }
 
   Future<void> _downloadAll(Iterable<Publication> publications) async {
@@ -195,16 +209,27 @@ class _PublicationsItemsPageState extends State<PublicationsItemsPage> {
               ),
             ],
           ),
-          body: _PublicationsItemsBody(
-            itemsController: _model,
-            fallbackLanguage: widget.mepsLanguage,
-            icon: widget.category.icon,
-            onDownloadAll: _downloadAll,
-          ),
+          body: _docs == null
+              ? _body(null, null)
+              : JwDocsLoader(url: _docs.url, builder: (context, data, status) => _body(data, status)),
         );
       },
     );
   }
+
+  Widget _body(JwDocsData? online, Widget? onlineStatus) => ValueListenableBuilder<String>(
+        valueListenable: _query,
+        builder: (context, query, _) => _PublicationsItemsBody(
+          itemsController: _model,
+          fallbackLanguage: widget.mepsLanguage,
+          icon: widget.category.icon,
+          categoryId: widget.category.id,
+          onDownloadAll: _downloadAll,
+          online: online,
+          onlineStatus: onlineStatus,
+          query: query,
+        ),
+      );
 }
 
 // --- CORPS ---
@@ -213,13 +238,21 @@ class _PublicationsItemsBody extends StatelessWidget {
   final PublicationsItemsController itemsController;
   final MepsLanguage fallbackLanguage;
   final IconData? icon;
+  final int categoryId;
   final Future<void> Function(Iterable<Publication>) onDownloadAll;
+  final JwDocsData? online;
+  final Widget? onlineStatus;
+  final String query;
 
   const _PublicationsItemsBody({
     required this.itemsController,
     required this.fallbackLanguage,
     required this.icon,
+    required this.categoryId,
     required this.onDownloadAll,
+    this.online,
+    this.onlineStatus,
+    this.query = '',
   });
 
   @override
@@ -248,7 +281,7 @@ class _PublicationsItemsBody extends StatelessWidget {
           final List<PublicationAttribute> sections = {...displayMap.keys, ...pdfMap.keys}.toList()
             ..sort((a, b) => a.id.compareTo(b.id));
 
-          if (sections.isEmpty) {
+          if (sections.isEmpty && onlineStatus == null) {
             return emptyStateWidget(
               itemsController.isSearching ? i18n().search_results_none : i18n().message_no_items_publications,
               icon ?? JwIcons.publications_pile,
@@ -320,6 +353,10 @@ class _PublicationsItemsBody extends StatelessWidget {
                   ),
                 );
               }
+
+              // Documents JW de la même catégorie, à la suite des publications
+              if (online != null) slivers.addAll(jwDocsSlivers(context, online!.sections, icon ?? JwIcons.publications_pile, categoryId, query: query));
+              if (onlineStatus != null && online == null) slivers.add(SliverToBoxAdapter(child: onlineStatus));
 
               return CustomScrollView(slivers: slivers);
             },

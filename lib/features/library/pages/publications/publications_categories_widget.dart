@@ -5,6 +5,9 @@ import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/data/models/publication/publication_category.dart';
 import 'package:everary/data/services/app_data_service.dart';
+import 'package:everary/features/jwhub/jwhub_docs.dart';
+import 'package:everary/features/jwhub/jwhub_docs_page.dart';
+import 'package:everary/features/jwhub/jwhub_service.dart';
 import 'package:everary/features/library/pages/publications/publications_items_page.dart';
 import 'package:everary/features/library/pages/publications/publications_subcategories_page.dart';
 import 'package:everary/features/library/widgets/responsive_categories_wrap_layout.dart';
@@ -26,10 +29,12 @@ class _PublicationsCategoriesWidgetState extends State<PublicationsCategoriesWid
   Widget build(BuildContext context) {
     super.build(context); // obligatoire avec AutomaticKeepAliveClientMixin
 
-    return ValueListenableBuilder<List<PublicationCategory>>(
-      valueListenable: AppDataService().publicationsCategories,
-      builder: (context, categories, _) {
-        if (categories.isEmpty) return const SizedBox.shrink();
+    return ListenableBuilder(
+      listenable: Listenable.merge([AppDataService().publicationsCategories, JwHubService.instance]),
+      builder: (context, _) {
+        final categories = AppDataService().publicationsCategories.value;
+        final bool connected = JwHubService.instance.isConnected;
+        if (categories.isEmpty && !connected) return const SizedBox.shrink();
 
         return ResponsiveCategoriesWrapLayout(
           textDirection: EverarySettings().libraryLanguage.value.isRtl
@@ -38,6 +43,23 @@ class _PublicationsCategoriesWidgetState extends State<PublicationsCategoriesWid
           children: [
             for (final category in categories)
               _CategoryTile(key: ObjectKey(category), category: category),
+            // Catégories de JW Documents absentes du catalogue ; les catégories
+            // identiques sont réunies dans la page des publications
+            if (connected)
+              for (final docs in kJwDocsCategories)
+                if (docs.categoryId == null)
+                  _CategoryCard(
+                    key: ValueKey(docs.id),
+                    icon: docs.icon,
+                    name: Future.value(docs.name),
+                    initialName: docs.name,
+                    onTap: () => showPage(JwDocsPage(title: docs.name, url: docs.url, icon: docs.icon, categoryId: docs.pdfCategoryId)),
+                  )
+                else if (!categories.any((c) => c.id == docs.categoryId))
+                  _CategoryTile(
+                    key: ValueKey(docs.id),
+                    category: PublicationCategory.all.firstWhere((c) => c.id == docs.categoryId),
+                  ),
           ],
         );
       },
@@ -93,6 +115,23 @@ class _CategoryTileState extends State<_CategoryTile> {
   }
 
   @override
+  Widget build(BuildContext context) => _CategoryCard(
+        icon: widget.category.icon,
+        name: _nameFuture,
+        initialName: widget.category.getName(),
+        onTap: _onTap,
+      );
+}
+
+class _CategoryCard extends StatelessWidget {
+  final IconData icon;
+  final Future<String> name;
+  final String initialName;
+  final VoidCallback onTap;
+
+  const _CategoryCard({super.key, required this.icon, required this.name, required this.initialName, required this.onTap});
+
+  @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final Color backgroundColor = isDark ? AppColors.grey282828 : AppColors.white;
@@ -118,21 +157,21 @@ class _CategoryTileState extends State<_CategoryTile> {
           : null,
       clipBehavior: jw ? Clip.antiAlias : Clip.none,
       child: InkWell(
-        onTap: _onTap,
+        onTap: onTap,
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: padding),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Icon(widget.category.icon, size: iconSize, color: jw ? accent : iconColor),
+              Icon(icon, size: iconSize, color: jw ? accent : iconColor),
               SizedBox(width: jw ? 18.0 : 25.0),
               Expanded(
                 child: FutureBuilder<String>(
-                  future: _nameFuture,
-                  initialData: widget.category.getName(), // affiché tout de suite
+                  future: name,
+                  initialData: initialName, // affiché tout de suite
                   builder: (context, snapshot) {
                     return Text(
-                      snapshot.data ?? widget.category.getName(),
+                      snapshot.data ?? initialName,
                       style: TextStyle(color: textColor, fontSize: fontSize, fontWeight: jw ? FontWeight.w500 : null),
                       overflow: TextOverflow.ellipsis,
                       maxLines: 1,

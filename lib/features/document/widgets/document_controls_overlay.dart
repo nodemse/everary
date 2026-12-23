@@ -35,6 +35,8 @@ import 'package:everary/features/audio/controllers/media_player.dart';
 import 'package:everary/data/meps/meps_languages.dart';
 import 'package:everary/data/models/media/media.dart';
 import 'package:everary/data/online/wol_service.dart';
+import 'package:everary/features/jwhub/jwhub_files.dart';
+import 'package:everary/features/jwhub/jwhub_reader.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/data/models/userdata/note.dart';
 import 'package:everary/features/document/models/document.dart';
@@ -126,6 +128,21 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
         icon: const Icon(JwIcons.text_size),
         onPressed: (anchorContext) => showFontSizeDialog(context, _controller),
       ),
+    ];
+  }
+
+  /// Fichiers (PDF, JWPUB, Word, vidéo...) joints à un article de JW Documents.
+  List<IconTextButton> _jwDownloadActions() {
+    if (widget.publication.keySymbol != 'jwdocs') return const [];
+    final joined = jwArticleFiles[_currentDocument?.mepsDocumentId];
+    if (joined == null) return const [];
+    return [
+      for (final url in joined.files)
+        IconTextButton(
+          text: 'Télécharger ${jwFileLabel(url)}',
+          icon: Icon(jwFileIcon(url)),
+          onPressed: (anchorContext) => downloadAndOpenJwFile(context, url, title: joined.title, categoryId: joined.categoryId),
+        ),
     ];
   }
 
@@ -532,6 +549,7 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                   totalMatches: totalMatchesNotifier,
                   currentMatchIndex: matchIndexNotifier,
                   additionalActions: widget.isAlert ? _alertActions() : [
+                    ..._jwDownloadActions(),
                     if (_hasSignVideo)
                       IconTextButton(
                         text: i18n().action_view_source,

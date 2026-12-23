@@ -697,6 +697,7 @@ class _SubtitlesPageState extends State<SubtitlesPage>
                     'colorIndex': webViewData.colorIndex,
                     'wordsSelected': widget.query?.split(' '),
                     'pageKind': 'subtitles',
+                    'themeCss': EveraryThemes.webCss(),
                   };
 
                   final jsonConfigs = jsonEncode(map);

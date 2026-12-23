@@ -278,7 +278,6 @@ class UserdataDatabase {
 
     if(GlobalKeyService.personalKey.currentState != null) {
       GlobalKeyService.personalKey.currentState!.clearPlaylist();
-      GlobalKeyService.personalKey.currentState!.clearProfile();
     }
 
     if(GlobalKeyService.predicationKey.currentState != null) {
@@ -306,7 +305,6 @@ class UserdataDatabase {
 
     if(GlobalKeyService.personalKey.currentState != null) {
       GlobalKeyService.personalKey.currentState!.refreshPlaylist();
-      GlobalKeyService.personalKey.currentState!.refreshProfile();
     }
 
     if(GlobalKeyService.predicationKey.currentState != null) {

@@ -2072,6 +2072,7 @@ function initFromFlutterSubtitles(data) {
 
         document.body.style.fontSize = `${fontSize}px`;
         document.body.classList.add(isDark ? 'cc-theme--dark' : 'cc-theme--light');
+        setThemeCss(data.themeCss);
         document.body.classList.add('jw-new-design'); // design des fenêtres : toujours le nouveau (plus d'option)
         firstDialogDocked = !!data.firstDialogDocked;
         progressiveBars = !isDesktop && !!data.progressiveBars;

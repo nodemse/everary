@@ -543,6 +543,7 @@ class _LyricsPageState extends State<LyricsPage> with WebviewReaderActions<Lyric
                     'colorIndex': webViewData.colorIndex,
                     'wordsSelected': widget.query.split(' '),
                     'pageKind': 'lyrics',
+                    'themeCss': EveraryThemes.webCss(),
                   };
               
                   final jsonConfigs = jsonEncode(map);

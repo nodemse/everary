@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.5.6 (23/12/2026)](#v256-23122026)
 - [v2.5.5 (23/12/2026)](#v255-23122026)
 - [v2.5.4 (23/12/2026)](#v254-23122026)
 - [v2.5.3 (23/12/2026)](#v253-23122026)
@@ -91,6 +92,15 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.5.6 (23/12/2026)
+
+- **JW Hub** : connectez-vous depuis la page Personnel pour y voir votre profil et vos évènements (en français).
+- **Assemblées** : la semaine d'une assemblée, son programme remplace les réunions.
+- **JW Documents** : une fois connecté, les documents apparaissent dans les catégories des publications et s'ouvrent dans le lecteur ; les fichiers joints se téléchargent depuis le menu du document.
+- **Sous-titres et paroles** : le fond suit le thème.
 
 ---
 

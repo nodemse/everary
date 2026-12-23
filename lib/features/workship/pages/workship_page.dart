@@ -37,6 +37,8 @@ import 'package:everary/features/workship/pages/brothers_and_sisters_page.dart';
 import 'package:everary/features/workship/pages/congregations_page.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:everary/features/widgets/services/home_widget_sync.dart';
+import 'package:everary/features/jwhub/jwhub_page.dart';
+import 'package:everary/features/jwhub/jwhub_service.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/dialogs/app_dialogs.dart';
@@ -543,8 +545,12 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
     final bool hasMemorialWeekend = memorialDay != null && memorialDay.weekday >= DateTime.saturday;
 
     return ListenableBuilder(
-      listenable: PageLayout.worship.changes,
-      builder: (context, _) => Column(
+      listenable: Listenable.merge([PageLayout.worship.changes, JwHubService.instance]),
+      builder: (context, _) {
+      // Semaine d'assemblée (calendrier JW Hub) : le programme remplace les réunions
+      final JwHubEvent? assembly = JwHubService.instance.assemblyInWeekOf(weekDate);
+
+      return Column(
       children: [
         ...PageLayout.worship.arrange({
         'congregation': [ValueListenableBuilder(
@@ -553,7 +559,9 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
             return ValueListenableBuilder(
               valueListenable: _congregationValue,
               builder: (context, congregation, child) {
-                if (congregation == null || congregation.nextMeeting(dateValue) == null) {
+                if (congregation == null ||
+                    congregation.nextMeeting(dateValue) == null ||
+                    JwHubService.instance.assemblyInWeekOf(dateValue) != null) {
                   return const SizedBox.shrink();
                 }
                 final nextMeeting = congregation.nextMeeting(dateValue)!;
@@ -683,8 +691,10 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
         const SizedBox(height: AppSpacing.s8),
         ],
         'prep': [
-        const MeetingPrepCard(),
-        const SizedBox(height: AppSpacing.s15),
+        if (assembly == null) ...[
+          const MeetingPrepCard(),
+          const SizedBox(height: AppSpacing.s15),
+        ],
         ],
         'midweek': [
         if (memorialDay != null) ...[
@@ -693,7 +703,10 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
         ],
         // Semaine du Mémorial : pas de réunion le jour où il tombe
         // (jour de semaine → pas de réunion de semaine ; week-end → pas de réunion du weekend)
-        if (!hasMemorialMidweek) ...[
+        if (assembly != null) ...[
+          _buildAssemblyWeek(context, assembly),
+          const SizedBox(height: 25),
+        ] else if (!hasMemorialMidweek) ...[
           _buildMeetingCard(
             context: context,
             title: i18n().navigation_workship_life_and_ministry,
@@ -704,7 +717,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
         ],
         ],
         'weekend': [
-        if (!hasMemorialWeekend) ...[
+        if (assembly == null && !hasMemorialWeekend) ...[
           _buildMeetingCard(
             context: context,
             title: i18n().navigation_workship_watchtower_study,
@@ -730,7 +743,31 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
         }),
         CustomizeLayoutButton(PageLayout.worship),
       ],
-    ),
+    );
+    },
+    );
+  }
+
+  /// Programme de l'assemblée de la semaine affichée.
+  Widget _buildAssemblyWeek(BuildContext context, JwHubEvent assembly) {
+    final Widget program = assembly.isConvention
+        ? _isConventionContentIsDownload(context)
+        : assembly.isCircuitAssemblyBr
+            ? _isCircuitBrContentIsDownload(context)
+            : _isCircuitCoContentIsDownload(context);
+
+    return _buildMeetingCard(
+      context: context,
+      title: assembly.label,
+      icon: JwIcons.arena,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text([formatJwHubEventDates(assembly), assembly.title, assembly.location].where((e) => e.isNotEmpty).join('\n')),
+          const SizedBox(height: AppSpacing.s15),
+          program,
+        ],
+      ),
     );
   }
 

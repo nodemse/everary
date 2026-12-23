@@ -7,6 +7,7 @@ import 'package:webview_plus/webview_plus.dart';
 
 import 'package:everary/app/services/system/deeplink_service.dart';
 import 'package:everary/app/services/system/global_key_service.dart';
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/core/utils/platform_utils.dart';
 import 'package:everary/core/webview/webview_settings_service.dart';
 import 'package:everary/i18n/i18n.dart';
@@ -107,14 +108,22 @@ String getInitialCss(BuildContext context, {bool isWhite = true, bool? isDark}) 
 // elles (le plugin compare une empreinte de ces paramètres).
 
 /// Couleur de la page de lecture (= celle du loader des pages concernées).
-Color getDocumentBackgroundColor({bool? isDark}) =>
-    getWebviewInitialColor(isDark: isDark ?? isDocumentThemeDark());
+Color getDocumentBackgroundColor({bool? isDark}) {
+  final dark = isDark ?? isDocumentThemeDark();
+  return (dark ? EveraryThemes.current.dark : EveraryThemes.current.light).background ??
+      getWebviewInitialColor(isDark: dark);
+}
 
-WebviewSettings getDocumentWebviewSettings({bool? isDark}) =>
-    getWebViewSettings(isDark: isDark ?? isDocumentThemeDark());
+WebviewSettings getDocumentWebviewSettings({bool? isDark}) => getWebViewSettings(
+      isDark: isDark ?? isDocumentThemeDark(),
+      backgroundColor: getDocumentBackgroundColor(isDark: isDark),
+    );
 
-String getDocumentWebviewCss(BuildContext context, {bool? isDark}) =>
-    getInitialCss(context, isDark: isDark ?? isDocumentThemeDark());
+String getDocumentWebviewCss(BuildContext context, {bool? isDark}) => """
+    body, html {
+      background-color: ${EveraryThemes.webBackground(isDark ?? isDocumentThemeDark())};
+    }
+  """;
 
 // -- Page de note (NoteView.html) ----------------------------------------------
 //
