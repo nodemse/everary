@@ -12499,6 +12499,36 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Dernier verset lu'**
   String get rp_finish_verse;
+
+  /// No description provided for @mem_suggestions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versets très connus à apprendre'**
+  String get mem_suggestions;
+
+  /// No description provided for @mem_other.
+  ///
+  /// In fr, this message translates to:
+  /// **'D’autres'**
+  String get mem_other;
+
+  /// No description provided for @terr_ongoing.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get terr_ongoing;
+
+  /// No description provided for @terr_finished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminé'**
+  String get terr_finished;
+
+  /// No description provided for @terr_go.
+  ///
+  /// In fr, this message translates to:
+  /// **'Y aller'**
+  String get terr_go;
 }
 
 class _AppLocalizationsDelegate

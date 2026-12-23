@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
@@ -36,6 +37,33 @@ Future<EveraryItem?> editTerritory(BuildContext context, [EveraryItem? existing]
   // Tri naturel : 2 avant 10
   item.position = int.tryParse(RegExp(r'\d+').firstMatch(item.text('number'))?.group(0) ?? '') ?? 0;
   return EveraryStore.instance.save(item);
+}
+
+/// Un territoire est « en cours » tant qu'il n'est pas marqué terminé.
+bool isTerritoryDone(EveraryItem territory) => territory.flag('finished');
+
+Future<void> setTerritoryDone(EveraryItem territory, bool done) async {
+  territory.data['finished'] = done;
+  territory.date = DateTime.now().toIso8601String();
+  await EveraryStore.instance.save(territory);
+}
+
+/// Ouvre l'itinéraire dans Google Maps, vers une position ou une adresse.
+Future<void> openDirections(String destination) => launchUrl(
+  Uri.https('www.google.com', '/maps/dir/', {'api': '1', 'destination': destination}),
+  mode: LaunchMode.externalApplication,
+);
+
+/// Destination d'un territoire : le centre de la zone, sinon la première adresse, sinon son nom.
+String territoryDestination(EveraryItem territory, List<EveraryItem> addresses) {
+  final zone = territory.list<dynamic>('polygon');
+  if (zone.isNotEmpty) {
+    double mean(int axis) => zone.fold<double>(0, (sum, point) => sum + (point[axis] as num).toDouble()) / zone.length;
+    return '${mean(0)},${mean(1)}';
+  }
+  final placed = addresses.where((a) => a.decimal('lat') != null).firstOrNull;
+  if (placed != null) return '${placed.decimal('lat')},${placed.decimal('lng')}';
+  return addresses.firstOrNull?.text('street') ?? territory.text('name');
 }
 
 class TerritoryPage extends StatelessWidget {
@@ -79,14 +107,9 @@ class TerritoryPage extends StatelessWidget {
               final list = addresses[territory.guid] ?? const <EveraryItem>[];
               final visited = list.where((a) => a.status != 0).length;
               final number = territory.text('number');
-              final state = territory.status == 1
-                  ? [territory.text('assignee'), i18n().terr_out(formatItemDate(context, territory.date))]
-                      .where((s) => s.isNotEmpty)
-                      .join(' · ')
-                  : i18n().terr_available;
+              final done = isTerritoryDone(territory);
+              final state = done ? i18n().terr_finished : i18n().terr_ongoing;
               final count = list.isEmpty ? i18n().terr_no_address : i18n().terr_progress('$visited', '${list.length}');
-              final due = DateTime.tryParse(territory.text('dueDate'));
-              final late = territory.status == 1 && due != null && due.isBefore(DateTime.now());
               return EveraryTile(
                 leading: Container(
                   width: kPredicationCardHeight,
@@ -94,7 +117,7 @@ class TerritoryPage extends StatelessWidget {
                   alignment: Alignment.center,
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                    color: (late ? Colors.orange : Theme.of(context).primaryColor).withValues(alpha: 0.15),
+                    color: (done ? addressStatusColors[2] : Theme.of(context).primaryColor).withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(AppRadius.r10),
                   ),
                   child: FittedBox(child: Text(number, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold))),

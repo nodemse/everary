@@ -2014,5 +2014,10 @@
   "rp_personal_invalid": "Reference not recognised",
   "rp_personal_next": "Next reading: {ref}",
   "rp_finish_here": "Finish at this verse",
-  "rp_finish_verse": "Last verse read"
+  "rp_finish_verse": "Last verse read",
+  "mem_suggestions": "Well-known verses to learn",
+  "mem_other": "Others",
+  "terr_ongoing": "In progress",
+  "terr_finished": "Finished",
+  "terr_go": "Go there"
 }

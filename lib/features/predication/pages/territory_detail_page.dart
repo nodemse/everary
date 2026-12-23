@@ -2,9 +2,7 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:intl/intl.dart';
 import 'package:path/path.dart' as p;
-import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
 
 import 'package:everary/app/services/system/path_service.dart';
@@ -76,13 +74,9 @@ Map<String, VoidCallback> addressActions(BuildContext context, EveraryItem addre
         },
     i18n().action_edit: () => editAddress(context, address.parentGuid!, existing: address),
     i18n().terr_place_on_map: () => showPage(TerritoryMapPage(territoryGuid: address.parentGuid, placeAddressGuid: address.guid)),
-    i18n().terr_directions: () {
+    i18n().terr_go: () {
       final lat = address.decimal('lat');
-      final destination = lat != null ? '$lat,${address.decimal('lng')}' : address.text('street');
-      launchUrl(
-        Uri.https('www.openstreetmap.org', lat != null ? '/directions' : '/search', lat != null ? {'to': destination} : {'query': destination}),
-        mode: LaunchMode.externalApplication,
-      );
+      openDirections(lat != null ? '$lat,${address.decimal('lng')}' : address.text('street'));
     },
     i18n().terr_to_visit: () async {
       final name = address.text('name').trim();
@@ -107,56 +101,10 @@ class TerritoryDetailPage extends StatelessWidget {
   const TerritoryDetailPage({super.key, required this.guid});
   final String guid;
 
-  Future<(EveraryItem?, List<EveraryItem>, List<EveraryItem>)> _load() async => (
+  Future<(EveraryItem?, List<EveraryItem>)> _load() async => (
     await EveraryStore.instance.get(guid),
     await EveraryStore.instance.list(EveraryTypes.address, parent: guid),
-    await EveraryStore.instance.list(EveraryTypes.territoryLog, parent: guid),
   );
-
-  String get _today => DateFormat('yyyy-MM-dd').format(DateTime.now());
-
-  Future<void> _checkout(BuildContext context, EveraryItem territory) async {
-    final values = await showEveraryForm(
-      context,
-      title: i18n().terr_checkout,
-      fields: [
-        FormFieldSpec('assignee', i18n().terr_assignee, initial: territory.text('assignee')),
-        FormFieldSpec('date', i18n().terr_checkout_date, kind: FieldKind.date, required: true, initial: _today),
-        FormFieldSpec('dueDate', i18n().terr_due_date, kind: FieldKind.date,
-            initial: DateFormat('yyyy-MM-dd').format(DateTime.now().add(const Duration(days: 120)))),
-      ],
-    );
-    if (values == null) return;
-    territory.status = 1;
-    territory.date = values['date'] as String;
-    territory.data['assignee'] = values['assignee'];
-    territory.data['dueDate'] = values['dueDate'];
-    await EveraryStore.instance.save(EveraryItem(
-      type: EveraryTypes.territoryLog,
-      parentGuid: guid,
-      date: territory.date,
-      data: {'assignee': values['assignee']},
-    ), notify: false);
-    await EveraryStore.instance.save(territory);
-  }
-
-  Future<void> _return(BuildContext context, EveraryItem territory) async {
-    final values = await showEveraryForm(
-      context,
-      title: i18n().terr_return,
-      fields: [FormFieldSpec('returned', i18n().terr_returned_date, kind: FieldKind.date, required: true, initial: _today)],
-    );
-    if (values == null) return;
-    final logs = await EveraryStore.instance.list(EveraryTypes.territoryLog, parent: guid);
-    for (final log in logs.where((l) => l.status == 0)) {
-      log.status = 1;
-      log.data['returned'] = values['returned'];
-      await EveraryStore.instance.save(log, notify: false);
-    }
-    territory.status = 0;
-    territory.data.remove('dueDate');
-    await EveraryStore.instance.save(territory);
-  }
 
   Future<void> _pickPhoto(EveraryItem territory) async {
     final picked = await ImagePicker().pickImage(source: ImageSource.gallery, maxWidth: 2400, imageQuality: 88);
@@ -173,7 +121,7 @@ class TerritoryDetailPage extends StatelessWidget {
     return EveraryListBuilder(
       load: _load,
       builder: (context, data) {
-        final (territory, addresses, logs) = data;
+        final (territory, addresses) = data;
         if (territory == null) {
           return EveraryPage(title: i18n().predication_territories, body: const SizedBox.shrink());
         }
@@ -218,13 +166,15 @@ class TerritoryDetailPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(
-                      territory.status == 1 ? i18n().terr_out(formatItemDate(context, territory.date)) : i18n().terr_available,
-                      style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+                    SegmentedButton<bool>(
+                      segments: [
+                        ButtonSegment(value: false, label: Text(i18n().terr_ongoing), icon: const Icon(JwIcons.clock)),
+                        ButtonSegment(value: true, label: Text(i18n().terr_finished), icon: const Icon(JwIcons.check)),
+                      ],
+                      selected: {isTerritoryDone(territory)},
+                      showSelectedIcon: false,
+                      onSelectionChanged: (value) => setTerritoryDone(territory, value.first),
                     ),
-                    if (territory.status == 1 && territory.text('assignee').isNotEmpty) Text(territory.text('assignee')),
-                    if (territory.status == 1 && territory.text('dueDate').isNotEmpty)
-                      Text(i18n().terr_due(formatItemDate(context, territory.text('dueDate'))), style: TextStyle(color: subduedColor(context))),
                     if (addresses.isNotEmpty) ...[
                       const SizedBox(height: AppSpacing.s12),
                       EveraryProgress(value: done / addresses.length, label: i18n().terr_progress('$done', '${addresses.length}')),
@@ -238,9 +188,15 @@ class TerritoryDetailPage extends StatelessWidget {
                       spacing: AppSpacing.s8,
                       runSpacing: AppSpacing.s8,
                       children: [
-                        FilledButton(
-                          onPressed: () => territory.status == 1 ? _return(context, territory) : _checkout(context, territory),
-                          child: Text(territory.status == 1 ? i18n().terr_return : i18n().terr_checkout),
+                        FilledButton.icon(
+                          icon: const Icon(JwIcons.square_arrow_up_right),
+                          label: Text(i18n().terr_go),
+                          onPressed: () => openDirections(territoryDestination(territory, addresses)),
+                        ),
+                        OutlinedButton.icon(
+                          icon: const Icon(JwIcons.pencil),
+                          label: Text(i18n().terr_draw),
+                          onPressed: () => showPage(TerritoryMapPage(territoryGuid: guid, draw: true)),
                         ),
                         OutlinedButton(
                           onPressed: () => _pickPhoto(territory),
@@ -291,19 +247,6 @@ class TerritoryDetailPage extends StatelessWidget {
                   trailing: EveraryMenu(entries: addressActions(context, address)),
                   onTap: () => editAddress(context, guid, existing: address),
                 ),
-              if (logs.isNotEmpty) ...[
-                EverarySectionTitle(i18n().terr_history),
-                for (final log in logs.reversed)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s4),
-                    child: Text(
-                      log.status == 1
-                          ? i18n().terr_history_line(log.text('assignee'), formatItemDate(context, log.date), formatItemDate(context, log.text('returned')))
-                          : i18n().terr_history_open(log.text('assignee'), formatItemDate(context, log.date)),
-                      style: TextStyle(color: subduedColor(context)),
-                    ),
-                  ),
-              ],
             ],
           ),
         );

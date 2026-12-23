@@ -6876,4 +6876,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get rp_finish_verse => 'Dernier verset lu';
+
+  @override
+  String get mem_suggestions => 'Versets très connus à apprendre';
+
+  @override
+  String get mem_other => 'D’autres';
+
+  @override
+  String get terr_ongoing => 'En cours';
+
+  @override
+  String get terr_finished => 'Terminé';
+
+  @override
+  String get terr_go => 'Y aller';
 }

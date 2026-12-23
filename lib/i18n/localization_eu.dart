@@ -6851,4 +6851,19 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get rp_finish_verse => 'Last verse read';
+
+  @override
+  String get mem_suggestions => 'Well-known verses to learn';
+
+  @override
+  String get mem_other => 'Others';
+
+  @override
+  String get terr_ongoing => 'In progress';
+
+  @override
+  String get terr_finished => 'Finished';
+
+  @override
+  String get terr_go => 'Go there';
 }

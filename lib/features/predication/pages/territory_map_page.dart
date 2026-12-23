@@ -11,6 +11,7 @@ import 'package:everary/core/utils/network_utils.dart';
 import 'package:everary/data/everary/everary_item.dart';
 import 'package:everary/data/everary/everary_store.dart';
 import 'package:everary/features/predication/pages/territory_detail_page.dart';
+import 'package:everary/features/predication/pages/territory_page.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/dialogs/app_dialogs.dart';
@@ -23,7 +24,10 @@ const String _userAgentPackage = 'app.nodemse.everary';
 
 /// Carte OpenStreetMap d'un territoire (ou de tous) : zones dessinées et adresses.
 class TerritoryMapPage extends StatefulWidget {
-  const TerritoryMapPage({super.key, this.territoryGuid, this.placeAddressGuid});
+  const TerritoryMapPage({super.key, this.territoryGuid, this.placeAddressGuid, this.draw = false});
+
+  /// Ouvre directement en mode « tracer la zone ».
+  final bool draw;
 
   final String? territoryGuid;
 
@@ -68,11 +72,13 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
       addresses = addresses.where((a) => a.parentGuid == widget.territoryGuid).toList();
     }
     if (!mounted) return;
+    final startDrawing = widget.draw && !_loaded;
     setState(() {
       _territories = territories;
       _addresses = addresses;
       _loaded = true;
     });
+    if (startDrawing && territories.isNotEmpty) _startDrawing();
   }
 
   List<LatLng> _polygonOf(EveraryItem territory) => [
@@ -258,8 +264,8 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
                           if (!(_drawing && territory.guid == widget.territoryGuid) && _polygonOf(territory).length > 2)
                             Polygon(
                               points: _polygonOf(territory),
-                              color: (territory.status == 1 ? Colors.orange : color).withValues(alpha: 0.18),
-                              borderColor: territory.status == 1 ? Colors.orange : color,
+                              color: (isTerritoryDone(territory) ? addressStatusColors[2] : color).withValues(alpha: 0.18),
+                              borderColor: isTerritoryDone(territory) ? addressStatusColors[2] : color,
                               borderStrokeWidth: 3,
                               label: widget.territoryGuid == null ? territory.text('number') : null,
                               labelStyle: const TextStyle(color: Colors.black, fontSize: 18, fontWeight: FontWeight.bold),
@@ -333,6 +339,12 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
                   bottom: AppSpacing.s12,
                   child: Column(
                     children: [
+                      if (single != null)
+                        _drawing
+                            ? _button(JwIcons.check, i18n().terr_draw_save, _saveDrawing)
+                            : _button(JwIcons.pencil, i18n().terr_draw, _startDrawing),
+                      if (single != null && !_drawing)
+                        _button(JwIcons.square_arrow_up_right, i18n().terr_go, () => openDirections(territoryDestination(single, _addresses))),
                       _button(JwIcons.magnifying_glass, i18n().terr_search_place, _search),
                       _button(JwIcons.compass, i18n().terr_my_location, _locate),
                       _button(JwIcons.plus, '+', () => _controller.move(_controller.camera.center, _controller.camera.zoom + 1)),

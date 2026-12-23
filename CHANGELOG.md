@@ -91,6 +91,18 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 
 ---
 
+## v2.5.1 (23/12/2026)
+
+- **Réunions** – Les heures de passage (1 h 45) s'affichent dans le cahier « Vie et ministère ». La préparation ne garde que les parties à remplir ou avec vidéo, l'étude biblique avec ses liens, et La Tour de Garde se coche d'après les surlignages.
+- **Lecture de la Bible** – Beaucoup plus de plans, par durée ou par chapitres par jour ; lecture personnelle avec « Finir à ce verset ».
+- **Étude personnelle** – La page Personnel montre les dernières activités ; un tap sur le titre ouvre tous les outils.
+- **Mémorisation** – Suggestions de versets parmi les plus cités.
+- **Recherche** – Une seule recherche, qui trouve aussi les versets et les fonctions.
+- **Territoires** – « En cours » ou « Terminé », zone à tracer et bouton « Y aller » vers Google Maps.
+- **Apparence** – Couleurs du thème respectées en mode classique, menu « ⋯ » de la couleur des autres icônes, accueil sans « Reprendre la lecture ».
+
+---
+
 ## v2.5.0 (23/12/2026)
 
 > Les nouveaux textes sont en français et en anglais ; les autres langues affichent l'anglais.

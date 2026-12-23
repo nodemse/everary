@@ -2052,5 +2052,10 @@
   "rp_personal_next": "Prochaine lecture : {ref}",
   "@rp_personal_next": {"placeholders": {"ref": {"type": "String"}}},
   "rp_finish_here": "Finir à ce verset",
-  "rp_finish_verse": "Dernier verset lu"
+  "rp_finish_verse": "Dernier verset lu",
+  "mem_suggestions": "Versets très connus à apprendre",
+  "mem_other": "D’autres",
+  "terr_ongoing": "En cours",
+  "terr_finished": "Terminé",
+  "terr_go": "Y aller"
 }

@@ -6562,6 +6562,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get rp_finish_verse => 'Last verse read';
+
+  @override
+  String get mem_suggestions => 'Well-known verses to learn';
+
+  @override
+  String get mem_other => 'Others';
+
+  @override
+  String get terr_ongoing => 'In progress';
+
+  @override
+  String get terr_finished => 'Finished';
+
+  @override
+  String get terr_go => 'Go there';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -13084,6 +13099,21 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get rp_finish_verse => 'Last verse read';
+
+  @override
+  String get mem_suggestions => 'Well-known verses to learn';
+
+  @override
+  String get mem_other => 'Others';
+
+  @override
+  String get terr_ongoing => 'In progress';
+
+  @override
+  String get terr_finished => 'Finished';
+
+  @override
+  String get terr_go => 'Go there';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -19606,4 +19636,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get rp_finish_verse => 'Last verse read';
+
+  @override
+  String get mem_suggestions => 'Well-known verses to learn';
+
+  @override
+  String get mem_other => 'Others';
+
+  @override
+  String get terr_ongoing => 'In progress';
+
+  @override
+  String get terr_finished => 'Finished';
+
+  @override
+  String get terr_go => 'Go there';
 }

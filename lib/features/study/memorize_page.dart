@@ -8,6 +8,7 @@ import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/everary/bible_ref.dart';
 import 'package:everary/data/everary/everary_item.dart';
 import 'package:everary/data/everary/everary_store.dart';
+import 'package:everary/features/study/verse_suggestions.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/dialogs/everary_form.dart';
@@ -58,14 +59,17 @@ class MemorizePage extends StatelessWidget {
       body: EveraryListBuilder<List<EveraryItem>>(
         load: () => EveraryStore.instance.list(EveraryTypes.memoryCard),
         builder: (context, cards) {
-          if (cards.isEmpty) {
-            return Center(child: Text(i18n().mem_empty, style: TextStyle(color: subduedColor(context))));
-          }
+          final known = {for (final card in cards) card.text('ref')};
           final due = cards.where(_isDue).toList();
           return ListView(
             padding: const EdgeInsets.only(bottom: 90),
             children: [
-              Padding(
+              if (cards.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.all(AppSpacing.s20),
+                  child: Text(i18n().mem_empty, textAlign: TextAlign.center, style: TextStyle(color: subduedColor(context))),
+                ),
+              if (cards.isNotEmpty) Padding(
                 padding: const EdgeInsets.all(AppSpacing.s16),
                 child: FilledButton.icon(
                   icon: const Icon(JwIcons.play),
@@ -89,6 +93,7 @@ class MemorizePage extends StatelessWidget {
                     },
                   ),
                 ),
+              VerseSuggestions(known: known),
             ],
           );
         },
