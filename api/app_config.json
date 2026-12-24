@@ -3,51 +3,51 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "2.5.8",
+    "lastVersion": "2.5.9",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-5-8-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.8/everary-2-5-8-arm64-v8a.apk"
+          "name": "everary-2-5-9-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.9/everary-2-5-9-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-5-8-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.8/everary-2-5-8-armeabi-v7a.apk"
+          "name": "everary-2-5-9-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.9/everary-2-5-9-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-5-8-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.8/everary-2-5-8-x86_64.apk"
+          "name": "everary-2-5-9-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.9/everary-2-5-9-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-5-8.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.5.8/everary-2-5-8.msix",
+        "name": "everary-2-5-9.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.5.9/everary-2-5-9.msix",
         "setup": {
-          "name": "everary-2-5-8-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.8/everary-2-5-8-windows-setup.exe"
+          "name": "everary-2-5-9-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.9/everary-2-5-9-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-5-8-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.8/everary-2-5-8-windows-portable.exe"
+          "name": "everary-2-5-9-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.9/everary-2-5-9-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-5-8.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.8/everary-2-5-8.msix"
+          "name": "everary-2-5-9.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.9/everary-2-5-9.msix"
         }
       },
       "linux": {
-        "name": "everary-2-5-8.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.5.8/everary-2-5-8.AppImage"
+        "name": "everary-2-5-9.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.5.9/everary-2-5-9.AppImage"
       },
       "macos": {
-        "name": "everary-2-5-8.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.5.8/everary-2-5-8.dmg"
+        "name": "everary-2-5-9.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.5.9/everary-2-5-9.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.5.8 (24/12/2026)\n\n##### Modifié\n- « Reprendre la lecture » se place sous les articles, se met à jour aussitôt et suit aussi les vidéos, les audios et le texte du jour.\n\n##### Corrigé\n- Un article jw.org ou une publication absente de la bibliothèque se lit en ligne au lieu d'afficher « Publication non disponible ».\n- La carte des assemblées locales suit le thème.\n- La poignée de la fenêtre du bas a la même couleur que son en-tête.\n- Image des notes liées à une vidéo."
+    "changelog": "##### 📢 Mise à jour – v2.5.9 (24/12/2026)\n\n##### Modifié\n- « Reprendre la lecture » a le même gabarit que les nouveautés, avec l'image du document ou l'icône de document.\n- La lecture vocale produit un seul audio pour tout le document.\n\n##### Corrigé\n- La préparation des réunions se met à jour dès qu'on surligne ou répond.\n- Une publication non importée suit le style de l'application.\n- Marge en trop sur les côtés de la barre d'outils."
   },
   "resources": {
     "fonts": {
