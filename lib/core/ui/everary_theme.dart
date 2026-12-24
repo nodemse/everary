@@ -329,7 +329,8 @@ abstract final class EveraryThemes {
       final text = colors.text;
       final accent = colors.accent;
       // Les éléments qui portent eux-mêmes la classe de mode redéfinissent les variables : on les vise aussi
-      final scopes = '$body,$body .cc-theme--$mode';
+      // La feuille du bas redéfinit ces variables sur elle-même : elle est visée aussi
+      final scopes = '$body,$body .cc-theme--$mode,$body .universal-dialog-window';
       if (text != null) {
         css.write('$body,$body .page article,$body .universal-dialog-window article{color:${hex(text)} !important;}');
         css.write('$scopes{--title-color:${hex(text)} !important;}');

@@ -417,7 +417,7 @@ Future<List<Map<String, dynamic>>> fetchOtherVersesVersions(
       bool isVerseExisting = true;
       Database? bibleDb;
       if (bible.documentsManager == null) {
-        bibleDb = await openReadOnlyDatabase(bible.databasePath!);
+        bibleDb = await openReadOnlyDatabase(bible.databasePath!, singleInstance: false);
       } else {
         bibleDb = bible.documentsManager!.database;
       }
@@ -545,7 +545,7 @@ Future<List<Map<String, dynamic>>> fetchVerseResearchGuide(BuildContext context,
         // Ouvrir la base de données si nécessaire
         if (publication.documentsManager == null) {
           debugPrint('fetchVerseResearchGuide: opening database for ${publication.keySymbol}...');
-          db = await openReadOnlyDatabase(publication.databasePath!);
+          db = await openReadOnlyDatabase(publication.databasePath!, singleInstance: false);
           debugPrint('fetchVerseResearchGuide: database opened for ${publication.keySymbol}');
         } else {
           db = publication.documentsManager!.database;

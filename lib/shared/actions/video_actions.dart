@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:everary/shared/widgets/popup_menu_item_row.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -273,9 +274,9 @@ Future<int?> showVideoDownloadMenu(BuildContext context, Video video, List<dynam
 
     return AppPopupMenuItem<int>(
       value: fileIndex, // La valeur à retourner
-      child: rawFilesize == 0
+      child: menuRow(JwIcons.cloud_arrow_down, rawFilesize == 0
           ? Text(i18n().action_download_videos_label(label))
-          : Text(i18n().action_download_video(label, formatFileSize(rawFilesize))),
+          : Text(i18n().action_download_video(label, formatFileSize(rawFilesize)))),
     );
   }).toList();
 

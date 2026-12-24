@@ -78,7 +78,7 @@ Future<PublicationDocumentSelection?> showPublicationDocumentPicker(
       );
 
       if (selectedDownloadedPub != null && selectedDownloadedPub.databasePath != null) {
-        final pubDb = await openReadOnlyDatabase(selectedDownloadedPub.databasePath!);
+        final pubDb = await openReadOnlyDatabase(selectedDownloadedPub.databasePath!, singleInstance: false);
         final docs = await pubDb.rawQuery('SELECT * FROM Document ORDER BY Title ASC');
         await pubDb.close();
         documents = docs;
@@ -109,7 +109,7 @@ Future<PublicationDocumentSelection?> showPublicationDocumentPicker(
           );
 
           if (selectedDownloadedPub != null && selectedDownloadedPub!.databasePath != null) {
-            final pubDb = await openReadOnlyDatabase(selectedDownloadedPub!.databasePath!);
+            final pubDb = await openReadOnlyDatabase(selectedDownloadedPub!.databasePath!, singleInstance: false);
             final docs = await pubDb.rawQuery('SELECT * FROM Document ORDER BY Title ASC');
             await pubDb.close();
             documents = docs;

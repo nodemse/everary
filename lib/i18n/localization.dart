@@ -12883,6 +12883,84 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Tout replier'**
   String get prep_hide_all;
+
+  /// No description provided for @tts_preparing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Préparation de la lecture…'**
+  String get tts_preparing;
+
+  /// No description provided for @tts_listen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecture vocale'**
+  String get tts_listen;
+
+  /// No description provided for @col_missing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet élément n’existe plus.'**
+  String get col_missing;
+
+  /// No description provided for @col_remove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer de la collection'**
+  String get col_remove;
+
+  /// No description provided for @col_copied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte copié'**
+  String get col_copied;
+
+  /// No description provided for @plan_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plans d’étude personnelle'**
+  String get plan_title;
+
+  /// No description provided for @plan_subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Articles, vidéos et versets à étudier, à cocher au fur et à mesure'**
+  String get plan_subtitle;
+
+  /// No description provided for @plan_new.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plan d’étude'**
+  String get plan_new;
+
+  /// No description provided for @plan_empty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez un plan puis ajoutez-y des articles, des vidéos ou des versets. Le menu « Ajouter à une collection » fonctionne aussi avec vos plans.'**
+  String get plan_empty;
+
+  /// No description provided for @plan_add_article.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un article'**
+  String get plan_add_article;
+
+  /// No description provided for @plan_add_media.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une vidéo ou un audio'**
+  String get plan_add_media;
+
+  /// No description provided for @plan_schedule.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prévoir une date'**
+  String get plan_schedule;
+
+  /// No description provided for @plan_planned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prévu le {date}'**
+  String plan_planned(String date);
 }
 
 class _AppLocalizationsDelegate

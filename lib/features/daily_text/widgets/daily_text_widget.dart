@@ -9,6 +9,7 @@ import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/utils/image_utils.dart';
 import 'package:everary/core/utils/string_utils.dart';
+import 'package:everary/data/models/meps_language.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/data/services/app_data_service.dart';
 import 'package:everary/i18n/i18n.dart';
@@ -258,7 +259,15 @@ class _DailyTextDateHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final locale = EverarySettings().dailyTextLanguage.value.getSafeLocale();
+    // Le widget est `const` : sans écoute, la date restait dans l'ancienne langue.
+    return ValueListenableBuilder<MepsLanguage>(
+      valueListenable: EverarySettings().dailyTextLanguage,
+      builder: (context, language, _) => _row(context, language),
+    );
+  }
+
+  Widget _row(BuildContext context, MepsLanguage language) {
+    final locale = language.getSafeLocale();
     // Nouveau design : date, calendrier et flèche dans la même couleur « lien ».
     final Color? linkColor = EverarySettings().isNewDesign
         ? (Theme.of(context).brightness == Brightness.dark ? AppColors.linkBlueDark : AppColors.linkBlueLight)

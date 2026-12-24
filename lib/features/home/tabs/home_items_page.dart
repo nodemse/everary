@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/shared/widgets/popup_menu_item_row.dart';
 import 'package:everary/app/shell/app_page.dart';
 import 'package:everary/app/shell/app_search_bar.dart';
 import 'package:everary/core/ui/app_dimens.dart';
@@ -233,17 +234,17 @@ class _HomeItemsPageState extends State<HomeItemsPage> {
 
   void _showSortMenu(BuildContext context) {
     final List<PopupMenuEntry> menuItems = [
-      AppPopupMenuItem(value: 'title_asc', child: Text(i18n().label_sort_title_asc)),
-      AppPopupMenuItem(value: 'title_desc', child: Text(i18n().label_sort_title_desc)),
+      AppPopupMenuItem(value: 'title_asc', child: menuRow(JwIcons.text_capital_a, Text(i18n().label_sort_title_asc))),
+      AppPopupMenuItem(value: 'title_desc', child: menuRow(JwIcons.text_capital_a, Text(i18n().label_sort_title_desc))),
       const PopupMenuDivider(),
-      AppPopupMenuItem(value: 'year_desc', child: Text(i18n().label_sort_year_desc)),
-      AppPopupMenuItem(value: 'year_asc', child: Text(i18n().label_sort_year_asc)),
+      AppPopupMenuItem(value: 'year_desc', child: menuRow(JwIcons.calendar, Text(i18n().label_sort_year_desc))),
+      AppPopupMenuItem(value: 'year_asc', child: menuRow(JwIcons.calendar, Text(i18n().label_sort_year_asc))),
       const PopupMenuDivider(),
-      AppPopupMenuItem(value: 'symbol_asc', child: Text(i18n().label_sort_symbol_asc)),
-      AppPopupMenuItem(value: 'symbol_desc', child: Text(i18n().label_sort_symbol_desc)),
+      AppPopupMenuItem(value: 'symbol_asc', child: menuRow(JwIcons.tag, Text(i18n().label_sort_symbol_asc))),
+      AppPopupMenuItem(value: 'symbol_desc', child: menuRow(JwIcons.tag, Text(i18n().label_sort_symbol_desc))),
       const PopupMenuDivider(),
-      AppPopupMenuItem(value: 'frequently_used', child: Text(i18n().label_sort_frequently_used)),
-      AppPopupMenuItem(value: 'rarely_used', child: Text(i18n().label_sort_rarely_used)),
+      AppPopupMenuItem(value: 'frequently_used', child: menuRow(JwIcons.star, Text(i18n().label_sort_frequently_used))),
+      AppPopupMenuItem(value: 'rarely_used', child: menuRow(JwIcons.clock, Text(i18n().label_sort_rarely_used))),
     ];
 
     showMenu(

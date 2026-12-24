@@ -7077,4 +7077,47 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get prep_hide_all => 'Tout replier';
+
+  @override
+  String get tts_preparing => 'Préparation de la lecture…';
+
+  @override
+  String get tts_listen => 'Lecture vocale';
+
+  @override
+  String get col_missing => 'Cet élément n’existe plus.';
+
+  @override
+  String get col_remove => 'Retirer de la collection';
+
+  @override
+  String get col_copied => 'Texte copié';
+
+  @override
+  String get plan_title => 'Plans d’étude personnelle';
+
+  @override
+  String get plan_subtitle =>
+      'Articles, vidéos et versets à étudier, à cocher au fur et à mesure';
+
+  @override
+  String get plan_new => 'Plan d’étude';
+
+  @override
+  String get plan_empty =>
+      'Créez un plan puis ajoutez-y des articles, des vidéos ou des versets. Le menu « Ajouter à une collection » fonctionne aussi avec vos plans.';
+
+  @override
+  String get plan_add_article => 'Un article';
+
+  @override
+  String get plan_add_media => 'Une vidéo ou un audio';
+
+  @override
+  String get plan_schedule => 'Prévoir une date';
+
+  @override
+  String plan_planned(String date) {
+    return 'Prévu le $date';
+  }
 }

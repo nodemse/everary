@@ -1,4 +1,5 @@
 import 'package:everary/features/study/collections_page.dart';
+import 'package:everary/features/study/collections_page.dart';
 import 'dart:convert';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
@@ -1221,6 +1222,19 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
                   ? path
                   : p.join(widget.publication?.path ?? '', path);
               showAddItemToPlaylistDialog(context, fullFilePath);
+            },
+          ),
+        if (_multimedias[_currentIndex].mimeType != 'video/mp4')
+          IconTextButton(
+            icon: const Icon(JwIcons.folder),
+            text: i18n().va_collect,
+            onPressed: (context) {
+              final multimedia = _multimedias[_currentIndex];
+              final path = multimedia.filePath;
+              final title = multimedia.label.isNotEmpty ? multimedia.label : multimedia.caption;
+              collectEntry(() async => _isWebUrl(path)
+                  ? {'kind': 'link', 'title': title, 'url': path}
+                  : {'kind': 'image', 'title': title, 'path': p.join(widget.publication?.path ?? '', path)});
             },
           ),
       ],

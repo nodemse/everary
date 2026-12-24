@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
-import 'package:everary/data/databases/history_database.dart';
 import 'package:everary/data/everary/bible_ref.dart';
 import 'package:everary/data/everary/everary_item.dart';
 import 'package:everary/data/everary/everary_store.dart';
@@ -34,31 +33,18 @@ class _StudySectionState extends State<StudySection> {
   void initState() {
     super.initState();
     EveraryStore.instance.addListener(_load);
-    HistoryDatabase.changes.addListener(_load);
     _load();
   }
 
   @override
   void dispose() {
     EveraryStore.instance.removeListener(_load);
-    HistoryDatabase.changes.removeListener(_load);
     super.dispose();
   }
 
   Future<void> _load() async {
     final recent = <_Recent>[];
     try {
-      final history = await HistoryDatabase().loadAllHistory(null);
-      final last = history.where((e) => const {'chapter', 'document'}.contains(e['Type'])).firstOrNull;
-      if (last != null) {
-        recent.add((
-          title: '${last['DisplayTitle'] ?? ''}',
-          subtitle: i18n().resume_title,
-          icon: last['Type'] == 'chapter' ? JwIcons.bible : JwIcons.document,
-          open: () => HistoryDatabase.openHistoryItem(context, last),
-        ));
-      }
-
       final personal = await PersonalReading.load();
       if (personal != null) {
         recent.add((title: personal.next.label, subtitle: i18n().rp_personal, icon: JwIcons.bible, open: () => personal.next.open()));
@@ -81,7 +67,24 @@ class _StudySectionState extends State<StudySection> {
         ));
       }
 
-      final collections = await EveraryStore.instance.list(EveraryTypes.collection);
+      final all = await EveraryStore.instance.list(EveraryTypes.collection);
+      final collections = all.where((c) => c.data['plan'] != true).toList();
+
+      // Prochaine étape du plan d'étude personnel
+      for (final studyPlan in all.where((c) => c.data['plan'] == true)) {
+        final entries = await EveraryStore.instance.list(EveraryTypes.collectionEntry, parent: studyPlan.guid);
+        final pending = entries.where((e) => e.data['done'] != true).firstOrNull;
+        if (pending == null) continue;
+        final title = pending.text('title');
+        recent.add((
+          title: title.isEmpty ? studyPlan.text('name') : title,
+          subtitle: studyPlan.text('name'),
+          icon: JwIcons.checklist,
+          open: () => showPage(CollectionPage(guid: studyPlan.guid)),
+        ));
+        break;
+      }
+
       if (collections.isNotEmpty) {
         final collection = collections.reduce((a, b) => (a.lastModified ?? '').compareTo(b.lastModified ?? '') >= 0 ? a : b);
         recent.add((
@@ -135,6 +138,7 @@ class StudyPage extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.s8),
         children: [
           EveraryTile(title: i18n().rp_title, subtitle: i18n().rp_subtitle, icon: JwIcons.bible, onTap: () => showPage(const ReadingPlanPage())),
+          EveraryTile(title: i18n().plan_title, subtitle: i18n().plan_subtitle, icon: JwIcons.checklist, onTap: () => showPage(const CollectionsPage(plans: true))),
           EveraryTile(title: i18n().mem_title, subtitle: i18n().mem_subtitle, icon: JwIcons.star, onTap: () => showPage(const MemorizePage())),
           EveraryTile(title: i18n().col_title, subtitle: i18n().col_subtitle, icon: JwIcons.folder, onTap: () => showPage(const CollectionsPage())),
           EveraryTile(title: i18n().prep_title, subtitle: i18n().prep_subtitle, icon: JwIcons.calendar_week, onTap: () => showPage(const MeetingPrepPage())),

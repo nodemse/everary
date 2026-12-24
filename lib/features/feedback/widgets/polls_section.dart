@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/shared/widgets/popup_menu_item_row.dart';
 import 'package:everary/app/services/cloud/feedback_service.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
@@ -85,8 +86,8 @@ class _PollsSectionState extends State<PollsSection> {
                       ? widget.service.deletePoll(poll['Id'] as String)
                       : widget.service.setPollClosed(poll['Id'] as String, !closed)),
                   itemBuilder: (context) => [
-                    AppPopupMenuItem(value: 'close', child: Text(closed ? 'Rouvrir' : 'Clôturer')),
-                    AppPopupMenuItem(value: 'delete', child: Text('Supprimer', style: TextStyle(color: Colors.redAccent))),
+                    AppPopupMenuItem(value: 'close', child: menuRow(JwIcons.lock, Text(closed ? 'Rouvrir' : 'Clôturer'))),
+                    AppPopupMenuItem(value: 'delete', child: menuRow(JwIcons.trash, Text('Supprimer', style: TextStyle(color: Colors.redAccent)))),
                   ],
                 ),
             ],

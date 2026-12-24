@@ -48,7 +48,7 @@ Future<String?> resolveDocumentImagePath(Publication pub, int docId) async {
     if (relative == null) {
       Database? db;
       try {
-        db = await openReadOnlyDatabase(dbPath);
+        db = await openReadOnlyDatabase(dbPath, singleInstance: false);
         final rows = await db.rawQuery(
           '''
           SELECT MAX(m.FilePath) AS FilePath

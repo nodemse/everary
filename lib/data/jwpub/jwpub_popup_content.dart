@@ -769,7 +769,7 @@ Future<Map<String, dynamic>?> fetchCommentaries(BuildContext context, Publicatio
     if (bible.documentsManager?.database != null) {
       db = bible.documentsManager!.database;
     } else if (bible.databasePath != null) {
-      db = await openReadOnlyDatabase(bible.databasePath!);
+      db = await openReadOnlyDatabase(bible.databasePath!, singleInstance: false);
       mustCloseDb = true;
     }
     if (db == null) return null;

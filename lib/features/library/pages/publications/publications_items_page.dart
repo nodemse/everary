@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/shared/widgets/popup_menu_item_row.dart';
 import 'package:everary/app/shell/app_page.dart';
 import 'package:everary/app/shell/app_search_bar.dart';
 import 'package:everary/core/ui/app_colors.dart';
@@ -119,16 +120,16 @@ class _PublicationsItemsPageState extends State<PublicationsItemsPage> {
 
     final List<PopupMenuEntry<String>> menuItems = [
       if (!hasYear) ...[
-        AppPopupMenuItem(value: 'title_asc', child: Text(i18n().label_sort_title_asc)),
-        AppPopupMenuItem(value: 'title_desc', child: Text(i18n().label_sort_title_desc)),
+        AppPopupMenuItem(value: 'title_asc', child: menuRow(JwIcons.text_capital_a, Text(i18n().label_sort_title_asc))),
+        AppPopupMenuItem(value: 'title_desc', child: menuRow(JwIcons.text_capital_a, Text(i18n().label_sort_title_desc))),
         const PopupMenuDivider(),
       ],
-      AppPopupMenuItem(value: 'year_desc', child: Text(i18n().label_sort_year_desc)),
-      AppPopupMenuItem(value: 'year_asc', child: Text(i18n().label_sort_year_asc)),
+      AppPopupMenuItem(value: 'year_desc', child: menuRow(JwIcons.calendar, Text(i18n().label_sort_year_desc))),
+      AppPopupMenuItem(value: 'year_asc', child: menuRow(JwIcons.calendar, Text(i18n().label_sort_year_asc))),
       if (!hasYear) ...[
         const PopupMenuDivider(),
-        AppPopupMenuItem(value: 'symbol_asc', child: Text(i18n().label_sort_symbol_asc)),
-        AppPopupMenuItem(value: 'symbol_desc', child: Text(i18n().label_sort_symbol_desc)),
+        AppPopupMenuItem(value: 'symbol_asc', child: menuRow(JwIcons.tag, Text(i18n().label_sort_symbol_asc))),
+        AppPopupMenuItem(value: 'symbol_desc', child: menuRow(JwIcons.tag, Text(i18n().label_sort_symbol_desc))),
       ],
     ];
 

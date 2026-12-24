@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/app/services/config/settings_service.dart';
+import 'package:everary/features/study/collections_page.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
 
 import 'package:everary/app/shell/app_page.dart';
@@ -178,9 +180,9 @@ class _PlaylistsPageState extends State<PlaylistsPage> {
                           Playlist playlist = filteredPlaylists[index];
                           return Material(
                             clipBehavior: Clip.antiAlias,
-                            color: Theme.of(context).brightness == Brightness.dark 
+                            color: EverarySettings().isNewDesign ? Colors.transparent : (Theme.of(context).brightness == Brightness.dark 
                                 ? AppColors.grey292929 
-                                : AppColors.white,
+                                : AppColors.white),
                             child: InkWell(
                               onTap: () async {
                                 await showPage(PlaylistPage(playlist: playlist));
@@ -215,6 +217,7 @@ class _PlaylistsPageState extends State<PlaylistsPage> {
                                     child: PopupMenuButton(
                                       icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, AppColors.greyC0C0C0)),
                                       itemBuilder: (context) => [
+                                        buildPopupMenuItem(JwIcons.folder, i18n().va_collect, () => collectEntry(() async => tagCollectionData(playlist))),
                                         buildPopupMenuItem(JwIcons.pencil, i18n().action_rename, () async {
                                           await showEditTagDialog(context, playlist);
                                           initPlaylist();

@@ -2119,5 +2119,19 @@
   "qs_recent": "Recherche récente",
   "qs_clear": "Effacer l'historique de recherche",
   "prep_show_all": "Tout dérouler",
-  "prep_hide_all": "Tout replier"
+  "prep_hide_all": "Tout replier",
+  "tts_preparing": "Préparation de la lecture…",
+  "tts_listen": "Lecture vocale",
+  "col_missing": "Cet élément n’existe plus.",
+  "col_remove": "Retirer de la collection",
+  "col_copied": "Texte copié",
+  "plan_title": "Plans d’étude personnelle",
+  "plan_subtitle": "Articles, vidéos et versets à étudier, à cocher au fur et à mesure",
+  "plan_new": "Plan d’étude",
+  "plan_empty": "Créez un plan puis ajoutez-y des articles, des vidéos ou des versets. Le menu « Ajouter à une collection » fonctionne aussi avec vos plans.",
+  "plan_add_article": "Un article",
+  "plan_add_media": "Une vidéo ou un audio",
+  "plan_schedule": "Prévoir une date",
+  "plan_planned": "Prévu le {date}",
+  "@plan_planned": {"placeholders": {"date": {"type": "String"}}}
 }

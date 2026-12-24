@@ -26,8 +26,12 @@ class VideoPlayerPage extends StatefulWidget {
   /// Contrôleur vidéo à réutiliser (réouverture depuis la fenêtre flottante).
   final VideoController? existingVideoController;
 
+  /// Faux pour un fichier hors catalogue : il n'a rien à faire dans l'historique.
+  final bool recordHistory;
+
   const VideoPlayerPage({
     super.key,
+    this.recordHistory = true,
     required this.media,
     this.onlineVideo,
     this.initialPosition = Duration.zero,
@@ -76,6 +80,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
   Widget build(BuildContext context) {
     return VideoPlayerCore(
       key: _videoPlayerCoreKey,
+      recordHistory: widget.recordHistory,
       type: (_queue?.supportsEndAction ?? false) ? 'playlist' : 'video',
       initialMedia: widget.initialCoreMedia ??
           VideoPlayerCoreMedia(

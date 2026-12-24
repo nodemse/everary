@@ -1344,7 +1344,7 @@ Future<List<Map<String, dynamic>>> fetchChapterGuideInfo(
       try {
         pubDb =
             publication.documentsManager?.database ??
-            await openReadOnlyDatabase(publication.databasePath!);
+            await openReadOnlyDatabase(publication.databasePath!, singleInstance: false);
 
         final rows = await pubDb.rawQuery(
           '''

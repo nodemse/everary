@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:collection/collection.dart';
+import 'package:everary/features/study/collections_page.dart';
 import 'package:everary/shared/dialogs/share_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
@@ -451,6 +452,11 @@ class _DocumentTileState extends State<DocumentTile> {
 
         // Favori du document (même libellé que pour une publication)
         items.add(getDocumentFavoriteItem(publication, id, widget.title));
+        items.add(getCollectionItem(() async => {
+          'kind': 'link',
+          'title': widget.title,
+          'url': JwOrgUri.document(wtlocale: publication.mepsLanguage.symbol, docid: id, par: null).toString(),
+        }));
 
         items.add(AppPopupMenuItem(
           child: Row(children: [const Icon(JwIcons.bookmark), const SizedBox(width: AppSpacing.s8), Text(i18n().action_bookmarks)]),

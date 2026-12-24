@@ -56,7 +56,7 @@ Future<Map<int, List<int>>> loadBibleChapters(Publication bible) async {
     final pubRows = await bible.documentsManager!.database.rawQuery('SELECT BibleVersionForCitations FROM Publication LIMIT 1');
     final version = pubRows.isNotEmpty ? pubRows.first['BibleVersionForCitations'] as String? : null;
 
-    mepsDb = await openDatabase(getMepsUnitDatabasePath(), readOnly: true);   // base séparée : pas d'ATTACH concurrent
+    mepsDb = await openDatabase(getMepsUnitDatabasePath(), readOnly: true, singleInstance: false);   // base séparée : pas d'ATTACH concurrent
     final rows = await mepsDb.rawQuery('''
       SELECT br.BookNumber, br.ChapterNumber
       FROM BibleRange br
@@ -286,6 +286,13 @@ Future<Map<String, dynamic>?> _pickPublicationLink(BuildContext context, _Keyboa
   keeper?.hold();
   return r == null ? null : {'href': r.value, 'label': r.label};
 }
+
+/// Choisir un article d'une publication téléchargée : {href: 'jwpub://d/…', label}.
+Future<Map<String, dynamic>?> pickDocumentLink(BuildContext context) async =>
+    (await _pickDocumentLink(context, null)) as Map<String, dynamic>?;
+
+/// Choisir une vidéo ou un audio du catalogue : {href: 'jwpub://m/…', label}.
+Future<Map<String, dynamic>?> pickMediaLink(BuildContext context) => _pickMediaLink(context, null);
 
 Future _pickDocumentLink(BuildContext context, _KeyboardKeeper? keeper) async {
   final pubs = _downloadedPublications();
@@ -814,7 +821,7 @@ Future<Map<String, dynamic>> noteVerseText(Map<String, dynamic> a) async {
       final seg = segments[typeKey] ?? const <String, int>{};
       final start = seg['start'] ?? -1, end = seg['end'] ?? -1;
       if (start == -1 && end == -1) continue;
-      final db = bible.documentsManager?.database ?? (opened ??= await openReadOnlyDatabase(bible.databasePath!));
+      final db = bible.documentsManager?.database ?? (opened ??= await openReadOnlyDatabase(bible.databasePath!, singleInstance: false));
       final rows = await db.rawQuery(
         'SELECT Content FROM BibleVerse WHERE BibleVerseId BETWEEN ? AND ? ORDER BY BibleVerseId',
         [start, end],

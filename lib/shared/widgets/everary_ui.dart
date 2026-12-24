@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/shared/widgets/app_popup_menu_item.dart';
 import 'package:everary/app/shell/app_page.dart';
 import 'package:everary/app/shell/main_app_bar.dart';
 import 'package:everary/core/ui/app_colors.dart';
@@ -264,7 +265,7 @@ class EveraryMenu extends StatelessWidget {
       useRootNavigator: true,
       icon: Icon(JwIcons.three_dots_horizontal, color: subduedColor(context)),
       onSelected: (key) => entries[key]?.call(),
-      itemBuilder: (context) => [for (final key in entries.keys) PopupMenuItem(value: key, child: Text(key))],
+      itemBuilder: (context) => [for (final key in entries.keys) appPopupMenuItem<String>(value: key, icon: actionIcon(key), title: key)],
     );
   }
 }
@@ -281,3 +282,22 @@ Future<bool> confirmDeletion(BuildContext context, String name) async {
   );
   return result == true;
 }
+
+/// L'icône qui accompagne un libellé d'action dans un menu.
+IconData actionIcon(String label) => <String, IconData>{
+  i18n().action_edit: JwIcons.pencil,
+  i18n().action_delete: JwIcons.trash,
+  i18n().theme_edit: JwIcons.pencil,
+  i18n().theme_duplicate: JwIcons.document_stack,
+  i18n().bk_restore: JwIcons.arrow_circular_left_clock,
+  i18n().bk_export: JwIcons.share,
+  i18n().rp_read: JwIcons.bible,
+  i18n().rp_set_active: JwIcons.check_circle,
+  i18n().rp_restart: JwIcons.arrows_circular,
+  i18n().let_mark_sent: JwIcons.share,
+  i18n().let_mark_replied: JwIcons.speech_balloon_three_dots,
+  i18n().let_mark_follow: JwIcons.clock,
+  i18n().let_mark_draft: JwIcons.text_pencil,
+  i18n().terr_place_on_map: JwIcons.target_arrow,
+  i18n().terr_go: JwIcons.square_arrow_up_right,
+}[label] ?? JwIcons.check;

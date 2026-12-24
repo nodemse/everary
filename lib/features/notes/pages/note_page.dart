@@ -1,3 +1,4 @@
+import 'package:everary/features/study/collections_page.dart';
 import 'package:everary/core/utils/debug_utils.dart';
 import 'package:everary/app/startup/copy_assets.dart';
 import 'package:flutter/foundation.dart';
@@ -441,7 +442,7 @@ class _NotePageState extends State<NotePage> {
           }
           else {
             if (pub.documentsManager == null) {
-              final db = await openReadOnlyDatabase(pub.databasePath!);
+              final db = await openReadOnlyDatabase(pub.databasePath!, singleInstance: false);
               try {
                 final rows = await db.rawQuery(
                   'SELECT Title FROM Document WHERE MepsDocumentId = ?',
@@ -515,6 +516,7 @@ class _NotePageState extends State<NotePage> {
               // 1. Option Supprimer
               AppPopupMenuItem(
                 child: ListTile(
+                  leading: const Icon(JwIcons.trash),
                   title: Text(i18n().action_delete),
                   contentPadding: EdgeInsets.zero,
                   onTap: () {
@@ -525,6 +527,14 @@ class _NotePageState extends State<NotePage> {
                 ),
               ),
               
+              AppPopupMenuItem(
+                onTap: () async {
+                  await _flushNote();
+                  await collectEntry(() async => noteCollectionData(_note));
+                },
+                child: ListTile(leading: const Icon(JwIcons.folder), title: Text(i18n().va_collect), contentPadding: EdgeInsets.zero),
+              ),
+
               // 2. Option Changer la couleur avec la grille intégrée
               AppPopupMenuItem<String>(
                 enabled: false, // Empêche de fermer le menu au clic sur la grille

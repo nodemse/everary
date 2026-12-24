@@ -39,6 +39,7 @@ ASSETS_LOCAL_TTF = {
     "NotoSans-BoldItalic.ttf",
     "NotoSans-Italic.ttf",
     "NotoSans-Regular.ttf",
+    "NotoNaskhArabic-Medium.ttf",
     "Wt-ClearTextGeorgian-Medium.ttf",
     "Wt-ClearTextJapanese-Medium.ttf",
     "NotoSerifArmenian-Regular.ttf",

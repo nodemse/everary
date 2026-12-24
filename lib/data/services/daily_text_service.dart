@@ -24,12 +24,12 @@ Future<Map<String, dynamic>?> getDatedDocumentForToday(Publication publication) 
     // La connexion partagée est rouverte si elle a été fermée (avant, ce test
     // était fait APRÈS avoir utilisé la base fermée).
     if (!manager.database.isOpen) {
-      manager.database = await openReadOnlyDatabase(publication.databasePath!);
+      manager.database = await openReadOnlyDatabase(publication.databasePath!, singleInstance: false);
     }
     db = manager.database;
   }
   else {
-    db = await openReadOnlyDatabase(publication.databasePath!);
+    db = await openReadOnlyDatabase(publication.databasePath!, singleInstance: false);
     shouldClose = true;
   }
 

@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.5.7 (24/12/2026)](#v257-24122026)
 - [v2.5.6 (23/12/2026)](#v256-23122026)
 - [v2.5.5 (23/12/2026)](#v255-23122026)
 - [v2.5.4 (23/12/2026)](#v254-23122026)
@@ -92,6 +93,28 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.5.7 (24/12/2026)
+
+### Ajouté
+- Plans d'étude personnelle : articles, vidéos, versets et liens à cocher, avec avancement et dates prévues.
+- « Ajouter à une collection » pour les notes, documents, images, catégories et listes de lecture.
+- « Reprendre la lecture » sur l'accueil, avec la couverture de la publication.
+- Vidéos de JW Documents lues en ligne à la résolution choisie, avec un bouton pour les télécharger.
+
+### Modifié
+- La lecture vocale passe par le lecteur audio (Android et iOS) et suit le texte comme un audio.
+- Les notes d'une collection s'affichent avec leur couleur et leur mise en forme, y compris dans le PDF.
+- La barre d'outils d'un verset tient sur une ligne qui défile.
+- Des icônes dans les menus, et plus de fond gris sur les listes de lecture avec le nouveau design.
+
+### Corrigé
+- Versets ou publications introuvables jusqu'au redémarrage de l'application.
+- Texte du jour en arabe, date de l'accueil après un changement de langue, heures de réunion superposées.
+- Thème de la fenêtre du bas en mode portrait, onglets d'un verset au retour d'un chapitre.
+- Espace vide sous la barre de certaines catégories, bouton de copie d'une collection.
 
 ---
 

@@ -7054,4 +7054,47 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get prep_hide_all => 'Collapse all';
+
+  @override
+  String get tts_preparing => 'Preparing audio…';
+
+  @override
+  String get tts_listen => 'Read aloud';
+
+  @override
+  String get col_missing => 'This item no longer exists.';
+
+  @override
+  String get col_remove => 'Remove from collection';
+
+  @override
+  String get col_copied => 'Text copied';
+
+  @override
+  String get plan_title => 'Personal study plans';
+
+  @override
+  String get plan_subtitle =>
+      'Articles, videos and verses to study, ticked off as you go';
+
+  @override
+  String get plan_new => 'Study plan';
+
+  @override
+  String get plan_empty =>
+      'Create a plan, then add articles, videos or verses. The “Add to a collection” menu also works with your plans.';
+
+  @override
+  String get plan_add_article => 'An article';
+
+  @override
+  String get plan_add_media => 'A video or audio';
+
+  @override
+  String get plan_schedule => 'Schedule a date';
+
+  @override
+  String plan_planned(String date) {
+    return 'Planned for $date';
+  }
 }

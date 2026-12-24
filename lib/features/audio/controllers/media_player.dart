@@ -519,6 +519,35 @@ class MediaPlayer {
     }
   }
 
+  /// Lecture vocale : des fichiers lus par la synthèse du système, joués comme n'importe quel audio
+  /// (lecteur en bas, notification, vitesse). Les suivants sont ajoutés au fur et à mesure.
+  Future<void> playSpeech(List<Media> medias) async {
+    _clearRange();
+    _resetErrorRecovery();
+    publication = null;
+    category = null;
+    _extrasByUri.clear();
+    for (final media in medias) {
+      _extrasByUri[media.uri] = media.extras ?? {};
+    }
+    showAudioWidget();
+    await player.open(Playlist(medias), play: false);
+    isShuffle = false;
+    _playlistShuffledInDart = false;
+    _fallbackUri = _currentUri();
+    await player.setRate(playbackSpeed);
+    await setPitchBySemitone(pitchSemitones);
+    await player.setVolume(audioVolume);
+    await player.setPlaylistMode(currentLoopMode);
+    _playlistStreamController.add(player.state.playlist);
+    await play();
+  }
+
+  Future<void> addSpeech(Media media) async {
+    _extrasByUri[media.uri] = media.extras ?? {};
+    await player.add(media);
+  }
+
   Future<void> playAudio(Audio audio, {Duration initialPosition = Duration.zero}) async {
     HistoryDatabase().insertAudio(audio);
 

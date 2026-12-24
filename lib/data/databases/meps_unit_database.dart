@@ -39,7 +39,7 @@ class MepsunitDatabase {
       Database? db;
       try {
         final Database opened =
-            await _withRetry(() => openReadOnlyDatabase(mepsFilePath));
+            await _withRetry(() => openReadOnlyDatabase(mepsFilePath, singleInstance: false));
         db = opened;
 
         final result = await _withRetry(() => opened.rawQuery("""

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/core/ui/icons.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/app/shell/app_page.dart';
 import 'package:everary/app/shell/main_app_bar.dart';
@@ -248,12 +249,23 @@ class JwDocsPage extends StatelessWidget {
     }
     return CustomScrollView(
       slivers: [
-        SliverPadding(
+        // Sans fichier, pas de marge vide entre la barre et le premier titre
+        if (data.files.isNotEmpty) SliverPadding(
           padding: EdgeInsets.all(AppDimensions.getContentPadding()),
           sliver: SliverList.list(
             children: [
               for (final file in data.files)
-                _fileTile(context, jwFileIcon(file), jwFileLabel(file), jwFileName(file), () => downloadAndOpenJwFile(context, file, title: title, categoryId: categoryId)),
+                // Une vidéo se regarde en ligne ; le bouton à droite la télécharge
+                _fileTile(
+                  context,
+                  jwFileIcon(file),
+                  jwFileLabel(file),
+                  jwFileName(file),
+                  isJwVideo(file)
+                      ? () => playJwVideo(context, file, title: title)
+                      : () => downloadAndOpenJwFile(context, file, title: title, categoryId: categoryId),
+                  onDownload: isJwVideo(file) ? () => downloadAndOpenJwFile(context, file, title: title, categoryId: categoryId) : null,
+                ),
             ],
           ),
         ),
@@ -262,13 +274,16 @@ class JwDocsPage extends StatelessWidget {
     );
   }
 
-  Widget _fileTile(BuildContext context, IconData icon, String label, String subtitle, VoidCallback onTap) => Material(
+  Widget _fileTile(BuildContext context, IconData icon, String label, String subtitle, VoidCallback onTap, {VoidCallback? onDownload}) => Material(
         color: Colors.transparent,
         child: ListTile(
           contentPadding: EdgeInsets.zero,
           leading: Icon(icon, size: 32, color: Theme.of(context).primaryColor),
           title: Text(label),
           subtitle: Text(subtitle),
+          trailing: onDownload == null
+              ? null
+              : IconButton(icon: const Icon(JwIcons.cloud_arrow_down), tooltip: i18n().action_download, onPressed: onDownload),
           onTap: onTap,
         ),
       );

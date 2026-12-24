@@ -874,7 +874,8 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                       IconTextButton(
                         text: i18n().tts_title,
                         icon: const Icon(JwIcons.speaker),
-                        onPressed: (anchorContext) => ReadAloud.start(context, _controller, widget.publication.mepsLanguage.primaryIetfCode ?? ''),
+                        onPressed: (anchorContext) => ReadAloud.start(context, _controller, widget.publication.mepsLanguage.primaryIetfCode ?? '',
+                              title: widget.publication.getTitle(), artwork: widget.publication.imageSqr),
                       ),
 
                     // PARAMÈTRES TEXTE

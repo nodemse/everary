@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:everary/shared/widgets/popup_menu_item_row.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -110,7 +111,8 @@ class _MediaPlayerWidgetState extends State<MediaPlayerWidget> {
       final extras = currentMediaKitMedia.extras;
 
       if (extras != null) {
-        m.Media? media = await MediatorDatabase().getMediaItem(
+        // Lecture vocale : il n'y a pas de média au catalogue
+        m.Media? media = extras['tts'] == true ? null : await MediatorDatabase().getMediaItem(
           keySymbol: extras['keySymbol'], 
           track: extras['track'],
           documentId: extras['documentId'],
@@ -145,9 +147,9 @@ class _MediaPlayerWidgetState extends State<MediaPlayerWidget> {
   AppPopupMenuItem<double> _speedItem(double speed) {
     return AppPopupMenuItem<double>(
       value: speed,
-      child: Text(
+      child: menuRow(JwIcons.play, Text(
         speed == 1.0 ? i18n().label_playback_speed_normal(1.0) : '${speed.toStringAsFixed(1).replaceAll('.', ',')}x',
-      ),
+      )),
     );
   }
 
@@ -458,8 +460,8 @@ class _MediaPlayerWidgetState extends State<MediaPlayerWidget> {
                                               reverseDuration: const Duration(milliseconds: 200),
                                             ),
                                             items: [
-                                              AppPopupMenuItem<String>(value: 'off', child: Text(i18n().label_off)),
-                                              AppPopupMenuItem<String>(value: 'on', child: Text(i18n().label_on)),
+                                              AppPopupMenuItem<String>(value: 'off', child: menuRow(JwIcons.x_circle, Text(i18n().label_off))),
+                                              AppPopupMenuItem<String>(value: 'on', child: menuRow(JwIcons.check_circle, Text(i18n().label_on))),
                                             ],
                                           );
                                           if (value != null) {
@@ -498,9 +500,9 @@ class _MediaPlayerWidgetState extends State<MediaPlayerWidget> {
                                             ),
                                             position: _menuPositionAboveButton(btnContext, 3),
                                             items: [
-                                              AppPopupMenuItem<String>(value: 'none', child: Text(i18n().label_off)),
-                                              AppPopupMenuItem<String>(value: 'all', child: Text(i18n().label_repeat_all_short)),
-                                              AppPopupMenuItem<String>(value: 'single', child: Text(i18n().label_repeat_one_short)),
+                                              AppPopupMenuItem<String>(value: 'none', child: menuRow(JwIcons.x_circle, Text(i18n().label_off))),
+                                              AppPopupMenuItem<String>(value: 'all', child: menuRow(JwIcons.arrows_loop, Text(i18n().label_repeat_all_short))),
+                                              AppPopupMenuItem<String>(value: 'single', child: menuRow(JwIcons.arrows_loop_1, Text(i18n().label_repeat_one_short))),
                                             ],
                                           );
                                           if (value != null) {
@@ -547,11 +549,11 @@ class _MediaPlayerWidgetState extends State<MediaPlayerWidget> {
                                             ),
                                             position: _menuPositionAboveButton(btnContext, 5),
                                             items: [
-                                              AppPopupMenuItem<String>(value: 'pitch2', child: Text(i18n().pitch_plus_2)),
-                                              AppPopupMenuItem<String>(value: 'pitch1', child: Text(i18n().pitch_plus_1)),
-                                              AppPopupMenuItem<String>(value: 'pitch0', child: Text(i18n().pitch_normal)),
-                                              AppPopupMenuItem<String>(value: 'pitch-1', child: Text(i18n().pitch_minus_1)),
-                                              AppPopupMenuItem<String>(value: 'pitch-2', child: Text(i18n().pitch_minus_2)),
+                                              AppPopupMenuItem<String>(value: 'pitch2', child: menuRow(JwIcons.arrow_up, Text(i18n().pitch_plus_2))),
+                                              AppPopupMenuItem<String>(value: 'pitch1', child: menuRow(JwIcons.arrow_up, Text(i18n().pitch_plus_1))),
+                                              AppPopupMenuItem<String>(value: 'pitch0', child: menuRow(JwIcons.music, Text(i18n().pitch_normal))),
+                                              AppPopupMenuItem<String>(value: 'pitch-1', child: menuRow(JwIcons.arrow_down, Text(i18n().pitch_minus_1))),
+                                              AppPopupMenuItem<String>(value: 'pitch-2', child: menuRow(JwIcons.arrow_down, Text(i18n().pitch_minus_2))),
                                             ],
                                           );
                                           if (value != null) {

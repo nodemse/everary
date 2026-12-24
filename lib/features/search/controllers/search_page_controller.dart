@@ -255,7 +255,7 @@ class SearchPageController {
   Future<List<Map<String, dynamic>>> _fetchVerseFromPublication(Publication publication, int verseId) async {
 
     DocumentsManager? documentsManager = publication.documentsManager;
-    Database db = documentsManager != null ? documentsManager.database : await openReadOnlyDatabase(publication.databasePath!);
+    Database db = documentsManager != null ? documentsManager.database : await openReadOnlyDatabase(publication.databasePath!, singleInstance: false);
 
     Future<bool> tableExists(String name) async {
       final result = await db.rawQuery(
@@ -458,7 +458,7 @@ class SearchPageController {
     final mepsFilePath = getMepsUnitDatabasePath();
 
     try {
-      Database db = await openReadOnlyDatabase(mepsFilePath);
+      Database db = await openReadOnlyDatabase(mepsFilePath, singleInstance: false);
       List<Map<String, dynamic>> versesIds = await db.rawQuery("""
       SELECT
       (

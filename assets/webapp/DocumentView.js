@@ -2169,26 +2169,30 @@ function setThemeCss(css) {
     style.textContent = css || '';
 }
 
-// Lecture vocale : paragraphes de la page affichée, sans les appels de notes ni de renvois
+// Lecture vocale : paragraphes (versets en Bible) de la page affichée, sans les appels de notes ni de renvois
 function getReadingText() {
-    const article = pageCenter?.querySelector('article');
-    if (!article) return [];
-    const nodes = Array.from(article.querySelectorAll('[data-pid]'));
-    return (nodes.length ? nodes : [article]).map((node, index) => {
-        const copy = node.cloneNode(true);
-        copy.querySelectorAll('a.fn, a.b, a.m, sup, textarea, input, .note-indicator').forEach(el => el.remove());
-        return { index, text: (copy.textContent || '').replace(/\s+/g, ' ').trim() };
-    }).filter(p => p.text);
+    if (!pageCenter?.querySelector('article')) return [];
+    return Array.from(paragraphsData.entries())
+        .filter(([id]) => /^\d+$/.test(String(id)))
+        .map(([id, info]) => {
+            const text = info.paragraphs.map(node => {
+                const copy = node.cloneNode(true);
+                copy.querySelectorAll('a.fn, a.b, a.m, sup, textarea, input, .note-indicator, .vl, .cl, .verseNum, .chapterNum')
+                    .forEach(el => el.remove());
+                return copy.textContent || '';
+            }).join(' ').replace(/\s+/g, ' ').trim();
+            return { pid: Number(id), text };
+        })
+        .filter(p => p.text);
 }
 
-function highlightReading(index) {
-    document.querySelectorAll('.everary-reading').forEach(el => el.classList.remove('everary-reading'));
-    const article = pageCenter?.querySelector('article');
-    if (!article || index < 0) return;
-    const node = article.querySelectorAll('[data-pid]')[index];
-    if (!node) return;
-    node.classList.add('everary-reading');
-    node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+// Paragraphe en cours de lecture : mis en avant exactement comme avec un audio (les autres sont atténués)
+function highlightReading(pid) {
+    if (pid < 0) {
+        if (pageCenter?.querySelector('article')) restoreOpacity(pageCenter);
+        return;
+    }
+    jumpToBlockId('page-center', pid, pid);
 }
 
 function changeStyleAndColorIndex(styleIndex, colorIndex) {
@@ -4223,14 +4227,17 @@ function positionElementOverTargets(element, targets) {
     const viewportHeight = window.innerHeight;
     const margin = 10; // Marge de sécurité par rapport aux bords de l'écran
 
-    // Trop de boutons pour la largeur : ils passent à la ligne au lieu de sortir de l'écran
+    // Une seule ligne : si les boutons ne tiennent pas, la barre se fait défiler. La marge intérieure évite que
+    // le premier et le dernier soient coupés au bord.
     element.style.position = 'absolute';
     element.style.left = '0px';
     element.style.width = 'max-content';
     element.style.maxWidth = `${viewportWidth - 2 * margin}px`;
     element.style.boxSizing = 'border-box';
-    element.style.flexWrap = 'wrap';
-    element.style.justifyContent = 'center';
+    element.style.flexWrap = 'nowrap';
+    element.style.overflowX = 'auto';
+    element.style.padding = '0 8px';
+    element.style.touchAction = 'pan-x';
     element.style.height = 'auto';
 
     // 2. Dimensions de la barre (on s'assure qu'elle est mesurable)
@@ -4572,7 +4579,6 @@ function showToolbar(article, paragraphInfo, pid, hasAudio, type) {
             ['jwi-document-stack', () => callHandler('copyText', { text: allParagraphsText })],
             ['jwi-bible-gem', () => callHandler('searchVerse', { query: pid })],
             ['jwi-persons-doorstep', () => callHandler('visit', { id: pid, isBible: true })],
-            ['jwi-persons-bible-study', () => callHandler('bibleStudy', { id: pid, isBible: true })],
             ['jwi-share', () => callHandler('share', { id: pid })],
         ];
     } 
@@ -10056,9 +10062,18 @@ async function addVerseStudyTabs(article, dialogContent, textPanel, dialogData, 
             ? verse.firstVerseNumber
             : verse.lastVerseNumber
     };
-    const study = await window.webview_plus?.callHandler('fetchVerseStudy', request);
+    const fetchStudy = async () => {
+        const fresh = await window.webview_plus?.callHandler('fetchVerseStudy', request);
+        if (fresh) moveGuideVideosToMedias(fresh);
+        return fresh;
+    };
+
+    // Au redessin (retour d'une page...), la barre est reposée tout de suite avec les données connues :
+    // seul le contenu est actualisé, la barre ne disparaît plus
+    const cached = tabState.study;
+    let study = cached || await fetchStudy();
     if (!study || !textPanel.isConnected) return;
-    moveGuideVideosToMedias(study);
+    tabState.study = study;
 
     const tabs = [
         ['text', 'jwi-bible'],
@@ -10076,7 +10091,11 @@ async function addVerseStudyTabs(article, dialogContent, textPanel, dialogData, 
     const panel = document.createElement('div');
     const href = `verse-study-${verse.bookNumber}-${verse.chapterNumber}-${verse.firstVerseNumber}`;
 
-    const show = (key) => {
+    // Chaque onglet garde sa propre position de défilement
+    tabState.scroll = tabState.scroll || {};
+
+    const show = (key, fromClick = false) => {
+        if (fromClick) tabState.scroll[tabState.current] = dialogContent.scrollTop;
         tabState.current = key;
         bar.querySelectorAll('button').forEach(b => b.classList.toggle('is-active', b.dataset.tab === key));
         textPanel.style.display = key === 'text' ? '' : 'none';
@@ -10084,6 +10103,7 @@ async function addVerseStudyTabs(article, dialogContent, textPanel, dialogData, 
         panel.innerHTML = '';
         if (key === 'text') {
             repositionAllNotes(textPanel);
+            if (fromClick) dialogContent.scrollTop = tabState.scroll[key] || 0;
             return;
         }
         tabState.expanded = tabState.expanded || {};
@@ -10091,13 +10111,14 @@ async function addVerseStudyTabs(article, dialogContent, textPanel, dialogData, 
             dialogState: { currentTab: key, expandedStates: tabState.expanded },
             singleTab: key,
         }).contentRenderer(panel);
+        if (fromClick) dialogContent.scrollTop = tabState.scroll[key] || 0;
     };
 
     tabs.forEach(([key, iconClass]) => {
         const button = document.createElement('button');
         button.classList.add('jwf-jw-icons-all', iconClass, 'verse-info-tab-btn');
         button.dataset.tab = key;
-        button.addEventListener('click', () => show(key));
+        button.addEventListener('click', () => show(key, true));
         bar.appendChild(button);
     });
 
@@ -10110,6 +10131,18 @@ async function addVerseStudyTabs(article, dialogContent, textPanel, dialogData, 
     dialogContent.insertBefore(bar, textPanel);
     dialogContent.appendChild(panel);
     show(tabs.some(([key]) => key === tabState.current) ? tabState.current : 'text');
+
+    if (cached) {
+        const fresh = await fetchStudy();
+        if (!fresh || !textPanel.isConnected) return;
+        const changed = JSON.stringify(fresh) !== JSON.stringify(study);
+        tabState.study = study = fresh;
+        if (changed && tabState.current !== 'text') {
+            const top = dialogContent.scrollTop;
+            show(tabState.current);
+            dialogContent.scrollTop = top;
+        }
+    }
 }
 
 function showVerseDialog(article, dialogData, payload, replace, linkRect, isNewWindow) {
@@ -10591,9 +10624,15 @@ function buildVerseInfoDialogOptions(article, verseInfo, href, pid, replace, opt
                     }
 
                     btn.addEventListener('click', () => {
+                        // Chaque onglet garde sa propre position (un onglet jamais vu commence en haut)
+                        const scroller = contentContainer.closest('.dialog-dynamic-content-container');
+                        const tabScroll = dialogState.tabScroll = dialogState.tabScroll || {};
+                        if (scroller) tabScroll[currentTab] = scroller.scrollTop;
+
                         currentTab = key;
                         dialogState.currentTab = key;
                         updateTabContent();
+                        if (scroller) scroller.scrollTop = tabScroll[key] || 0;
                         
                         tabButtons.forEach(b => b.classList.remove('is-active'));
                         btn.classList.add('is-active');

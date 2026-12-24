@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/shared/widgets/popup_menu_item_row.dart';
 import 'package:everary/core/api/jw_api.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
@@ -344,7 +345,7 @@ class _PubMediaDownloadContentState extends State<PubMediaDownloadContent> {
       items: options
           .map((res) => AppPopupMenuItem<_ResolutionInfo>(
                 value: res,
-                child: Text('${res.label} (${formatFileSize(res.totalFileSize)})'),
+                child: menuRow(JwIcons.cloud_arrow_down, Text('${res.label} (${formatFileSize(res.totalFileSize)})')),
               ))
           .toList(),
     );

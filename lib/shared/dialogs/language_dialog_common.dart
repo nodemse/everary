@@ -58,7 +58,7 @@ class LanguageNameService {
     final cached = _cache[sourceLanguageId];
     if (cached != null) return cached;
 
-    final db = await openDatabase(getMepsUnitDatabasePath(), readOnly: true);
+    final db = await openDatabase(getMepsUnitDatabasePath(), readOnly: true, singleInstance: false);
     try {
       final rows = await db.rawQuery('''
         SELECT l.TargetLanguageId AS TargetLanguageId, n.Name AS Name

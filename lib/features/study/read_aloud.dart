@@ -1,14 +1,18 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:media_kit/media_kit.dart' show Media, Playlist;
+import 'package:path_provider/path_provider.dart';
 import 'package:webview_plus/webview_plus.dart';
 
 import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/utils/platform_utils.dart';
+import 'package:everary/features/audio/controllers/media_player.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/dialogs/messages.dart';
 import 'package:everary/shared/widgets/everary_ui.dart';
@@ -26,14 +30,27 @@ class ReadAloud {
   static bool get supported => isWeb() || !Platform.isLinux;
 
   final WebviewPlusController _controller;
-  final List<({int index, String text})> _paragraphs;
+  final List<({int pid, String text})> _paragraphs;
   final FlutterTts _tts = FlutterTts();
   final ValueNotifier<bool> playing = ValueNotifier(false);
   int _position = 0;
   int _run = 0;
   double rate = AppSharedPreferences().sharedPreferences.getDouble(_rateKey) ?? 0.5;
 
-  static Future<void> start(BuildContext context, WebviewPlusController controller, String language) async {
+  /// Sur ces systèmes le texte devient des fichiers audio, joués par le lecteur de l'application.
+  static bool get _asAudio => !isWeb() && (Platform.isAndroid || Platform.isIOS);
+
+  /// Change à chaque nouvelle lecture ou arrêt : une synthèse en cours s'interrompt.
+  static int _session = 0;
+  static StreamSubscription<Playlist?>? _follow;
+
+  static Future<void> start(
+    BuildContext context,
+    WebviewPlusController controller,
+    String language, {
+    String title = '',
+    String? artwork,
+  }) async {
     await stop();
     final raw = await controller.evaluateJavascript('JSON.stringify(getReadingText())');
     // Selon la plateforme, le résultat revient encodé une ou deux fois
@@ -43,7 +60,7 @@ class ReadAloud {
     }
     if (decoded is! List) return;
     final paragraphs = [
-      for (final p in decoded) (index: (p['index'] as num).toInt(), text: p['text'] as String),
+      for (final p in decoded) (pid: (p['pid'] as num).toInt(), text: p['text'] as String),
     ];
     if (paragraphs.isEmpty) {
       showBottomMessage(i18n().tts_nothing);
@@ -55,6 +72,10 @@ class ReadAloud {
     if (language.isNotEmpty) await reader._tts.setLanguage(language);
     final voice = savedVoice(language);
     if (voice != null) await reader._tts.setVoice(voice);
+    if (_asAudio) {
+      await reader._playAsAudio(title, artwork);
+      return;
+    }
     if (!context.mounted) return;
     _active = reader;
     _entry = OverlayEntry(builder: (_) => _Player(reader: reader));
@@ -80,7 +101,79 @@ class ReadAloud {
     }
   }
 
+  Future<void> _playAsAudio(String title, String? artwork) async {
+    final session = ++_session;
+    final directory = Directory('${(await getTemporaryDirectory()).path}/everary_tts');
+    if (await directory.exists()) await directory.delete(recursive: true);
+    await directory.create(recursive: true);
+    await _tts.awaitSynthCompletion(true);
+    // Vitesse normale : elle se règle ensuite dans le lecteur
+    await _tts.setSpeechRate(0.5);
+
+    Future<Media?> synthesize(int i) async {
+      final path = '${directory.path}/${session}_$i.${Platform.isIOS ? 'caf' : 'wav'}';
+      await _tts.synthesizeToFile(_paragraphs[i].text, path, true);
+      if (!await File(path).exists()) return null;
+      return Media(path, extras: {
+        'tts': true,
+        'pid': _paragraphs[i].pid,
+        'title': title.isEmpty ? i18n().tts_listen : title,
+        'album': i18n().tts_listen,
+        'artworkUri': artwork ?? '',
+        'stream': false,
+      });
+    }
+
+    showBottomMessage(i18n().tts_preparing);
+    // Deux paragraphes d'avance avant de commencer, pour que la lecture ne rattrape pas la synthèse
+    final first = <Media>[];
+    var next = 0;
+    while (first.length < 2 && next < _paragraphs.length) {
+      final media = await synthesize(next++);
+      if (session != _session) return;
+      if (media != null) first.add(media);
+    }
+    if (first.isEmpty) {
+      showBottomMessage(i18n().tts_nothing);
+      return;
+    }
+    await MediaPlayer().playSpeech(first);
+
+    int? shown;
+    var started = false;
+    await _follow?.cancel();
+    void follow(Playlist playlist) {
+      final index = playlist.index;
+      final extras = index >= 0 && index < playlist.medias.length ? playlist.medias[index].extras : null;
+      if (extras?['tts'] == true) {
+        started = true;
+        final pid = extras!['pid'] as int;
+        if (pid != shown) _mark(shown = pid);
+      } else if (started) {
+        // Lecteur fermé ou autre audio lancé
+        _follow?.cancel();
+        _follow = null;
+        _session++;
+        _mark(-1);
+      }
+    }
+
+    _follow = MediaPlayer().playlistStream.listen((playlist) {
+      if (playlist != null) follow(playlist);
+    });
+    follow(MediaPlayer().player.state.playlist);
+
+    while (next < _paragraphs.length) {
+      final media = await synthesize(next++);
+      if (session != _session) return;
+      if (media != null) await MediaPlayer().addSpeech(media);
+    }
+  }
+
   static Future<void> stop() async {
+    _session++;
+    await _follow?.cancel();
+    _follow = null;
     final reader = _active;
     _active = null;
     _entry?.remove();
@@ -90,9 +183,9 @@ class ReadAloud {
     await reader._mark(-1);
   }
 
-  Future<void> _mark(int index) async {
+  Future<void> _mark(int pid) async {
     try {
-      await _controller.evaluateJavascript('highlightReading($index)');
+      await _controller.evaluateJavascript('highlightReading($pid)');
     } catch (_) {
       // la page a été fermée
     }
@@ -104,7 +197,7 @@ class ReadAloud {
     await _tts.setSpeechRate(rate);
     while (run == _run && _position < _paragraphs.length) {
       final paragraph = _paragraphs[_position];
-      await _mark(paragraph.index);
+      await _mark(paragraph.pid);
       await _tts.speak(paragraph.text);
       if (run != _run) return;
       _position++;
@@ -125,7 +218,7 @@ class ReadAloud {
     if (wasPlaying) {
       play();
     } else {
-      await _mark(_paragraphs[_position].index);
+      await _mark(_paragraphs[_position].pid);
     }
   }
 

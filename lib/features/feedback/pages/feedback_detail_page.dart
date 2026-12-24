@@ -2,6 +2,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
+import 'package:everary/shared/widgets/popup_menu_item_row.dart';
 import 'package:everary/shared/widgets/image_menu_region.dart';
 import 'package:everary/app/services/cloud/feedback_service.dart';
 import 'package:everary/app/services/config/settings_service.dart';
@@ -716,9 +717,9 @@ class _FeedbackDetailPageState extends State<FeedbackDetailPage> {
                       initialValue: _commentSort,
                       onSelected: (v) => setState(() => _commentSort = v),
                       itemBuilder: (context) => [
-                        AppPopupMenuItem(value: 'old', child: Text(i18n().feedback_comments_oldest)),
-                        AppPopupMenuItem(value: 'new', child: Text(i18n().feedback_comments_newest)),
-                        AppPopupMenuItem(value: 'top', child: Text(i18n().feedback_comments_top)),
+                        AppPopupMenuItem(value: 'old', child: menuRow(JwIcons.arrow_circular_left_clock, Text(i18n().feedback_comments_oldest))),
+                        AppPopupMenuItem(value: 'new', child: menuRow(JwIcons.clock, Text(i18n().feedback_comments_newest))),
+                        AppPopupMenuItem(value: 'top', child: menuRow(JwIcons.star, Text(i18n().feedback_comments_top))),
                       ],
                     ),
                   ],

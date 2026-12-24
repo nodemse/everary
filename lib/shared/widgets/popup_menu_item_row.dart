@@ -16,3 +16,13 @@ AppPopupMenuItem buildPopupMenuItem(IconData icon, String text, VoidCallback onT
     ),
   );
 }
+
+/// Une icône devant le contenu d'une entrée de menu.
+Widget menuRow(IconData icon, Widget child) => Row(
+  mainAxisSize: MainAxisSize.min,
+  children: [
+    Icon(icon, size: 20),
+    const SizedBox(width: AppSpacing.s10),
+    Flexible(child: child),
+  ],
+);

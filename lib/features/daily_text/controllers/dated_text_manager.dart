@@ -30,7 +30,7 @@ class DatedTextManager {
 
   Future<void> _initialize() async {
     try {
-      database = await openReadOnlyDatabase(publication.databasePath!);
+      database = await openReadOnlyDatabase(publication.databasePath!, singleInstance: false);
       await fetchDatedText();
       isReady = true;
     }
@@ -159,7 +159,7 @@ class DatedTextManager {
 
     Database? nextDb;
     try {
-      nextDb = await openReadOnlyDatabase(nextPub.databasePath!);
+      nextDb = await openReadOnlyDatabase(nextPub.databasePath!, singleInstance: false);
 
       final result = await nextDb.rawQuery("""
         SELECT
@@ -208,7 +208,7 @@ class DatedTextManager {
 
     Database? prevDb;
     try {
-      prevDb = await openReadOnlyDatabase(prevPub.databasePath!);
+      prevDb = await openReadOnlyDatabase(prevPub.databasePath!, singleInstance: false);
 
       final result = await prevDb.rawQuery("""
         SELECT

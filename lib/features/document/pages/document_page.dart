@@ -490,6 +490,10 @@ class DocumentPageState extends State<DocumentPage>
           MediaPlayer().player.state.playlist.medias.isEmpty)
         return;
 
+      // La lecture vocale suit elle-même le texte
+      final playing = MediaPlayer().player.state.playlist;
+      if (playing.medias[playing.index].extras?['tts'] == true) return;
+
       // SÉCURITÉ 1 : On évite de travailler si la page charge
       final loadingState = loadingKey.currentState;
       if (loadingState == null || loadingState.isLoadingPage) return;
@@ -666,6 +670,7 @@ class DocumentPageState extends State<DocumentPage>
     // Récupération du média courant et de ses extras
     final currentMedia = playlist.medias[playlist.index];
     final extras = currentMedia.extras;
+    if (extras?['tts'] == true) return;
 
     if (extras == null) {
       if (currentDoc.isBibleChapter()) {

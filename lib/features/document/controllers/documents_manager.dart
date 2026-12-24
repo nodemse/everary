@@ -124,7 +124,7 @@ class DocumentsManager {
           'Le chemin de la base de données de la publication est introuvable.',
         );
       }
-      database = await openReadOnlyDatabase(publication.databasePath!);
+      database = await openReadOnlyDatabase(publication.databasePath!, singleInstance: false);
       _databaseOpened = true;
     } finally {
       if (!_databaseOpened) {

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import 'package:everary/features/study/collections_page.dart';
 import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/app/shell/app_page.dart';
 import 'package:everary/app/shell/main_app_bar.dart';
@@ -95,6 +96,11 @@ class _TagPageState extends State<TagPage> {
                 setState(() => _tag = updatedCategory);
               }
             },
+          ),
+          IconTextButton(
+            icon: const Icon(JwIcons.folder),
+            text: i18n().va_collect,
+            onPressed: (BuildContext context) => collectEntry(() async => tagCollectionData(_tag)),
           ),
           IconTextButton(
             icon: Icon(JwIcons.tag_crossed),

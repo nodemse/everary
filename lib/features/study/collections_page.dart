@@ -6,6 +6,20 @@ import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'dart:io';
+import 'package:intl/intl.dart' show DateFormat;
+import 'package:everary/shared/actions/note_webview_actions.dart';
+import 'package:everary/shared/dialogs/app_date_picker.dart';
+import 'package:collection/collection.dart';
+import 'package:everary/core/utils/note_rich_text.dart';
+import 'package:everary/data/controllers/tags_controller.dart';
+import 'package:everary/data/models/userdata/note.dart';
+import 'package:everary/data/models/userdata/playlist.dart';
+import 'package:everary/data/models/userdata/tag.dart';
+import 'package:everary/features/notes/pages/tag_page.dart';
+import 'package:everary/features/notes/widgets/note_item_widget.dart';
+import 'package:everary/features/notes/widgets/note_rich_preview.dart';
+import 'package:everary/features/playlists/pages/playlist_page.dart';
 import 'package:printing/printing.dart';
 import 'package:provider/provider.dart';
 
@@ -24,17 +38,20 @@ import 'package:everary/shared/dialogs/messages.dart';
 import 'package:everary/shared/widgets/everary_ui.dart';
 import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
 
-Future<EveraryItem?> _editCollection(BuildContext context, [EveraryItem? item]) async {
+/// Un plan d'étude est une collection dont chaque élément se coche (et peut avoir une date).
+bool _isPlan(EveraryItem collection) => collection.data['plan'] == true;
+
+Future<EveraryItem?> _editCollection(BuildContext context, [EveraryItem? item, bool plan = false]) async {
   final values = await showEveraryForm(
     context,
-    title: i18n().col_new,
+    title: plan || (item != null && _isPlan(item)) ? i18n().plan_new : i18n().col_new,
     fields: [
       FormFieldSpec('name', i18n().col_name, initial: item?.text('name'), required: true),
       FormFieldSpec('description', i18n().col_description, kind: FieldKind.multiline, initial: item?.text('description')),
     ],
   );
   if (values == null) return null;
-  final collection = item ?? EveraryItem(type: EveraryTypes.collection, date: DateTime.now().toIso8601String());
+  final collection = item ?? EveraryItem(type: EveraryTypes.collection, date: DateTime.now().toIso8601String(), data: {if (plan) 'plan': true});
   collection.data.addAll(values);
   return EveraryStore.instance.save(collection);
 }
@@ -58,7 +75,12 @@ Future<void> addToCollection(BuildContext context, Map<String, dynamic> data) as
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            for (final c in collections) ListTile(title: Text(c.text('name')), onTap: () => Navigator.pop(dialogContext, c.guid)),
+            for (final c in collections)
+              ListTile(
+                leading: Icon(_isPlan(c) ? JwIcons.checklist : JwIcons.folder),
+                title: Text(c.text('name')),
+                onTap: () => Navigator.pop(dialogContext, c.guid),
+              ),
             ListTile(leading: const Icon(JwIcons.plus), title: Text(i18n().col_new), onTap: () => Navigator.pop(dialogContext, '')),
           ],
         ),
@@ -79,21 +101,36 @@ Future<void> addVerseToCollection(BuildContext context, BibleRef ref) async {
   await addToCollection(context, {'kind': 'verse', 'ref': ref.key, 'text': text});
 }
 
-AppPopupMenuItem _collectionItem(Future<Map<String, dynamic>> Function() data) => AppPopupMenuItem(
+/// Ajoute à une collection depuis un menu : le menu est déjà fermé, on repart de la page principale.
+Future<void> collectEntry(Future<Map<String, dynamic>> Function() data) async {
+  final entry = await data();
+  final context = GlobalKeyService.mainPageKey.currentContext;
+  if (context != null && context.mounted) await addToCollection(context, entry);
+}
+
+/// Entrée « Ajouter à une collection » d'un menu.
+AppPopupMenuItem getCollectionItem(Future<Map<String, dynamic>> Function() data) => AppPopupMenuItem(
+  onTap: () => collectEntry(data),
   child: Row(
     children: [const Icon(JwIcons.folder), const SizedBox(width: AppSpacing.s8), Text(i18n().va_collect)],
   ),
-  onTap: () async {
-    final entry = await data();
-    final context = GlobalKeyService.mainPageKey.currentContext;
-    if (context != null && context.mounted) await addToCollection(context, entry);
-  },
 );
 
-AppPopupMenuItem getPubCollectionItem(Publication pub) =>
-    _collectionItem(() async => {'kind': 'link', 'title': pub.getTitle(), 'url': pub.shareLink(hide: true)});
+Map<String, dynamic> noteCollectionData(Note note) => {
+  'kind': 'note',
+  'guid': note.guid,
+  'title': note.title ?? '',
+  'text': note.content ?? '',
+  'color': note.colorIndex,
+};
 
-AppPopupMenuItem getMediaCollectionItem(Media media) => _collectionItem(() async {
+/// Catégorie (étiquette) ou liste de lecture.
+Map<String, dynamic> tagCollectionData(Tag tag) => {'kind': 'tag', 'tagId': tag.id, 'tagType': tag.type, 'title': tag.name};
+
+AppPopupMenuItem getPubCollectionItem(Publication pub) =>
+    getCollectionItem(() async => {'kind': 'link', 'title': pub.getTitle(), 'url': pub.shareLink(hide: true)});
+
+AppPopupMenuItem getMediaCollectionItem(Media media) => getCollectionItem(() async {
   final key = await media.getNaturalKey();
   return {
     'kind': 'link',
@@ -106,28 +143,54 @@ String _entryTitle(EveraryItem entry) => entry.text('kind') == 'verse'
     ? (BibleRef.fromKey(entry.text('ref'))?.label ?? entry.text('ref'))
     : entry.text('title');
 
+/// La note d'origine, si elle existe encore : elle s'affiche alors avec sa couleur et ses modifications.
+Note? _noteOf(EveraryItem entry, List<Note> notes) =>
+    notes.firstWhereOrNull((n) => n.guid == entry.text('guid')) ??
+    // Ajouts faits avant que l'identifiant de la note soit enregistré
+    notes.firstWhereOrNull((n) => entry.text('guid').isEmpty && (n.title ?? '') == entry.text('title') && (n.content ?? '') == entry.text('text'));
+
 class CollectionsPage extends StatelessWidget {
-  const CollectionsPage({super.key});
+  const CollectionsPage({super.key, this.plans = false});
+
+  /// Vrai : la page des plans d'étude.
+  final bool plans;
+
+  /// Nom et avancement (« 2/5 ») de chaque collection de la page.
+  Future<List<({EveraryItem item, int done, int total})>> _load() async => [
+    for (final c in await EveraryStore.instance.list(EveraryTypes.collection))
+      if (_isPlan(c) == plans) await _progress(c),
+  ];
+
+  Future<({EveraryItem item, int done, int total})> _progress(EveraryItem collection) async {
+    if (!plans) return (item: collection, done: 0, total: 0);
+    final entries = await EveraryStore.instance.list(EveraryTypes.collectionEntry, parent: collection.guid);
+    return (item: collection, done: entries.where((e) => e.data['done'] == true).length, total: entries.length);
+  }
 
   @override
   Widget build(BuildContext context) {
     return EveraryPage(
-      title: i18n().col_title,
-      subTitle: i18n().col_subtitle,
-      onAdd: () => _editCollection(context),
-      body: EveraryListBuilder<List<EveraryItem>>(
-        load: () => EveraryStore.instance.list(EveraryTypes.collection),
+      title: plans ? i18n().plan_title : i18n().col_title,
+      subTitle: plans ? i18n().plan_subtitle : i18n().col_subtitle,
+      onAdd: () => _editCollection(context, null, plans),
+      body: EveraryListBuilder<List<({EveraryItem item, int done, int total})>>(
+        load: _load,
         builder: (context, collections) => collections.isEmpty
-            ? Center(child: Text(i18n().col_empty, style: TextStyle(color: subduedColor(context))))
+            ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Text(plans ? i18n().plan_empty : i18n().col_empty, textAlign: TextAlign.center, style: TextStyle(color: subduedColor(context))),
+                ),
+              )
             : ListView(
                 padding: const EdgeInsets.only(bottom: 90),
                 children: [
-                  for (final c in collections)
+                  for (final (:item, :done, :total) in collections)
                     EveraryTile(
-                      title: c.text('name'),
-                      subtitle: c.text('description'),
-                      icon: JwIcons.folder,
-                      onTap: () => showPage(CollectionPage(guid: c.guid)),
+                      title: item.text('name'),
+                      subtitle: plans ? '$done/$total' : item.text('description'),
+                      icon: plans ? JwIcons.checklist : JwIcons.folder,
+                      onTap: () => showPage(CollectionPage(guid: item.guid)),
                     ),
                 ],
               ),
@@ -150,7 +213,7 @@ class CollectionPage extends StatelessWidget {
     return [
       data.collection?.text('description') ?? '',
       for (final e in data.entries)
-        [_entryTitle(e), e.text('text'), e.text('url')].where((s) => s.isNotEmpty).join('\n'),
+        [_entryTitle(e), richNoteToPlainText(e.text('text')), e.text('url')].where((s) => s.isNotEmpty).join('\n'),
     ].where((s) => s.isNotEmpty).join('\n\n');
   }
 
@@ -163,6 +226,8 @@ class CollectionPage extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             for (final (value, label, icon) in [
+              ('article', i18n().plan_add_article, JwIcons.document_text),
+              ('media', i18n().plan_add_media, JwIcons.video),
               ('verse', i18n().col_add_verse, JwIcons.bible_quote),
               ('text', i18n().col_add_text, JwIcons.text_pencil),
               ('link', i18n().col_add_link, JwIcons.link),
@@ -176,6 +241,12 @@ class CollectionPage extends StatelessWidget {
     );
     if (kind == null || !context.mounted) return;
 
+    if (kind == 'article' || kind == 'media') {
+      final link = kind == 'article' ? await pickDocumentLink(context) : await pickMediaLink(context);
+      if (link != null) await _addEntry(guid, {'kind': 'link', 'title': link['label'], 'url': link['href']});
+      return;
+    }
+
     if (kind == 'note') {
       final notes = context.read<NotesController>().getNotes(limit: 100);
       final note = await showAppDialog<int>(
@@ -188,10 +259,9 @@ class CollectionPage extends StatelessWidget {
             child: ListView(
               children: [
                 for (var i = 0; i < notes.length; i++)
-                  ListTile(
-                    title: Text(notes[i].title ?? '', maxLines: 1, overflow: TextOverflow.ellipsis),
-                    subtitle: Text(notes[i].content ?? '', maxLines: 2, overflow: TextOverflow.ellipsis),
-                    onTap: () => Navigator.pop(dialogContext, i),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: _NotePreview(note: notes[i], onTap: () => Navigator.pop(dialogContext, i)),
                   ),
               ],
             ),
@@ -200,7 +270,7 @@ class CollectionPage extends StatelessWidget {
         buttons: [AppDialogButton(label: i18n().action_cancel_uppercase)],
       );
       if (note == null) return;
-      await _addEntry(guid, {'kind': 'note', 'title': notes[note].title ?? '', 'text': notes[note].content ?? ''});
+      await _addEntry(guid, noteCollectionData(notes[note]));
       return;
     }
 
@@ -236,9 +306,159 @@ class CollectionPage extends StatelessWidget {
     switch (entry.text('kind')) {
       case 'verse':
         BibleRef.fromKey(entry.text('ref'))?.open();
+      case 'tag':
+        _openTag(entry);
       default:
-        if (entry.text('url').isNotEmpty) DeeplinkService().processJwOrgUrl(entry.text('url'));
+        final url = entry.text('url');
+        final context = GlobalKeyService.mainPageKey.currentContext;
+        if (url.startsWith('jwpub://') && context != null) {
+          openNoteLink(context, url);
+        } else if (url.isNotEmpty) {
+          DeeplinkService().processJwOrgUrl(url);
+        }
     }
+  }
+
+  void _openTag(EveraryItem entry) {
+    final context = GlobalKeyService.mainPageKey.currentContext;
+    if (context == null) return;
+    final id = entry.data['tagId'];
+    final tag = context.read<TagsController>().tags.firstWhereOrNull((t) => t.id == id);
+    if (tag == null) {
+      showBottomMessage(i18n().col_missing);
+      return;
+    }
+    showPage(tag.type == 2 ? PlaylistPage(playlist: Playlist(id: tag.id, type: tag.type, name: tag.name)) : TagPage(tag: tag));
+  }
+
+  Future<void> _showImage(BuildContext context, EveraryItem entry) => showAppDialog<void>(
+    context: context,
+    titleText: entry.text('title'),
+    content: InteractiveViewer(child: Image.file(File(entry.text('path')))),
+    buttons: [AppDialogButton(label: i18n().action_close_upper)],
+  );
+
+  Future<List<PdfBlock>> _asBlocks(BuildContext context, List<EveraryItem> entries) async {
+    final notes = context.read<NotesController>().getNotes();
+    return [
+      for (final e in entries)
+        if (e.text('kind') == 'note')
+          (
+            title: _noteOf(e, notes)?.title ?? e.text('title'),
+            text: _noteOf(e, notes)?.content ?? e.text('text'),
+            color: _noteOf(e, notes)?.getColor(context).toARGB32(),
+          )
+        else
+          (title: _entryTitle(e), text: [e.text('text'), e.text('url')].where((s) => s.isNotEmpty).join('\n'), color: null),
+    ];
+  }
+
+  Future<void> _setDone(EveraryItem entry, bool done) {
+    entry.data['done'] = done;
+    return EveraryStore.instance.save(entry);
+  }
+
+  Future<void> _plan(BuildContext context, EveraryItem entry) async {
+    final now = DateTime.now();
+    final picked = await showAppDatePicker(
+      context: context,
+      initialDate: DateTime.tryParse(entry.text('planned')) ?? now,
+      firstDate: DateTime(now.year - 1),
+      lastDate: DateTime(now.year + 5),
+    );
+    if (picked == null) return;
+    entry.data['planned'] = picked.toIso8601String().substring(0, 10);
+    await EveraryStore.instance.save(entry);
+  }
+
+  /// Élément d'un plan : la case à cocher et la date prévue entourent la carte habituelle.
+  Widget _planRow(BuildContext context, EveraryItem entry) {
+    final planned = DateTime.tryParse(entry.text('planned'));
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsetsDirectional.only(start: 4, top: 8),
+          child: Checkbox(value: entry.data['done'] == true, onChanged: (value) => _setDone(entry, value ?? false)),
+        ),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _entryCard(context, entry, plan: true),
+              if (planned != null)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 16, bottom: 4),
+                  child: Text(
+                    i18n().plan_planned(DateFormat.yMMMEd(Localizations.localeOf(context).toLanguageTag()).format(planned)),
+                    style: TextStyle(fontSize: 12, color: subduedColor(context)),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _entryCard(BuildContext context, EveraryItem entry, {bool plan = false}) {
+    final removeItem = appPopupMenuItem<String>(
+      icon: JwIcons.x,
+      title: i18n().col_remove,
+      onTap: () => EveraryStore.instance.delete(entry.guid),
+    );
+    final menu = <PopupMenuEntry<String>>[
+      if (plan) appPopupMenuItem<String>(icon: JwIcons.calendar, title: i18n().plan_schedule, onTap: () => _plan(context, entry)),
+      removeItem,
+    ];
+    if (entry.text('kind') == 'note') {
+      final note = _noteOf(entry, context.watch<NotesController>().notes);
+      if (note != null) {
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          child: NoteItemWidget(key: ValueKey(entry.guid), note: note, tag: null, extraMenuItems: menu),
+        );
+      }
+    }
+    final image = entry.text('kind') == 'image' ? File(entry.text('path')) : null;
+    return EveraryCard(
+      onTap: () => image != null ? _showImage(context, entry) : _open(entry),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (image != null && image.existsSync())
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 10),
+              child: Image.file(image, width: 64, height: 64, fit: BoxFit.cover),
+            ),
+          if (entry.text('kind') == 'tag')
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 10),
+              child: Icon(entry.data['tagType'] == 2 ? JwIcons.list_play : JwIcons.tag),
+            ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (_entryTitle(entry).isNotEmpty)
+                  Text(_entryTitle(entry), style: TextStyle(fontWeight: FontWeight.bold, color: Theme.of(context).primaryColor)),
+                if (entry.text('kind') == 'note')
+                  NoteRichPreview(content: entry.text('text'), style: const TextStyle(fontSize: 14, height: 1.4))
+                else if (entry.text('text').isNotEmpty)
+                  Text(entry.text('text'), style: const TextStyle(height: 1.4)),
+                if (entry.text('url').isNotEmpty && !entry.text('url').startsWith('jwpub://'))
+                  Text(entry.text('url'), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: subduedColor(context), fontSize: 12)),
+              ],
+            ),
+          ),
+          PopupMenuButton<String>(
+            useRootNavigator: true,
+            icon: Icon(JwIcons.three_dots_horizontal, color: subduedColor(context)),
+            itemBuilder: (context) => menu,
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -253,13 +473,22 @@ class CollectionPage extends StatelessWidget {
           onPressed: (_) async {
             final data = await _load();
             final title = data.collection?.text('name') ?? '';
-            await Printing.sharePdf(bytes: await buildTextPdf(body: await _asText(), title: title), filename: 'collection.pdf');
+            if (!context.mounted) return;
+            final blocks = await _asBlocks(context, data.entries);
+            await Printing.sharePdf(
+              bytes: await buildBlocksPdf(title: title, description: data.collection?.text('description') ?? '', blocks: blocks),
+              filename: 'collection.pdf',
+            );
           },
         ),
         IconTextButton(
           text: i18n().col_copy,
-          icon: const Icon(JwIcons.text_pencil),
-          onPressed: (_) async => Clipboard.setData(ClipboardData(text: await _asText())),
+          icon: const Icon(JwIcons.document_stack),
+          onPressed: (_) async {
+            await Clipboard.setData(ClipboardData(text: await _asText()));
+            // Sans message, on croit que le bouton ne fait rien
+            showBottomMessage(i18n().col_copied);
+          },
         ),
       ],
       body: EveraryListBuilder<({EveraryItem? collection, List<EveraryItem> entries})>(
@@ -267,6 +496,8 @@ class CollectionPage extends StatelessWidget {
         builder: (context, data) {
           final collection = data.collection;
           if (collection == null) return const SizedBox.shrink();
+          final plan = _isPlan(collection);
+          final done = data.entries.where((e) => e.data['done'] == true).length;
           return ListView(
             padding: const EdgeInsets.only(bottom: 90),
             children: [
@@ -288,33 +519,50 @@ class CollectionPage extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: Text(collection.text('description'), style: TextStyle(color: subduedColor(context))),
                 ),
+              if (plan && data.entries.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                  child: EveraryProgress(value: done / data.entries.length, label: '$done/${data.entries.length}'),
+                ),
               if (data.entries.isEmpty)
                 Padding(padding: const EdgeInsets.all(20), child: Text(i18n().col_entry_empty, textAlign: TextAlign.center)),
-              for (final entry in data.entries)
-                EveraryCard(
-                  onTap: () => _open(entry),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            if (_entryTitle(entry).isNotEmpty)
-                              Text(_entryTitle(entry), style: TextStyle(fontWeight: FontWeight.bold, color: Theme.of(context).primaryColor)),
-                            if (entry.text('text').isNotEmpty) Text(entry.text('text'), style: const TextStyle(height: 1.4)),
-                            if (entry.text('url').isNotEmpty)
-                              Text(entry.text('url'), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: subduedColor(context), fontSize: 12)),
-                          ],
-                        ),
-                      ),
-                      EveraryMenu(entries: {i18n().action_delete: () => EveraryStore.instance.delete(entry.guid)}),
-                    ],
-                  ),
-                ),
+              for (final entry in data.entries) plan ? _planRow(context, entry) : _entryCard(context, entry),
             ],
           );
         },
+      ),
+    );
+  }
+}
+
+/// Une note dans la liste de choix : sa couleur et son texte mis en forme.
+class _NotePreview extends StatelessWidget {
+  const _NotePreview({required this.note, required this.onTap});
+  final Note note;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Theme.of(context).brightness == Brightness.dark ? Colors.white : Colors.black;
+    return Material(
+      color: note.getColor(context),
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(10),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              NoteRichTitle(title: note.title, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: color)),
+              const SizedBox(height: 4),
+              SizedBox(
+                height: 54,
+                width: double.infinity,
+                child: NoteRichPreview(content: note.content, style: TextStyle(fontSize: 13, height: 1.3, color: color), fitToHeight: true),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

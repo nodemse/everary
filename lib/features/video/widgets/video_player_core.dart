@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:everary/shared/widgets/popup_menu_item_row.dart';
 import 'package:everary/app/services/media/media_kit_setup.dart';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
@@ -1618,7 +1619,7 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
   AppPopupMenuItem<double> _speedItem(double speed) {
     return AppPopupMenuItem<double>(
       value: speed,
-      child: ValueListenableBuilder<double>(
+      child: menuRow(JwIcons.play, ValueListenableBuilder<double>(
         valueListenable: _speedNotifier,
         builder: (context, currentSpeed, _) {
           final bool isSelected = speed == currentSpeed;
@@ -1636,14 +1637,14 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
             ),
           );
         },
-      ),
+      )),
     );
   }
 
   AppPopupMenuItem<String> _resolutionItem(String resolution) {
     return AppPopupMenuItem<String>(
       value: resolution,
-      child: ValueListenableBuilder<String>(
+      child: menuRow(JwIcons.video, ValueListenableBuilder<String>(
         valueListenable: _currentResolutionNotifier,
         builder: (context, currentRes, _) {
           return Text(
@@ -1660,14 +1661,14 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
             ),
           );
         },
-      ),
+      )),
     );
   }
 
   AppPopupMenuItem<int> _loopItem(int loopMode) {
     return AppPopupMenuItem<int>(
       value: loopMode,
-      child: ValueListenableBuilder<int>(
+      child: menuRow(JwIcons.arrows_loop, ValueListenableBuilder<int>(
         valueListenable: _currentLoopModeNotifier,
         builder: (context, currentLoop, _) {
           return Text(
@@ -1684,7 +1685,7 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
             ),
           );
         },
-      ),
+      )),
     );
   }
 

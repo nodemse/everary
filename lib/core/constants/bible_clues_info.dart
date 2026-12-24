@@ -110,7 +110,7 @@ class BibleCluesInfo {
     {int? book2, int? chapter2, int? verse2}
   ) async {
     final mepsPath = getMepsUnitDatabasePath();
-    final Database db = await openReadOnlyDatabase(mepsPath);
+    final Database db = await openReadOnlyDatabase(mepsPath, singleInstance: false);
 
     final Map<String, Map<String, int>> bibleSegments = {
       'NWT': {'start': 0, 'end': 0},
@@ -187,7 +187,7 @@ class BibleCluesInfo {
   /// Le verset 0 correspond à la suscription d'un chapitre qui en a une.
   Future<({int book, int chapter, int verse})?> getVerseCoordinates(int bibleVerseId, {String type = 'NWTR'}) async {
     final mepsPath = getMepsUnitDatabasePath();
-    final Database db = await openReadOnlyDatabase(mepsPath);
+    final Database db = await openReadOnlyDatabase(mepsPath, singleInstance: false);
 
     try {
       final List<Map<String, dynamic>> rows = await db.rawQuery("""

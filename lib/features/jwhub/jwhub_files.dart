@@ -13,7 +13,10 @@ import 'package:everary/data/databases/media_collections_database.dart';
 import 'package:everary/data/databases/pdf_publications_database.dart';
 import 'package:everary/data/jwpub/jwpub_import.dart';
 import 'package:everary/data/meps/meps_languages.dart';
+import 'package:everary/core/utils/network_utils.dart';
 import 'package:everary/data/models/media/media.dart';
+import 'package:everary/data/models/media/video.dart';
+import 'package:everary/features/video/pages/video_player_page.dart';
 import 'package:everary/data/models/publication/pdf_publication.dart';
 import 'package:everary/data/models/publication/publication_attribute.dart';
 import 'package:everary/features/pdf/pdf_import.dart';
@@ -44,6 +47,21 @@ IconData jwFileIcon(String url) {
   final extension = p.extension(jwFileName(url)).toLowerCase();
   if (_videoExtensions.contains(extension)) return JwIcons.video;
   return extension == '.pdf' ? JwIcons.document_pdf : JwIcons.document;
+}
+
+bool isJwVideo(String url) => _videoExtensions.contains(p.extension(jwFileName(url)).toLowerCase());
+
+/// Lit la vidéo en ligne, à la résolution de ce fichier, sans la télécharger.
+Future<void> playJwVideo(BuildContext context, String url, {required String title}) async {
+  if (!await hasInternetConnection(context: context, type: 'stream')) return;
+  final label = RegExp(r'_r(\d+P)\.', caseSensitive: false).firstMatch(jwFileName(url))?.group(1)?.toLowerCase() ?? '720p';
+  showPage(VideoPlayerPage(
+    media: Video(title: title, naturalKey: jwFileName(url), fileUrl: url),
+    onlineVideo: [
+      {'mimetype': 'video/mp4', 'label': label, 'progressiveDownloadURL': url, 'title': title},
+    ],
+    recordHistory: false,
+  ));
 }
 
 /// Télécharge un fichier de JW Documents puis l'ouvre dans l'application.

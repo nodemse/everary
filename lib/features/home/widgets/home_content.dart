@@ -12,6 +12,7 @@ import 'package:everary/features/home/widgets/frequently_used_section.dart';
 import 'package:everary/features/home/widgets/whats_new_section.dart';
 import 'package:everary/features/home/widgets/linear_progress.dart';
 import 'package:everary/features/home/widgets/online_section.dart';
+import 'package:everary/features/home/widgets/resume_reading_card.dart';
 import 'package:everary/features/home/widgets/teaching_toolbox_section.dart';
 
 class HomeContent extends StatelessWidget {
@@ -47,6 +48,7 @@ class HomeContent extends StatelessWidget {
     final Map<String, List<Widget>> sections = {
       'banner': [_section(const AppBanner()), _section(const LinearProgress())],
       'daily': [_section(const DailyTextWidget()), line],
+      'resume': [_section(const ResumeReadingSection())],
       'articles': [_section(const ArticlesWidget()), gap(AppSpacing.s30)],
       'favorites': [_section(const FavoritesSection())],
       'frequent': [_section(FrequentlyUsedSection(sizeDivider: sizeDivider)), gap(sizeDivider)],

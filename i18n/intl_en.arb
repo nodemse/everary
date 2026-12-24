@@ -2078,5 +2078,18 @@
   "qs_recent": "Recent search",
   "qs_clear": "Clear search history",
   "prep_show_all": "Expand all",
-  "prep_hide_all": "Collapse all"
+  "prep_hide_all": "Collapse all",
+  "tts_preparing": "Preparing audio…",
+  "tts_listen": "Read aloud",
+  "col_missing": "This item no longer exists.",
+  "col_remove": "Remove from collection",
+  "col_copied": "Text copied",
+  "plan_title": "Personal study plans",
+  "plan_subtitle": "Articles, videos and verses to study, ticked off as you go",
+  "plan_new": "Study plan",
+  "plan_empty": "Create a plan, then add articles, videos or verses. The “Add to a collection” menu also works with your plans.",
+  "plan_add_article": "An article",
+  "plan_add_media": "A video or audio",
+  "plan_schedule": "Schedule a date",
+  "plan_planned": "Planned for {date}"
 }

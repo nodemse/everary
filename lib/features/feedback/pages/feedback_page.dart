@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/popup_menu_item_row.dart';
 import 'package:everary/shared/dialogs/messages.dart';
 import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
 import 'package:flutter/services.dart';
@@ -302,10 +303,10 @@ class _FeedBackPageState extends State<FeedBackPage> {
             initialValue: _sort,
             onSelected: (value) => setState(() => _sort = value),
             itemBuilder: (context) => [
-              AppPopupMenuItem(value: 'popular', child: Text(i18n().feedback_sort_popular)),
-              AppPopupMenuItem(value: 'recent', child: Text(i18n().feedback_sort_recent)),
-              AppPopupMenuItem(value: 'updated', child: Text(i18n().feedback_sort_updated)),
-              AppPopupMenuItem(value: 'comments', child: Text(i18n().feedback_sort_comments)),
+              AppPopupMenuItem(value: 'popular', child: menuRow(JwIcons.star, Text(i18n().feedback_sort_popular))),
+              AppPopupMenuItem(value: 'recent', child: menuRow(JwIcons.clock, Text(i18n().feedback_sort_recent))),
+              AppPopupMenuItem(value: 'updated', child: menuRow(JwIcons.arrows_circular, Text(i18n().feedback_sort_updated))),
+              AppPopupMenuItem(value: 'comments', child: menuRow(JwIcons.speech_balloon_three_dots, Text(i18n().feedback_sort_comments))),
             ],
           ),
         ],

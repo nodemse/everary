@@ -1009,7 +1009,7 @@ class Publication {
 
     final path = databasePath;
     if (path != null && path.isNotEmpty) {
-      return await openReadOnlyDatabase(path);
+      return await openReadOnlyDatabase(path, singleInstance: false);
     }
 
     return null;

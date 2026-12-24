@@ -310,7 +310,7 @@ class PubCollectionsDatabase {
       Database publicationDb = await openDatabase(
         "$path/${pub['fileName']}",
         version: manifestData['schemaVersion'],
-        readOnly: true,
+        readOnly: true, singleInstance: false,
       );
 
       // Vérification de l'existence des tables Topics et VerseCommentary

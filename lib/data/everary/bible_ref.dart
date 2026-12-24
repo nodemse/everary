@@ -78,7 +78,7 @@ class BibleRef {
       final end = segment['end'] ?? -1;
       if (start < 0 || end < 0) return '';
       final database = publication.documentsManager?.database ??
-          (opened = await openReadOnlyDatabase(publication.databasePath!));
+          (opened = await openReadOnlyDatabase(publication.databasePath!, singleInstance: false));
       final rows = await database.rawQuery(
           'SELECT Content FROM BibleVerse WHERE BibleVerseId BETWEEN ? AND ? ORDER BY BibleVerseId', [start, end]);
       for (final row in rows) {

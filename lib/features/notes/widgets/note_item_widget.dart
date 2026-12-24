@@ -21,6 +21,7 @@ import 'package:everary/data/models/userdata/note.dart';
 import 'package:everary/data/models/userdata/tag.dart';
 import 'package:everary/features/notes/pages/note_page.dart';
 import 'package:everary/features/notes/pages/tag_page.dart';
+import 'package:everary/features/study/collections_page.dart';
 import 'package:everary/features/notes/widgets/note_rich_preview.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
@@ -38,8 +39,12 @@ class NoteItemWidget extends StatefulWidget {
   /// Si non null, le widget est contraint à cette hauteur exacte (mode grille).
   final double? fixedHeight;
 
+  /// Actions propres à la page qui affiche la carte (retirer d'une collection...).
+  final List<PopupMenuEntry<String>> extraMenuItems;
+
   const NoteItemWidget({
     super.key,
+    this.extraMenuItems = const [],
     required this.note,
     required this.tag,
     this.onUpdated,
@@ -102,7 +107,7 @@ class NoteItemWidget extends StatefulWidget {
           }
           else {
             if (pub.documentsManager == null) {
-              final db = await openReadOnlyDatabase(pub.databasePath!);
+              final db = await openReadOnlyDatabase(pub.databasePath!, singleInstance: false);
               try {
                 final rows = await db.rawQuery(
                   'SELECT Title FROM Document WHERE MepsDocumentId = ?',
@@ -461,6 +466,12 @@ class _NoteItemWidgetState extends State<NoteItemWidget> {
                 icon: Icon(JwIcons.three_dots_horizontal, size: 25, color: jwIconColor(context, isDark ? AppColors.grey8E8E8E : AppColors.grey757575)),
                 padding: EdgeInsets.zero,
                 itemBuilder: (buildContext) => [
+                  appPopupMenuItem<String>(
+                    icon: JwIcons.folder,
+                    title: i18n().va_collect,
+                    onTap: () => collectEntry(() async => noteCollectionData(widget.note)),
+                  ),
+                  ...widget.extraMenuItems,
                   // 1. Option Supprimer
                   appPopupMenuItem<String>(
                     icon: JwIcons.trash,

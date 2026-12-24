@@ -1,3 +1,4 @@
+import 'package:everary/features/study/collections_page.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/features/home/widgets/home_section_title.dart';
 import 'package:everary/features/study/study_section.dart';
@@ -632,9 +633,9 @@ class PersonalPageState extends State<PersonalPage> {
                       Playlist playlist = playlists[index];
                       return Material(
                         clipBehavior: Clip.antiAlias,
-                        color: Theme.of(context).brightness == Brightness.dark 
+                        color: EverarySettings().isNewDesign ? Colors.transparent : (Theme.of(context).brightness == Brightness.dark 
                             ? AppColors.grey292929 
-                            : AppColors.white,
+                            : AppColors.white),
                         child: InkWell(
                           onTap: () => openPlaylist(playlist),
                           child: Stack(
@@ -667,6 +668,7 @@ class PersonalPageState extends State<PersonalPage> {
                                   icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, AppColors.greyC0C0C0)),
                                   useRootNavigator: true,
                                   itemBuilder: (context) => [
+                                    buildPopupMenuItem(JwIcons.folder, i18n().va_collect, () => collectEntry(() async => tagCollectionData(playlist))),
                                     buildPopupMenuItem(JwIcons.pencil, i18n().action_rename, () async {
                                       await showEditTagDialog(context, playlist);
                                       initPlaylist();
