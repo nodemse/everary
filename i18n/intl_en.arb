@@ -2099,5 +2099,13 @@
   "bk_restore_drive": "Restore from Google Drive",
   "label_video": "Video",
   "label_audio_description": "Audio description",
-  "label_songs": "Songs"
+  "label_songs": "Songs",
+  "col_share_file": "Share with Everary",
+  "col_import": "Import",
+  "col_imported": "Collection added",
+  "col_import_error": "This file is not an Everary collection",
+  "prep_reminder_title": "Prepare for the meeting",
+  "prep_reminder_subtitle": "The evening before at 7 pm, if preparation is not finished",
+  "prep_reminder_no_days": "Set your congregation's meeting days to get this reminder",
+  "prep_reminder_body": "{meeting} tomorrow: {percent}% prepared"
 }

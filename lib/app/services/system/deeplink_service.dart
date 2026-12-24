@@ -1,3 +1,4 @@
+import 'package:everary/features/study/collection_share.dart';
 import 'package:everary/data/everary/everary_links.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -61,9 +62,9 @@ class DeeplinkService {
   // Windows/Linux : fichiers ouverts via « Ouvrir avec » dans une instance déjà en cours
   static const MethodChannel _fileHandlerChannel = MethodChannel('nodemse.app.everary/file_handler');
 
-  static const List<String> _supportedExtensions = ['everary', 'jwpub', 'jwlibrary', 'jwlplaylist', 'pdf', 'mp3', 'mp4', 'm4v', '3gp'];
+  static const List<String> _supportedExtensions = ['everarycollection', 'everary', 'jwpub', 'jwlibrary', 'jwlplaylist', 'pdf', 'mp3', 'mp4', 'm4v', '3gp'];
   // Gère aussi "fichier.jwpub.bin", "fichier.jwpub (1)", etc.
-  static final RegExp _extRegExp = RegExp(r'\.(everary|jwpub|jwlibrary|jwlplaylist|pdf|mp3|mp4|m4v|3gp)(?![a-z0-9])', caseSensitive: false);
+  static final RegExp _extRegExp = RegExp(r'\.(everarycollection|everary|jwpub|jwlibrary|jwlplaylist|pdf|mp3|mp4|m4v|3gp)(?![a-z0-9])', caseSensitive: false);
   static final RegExp _urlRegExp = RegExp(r'https?://[^\s<>"]+', caseSensitive: false);
 
   final _appLinks = AppLinks();
@@ -516,6 +517,9 @@ class DeeplinkService {
       debugPrint('Fichier prêt: ${file.path} (nom: ${resolved.name}, type: $fileType)');
 
       switch (fileType) {
+        case 'everarycollection':
+          await importCollectionFile(file);
+          break;
         case 'jwlibrary':
         case 'everary': // sauvegarde Everary : même format que .jwlibrary
           await processJwLibraryFile(file);
@@ -901,6 +905,9 @@ Future<void> importFiles(BuildContext context, List<XFile> files) async {
             showPage(PublicationMenuPage(publication: jwpub));
           }
         }
+      }
+      else if (ext == '.everarycollection') {
+        await importCollectionFile(file);
       }
       else if (ext == '.jwlibrary' || ext == '.everary') {
         await DeeplinkService().processJwLibraryFile(file);

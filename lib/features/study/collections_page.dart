@@ -1,4 +1,5 @@
 import 'package:everary/features/study/collection_link_entry.dart';
+import 'package:everary/features/study/collection_share.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/data/models/media/media.dart';
@@ -174,6 +175,9 @@ class CollectionsPage extends StatelessWidget {
       title: plans ? i18n().plan_title : i18n().col_title,
       subTitle: plans ? i18n().plan_subtitle : i18n().col_subtitle,
       onAdd: () => _editCollection(context, null, plans),
+      actions: [
+        IconTextButton(text: i18n().col_import, icon: const Icon(JwIcons.cloud_arrow_down), onPressed: (_) => pickAndImportCollection()),
+      ],
       body: EveraryListBuilder<List<({EveraryItem item, int done, int total})>>(
         load: _load,
         builder: (context, collections) => collections.isEmpty
@@ -477,6 +481,23 @@ class CollectionPage extends StatelessWidget {
       title: i18n().col_title,
       onAdd: () => _add(context),
       actions: [
+        IconTextButton(
+          text: i18n().col_share_file,
+          icon: const Icon(JwIcons.persons_bible_study),
+          onPressed: (_) async {
+            final data = await _load();
+            final collection = data.collection;
+            if (collection == null || !context.mounted) return;
+            final notes = context.read<NotesController>().getNotes();
+            await shareCollection(collection, [
+              for (final e in data.entries)
+                if (e.text('kind') == 'note' && _noteOf(e, notes) != null)
+                  noteCollectionData(_noteOf(e, notes)!)
+                else
+                  e.data,
+            ]);
+          },
+        ),
         IconTextButton(
           text: i18n().col_export,
           icon: const Icon(JwIcons.share),

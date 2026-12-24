@@ -7068,4 +7068,32 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get label_songs => 'Songs';
+
+  @override
+  String get col_share_file => 'Share with Everary';
+
+  @override
+  String get col_import => 'Import';
+
+  @override
+  String get col_imported => 'Collection added';
+
+  @override
+  String get col_import_error => 'This file is not an Everary collection';
+
+  @override
+  String get prep_reminder_title => 'Prepare for the meeting';
+
+  @override
+  String get prep_reminder_subtitle =>
+      'The evening before at 7 pm, if preparation is not finished';
+
+  @override
+  String get prep_reminder_no_days =>
+      'Set your congregation\'s meeting days to get this reminder';
+
+  @override
+  String prep_reminder_body(String meeting, String percent) {
+    return '$meeting tomorrow: $percent% prepared';
+  }
 }

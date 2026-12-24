@@ -1,3 +1,4 @@
+import 'package:everary/features/study/prep_reminder.dart';
 import 'package:everary/features/study/read_aloud.dart';
 import 'dart:io';
 
@@ -1436,6 +1437,18 @@ class _SettingsPageState extends State<SettingsPage>
             }
           });
         },
+      ),
+      SettingsTile(
+        title: i18n().prep_reminder_title,
+        subtitle: i18n().prep_reminder_subtitle,
+        trailing: AppSwitch(
+          value: PrepReminder.enabled,
+          onChanged: (bool value) async {
+            await PrepReminder.setEnabled(value);
+            if (value && !await PrepReminder.hasMeetingDays()) showBottomMessage(i18n().prep_reminder_no_days);
+            if (mounted) setState(() {});
+          },
+        ),
       ),
       SettingsTile(
         title: i18n().settings_notifications_download_file,

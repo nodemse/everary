@@ -13009,6 +13009,54 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Cantiques'**
   String get label_songs;
+
+  /// No description provided for @col_share_file.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager avec Everary'**
+  String get col_share_file;
+
+  /// No description provided for @col_import.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer'**
+  String get col_import;
+
+  /// No description provided for @col_imported.
+  ///
+  /// In fr, this message translates to:
+  /// **'Collection ajoutée'**
+  String get col_imported;
+
+  /// No description provided for @col_import_error.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce fichier n\'est pas une collection Everary'**
+  String get col_import_error;
+
+  /// No description provided for @prep_reminder_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Préparer la réunion'**
+  String get prep_reminder_title;
+
+  /// No description provided for @prep_reminder_subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'La veille à 19 h, si la préparation n\'est pas terminée'**
+  String get prep_reminder_subtitle;
+
+  /// No description provided for @prep_reminder_no_days.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renseignez les jours de réunion de votre assemblée pour recevoir ce rappel'**
+  String get prep_reminder_no_days;
+
+  /// No description provided for @prep_reminder_body.
+  ///
+  /// In fr, this message translates to:
+  /// **'{meeting} demain : préparé à {percent} %'**
+  String prep_reminder_body(String meeting, String percent);
 }
 
 class _AppLocalizationsDelegate

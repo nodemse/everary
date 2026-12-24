@@ -102,6 +102,8 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 ## v2.5.10 (24/12/2026)
 
 ### Ajouté
+- Partage d'une collection avec un autre utilisateur d'Everary (fichier .everarycollection), avec import.
+- Rappel la veille d'une réunion dont la préparation n'est pas terminée, à activer dans les paramètres.
 - Choix de la destination de la sauvegarde automatique : appareil ou Google Drive (avec restauration depuis Drive).
 - Section « Collections d'étude » sur la page Personnel.
 - Semaine d'assemblée : La Tour de Garde étudiée et ses cantiques.

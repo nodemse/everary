@@ -33,21 +33,21 @@ class PrepMeeting {
   double get progress => parts.isEmpty ? 0 : parts.fold<double>(0, (sum, p) => sum + score(p)) / parts.length;
 }
 
+Future<PrepMeeting?> loadPrepMeeting(String title, Publication? publication, Map<String, dynamic>? meeting, {required bool watchtower}) async {
+  final documentId = meeting?['MepsDocumentId'] as int?;
+  if (publication == null || documentId == null || !publication.isDownloadedNotifier.value) return null;
+  final guid = 'prep-${publication.mepsLanguage.languageId}-$documentId';
+  final done = await EveraryStore.instance.get(guid) ?? EveraryItem(guid: guid, type: EveraryTypes.meetingPrep);
+  final parts = await loadPrepParts(publication, documentId, watchtower: watchtower);
+  return PrepMeeting(title, publication, documentId, watchtower, parts, done);
+}
+
 Future<List<PrepMeeting>> loadPrepWeek() async {
   final data = AppDataService();
-  final result = <PrepMeeting>[];
-  for (final (title, publication, meeting, watchtower) in [
-    (i18n().navigation_workship_life_and_ministry, data.midweekMeetingPub.value, data.midweekMeeting.value, false),
-    (i18n().navigation_workship_watchtower_study, data.weekendMeetingPub.value, data.weekendMeeting.value, true),
-  ]) {
-    final documentId = meeting?['MepsDocumentId'] as int?;
-    if (publication == null || documentId == null || !publication.isDownloadedNotifier.value) continue;
-    final guid = 'prep-${publication.mepsLanguage.languageId}-$documentId';
-    final done = await EveraryStore.instance.get(guid) ?? EveraryItem(guid: guid, type: EveraryTypes.meetingPrep);
-    final parts = await loadPrepParts(publication, documentId, watchtower: watchtower);
-    result.add(PrepMeeting(title, publication, documentId, watchtower, parts, done));
-  }
-  return result;
+  return [
+    ?await loadPrepMeeting(i18n().navigation_workship_life_and_ministry, data.midweekMeetingPub.value, data.midweekMeeting.value, watchtower: false),
+    ?await loadPrepMeeting(i18n().navigation_workship_watchtower_study, data.weekendMeetingPub.value, data.weekendMeeting.value, watchtower: true),
+  ];
 }
 
 class MeetingPrepPage extends StatefulWidget {

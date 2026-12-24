@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:everary/features/study/prep_reminder.dart';
 import 'package:everary/shared/widgets/lock_gate.dart';
 import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/app/shell/page_transition_override.dart';
@@ -352,6 +353,7 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
     _loadKnownKeyboardHeights();
     initializeData();
     WidgetsBinding.instance.addObserver(this);
+    PrepReminder.init();
     // Défilement animé à la molette (Windows 11)
     if (isDesktop()) SmoothWheelScroll.install();
   }

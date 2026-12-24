@@ -2141,5 +2141,14 @@
   "bk_restore_drive": "Restaurer depuis Google Drive",
   "label_video": "Vidéo",
   "label_audio_description": "Audiodescription",
-  "label_songs": "Cantiques"
+  "label_songs": "Cantiques",
+  "col_share_file": "Partager avec Everary",
+  "col_import": "Importer",
+  "col_imported": "Collection ajoutée",
+  "col_import_error": "Ce fichier n'est pas une collection Everary",
+  "prep_reminder_title": "Préparer la réunion",
+  "prep_reminder_subtitle": "La veille à 19 h, si la préparation n'est pas terminée",
+  "prep_reminder_no_days": "Renseignez les jours de réunion de votre assemblée pour recevoir ce rappel",
+  "prep_reminder_body": "{meeting} demain : préparé à {percent} %",
+  "@prep_reminder_body": {"placeholders": {"meeting": {"type": "String"}, "percent": {"type": "String"}}}
 }

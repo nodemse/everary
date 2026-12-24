@@ -7146,4 +7146,32 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get label_songs => 'Cantiques';
+
+  @override
+  String get col_share_file => 'Partager avec Everary';
+
+  @override
+  String get col_import => 'Importer';
+
+  @override
+  String get col_imported => 'Collection ajoutée';
+
+  @override
+  String get col_import_error => 'Ce fichier n\'est pas une collection Everary';
+
+  @override
+  String get prep_reminder_title => 'Préparer la réunion';
+
+  @override
+  String get prep_reminder_subtitle =>
+      'La veille à 19 h, si la préparation n\'est pas terminée';
+
+  @override
+  String get prep_reminder_no_days =>
+      'Renseignez les jours de réunion de votre assemblée pour recevoir ce rappel';
+
+  @override
+  String prep_reminder_body(String meeting, String percent) {
+    return '$meeting demain : préparé à $percent %';
+  }
 }
