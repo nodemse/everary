@@ -1,5 +1,4 @@
 import 'package:collection/collection.dart';
-import 'package:everary/features/workship/widgets/study_songs.dart';
 import 'package:everary/shared/layout/page_layout.dart';
 import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/features/workship/pages/assignments_page.dart';
@@ -59,6 +58,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
   final _congregationValue = ValueNotifier<Congregation?>(null);
   final _dateOfMeetingValue = ValueNotifier(DateTime.now());
 
+  bool _isOtherPublicationsToggle = true;
 
   bool _isCircuitCoToggle = true;
   bool _isCircuitBrToggle = true;
@@ -105,10 +105,14 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
     super.dispose();
   }
 
+  /// Semaine affichée.
+  DateTime get selectedDate => _dateOfMeetingValue.value;
+
   Future<void> goToTheMeetingsTab() async {
     setState(() {
        _tabController.animateTo(0);
        _dateOfMeetingValue.value = DateTime.now();
+      _isOtherPublicationsToggle = true;
       _isCircuitCoToggle = true;
       _isCircuitBrToggle = true;
       _isConventionToggle = true;
@@ -499,12 +503,17 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
           ),
         ],
       ),
-      body: CustomScrollView(
+      body: ListenableBuilder(
+        listenable: JwHubService.instance,
+        builder: (context, _) {
+          final bool hasAssemblies = JwHubService.instance.events.any((e) => e.isAssembly);
+          final int tab = hasAssemblies ? 0 : _tabController.index;
+          return CustomScrollView(
         // 2. La clé change selon l'onglet pour mémoriser des positions de scroll différentes
-        key: PageStorageKey('workship_tab_scroll_${_tabController.index}'),
+        key: PageStorageKey('workship_tab_scroll_$tab'),
         slivers: [
           // 3. Le TabBar est injecté ici pour qu'il scrolle avec le contenu
-          SliverToBoxAdapter(
+          if (!hasAssemblies) SliverToBoxAdapter(
             child: Container(
               color: EveraryThemes.pageBackground(context, isDark ? AppColors.grey121212 : AppColors.white),
               child: tabBarWidget,
@@ -518,7 +527,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
               child: Center(
                 child: ConstrainedBox(
                   constraints: BoxConstraints(maxWidth: kMaxMenuItemWidth),
-                  child: _tabController.index == 0
+                  child: tab == 0
                       ? _buildMeetingsTab(context, isDark, menuItemHeight)
                       : _buildAssembliesTab(context, isDark),
                 ),
@@ -526,6 +535,8 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
             ),
           ),
         ],
+      );
+        },
       ),
     );
   }
@@ -713,15 +724,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _isWeekendMeetingContentIsDownload(context, _dateOfMeetingValue.value, menuItemHeight),
-                ListenableBuilder(
-                  listenable: Listenable.merge([AppDataService().weekendMeetingPub, AppDataService().weekendMeeting]),
-                  builder: (context, _) {
-                    final publication = AppDataService().weekendMeetingPub.value;
-                    final documentId = AppDataService().weekendMeeting.value?['MepsDocumentId'] as int?;
-                    if (publication == null || documentId == null) return const SizedBox.shrink();
-                    return StudySongs(publication: publication, documentId: documentId);
-                  },
-                ),
+                _songbook(menuItemHeight),
               ],
             ),
           ),
@@ -747,12 +750,20 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
           const SizedBox(height: 25),
         ],
         ],
-        // Les cantiques de la semaine, à répéter ou à préparer
         'publications': [
-          if (assembly == null) ...[
-            _weekSongs(AppDataService().midweekMeetingPub, AppDataService().midweekMeeting, i18n().navigation_workship_life_and_ministry),
-            _weekSongs(AppDataService().weekendMeetingPub, AppDataService().weekendMeeting, i18n().navigation_workship_watchtower_study),
-          ],
+        if (assembly == null) ...[
+        Divider(height: 1, thickness: 1, color: isDark ? AppColors.grey5B5B5B : AppColors.greyC0C0C0),
+        const SizedBox(height: 25),
+        _buildExpandableCard(
+          context: context,
+          title: i18n().label_other_meeting_publications,
+          icon: JwIcons.book_stack,
+          child: _meetingsPublications(context),
+          isExpanded: _isOtherPublicationsToggle,
+          onToggle: () => setState(() => _isOtherPublicationsToggle = !_isOtherPublicationsToggle),
+          isExpandable: true
+        ),
+        ],
         ],
         }),
         CustomizeLayoutButton(PageLayout.worship),
@@ -761,19 +772,6 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
     },
     );
   }
-
-  Widget _weekSongs(ValueNotifier<Publication?> publication, ValueNotifier<Map<String, dynamic>?> meeting, String title) => ListenableBuilder(
-    listenable: Listenable.merge([publication, meeting]),
-    builder: (context, _) {
-      final pub = publication.value;
-      final documentId = meeting.value?['MepsDocumentId'] as int?;
-      if (pub == null || documentId == null) return const SizedBox.shrink();
-      return Padding(
-        padding: const EdgeInsets.only(bottom: AppSpacing.s15),
-        child: StudySongs(publication: pub, documentId: documentId, title: '${i18n().label_songs} · $title'),
-      );
-    },
-  );
 
   /// Programme de l'assemblée de la semaine affichée.
   Widget _buildAssemblyWeek(BuildContext context, JwHubEvent assembly) {
@@ -790,13 +788,63 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text([formatJwHubEventDates(assembly), assembly.title, assembly.location].where((e) => e.isNotEmpty).join('\n')),
+          _buildAssemblyTile(context, assembly),
           const SizedBox(height: AppSpacing.s15),
           program,
         ],
       ),
     );
   }
+
+  Widget _buildAssemblyTile(BuildContext context, JwHubEvent assembly) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final Color titleColor = isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight;
+    final Color subtitleColor = isDark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B;
+    final double size = AppDimensions.menuItemHeight();
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          width: size,
+          height: size,
+          margin: const EdgeInsetsDirectional.only(end: 10),
+          decoration: BoxDecoration(
+            color: isDark ? AppColors.grey4F4F4F : AppColors.grey8E8E8E,
+            borderRadius: BorderRadius.circular(kRoundedBorderRadius),
+          ),
+          child: const Center(child: Icon(JwIcons.arena, color: AppColors.white, size: 32)),
+        ),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(formatJwHubEventDates(assembly).toUpperCase(), style: TextStyle(fontSize: 12, color: subtitleColor, height: 1.1)),
+              const SizedBox(height: AppSpacing.s2),
+              if (assembly.title.isNotEmpty) Text(assembly.title, style: TextStyle(fontSize: 14.5, color: titleColor, height: 1.1)),
+              if (assembly.location.isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.s2),
+                Text(assembly.location, style: TextStyle(fontSize: 12, color: subtitleColor, height: 1.2)),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// Le recueil de cantiques (sjj), utile aussi les semaines d'assemblée.
+  Widget _songbook(double height) => ValueListenableBuilder<List<Publication>>(
+    valueListenable: AppDataService().otherMeetingsPublications,
+    builder: (context, publications, _) {
+      final songbook = publications.firstWhereOrNull((p) => p.keySymbol.startsWith('sjj'));
+      if (songbook == null) return const SizedBox.shrink();
+      return Padding(
+        padding: const EdgeInsets.only(top: AppSpacing.s10),
+        child: RectanglePublicationItem(publication: songbook, height: height, isWorkShip: true),
+      );
+    },
+  );
 
   /// Tuile « Mémorial » affichée toute la semaine où il tombe : même style que les tuiles de réunion
   /// (vignette carrée arrondie avec le logo pain et vin au centre, date en petit, titre en bleu).
@@ -1216,6 +1264,70 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
     );
   }
 
+  Widget _meetingsPublications(BuildContext context) {
+    return ValueListenableBuilder<Publication?>(
+      valueListenable: AppDataService().midweekMeetingPub,
+      builder: (context, midweekPub, _) {
+        return ValueListenableBuilder<Publication?>(
+          valueListenable: AppDataService().weekendMeetingPub,
+          builder: (context, weekendPub, _) {
+            return ValueListenableBuilder<Publication?>(
+              valueListenable: AppDataService().publicTalkPub,
+              builder: (context, publicTalkPub, _) {
+                return ValueListenableBuilder<List<Publication>>(
+                  valueListenable: AppDataService().otherMeetingsPublications,
+                  builder: (context, otherPubs, _) {
+                    final double menuItemHeight = AppDimensions.menuItemHeight();
+
+                    // Mode debug : fige le skeleton (le titre de la carte reste réel)
+                    if (debugForceSkeletons.value) return _buildSkeletonList(menuItemHeight, 4);
+
+                    // --- Construire la liste complète des publications ---
+                    final List<Publication> publications = [
+                      ?midweekPub,
+                      ?weekendPub,
+                      ?publicTalkPub,
+                      ...otherPubs
+                    ];
+
+                    // --- Construire les widgets ---
+                    final List<Widget> children = [];
+
+                    for (int i = 0; i < publications.length; i++) {
+                      children.add(
+                        RectanglePublicationItem(
+                          publication: publications[i],
+                          height: menuItemHeight,
+                          isWorkShip: true,
+                        ),
+                      );
+
+                      if (i < publications.length - 1) {
+                        children.add(const SizedBox(height: AppSpacing.s10));
+                      }
+                    }
+
+                    final bool isRtl = EverarySettings().workshipLanguage.value.isRtl;
+                    final TextDirection textDirection = isRtl ? TextDirection.rtl : TextDirection.ltr;
+
+                    return Directionality(
+                      textDirection: textDirection,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: children,
+                      ),
+                    );
+                  },
+                );
+              },
+            );
+          },
+        );
+      },
+    );
+  }
+
   Widget _buildLoadingState(BuildContext context, double menuItemHeight) {
     // Squelette statique : pas de spinner qui rame pendant les requêtes.
     return RepaintBoundary(child: MeetingItemSkeleton(height: menuItemHeight));
@@ -1389,7 +1501,6 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
                   : PublicationMenuPage(
                       publication: conventionPub,
                       showAppBar: false,
-                      documentIcon: JwIcons.arena,
                     ),
             );
           },
@@ -1423,7 +1534,6 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
                   : PublicationMenuPage(
                       publication: circuitBrPub,
                       showAppBar: false,
-                      documentIcon: JwIcons.arena,
                     ),
             );
           },
@@ -1457,7 +1567,6 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
                   : PublicationMenuPage(
                       publication: circuitCoPub,
                       showAppBar: false,
-                      documentIcon: JwIcons.arena,
                     ),
             );
           },

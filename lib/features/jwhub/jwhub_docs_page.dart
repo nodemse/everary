@@ -311,17 +311,15 @@ class _OpenFileState extends State<_OpenFile> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
-      final navigator = Navigator.of(context);
-      final waiting = ModalRoute.of(context);
+      // Le fichier prend la place de cette page : le retour revient à la liste
+      replaceCurrentPageWithNext();
       if (widget.file.video) {
         await playJwVideo(context, widget.file.url, title: widget.title);
       } else {
         await downloadAndOpenJwFile(context, widget.file.url, title: widget.title, categoryId: widget.categoryId);
       }
-      await Future.delayed(const Duration(milliseconds: 600));
-      if (waiting == null || !waiting.isActive) return;
       // Rien ne s'est ouvert (annulé, hors ligne) : retour à la liste
-      waiting.isCurrent ? navigator.pop() : navigator.removeRoute(waiting);
+      if (cancelPageReplacement() && mounted) Navigator.of(context).maybePop();
     });
   }
 
@@ -346,12 +344,10 @@ class _OpenArticleState extends State<_OpenArticle> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
-      // Le document s'ouvre PAR-DESSUS cette page, retirée ensuite sans être vue : le retour revient à la liste
-      final navigator = Navigator.of(context);
-      final waiting = ModalRoute.of(context);
-      openJwArticle(widget.data, widget.url, widget.categoryId);
-      await Future.delayed(const Duration(milliseconds: 600));
-      if (waiting != null && waiting.isActive && !waiting.isCurrent) navigator.removeRoute(waiting);
+      // Le document prend la place de cette page : le retour revient à la liste
+      replaceCurrentPageWithNext();
+      await openJwArticle(widget.data, widget.url, widget.categoryId);
+      if (cancelPageReplacement() && mounted) Navigator.of(context).maybePop();
     });
   }
 

@@ -1,4 +1,7 @@
 import 'package:collection/collection.dart';
+import 'package:everary/app/services/system/global_key_service.dart';
+import 'package:everary/data/services/meetings_pubs_service.dart';
+import 'package:everary/features/document/widgets/meeting_week_list.dart';
 import 'package:intl/intl.dart';
 import 'package:everary/core/utils/format_utils.dart';
 import 'package:everary/core/constants/bible_clues_info.dart';
@@ -71,6 +74,8 @@ Future<DocumentNavigatorResult?> showDocumentNavigatorDialog(
   final bool daily = _isDailyText(publication);
   final bool meeting = _isMeeting(publication);
   if (!daily && !meeting) return _showPublicationMenuDialog(context, publication);
+  // Ouvert depuis la page Culte : les semaines à la suite, tous numéros confondus
+  if (meeting && fromWorkship) return _showAllWeeks(context, publication);
   // Texte du jour : calendrier. Réunions : sélecteur de semaines (dates de chaque semaine).
   final weeks = await _loadWeeks(publication);
   if (meeting && weeks != null && weeks.isNotEmpty && context.mounted) {
@@ -193,6 +198,49 @@ Future<DocumentNavigatorResult?> _showWeekSelector(BuildContext context, Publica
     }
   }
   if (context.mounted) await _openOtherIssueForDate(context, publication, picked);
+  return null;
+}
+
+Future<DocumentNavigatorResult?> _showAllWeeks(BuildContext context, Publication current) async {
+  final bool workbook = _isWorkbook(current);
+  final DateTime around = GlobalKeyService.workShipKey.currentState?.selectedDate ?? DateTime.now();
+  final weeks = await loadMeetingWeeks(current.mepsLanguage, workbook: workbook, around: around);
+  if (!context.mounted) return null;
+  if (weeks.isEmpty) {
+    showBottomMessage(i18n().message_no_items_publications);
+    return null;
+  }
+
+  final week = await showAppDialog<MeetingWeek>(
+    context: context,
+    titleText: i18n().label_select_a_week,
+    useHorizontalPadding: true,
+    content: Builder(
+      builder: (dialogContext) => MeetingWeekList(
+        weeks: weeks,
+        current: around,
+        workbook: workbook,
+        onSelected: (week) => Navigator.of(dialogContext).pop(week),
+      ),
+    ),
+    buttons: [AppDialogButton(label: i18n().action_cancel_uppercase)],
+  );
+  if (week == null || !context.mounted) return null;
+
+  final target = week.publication;
+  if (!target.isDownloadedNotifier.value && !await showDownloadMeetingWeekDialog(context, target, week.monday)) return null;
+  final meeting = workbook ? await fetchMidWeekMeeting(target, week.monday) : await fetchWeekendMeeting(target, week.monday);
+  final documentId = meeting?['MepsDocumentId'] as int?;
+  GlobalKeyService.workShipKey.currentState?.refreshSelectedDay(week.monday);
+  if (documentId == null) {
+    await showPage(PublicationMenuPage(publication: target));
+    return null;
+  }
+  if (target.getUniqueKey() == current.getUniqueKey()) {
+    final int index = current.documentsManager!.getIndexFromMepsDocumentId(documentId);
+    if (index >= 0) return DocumentNavigatorResult(index);
+  }
+  await showPageDocument(target, documentId, fromWorkship: true);
   return null;
 }
 

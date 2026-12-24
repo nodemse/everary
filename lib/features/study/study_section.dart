@@ -174,27 +174,34 @@ class _CollectionsSectionState extends State<CollectionsSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: AppSpacing.s8),
-          child: InkWell(
-            onTap: () => showPage(const CollectionsPage()),
-            child: Row(
-              children: [
-                Flexible(child: Text(i18n().col_title, style: tabSectionTitleStyle(context))),
-                const SizedBox(width: AppSpacing.s8),
-                Icon(JwIcons.chevron_right, color: tabSectionChevronColor(context), size: 24),
-              ],
+        // Même en-tête que « Notes et Catégories », avec l'ajout direct
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Flexible(
+              child: InkWell(
+                onTap: () => showPage(const CollectionsPage()),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(child: Text(i18n().col_title, style: tabSectionTitleStyle(context))),
+                    const SizedBox(width: AppSpacing.s8),
+                    Icon(JwIcons.chevron_right, color: tabSectionChevronColor(context), size: 24),
+                  ],
+                ),
+              ),
             ),
-          ),
+            IconButton(
+              tooltip: i18n().col_new,
+              icon: Icon(JwIcons.plus, color: Theme.of(context).primaryColor, size: 25),
+              onPressed: () => createCollection(context),
+            ),
+          ],
         ),
-        for (final collection in _collections.take(3))
-          EveraryTile(
-            dense: true,
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.s8),
-            title: collection.text('name'),
-            icon: JwIcons.folder,
-            onTap: () => showPage(CollectionPage(guid: collection.guid)),
-          ),
+        Padding(
+          padding: const EdgeInsets.only(top: AppSpacing.s8),
+          child: Wrap(spacing: 6, runSpacing: 6, children: [for (final collection in _collections.take(10)) CollectionChip(collection)]),
+        ),
       ],
     );
   }

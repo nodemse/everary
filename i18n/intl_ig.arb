@@ -1263,5 +1263,13 @@
   "prep_reminder_title": "Prepare for the meeting",
   "prep_reminder_subtitle": "The evening before at 7 pm, if preparation is not finished",
   "prep_reminder_no_days": "Set your congregation's meeting days to get this reminder",
-  "prep_reminder_body": "{meeting} tomorrow: {percent}% prepared"
+  "prep_reminder_body": "{meeting} tomorrow: {percent}% prepared",
+  "col_reorder": "Reorder",
+  "perso_title": "Personalisation",
+  "perso_subtitle": "Startup, sizes, pages and links",
+  "perso_start_tab": "Tab opened at startup",
+  "perso_text_size": "App text size",
+  "perso_thumbnail_size": "Thumbnail size",
+  "perso_notes_count": "Notes shown on the Personal page",
+  "perso_tags_count": "Categories shown on the Personal page"
 }

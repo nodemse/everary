@@ -1,3 +1,4 @@
+import 'package:everary/features/settings/personalization.dart';
 import 'package:everary/app/services/system/search_focus_service.dart';
 import 'package:everary/features/backup/auto_backup.dart';
 import 'package:everary/data/everary/app_lock.dart';
@@ -144,6 +145,14 @@ class MainPageState extends State<MainPage> {
         _mediaKitVideoController = null;
       }
     });
+
+    // Onglet de démarrage choisi dans la personnalisation
+    final int startTab = Personalization.startTab;
+    if (startTab != 0 && (startTab != 4 || EverarySettings().showPreachingTab.value)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && widget.navigationShell.currentIndex == 0) changeNavBarIndex(startTab);
+      });
+    }
 
     _checkPendingNotification();
     // « J'aime » et commentaires du forum (après le démarrage : Supabase doit être initialisé)

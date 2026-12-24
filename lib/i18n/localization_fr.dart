@@ -7174,4 +7174,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String prep_reminder_body(String meeting, String percent) {
     return '$meeting demain : préparé à $percent %';
   }
+
+  @override
+  String get col_reorder => 'Réorganiser';
+
+  @override
+  String get perso_title => 'Personnalisation';
+
+  @override
+  String get perso_subtitle => 'Démarrage, tailles, pages et liens';
+
+  @override
+  String get perso_start_tab => 'Onglet ouvert au démarrage';
+
+  @override
+  String get perso_text_size => 'Taille du texte de l’application';
+
+  @override
+  String get perso_thumbnail_size => 'Taille des vignettes';
+
+  @override
+  String get perso_notes_count => 'Notes montrées sur la page Personnel';
+
+  @override
+  String get perso_tags_count => 'Catégories montrées sur la page Personnel';
 }

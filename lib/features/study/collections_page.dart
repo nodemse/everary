@@ -1,3 +1,4 @@
+import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/features/study/collection_link_entry.dart';
 import 'package:everary/features/study/collection_share.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
@@ -58,8 +59,141 @@ Future<EveraryItem?> _editCollection(BuildContext context, [EveraryItem? item, b
   return EveraryStore.instance.save(collection);
 }
 
+Future<void> createCollection(BuildContext context) => _editCollection(context);
+
+/// Collection présentée comme une catégorie de notes, avec un dossier devant.
+class CollectionChip extends StatelessWidget {
+  const CollectionChip(this.collection, {super.key});
+  final EveraryItem collection;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final Color color = isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight;
+    return ElevatedButton.icon(
+      onPressed: () => showPage(CollectionPage(guid: collection.guid)),
+      style: ElevatedButton.styleFrom(
+        minimumSize: const Size(0, 16),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s15, vertical: 13),
+        backgroundColor: isDark ? AppColors.grey3C3C3C : AppColors.greyD8D8D8,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.r16)),
+      ),
+      icon: Icon(JwIcons.folder, size: 18, color: color),
+      label: Text(collection.text('name'), style: TextStyle(fontSize: 14, color: color)),
+    );
+  }
+}
+
+/// Toutes les collections, avec une recherche dans leurs noms et leur contenu.
+class _CollectionSearch extends StatefulWidget {
+  const _CollectionSearch(this.collections);
+  final List<EveraryItem> collections;
+
+  @override
+  State<_CollectionSearch> createState() => _CollectionSearchState();
+}
+
+class _CollectionSearchState extends State<_CollectionSearch> {
+  String _query = '';
+
+  /// Texte cherché dans chaque collection.
+  Map<String, String> _content = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _index();
+  }
+
+  @override
+  void didUpdateWidget(covariant _CollectionSearch oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _index();
+  }
+
+  Future<void> _index() async {
+    final content = <String, String>{};
+    for (final collection in widget.collections) {
+      final entries = await EveraryStore.instance.list(EveraryTypes.collectionEntry, parent: collection.guid);
+      content[collection.guid] = [
+        collection.text('name'),
+        collection.text('description'),
+        for (final e in entries) '${_entryTitle(e)} ${richNoteToPlainText(e.text('text'))}',
+      ].join(' ').toLowerCase();
+    }
+    if (mounted) setState(() => _content = content);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final query = _query.trim().toLowerCase();
+    final found = widget.collections
+        .where((c) => query.isEmpty || (_content[c.guid] ?? c.text('name').toLowerCase()).contains(query))
+        .toList();
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 90),
+      children: [
+        TextField(
+          decoration: InputDecoration(prefixIcon: const Icon(JwIcons.magnifying_glass), hintText: i18n().action_search),
+          onChanged: (value) => setState(() => _query = value),
+        ),
+        const SizedBox(height: AppSpacing.s15),
+        Wrap(spacing: 6, runSpacing: 6, children: [for (final c in found) CollectionChip(c)]),
+      ],
+    );
+  }
+}
+
+/// Glisser les éléments d'une collection pour les mettre dans l'ordre voulu.
+class _ReorderPage extends StatefulWidget {
+  const _ReorderPage(this.entries);
+  final List<EveraryItem> entries;
+
+  @override
+  State<_ReorderPage> createState() => _ReorderPageState();
+}
+
+class _ReorderPageState extends State<_ReorderPage> {
+  late final List<EveraryItem> _entries = [...widget.entries];
+
+  Future<void> _move(int from, int to) async {
+    setState(() => _entries.insert(to, _entries.removeAt(from)));
+    for (var i = 0; i < _entries.length; i++) {
+      _entries[i].position = i;
+      await EveraryStore.instance.save(_entries[i], notify: false);
+    }
+    EveraryStore.instance.refresh();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return EveraryPage(
+      title: i18n().col_reorder,
+      body: ReorderableListView.builder(
+        padding: const EdgeInsets.only(bottom: 90),
+        itemCount: _entries.length,
+        buildDefaultDragHandles: false,
+        onReorderItem: _move,
+        itemBuilder: (context, i) {
+          final entry = _entries[i];
+          final title = _entryTitle(entry).isNotEmpty ? _entryTitle(entry) : richNoteToPlainText(entry.text('text'));
+          return ReorderableDelayedDragStartListener(
+            key: ValueKey(entry.guid),
+            index: i,
+            child: ListTile(
+              title: Text(title.isEmpty ? entry.text('url') : title, maxLines: 2, overflow: TextOverflow.ellipsis),
+              trailing: ReorderableDragStartListener(index: i, child: const Icon(JwIcons.arrows_up_down)),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
 Future<void> _addEntry(String collection, Map<String, dynamic> data) async {
-  final position = await EveraryStore.instance.count(EveraryTypes.collectionEntry, parent: collection);
+  final entries = await EveraryStore.instance.list(EveraryTypes.collectionEntry, parent: collection);
+  final position = entries.fold<int>(0, (next, e) => e.position >= next ? e.position + 1 : next);
   await EveraryStore.instance.save(
     EveraryItem(type: EveraryTypes.collectionEntry, parentGuid: collection, position: position, data: data),
   );
@@ -187,6 +321,8 @@ class CollectionsPage extends StatelessWidget {
                   child: Text(plans ? i18n().plan_empty : i18n().col_empty, textAlign: TextAlign.center, style: TextStyle(color: subduedColor(context))),
                 ),
               )
+            : !plans
+            ? _CollectionSearch([for (final c in collections) c.item])
             : ListView(
                 padding: const EdgeInsets.only(bottom: 90),
                 children: [
@@ -481,6 +617,14 @@ class CollectionPage extends StatelessWidget {
       title: i18n().col_title,
       onAdd: () => _add(context),
       actions: [
+        IconTextButton(
+          text: i18n().col_reorder,
+          icon: const Icon(JwIcons.arrows_up_down),
+          onPressed: (_) async {
+            final data = await _load();
+            if (data.entries.length > 1) await showPage(_ReorderPage(data.entries));
+          },
+        ),
         IconTextButton(
           text: i18n().col_share_file,
           icon: const Icon(JwIcons.persons_bible_study),

@@ -13057,6 +13057,54 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{meeting} demain : préparé à {percent} %'**
   String prep_reminder_body(String meeting, String percent);
+
+  /// No description provided for @col_reorder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réorganiser'**
+  String get col_reorder;
+
+  /// No description provided for @perso_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personnalisation'**
+  String get perso_title;
+
+  /// No description provided for @perso_subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Démarrage, tailles, pages et liens'**
+  String get perso_subtitle;
+
+  /// No description provided for @perso_start_tab.
+  ///
+  /// In fr, this message translates to:
+  /// **'Onglet ouvert au démarrage'**
+  String get perso_start_tab;
+
+  /// No description provided for @perso_text_size.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taille du texte de l’application'**
+  String get perso_text_size;
+
+  /// No description provided for @perso_thumbnail_size.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taille des vignettes'**
+  String get perso_thumbnail_size;
+
+  /// No description provided for @perso_notes_count.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notes montrées sur la page Personnel'**
+  String get perso_notes_count;
+
+  /// No description provided for @perso_tags_count.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégories montrées sur la page Personnel'**
+  String get perso_tags_count;
 }
 
 class _AppLocalizationsDelegate

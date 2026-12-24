@@ -7071,4 +7071,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String prep_reminder_body(String meeting, String percent) {
     return '$meeting tomorrow: $percent% prepared';
   }
+
+  @override
+  String get col_reorder => 'Reorder';
+
+  @override
+  String get perso_title => 'Personalisation';
+
+  @override
+  String get perso_subtitle => 'Startup, sizes, pages and links';
+
+  @override
+  String get perso_start_tab => 'Tab opened at startup';
+
+  @override
+  String get perso_text_size => 'App text size';
+
+  @override
+  String get perso_thumbnail_size => 'Thumbnail size';
+
+  @override
+  String get perso_notes_count => 'Notes shown on the Personal page';
+
+  @override
+  String get perso_tags_count => 'Categories shown on the Personal page';
 }

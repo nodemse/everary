@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+import 'package:everary/features/settings/personalization.dart';
 import 'package:everary/features/study/collections_page.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/features/home/widgets/home_section_title.dart';
@@ -473,7 +475,7 @@ class PersonalPageState extends State<PersonalPage> {
       body: SingleChildScrollView(
         padding: EdgeInsets.all(contentpadding),
         child: ListenableBuilder(
-          listenable: PageLayout.personal.changes,
+          listenable: Listenable.merge([PageLayout.personal.changes, Personalization.changes]),
           builder: (context, _) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -493,7 +495,7 @@ class PersonalPageState extends State<PersonalPage> {
                 : LayoutBuilder(
                     builder: (context, constraints) {
                       // 1. On limite la liste à 10 éléments maximum
-                      final limitedTags = tags.take(10).toList();
+                      final limitedTags = tags.take(Personalization.personalTags).toList();
 
                       return Padding(
                         padding: const EdgeInsets.only(top: AppSpacing.s15),
@@ -553,8 +555,8 @@ class PersonalPageState extends State<PersonalPage> {
                     int crossAxisCount = 1;
 
                     if (constraints.maxWidth < kLargeScreenWidth) {
-                      // MODE LISTE : On force 4 notes max
-                      displayedNotes = allNotes.take(4).toList();
+                      // MODE LISTE : nombre choisi dans la personnalisation
+                      displayedNotes = allNotes.take(Personalization.personalNotes).toList();
                       
                       return ListView.builder(
                         shrinkWrap: true,
@@ -567,9 +569,8 @@ class PersonalPageState extends State<PersonalPage> {
                       crossAxisCount = (constraints.maxWidth / 325).floor();
                       if (crossAxisCount < 1) crossAxisCount = 1;
 
-                      // On veut 2 lignes, donc : nombre de colonnes * 2
-                      // Tout en restant sous la limite des 20 et du nombre de notes dispos
-                      int maxVisible = (crossAxisCount * 2).clamp(0, 20);
+                      // Au moins 2 lignes, ou davantage si l'utilisateur l'a demandé
+                      final int maxVisible = math.max(crossAxisCount * 2, Personalization.personalNotes).clamp(0, 20);
                       displayedNotes = allNotes.take(maxVisible).toList();
 
                       return GridView.builder(

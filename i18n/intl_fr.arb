@@ -2150,5 +2150,13 @@
   "prep_reminder_subtitle": "La veille à 19 h, si la préparation n'est pas terminée",
   "prep_reminder_no_days": "Renseignez les jours de réunion de votre assemblée pour recevoir ce rappel",
   "prep_reminder_body": "{meeting} demain : préparé à {percent} %",
-  "@prep_reminder_body": {"placeholders": {"meeting": {"type": "String"}, "percent": {"type": "String"}}}
+  "@prep_reminder_body": {"placeholders": {"meeting": {"type": "String"}, "percent": {"type": "String"}}},
+  "col_reorder": "Réorganiser",
+  "perso_title": "Personnalisation",
+  "perso_subtitle": "Démarrage, tailles, pages et liens",
+  "perso_start_tab": "Onglet ouvert au démarrage",
+  "perso_text_size": "Taille du texte de l’application",
+  "perso_thumbnail_size": "Taille des vignettes",
+  "perso_notes_count": "Notes montrées sur la page Personnel",
+  "perso_tags_count": "Catégories montrées sur la page Personnel"
 }

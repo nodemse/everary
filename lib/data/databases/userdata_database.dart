@@ -314,36 +314,9 @@ class UserdataDatabase {
       GlobalKeyService.predicationKey.currentState!.refreshPredicationData();
     }
 
-    // --- REINITIALISATION UNIQUE DE LA TABLE CONGREGATION ---
-    final prefs = await SharedPreferences.getInstance();
-    final bool hasResetCongregationTable = prefs.getBool('has_reset_congregation_v1') ?? false;
+    // Ancien marqueur d'une remise à zéro des assemblées, qui n'a plus lieu
+    await (await SharedPreferences.getInstance()).remove('has_reset_congregation_v1');
 
-    if (!hasResetCongregationTable) {
-      // 1. Supprimer l'ancienne table si elle existe
-      await database.execute('DROP TABLE IF EXISTS "Congregation"');
-
-      // 2. Créer la nouvelle table proprement
-      await database.execute('''
-        CREATE TABLE "Congregation" (
-          "CongregationId"  INTEGER NOT NULL,
-          "Guid"  TEXT NOT NULL,
-          "Name"  TEXT NOT NULL,
-          "FormattedName" TEXT,
-          "Address" TEXT,
-          "LanguageCode"  TEXT NOT NULL,
-          "Latitude"  REAL NOT NULL,
-          "Longitude" REAL NOT NULL,
-          "WeekendWeekday"  INTEGER,
-          "WeekendTime" TEXT,
-          "MidweekWeekday"  INTEGER,
-          "MidweekTime" TEXT,
-          PRIMARY KEY("CongregationId")
-        );
-      ''');
-
-      // 3. Marquer l'opération comme FAITE pour qu'elle ne s'exécute plus JAMAIS après
-      await prefs.setBool('has_reset_congregation_v1', true);
-    }
 
     await createDbUserdata(database, onlyCustomTables: true);
 

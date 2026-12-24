@@ -36,6 +36,19 @@ class PageLayout {
     'online': () => i18n().home_online,
   });
 
+  /// Liens de la section « En ligne » de l'accueil.
+  static final PageLayout online = PageLayout._('everary_online_layout', () => i18n().navigation_online, {
+    'jworg': () => i18n().navigation_official_website,
+    'broadcasting': () => i18n().navigation_online_broadcasting,
+    'library': () => i18n().navigation_online_library,
+    'hub': () => 'JW Hub',
+    'documents': () => 'JW Documents',
+    'stream': () => 'JW Stream',
+    'donation': () => i18n().navigation_online_donation,
+    'everary': () => 'Everary',
+    'github': () => i18n().navigation_online_gitub,
+  });
+
   static final PageLayout personal = PageLayout._('everary_personal_layout', () => i18n().navigation_personal, {
     'status': () => i18n().layout_status,
     'study': () => i18n().layout_study,
@@ -63,7 +76,7 @@ class PageLayout {
     'midweek': () => i18n().navigation_workship_life_and_ministry,
     'weekend': () => i18n().navigation_workship_watchtower_study,
     'prep': () => i18n().prep_title,
-    'publications': () => i18n().label_songs,
+    'publications': () => i18n().label_other_meeting_publications,
   });
 
   ({List<String> order, Set<String> hidden}) load() {

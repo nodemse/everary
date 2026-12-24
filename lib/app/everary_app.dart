@@ -1,3 +1,4 @@
+import 'package:everary/features/settings/personalization.dart';
 import 'dart:async';
 import 'dart:ui';
 
@@ -692,11 +693,18 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
       );
     }
 
-    Widget widgetTree = MediaQuery(
-      data: data.copyWith(
-        padding: EdgeInsets.zero,
-        viewPadding: EdgeInsets.zero,
-        viewInsets: EdgeInsets.zero,
+    Widget widgetTree = ValueListenableBuilder<int>(
+      valueListenable: Personalization.changes,
+      builder: (context, _, child) => MediaQuery(
+        data: data.copyWith(
+          padding: EdgeInsets.zero,
+          viewPadding: EdgeInsets.zero,
+          viewInsets: EdgeInsets.zero,
+          textScaler: Personalization.textScale == 100
+              ? data.textScaler
+              : TextScaler.linear(data.textScaler.scale(100) / 100 * Personalization.textScale / 100),
+        ),
+        child: child!,
       ),
       child: content,
     );

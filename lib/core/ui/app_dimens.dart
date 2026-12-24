@@ -1,3 +1,4 @@
+import 'package:everary/features/settings/personalization.dart';
 import 'dart:math';
 import 'dart:ui' as ui;
 
@@ -206,7 +207,7 @@ class AppDimensions {
   }
 
   /// Nouveau design : côté unique de tous les carrés (vignettes, icônes des listes).
-  static double thumbnailSize() => isLargeScreen() ? 68 : 64;
+  static double thumbnailSize() => (isLargeScreen() ? 68 : 64) * Personalization.thumbnailScale / 100;
 
   /// Marge autour d'un carré placé dans une ligne de hauteur [box] (aucune dans l'ancien design).
   static double thumbnailInset(double box) => EverarySettings().isNewDesign ? max(0, (box - thumbnailSize()) / 2) : 0;

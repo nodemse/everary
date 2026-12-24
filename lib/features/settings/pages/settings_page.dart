@@ -1,3 +1,4 @@
+import 'package:everary/features/settings/personalization_page.dart';
 import 'package:everary/features/study/prep_reminder.dart';
 import 'package:everary/features/study/read_aloud.dart';
 import 'dart:io';
@@ -994,6 +995,11 @@ class _SettingsPageState extends State<SettingsPage>
             },
           ),
         ),
+      ),
+      SettingsTile(
+        title: i18n().perso_title,
+        subtitle: i18n().perso_subtitle,
+        onTap: () => showPage(const PersonalizationPage()),
       ),
       SettingsTile(
         title: i18n().theme_label,

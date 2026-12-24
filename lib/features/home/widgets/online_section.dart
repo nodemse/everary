@@ -1,3 +1,6 @@
+import 'package:everary/core/ui/icons.dart';
+import 'package:everary/shared/actions/page_navigation.dart';
+import 'package:everary/shared/layout/page_layout.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/core/constants/constants.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -19,7 +22,12 @@ class OnlineSection extends StatefulWidget {
 
 class OnlineSectionState extends State<OnlineSection> {
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ValueListenableBuilder<int>(
+    valueListenable: PageLayout.online.changes,
+    builder: (context, _, _) => _section(context),
+  );
+
+  Widget _section(BuildContext context) {
     final double contentPadding = AppDimensions.getContentPadding();
     final double itemHeight = AppDimensions.itemHeight();
     final double itemSpacing = AppDimensions.itemSpacing();
@@ -29,9 +37,16 @@ class OnlineSectionState extends State<OnlineSection> {
       children: [
         Padding(
           padding: EdgeInsets.symmetric(horizontal: contentPadding),
-          child: Text(
-            i18n().navigation_online,
-            style: context.appStyles.labelTitle
+          child: Row(
+            children: [
+              Expanded(child: Text(i18n().navigation_online, style: context.appStyles.labelTitle)),
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                tooltip: i18n().layout_customize,
+                icon: const Icon(JwIcons.gear, size: 20),
+                onPressed: () => showPage(CustomizeLayoutPage(PageLayout.online)),
+              ),
+            ],
           ),
         ),
         const SizedBox(height: kSpacingTitle),
@@ -101,6 +116,7 @@ class OnlineSectionState extends State<OnlineSection> {
                 imagePath,
                 width: EverarySettings().isNewDesign ? AppDimensions.thumbnailSize() : itemHeight,
                 height: EverarySettings().isNewDesign ? AppDimensions.thumbnailSize() : itemHeight,
+                cacheWidth: 256,
               ),
             ),
             const SizedBox(height: AppSpacing.s2), // Espacement entre l'image et le texte
@@ -122,7 +138,7 @@ class OnlineSectionState extends State<OnlineSection> {
   }
 }
 
-/// Décode les 5 icônes à l'avance (appelé par la Home après sa 1re frame).
+/// Décode les icônes à l'avance (appelé par la Home après sa 1re frame).
 void precacheOnlineIcons(BuildContext context) {
   for (final link in _iconLinks(context)) {
     precacheImage(AssetImage(link.imagePath), context);
@@ -140,18 +156,28 @@ class IconLinkInfo {
 List<IconLinkInfo> _iconLinks(BuildContext context) {
   final lang = EverarySettings().libraryLanguage.value;
   final isDark = Theme.of(context).brightness == Brightness.dark;
-  return [
-    IconLinkInfo(
+  final links = <String, IconLinkInfo>{
+    'jworg': IconLinkInfo(
       'assets/icons/nav_jworg.png',
       i18n().navigation_official_website,
       JwApi.jwOrgUrl(ietfCode: lang.primaryIetfCode ?? lang.isoAlpha2Code ?? 'en'),
     ),
-    IconLinkInfo('assets/icons/nav_jwb.png', i18n().navigation_online_broadcasting, JwApi.jwOrgBroadcastingUrl(wtlocale: lang.symbol)),
-    IconLinkInfo('assets/icons/nav_onlinelibrary.png', i18n().navigation_online_library, JwApi.wolOnlineLibraryUrl(wtlocale: lang.symbol)),
-    IconLinkInfo('assets/icons/ic_jw_hub.png', 'JW Hub', 'https://hub.jw.org/home/${lang.primaryIetfCode}'),
-    IconLinkInfo('assets/icons/ic_jw_documents.png', 'JW Documents', 'https://docs.jw.org/${lang.primaryIetfCode}'),
-    IconLinkInfo('assets/icons/ic_jw_stream.png', 'JW Stream', 'https://stream.jw.org/home'),
-    IconLinkInfo('assets/icons/nav_donation.png', i18n().navigation_online_donation, JwApi.jwOrgDonationUrl(symbol: lang.symbol)),
-    IconLinkInfo(isDark ? 'assets/icons/nav_github_light.png' : 'assets/icons/nav_github_dark.png', i18n().navigation_online_gitub, 'https://github.com/${Constants.githubOwner}/${Constants.appRepo}'),
+    'broadcasting': IconLinkInfo('assets/icons/nav_jwb.png', i18n().navigation_online_broadcasting, JwApi.jwOrgBroadcastingUrl(wtlocale: lang.symbol)),
+    'library': IconLinkInfo('assets/icons/nav_onlinelibrary.png', i18n().navigation_online_library, JwApi.wolOnlineLibraryUrl(wtlocale: lang.symbol)),
+    'hub': IconLinkInfo('assets/icons/ic_jw_hub.png', 'JW Hub', 'https://hub.jw.org/home/${lang.primaryIetfCode}'),
+    'documents': IconLinkInfo('assets/icons/ic_jw_documents.png', 'JW Documents', 'https://docs.jw.org/${lang.primaryIetfCode}'),
+    'stream': IconLinkInfo('assets/icons/ic_jw_stream.png', 'JW Stream', 'https://stream.jw.org/home'),
+    'donation': IconLinkInfo('assets/icons/nav_donation.png', i18n().navigation_online_donation, JwApi.jwOrgDonationUrl(symbol: lang.symbol)),
+    'everary': IconLinkInfo(
+      'assets/icons/everary.png',
+      'Everary',
+      'https://nodemse.github.io/everary/${EverarySettings().locale.languageCode == 'fr' ? 'fr' : 'en'}/',
+    ),
+    'github': IconLinkInfo(isDark ? 'assets/icons/nav_github_light.png' : 'assets/icons/nav_github_dark.png', i18n().navigation_online_gitub, 'https://github.com/${Constants.githubOwner}/${Constants.appRepo}'),
+  };
+  final layout = PageLayout.online.load();
+  return [
+    for (final id in layout.order)
+      if (!layout.hidden.contains(id)) links[id]!,
   ];
 }

@@ -1773,7 +1773,22 @@ Widget _guard(Widget page) {
   return page;
 }
 
+bool _replaceCurrent = false;
+
+/// La prochaine page ouverte remplacera celle affichée (page d'attente d'un document), qui ne doit pas rester
+/// dessous et réapparaître au retour.
+void replaceCurrentPageWithNext() => _replaceCurrent = true;
+
+/// Annule la demande ; vrai si aucune page n'a été ouverte entre-temps.
+bool cancelPageReplacement() {
+  final pending = _replaceCurrent;
+  _replaceCurrent = false;
+  return pending;
+}
+
 Future<T?> showPage<T>(Widget page) async {
+  final bool replace = _replaceCurrent;
+  _replaceCurrent = false;
   // 0. On mémorise l'état des barres (nav bar + système) de la page ACTUELLE avant toute modification :
   //    la nouvelle page (ex: une vidéo qui force l'affichage de ses contrôles dans son initState) ne doit
   //    pas pouvoir fausser cette valeur. C'est elle qu'on restaure au retour.
@@ -1828,6 +1843,7 @@ Future<T?> showPage<T>(Widget page) async {
     }
   }
 
+  if (replace) GlobalKeyService.mainPageKey.currentState!.removePageFromTab();
   GlobalKeyService.mainPageKey.currentState!.addPageToTab(page);
 
   // 1. Détecter le type de page pour gérer la transparence et les contrôles
@@ -1871,8 +1887,10 @@ Future<T?> showPage<T>(Widget page) async {
     final String rootBranch = '/${currentBranchPath.split('/').skip(1).first}';
 
     // IMPORTANT : On récupère le résultat retourné par le push de GoRouter lorsqu'il fait un pop avec une valeur
-    result = await GoRouter.of(context)
-        .push<T>('$rootBranch/sub-page', extra: _guard(page));
+    final router = GoRouter.of(context);
+    result = replace
+        ? await router.pushReplacement<T>('$rootBranch/sub-page', extra: _guard(page))
+        : await router.push<T>('$rootBranch/sub-page', extra: _guard(page));
   }
 
   // 3. Après le retour en arrière (pop de l'utilisateur) : Restaurer l'état de la barre
