@@ -13,6 +13,7 @@ import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/utils/platform_utils.dart';
 import 'package:everary/features/audio/controllers/media_player.dart';
+import 'package:everary/features/study/join_audio.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/dialogs/messages.dart';
 import 'package:everary/shared/widgets/everary_ui.dart';
@@ -43,6 +44,7 @@ class ReadAloud {
   /// Change à chaque nouvelle lecture ou arrêt : une synthèse en cours s'interrompt.
   static int _session = 0;
   static StreamSubscription<Playlist?>? _follow;
+  static StreamSubscription<Duration>? _followPosition;
 
   static Future<void> start(
     BuildContext context,
@@ -110,70 +112,72 @@ class ReadAloud {
     // Vitesse normale : elle se règle ensuite dans le lecteur
     await _tts.setSpeechRate(0.5);
 
-    Future<Media?> synthesize(int i) async {
-      final path = '${directory.path}/${session}_$i.${Platform.isIOS ? 'caf' : 'wav'}';
-      await _tts.synthesizeToFile(_paragraphs[i].text, path, true);
-      if (!await File(path).exists()) return null;
-      return Media(path, extras: {
-        'tts': true,
-        'pid': _paragraphs[i].pid,
-        'title': title.isEmpty ? i18n().tts_listen : title,
-        'album': i18n().tts_listen,
-        'artworkUri': artwork ?? '',
-        'stream': false,
-      });
-    }
-
     showBottomMessage(i18n().tts_preparing);
-    // Deux paragraphes d'avance avant de commencer, pour que la lecture ne rattrape pas la synthèse
-    final first = <Media>[];
-    var next = 0;
-    while (first.length < 2 && next < _paragraphs.length) {
-      final media = await synthesize(next++);
+    final extension = Platform.isIOS ? 'caf' : 'wav';
+    final parts = <File>[];
+    final pids = <int>[];
+    for (var i = 0; i < _paragraphs.length; i++) {
+      final file = File('${directory.path}/${session}_$i.$extension');
+      await _tts.synthesizeToFile(_paragraphs[i].text, file.path, true);
       if (session != _session) return;
-      if (media != null) first.add(media);
+      if (!await file.exists()) continue;
+      parts.add(file);
+      pids.add(_paragraphs[i].pid);
     }
-    if (first.isEmpty) {
+    if (parts.isEmpty) {
       showBottomMessage(i18n().tts_nothing);
       return;
     }
-    await MediaPlayer().playSpeech(first);
+
+    // Un seul audio : les paragraphes mis bout à bout, avec l'instant où chacun commence
+    final path = '${directory.path}/${session}_document.$extension';
+    final starts = await joinAudio(parts, File(path));
+    if (session != _session) return;
+    final media = Media(path, extras: {
+      'tts': true,
+      'title': title.isEmpty ? i18n().tts_listen : title,
+      'album': i18n().tts_listen,
+      'artworkUri': artwork ?? '',
+      'stream': false,
+    });
+    await MediaPlayer().playSpeech([media]);
 
     int? shown;
     var started = false;
-    await _follow?.cancel();
-    void follow(Playlist playlist) {
-      final index = playlist.index;
-      final extras = index >= 0 && index < playlist.medias.length ? playlist.medias[index].extras : null;
-      if (extras?['tts'] == true) {
+    await _stopFollowing();
+    bool mine(Playlist playlist) =>
+        playlist.index >= 0 && playlist.index < playlist.medias.length && playlist.medias[playlist.index].uri == media.uri;
+    _follow = MediaPlayer().playlistStream.listen((playlist) {
+      if (playlist == null) return;
+      if (mine(playlist)) {
         started = true;
-        final pid = extras!['pid'] as int;
-        if (pid != shown) _mark(shown = pid);
       } else if (started) {
         // Lecteur fermé ou autre audio lancé
-        _follow?.cancel();
-        _follow = null;
         _session++;
+        _stopFollowing();
         _mark(-1);
       }
-    }
-
-    _follow = MediaPlayer().playlistStream.listen((playlist) {
-      if (playlist != null) follow(playlist);
     });
-    follow(MediaPlayer().player.state.playlist);
+    started = mine(MediaPlayer().player.state.playlist);
+    _followPosition = MediaPlayer().player.stream.position.listen((position) {
+      if (!mine(MediaPlayer().player.state.playlist)) return;
+      final index = starts.lastIndexWhere((start) => start <= position);
+      if (index >= 0 && pids[index] != shown) _mark(shown = pids[index]);
+    });
+  }
 
-    while (next < _paragraphs.length) {
-      final media = await synthesize(next++);
-      if (session != _session) return;
-      if (media != null) await MediaPlayer().addSpeech(media);
-    }
+  static Future<void> _stopFollowing() async {
+    final playlist = _follow;
+    final position = _followPosition;
+    _follow = null;
+    _followPosition = null;
+    await playlist?.cancel();
+    await position?.cancel();
   }
 
   static Future<void> stop() async {
     _session++;
-    await _follow?.cancel();
-    _follow = null;
+    await _stopFollowing();
     final reader = _active;
     _active = null;
     _entry?.remove();

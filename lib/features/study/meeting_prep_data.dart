@@ -8,7 +8,6 @@ import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/data/jwpub/jwpub_decode.dart';
 import 'package:everary/data/models/publication/publication.dart';
-import 'package:everary/features/document/controllers/documents_manager.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 
 /// Élément à préparer : une partie du cahier ou une question de La Tour de Garde.
@@ -171,11 +170,13 @@ Future<void> _loadStudy(PrepPart study, int mepsLanguageId) async {
 }
 
 Future<List<PrepPart>> loadPrepParts(Publication publication, int documentId, {required bool watchtower}) async {
-  if (publication.documentsManager == null) {
-    publication.documentsManager = DocumentsManager(publication: publication);
-    await publication.documentsManager!.initializeDatabaseAndData();
+  final database = await openReadOnlyDatabase(publication.databasePath!, singleInstance: false);
+  final dom.DocumentFragment? html;
+  try {
+    html = await _documentHtml(database, publication, documentId);
+  } finally {
+    await database.close();
   }
-  final html = await _documentHtml(publication.documentsManager!.database, publication, documentId);
   if (html == null) return [];
   final language = publication.mepsLanguage.languageId;
   final filled = await _filled(documentId);

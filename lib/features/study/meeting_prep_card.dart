@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
+import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/data/everary/everary_store.dart';
 import 'package:everary/data/services/app_data_service.dart';
 import 'package:everary/features/study/meeting_prep_page.dart';
@@ -20,8 +21,13 @@ class _MeetingPrepCardState extends State<MeetingPrepCard> {
   late final List<Listenable> _sources = [
     AppDataService().midweekMeeting,
     AppDataService().weekendMeeting,
+    AppDataService().midweekMeetingPub,
+    AppDataService().weekendMeetingPub,
     EveraryStore.instance,
+    UserdataDatabase.studyChanges,
   ];
+  /// Publications suivies : la carte apparaît dès la fin de leur téléchargement.
+  final Set<Listenable> _downloads = {};
   List<PrepMeeting> _meetings = [];
   int _request = 0;
 
@@ -39,11 +45,18 @@ class _MeetingPrepCardState extends State<MeetingPrepCard> {
     for (final source in _sources) {
       source.removeListener(_load);
     }
+    for (final download in _downloads) {
+      download.removeListener(_load);
+    }
     super.dispose();
   }
 
   Future<void> _load() async {
     final request = ++_request;
+    for (final publication in [AppDataService().midweekMeetingPub.value, AppDataService().weekendMeetingPub.value]) {
+      final download = publication?.isDownloadedNotifier;
+      if (download != null && _downloads.add(download)) download.addListener(_load);
+    }
     var meetings = <PrepMeeting>[];
     try {
       meetings = await loadPrepWeek();

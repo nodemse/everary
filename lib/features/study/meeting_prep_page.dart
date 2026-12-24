@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
+import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/data/everary/everary_item.dart';
 import 'package:everary/data/everary/everary_store.dart';
 import 'package:everary/data/models/publication/publication.dart';
@@ -63,6 +64,22 @@ class PrepMeetingPrepPageState extends State<MeetingPrepPage> {
   /// Sections repliées et parties déroulées (conservées d'une relecture à l'autre).
   final Set<int> _closed = {};
   final Set<String> _expanded = {};
+
+  @override
+  void initState() {
+    super.initState();
+    UserdataDatabase.studyChanges.addListener(_refresh);
+  }
+
+  @override
+  void dispose() {
+    UserdataDatabase.studyChanges.removeListener(_refresh);
+    super.dispose();
+  }
+
+  void _refresh() {
+    if (mounted) setState(() => _reload++);
+  }
 
   Future<void> _toggle(PrepMeeting meeting, PrepPart part, bool value) async {
     final checked = meeting.checked;

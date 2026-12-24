@@ -76,6 +76,9 @@ class UserdataDatabase {
 
   late Database database;
 
+  /// Change à chaque surlignage ou réponse saisie (la préparation des réunions se relit).
+  static final ValueNotifier<int> studyChanges = ValueNotifier(0);
+
   static const int _version = 16;
 
   bool _ready = false;
@@ -1308,6 +1311,7 @@ class UserdataDatabase {
       ON CONFLICT(LocationId, TextTag) DO UPDATE SET
         Value = excluded.Value
     ''', [locationId, tag, value]);
+      studyChanges.value++;
     } 
     catch (e) {
       AppLogger.logger.e('Erreur dans updateOrInsertInputField', error: e);
@@ -1415,6 +1419,7 @@ class UserdataDatabase {
       await database.rawDelete('''
         DELETE FROM UserMark WHERE UserMarkGuid = ?
       ''', [userMarkGuid]);
+      studyChanges.value++;
 
     }
     catch (e) {
@@ -1500,6 +1505,7 @@ class UserdataDatabase {
 
         blockRanges.add(blockRange);
       }
+      studyChanges.value++;
 
       // on enregistre dans la base de donnée les nouveau highlight
       if(WebViewSettingsService().styleIndex != styleIndex || WebViewSettingsService().colorIndex != colorIndex) {

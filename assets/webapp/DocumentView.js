@@ -4236,9 +4236,11 @@ function positionElementOverTargets(element, targets) {
     element.style.boxSizing = 'border-box';
     element.style.flexWrap = 'nowrap';
     element.style.overflowX = 'auto';
-    element.style.padding = '0 8px';
+    element.style.padding = '0';
     element.style.touchAction = 'pan-x';
     element.style.height = 'auto';
+    // Marge seulement si la barre défile (dernier bouton non coupé) ; sinon elle épouse ses boutons
+    if (element.scrollWidth > element.clientWidth) element.style.padding = '0 6px';
 
     // 2. Dimensions de la barre (on s'assure qu'elle est mesurable)
     const elementWidth = element.offsetWidth || 280; 

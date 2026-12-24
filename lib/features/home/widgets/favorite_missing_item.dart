@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
 
+import 'package:everary/app/services/config/settings_service.dart';
+
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
@@ -47,7 +49,8 @@ class FavoriteMissingItem extends StatelessWidget {
     final bool isDark = theme.brightness == Brightness.dark;
     final double itemHeight = AppDimensions.itemHeight();
 
-    final Color background = isDark ? AppColors.grey292929 : AppColors.white;
+    final bool jw = EverarySettings().isNewDesign;
+    final Color background = jw ? Colors.transparent : (isDark ? AppColors.grey292929 : AppColors.white);
     final Color squareColor = isDark ? AppColors.grey4F4F4F : AppColors.grey8E8E8E;
     final Color subtitleColor = isDark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B;
 
@@ -68,30 +71,38 @@ class FavoriteMissingItem extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    isDocument
-                        ? FavoriteDocumentCover(item: item, width: itemHeight, height: itemHeight)
-                        : Container(
-                            height: itemHeight,
-                            width: itemHeight,
-                            color: squareColor,
-                            child: const Center(
-                              child: Icon(JwIcons.publication_video_music, size: 40, color: AppColors.white),
-                            ),
-                          ),
+                    SizedBox(
+                      height: itemHeight,
+                      width: itemHeight,
+                      child: Padding(
+                        padding: EdgeInsets.all(jw ? 4 : 0),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(jw ? kRoundedBorderRadius : 0),
+                          child: isDocument
+                              ? FavoriteDocumentCover(item: item, width: itemHeight, height: itemHeight)
+                              : ColoredBox(
+                                  color: squareColor,
+                                  child: const Center(
+                                    child: Icon(JwIcons.publication_video_music, size: 40, color: AppColors.white),
+                                  ),
+                                ),
+                        ),
+                      ),
+                    ),
                     Expanded(
                       child: Padding(
-                        padding: const EdgeInsetsDirectional.only(start: 6, end: 25, top: 4, bottom: 2),
+                        padding: EdgeInsetsDirectional.only(start: jw ? 10 : 6, end: 25, top: 4, bottom: 2),
                         child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisAlignment: jw ? MainAxisAlignment.start : MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
                               symbol,
-                              style: TextStyle(height: 1.2, fontSize: 14.5, color: theme.secondaryHeaderColor),
+                              style: TextStyle(height: 1.2, fontSize: 14.5, color: jw ? (isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight) : theme.secondaryHeaderColor),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                             ),
-                            const Spacer(),
+                            if (jw) const SizedBox(height: AppSpacing.s4) else const Spacer(),
                             Text(
                               language,
                               style: TextStyle(fontSize: 11, color: subtitleColor),

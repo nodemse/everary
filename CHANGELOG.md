@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.5.9 (24/12/2026)](#v259-24122026)
 - [v2.5.8 (24/12/2026)](#v258-24122026)
 - [v2.5.7 (24/12/2026)](#v257-24122026)
 - [v2.5.6 (23/12/2026)](#v256-23122026)
@@ -94,6 +95,19 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.5.9 (24/12/2026)
+
+### Modifié
+- « Reprendre la lecture » a le même gabarit que les nouveautés, avec l'image du document ou l'icône de document.
+- La lecture vocale produit un seul audio pour tout le document.
+
+### Corrigé
+- La préparation des réunions se met à jour dès qu'on surligne ou répond.
+- Une publication non importée suit le style de l'application.
+- Marge en trop sur les côtés de la barre d'outils.
 
 ---
 
