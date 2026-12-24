@@ -6,6 +6,8 @@ import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/databases/catalog_database.dart';
 import 'package:everary/data/databases/history_database.dart';
+import 'package:everary/data/databases/mediator_database.dart';
+import 'package:everary/data/models/media/media.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/features/home/widgets/home_section_title.dart';
 import 'package:everary/i18n/i18n.dart';
@@ -22,6 +24,8 @@ class ResumeReadingSection extends StatefulWidget {
 class _ResumeReadingSectionState extends State<ResumeReadingSection> {
   Map<String, dynamic>? _last;
   Publication? _publication;
+  Media? _media;
+  int _request = 0;
 
   @override
   void initState() {
@@ -39,17 +43,30 @@ class _ResumeReadingSectionState extends State<ResumeReadingSection> {
 
   Future<void> _load() async {
     if (!mounted) return;
+    final request = ++_request;
     try {
       final history = await HistoryDatabase().loadAllHistory(null);
-      final last = history.where((e) => const {'chapter', 'document'}.contains(e['Type'])).firstOrNull;
+      final last = history.firstOrNull;
       Publication? publication;
-      if (last != null && last['KeySymbol'] != null) {
+      Media? media;
+      if (last != null && (last['Type'] == 'video' || last['Type'] == 'audio')) {
+        media = await MediatorDatabase().getMediaItem(
+          keySymbol: last['KeySymbol'] as String?,
+          track: last['Track'] as int?,
+          documentId: last['DocumentId'] as int?,
+          issueTagNumber: last['IssueTagNumber'] as int?,
+          mepsLanguage: last['MepsLanguageId'] as int?,
+          isVideo: last['Type'] == 'video',
+        );
+      } else if (last != null && last['KeySymbol'] != null) {
         publication = await CatalogDatabase().searchPub(last['KeySymbol'] as String, (last['IssueTagNumber'] as int?) ?? 0, last['MepsLanguageId'] as int);
       }
-      if (mounted) {
+      // Une visite plus récente a pu relancer la lecture entre-temps
+      if (mounted && request == _request) {
         setState(() {
           _last = last;
           _publication = publication;
+          _media = media;
         });
       }
     } catch (_) {
@@ -65,8 +82,16 @@ class _ResumeReadingSectionState extends State<ResumeReadingSection> {
     final bool jw = EverarySettings().isNewDesign;
     final double padding = AppDimensions.getContentPadding();
     final double height = AppDimensions.itemHeight();
-    final IconData icon = last['Type'] == 'chapter' ? JwIcons.bible : JwIcons.document;
-    final String publicationTitle = '${last['PublicationIssueTitle'] ?? ''}'.isNotEmpty
+    final IconData icon = switch (last['Type']) {
+      'chapter' => JwIcons.bible,
+      'video' => JwIcons.video,
+      'audio' => JwIcons.headphones__simple,
+      'datedText' => JwIcons.calendar,
+      _ => JwIcons.document,
+    };
+    final String publicationTitle = _media != null
+        ? _media!.getCategoryName()
+        : '${last['PublicationIssueTitle'] ?? ''}'.isNotEmpty
         ? '${last['PublicationIssueTitle']}'
         : '${last['PublicationTitle'] ?? ''}';
 
@@ -90,7 +115,7 @@ class _ResumeReadingSectionState extends State<ResumeReadingSection> {
                   height: height,
                   child: Row(
                     children: [
-                      ImageCachedWidget(imageUrl: _publication?.imageSqr, icon: icon, height: height, width: height),
+                      ImageCachedWidget(imageUrl: _publication?.imageSqr ?? _media?.images?.squareImageUrl ?? _media?.images?.squareFullSizeImageUrl ?? _media?.imagePath, icon: icon, height: height, width: height),
                       const SizedBox(width: AppSpacing.s10),
                       Expanded(
                         child: Column(

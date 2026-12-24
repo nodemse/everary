@@ -122,21 +122,21 @@ Future<void> showDocumentPage(
       return;
     }
   } else {
-    if (await hasInternetConnection(context: context)) {
-      if (launchInWeb) {
-        String? symbol = MepsLanguages.fromId(mepsLanguageId)?.symbol;
-        String uri = JwOrgUri.document(
-          wtlocale: symbol ?? '',
-          docid: mepsDocId,
-          par: startParagraphId?.toString(),
-        ).toString();
-
-        await launchUrl(Uri.parse(uri), mode: LaunchMode.externalApplication);
-        return;
-      } else {
-        showImportPublication(context, '', 0, mepsLanguageId);
-      }
-    } else {
+    final language = MepsLanguages.fromId(mepsLanguageId);
+    if (language != null && await hasInternetConnection(context: context)) {
+      // Hors bibliothèque (article jw.org, publication non listée) : lu en ligne dans l'application
+      final webPublication = await _createWebPublication(language, subtitle ?? 'web');
+      await showPageOnlineDocument(
+        webPublication,
+        mepsDocId,
+        startParagraphId: startParagraphId,
+        endParagraphId: endParagraphId,
+        textTag: textTag,
+        wordsSelected: wordsSelected,
+        title: title,
+        subtitle: subtitle,
+      );
+    } else if (context.mounted) {
       showImportPublication(context, '', 0, mepsLanguageId);
     }
   }

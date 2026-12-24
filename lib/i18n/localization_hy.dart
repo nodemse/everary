@@ -7080,4 +7080,8 @@ class AppLocalizationsHy extends AppLocalizations {
   String plan_planned(String date) {
     return 'Planned for $date';
   }
+
+  @override
+  String get history_reopen_impossible =>
+      'Open this article again from JW Documents.';
 }

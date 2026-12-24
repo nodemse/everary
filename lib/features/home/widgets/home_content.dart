@@ -48,8 +48,8 @@ class HomeContent extends StatelessWidget {
     final Map<String, List<Widget>> sections = {
       'banner': [_section(const AppBanner()), _section(const LinearProgress())],
       'daily': [_section(const DailyTextWidget()), line],
-      'resume': [_section(const ResumeReadingSection())],
       'articles': [_section(const ArticlesWidget()), gap(AppSpacing.s30)],
+      'lastRead': [_section(const ResumeReadingSection()), gap(AppSpacing.s30)],
       'favorites': [_section(const FavoritesSection())],
       'frequent': [_section(FrequentlyUsedSection(sizeDivider: sizeDivider)), gap(sizeDivider)],
       'toolbox': [_section(const TeachingToolboxSection()), gap(sizeDivider)],

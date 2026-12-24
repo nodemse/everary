@@ -6804,6 +6804,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String plan_planned(String date) {
     return 'Planned for $date';
   }
+
+  @override
+  String get history_reopen_impossible =>
+      'Open this article again from JW Documents.';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -13568,6 +13572,10 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String plan_planned(String date) {
     return 'Planned for $date';
   }
+
+  @override
+  String get history_reopen_impossible =>
+      'Open this article again from JW Documents.';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -20332,4 +20340,8 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String plan_planned(String date) {
     return 'Planned for $date';
   }
+
+  @override
+  String get history_reopen_impossible =>
+      'Open this article again from JW Documents.';
 }

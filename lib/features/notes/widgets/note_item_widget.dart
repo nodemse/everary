@@ -393,8 +393,7 @@ class _NoteItemWidgetState extends State<NoteItemWidget> {
                             children: [
                               ImageCachedWidget(
                                 imageUrl: pub?.imageSqr ??
-                                    (media?.networkImageSqr ??
-                                        media?.imagePath),
+                                    (media is Media ? media.images?.squareImageUrl ?? media.imagePath : null),
                                 icon: pub != null
                                     ? pub.category.icon
                                     : media is Audio

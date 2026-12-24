@@ -12961,6 +12961,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Prévu le {date}'**
   String plan_planned(String date);
+
+  /// No description provided for @history_reopen_impossible.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rouvrez cet article depuis JW Documents.'**
+  String get history_reopen_impossible;
 }
 
 class _AppLocalizationsDelegate

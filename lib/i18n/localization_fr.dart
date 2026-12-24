@@ -7120,4 +7120,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String plan_planned(String date) {
     return 'Prévu le $date';
   }
+
+  @override
+  String get history_reopen_impossible =>
+      'Rouvrez cet article depuis JW Documents.';
 }

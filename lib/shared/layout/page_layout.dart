@@ -27,8 +27,8 @@ class PageLayout {
   static final PageLayout home = PageLayout._('everary_home_layout', () => i18n().navigation_home, {
     'banner': () => i18n().home_banner,
     'daily': () => i18n().home_daily,
-    'resume': () => i18n().resume_title,
     'articles': () => i18n().home_articles,
+    'lastRead': () => i18n().resume_title,
     'favorites': () => i18n().home_favorites,
     'frequent': () => i18n().home_frequent,
     'toolbox': () => i18n().home_toolbox,
@@ -79,7 +79,10 @@ class PageLayout {
     } catch (_) {}
     // Les sections ajoutées par une mise à jour gardent leur place par défaut
     for (var i = 0; i < ids.length; i++) {
-      if (!order.contains(ids[i])) order.insert(i.clamp(0, order.length), ids[i]);
+      if (order.contains(ids[i])) continue;
+      // Juste après la section qui la précède par défaut, même si l'utilisateur a réordonné la page
+      final previous = i == 0 ? -1 : order.indexOf(ids[i - 1]);
+      order.insert(previous >= 0 ? previous + 1 : i.clamp(0, order.length), ids[i]);
     }
     return (order: order, hidden: hidden);
   }

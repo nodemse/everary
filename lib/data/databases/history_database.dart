@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/features/jwhub/jwhub_reader.dart';
 import 'package:everary/shared/widgets/dialog_search_field.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -85,6 +86,7 @@ class HistoryDatabase {
 
   Future<void> deleteAllHistory() async {
     await database.delete("History");
+    changes.value++;
     await clearSearchHistory();
   }
 
@@ -175,6 +177,7 @@ class HistoryDatabase {
         where: "HistoryId = ?",
         whereArgs: [existing.first["HistoryId"]],
       );
+      changes.value++;
     }
     else {
       await database.insert("History", {
@@ -214,6 +217,7 @@ class HistoryDatabase {
         where: "HistoryId = ?",
         whereArgs: [existing.first["HistoryId"]],
       );
+      changes.value++;
     }
     else {
       await database.insert("History", {
@@ -248,6 +252,7 @@ class HistoryDatabase {
         where: "HistoryId = ?",
         whereArgs: [existing.first["HistoryId"]],
       );
+      changes.value++;
     }
     else {
       await database.insert("History", {
@@ -322,6 +327,7 @@ class HistoryDatabase {
         where: "HistoryId = ?",
         whereArgs: [existing.first["HistoryId"]],
       );
+      changes.value++;
     }
     else {
       await database.insert("History", {
@@ -388,6 +394,7 @@ class HistoryDatabase {
         where: "HistoryId = ?",
         whereArgs: [existing.first["HistoryId"]],
       );
+      changes.value++;
     }
     else {
       await database.insert("History", {
@@ -635,6 +642,8 @@ class HistoryDatabase {
                               firstVerseNumber: item["StartBlockIdentifier"],
                               lastVerseNumber: item["EndBlockIdentifier"],
                             );
+                          } else if (item["Type"] == "document" && item["KeySymbol"] == 'jwdocs') {
+                            await reopenJwArticle(item["DocumentId"] as int);
                           } else if (item["Type"] == "document" && '${item["ArticleLink"] ?? ''}'.isNotEmpty) {
                             // Article jw.org : même lecteur que la recherche, les nouveautés, les liens…
                             showPageArticle(

@@ -243,6 +243,13 @@ abstract final class EveraryThemes {
       );
     }
 
+    // Cartes « maison » (assemblée locale...) : elles lisent leur fond dans les styles, pas dans cardTheme
+    final container = surface ?? colors.bar;
+    final containerStyles = theme.extension<EveraryThemeStyles>();
+    if (container != null && containerStyles != null) {
+      theme = theme.copyWith(extensions: [containerStyles.copyWith(containerColor: container)]);
+    }
+
     final accent = colors.accent;
     if (accent != null) {
       theme = theme.copyWith(

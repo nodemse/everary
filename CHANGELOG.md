@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.5.8 (24/12/2026)](#v258-24122026)
 - [v2.5.7 (24/12/2026)](#v257-24122026)
 - [v2.5.6 (23/12/2026)](#v256-23122026)
 - [v2.5.5 (23/12/2026)](#v255-23122026)
@@ -93,6 +94,19 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.5.8 (24/12/2026)
+
+### Modifié
+- « Reprendre la lecture » se place sous les articles, se met à jour aussitôt et suit aussi les vidéos, les audios et le texte du jour.
+
+### Corrigé
+- Un article jw.org ou une publication absente de la bibliothèque se lit en ligne au lieu d'afficher « Publication non disponible ».
+- La carte des assemblées locales suit le thème.
+- La poignée de la fenêtre du bas a la même couleur que son en-tête.
+- Image des notes liées à une vidéo.
 
 ---
 

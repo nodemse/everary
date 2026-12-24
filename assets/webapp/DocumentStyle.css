@@ -2179,7 +2179,8 @@ body.jw-new-design .article-header-bar-title {
     flex: 0 0 auto;
     width: 100%;
     height: 22px;
-    background: var(--dialog-bg);
+    /* Même couleur que l'en-tête : la poignée et le titre forment un seul bandeau */
+    background: var(--dialog-header-bg);
     touch-action: none;
     cursor: ns-resize;
 }
@@ -2208,6 +2209,10 @@ body.jw-new-design .article-header-bar-title {
 /* Le titre n'est plus « déplaçable » : curseur normal */
 .universal-dialog-window.is-docked .dialog-title-text {
     cursor: inherit;
+}
+
+.universal-dialog-window.is-docked:has(.dialog-header-zone.active) .dialog-dock-handle {
+    background: var(--dialog-header-bg-active);
 }
 
 body.cc-theme--dark .universal-dialog-window.is-docked .dialog-dock-handle::after {

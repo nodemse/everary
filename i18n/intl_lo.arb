@@ -1254,5 +1254,6 @@
   "plan_add_article": "An article",
   "plan_add_media": "A video or audio",
   "plan_schedule": "Schedule a date",
-  "plan_planned": "Planned for {date}"
+  "plan_planned": "Planned for {date}",
+  "history_reopen_impossible": "Open this article again from JW Documents."
 }
