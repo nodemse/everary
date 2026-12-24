@@ -17,6 +17,7 @@ import 'package:everary/core/utils/network_utils.dart';
 import 'package:everary/data/models/media/media.dart';
 import 'package:everary/data/models/media/video.dart';
 import 'package:everary/features/video/pages/video_player_page.dart';
+import 'package:everary/features/jwhub/jwhub_file_groups.dart';
 import 'package:everary/data/models/publication/pdf_publication.dart';
 import 'package:everary/data/models/publication/publication_attribute.dart';
 import 'package:everary/features/pdf/pdf_import.dart';
@@ -28,15 +29,13 @@ import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/dialogs/confirm_dialog.dart';
 import 'package:everary/shared/dialogs/messages.dart';
 
-const Set<String> _videoExtensions = {'.mp4', '.m4v', '.3gp'};
-
 String jwFileName(String url) => Uri.parse(url).pathSegments.last;
 
 /// « Vidéo 720p », « PDF », « JWPUB »...
 String jwFileLabel(String url) {
   final name = jwFileName(url);
   final extension = p.extension(name).toLowerCase();
-  if (_videoExtensions.contains(extension)) {
+  if (jwVideoExtensions.contains(extension)) {
     final resolution = RegExp(r'_r(\d+)P\.', caseSensitive: false).firstMatch(name)?.group(1);
     return resolution == null ? 'Vidéo' : 'Vidéo ${resolution}p';
   }
@@ -45,11 +44,11 @@ String jwFileLabel(String url) {
 
 IconData jwFileIcon(String url) {
   final extension = p.extension(jwFileName(url)).toLowerCase();
-  if (_videoExtensions.contains(extension)) return JwIcons.video;
+  if (jwVideoExtensions.contains(extension)) return JwIcons.video;
   return extension == '.pdf' ? JwIcons.document_pdf : JwIcons.document;
 }
 
-bool isJwVideo(String url) => _videoExtensions.contains(p.extension(jwFileName(url)).toLowerCase());
+bool isJwVideo(String url) => jwVideoExtensions.contains(p.extension(jwFileName(url)).toLowerCase());
 
 /// Lit la vidéo en ligne, à la résolution de ce fichier, sans la télécharger.
 Future<void> playJwVideo(BuildContext context, String url, {required String title}) async {

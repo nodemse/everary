@@ -7084,4 +7084,26 @@ class AppLocalizationsCy extends AppLocalizations {
   @override
   String get history_reopen_impossible =>
       'Open this article again from JW Documents.';
+
+  @override
+  String get bk_destination => 'Save to';
+
+  @override
+  String get bk_on_device => 'This device';
+
+  @override
+  String get bk_drive_info =>
+      'The latest backup is sent to Google Drive; no copy is kept on the device.';
+
+  @override
+  String get bk_restore_drive => 'Restore from Google Drive';
+
+  @override
+  String get label_video => 'Video';
+
+  @override
+  String get label_audio_description => 'Audio description';
+
+  @override
+  String get label_songs => 'Songs';
 }

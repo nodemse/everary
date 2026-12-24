@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/shared/layout/page_layout.dart';
 import 'package:intl/intl.dart';
 
@@ -599,8 +600,8 @@ class PredicationPageState extends State<PredicationPage> {
         child: Row(
           children: [
             Container(
-              width: kPredicationCardHeight,
-              height: kPredicationCardHeight,
+              width: EverarySettings().isNewDesign ? AppDimensions.thumbnailSize() : kPredicationCardHeight,
+              height: EverarySettings().isNewDesign ? AppDimensions.thumbnailSize() : kPredicationCardHeight,
               decoration: BoxDecoration(
                 color: Colors.grey.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(AppRadius.r10),

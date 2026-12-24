@@ -1,11 +1,5 @@
-import 'dart:io';
-
 import 'package:material_ui/material_ui.dart';
-import 'package:image_picker/image_picker.dart';
-import 'package:path/path.dart' as p;
-import 'package:uuid/uuid.dart';
 
-import 'package:everary/app/services/system/path_service.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/everary/everary_item.dart';
@@ -106,16 +100,6 @@ class TerritoryDetailPage extends StatelessWidget {
     await EveraryStore.instance.list(EveraryTypes.address, parent: guid),
   );
 
-  Future<void> _pickPhoto(EveraryItem territory) async {
-    final picked = await ImagePicker().pickImage(source: ImageSource.gallery, maxWidth: 2400, imageQuality: 88);
-    if (picked == null) return;
-    // Dans le dossier userData : la photo suit les sauvegardes
-    final name = 'everary_${const Uuid().v4()}${p.extension(picked.path)}';
-    await File(picked.path).copy(p.join(PathService().userDataDirectory.path, name));
-    territory.data['photo'] = name;
-    await EveraryStore.instance.save(territory);
-  }
-
   @override
   Widget build(BuildContext context) {
     return EveraryListBuilder(
@@ -126,8 +110,6 @@ class TerritoryDetailPage extends StatelessWidget {
           return EveraryPage(title: i18n().predication_territories, body: const SizedBox.shrink());
         }
         final done = addresses.where((a) => a.status != 0).length;
-        final photo = territory.text('photo');
-        final photoFile = photo.isEmpty ? null : File(p.join(PathService().userDataDirectory.path, photo));
         return EveraryPage(
           title: '${territory.text('number')} ${territory.text('name')}'.trim(),
           actions: [
@@ -198,41 +180,12 @@ class TerritoryDetailPage extends StatelessWidget {
                           label: Text(i18n().terr_draw),
                           onPressed: () => showPage(TerritoryMapPage(territoryGuid: guid, draw: true)),
                         ),
-                        OutlinedButton(
-                          onPressed: () => _pickPhoto(territory),
-                          child: Text(photo.isEmpty ? i18n().terr_photo_add : i18n().terr_photo_change),
-                        ),
-                        if (photo.isNotEmpty)
-                          TextButton(
-                            onPressed: () {
-                              territory.data.remove('photo');
-                              EveraryStore.instance.save(territory);
-                            },
-                            child: Text(i18n().terr_photo_remove),
-                          ),
                       ],
                     ),
                   ],
                 ),
               ),
               TerritoryPlan(territory: territory, addresses: addresses),
-              if (photoFile != null && photoFile.existsSync())
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s6),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(AppRadius.r10),
-                    child: GestureDetector(
-                      onTap: () => showDialog<void>(
-                        context: context,
-                        builder: (context) => GestureDetector(
-                          onTap: () => Navigator.pop(context),
-                          child: InteractiveViewer(maxScale: 6, child: Image.file(photoFile)),
-                        ),
-                      ),
-                      child: Image.file(photoFile, height: 220, fit: BoxFit.cover, width: double.infinity),
-                    ),
-                  ),
-                ),
               EverarySectionTitle(i18n().terr_addresses),
               if (addresses.isEmpty) SizedBox(height: 220, child: emptyStateWidget(i18n().terr_no_address, JwIcons.home)),
               for (final address in addresses)

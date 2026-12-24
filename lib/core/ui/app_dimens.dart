@@ -205,7 +205,14 @@ class AppDimensions {
     }
   }
 
+  /// Nouveau design : côté unique de tous les carrés (vignettes, icônes des listes).
+  static double thumbnailSize() => isLargeScreen() ? 68 : 64;
+
+  /// Marge autour d'un carré placé dans une ligne de hauteur [box] (aucune dans l'ancien design).
+  static double thumbnailInset(double box) => EverarySettings().isNewDesign ? max(0, (box - thumbnailSize()) / 2) : 0;
+
   static double menuItemHeight() {
+    if (EverarySettings().isNewDesign) return thumbnailSize();
     if (isLargeScreen()) {
       return 64;
     } 

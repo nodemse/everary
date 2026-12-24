@@ -144,7 +144,7 @@ class _RectanglePublicationItemState extends State<RectanglePublicationItem> {
                       child: (jw || isWorkShip)
                           ? Padding(
                               // Page Culte : vignette pleine taille, comme les tuiles de réunion (DocumentTile)
-                              padding: EdgeInsets.all(isWorkShip ? 0 : 4),
+                              padding: EdgeInsets.all(isWorkShip ? 0 : AppDimensions.thumbnailInset(itemHeight)),
                               child: ClipRRect(
                                 borderRadius: BorderRadius.circular(kRoundedBorderRadius),
                                 child: ImageCachedWidget(

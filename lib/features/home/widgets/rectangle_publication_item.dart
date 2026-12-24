@@ -190,7 +190,7 @@ class HomeRectanglePublicationItem extends StatelessWidget {
                 // La Row gère la direction (Image à gauche en LTR, à droite en RTL) par défaut.
                 children: [
                   Padding(
-                    padding: EdgeInsets.all(jw ? 4 : 0),
+                    padding: EdgeInsets.all(jw ? AppDimensions.thumbnailInset(itemHeight) : 0),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(jw ? kRoundedBorderRadius : 0),
                       child: ImageCachedWidget(

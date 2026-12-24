@@ -99,8 +99,8 @@ class OnlineSectionState extends State<OnlineSection> {
               borderRadius: BorderRadius.circular(kRoundedBorderRadius),
               child: Image.asset(
                 imagePath,
-                width: itemHeight,
-                height: itemHeight,
+                width: EverarySettings().isNewDesign ? AppDimensions.thumbnailSize() : itemHeight,
+                height: EverarySettings().isNewDesign ? AppDimensions.thumbnailSize() : itemHeight,
               ),
             ),
             const SizedBox(height: AppSpacing.s2), // Espacement entre l'image et le texte

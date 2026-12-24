@@ -39,6 +39,7 @@ class PageLayout {
   static final PageLayout personal = PageLayout._('everary_personal_layout', () => i18n().navigation_personal, {
     'status': () => i18n().layout_status,
     'study': () => i18n().layout_study,
+    'collections': () => i18n().col_title,
     'notes': () => i18n().layout_notes,
     'playlists': () => i18n().navigation_playlists,
   });
@@ -62,7 +63,7 @@ class PageLayout {
     'midweek': () => i18n().navigation_workship_life_and_ministry,
     'weekend': () => i18n().navigation_workship_watchtower_study,
     'prep': () => i18n().prep_title,
-    'publications': () => i18n().label_other_meeting_publications,
+    'publications': () => i18n().label_songs,
   });
 
   ({List<String> order, Set<String> hidden}) load() {

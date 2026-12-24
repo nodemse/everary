@@ -1,3 +1,4 @@
+import 'package:everary/features/study/collection_link_entry.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/data/models/media/media.dart';
@@ -314,7 +315,7 @@ class CollectionPage extends StatelessWidget {
         if (url.startsWith('jwpub://') && context != null) {
           openNoteLink(context, url);
         } else if (url.isNotEmpty) {
-          DeeplinkService().processJwOrgUrl(url);
+          DeeplinkService().processJwOrgUrl(url, openInCurrentContext: true);
         }
     }
   }
@@ -421,7 +422,12 @@ class CollectionPage extends StatelessWidget {
       }
     }
     final image = entry.text('kind') == 'image' ? File(entry.text('path')) : null;
-    return EveraryCard(
+    final menuButton = PopupMenuButton<String>(
+      useRootNavigator: true,
+      icon: Icon(JwIcons.three_dots_horizontal, color: subduedColor(context)),
+      itemBuilder: (context) => menu,
+    );
+    final card = EveraryCard(
       onTap: () => image != null ? _showImage(context, entry) : _open(entry),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -451,13 +457,17 @@ class CollectionPage extends StatelessWidget {
               ],
             ),
           ),
-          PopupMenuButton<String>(
-            useRootNavigator: true,
-            icon: Icon(JwIcons.three_dots_horizontal, color: subduedColor(context)),
-            itemBuilder: (context) => menu,
-          ),
+          menuButton,
         ],
       ),
+    );
+    if (entry.text('kind') != 'link') return card;
+    return CollectionLinkEntry(
+      key: ValueKey(entry.guid),
+      url: entry.text('url'),
+      title: _entryTitle(entry),
+      menu: menuButton,
+      fallback: card,
     );
   }
 

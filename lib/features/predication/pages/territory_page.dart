@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/everary/everary_item.dart';
@@ -112,8 +113,8 @@ class TerritoryPage extends StatelessWidget {
               final count = list.isEmpty ? i18n().terr_no_address : i18n().terr_progress('$visited', '${list.length}');
               return EveraryTile(
                 leading: Container(
-                  width: kPredicationCardHeight,
-                  height: kPredicationCardHeight,
+                  width: EverarySettings().isNewDesign ? AppDimensions.thumbnailSize() : kPredicationCardHeight,
+                  height: EverarySettings().isNewDesign ? AppDimensions.thumbnailSize() : kPredicationCardHeight,
                   alignment: Alignment.center,
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(

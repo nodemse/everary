@@ -7,7 +7,6 @@ import 'package:everary/data/everary/bible_ref.dart';
 import 'package:everary/data/everary/everary_item.dart';
 import 'package:everary/data/everary/everary_store.dart';
 import 'package:everary/features/study/collections_page.dart';
-import 'package:everary/features/study/meeting_prep_page.dart';
 import 'package:everary/features/study/memorize_page.dart';
 import 'package:everary/features/study/reading_plan.dart';
 import 'package:everary/features/study/reading_plan_page.dart';
@@ -68,8 +67,6 @@ class _StudySectionState extends State<StudySection> {
       }
 
       final all = await EveraryStore.instance.list(EveraryTypes.collection);
-      final collections = all.where((c) => c.data['plan'] != true).toList();
-
       // Prochaine étape du plan d'étude personnel
       for (final studyPlan in all.where((c) => c.data['plan'] == true)) {
         final entries = await EveraryStore.instance.list(EveraryTypes.collectionEntry, parent: studyPlan.guid);
@@ -85,15 +82,6 @@ class _StudySectionState extends State<StudySection> {
         break;
       }
 
-      if (collections.isNotEmpty) {
-        final collection = collections.reduce((a, b) => (a.lastModified ?? '').compareTo(b.lastModified ?? '') >= 0 ? a : b);
-        recent.add((
-          title: collection.text('name'),
-          subtitle: i18n().col_title,
-          icon: JwIcons.folder,
-          open: () => showPage(const CollectionsPage()),
-        ));
-      }
     } catch (_) {}
     if (mounted) setState(() => _recent = recent);
   }
@@ -140,11 +128,74 @@ class StudyPage extends StatelessWidget {
           EveraryTile(title: i18n().rp_title, subtitle: i18n().rp_subtitle, icon: JwIcons.bible, onTap: () => showPage(const ReadingPlanPage())),
           EveraryTile(title: i18n().plan_title, subtitle: i18n().plan_subtitle, icon: JwIcons.checklist, onTap: () => showPage(const CollectionsPage(plans: true))),
           EveraryTile(title: i18n().mem_title, subtitle: i18n().mem_subtitle, icon: JwIcons.star, onTap: () => showPage(const MemorizePage())),
-          EveraryTile(title: i18n().col_title, subtitle: i18n().col_subtitle, icon: JwIcons.folder, onTap: () => showPage(const CollectionsPage())),
-          EveraryTile(title: i18n().prep_title, subtitle: i18n().prep_subtitle, icon: JwIcons.calendar_week, onTap: () => showPage(const MeetingPrepPage())),
           EveraryTile(title: i18n().stats_title, subtitle: i18n().stats_subtitle, icon: JwIcons.chart_graph, onTap: () => showPage(const StudyStatsPage())),
         ],
       ),
+    );
+  }
+}
+
+/// « Collections d'étude » a sa propre section sur la page Personnel.
+class CollectionsSection extends StatefulWidget {
+  const CollectionsSection({super.key});
+
+  @override
+  State<CollectionsSection> createState() => _CollectionsSectionState();
+}
+
+class _CollectionsSectionState extends State<CollectionsSection> {
+  List<EveraryItem> _collections = [];
+
+  @override
+  void initState() {
+    super.initState();
+    EveraryStore.instance.addListener(_load);
+    _load();
+  }
+
+  @override
+  void dispose() {
+    EveraryStore.instance.removeListener(_load);
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    var collections = <EveraryItem>[];
+    try {
+      final all = await EveraryStore.instance.list(EveraryTypes.collection);
+      collections = all.where((c) => c.data['plan'] != true).toList()
+        ..sort((a, b) => (b.lastModified ?? '').compareTo(a.lastModified ?? ''));
+    } catch (_) {}
+    if (mounted) setState(() => _collections = collections);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.s8),
+          child: InkWell(
+            onTap: () => showPage(const CollectionsPage()),
+            child: Row(
+              children: [
+                Flexible(child: Text(i18n().col_title, style: tabSectionTitleStyle(context))),
+                const SizedBox(width: AppSpacing.s8),
+                Icon(JwIcons.chevron_right, color: tabSectionChevronColor(context), size: 24),
+              ],
+            ),
+          ),
+        ),
+        for (final collection in _collections.take(3))
+          EveraryTile(
+            dense: true,
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.s8),
+            title: collection.text('name'),
+            icon: JwIcons.folder,
+            onTap: () => showPage(CollectionPage(guid: collection.guid)),
+          ),
+      ],
     );
   }
 }

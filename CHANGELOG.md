@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.5.10 (24/12/2026)](#v2510-24122026)
 - [v2.5.9 (24/12/2026)](#v259-24122026)
 - [v2.5.8 (24/12/2026)](#v258-24122026)
 - [v2.5.7 (24/12/2026)](#v257-24122026)
@@ -95,6 +96,30 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.5.10 (24/12/2026)
+
+### Ajouté
+- Choix de la destination de la sauvegarde automatique : appareil ou Google Drive (avec restauration depuis Drive).
+- Section « Collections d'étude » sur la page Personnel.
+- Semaine d'assemblée : La Tour de Garde étudiée et ses cantiques.
+- Cantiques de la semaine sur la page Culte (remplacent « Autres publications pour les réunions »).
+- Étoile et signet visibles sur les nouveautés.
+
+### Modifié
+- Nouveau design : tous les carrés ont la même taille.
+- Choix du thème dans une fenêtre.
+- Liens, livres de la Bible et lecteur audio suivent le thème.
+- JW Documents : une vidéo n'apparaît qu'une fois ; un fichier unique s'ouvre directement.
+- Collections : publications, documents et vidéos affichés comme ailleurs et ouverts sur place.
+- Territoires : tout se fait sur la carte, l'ajout d'une photo de plan est retiré.
+
+### Corrigé
+- La carte « Reprendre la lecture » apparaît sans délai.
+- Page d'attente qui disparaissait puis revenait à l'ouverture d'un article.
+- Titre d'assemblée coupé sur la page Culte.
 
 ---
 

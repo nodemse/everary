@@ -7124,4 +7124,26 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get history_reopen_impossible =>
       'Rouvrez cet article depuis JW Documents.';
+
+  @override
+  String get bk_destination => 'Enregistrer sur';
+
+  @override
+  String get bk_on_device => 'Cet appareil';
+
+  @override
+  String get bk_drive_info =>
+      'La dernière sauvegarde est envoyée sur Google Drive ; aucune copie n\'est gardée sur l\'appareil.';
+
+  @override
+  String get bk_restore_drive => 'Restaurer depuis Google Drive';
+
+  @override
+  String get label_video => 'Vidéo';
+
+  @override
+  String get label_audio_description => 'Audiodescription';
+
+  @override
+  String get label_songs => 'Cantiques';
 }

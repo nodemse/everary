@@ -512,10 +512,27 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
             overflow: TextOverflow.ellipsis,
           ),
         ],
-        if (ago.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.s4),
-          Text(ago, style: TextStyle(color: subtitleColor, fontSize: 11)),
-        ],
+        const SizedBox(height: AppSpacing.s4),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (ago.isNotEmpty) Text(ago, style: TextStyle(color: subtitleColor, fontSize: 11)),
+            _NewsMarks(
+              publication: isWholePublicationRow ? publication : null,
+              row: _item.mepsDocumentId == null || _item.keySymbol.isEmpty
+                  ? null
+                  : favoriteRowForDocument(
+                      keySymbol: _item.keySymbol,
+                      issueTagNumber: _item.issueTagNumber,
+                      mepsLanguageId: _languageId,
+                      languageSymbol: _item.languageSymbol,
+                      mepsDocumentId: _item.mepsDocumentId!,
+                      title: _item.title,
+                    ),
+              color: subtitleColor,
+            ),
+          ],
+        ),
       ],
       overlays: [
         if (isWholePublicationRow)
@@ -706,6 +723,44 @@ class WhatsNewMediaItem extends StatelessWidget {
         rectangle.buildProgressBar(imageSize, greyColor),
       ],
       onTap: () => media.showPlayer(context),
+    );
+  }
+}
+
+/// Étoile et marque-page d'une nouveauté déjà en favori ou marquée.
+class _NewsMarks extends StatelessWidget {
+  const _NewsMarks({required this.publication, required this.row, required this.color});
+
+  /// Ligne « publication entière » : son favori est celui de la publication.
+  final Publication? publication;
+  final Map<String, dynamic>? row;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        AppDataService().favorites,
+        AppDataService().bookmarksVersion,
+        if (publication != null) publication!.isFavoriteNotifier,
+      ]),
+      builder: (context, _) {
+        final document = publication == null ? row : null;
+        final favorite = publication?.isFavoriteNotifier.value ??
+            (document != null && UserdataDatabase().isDocumentRowFavorite(document));
+        return FutureBuilder<List<Map<String, dynamic>>>(
+          future: document == null
+              ? null
+              : UserdataDatabase().getBookmarksFromDocumentId(document['DocumentId'] as int, document['MepsLanguage'] as int),
+          builder: (context, bookmarks) => Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (favorite) ...[const SizedBox(width: AppSpacing.s8), Icon(JwIcons.star__fill, size: 14, color: color)],
+              if (bookmarks.data?.isNotEmpty ?? false) ...[const SizedBox(width: AppSpacing.s8), Icon(JwIcons.bookmark__fill, size: 14, color: color)],
+            ],
+          ),
+        );
+      },
     );
   }
 }

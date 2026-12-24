@@ -1,4 +1,5 @@
 import 'package:collection/collection.dart';
+import 'package:everary/features/workship/widgets/study_songs.dart';
 import 'package:everary/shared/layout/page_layout.dart';
 import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/features/workship/pages/assignments_page.dart';
@@ -58,7 +59,6 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
   final _congregationValue = ValueNotifier<Congregation?>(null);
   final _dateOfMeetingValue = ValueNotifier(DateTime.now());
 
-  bool _isOtherPublicationsToggle = true;
 
   bool _isCircuitCoToggle = true;
   bool _isCircuitBrToggle = true;
@@ -109,7 +109,6 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
     setState(() {
        _tabController.animateTo(0);
        _dateOfMeetingValue.value = DateTime.now();
-      _isOtherPublicationsToggle = true;
       _isCircuitCoToggle = true;
       _isCircuitBrToggle = true;
       _isConventionToggle = true;
@@ -706,6 +705,27 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
         if (assembly != null) ...[
           _buildAssemblyWeek(context, assembly),
           const SizedBox(height: 25),
+          _buildMeetingCard(
+            context: context,
+            title: i18n().navigation_workship_watchtower_study,
+            icon: JwIcons.watchtower,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _isWeekendMeetingContentIsDownload(context, _dateOfMeetingValue.value, menuItemHeight),
+                ListenableBuilder(
+                  listenable: Listenable.merge([AppDataService().weekendMeetingPub, AppDataService().weekendMeeting]),
+                  builder: (context, _) {
+                    final publication = AppDataService().weekendMeetingPub.value;
+                    final documentId = AppDataService().weekendMeeting.value?['MepsDocumentId'] as int?;
+                    if (publication == null || documentId == null) return const SizedBox.shrink();
+                    return StudySongs(publication: publication, documentId: documentId);
+                  },
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 25),
         ] else if (!hasMemorialMidweek) ...[
           _buildMeetingCard(
             context: context,
@@ -727,18 +747,12 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
           const SizedBox(height: 25),
         ],
         ],
+        // Les cantiques de la semaine, à répéter ou à préparer
         'publications': [
-        Divider(height: 1, thickness: 1, color: isDark ? AppColors.grey5B5B5B : AppColors.greyC0C0C0),
-        const SizedBox(height: 25),
-        _buildExpandableCard(
-          context: context,
-          title: i18n().label_other_meeting_publications,
-          icon: JwIcons.book_stack,
-          child: _meetingsPublications(context),
-          isExpanded: _isOtherPublicationsToggle,
-          onToggle: () => setState(() => _isOtherPublicationsToggle = !_isOtherPublicationsToggle),
-          isExpandable: true
-        ),
+          if (assembly == null) ...[
+            _weekSongs(AppDataService().midweekMeetingPub, AppDataService().midweekMeeting, i18n().navigation_workship_life_and_ministry),
+            _weekSongs(AppDataService().weekendMeetingPub, AppDataService().weekendMeeting, i18n().navigation_workship_watchtower_study),
+          ],
         ],
         }),
         CustomizeLayoutButton(PageLayout.worship),
@@ -747,6 +761,19 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
     },
     );
   }
+
+  Widget _weekSongs(ValueNotifier<Publication?> publication, ValueNotifier<Map<String, dynamic>?> meeting, String title) => ListenableBuilder(
+    listenable: Listenable.merge([publication, meeting]),
+    builder: (context, _) {
+      final pub = publication.value;
+      final documentId = meeting.value?['MepsDocumentId'] as int?;
+      if (pub == null || documentId == null) return const SizedBox.shrink();
+      return Padding(
+        padding: const EdgeInsets.only(bottom: AppSpacing.s15),
+        child: StudySongs(publication: pub, documentId: documentId, title: '${i18n().label_songs} · $title'),
+      );
+    },
+  );
 
   /// Programme de l'assemblée de la semaine affichée.
   Widget _buildAssemblyWeek(BuildContext context, JwHubEvent assembly) {
@@ -881,15 +908,17 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
       children: [
         Row(
           children: [
-            Text(
-              title,
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: Theme
-                    .of(context)
-                    .brightness == Brightness.dark ? AppColors.white : Colors
-                    .black,
+            Expanded(
+              child: Text(
+                title,
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: Theme
+                      .of(context)
+                      .brightness == Brightness.dark ? AppColors.white : Colors
+                      .black,
+                ),
               ),
             ),
           ],
@@ -1187,70 +1216,6 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
     );
   }
 
-  Widget _meetingsPublications(BuildContext context) {
-    return ValueListenableBuilder<Publication?>(
-      valueListenable: AppDataService().midweekMeetingPub,
-      builder: (context, midweekPub, _) {
-        return ValueListenableBuilder<Publication?>(
-          valueListenable: AppDataService().weekendMeetingPub,
-          builder: (context, weekendPub, _) {
-            return ValueListenableBuilder<Publication?>(
-              valueListenable: AppDataService().publicTalkPub,
-              builder: (context, publicTalkPub, _) {
-                return ValueListenableBuilder<List<Publication>>(
-                  valueListenable: AppDataService().otherMeetingsPublications,
-                  builder: (context, otherPubs, _) {
-                    final double menuItemHeight = AppDimensions.menuItemHeight();
-
-                    // Mode debug : fige le skeleton (le titre de la carte reste réel)
-                    if (debugForceSkeletons.value) return _buildSkeletonList(menuItemHeight, 4);
-
-                    // --- Construire la liste complète des publications ---
-                    final List<Publication> publications = [
-                      ?midweekPub,
-                      ?weekendPub,
-                      ?publicTalkPub,
-                      ...otherPubs
-                    ];
-
-                    // --- Construire les widgets ---
-                    final List<Widget> children = [];
-
-                    for (int i = 0; i < publications.length; i++) {
-                      children.add(
-                        RectanglePublicationItem(
-                          publication: publications[i],
-                          height: menuItemHeight,
-                          isWorkShip: true,
-                        ),
-                      );
-
-                      if (i < publications.length - 1) {
-                        children.add(const SizedBox(height: AppSpacing.s10));
-                      }
-                    }
-
-                    final bool isRtl = EverarySettings().workshipLanguage.value.isRtl;
-                    final TextDirection textDirection = isRtl ? TextDirection.rtl : TextDirection.ltr;
-
-                    return Directionality(
-                      textDirection: textDirection,
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: children,
-                      ),
-                    );
-                  },
-                );
-              },
-            );
-          },
-        );
-      },
-    );
-  }
-
   Widget _buildLoadingState(BuildContext context, double menuItemHeight) {
     // Squelette statique : pas de spinner qui rame pendant les requêtes.
     return RepaintBoundary(child: MeetingItemSkeleton(height: menuItemHeight));
@@ -1424,6 +1389,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
                   : PublicationMenuPage(
                       publication: conventionPub,
                       showAppBar: false,
+                      documentIcon: JwIcons.arena,
                     ),
             );
           },
@@ -1457,6 +1423,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
                   : PublicationMenuPage(
                       publication: circuitBrPub,
                       showAppBar: false,
+                      documentIcon: JwIcons.arena,
                     ),
             );
           },
@@ -1490,6 +1457,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
                   : PublicationMenuPage(
                       publication: circuitCoPub,
                       showAppBar: false,
+                      documentIcon: JwIcons.arena,
                     ),
             );
           },

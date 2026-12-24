@@ -52,7 +52,7 @@ class RectanglePdfItem extends StatelessWidget {
                       width: itemHeight,
                       child: jw
                           ? Padding(
-                              padding: const EdgeInsets.all(4),
+                              padding: EdgeInsets.all(AppDimensions.thumbnailInset(itemHeight)),
                               child: ClipRRect(
                                 borderRadius: BorderRadius.circular(kRoundedBorderRadius),
                                 child: ImageCachedWidget(

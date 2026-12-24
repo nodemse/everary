@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
 import 'package:everary/app/shell/app_page.dart';
 import 'package:everary/app/shell/main_app_bar.dart';
@@ -141,7 +142,9 @@ class EveraryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final double box = dense ? 46 : kPredicationCardHeight;
+    final bool jw = EverarySettings().isNewDesign;
+    // Nouveau design : le même carré partout
+    final double box = jw ? AppDimensions.thumbnailSize() : (dense ? 46 : kPredicationCardHeight);
     final Color grey = subduedColor(context);
     return InkWell(
       onTap: onTap,
@@ -159,7 +162,7 @@ class EveraryTile extends StatelessWidget {
                     color: Colors.grey.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(AppRadius.r10),
                   ),
-                  child: Icon(icon, size: dense ? 26 : 34, color: iconColor ?? (isDark ? AppColors.greyC0C0C0 : AppColors.grey111111)),
+                  child: Icon(icon, size: dense && !jw ? 26 : 32, color: iconColor ?? (isDark ? AppColors.greyC0C0C0 : AppColors.grey111111)),
                 ),
             const SizedBox(width: AppSpacing.s16),
             Expanded(

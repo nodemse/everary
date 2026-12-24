@@ -7,6 +7,7 @@ import 'package:everary/app/shell/main_app_bar.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/features/jwhub/jwhub_docs.dart';
+import 'package:everary/features/jwhub/jwhub_file_groups.dart';
 import 'package:everary/features/jwhub/jwhub_files.dart';
 import 'package:everary/features/jwhub/jwhub_reader.dart';
 import 'package:everary/i18n/i18n.dart';
@@ -129,7 +130,7 @@ List<Widget> jwDocsSlivers(BuildContext context, List<JwDocsSection> sections, I
                 height: height,
                 child: jw
                     ? Padding(
-                        padding: const EdgeInsets.all(4),
+                        padding: EdgeInsets.all(AppDimensions.thumbnailInset(height)),
                         child: ClipRRect(borderRadius: BorderRadius.circular(kRoundedBorderRadius), child: cover),
                       )
                     : cover,
@@ -238,7 +239,10 @@ class JwDocsPage extends StatelessWidget {
             // Article seul : cette page d'attente laisse sa place à la page Document
             : data.isArticle
                 ? _OpenArticle(data: data, url: url, categoryId: categoryId)
-                : _buildContent(context, data),
+                // Un seul fichier et rien d'autre : ouvert directement
+                : data.sections.isEmpty && groupJwFiles(data.files).length == 1
+                    ? _OpenFile(file: groupJwFiles(data.files).single, title: title, categoryId: categoryId)
+                    : _buildContent(context, data),
       ),
     );
   }
@@ -254,17 +258,17 @@ class JwDocsPage extends StatelessWidget {
           padding: EdgeInsets.all(AppDimensions.getContentPadding()),
           sliver: SliverList.list(
             children: [
-              for (final file in data.files)
+              for (final file in groupJwFiles(data.files))
                 // Une vidéo se regarde en ligne ; le bouton à droite la télécharge
                 _fileTile(
                   context,
-                  jwFileIcon(file),
-                  jwFileLabel(file),
-                  jwFileName(file),
-                  isJwVideo(file)
-                      ? () => playJwVideo(context, file, title: title)
-                      : () => downloadAndOpenJwFile(context, file, title: title, categoryId: categoryId),
-                  onDownload: isJwVideo(file) ? () => downloadAndOpenJwFile(context, file, title: title, categoryId: categoryId) : null,
+                  jwFileIcon(file.url),
+                  file.video ? '${i18n().label_video}${file.audioDescription ? ' · ${i18n().label_audio_description}' : ''}' : jwFileLabel(file.url),
+                  file.video ? file.name : jwFileName(file.url),
+                  file.video
+                      ? () => playJwVideo(context, file.url, title: title)
+                      : () => downloadAndOpenJwFile(context, file.url, title: title, categoryId: categoryId),
+                  onDownload: file.video ? () => downloadAndOpenJwFile(context, file.url, title: title, categoryId: categoryId) : null,
                 ),
             ],
           ),
@@ -289,6 +293,42 @@ class JwDocsPage extends StatelessWidget {
       );
 }
 
+/// Page d'attente d'un fichier unique : la vidéo passe au lecteur, le PDF au lecteur de PDF.
+class _OpenFile extends StatefulWidget {
+  final JwFile file;
+  final String title;
+  final int categoryId;
+
+  const _OpenFile({required this.file, required this.title, required this.categoryId});
+
+  @override
+  State<_OpenFile> createState() => _OpenFileState();
+}
+
+class _OpenFileState extends State<_OpenFile> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      final navigator = Navigator.of(context);
+      final waiting = ModalRoute.of(context);
+      if (widget.file.video) {
+        await playJwVideo(context, widget.file.url, title: widget.title);
+      } else {
+        await downloadAndOpenJwFile(context, widget.file.url, title: widget.title, categoryId: widget.categoryId);
+      }
+      await Future.delayed(const Duration(milliseconds: 600));
+      if (waiting == null || !waiting.isActive) return;
+      // Rien ne s'est ouvert (annulé, hors ligne) : retour à la liste
+      waiting.isCurrent ? navigator.pop() : navigator.removeRoute(waiting);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => getLoadingWidget(Theme.of(context).primaryColor);
+}
+
 class _OpenArticle extends StatefulWidget {
   final JwDocsData data;
   final String url;
@@ -306,9 +346,12 @@ class _OpenArticleState extends State<_OpenArticle> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
-      // Le retour depuis le document doit revenir à la liste, pas à cette page d'attente
-      await Navigator.of(context).maybePop();
-      await openJwArticle(widget.data, widget.url, widget.categoryId);
+      // Le document s'ouvre PAR-DESSUS cette page, retirée ensuite sans être vue : le retour revient à la liste
+      final navigator = Navigator.of(context);
+      final waiting = ModalRoute.of(context);
+      openJwArticle(widget.data, widget.url, widget.categoryId);
+      await Future.delayed(const Duration(milliseconds: 600));
+      if (waiting != null && waiting.isActive && !waiting.isCurrent) navigator.removeRoute(waiting);
     });
   }
 

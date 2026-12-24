@@ -193,7 +193,10 @@ class _PlaylistsPageState extends State<PlaylistsPage> {
                                   Row(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      PlaylistThumbnail(playlist: playlist, size: itemHeight),
+                                      Padding(
+                                        padding: EdgeInsets.all(AppDimensions.thumbnailInset(itemHeight)),
+                                        child: PlaylistThumbnail(playlist: playlist, size: itemHeight - 2 * AppDimensions.thumbnailInset(itemHeight)),
+                                      ),
                                       Expanded(
                                         child: Padding(
                                           padding: const EdgeInsetsDirectional.only(start: 8.0, end: 25.0, top: 4.0, bottom: 4.0),

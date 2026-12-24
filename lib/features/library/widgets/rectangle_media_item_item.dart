@@ -272,7 +272,7 @@ class RectangleMediaItemItem extends StatelessWidget {
                     height: itemHeight,
                     width: itemHeight,
                     child: Padding(
-                      padding: EdgeInsets.all(jw ? 4 : 0),
+                      padding: EdgeInsets.all(jw ? AppDimensions.thumbnailInset(itemHeight) : 0),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(jw ? kRoundedBorderRadius : 0),
                         child: ImageCachedWidget(

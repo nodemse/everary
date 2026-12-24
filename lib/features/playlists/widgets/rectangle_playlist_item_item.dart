@@ -573,10 +573,12 @@ class _RectanglePlaylistItemItemState extends State<RectanglePlaylistItemItem> {
                   },
                   child: Row(
                     children: [
-                      SizedBox(
+                      Container(
                         width: itemHeight,
                         height: itemHeight,
+                        padding: EdgeInsets.all(AppDimensions.thumbnailInset(itemHeight)),
                         child: ClipRRect(
+                          borderRadius: BorderRadius.circular(EverarySettings().isNewDesign ? kRoundedBorderRadius : 0),
                           child: Builder(
                             builder: (context) {
                               final thumbnailFile = widget.item.getThumbnailFile();

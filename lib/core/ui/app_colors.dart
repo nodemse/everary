@@ -66,8 +66,8 @@ class AppColors {
 
   // ---- blue app
   /// Couleur des liens. Nouveau design : celle du site (#4A6DA7 clair / #9FB9E3 sombre).
-  static Color get linkBlueLight => EveraryThemes.current.light.accent ?? (EverarySettings().isNewDesign ? const Color(0xFF4A6DA7) : const Color(0xFF2F5FA5));
-  static Color get linkBlueDark => EveraryThemes.current.dark.accent ?? (EverarySettings().isNewDesign ? const Color(0xFF9FB9E3) : const Color(0xFF8DA9D9));
+  static Color get linkBlueLight => EveraryThemes.linkColor(false) ?? (EverarySettings().isNewDesign ? const Color(0xFF4A6DA7) : const Color(0xFF2F5FA5));
+  static Color get linkBlueDark => EveraryThemes.linkColor(true) ?? (EverarySettings().isNewDesign ? const Color(0xFF9FB9E3) : const Color(0xFF8DA9D9));
 
   // ---- Selected color / Handle color
   static const Color handleColorLight = Color(0xFF4A6DA7);

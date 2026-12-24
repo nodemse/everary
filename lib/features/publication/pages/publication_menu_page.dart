@@ -78,7 +78,11 @@ class PublicationMenuPage extends StatefulWidget {
     this.online = false,
     this.embedded = false,
     this.onDocumentSelected,
+    this.documentIcon,
   });
+
+  /// Vignette des documents sans image (logo d'assemblée...). Par défaut : l'icône de document.
+  final IconData? documentIcon;
 
   @override
   PublicationMenuPageState createState() => PublicationMenuPageState();
@@ -801,6 +805,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
           ? (_online ? item.imageFilePath : p.join(path!, item.imageFilePath))
           : null,
       showImage: item.showImage,
+      fallbackIcon: widget.documentIcon,
       audioResolver: (audios) => _audioFor(audios, item.mepsDocumentId),
       onTap: widget.onDocumentSelected == null ? null : () => widget.onDocumentSelected!(item.mepsDocumentId),
       qrTitle: item.title,

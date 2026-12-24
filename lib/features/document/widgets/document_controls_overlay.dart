@@ -1,3 +1,4 @@
+import 'package:everary/features/jwhub/jwhub_file_groups.dart';
 import 'package:everary/features/study/read_aloud.dart';
 import 'package:everary/features/widgets/services/home_widget_pin.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
@@ -137,7 +138,8 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
     final joined = jwArticleFiles[_currentDocument?.mepsDocumentId];
     if (joined == null) return const [];
     return [
-      for (final url in joined.files)
+      // Une seule entrée par vidéo, quelle que soit la résolution
+      for (final url in groupJwFiles(joined.files).map((f) => f.url))
         IconTextButton(
           text: 'Télécharger ${jwFileLabel(url)}',
           icon: Icon(jwFileIcon(url)),

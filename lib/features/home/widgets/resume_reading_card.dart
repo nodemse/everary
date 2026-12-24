@@ -37,25 +37,49 @@ class _ResumeReadingSectionState extends State<ResumeReadingSection> {
   void initState() {
     super.initState();
     HistoryDatabase.changes.addListener(_load);
-    // Le catalogue doit être ouvert : on laisse le démarrage se terminer
-    Future.delayed(const Duration(seconds: 2), _load);
+    // Affichée tout de suite ; la couverture est complétée quand le catalogue est ouvert
+    CatalogDatabase().ready.addListener(_load);
+    _load();
+    Future.delayed(const Duration(milliseconds: 500), _load);
   }
 
   @override
   void dispose() {
     HistoryDatabase.changes.removeListener(_load);
+    CatalogDatabase().ready.removeListener(_load);
     super.dispose();
   }
 
   Future<void> _load() async {
     if (!mounted) return;
     final request = ++_request;
+    Map<String, dynamic> last;
     try {
       final history = await HistoryDatabase().loadAllHistory(null);
-      final last = history.firstOrNull;
-      Publication? publication;
-      Media? media;
-      if (last != null && (last['Type'] == 'video' || last['Type'] == 'audio')) {
+      if (history.isEmpty) {
+        if (mounted && request == _request) setState(() => _last = null);
+        return;
+      }
+      last = history.first;
+    } catch (_) {
+      // Base pas encore ouverte : le rappel suivant affichera la section
+      return;
+    }
+    // Une visite plus récente a pu relancer la lecture entre-temps
+    if (!mounted || request != _request) return;
+    // Le titre d'abord, les images ensuite
+    if (_last?['HistoryId'] != last['HistoryId']) {
+      _publication = null;
+      _media = null;
+      _documentImage = null;
+    }
+    setState(() => _last = last);
+
+    Publication? publication;
+    Media? media;
+    String? documentImage;
+    try {
+      if (last['Type'] == 'video' || last['Type'] == 'audio') {
         media = await MediatorDatabase().getMediaItem(
           keySymbol: last['KeySymbol'] as String?,
           track: last['Track'] as int?,
@@ -64,25 +88,22 @@ class _ResumeReadingSectionState extends State<ResumeReadingSection> {
           mepsLanguage: last['MepsLanguageId'] as int?,
           isVideo: last['Type'] == 'video',
         );
-      } else if (last != null && last['KeySymbol'] != null) {
+      } else if (last['KeySymbol'] != null) {
         publication = await CatalogDatabase().searchPub(last['KeySymbol'] as String, (last['IssueTagNumber'] as int?) ?? 0, last['MepsLanguageId'] as int);
-      }
-      String? documentImage;
-      final documentId = last?['DocumentId'] as int?;
-      if (last?['Type'] == 'document' && publication != null && documentId != null) {
-        documentImage = await resolveDocumentImagePath(publication, documentId);
-      }
-      // Une visite plus récente a pu relancer la lecture entre-temps
-      if (mounted && request == _request) {
-        setState(() {
-          _last = last;
-          _publication = publication;
-          _media = media;
-          _documentImage = documentImage;
-        });
+        final documentId = last['DocumentId'] as int?;
+        if (last['Type'] == 'document' && publication != null && documentId != null) {
+          documentImage = await resolveDocumentImagePath(publication, documentId);
+        }
       }
     } catch (_) {
-      // Sans historique lisible, la section reste simplement absente
+      // Sans catalogue, la ligne garde son icône
+    }
+    if (mounted && request == _request) {
+      setState(() {
+        _publication = publication;
+        _media = media;
+        _documentImage = documentImage;
+      });
     }
   }
 

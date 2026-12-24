@@ -7,6 +7,7 @@ import 'package:media_kit/media_kit.dart';
 
 import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/core/ui/app_colors.dart';
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/utils/format_utils.dart';
@@ -184,7 +185,9 @@ class _MediaPlayerWidgetState extends State<MediaPlayerWidget> {
       },
       child: Container(
         height: kAudioWidgetHeight,
-        color: Theme.of(context).brightness == Brightness.dark ? AppColors.grey333333: AppColors.greyF1F1F1,
+        color: EveraryThemes.colorsFor(Theme.of(context).brightness).bar ??
+            EveraryThemes.colorsFor(Theme.of(context).brightness).surface ??
+            (Theme.of(context).brightness == Brightness.dark ? AppColors.grey333333 : AppColors.greyF1F1F1),
         child: Stack(
           children: [
             // StreamBuilder basé sur le mediaHandler pour une synchronisation absolue du Slider

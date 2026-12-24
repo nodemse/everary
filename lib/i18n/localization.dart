@@ -12967,6 +12967,48 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Rouvrez cet article depuis JW Documents.'**
   String get history_reopen_impossible;
+
+  /// No description provided for @bk_destination.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer sur'**
+  String get bk_destination;
+
+  /// No description provided for @bk_on_device.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet appareil'**
+  String get bk_on_device;
+
+  /// No description provided for @bk_drive_info.
+  ///
+  /// In fr, this message translates to:
+  /// **'La dernière sauvegarde est envoyée sur Google Drive ; aucune copie n\'est gardée sur l\'appareil.'**
+  String get bk_drive_info;
+
+  /// No description provided for @bk_restore_drive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restaurer depuis Google Drive'**
+  String get bk_restore_drive;
+
+  /// No description provided for @label_video.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéo'**
+  String get label_video;
+
+  /// No description provided for @label_audio_description.
+  ///
+  /// In fr, this message translates to:
+  /// **'Audiodescription'**
+  String get label_audio_description;
+
+  /// No description provided for @label_songs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cantiques'**
+  String get label_songs;
 }
 
 class _AppLocalizationsDelegate

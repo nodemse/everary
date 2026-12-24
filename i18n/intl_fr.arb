@@ -2134,5 +2134,12 @@
   "plan_schedule": "Prévoir une date",
   "plan_planned": "Prévu le {date}",
   "@plan_planned": {"placeholders": {"date": {"type": "String"}}},
-  "history_reopen_impossible": "Rouvrez cet article depuis JW Documents."
+  "history_reopen_impossible": "Rouvrez cet article depuis JW Documents.",
+  "bk_destination": "Enregistrer sur",
+  "bk_on_device": "Cet appareil",
+  "bk_drive_info": "La dernière sauvegarde est envoyée sur Google Drive ; aucune copie n'est gardée sur l'appareil.",
+  "bk_restore_drive": "Restaurer depuis Google Drive",
+  "label_video": "Vidéo",
+  "label_audio_description": "Audiodescription",
+  "label_songs": "Cantiques"
 }

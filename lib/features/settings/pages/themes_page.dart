@@ -36,6 +36,48 @@ Future<void> applyTheme(BuildContext context, EveraryTheme theme) async {
   WebViewSettingsService().updateTheme(isDark);
 }
 
+/// Fenêtre de choix du thème, avec l'aperçu de chacun.
+Future<void> showThemeDialog(BuildContext context) async {
+  final custom = await loadCustomThemes();
+  if (!context.mounted) return;
+  final themes = [...EveraryThemes.builtIn, ...custom];
+  final picked = await showDialog<EveraryTheme>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(i18n().theme_label),
+      contentPadding: const EdgeInsets.symmetric(vertical: AppSpacing.s8),
+      content: SizedBox(
+        width: 360,
+        child: ListView.builder(
+          shrinkWrap: true,
+          itemCount: themes.length,
+          itemBuilder: (context, i) {
+            final theme = themes[i];
+            final selected = EveraryThemes.current.id == theme.id;
+            return ListTile(
+              leading: _ThemeSwatch(theme: theme),
+              title: Text(theme.label),
+              trailing: selected ? Icon(JwIcons.check, color: Theme.of(context).primaryColor) : null,
+              onTap: () => Navigator.of(context).pop(theme),
+            );
+          },
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () {
+            Navigator.of(context).pop();
+            showPage(const ThemesPage());
+          },
+          child: Text(i18n().theme_manage),
+        ),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(i18n().action_cancel_uppercase)),
+      ],
+    ),
+  );
+  if (picked != null && context.mounted) await applyTheme(context, picked);
+}
+
 /// Thèmes créés par l'utilisateur.
 Future<List<EveraryTheme>> loadCustomThemes() async {
   final items = await EveraryStore.instance.list(EveraryTypes.theme);

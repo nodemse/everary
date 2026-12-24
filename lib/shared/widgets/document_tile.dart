@@ -62,6 +62,9 @@ class DocumentTile extends StatefulWidget {
   // Indique si le widget est utilisé dans le contexte d'une publication de type "Culte" (worship), ce qui influence l'affichage et le comportement du widget.
   final bool isWorkship;
 
+  /// Icône quand le document n'a pas d'image.
+  final IconData? fallbackIcon;
+
   const DocumentTile({
     super.key,
     required this.publication,
@@ -77,6 +80,7 @@ class DocumentTile extends StatefulWidget {
     this.onPresentationChanged,
     this.qrTitle,
     this.isWorkship = false,
+    this.fallbackIcon,
   });
 
   @override
@@ -188,7 +192,7 @@ class _DocumentTileState extends State<DocumentTile> {
                                 if (!hasImageFile)
                                   Center(
                                     child: Icon(
-                                      JwIcons.document_text,
+                                      widget.fallbackIcon ?? JwIcons.document_text,
                                       color: AppColors.white,
                                       size: itemHeight * 0.5,
                                     ),

@@ -313,6 +313,29 @@ abstract final class EveraryThemes {
     return theme;
   }
 
+  /// Couleur des liens (renvois, numéros de versets, titres) du thème courant : toujours colorée, donc distincte
+  /// du texte, et assez contrastée avec le fond. null = thème sans couleurs, les liens gardent le style de base.
+  static Color? linkColor(bool dark) => linkFor(dark ? current.dark : current.light, dark);
+
+  static Color? linkFor(ThemeColors colors, bool dark) {
+    if (colors.accent == null && colors.background == null && colors.text == null) return null;
+    final background = colors.background ?? (dark ? const Color(0xFF121212) : const Color(0xFFFFFFFF));
+    final darkBackground = background.computeLuminance() < 0.3;
+    var hsl = HSLColor.fromColor(colors.accent ?? const Color(0xFF4A7FD6));
+    // Un accent gris se confondrait avec le texte : on garde sa teinte si elle existe, sinon bleu
+    if (hsl.saturation < 0.45) hsl = hsl.withHue(hsl.saturation < 0.08 ? 212 : hsl.hue).withSaturation(0.65);
+    var lightness = hsl.lightness.clamp(darkBackground ? 0.6 : 0.22, darkBackground ? 0.76 : 0.45);
+    double contrast(Color color) {
+      final a = color.computeLuminance() + 0.05, b = background.computeLuminance() + 0.05;
+      return a > b ? a / b : b / a;
+    }
+
+    while (contrast(hsl.withLightness(lightness).toColor()) < 4.5 && lightness > 0.05 && lightness < 0.95) {
+      lightness += darkBackground ? 0.02 : -0.02;
+    }
+    return hsl.withLightness(lightness).toColor();
+  }
+
   static String hex(Color color) => '#${(color.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
 
   /// Fond de page du thème courant, ou [fallback] si le style de base s'applique.
@@ -334,7 +357,6 @@ abstract final class EveraryThemes {
       final surface = colors.surface ?? background;
       final bar = colors.bar ?? surface;
       final text = colors.text;
-      final accent = colors.accent;
       // Les éléments qui portent eux-mêmes la classe de mode redéfinissent les variables : on les vise aussi
       // La feuille du bas redéfinit ces variables sur elle-même : elle est visée aussi
       final scopes = '$body,$body .cc-theme--$mode,$body .universal-dialog-window';
@@ -346,10 +368,17 @@ abstract final class EveraryThemes {
       if (text != null) {
         css.write('$body .article-header-bar-subtitle,$body .article-dialog,$body .article-dialog p{color:${hex(text)} !important;}');
       }
-      if (accent != null) {
+      final link = linkFor(colors, mode == 'dark');
+      if (link != null) {
         css.write('$body .page article a,$body .universal-dialog-window article a,$body .article-dialog a,'
-            '$body .article-dialog a *,$body.jw-new-design .article-header-bar-title,$body .article-header-bar-title'
-            '{color:${hex(accent)} !important;}');
+            '$body .article-dialog a *,$body.jw-new-design .article-header-bar-title,$body .article-header-bar-title,'
+            // Numéros de chapitre et de verset, renvois, notes et ligne « Renvois »
+            '$body .jwac .vl:not(.tt),$body .jwac .cl:not(.tt),$body .jwac .verseNum a,$body .jwac .chapterNum a,'
+            '$body .jwac a.fn,$body .jwac a.b,$body .jwac a.m,$body .jwac .m:not(.tt),$body .jwac .xrefLink,'
+            '$body #verse-dialog .m,$body #verse-dialog .fn,$body .bibleCitation .m,$body .bibleCitation .fn,'
+            '$body .base-link,$body .tag-name,$body .base-guide-row .base-guide-icon'
+            '{color:${hex(link)} !important;}');
+        css.write('$scopes{--ds-link-color:${hex(link)} !important;--du-color--blue-500:${hex(link)} !important;}');
       }
       if (background != null) {
         css.write('$body{background-color:${hex(background)} !important;}');

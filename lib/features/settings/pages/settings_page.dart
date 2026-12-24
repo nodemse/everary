@@ -5,7 +5,6 @@ import 'package:everary/features/backup/auto_backup_page.dart';
 import 'package:everary/features/settings/pages/lock_page.dart';
 import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/features/settings/pages/themes_page.dart';
-import 'package:everary/shared/widgets/everary_ui.dart';
 import 'package:everary/features/publication_editor/jwpub_creator_page.dart';
 import 'package:everary/app/startup/copy_assets.dart';
 import 'package:material_ui/material_ui.dart';
@@ -998,34 +997,10 @@ class _SettingsPageState extends State<SettingsPage>
       SettingsTile(
         title: i18n().theme_label,
         subtitle: i18n().theme_subtitle,
-        onTap: () => showPage(const ThemesPage()),
+        onTap: () => showThemeDialog(context),
         trailing: ValueListenableBuilder<int>(
           valueListenable: EveraryThemes.changes,
-          builder: (context, _, _) => EveraryListBuilder<List<EveraryTheme>>(
-            load: loadCustomThemes,
-            builder: (context, custom) {
-              final themes = [...EveraryThemes.builtIn, ...custom];
-              final current = EveraryThemes.current;
-              return AppDropdownMenu<String>(
-                key: ValueKey(current.id),
-                width: 180,
-                requestFocusOnTap: false,
-                initialSelection: themes.any((t) => t.id == current.id) ? current.id : null,
-                dropdownMenuEntries: [
-                  for (final theme in themes) DropdownMenuEntry(value: theme.id, label: theme.label),
-                  DropdownMenuEntry(value: '', label: i18n().theme_manage),
-                ],
-                onSelected: (id) {
-                  if (id == null) return;
-                  if (id.isEmpty) {
-                    showPage(const ThemesPage());
-                  } else {
-                    applyTheme(context, themes.firstWhere((t) => t.id == id));
-                  }
-                },
-              );
-            },
-          ),
+          builder: (context, _, _) => Text(EveraryThemes.current.label, style: TextStyle(color: Theme.of(context).primaryColor)),
         ),
       ),
       SettingsTile(

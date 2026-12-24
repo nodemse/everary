@@ -65,6 +65,26 @@ class _AutoBackupPageState extends State<AutoBackupPage> {
     if (mounted) setState(() => _working = false);
   }
 
+  Future<void> _setDestination(bool drive) async {
+    if (drive && !await GoogleDriveService.isSignedIn()) await GoogleDriveService.switchAccount();
+    await AppSharedPreferences().sharedPreferences.setBool(AutoBackup.driveKey, drive && await GoogleDriveService.isSignedIn());
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _restoreFromDrive() async {
+    setState(() => _working = true);
+    File? file;
+    try {
+      file = await GoogleDriveService.downloadBackup();
+    } catch (_) {}
+    if (mounted) setState(() => _working = false);
+    if (file == null) {
+      showBottomMessage(i18n().bk_failed);
+    } else if (mounted) {
+      await _restore(file);
+    }
+  }
+
   Future<void> _export(File file) async {
     if (isDesktop()) {
       await FilePicker.saveFile(fileName: p.basename(file.path), bytes: await file.readAsBytes());
@@ -104,15 +124,16 @@ class _AutoBackupPageState extends State<AutoBackupPage> {
               ],
             ),
           ),
-          SwitchListTile(
-            title: Text(i18n().bk_drive),
-            subtitle: Text(i18n().bk_drive_sub),
-            value: AutoBackup.drive,
-            onChanged: (value) async {
-              if (value && !await GoogleDriveService.isSignedIn()) await GoogleDriveService.switchAccount();
-              await prefs.setBool(AutoBackup.driveKey, value && await GoogleDriveService.isSignedIn());
-              if (mounted) setState(() {});
-            },
+          EverarySectionTitle(i18n().bk_destination),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
+            child: Wrap(
+              spacing: AppSpacing.s8,
+              children: [
+                for (final (drive, label) in [(false, i18n().bk_on_device), (true, 'Google Drive')])
+                  ChoiceChip(label: Text(label), selected: AutoBackup.drive == drive, onSelected: (_) => _setDestination(drive)),
+              ],
+            ),
           ),
           Padding(
             padding: const EdgeInsets.all(AppSpacing.s16),
@@ -120,9 +141,12 @@ class _AutoBackupPageState extends State<AutoBackupPage> {
                 ? const Center(child: CircularProgressIndicator())
                 : FilledButton.icon(icon: const Icon(JwIcons.arrow_down), label: Text(i18n().bk_now), onPressed: _backupNow),
           ),
-          EveraryCard(child: Text(i18n().bk_local)),
-          EverarySectionTitle(i18n().bk_history),
-          if (_files.isEmpty) Padding(padding: const EdgeInsets.all(AppSpacing.s16), child: Text(i18n().bk_empty)),
+          EveraryCard(child: Text(AutoBackup.drive ? i18n().bk_drive_info : i18n().bk_local)),
+          if (AutoBackup.drive)
+            EveraryTile(title: i18n().bk_restore_drive, icon: JwIcons.arrow_circular_left_clock, onTap: _restoreFromDrive)
+          else ...[
+            EverarySectionTitle(i18n().bk_history),
+            if (_files.isEmpty) Padding(padding: const EdgeInsets.all(AppSpacing.s16), child: Text(i18n().bk_empty)),
           for (final file in _files)
             EveraryTile(
               title: DateFormat.yMMMEd(locale).add_Hm().format(file.lastModifiedSync()),
@@ -140,6 +164,7 @@ class _AutoBackupPageState extends State<AutoBackupPage> {
                 },
               ),
             ),
+          ],
         ],
       ),
     );

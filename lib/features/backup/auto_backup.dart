@@ -41,14 +41,20 @@ abstract final class AutoBackup {
     try {
       final exported = await UserdataDatabase().exportBackup(requestPermission: false);
       if (exported == null) return false;
+      // Une seule destination : Google Drive OU l'appareil
+      if (drive) {
+        if (!await GoogleDriveService.isSignedIn()) return false;
+        await GoogleDriveService.uploadBackup(exported);
+        await AppSharedPreferences().sharedPreferences.setInt(_lastKey, DateTime.now().millisecondsSinceEpoch);
+        return true;
+      }
       final now = DateTime.now().toIso8601String().substring(0, 19).replaceAll(':', '-');
       final extension = p.extension(exported.path);
-      final copy = await exported.copy(p.join((await _directory()).path, 'everary-$now$extension'));
+      await exported.copy(p.join((await _directory()).path, 'everary-$now$extension'));
       for (final old in (await list()).skip(_keep)) {
         await old.delete();
       }
       await AppSharedPreferences().sharedPreferences.setInt(_lastKey, DateTime.now().millisecondsSinceEpoch);
-      if (drive && await GoogleDriveService.isSignedIn()) await GoogleDriveService.uploadBackup(copy);
       return true;
     } catch (e, stack) {
       AppLogger.logger.e('Sauvegarde automatique', error: e, stackTrace: stack);

@@ -2091,5 +2091,12 @@
   "plan_add_media": "A video or audio",
   "plan_schedule": "Schedule a date",
   "plan_planned": "Planned for {date}",
-  "history_reopen_impossible": "Open this article again from JW Documents."
+  "history_reopen_impossible": "Open this article again from JW Documents.",
+  "bk_destination": "Save to",
+  "bk_on_device": "This device",
+  "bk_drive_info": "The latest backup is sent to Google Drive; no copy is kept on the device.",
+  "bk_restore_drive": "Restore from Google Drive",
+  "label_video": "Video",
+  "label_audio_description": "Audio description",
+  "label_songs": "Songs"
 }
