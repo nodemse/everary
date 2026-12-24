@@ -3,47 +3,51 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "2.5.7",
+    "lastVersion": "2.5.8",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-5-7-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.7/everary-2-5-7-arm64-v8a.apk"
+          "name": "everary-2-5-8-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.8/everary-2-5-8-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-5-7-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.7/everary-2-5-7-armeabi-v7a.apk"
+          "name": "everary-2-5-8-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.8/everary-2-5-8-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-5-7-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.7/everary-2-5-7-x86_64.apk"
+          "name": "everary-2-5-8-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.8/everary-2-5-8-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-5-7.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.5.7/everary-2-5-7.msix",
+        "name": "everary-2-5-8.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.5.8/everary-2-5-8.msix",
         "setup": {
-          "name": "everary-2-5-7-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.7/everary-2-5-7-windows-setup.exe"
+          "name": "everary-2-5-8-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.8/everary-2-5-8-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-5-7-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.7/everary-2-5-7-windows-portable.exe"
+          "name": "everary-2-5-8-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.8/everary-2-5-8-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-5-7.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.7/everary-2-5-7.msix"
+          "name": "everary-2-5-8.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.8/everary-2-5-8.msix"
         }
       },
       "linux": {
-        "name": "everary-2-5-7.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.5.7/everary-2-5-7.AppImage"
+        "name": "everary-2-5-8.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.5.8/everary-2-5-8.AppImage"
+      },
+      "macos": {
+        "name": "everary-2-5-8.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.5.8/everary-2-5-8.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.5.7 (24/12/2026)\n\n##### Ajouté\n- Plans d'étude personnelle : articles, vidéos, versets et liens à cocher, avec avancement et dates prévues.\n- « Ajouter à une collection » pour les notes, documents, images, catégories et listes de lecture.\n- « Reprendre la lecture » sur l'accueil, avec la couverture de la publication.\n- Vidéos de JW Documents lues en ligne à la résolution choisie, avec un bouton pour les télécharger.\n\n##### Modifié\n- La lecture vocale passe par le lecteur audio (Android et iOS) et suit le texte comme un audio.\n- Les notes d'une collection s'affichent avec leur couleur et leur mise en forme, y compris dans le PDF.\n- La barre d'outils d'un verset tient sur une ligne qui défile.\n- Des icônes dans les menus, et plus de fond gris sur les listes de lecture avec le nouveau design.\n\n##### Corrigé\n- Versets ou publications introuvables jusqu'au redémarrage de l'application.\n- Texte du jour en arabe, date de l'accueil après un changement de langue, heures de réunion superposées.\n- Thème de la fenêtre du bas en mode portrait, onglets d'un verset au retour d'un chapitre.\n- Espace vide sous la barre de certaines catégories, bouton de copie d'une collection."
+    "changelog": "##### 📢 Mise à jour – v2.5.8 (24/12/2026)\n\n##### Modifié\n- « Reprendre la lecture » se place sous les articles, se met à jour aussitôt et suit aussi les vidéos, les audios et le texte du jour.\n\n##### Corrigé\n- Un article jw.org ou une publication absente de la bibliothèque se lit en ligne au lieu d'afficher « Publication non disponible ».\n- La carte des assemblées locales suit le thème.\n- La poignée de la fenêtre du bas a la même couleur que son en-tête.\n- Image des notes liées à une vidéo."
   },
   "resources": {
     "fonts": {
