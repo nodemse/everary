@@ -23,6 +23,7 @@ import 'package:everary/features/library/pages/publications/publications_categor
 import 'package:everary/features/library/pages/search_library_page.dart';
 import 'package:everary/features/library/pages/videos/videos_categories_widget.dart';
 import 'package:everary/i18n/i18n.dart';
+import 'package:everary/shared/layout/page_layout.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/dialogs/language_dialogs.dart';
 import 'package:everary/shared/dialogs/messages.dart';
@@ -64,6 +65,7 @@ class LibraryPageState extends State<LibraryPage> with TickerProviderStateMixin 
     _tabController = _createTabController(_tabs.length);
 
     final data = AppDataService();
+    PageLayout.library.changes.addListener(_onModelChange);
     data.publicationsCategories.addListener(_onModelChange);
     data.videoCategories.addListener(_onModelChange);
     data.audioCategories.addListener(_onModelChange);
@@ -84,13 +86,22 @@ class LibraryPageState extends State<LibraryPage> with TickerProviderStateMixin 
     final data = AppDataService();
     final bool mediaLoaded = data.mediaCategoriesLoaded.value;
 
-    return [
+    final available = [
       if (data.publicationsCategories.value.isNotEmpty) _LibraryTab.publications,
       if (!mediaLoaded || data.videoCategories.value != null) _LibraryTab.videos,
       if (!mediaLoaded || data.audioCategories.value != null) _LibraryTab.audios,
       _LibraryTab.downloads,
       _LibraryTab.pendingUpdates,
     ];
+    // Ordre et visibilité choisis par l'utilisateur (au moins un onglet reste affiché)
+    final layout = PageLayout.library.load();
+    final chosen = [
+      for (final id in layout.order)
+        if (!layout.hidden.contains(id))
+          for (final tab in available)
+            if (tab.name == id) tab,
+    ];
+    return chosen.isEmpty ? available : chosen;
   }
 
   TabController _createTabController(int length, {int initialIndex = 0}) {
@@ -123,6 +134,7 @@ class LibraryPageState extends State<LibraryPage> with TickerProviderStateMixin 
   void dispose() {
     _tabController?.dispose();
     final data = AppDataService();
+    PageLayout.library.changes.removeListener(_onModelChange);
     data.publicationsCategories.removeListener(_onModelChange);
     data.videoCategories.removeListener(_onModelChange);
     data.audioCategories.removeListener(_onModelChange);

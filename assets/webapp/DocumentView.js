@@ -13027,9 +13027,11 @@ function addNoteWithGuid(article, paragraphInfo, userMarkGuid, noteGuid, colorIn
         return [...new Set(guids)];
     };
 
-    // Appui long : TOUTES les notes de cet endroit, à la suite dans une liste (même s'il n'y en a qu'une)
-    const openNotesList = (isNewWindow) => {
-        showNotesListDialog(article, getStackedNoteGuids(), isNewWindow);
+    // Appui long / clic droit : la note dans une nouvelle fenêtre (la liste s'il y en a plusieurs ici)
+    const openInNewWindow = () => {
+        const guids = getStackedNoteGuids();
+        if (guids.length > 1) showNotesListDialog(article, guids, true);
+        else showNoteDialog(article, noteGuid, true);
     };
 
     // Clic simple : dans un dialogue, s'il y a plusieurs notes on les affiche toutes ; sinon comportement habituel
@@ -13073,7 +13075,7 @@ function addNoteWithGuid(article, paragraphInfo, userMarkGuid, noteGuid, colorIn
         longPressTimer = setTimeout(() => {
             longPressTimer = null;
             longPressTriggered = true;
-            openNotesList(false);
+            openInNewWindow();
         }, LONG_PRESS_MS);
     });
 
@@ -13096,15 +13098,15 @@ function addNoteWithGuid(article, paragraphInfo, userMarkGuid, noteGuid, colorIn
         openNotes(false);
     });
 
-    // Clic droit (desktop) : liste dans une nouvelle fenêtre. Sur mobile l'appui long déclenche aussi
-    // "contextmenu" : dans ce cas on ne fait rien de plus (la liste est déjà ouverte).
+    // Clic droit (desktop) : nouvelle fenêtre. Sur mobile l'appui long déclenche aussi
+    // "contextmenu" : dans ce cas on ne fait rien de plus (la fenêtre est déjà ouverte).
     noteIndicator.addEventListener('contextmenu', (e) => {
         e.preventDefault();
         // Tactile / stylet : l'appui long est déjà géré par le minuteur ci-dessus. Le « contextmenu » du navigateur
         // arrive en même temps et ouvrait une SECONDE fenêtre (liste des notes en double).
         if (lastPointerType !== 'mouse') return;
         if (longPressTriggered) return;
-        openNotesList(true);
+        openInNewWindow();
     });
 
     articleElement.appendChild(noteIndicator);

@@ -73,6 +73,11 @@ class EverarySettings {
     AppSharedPreferences().getShowPreachingTab(),
   );
 
+  /// Affiche ou non l'onglet « Recherche » (après « Personnel »).
+  final ValueNotifier<bool> showSearchTab = ValueNotifier<bool>(
+    AppSharedPreferences().getShowSearchTab(),
+  );
+
   /// Active le nouveau design de l'application (option en développement).
   /// Les écrans peuvent écouter ce notifier ou lire [isNewDesign].
   final ValueNotifier<bool> newDesign = ValueNotifier<bool>(

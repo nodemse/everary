@@ -459,6 +459,9 @@ class AppSharedPreferences {
     value,
   );
 
+  bool getShowSearchTab() => sharedPreferences.getBool('show_search_tab') ?? false;
+  Future<bool> setShowSearchTab(bool value) => sharedPreferences.setBool('show_search_tab', value);
+
   bool getNewDesign() =>
       sharedPreferences.getBool(SharedPreferencesKeys.newDesign.key) ??
       SharedPreferencesKeys.newDesign.defaultValue;

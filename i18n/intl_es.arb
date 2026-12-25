@@ -2114,5 +2114,9 @@
   "perso_text_size": "App text size",
   "perso_thumbnail_size": "Thumbnail size",
   "perso_notes_count": "Notes shown on the Personal page",
-  "perso_tags_count": "Categories shown on the Personal page"
+  "perso_tags_count": "Categories shown on the Personal page",
+  "featured_title": "Featured",
+  "featured_recent": "Recently Featured",
+  "settings_show_search_tab": "Show the Search tab",
+  "settings_show_search_tab_subtitle": "Adds a “Search” tab after “Personal”"
 }

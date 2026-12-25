@@ -6882,6 +6882,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get perso_tags_count => 'Categories shown on the Personal page';
+
+  @override
+  String get featured_title => 'Featured';
+
+  @override
+  String get featured_recent => 'Recently Featured';
+
+  @override
+  String get settings_show_search_tab => 'Show the Search tab';
+
+  @override
+  String get settings_show_search_tab_subtitle =>
+      'Adds a “Search” tab after “Personal”';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -13724,6 +13737,19 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get perso_tags_count => 'Categories shown on the Personal page';
+
+  @override
+  String get featured_title => 'Featured';
+
+  @override
+  String get featured_recent => 'Recently Featured';
+
+  @override
+  String get settings_show_search_tab => 'Show the Search tab';
+
+  @override
+  String get settings_show_search_tab_subtitle =>
+      'Adds a “Search” tab after “Personal”';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -20566,4 +20592,17 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get perso_tags_count => 'Categories shown on the Personal page';
+
+  @override
+  String get featured_title => 'Featured';
+
+  @override
+  String get featured_recent => 'Recently Featured';
+
+  @override
+  String get settings_show_search_tab => 'Show the Search tab';
+
+  @override
+  String get settings_show_search_tab_subtitle =>
+      'Adds a “Search” tab after “Personal”';
 }

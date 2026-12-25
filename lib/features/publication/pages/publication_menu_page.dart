@@ -715,7 +715,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
             widget.publication.getCoverTitle(),
             // Nouveau design : titre à gauche, plus grand (comme sur le site).
             style: TextStyle(
-              fontSize: EverarySettings().isNewDesign ? 28 : 24,
+              fontSize: EverarySettings().isNewDesign ? 22 : 24,
               fontWeight: FontWeight.bold,
               height: 1.2,
               color: isDarkMode ? AppColors.white : AppColors.black,
@@ -739,7 +739,8 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
               isSearch: false,
             ),
           ),
-        const SizedBox(height: AppSpacing.s5),
+        // De l'air entre le titre et le premier document
+        const SizedBox(height: AppSpacing.s20),
       ],
     );
   }

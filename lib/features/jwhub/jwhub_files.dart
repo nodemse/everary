@@ -26,6 +26,7 @@ import 'package:everary/features/publication/pages/publication_menu_page.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/media_import_service.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
+import 'package:everary/shared/dialogs/app_dialogs.dart';
 import 'package:everary/shared/dialogs/confirm_dialog.dart';
 import 'package:everary/shared/dialogs/messages.dart';
 
@@ -46,6 +47,38 @@ IconData jwFileIcon(String url) {
   final extension = p.extension(jwFileName(url)).toLowerCase();
   if (jwVideoExtensions.contains(extension)) return JwIcons.video;
   return extension == '.pdf' ? JwIcons.document_pdf : JwIcons.document;
+}
+
+/// Choix du fichier à télécharger (une seule entrée par vidéo, quelle que soit la résolution).
+void showJwDownloadDialog(BuildContext context, List<String> urls, {required String title, required int categoryId}) {
+  showAppDialog<void>(
+    context: context,
+    titleText: i18n().action_download,
+    content: Builder(
+      builder: (dialogContext) => SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final file in groupJwFiles(urls))
+              Material(
+                color: Colors.transparent,
+                child: ListTile(
+                  leading: Icon(jwFileIcon(file.url), color: Theme.of(context).primaryColor),
+                  title: Text(file.video ? i18n().label_video : jwFileLabel(file.url)),
+                  subtitle: Text(file.video ? file.name : jwFileName(file.url)),
+                  trailing: const Icon(JwIcons.cloud_arrow_down),
+                  onTap: () {
+                    Navigator.of(dialogContext).pop();
+                    downloadAndOpenJwFile(context, file.url, title: title, categoryId: categoryId);
+                  },
+                ),
+              ),
+          ],
+        ),
+      ),
+    ),
+    buttons: [AppDialogButton(label: i18n().action_cancel_uppercase)],
+  );
 }
 
 bool isJwVideo(String url) => jwVideoExtensions.contains(p.extension(jwFileName(url)).toLowerCase());

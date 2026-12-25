@@ -1,4 +1,3 @@
-import 'package:everary/features/jwhub/jwhub_file_groups.dart';
 import 'package:everary/features/study/read_aloud.dart';
 import 'package:everary/features/widgets/services/home_widget_pin.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
@@ -138,13 +137,12 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
     final joined = jwArticleFiles[_currentDocument?.mepsDocumentId];
     if (joined == null) return const [];
     return [
-      // Une seule entrée par vidéo, quelle que soit la résolution
-      for (final url in groupJwFiles(joined.files).map((f) => f.url))
-        IconTextButton(
-          text: 'Télécharger ${jwFileLabel(url)}',
-          icon: Icon(jwFileIcon(url)),
-          onPressed: (anchorContext) => downloadAndOpenJwFile(context, url, title: joined.title, categoryId: joined.categoryId),
-        ),
+      // Un seul bouton : le fichier se choisit dans la fenêtre
+      IconTextButton(
+        text: i18n().action_download,
+        icon: const Icon(JwIcons.cloud_arrow_down),
+        onPressed: (anchorContext) => showJwDownloadDialog(context, joined.files, title: joined.title, categoryId: joined.categoryId),
+      ),
     ];
   }
 

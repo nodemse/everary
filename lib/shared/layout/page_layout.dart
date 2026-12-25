@@ -28,6 +28,7 @@ class PageLayout {
     'banner': () => i18n().home_banner,
     'daily': () => i18n().home_daily,
     'articles': () => i18n().home_articles,
+    'featured': () => i18n().featured_title,
     'lastRead': () => i18n().resume_title,
     'favorites': () => i18n().home_favorites,
     'frequent': () => i18n().home_frequent,
@@ -57,6 +58,15 @@ class PageLayout {
     'playlists': () => i18n().navigation_playlists,
   });
 
+  /// Onglets de la page Bibliothèque.
+  static final PageLayout library = PageLayout._('everary_library_layout', () => i18n().navigation_library, {
+    'publications': () => i18n().navigation_publications,
+    'videos': () => i18n().pub_type_videos,
+    'audios': () => i18n().pub_type_audio_programs,
+    'downloads': () => i18n().label_downloaded,
+    'pendingUpdates': () => i18n().label_pending_updates,
+  });
+
   static final PageLayout predication = PageLayout._('everary_predication_layout', () => i18n().navigation_predication, {
     'summary': () => i18n().layout_summary,
     'visits': () => i18n().predication_new_visits,
@@ -66,7 +76,6 @@ class PageLayout {
     'agenda': () => i18n().ag_title,
     'presentations': () => i18n().pr_title,
     'territories': () => i18n().predication_territories_menu_title,
-    'letters': () => i18n().predication_letters_menu_title,
     'forebears': () => i18n().predication_forebears_menu_title,
   });
 
@@ -97,9 +106,13 @@ class PageLayout {
       // Juste après la section qui la précède par défaut, même si l'utilisateur a réordonné la page
       final previous = i == 0 ? -1 : order.indexOf(ids[i - 1]);
       order.insert(previous >= 0 ? previous + 1 : i.clamp(0, order.length), ids[i]);
+      if (_hiddenByDefault.contains(ids[i])) hidden.add(ids[i]);
     }
     return (order: order, hidden: hidden);
   }
+
+  /// Sections proposées mais masquées tant que l'utilisateur ne les active pas.
+  static const Set<String> _hiddenByDefault = {'featured'};
 
   Future<void> save(List<String> order, Set<String> hidden) async {
     await AppSharedPreferences().sharedPreferences.setString(_key, jsonEncode({'order': order, 'hidden': hidden.toList()}));

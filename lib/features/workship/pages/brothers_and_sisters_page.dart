@@ -514,11 +514,19 @@ class _BrothersAndSistersPageState extends State<BrothersAndSistersPage> {
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: kMaxMenuItemWidth),
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(AppSpacing.s12),
-                child: TextField(
+          child: AppRefreshIndicator(
+            onRefresh: _load,
+            child: ListView.builder(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.only(bottom: 90),
+              itemCount: (visible.isEmpty ? 1 : entries.length) + 1,
+              itemBuilder: (context, index) {
+                if (index == 0) {
+                  return Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(AppSpacing.s12),
+                        child: TextField(
                   keyboardType: TextInputType.text,
                   decoration: InputDecoration(
                     isDense: true,
@@ -543,35 +551,26 @@ class _BrothersAndSistersPageState extends State<BrothersAndSistersPage> {
                     _load();
                   },
                 ),
-              ),
-              _buildActiveFilters(),
-              if (_loading) const LinearProgressIndicator(),
-              Expanded(
-                child: visible.isEmpty
-                    ? Center(
-                        child: Padding(
-                          padding: const EdgeInsets.all(AppSpacing.s24),
-                          child: Text(
-                            _hasFilters
-                                ? i18n().people_no_contact_matches_filters
-                                : i18n().people_empty_list,
-                            textAlign: TextAlign.center,
-                          ),
-                        ),
-                      )
-                    : AppRefreshIndicator(
-                        onRefresh: _load,
-                        child: ListView.builder(
-                          itemCount: entries.length,
-                          itemBuilder: (context, index) {
-                            final entry = entries[index];
-                            if (entry is String) return _buildHeader(entry, greyColor);
-                            return _buildPersonTile(entry as Map<String, dynamic>, theme);
-                          },
-                        ),
                       ),
-              ),
-            ],
+                      _buildActiveFilters(),
+                      if (_loading) const LinearProgressIndicator(),
+                    ],
+                  );
+                }
+                if (visible.isEmpty) {
+                  return Padding(
+                    padding: const EdgeInsets.all(AppSpacing.s24),
+                    child: Text(
+                      _hasFilters ? i18n().people_no_contact_matches_filters : i18n().people_empty_list,
+                      textAlign: TextAlign.center,
+                    ),
+                  );
+                }
+                final entry = entries[index - 1];
+                if (entry is String) return _buildHeader(entry, greyColor);
+                return _buildPersonTile(entry as Map<String, dynamic>, theme);
+              },
+            ),
           ),
         ),
       ),

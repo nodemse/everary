@@ -2372,3 +2372,12 @@ body.no-highlights [block-range-id] {
 .everary-time::before {
     content: attr(data-time);
 }
+
+/* Interlinéaire : la place des mots au-dessus du texte est fixée par l'interligne. Sinon le moteur la recalcule
+   dès qu'un lien est touché et toutes les lignes suivantes se décalent. */
+.showRuby:not(.ms-CHINESE):not(.ms-JAPANESE) p:has(ruby) {
+    line-height: 2.1 !important;
+}
+.showRuby:not(.ms-CHINESE):not(.ms-JAPANESE) ruby > rt {
+    line-height: 1 !important;
+}

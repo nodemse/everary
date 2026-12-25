@@ -1,3 +1,5 @@
+import 'package:everary/core/ui/fluent_theme.dart';
+import 'package:everary/core/utils/platform_utils.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/features/study/collection_link_entry.dart';
 import 'package:everary/features/study/collection_share.dart';
@@ -126,6 +128,8 @@ class _CollectionSearchState extends State<_CollectionSearch> {
 
   @override
   Widget build(BuildContext context) {
+    final Color grey = Theme.of(context).brightness == Brightness.dark ? AppColors.grey8E8E8E : AppColors.grey757575;
+    final underline = UnderlineInputBorder(borderSide: BorderSide(color: grey));
     final query = _query.trim().toLowerCase();
     final found = widget.collections
         .where((c) => query.isEmpty || (_content[c.guid] ?? c.text('name').toLowerCase()).contains(query))
@@ -134,7 +138,21 @@ class _CollectionSearchState extends State<_CollectionSearch> {
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 90),
       children: [
         TextField(
-          decoration: InputDecoration(prefixIcon: const Icon(JwIcons.magnifying_glass), hintText: i18n().action_search),
+          style: isDesktop() ? const TextStyle(fontSize: 14) : null,
+          cursorColor: Theme.of(context).primaryColor,
+          decoration: isDesktop()
+              ? fluentSearchDecoration(context, hint: i18n().search_bar_search, icon: JwIcons.magnifying_glass)
+              : InputDecoration(
+                  isDense: true,
+                  hintText: i18n().search_bar_search,
+                  hintStyle: TextStyle(color: grey),
+                  prefixIcon: Icon(JwIcons.magnifying_glass, color: grey),
+                  contentPadding: const EdgeInsets.all(AppSpacing.s10),
+                  visualDensity: VisualDensity.compact,
+                  border: underline,
+                  enabledBorder: underline,
+                  focusedBorder: underline,
+                ),
           onChanged: (value) => setState(() => _query = value),
         ),
         const SizedBox(height: AppSpacing.s15),

@@ -2158,5 +2158,9 @@
   "perso_text_size": "Taille du texte de l’application",
   "perso_thumbnail_size": "Taille des vignettes",
   "perso_notes_count": "Notes montrées sur la page Personnel",
-  "perso_tags_count": "Catégories montrées sur la page Personnel"
+  "perso_tags_count": "Catégories montrées sur la page Personnel",
+  "featured_title": "Notre sélection",
+  "featured_recent": "Récemment en page d’accueil",
+  "settings_show_search_tab": "Afficher l’onglet Recherche",
+  "settings_show_search_tab_subtitle": "Ajoute un onglet « Recherche » après « Personnel »"
 }

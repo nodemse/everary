@@ -13105,6 +13105,30 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Catégories montrées sur la page Personnel'**
   String get perso_tags_count;
+
+  /// No description provided for @featured_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notre sélection'**
+  String get featured_title;
+
+  /// No description provided for @featured_recent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récemment en page d’accueil'**
+  String get featured_recent;
+
+  /// No description provided for @settings_show_search_tab.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher l’onglet Recherche'**
+  String get settings_show_search_tab;
+
+  /// No description provided for @settings_show_search_tab_subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoute un onglet « Recherche » après « Personnel »'**
+  String get settings_show_search_tab_subtitle;
 }
 
 class _AppLocalizationsDelegate

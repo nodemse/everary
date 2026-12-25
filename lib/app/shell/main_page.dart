@@ -134,6 +134,7 @@ class MainPageState extends State<MainPage> {
     // Widgets de l'écran d'accueil : envoi des données (texte du jour, réunions, service…)
     HomeWidgetSync().start();
     EverarySettings().showPreachingTab.addListener(_onNavTabsChanged);
+    EverarySettings().showSearchTab.addListener(_onNavTabsChanged);
     // On écoute les changements du player flottant pour mettre à jour le contrôleur d'affichage
     floatingMediaController.addListener(() {
       if (floatingMediaController.value != null) {
@@ -318,6 +319,7 @@ class MainPageState extends State<MainPage> {
   @override
   void dispose() {
     EverarySettings().showPreachingTab.removeListener(_onNavTabsChanged);
+    EverarySettings().showSearchTab.removeListener(_onNavTabsChanged);
     _resizeDebounce?.cancel();
     _staleTransparencyTimer?.cancel();
     _routerDelegate?.removeListener(_onRouterChanged);
@@ -1330,13 +1332,17 @@ class MainPageState extends State<MainPage> {
   /// Index de la branche « Prédication » dans la navigation.
   static const int _preachingBranchIndex = 4;
 
+  static const int _searchBranchIndex = 6;
+
   /// Index des branches affichées dans la barre (les autres sont masquées
   /// par les préférences d'affichage, mais restent présentes dans le router).
   List<int> _visibleBranches() {
     final bool showPreaching = EverarySettings().showPreachingTab.value;
     return [
-      for (int i = 0; i < 6; i++)
-        if (showPreaching || i != _preachingBranchIndex) i,
+      for (int i = 0; i < 7; i++)
+        if ((showPreaching || i != _preachingBranchIndex) &&
+            (i != _searchBranchIndex || EverarySettings().showSearchTab.value))
+          i,
     ];
   }
 
@@ -1383,6 +1389,11 @@ class MainPageState extends State<MainPage> {
         icon: const Icon(JwIcons.person_studying),
         activeIcon: const Icon(JwIcons.person_studying__fill),
         label: i18n().navigation_personal,
+      ),
+      BottomNavigationBarItem(
+        icon: const Icon(JwIcons.magnifying_glass),
+        activeIcon: const Icon(JwIcons.magnifying_glass),
+        label: i18n().action_search,
       ),
     ];
   }

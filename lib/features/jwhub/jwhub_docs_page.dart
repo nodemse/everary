@@ -92,17 +92,6 @@ class _JwDocsSignInPage extends StatelessWidget {
   }
 }
 
-/// Ouvre un élément : un article va directement dans la page Document, le reste
-/// (liste, sous-menu, fichiers sans article) dans [JwDocsPage].
-void openJwDocs(JwDocsItem item, IconData icon, int categoryId) {
-  final data = JwDocsData.cache[item.url];
-  if (data != null && data.isArticle) {
-    openJwArticle(data, item.url, categoryId);
-  } else {
-    showPage(JwDocsPage(title: item.title, url: item.url, icon: icon, categoryId: categoryId));
-  }
-}
-
 /// Les sections d'une liste, présentées comme la page des publications
 /// (tuiles avec code) ou comme le menu d'une publication (titres seuls).
 List<Widget> jwDocsSlivers(BuildContext context, List<JwDocsSection> sections, IconData icon, int categoryId, {String query = ''}) {
@@ -122,7 +111,7 @@ List<Widget> jwDocsSlivers(BuildContext context, List<JwDocsSection> sections, I
   Widget tile(JwDocsItem item) => Material(
         color: jw ? Colors.transparent : (isDark ? AppColors.grey292929 : AppColors.white),
         child: InkWell(
-          onTap: () => openJwDocs(item, icon, categoryId),
+          onTap: () => openJwDocs(context, title: item.title, url: item.url, icon: icon, categoryId: categoryId),
           child: Row(
             children: [
               SizedBox(
@@ -165,7 +154,7 @@ List<Widget> jwDocsSlivers(BuildContext context, List<JwDocsSection> sections, I
         color: Colors.transparent,
         child: ListTile(
           title: Text(item.title, style: TextStyle(color: linkColor, fontSize: 16)),
-          onTap: () => openJwDocs(item, icon, categoryId),
+          onTap: () => openJwDocs(context, title: item.title, url: item.url, icon: icon, categoryId: categoryId),
         ),
       );
 
@@ -215,6 +204,75 @@ List<Widget> jwDocsSlivers(BuildContext context, List<JwDocsSection> sections, I
     ));
   }
   return slivers;
+}
+
+/// Ouvre une entrée de JW Documents en restant sur la liste pendant le chargement :
+/// un article ou un fichier unique s'ouvre directement, sans page intermédiaire.
+void openJwDocs(BuildContext context, {required String title, required String url, required IconData icon, required int categoryId}) {
+  void showList() => showPage(JwDocsPage(title: title, url: url, icon: icon, categoryId: categoryId));
+
+  Future<void> open(JwDocsData data) async {
+    if (data.isArticle) {
+      await openJwArticle(data, url, categoryId);
+    } else if (data.sections.isEmpty && groupJwFiles(data.files).length == 1) {
+      final file = groupJwFiles(data.files).single;
+      if (!context.mounted) return showList();
+      if (file.video) {
+        await playJwVideo(context, file.url, title: title);
+      } else {
+        await downloadAndOpenJwFile(context, file.url, title: title, categoryId: categoryId);
+      }
+    } else {
+      showList();
+    }
+  }
+
+  final cached = JwDocsData.cache[url];
+  if (cached != null) {
+    open(cached);
+    return;
+  }
+
+  late final OverlayEntry entry;
+  var done = false;
+  void close() {
+    if (done) return;
+    done = true;
+    entry.remove();
+  }
+
+  entry = OverlayEntry(
+    builder: (context) => Stack(
+      children: [
+        // La page lue reste cachée dans un pixel
+        Positioned(
+          left: 0,
+          top: 0,
+          width: 1,
+          height: 1,
+          child: JwDocsFetcher(
+            url: url,
+            onData: (data) {
+              if (done) return;
+              close();
+              open(data);
+            },
+            // Connexion demandée : la page de liste sait la proposer
+            onBlocked: () {
+              if (done) return;
+              close();
+              showList();
+            },
+          ),
+        ),
+        // Toucher à côté annule
+        Positioned.fill(
+          child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: close, child: getLoadingWidget(Theme.of(context).primaryColor)),
+        ),
+      ],
+    ),
+  );
+  Overlay.of(context, rootOverlay: true).insert(entry);
 }
 
 /// Une page de JW Documents : liste, sous-menu, ou fichiers sans article (vidéos).

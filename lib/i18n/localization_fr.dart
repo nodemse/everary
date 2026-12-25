@@ -7198,4 +7198,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get perso_tags_count => 'Catégories montrées sur la page Personnel';
+
+  @override
+  String get featured_title => 'Notre sélection';
+
+  @override
+  String get featured_recent => 'Récemment en page d’accueil';
+
+  @override
+  String get settings_show_search_tab => 'Afficher l’onglet Recherche';
+
+  @override
+  String get settings_show_search_tab_subtitle =>
+      'Ajoute un onglet « Recherche » après « Personnel »';
 }

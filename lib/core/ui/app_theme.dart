@@ -52,8 +52,8 @@ class AppTheme {
       scaffoldBackgroundColor: backgroundColor,
       extensions: <ThemeExtension<dynamic>>[
         EveraryThemeStyles(
-            appBarTitle: TextStyle(fontSize: isDesktop() ? 15.0 : 19.0, fontWeight: FontWeight.bold, color: AppColors.black),
-            appBarSubTitle: TextStyle(fontSize: isDesktop() ? 13.0 : 14.0, color: subTitleColor),
+            appBarTitle: TextStyle(fontSize: isDesktop() ? 15.0 : 17.0, fontWeight: FontWeight.bold, color: AppColors.black),
+            appBarSubTitle: TextStyle(fontSize: 13.0, color: subTitleColor),
             squareTitle: const TextStyle(fontSize: 9, color: AppColors.black, height: 1.2),
             rectanglePublicationTitle: const TextStyle(fontSize: 14.0, color: AppColors.black, height: 1.1),
             rectanglePublicationContext: TextStyle(fontSize: 11.0, color: subTitleColor, height: 1.2),
@@ -292,8 +292,8 @@ class AppTheme {
         scaffoldBackgroundColor: AppColors.grey121212,
         extensions: <ThemeExtension<dynamic>>[
           EveraryThemeStyles(
-            appBarTitle: TextStyle(fontSize: isDesktop() ? 15.0 : 19.0, fontWeight: FontWeight.bold, color: AppColors.white),
-            appBarSubTitle: TextStyle(fontSize: isDesktop() ? 13.0 : 14.0, color: subTitleColor),
+            appBarTitle: TextStyle(fontSize: isDesktop() ? 15.0 : 17.0, fontWeight: FontWeight.bold, color: AppColors.white),
+            appBarSubTitle: TextStyle(fontSize: 13.0, color: subTitleColor),
             squareTitle: const TextStyle(fontSize: 9, color: AppColors.white, height: 1.2, fontWeight: FontWeight.w400),
             rectanglePublicationTitle: const TextStyle(fontSize: 14.0, color: AppColors.white, height: 1.1),
             rectanglePublicationContext: TextStyle(fontSize: 11.0, color: subTitleColor, height: 1.2),

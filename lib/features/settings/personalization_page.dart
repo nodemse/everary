@@ -1,3 +1,4 @@
+import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
@@ -63,8 +64,24 @@ class PersonalizationPage extends StatelessWidget {
             _choice(context, i18n().perso_thumbnail_size, Personalization.thumbnailScale, const [85, 100, 115, 130], (v) => '$v %', Personalization.setThumbnailScale),
             _choice(context, i18n().perso_notes_count, Personalization.personalNotes, const [2, 4, 6, 10, 20], (v) => '$v', Personalization.setPersonalNotes),
             _choice(context, i18n().perso_tags_count, Personalization.personalTags, const [5, 10, 20, 50], (v) => '$v', Personalization.setPersonalTags),
+            // Onglets de la barre du bas
+            for (final (label, notifier, save) in [
+              (i18n().settings_show_preaching_tab, EverarySettings().showPreachingTab, AppSharedPreferences().setShowPreachingTab),
+              (i18n().settings_show_search_tab, EverarySettings().showSearchTab, AppSharedPreferences().setShowSearchTab),
+            ])
+              ValueListenableBuilder<bool>(
+                valueListenable: notifier,
+                builder: (context, value, _) => SwitchListTile(
+                  title: Text(label),
+                  value: value,
+                  onChanged: (newValue) {
+                    save(newValue);
+                    notifier.value = newValue;
+                  },
+                ),
+              ),
             const Divider(),
-            for (final layout in [PageLayout.home, PageLayout.online, PageLayout.personal, PageLayout.predication, PageLayout.worship])
+            for (final layout in [PageLayout.home, PageLayout.online, PageLayout.library, PageLayout.personal, PageLayout.predication, PageLayout.worship])
               ListTile(
                 title: Text('${i18n().layout_customize} · ${layout.title}'),
                 trailing: const Icon(JwIcons.chevron_right),

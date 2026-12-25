@@ -35,7 +35,7 @@ class HomeSectionTitleRow extends StatelessWidget {
       text,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
-      style: context.appStyles.labelTitle.copyWith(fontSize: 20),
+      style: context.appStyles.labelTitle.copyWith(fontSize: 19),
     );
     final Widget seeAll = Row(
       mainAxisSize: MainAxisSize.min,
@@ -67,7 +67,7 @@ class HomeSectionTitleRow extends StatelessWidget {
 
 /// En-têtes des autres onglets : mêmes titres que l'accueil avec le nouveau design.
 TextStyle tabSectionTitleStyle(BuildContext context) => EverarySettings().isNewDesign
-    ? context.appStyles.labelTitle.copyWith(fontSize: 20)
+    ? context.appStyles.labelTitle.copyWith(fontSize: 19)
     : TextStyle(color: Theme.of(context).primaryColor, fontSize: 23, fontWeight: FontWeight.bold);
 
 Color tabSectionChevronColor(BuildContext context) =>

@@ -1,3 +1,4 @@
+import 'package:everary/features/home/widgets/featured_section.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/shared/layout/page_layout.dart';
@@ -49,6 +50,7 @@ class HomeContent extends StatelessWidget {
       'banner': [_section(const AppBanner()), _section(const LinearProgress())],
       'daily': [_section(const DailyTextWidget()), line],
       'articles': [_section(const ArticlesWidget()), gap(AppSpacing.s30)],
+      'featured': [_section(const FeaturedSection()), gap(AppSpacing.s30)],
       'lastRead': [_section(const ResumeReadingSection()), gap(AppSpacing.s30)],
       'favorites': [_section(const FavoritesSection())],
       'frequent': [_section(FrequentlyUsedSection(sizeDivider: sizeDivider)), gap(sizeDivider)],

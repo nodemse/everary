@@ -166,7 +166,7 @@ class AppDimensions {
   static double _jwTileWidth() {
     final ui.FlutterView view = ui.PlatformDispatcher.instance.views.first;
     final double screenWidth = view.physicalSize.width / view.devicePixelRatio;
-    return (screenWidth * 0.45).clamp(140.0, 280.0);
+    return (screenWidth * 0.48).clamp(140.0, 280.0);
   }
 
   /// Hauteur de l'image d'une vignette de l'accueil.
@@ -207,7 +207,7 @@ class AppDimensions {
   }
 
   /// Nouveau design : côté unique de tous les carrés (vignettes, icônes des listes).
-  static double thumbnailSize() => (isLargeScreen() ? 68 : 64) * Personalization.thumbnailScale / 100;
+  static double thumbnailSize() => (isLargeScreen() ? 68 : (EverarySettings().isNewDesign ? 62 : 64)) * Personalization.thumbnailScale / 100;
 
   /// Marge autour d'un carré placé dans une ligne de hauteur [box] (aucune dans l'ancien design).
   static double thumbnailInset(double box) => EverarySettings().isNewDesign ? max(0, (box - thumbnailSize()) / 2) : 0;

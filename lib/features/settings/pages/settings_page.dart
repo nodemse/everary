@@ -997,6 +997,20 @@ class _SettingsPageState extends State<SettingsPage>
         ),
       ),
       SettingsTile(
+        title: i18n().settings_show_search_tab,
+        subtitle: i18n().settings_show_search_tab_subtitle,
+        trailing: ValueListenableBuilder<bool>(
+          valueListenable: EverarySettings().showSearchTab,
+          builder: (context, value, _) => AppSwitch(
+            value: value,
+            onChanged: (bool newValue) {
+              AppSharedPreferences().setShowSearchTab(newValue);
+              EverarySettings().showSearchTab.value = newValue;
+            },
+          ),
+        ),
+      ),
+      SettingsTile(
         title: i18n().perso_title,
         subtitle: i18n().perso_subtitle,
         onTap: () => showPage(const PersonalizationPage()),

@@ -715,19 +715,10 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
         // (jour de semaine → pas de réunion de semaine ; week-end → pas de réunion du weekend)
         if (assembly != null) ...[
           _buildAssemblyWeek(context, assembly),
-          const SizedBox(height: 25),
-          _buildMeetingCard(
-            context: context,
-            title: i18n().navigation_workship_watchtower_study,
-            icon: JwIcons.watchtower,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _isWeekendMeetingContentIsDownload(context, _dateOfMeetingValue.value, menuItemHeight),
-                _songbook(menuItemHeight),
-              ],
-            ),
-          ),
+          // Pas de réunion cette semaine-là : seulement La Tour de Garde et les cantiques, sans titre
+          const SizedBox(height: AppSpacing.s10),
+          _isWeekendMeetingContentIsDownload(context, _dateOfMeetingValue.value, menuItemHeight),
+          _songbook(menuItemHeight),
           const SizedBox(height: 25),
         ] else if (!hasMemorialMidweek) ...[
           _buildMeetingCard(

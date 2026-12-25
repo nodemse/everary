@@ -1,3 +1,4 @@
+import 'package:everary/features/search/pages/search_tab_page.dart';
 import 'package:everary/features/settings/personalization.dart';
 import 'dart:async';
 import 'dart:ui';
@@ -79,6 +80,7 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
     debugLabel: 'predicationNav',
   );
   final _personalNavKey = GlobalKey<NavigatorState>(debugLabel: 'personalNav');
+  final _searchNavKey = GlobalKey<NavigatorState>(debugLabel: 'search');
 
   final ValueNotifier<double> globalFixedKeyboardHeight = ValueNotifier<double>(
     0.0,
@@ -138,6 +140,7 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
                 _worshipNavKey,
                 _predicationNavKey,
                 _personalNavKey,
+                _searchNavKey,
               ],
             ),
           );
@@ -196,11 +199,11 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
             routes: [
               _buildMainPageRoute(
                 path: '/predication',
-                pageBuilder: () => LockGate(child: PredicationPage(
+                pageBuilder: () => PredicationPage(
                   key: GlobalKeyService.getKey<PredicationPageState>(
                     PageType.predication,
                   ),
-                )),
+                ),
               ),
             ],
           ),
@@ -214,6 +217,15 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
                     PageType.personal,
                   ),
                 )),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            navigatorKey: _searchNavKey,
+            routes: [
+              _buildMainPageRoute(
+                path: '/search',
+                pageBuilder: () => const SearchTabPage(),
               ),
             ],
           ),

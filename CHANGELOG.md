@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.6.0 (25/12/2026)](#v260-25122026)
 - [v2.5.11 (25/12/2026)](#v2511-25122026)
 - [v2.5.10 (24/12/2026)](#v2510-24122026)
 - [v2.5.9 (24/12/2026)](#v259-24122026)
@@ -97,6 +98,32 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.6.0 (25/12/2026)
+
+### Ajouté
+- Accueil : section « Notre sélection » de jw.org (à activer dans « Personnaliser ») et page « Récemment en page d’accueil »
+- Onglet « Recherche » en bas, à activer dans les paramètres
+- Personnalisation : ordre et affichage des onglets de la Bibliothèque, onglets de la barre du bas
+
+### Modifié
+- Tailles des titres et des vignettes plus compactes
+- Prédication : le code n’est demandé que pour les pages sensibles
+- JW Documents : un seul bouton de téléchargement avec le choix du fichier
+- Collections d’étude : même barre de recherche que les autres pages
+- Note : l’appui long l’ouvre dans une nouvelle fenêtre
+
+### Corrigé
+- Semaine d’assemblée : plus de titre « Réunion du weekend »
+- Frères et sœurs : la barre de recherche défile avec la liste
+- JW Documents : plus de page d’attente avant le document
+- Interlinéaire : le texte ne se décale plus au toucher d’un lien
+- Menu d’une publication : plus d’espace sous le titre
+
+### Supprimé
+- Courrier
 
 ---
 
