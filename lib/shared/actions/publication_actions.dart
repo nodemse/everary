@@ -13,7 +13,6 @@ import 'package:everary/features/publication/widgets/pubmedia_download_content.d
 import 'package:everary/features/widgets/services/home_widget_pin.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/dialogs/app_dialogs.dart';
-import 'package:everary/shared/dialogs/language_dialogs.dart';
 
 import 'package:everary/shared/widgets/state_widgets.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
@@ -53,13 +52,7 @@ AppPopupMenuItem getPubLanguagesItem(BuildContext context, String title, Publica
         Text(title),
       ],
     ),
-    onTap: () {
-      showLanguagePubDialog(context, publication).then((languagePub) async {
-        if(languagePub != null) {
-          languagePub.showMenu(context);
-        }
-      });
-    },
+    onTap: () => publication.showLanguages(context),
   );
 }
 

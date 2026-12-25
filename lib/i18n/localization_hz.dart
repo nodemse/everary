@@ -2405,179 +2405,179 @@ class AppLocalizationsHz extends AppLocalizations {
   String get navigation_pubs_by_type_uppercase => 'OTJA KOMAMBO';
 
   @override
-  String get pub_attributes_archive => 'OMAMBO OMAKURU';
+  String get pub_attributes_archive => 'Omambo omakuru';
 
   @override
-  String get pub_attributes_ao_form => 'FORMULAIRE AO';
+  String get pub_attributes_ao_form => 'Formulaire AO';
 
   @override
-  String get pub_attributes_assembly_hall => 'SALLE D’ASSEMBLÉE';
+  String get pub_attributes_assembly_hall => 'Salle d’assemblée';
 
   @override
   String get pub_attributes_assembly_convention =>
-      'OMAWORONGANENO WORUKONDWA NOWOTUKONDWA';
+      'Omaworonganeno worukondwa nowotukondwa';
 
   @override
-  String get pub_attributes_b_form => 'FORMULAIRE B';
+  String get pub_attributes_b_form => 'Formulaire B';
 
   @override
-  String get pub_attributes_bethel => 'OBETEL';
+  String get pub_attributes_bethel => 'Obetel';
 
   @override
-  String get pub_attributes_circuit_assembly => 'OMAWORONGANENO WORUKONDWA';
+  String get pub_attributes_circuit_assembly => 'Omaworonganeno worukondwa';
 
   @override
-  String get pub_attributes_circuit_overseer => 'OMUTARERE WORUKONDWA';
+  String get pub_attributes_circuit_overseer => 'Omutarere worukondwa';
 
   @override
-  String get pub_attributes_congregation => 'OMBONGO';
+  String get pub_attributes_congregation => 'Ombongo';
 
   @override
   String get pub_attributes_congregation_circuit_overseer =>
-      'OMBONGO NOMUTARERE WORUKONDWA';
+      'Ombongo nomutarere worukondwa';
 
   @override
-  String get pub_attributes_convention => 'OMAWORONGANENO WOTUKONDWA';
+  String get pub_attributes_convention => 'Omaworonganeno wotukondwa';
 
   @override
   String get pub_attributes_convention_invitation =>
-      'OUMBAPIRA WOMAṊANGERO WOMAWORONGANENO WOTUKONDWA';
+      'Oumbapira womaṋangero womaworonganeno wotukondwa';
 
   @override
-  String get pub_attributes_ca_form => 'FORMULAIRE CA';
+  String get pub_attributes_ca_form => 'Formulaire CA';
 
   @override
-  String get pub_attributes_cn_form => 'FORMULAIRE CN';
+  String get pub_attributes_cn_form => 'Formulaire CN';
 
   @override
-  String get pub_attributes_co_form => 'FORMULAIRE CO';
+  String get pub_attributes_co_form => 'Formulaire CO';
 
   @override
-  String get pub_attributes_dc_form => 'FORMULAIRE DC';
+  String get pub_attributes_dc_form => 'Formulaire DC';
 
   @override
-  String get pub_attributes_design_construction => 'OMATUNGIRO';
+  String get pub_attributes_design_construction => 'Omatungiro';
 
   @override
-  String get pub_attributes_drama => 'OZODRAMA';
+  String get pub_attributes_drama => 'Ozodrama';
 
   @override
   String get pub_attributes_dramatic_bible_reading =>
-      'OMANYANDO WOMBEIBELA OMALESEWA';
+      'Omanyando wombeibela omalesewa';
 
   @override
-  String get pub_attributes_envelope => 'ENVELOPPE';
+  String get pub_attributes_envelope => 'Enveloppe';
 
   @override
-  String get pub_attributes_examining_the_scriptures => 'KONḒONONA OMATJANGWA';
+  String get pub_attributes_examining_the_scriptures => 'Konḓonona omatjangwa';
 
   @override
-  String get pub_attributes_f_form => 'FORMULAIRE F';
+  String get pub_attributes_f_form => 'Formulaire F';
 
   @override
-  String get pub_attributes_financial => 'OVIMARIVA';
+  String get pub_attributes_financial => 'Ovimariva';
 
   @override
-  String get pub_attributes_invitation => 'OMAṊANGERO';
+  String get pub_attributes_invitation => 'Omaṋangero';
 
   @override
-  String get pub_attributes_h_form => 'FORMULAIRE H';
+  String get pub_attributes_h_form => 'Formulaire H';
 
   @override
-  String get pub_attributes_insert => 'ENCART';
+  String get pub_attributes_insert => 'Encart';
 
   @override
-  String get pub_attributes_kingdom_news => 'OMBUZE YOUHONA';
+  String get pub_attributes_kingdom_news => 'Ombuze youhona';
 
   @override
-  String get pub_attributes_large_print => 'GROS CARACTÈRES';
+  String get pub_attributes_large_print => 'Gros caractères';
 
   @override
-  String get pub_attributes_m_form => 'FORMULAIRE M';
+  String get pub_attributes_m_form => 'Formulaire M';
 
   @override
-  String get pub_attributes_medical => 'OMAPANGERO';
+  String get pub_attributes_medical => 'Omapangero';
 
   @override
-  String get pub_attributes_meetings => 'OZOMBONGARERO';
+  String get pub_attributes_meetings => 'Ozombongarero';
 
   @override
-  String get pub_attributes_ministry => 'OTJIUNGURA TJOKUZUVARISA';
+  String get pub_attributes_ministry => 'Otjiungura tjokuzuvarisa';
 
   @override
-  String get pub_attributes_music => 'OMISIKI';
+  String get pub_attributes_music => 'Omisiki';
 
   @override
-  String get pub_attributes_ost => 'BANDE ORIGINALE';
+  String get pub_attributes_ost => 'Bande originale';
 
   @override
-  String get pub_attributes_outline => 'PLAN';
+  String get pub_attributes_outline => 'Plan';
 
   @override
-  String get pub_attributes_pd_form => 'FORMULAIRE PD';
+  String get pub_attributes_pd_form => 'Formulaire PD';
 
   @override
-  String get pub_attributes_poster => 'AFFICHE';
+  String get pub_attributes_poster => 'Affiche';
 
   @override
-  String get pub_attributes_public => 'ORUHUNGU KOTJIWAṊA';
+  String get pub_attributes_public => 'Oruhungu kotjiwaṋa';
 
   @override
-  String get pub_attributes_reprint => 'RÉIMPRESSION';
+  String get pub_attributes_reprint => 'Réimpression';
 
   @override
-  String get pub_attributes_purchasing => 'OMARANDERO';
+  String get pub_attributes_purchasing => 'Omarandero';
 
   @override
-  String get pub_attributes_safety => 'ONDJEVERERO';
+  String get pub_attributes_safety => 'Ondjeverero';
 
   @override
-  String get pub_attributes_s_form => 'FORMULAIRE S';
+  String get pub_attributes_s_form => 'Formulaire S';
 
   @override
-  String get pub_attributes_sad => 'ASSEMBLÉE SPÉCIALE';
+  String get pub_attributes_sad => 'Assemblée spéciale';
 
   @override
-  String get pub_attributes_script => 'SCRIPT';
+  String get pub_attributes_script => 'Script';
 
   @override
-  String get pub_attributes_schools => 'OZOSKOLE';
+  String get pub_attributes_schools => 'Ozoskole';
 
   @override
-  String get pub_attributes_sign_language => 'LANGUE DES SIGNES';
+  String get pub_attributes_sign_language => 'Langue des signes';
 
   @override
-  String get pub_attributes_simplified => 'SIMPLIFIED EDITION';
+  String get pub_attributes_simplified => 'Simplified edition';
 
   @override
-  String get pub_attributes_study => 'OKAMBO KOMAKONḒONONENO';
+  String get pub_attributes_study => 'Okambo komakonḓononeno';
 
   @override
-  String get pub_attributes_study_questions => 'OMAPURIRO';
+  String get pub_attributes_study_questions => 'Omapuriro';
 
   @override
-  String get pub_attributes_study_simplified => 'STUDY EDITION (SIMPLIFIED)';
+  String get pub_attributes_study_simplified => 'Study edition (simplified)';
 
   @override
-  String get pub_attributes_t_form => 'FORMULAIRE T';
+  String get pub_attributes_t_form => 'Formulaire T';
 
   @override
-  String get pub_attributes_to_form => 'FORMULAIRE TO';
+  String get pub_attributes_to_form => 'Formulaire TO';
 
   @override
-  String get pub_attributes_transcript => 'TRANSCRIPTION';
+  String get pub_attributes_transcript => 'Transcription';
 
   @override
-  String get pub_attributes_vocal_rendition => 'OMAIMBURIRO';
+  String get pub_attributes_vocal_rendition => 'Omaimburiro';
 
   @override
-  String get pub_attributes_web => 'WEB';
+  String get pub_attributes_web => 'Web';
 
   @override
-  String get pub_attributes_writing_translation => 'OKUTJANGA NOKUTOROKA';
+  String get pub_attributes_writing_translation => 'Okutjanga nokutoroka';
 
   @override
-  String get pub_attributes_yearbook => 'ORAPORTA YOMBURA YOVIUNGURA VYETU';
+  String get pub_attributes_yearbook => 'Oraporta yombura yoviungura vyetu';
 
   @override
   String get pub_type_audio_programs => 'Ovipuratenwa';
@@ -5981,6 +5981,9 @@ class AppLocalizationsHz extends AppLocalizations {
   String get theme_reset_color => 'Original color';
 
   @override
+  String get study_empty => 'No personal study yet.';
+
+  @override
   String get study_section => 'Personal study';
 
   @override
@@ -7136,6 +7139,45 @@ class AppLocalizationsHz extends AppLocalizations {
   String get col_reorder => 'Reorder';
 
   @override
+  String get perso_section_appearance => 'Appearance';
+
+  @override
+  String get perso_section_lists => 'Lists';
+
+  @override
+  String get perso_section_navigation => 'Navigation';
+
+  @override
+  String get perso_section_pages => 'Page sections';
+
+  @override
+  String get perso_reduce_motion => 'Reduce animations';
+
+  @override
+  String get perso_file_size => 'Show file sizes';
+
+  @override
+  String get perso_year_symbol => 'Show year and symbol';
+
+  @override
+  String get perso_tile_size => 'Tile size';
+
+  @override
+  String get perso_tile_title_lines => 'Tile title lines';
+
+  @override
+  String get perso_home_dividers => 'Lines between sections';
+
+  @override
+  String get perso_resume_count => 'Readings to resume';
+
+  @override
+  String get perso_nav_labels => 'Bottom bar labels';
+
+  @override
+  String get perso_reset => 'Reset personalisation';
+
+  @override
   String get perso_title => 'Personalisation';
 
   @override
@@ -7168,4 +7210,165 @@ class AppLocalizationsHz extends AppLocalizations {
   @override
   String get settings_show_search_tab_subtitle =>
       'Adds a “Search” tab after “Personal”';
+
+  @override
+  String get set_cat_appearance => 'Appearance';
+
+  @override
+  String get set_cat_appearance_sub => 'Theme, colors, text, thumbnails';
+
+  @override
+  String get set_cat_navigation => 'Home and navigation';
+
+  @override
+  String get set_cat_navigation_sub => 'Startup, tabs, rotation, exit';
+
+  @override
+  String get set_cat_reading => 'Reading';
+
+  @override
+  String get set_cat_reading_sub => 'Document display, descriptions, voice';
+
+  @override
+  String get set_cat_media => 'Audio and video';
+
+  @override
+  String get set_cat_media_sub => 'Speed, subtitles, playlists, screens';
+
+  @override
+  String get set_cat_languages => 'Languages';
+
+  @override
+  String get set_cat_languages_sub => 'App and library';
+
+  @override
+  String get set_cat_notifications => 'Notifications';
+
+  @override
+  String get set_cat_notifications_sub => 'Reminders and downloads';
+
+  @override
+  String get set_cat_network => 'Downloads and network';
+
+  @override
+  String get set_cat_network_sub => 'Mobile data, offline mode';
+
+  @override
+  String get set_cat_data => 'Backup and data';
+
+  @override
+  String get set_cat_data_sub => 'Cloud, import, export, automatic backup';
+
+  @override
+  String get set_cat_tools => 'Security and tools';
+
+  @override
+  String get set_cat_tools_sub => 'Lock, widgets';
+
+  @override
+  String get set_cat_storage => 'Storage and diagnostics';
+
+  @override
+  String get set_cat_storage_sub => 'Cache, log file';
+
+  @override
+  String get set_cat_about => 'About';
+
+  @override
+  String get set_cat_about_sub => 'Version, legal notices';
+
+  @override
+  String get set_text_size => 'Document text size';
+
+  @override
+  String get set_keep_screen_on => 'Keep the screen on';
+
+  @override
+  String get set_confirm_quit => 'Confirm before quitting';
+
+  @override
+  String get set_orientation => 'Screen rotation';
+
+  @override
+  String get set_orientation_auto => 'Automatic';
+
+  @override
+  String get set_orientation_portrait => 'Portrait';
+
+  @override
+  String get set_orientation_landscape => 'Landscape';
+
+  @override
+  String get set_video_speed => 'Video speed';
+
+  @override
+  String get set_audio_speed => 'Audio speed';
+
+  @override
+  String get set_subtitles => 'Subtitles by default';
+
+  @override
+  String get set_search => 'Search settings';
+
+  @override
+  String get set_seek_back => 'Rewind button step';
+
+  @override
+  String get set_seek_forward => 'Forward button step';
+
+  @override
+  String get set_sleep_timer => 'Sleep timer';
+
+  @override
+  String set_sleep_until(String time) {
+    return 'Stops at $time';
+  }
+
+  @override
+  String get set_greeting => 'Greeting on Home';
+
+  @override
+  String get set_hello_day => 'Hello';
+
+  @override
+  String get set_hello_evening => 'Good evening';
+
+  @override
+  String get set_accent => 'Accent color';
+
+  @override
+  String get set_default => 'Default';
+
+  @override
+  String get set_layout => 'Document layout';
+
+  @override
+  String get set_hide_par_numbers => 'Hide paragraph numbers';
+
+  @override
+  String get set_hide_images => 'Hide illustrations';
+
+  @override
+  String get set_dim_images => 'Dim images in dark mode';
+
+  @override
+  String get set_video_loop => 'Video repeat';
+
+  @override
+  String get set_audio_loop => 'Audio repeat';
+
+  @override
+  String get set_loop_one => 'Current track';
+
+  @override
+  String get set_loop_all => 'Whole list';
+
+  @override
+  String get set_video_volume => 'Video volume';
+
+  @override
+  String get set_audio_volume => 'Audio volume';
+
+  @override
+  String get set_meeting_times => 'Times in the Life and Ministry meeting';
 }

@@ -1,3 +1,4 @@
+import 'package:everary/features/library/widgets/rectangle_publication_item.dart' show ThumbnailRow;
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/features/study/collections_page.dart';
 
@@ -557,27 +558,27 @@ class _RectanglePlaylistItemItemState extends State<RectanglePlaylistItemItem> {
     // Nouveau design : la ligne se fond dans le thème, sans fond gris
     final Color backgroundColor = EverarySettings().isNewDesign ? Colors.transparent : (isDark ? AppColors.grey292929 : AppColors.white);
 
+    final ThumbnailRow row = ThumbnailRow(itemHeight);
+
     return RepaintBoundary(
       child: Material(
         color: backgroundColor,
-        child: SizedBox(
-          height: itemHeight,
+        child: row.box(SizedBox(
+          height: row.height,
           child: Stack(
             children: [
               // 1. Zone cliquable principale (découpée pour ne pas chevaucher la zone d'action à droite)
               Positioned.fill(
                 right: 48,
                 child: InkWell(
+                  borderRadius: row.radius,
                   onTap: () {
                     showPlaylistPlayer(widget.items, startIndex: widget.items.indexOf(widget.item), context: context);
                   },
                   child: Row(
                     children: [
-                      Container(
-                        width: itemHeight,
-                        height: itemHeight,
-                        padding: EdgeInsets.all(AppDimensions.thumbnailInset(itemHeight)),
-                        child: ClipRRect(
+                      row.thumbnail(
+                        ClipRRect(
                           borderRadius: BorderRadius.circular(EverarySettings().isNewDesign ? kRoundedBorderRadius : 0),
                           child: Builder(
                             builder: (context) {
@@ -602,7 +603,7 @@ class _RectanglePlaylistItemItemState extends State<RectanglePlaylistItemItem> {
                       ),
                       Expanded(
                         child: Padding(
-                          padding: const EdgeInsetsDirectional.only(start: 6.0, end: 4.0, top: 2.0, bottom: 2.0),
+                          padding: EdgeInsetsDirectional.only(start: 6.0 + row.inset, end: 4.0, top: 2.0, bottom: 2.0),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -657,7 +658,7 @@ class _RectanglePlaylistItemItemState extends State<RectanglePlaylistItemItem> {
                 ),
               
               // Barre de découpe sur le bas de l'image
-              _buildTrimBar(itemHeight),
+              _buildTrimBar(row.thumb),
       
               // Taille du fichier (images), en bas à droite comme les publications
               if (_imageSize != null)
@@ -677,11 +678,11 @@ class _RectanglePlaylistItemItemState extends State<RectanglePlaylistItemItem> {
               if (media != null) ...[
                 _buildNoteIndicator(context, media),
                 _buildDynamicButton(media, greyColor),
-                _buildProgressBar(itemHeight, media, greyColor),
+                _buildProgressBar(row.thumb + row.inset, media, greyColor),
               ],
             ],
           ),
-        ),
+        )),
       ),
     );
   }

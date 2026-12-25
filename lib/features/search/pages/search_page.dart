@@ -11,6 +11,7 @@ import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/utils/network_utils.dart';
+import 'package:everary/data/databases/history_database.dart';
 import 'package:everary/features/search/controllers/search_page_controller.dart';
 import 'package:everary/features/search/pages/search_results_page.dart';
 import 'package:everary/features/search/tabs/dictionary_search_tab.dart';
@@ -57,30 +58,49 @@ class SearchPage extends StatefulWidget {
   final String query;
   final SearchTabType initialTab;
 
+  /// Onglet « Recherche » de la barre du bas : la même page, qui commence par les recherches
+  /// récentes et cherche sur place.
+  final bool isTab;
+
   const SearchPage({
     super.key,
     required this.query,
     this.initialTab = SearchTabType.all,
+    this.isTab = false,
   });
 
   @override
   _SearchPageState createState() => _SearchPageState();
 }
 
-class _SearchPageState extends State<SearchPage> with SingleTickerProviderStateMixin {
+class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
   late SearchPageController _searchPageController;
   TabController? _tabController;
   List<TabItem> _visibleTabs = [];
   bool _isLoading = true;
 
-  // TODO : remplace par ta clé i18n si tu en as une
-  static const String _pageTitle = 'Recherche';
+  late String _query = widget.query.trim();
+  List<String> _history = [];
+
+  /// Numéro de la dernière recherche lancée : une réponse plus ancienne est ignorée.
+  int _generation = 0;
 
   @override
   void initState() {
     super.initState();
-    _searchPageController = SearchPageController(query: widget.query);
-    _initializeData();
+    if (widget.isTab) _loadHistory();
+    if (widget.isTab && _query.isEmpty) {
+      _isLoading = false;
+    } else {
+      _search(_query, widget.initialTab);
+    }
+  }
+
+  Future<void> _loadHistory() async {
+    try {
+      final history = await HistoryDatabase().searchHistory('', limit: 20);
+      if (mounted) setState(() => _history = history);
+    } catch (_) {}
   }
 
   @override
@@ -90,88 +110,93 @@ class _SearchPageState extends State<SearchPage> with SingleTickerProviderStateM
     super.dispose();
   }
 
-  Future<void> _initializeData() async {
+  Future<void> _search(String query, SearchTabType wantedTab) async {
+    final int generation = ++_generation;
+    final SearchPageController model = SearchPageController(query: query);
     bool hasConnection = await hasInternetConnection();
-    final bool isVerseMatch = _searchPageController.isVerseMatch(widget.query);
+    final bool isVerseMatch = model.isVerseMatch(query);
 
     List<TabItem> tabs = [
       if (hasConnection) ...[
         TabItem(
           type: SearchTabType.all,
           label: i18n().label_research_all,
-          builder: (ctx) => SearchResultsPage(model: _searchPageController, path: 'all'),
+          builder: (ctx) => SearchResultsPage(model: model, path: 'all'),
         ),
         TabItem(
           type: SearchTabType.wol,
           label: i18n().label_research_wol,
-          builder: (ctx) => WolSearchTab(model: _searchPageController),
+          builder: (ctx) => WolSearchTab(model: model),
         ),
         TabItem(
           type: SearchTabType.publications,
           label: i18n().navigation_publications_uppercase,
-          builder: (ctx) => SearchResultsPage(model: _searchPageController, path: 'publications'),
+          builder: (ctx) => SearchResultsPage(model: model, path: 'publications'),
         ),
         TabItem(
           type: SearchTabType.videos,
           label: i18n().pub_type_videos_uppercase,
-          builder: (ctx) => SearchResultsPage(model: _searchPageController, path: 'videos'),
+          builder: (ctx) => SearchResultsPage(model: model, path: 'videos'),
         ),
         TabItem(
           type: SearchTabType.audio,
           label: i18n().pub_type_audio_programs_uppercase,
-          builder: (ctx) => SearchResultsPage(model: _searchPageController, path: 'audio'),
+          builder: (ctx) => SearchResultsPage(model: model, path: 'audio'),
         ),
         TabItem(
           type: SearchTabType.bible,
           label: i18n().label_research_bible,
-          builder: (ctx) => SearchResultsPage(model: _searchPageController, path: 'bible'),
+          builder: (ctx) => SearchResultsPage(model: model, path: 'bible'),
         ),
       ],
       if (isVerseMatch)
         TabItem(
           type: SearchTabType.verses,
           label: i18n().label_research_verses,
-          builder: (ctx) => VersesSearchTab(model: _searchPageController),
+          builder: (ctx) => VersesSearchTab(model: model),
         ),
       TabItem(
         type: SearchTabType.images,
         label: i18n().label_research_images,
-        builder: (ctx) => ImagesSearchTab(model: _searchPageController),
+        builder: (ctx) => ImagesSearchTab(model: model),
       ),
       TabItem(
         type: SearchTabType.notes,
         label: i18n().label_research_notes,
-        builder: (ctx) => NotesSearchTab(model: _searchPageController),
+        builder: (ctx) => NotesSearchTab(model: model),
       ),
       TabItem(
         type: SearchTabType.inputFields,
         label: i18n().label_research_inputs_fields,
-        builder: (ctx) => InputFieldsSearchTab(model: _searchPageController),
+        builder: (ctx) => InputFieldsSearchTab(model: model),
       ),
       if (hasConnection)
         TabItem(
           type: SearchTabType.dictionary,
           label: i18n().label_research_dictionary,
-          builder: (ctx) => DictionarySearchTab(model: _searchPageController),
+          builder: (ctx) => DictionarySearchTab(model: model),
         ),
       if (hasConnection)
         TabItem(
           type: SearchTabType.wikipedia,
           label: i18n().label_research_wikipedia,
-          builder: (ctx) => WikipediaSearchTab(model: _searchPageController),
+          builder: (ctx) => WikipediaSearchTab(model: model),
         ),
     ];
 
-    if (mounted) {
+    if (mounted && generation == _generation) {
       // Recherche de l'index réel de l'onglet demandé dans la liste dynamique
-      int targetIndex = tabs.indexWhere((t) => t.type == widget.initialTab);
+      int targetIndex = tabs.indexWhere((t) => t.type == wantedTab);
 
       // Fallback vers 0 si l'onglet demandé n'est pas disponible (ex: hors ligne)
       if (targetIndex == -1) {
         targetIndex = 0;
       }
 
+      final TabController? previous = _tabController;
       setState(() {
+        _query = query;
+        _searchPageController = model;
         _visibleTabs = tabs;
         _tabController = TabController(
           length: _visibleTabs.length,
@@ -182,6 +207,8 @@ class _SearchPageState extends State<SearchPage> with SingleTickerProviderStateM
         _tabController!.addListener(_handleTabSelection);
         _isLoading = false;
       });
+      previous?.removeListener(_handleTabSelection);
+      WidgetsBinding.instance.addPostFrameCallback((_) => previous?.dispose());
     }
   }
 
@@ -193,9 +220,23 @@ class _SearchPageState extends State<SearchPage> with SingleTickerProviderStateM
   }
 
   // Nouvelle recherche depuis le champ de la page : on rouvre la page sur le même onglet
-  void _onNewSearch(String text) {
-    final SearchTabType currentTab = _visibleTabs[_tabController!.index].type;
-    showPage(SearchPage(query: text, initialTab: currentTab));
+  void _onNewSearch(String text) async {
+    final SearchTabType currentTab = _tabController == null ? widget.initialTab : _visibleTabs[_tabController!.index].type;
+    if (!widget.isTab) {
+      showPage(SearchPage(query: text, initialTab: currentTab));
+      return;
+    }
+    FocusScope.of(context).unfocus();
+    _search(text, currentTab);
+    await HistoryDatabase().addSearch(text);
+    await _loadHistory();
+  }
+
+  // Onglet : effacer le champ revient aux recherches récentes
+  void _onCleared() {
+    if (!widget.isTab) return;
+    _generation++;
+    setState(() => _query = '');
   }
 
   // Centre le contenu et limite sa largeur, comme les articles des résultats
@@ -223,8 +264,8 @@ class _SearchPageState extends State<SearchPage> with SingleTickerProviderStateM
     // App bar standard (retour + titre) ; la barre de recherche est dans le corps de la page.
     return AppPage(
       appBar: MainAppBar(
-        title: _pageTitle,
-        canPop: true,
+        title: i18n().action_search,
+        canPop: widget.isTab ? null : true,
         actions: [
           IconTextButton(
             icon: const Icon(JwIcons.language),
@@ -233,6 +274,10 @@ class _SearchPageState extends State<SearchPage> with SingleTickerProviderStateM
               if (language != null) {
                 await AppSharedPreferences().setLibraryLanguage(language);
                 AppDataService().changeLibraryLanguageAndRefresh();
+                // Les résultats affichés sont refaits dans la nouvelle langue
+                if (mounted && _query.isNotEmpty) {
+                  _search(_query, _visibleTabs[_tabController!.index].type);
+                }
               }
             },
           ),
@@ -245,12 +290,33 @@ class _SearchPageState extends State<SearchPage> with SingleTickerProviderStateM
             Padding(
               padding: EdgeInsets.fromLTRB(contentPadding, AppSpacing.s8, contentPadding, AppSpacing.s12),
               child: _ResultsSearchBar(
-                initialQuery: widget.query,
+                key: ValueKey(_query),
+                initialQuery: _query,
                 onSubmit: _onNewSearch,
+                onClear: _onCleared,
               ),
             ),
           ),
 
+          if (widget.isTab && (_query.isEmpty || _tabController == null))
+            Expanded(
+              child: _constrained(
+                ListView(
+                  padding: EdgeInsets.symmetric(horizontal: contentPadding),
+                  children: [
+                    for (final query in _history)
+                      ListTile(
+                        dense: true,
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(JwIcons.arrow_circular_left_clock, size: 20),
+                        title: Text(query),
+                        onTap: () => _onNewSearch(query),
+                      ),
+                  ],
+                ),
+              ),
+            )
+          else ...[
           // ── Onglets : mêmes bornes (largeur max + padding) que la barre de recherche ──
           Material(
             color: EveraryThemes.pageBackground(context, isDark ? AppColors.grey121212 : AppColors.white),
@@ -279,10 +345,13 @@ class _SearchPageState extends State<SearchPage> with SingleTickerProviderStateM
           ),
           Expanded(
             child: LazyIndexedStack(
+              // Nouvelle recherche : les résultats sont reconstruits
+              key: ValueKey(_tabController),
               index: _tabController!.index,
               builders: _visibleTabs.map((tab) => tab.builder).toList(),
             ),
           ),
+          ],
         ],
       ),
     );
@@ -297,10 +366,13 @@ class _SearchPageState extends State<SearchPage> with SingleTickerProviderStateM
 class _ResultsSearchBar extends StatefulWidget {
   final String initialQuery;
   final void Function(String text) onSubmit;
+  final VoidCallback onClear;
 
   const _ResultsSearchBar({
+    super.key,
     required this.initialQuery,
     required this.onSubmit,
+    required this.onClear,
   });
 
   @override
@@ -362,7 +434,10 @@ class _ResultsSearchBarState extends State<_ResultsSearchBar> {
                       return IconButton(
                         iconSize: 18,
                         icon: Icon(JwIcons.x, color: borderColor),
-                        onPressed: _controller.clear,
+                        onPressed: () {
+                          _controller.clear();
+                          widget.onClear();
+                        },
                       );
                     },
                   ),

@@ -1,3 +1,5 @@
+import 'package:everary/app/shell/app_search_bar.dart';
+import 'package:everary/core/utils/string_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
@@ -304,3 +306,32 @@ IconData actionIcon(String label) => <String, IconData>{
   i18n().terr_place_on_map: JwIcons.target_arrow,
   i18n().terr_go: JwIcons.square_arrow_up_right,
 }[label] ?? JwIcons.check;
+
+/// Page avec la recherche de la page Articles dans la barre du haut : [body] reçoit le texte
+/// cherché, normalisé (vide quand on ne cherche rien).
+class SearchablePage extends StatefulWidget {
+  const SearchablePage({super.key, required this.title, required this.body});
+
+  final String title;
+  final Widget Function(BuildContext context, String query) body;
+
+  @override
+  State<SearchablePage> createState() => _SearchablePageState();
+}
+
+class _SearchablePageState extends State<SearchablePage> {
+  String _query = '';
+
+  void _search(String text) => setState(() => _query = normalize(text.trim()));
+
+  @override
+  Widget build(BuildContext context) => AppPage(
+        appBar: AppSearchBar(
+          title: widget.title,
+          onSearchTextChanged: _search,
+          onSubmit: _search,
+          onReset: () => _search(''),
+        ),
+        body: SafeArea(left: false, right: false, child: widget.body(context, _query)),
+      );
+}

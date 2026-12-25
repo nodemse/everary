@@ -1,3 +1,4 @@
+import 'package:everary/features/jwhub/jwhub_publication.dart';
 import 'dart:convert';
 import 'dart:async';
 import 'dart:io';
@@ -44,6 +45,7 @@ import 'package:everary/data/databases/catalog_database.dart';
 import 'package:everary/data/databases/mediator_database.dart';
 import 'package:everary/data/databases/userdata_backup_isolates.dart';
 import 'package:everary/data/everary/everary_store.dart';
+import 'package:everary/data/everary/everary_tables.dart';
 import 'package:everary/data/meps/meps_languages.dart';
 import 'package:everary/data/models/media/audio.dart';
 import 'package:everary/data/models/media/media.dart';
@@ -69,6 +71,13 @@ import 'package:everary/features/document/models/video_marker.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/dialogs/app_dialogs.dart';
 
+/// Version de base de données attendue par JW Library (exports .jwlibrary et .jwlplaylist).
+/// À changer ici si JW Library passe à une nouvelle version.
+const int kJwLibraryDbVersion = 16;
+
+/// Version de la base d'Everary. À augmenter à chaque changement de schéma.
+const int kEveraryDbVersion = 17;
+
 class UserdataDatabase {
   static final UserdataDatabase _instance = UserdataDatabase._internal();
   factory UserdataDatabase() => _instance;
@@ -79,7 +88,8 @@ class UserdataDatabase {
   /// Change à chaque surlignage ou réponse saisie (la préparation des réunions se relit).
   static final ValueNotifier<int> studyChanges = ValueNotifier(0);
 
-  static const int _version = 16;
+  /// Version de la base d'Everary (17 : une table par fonctionnalité).
+  static const int _version = kEveraryDbVersion;
 
   bool _ready = false;
   Future<void>? _initFuture;
@@ -245,8 +255,9 @@ class UserdataDatabase {
         }
       }
     );
-    // Fonctionnalités Everary : table ajoutée sans changement de version de schéma
-    await EveraryStore.ensureTable(database);
+    // Version 17 : tables Everary (et reprise de l'ancienne table unique). Vérifié à chaque ouverture :
+    // une sauvegarde restaurée ou repassée par une ancienne version est ainsi toujours reprise.
+    await EverarySchema.ensure(database);
     _ready = true;
   }
 
@@ -406,7 +417,9 @@ class UserdataDatabase {
           orderedFavorites[i] = row;
         }
         else if (type == 1) {
-          final match = allPublications.firstWhereOrNull((p) => p.keySymbol == row['KeySymbol'] && p.issueTagNumber == row['IssueTagNumber'] && p.mepsLanguage.languageId == row['MepsLanguage']);
+          final match = allPublications.firstWhereOrNull((p) => p.keySymbol == row['KeySymbol'] && p.issueTagNumber == row['IssueTagNumber'] && p.mepsLanguage.languageId == row['MepsLanguage'])
+              // Publication de JW Documents : absente du catalogue
+              ?? JwDocsPublication.restore('${row['KeySymbol']}', row['MepsLanguage'] as int);
 
           if (match != null) {
             match.isFavoriteNotifier.value = true;
@@ -3774,7 +3787,8 @@ class UserdataDatabase {
 
     try {
       // 3. Créer la base de données d'export
-      db = await openDatabase(dbPath, version: _version, onCreate: (db, version) async {
+      // Les listes de lecture sont ouvertes par JW Library : base à SA version
+      db = await openDatabase(dbPath, version: kJwLibraryDbVersion, onCreate: (db, version) async {
         await createDbUserdata(db, isPlaylist: true);
       });
 
@@ -3814,7 +3828,7 @@ class UserdataDatabase {
         final String currentDate = DateFormat('yyyy-MM-dd').format(DateTime.now());
         final String deviceName = await getDeviceName();
         final String formattedTimestamp = DateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'").format(DateTime.now().toUtc());
-        final int schemaVersion = await database.getVersion();
+        const int schemaVersion = kJwLibraryDbVersion;
 
         final Map<String, dynamic> manifestData = {
           "name": fileName,
@@ -3959,7 +3973,7 @@ class UserdataDatabase {
         dbPathToZip = userDataFile.path;
       }
 
-      int version = await database.getVersion();
+      final int version = isJwLibrary ? kJwLibraryDbVersion : await database.getVersion();
 
       Map<String, dynamic> manifestData = {
         "name": fileName,
@@ -4005,6 +4019,9 @@ class UserdataDatabase {
       // Ouverture de la base temporaire en mode autonome
       tempDb = await openDatabase(tempDbPath);
 
+      // JW Library n'ouvre que sa version de base ; les tables Everary restent, elles ne le gênent pas.
+      await tempDb.setVersion(kJwLibraryDbVersion);
+
       // Mapping de tes couleurs { ancienne: nouvelle }
       final Map<int, int> colorMapping = {
         7: 4,
@@ -4012,7 +4029,6 @@ class UserdataDatabase {
         // Tu peux ajouter d'autres correspondances ici
       };
 
-      if (colorMapping.isEmpty) return;
 
       // Construction de la requête CASE WHEN dynamiquement
       StringBuffer buffer = StringBuffer();

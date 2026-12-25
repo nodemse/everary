@@ -187,49 +187,28 @@ class _ImageCachedWidgetState extends State<ImageCachedWidget> {
     return SizedBox(
       width: widget.width,
       height: widget.height,
-      child: _buildPlaceholder(Theme.of(context).brightness == Brightness.dark),
+      child: _buildPlaceholder(),
     );
   }
 
-  Widget _buildPlaceholder(bool isDark) {
-    final Color bg = isDark ? AppColors.grey4F4F4F : AppColors.grey8E8E8E;
-    final w = (widget.width?.isFinite == true) ? widget.width : null;
-    final h = (widget.height?.isFinite == true) ? widget.height : null;
-
-    double iconSize = 30.0;
-    if (w != null && h != null) {
-      final candidate = (w < h ? w : h) * 0.45;
-      if (candidate.isFinite && candidate > 0) iconSize = candidate;
-    }
-
-    return ColoredBox(
-      color: bg,
-      child: SizedBox(
-        width: w,
-        height: h,
-        child: widget.icon != null
-            ? Align(
-                alignment: widget.alignment,
-                child: Icon(widget.icon, size: iconSize, color: AppColors.white),
-              )
-            : null,
-      ),
-    );
-  }
+  Widget _buildPlaceholder() => CoverPlaceholder(
+        icon: widget.icon,
+        alignment: widget.alignment,
+        width: (widget.width?.isFinite == true) ? widget.width : null,
+        height: (widget.height?.isFinite == true) ? widget.height : null,
+      );
 
   Widget _frameBuilder(BuildContext context, Widget child, int? frame, bool wasLoaded) {
     if (wasLoaded || frame != null) return child;
     return SizedBox(
       width: widget.width,
       height: widget.height,
-      child: _buildPlaceholder(Theme.of(context).brightness == Brightness.dark),
+      child: _buildPlaceholder(),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
     return FutureBuilder<Tile?>(
       future: _imageFuture,
       initialData: _cachedTile,
@@ -247,7 +226,7 @@ class _ImageCachedWidgetState extends State<ImageCachedWidget> {
           return SizedBox(
             width: widget.width,
             height: widget.height,
-            child: _buildPlaceholder(isDark),
+            child: _buildPlaceholder(),
           );
         }
 
@@ -282,6 +261,32 @@ class _ImageCachedWidgetState extends State<ImageCachedWidget> {
           );
         }
       },
+    );
+  }
+}
+
+/// Vignette sans image : le même carré gris et la même taille d'icône partout dans l'application.
+class CoverPlaceholder extends StatelessWidget {
+  final IconData? icon;
+  final Alignment alignment;
+  final double? width;
+  final double? height;
+
+  const CoverPlaceholder({super.key, required this.icon, this.alignment = Alignment.center, this.width, this.height});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: width,
+      height: height,
+      color: AppColors.coverPlaceholder,
+      // L'icône suit la taille réellement affichée : la moitié du plus petit côté
+      child: icon == null
+          ? null
+          : FittedBox(
+              alignment: alignment,
+              child: SizedBox.square(dimension: 200, child: Center(child: Icon(icon, size: 100, color: AppColors.white))),
+            ),
     );
   }
 }

@@ -35,12 +35,11 @@ class EveraryItem {
   DateTime? get dateTime => date == null ? null : DateTime.tryParse(date!);
 }
 
-/// Types d'éléments stockés dans la table `EveraryItem`.
+/// Types d'éléments ; chacun a sa table (voir everary_tables.dart).
 abstract final class EveraryTypes {
   static const keyring = 'keyring';
   static const territory = 'territory';
   static const address = 'address';
-  static const territoryLog = 'territory_log';
   static const letter = 'letter';
   static const letterTemplate = 'letter_template';
   static const readingPlan = 'reading_plan';
@@ -49,11 +48,9 @@ abstract final class EveraryTypes {
   static const collectionEntry = 'collection_entry';
   static const meetingPrep = 'meeting_prep';
   static const studyDay = 'study_day';
-  static const resume = 'resume';
   static const agendaEvent = 'agenda_event';
   static const presentation = 'presentation';
   static const assignment = 'assignment';
-  static const assemblyNote = 'assembly_note';
   static const theme = 'theme';
   static const personalReading = 'personal_reading';
 
@@ -61,7 +58,6 @@ abstract final class EveraryTypes {
   static const Set<String> sensitive = {
     territory,
     address,
-    territoryLog,
     letter,
     presentation,
     agendaEvent,

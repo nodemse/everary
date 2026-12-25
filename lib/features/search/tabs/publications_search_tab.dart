@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/image_cached_widget.dart';
 import 'package:everary/features/study/collections_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
@@ -279,15 +280,7 @@ class PublicationsSearchTab extends StatelessWidget {
                                           item['imageUrl'],
                                           fit: BoxFit.fitHeight,
                                         )
-                                      : Center(
-                                          child: Icon(
-                                            JwIcons.book_stack,
-                                            color: isDark
-                                                ? AppColors.grey4F4F4F
-                                                : AppColors.grey8E8E8E,
-                                            size: 36,
-                                          ),
-                                        ),
+                                      : const CoverPlaceholder(icon: JwIcons.book_stack),
                                 ),
                               ),
 

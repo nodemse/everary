@@ -73,8 +73,9 @@ class MainPage extends StatefulWidget {
 }
 
 class MainPageState extends State<MainPage> {
-  final ValueNotifier<List<bool>> navBarIsTransparentNotifier =
-      ValueNotifier<List<bool>>([false, false, false, false, false, false]);
+  // Une entrée par onglet : leur nombre vient du routeur
+  late final ValueNotifier<List<bool>> navBarIsTransparentNotifier =
+      ValueNotifier<List<bool>>(List<bool>.filled(widget.branchNavigatorKeys.length, false));
 
   final ValueNotifier<bool> audioWidgetVisible = ValueNotifier<bool>(false);
   final ValueNotifier<bool> noteWidgetVisible = ValueNotifier<bool>(false);
@@ -117,12 +118,12 @@ class MainPageState extends State<MainPage> {
   bool _popMenuOpen = false;
 
   final Map<int, List<Widget>> pagesByNavigator = {};
-  List<List<GlobalKey<State<StatefulWidget>>>> webViewPageKeys = List.generate(
-    6,
+  late final List<List<GlobalKey<State<StatefulWidget>>>> webViewPageKeys = List.generate(
+    widget.branchNavigatorKeys.length,
     (_) => [],
   );
-  List<List<GlobalKey<State<StatefulWidget>>>> videoPageKeys = List.generate(
-    6,
+  late final List<List<GlobalKey<State<StatefulWidget>>>> videoPageKeys = List.generate(
+    widget.branchNavigatorKeys.length,
     (_) => [],
   );
 
@@ -131,6 +132,7 @@ class MainPageState extends State<MainPage> {
   @override
   void initState() {
     super.initState();
+    Personalization.applyDeviceSettings();
     // Widgets de l'écran d'accueil : envoi des données (texte du jour, réunions, service…)
     HomeWidgetSync().start();
     EverarySettings().showPreachingTab.addListener(_onNavTabsChanged);
@@ -657,7 +659,11 @@ class MainPageState extends State<MainPage> {
     // Si et SEULEMENT si on est déjà sur l'onglet Home (index 0), on propose de quitter
     else {
       if (isMobile()) {
-        _showExitConfirmationDialog(context);
+        if (Personalization.confirmQuit) {
+          _showExitConfirmationDialog(context);
+        } else {
+          await SystemNavigator.pop();
+        }
       }
     }
   }
@@ -710,7 +716,7 @@ class MainPageState extends State<MainPage> {
   void resetAllTabsExceptCurrent() {
     final int currentIndex = widget.navigationShell.currentIndex;
 
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < widget.branchNavigatorKeys.length; i++) {
       if (i == currentIndex) continue;
 
       changeNavBarIndex(i, goToFirstPage: true);
@@ -1392,7 +1398,7 @@ class MainPageState extends State<MainPage> {
       ),
       BottomNavigationBarItem(
         icon: const Icon(JwIcons.magnifying_glass),
-        activeIcon: const Icon(JwIcons.magnifying_glass),
+        activeIcon: const Icon(JwIcons.magnifying_glass__fill),
         label: i18n().action_search,
       ),
     ];

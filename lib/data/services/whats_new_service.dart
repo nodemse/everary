@@ -51,6 +51,11 @@ class WhatsNewItem {
   final String imageNameFragment;
   /// Sous-dossier dans l'URL de l'image (« art », « wpub »...). Par défaut « art ».
   final String imageSubfolder;
+  /// Image déjà connue (adresse complète ou fichier local), à la place de [imageNameFragment].
+  final String imageOverride;
+  /// Page web utilisée quand le contenu n'a ni document ni publication.
+  final String pageUrl;
+  final bool hasVideo;
 
   const WhatsNewItem({
     this.itemId,
@@ -67,20 +72,29 @@ class WhatsNewItem {
     required this.type,
     required this.imageNameFragment,
     this.imageSubfolder = 'art',
+    this.imageOverride = '',
+    this.pageUrl = '',
+    this.hasVideo = false,
   });
 
   DateTime? get date => DateTime.tryParse(timestamp);
 
   /// Lien jw.org reconstruit (non stocké) : https://www.jw.org/finder?wtlocale=F&docid=702026153
-  String get link => contentLink(
-        languageSymbol: languageSymbol,
-        keySymbol: keySymbol,
-        issueTagNumber: issueTagNumber,
-        mepsDocumentId: mepsDocumentId,
-      );
+  String get link {
+    final built = contentLink(
+      languageSymbol: languageSymbol,
+      keySymbol: keySymbol,
+      issueTagNumber: issueTagNumber,
+      mepsDocumentId: mepsDocumentId,
+    );
+    return built.isNotEmpty ? built : pageUrl;
+  }
 
   /// URL de l'image (reconstruite à partir du nom de fichier). Vide si pas d'image.
-  String get imageLink => imageNameFragment.isEmpty ? '' : imageAssetUrl(imageNameFragment, subfolder: imageSubfolder);
+  String get imageLink {
+    if (imageOverride.isNotEmpty) return imageOverride;
+    return imageNameFragment.isEmpty ? '' : imageAssetUrl(imageNameFragment, subfolder: imageSubfolder);
+  }
 
   bool get isIssue => type == 'PublicationIssue';
 

@@ -13,6 +13,7 @@ import 'package:everary/features/study/reading_plan_page.dart';
 import 'package:everary/features/study/study_stats_page.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
+import 'package:everary/shared/widgets/empty_message.dart';
 import 'package:everary/shared/widgets/everary_ui.dart';
 
 typedef _Recent = ({String title, String subtitle, IconData icon, VoidCallback open});
@@ -27,6 +28,7 @@ class StudySection extends StatefulWidget {
 
 class _StudySectionState extends State<StudySection> {
   List<_Recent> _recent = [];
+  bool _loaded = false;
 
   @override
   void initState() {
@@ -83,7 +85,12 @@ class _StudySectionState extends State<StudySection> {
       }
 
     } catch (_) {}
-    if (mounted) setState(() => _recent = recent);
+    if (mounted) {
+      setState(() {
+        _recent = recent;
+        _loaded = true;
+      });
+    }
   }
 
   @override
@@ -107,6 +114,7 @@ class _StudySectionState extends State<StudySection> {
             ),
           ),
         ),
+        if (_loaded && _recent.isEmpty) buildEmptyMessage(context, JwIcons.bible, i18n().study_empty),
         for (final item in _recent)
           EveraryTile(dense: true, padding: const EdgeInsets.symmetric(vertical: AppSpacing.s8), title: item.title, subtitle: item.subtitle, icon: item.icon, onTap: item.open),
       ],
@@ -145,6 +153,7 @@ class CollectionsSection extends StatefulWidget {
 
 class _CollectionsSectionState extends State<CollectionsSection> {
   List<EveraryItem> _collections = [];
+  bool _loaded = false;
 
   @override
   void initState() {
@@ -166,7 +175,12 @@ class _CollectionsSectionState extends State<CollectionsSection> {
       collections = all.where((c) => c.data['plan'] != true).toList()
         ..sort((a, b) => (b.lastModified ?? '').compareTo(a.lastModified ?? ''));
     } catch (_) {}
-    if (mounted) setState(() => _collections = collections);
+    if (mounted) {
+      setState(() {
+        _collections = collections;
+        _loaded = true;
+      });
+    }
   }
 
   @override
@@ -198,10 +212,13 @@ class _CollectionsSectionState extends State<CollectionsSection> {
             ),
           ],
         ),
-        Padding(
-          padding: const EdgeInsets.only(top: AppSpacing.s8),
-          child: Wrap(spacing: 6, runSpacing: 6, children: [for (final collection in _collections.take(10)) CollectionChip(collection)]),
-        ),
+        if (_loaded && _collections.isEmpty)
+          buildEmptyMessage(context, JwIcons.checklist, i18n().col_empty)
+        else
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.s8),
+            child: Wrap(spacing: 6, runSpacing: 6, children: [for (final collection in _collections.take(10)) CollectionChip(collection)]),
+          ),
       ],
     );
   }

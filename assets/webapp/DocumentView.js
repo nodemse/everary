@@ -13965,6 +13965,7 @@ function setupLinksListeners(article, infoPublication = null, item = null) {
         event.stopPropagation();
 
         if(isLongPressing) {
+            event.preventDefault(); // le clic qui suit un appui long n'ouvre pas le lien
             setLongPressing(false);
             return;
         }
@@ -14495,6 +14496,9 @@ async function onClickOnPage(article, event, infoPublication = null, item = null
     }
 
     if (tagName === 'IMG' && !target.classList.contains('suppressZoom') && !target.classList.contains('video-cover') && !target.closest('.bookmark-icon') && !target.closest('.sign-language-verse-placeholder')) {
+        // Image entourée d'un lien (JW Documents, jw.org) : sans ceci, le lien s'ouvrait aussi
+        // (navigateur) derrière la vue plein écran.
+        event.preventDefault?.();
         if(longPress) {
             window.webview_plus.callHandler('imageLongPressHandler', target.src, event.clientX, event.clientY);
         }

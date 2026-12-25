@@ -192,7 +192,8 @@ class _DesktopScrollArrowsState extends State<DesktopScrollArrows> {
       child: Listener(
         onPointerSignal: _onPointerSignal,
         child: Stack(
-          fit: StackFit.expand,
+          // Contraintes du parent : la hauteur peut venir de la liste elle-même
+          fit: StackFit.passthrough,
           children: [
             NotificationListener<ScrollMetricsNotification>(
               onNotification: (_) {

@@ -1,3 +1,4 @@
+import 'package:everary/features/settings/personalization.dart';
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -219,12 +220,24 @@ abstract final class EveraryThemes {
   }
 
   /// Couleurs du thème courant pour la luminosité d'un ThemeData.
-  static ThemeColors colorsFor(Brightness brightness) => brightness == Brightness.dark ? current.dark : current.light;
+  static ThemeColors colorsFor(Brightness brightness) {
+    final colors = brightness == Brightness.dark ? current.dark : current.light;
+    final accent = Personalization.accentColor;
+    return accent == null ? colors : colors.replace('accent', accent);
+  }
 
   /// Applique le thème courant (couleurs) sur un ThemeData déjà construit.
   static ThemeData overlay(ThemeData base) {
     final colors = colorsFor(base.brightness);
     var theme = base;
+    final chosenAccent = Personalization.accentColor;
+    if (chosenAccent != null) {
+      theme = theme.copyWith(
+        primaryColor: chosenAccent,
+        colorScheme: theme.colorScheme.copyWith(primary: chosenAccent),
+        progressIndicatorTheme: theme.progressIndicatorTheme.copyWith(color: chosenAccent),
+      );
+    }
     final background = colors.background;
     final surface = colors.surface;
     final bar = colors.bar ?? background;
@@ -315,7 +328,7 @@ abstract final class EveraryThemes {
 
   /// Couleur des liens (renvois, numéros de versets, titres) du thème courant : toujours colorée, donc distincte
   /// du texte, et assez contrastée avec le fond. null = thème sans couleurs, les liens gardent le style de base.
-  static Color? linkColor(bool dark) => linkFor(dark ? current.dark : current.light, dark);
+  static Color? linkColor(bool dark) => linkFor(colorsFor(dark ? Brightness.dark : Brightness.light), dark);
 
   static Color? linkFor(ThemeColors colors, bool dark) {
     if (colors.accent == null && colors.background == null && colors.text == null) return null;
@@ -351,7 +364,7 @@ abstract final class EveraryThemes {
   /// Règles CSS qui reportent le thème dans les documents (lecteur, texte du jour, fenêtres).
   static String webCss() {
     final css = StringBuffer();
-    for (final (mode, colors) in [('light', current.light), ('dark', current.dark)]) {
+    for (final (mode, colors) in [('light', colorsFor(Brightness.light)), ('dark', colorsFor(Brightness.dark))]) {
       final body = 'body.cc-theme--$mode';
       final background = colors.background;
       final surface = colors.surface ?? background;
@@ -394,6 +407,7 @@ abstract final class EveraryThemes {
             '--verse-xref-bg:${hex(bar)} !important;}');
       }
     }
+    css.write(Personalization.readerCss());
     return css.toString();
   }
 }

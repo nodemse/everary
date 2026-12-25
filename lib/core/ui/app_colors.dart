@@ -25,6 +25,8 @@ class AppColors {
   static const Color grey282828 = Color(0xFF282828);
   static const Color grey292929 = Color(0xFF292929);
 
+  /// Carré d'une vignette sans image, identique en clair et en foncé (comme sur jw.org).
+  static const Color coverPlaceholder = Color(0xFFA7A7A7);
   static const Color grey4F4F4F = Color(0xFF4F4F4F);
 
   static const Color grey333333 = Color(0xFF333333);

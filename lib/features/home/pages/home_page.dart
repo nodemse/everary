@@ -19,7 +19,6 @@ class HomePage extends StatefulWidget {
 }
 
 class HomePageState extends State<HomePage> {
-  static const double _sizeDivider = 10.0;
 
   @override
   void initState() {
@@ -49,7 +48,7 @@ class HomePageState extends State<HomePage> {
             await AppDataService().checkUpdatesAndRefreshContent(context);
           }
         },
-        child: const HomeContent(sizeDivider: _sizeDivider),
+        child: const HomeContent(),
       ),
     );
   }

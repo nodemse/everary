@@ -1,4 +1,4 @@
-import 'package:everary/features/search/pages/search_tab_page.dart';
+import 'package:everary/features/search/pages/search_page.dart';
 import 'package:everary/features/settings/personalization.dart';
 import 'dart:async';
 import 'dart:ui';
@@ -225,7 +225,7 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
             routes: [
               _buildMainPageRoute(
                 path: '/search',
-                pageBuilder: () => const SearchTabPage(),
+                pageBuilder: () => const SearchPage(query: '', isTab: true),
               ),
             ],
           ),
@@ -712,6 +712,7 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
           padding: EdgeInsets.zero,
           viewPadding: EdgeInsets.zero,
           viewInsets: EdgeInsets.zero,
+          disableAnimations: Personalization.reduceMotion || data.disableAnimations,
           textScaler: Personalization.textScale == 100
               ? data.textScaler
               : TextScaler.linear(data.textScaler.scale(100) / 100 * Personalization.textScale / 100),

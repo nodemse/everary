@@ -1,13 +1,22 @@
 import 'dart:io';
 
+import 'package:collection/collection.dart';
 import 'package:dio/dio.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:open_file/open_file.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import 'package:everary/shared/widgets/image_cached_widget.dart';
 import 'package:everary/app/services/config/settings_service.dart';
+import 'package:everary/core/storage/app_shared_preferences.dart';
+import 'package:everary/core/ui/app_colors.dart';
+import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
+import 'package:everary/data/models/publication/publication.dart';
+import 'package:everary/data/models/publication/publication_category.dart';
+import 'package:everary/data/repositories/publication_repository.dart';
+import 'package:everary/features/jwhub/jwhub_docs.dart';
 import 'package:everary/data/databases/catalog_database.dart';
 import 'package:everary/data/databases/media_collections_database.dart';
 import 'package:everary/data/databases/pdf_publications_database.dart';
@@ -26,7 +35,6 @@ import 'package:everary/features/publication/pages/publication_menu_page.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/media_import_service.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
-import 'package:everary/shared/dialogs/app_dialogs.dart';
 import 'package:everary/shared/dialogs/confirm_dialog.dart';
 import 'package:everary/shared/dialogs/messages.dart';
 
@@ -49,36 +57,158 @@ IconData jwFileIcon(String url) {
   return extension == '.pdf' ? JwIcons.document_pdf : JwIcons.document;
 }
 
-/// Choix du fichier à télécharger (une seule entrée par vidéo, quelle que soit la résolution).
-void showJwDownloadDialog(BuildContext context, List<String> urls, {required String title, required int categoryId}) {
-  showAppDialog<void>(
+/// Fenêtre « Télécharger » de JW Documents : un onglet par format, la publication
+/// entière puis les articles un par un.
+void showJwDownloadDialog(BuildContext context, List<String> urls, {required String title, required int categoryId, int attributeId = 0, String code = '', String pageUrl = ''}) {
+  showDialog<void>(
     context: context,
-    titleText: i18n().action_download,
-    content: Builder(
-      builder: (dialogContext) => SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final file in groupJwFiles(urls))
-              Material(
-                color: Colors.transparent,
-                child: ListTile(
-                  leading: Icon(jwFileIcon(file.url), color: Theme.of(context).primaryColor),
-                  title: Text(file.video ? i18n().label_video : jwFileLabel(file.url)),
-                  subtitle: Text(file.video ? file.name : jwFileName(file.url)),
-                  trailing: const Icon(JwIcons.cloud_arrow_down),
-                  onTap: () {
-                    Navigator.of(dialogContext).pop();
-                    downloadAndOpenJwFile(context, file.url, title: title, categoryId: categoryId);
-                  },
+    builder: (dialogContext) => _JwDownloadDialog(
+      files: groupJwFiles(urls),
+      title: title,
+      code: code,
+      categoryId: categoryId,
+      onPick: (url, name, entire) async {
+        Navigator.of(dialogContext).pop();
+        await downloadAndOpenJwFile(context, url, title: name, categoryId: categoryId, attributeId: attributeId, pageUrl: entire ? pageUrl : '');
+      },
+    ),
+  );
+}
+
+class _JwDownloadDialog extends StatelessWidget {
+  final List<JwFile> files;
+  final String title;
+  final String code;
+  final int categoryId;
+  final void Function(String url, String name, bool entire) onPick;
+
+  const _JwDownloadDialog({required this.files, required this.title, required this.code, required this.categoryId, required this.onPick});
+
+  static const List<String> _order = ['JWPUB', 'PDF', 'DOCX', 'RTF', 'EPUB', 'VIDÉO', 'AUDIO'];
+
+  static String _format(JwFile file) {
+    if (file.video) return 'VIDÉO';
+    final extension = p.extension(jwFileName(file.url)).replaceFirst('.', '').toUpperCase();
+    return extension == 'MP3' ? 'AUDIO' : extension;
+  }
+
+  static String _size(int bytes) => bytes >= 1048576 ? '${(bytes / 1048576).round()} MB' : '${(bytes / 1024).ceil()} KB';
+
+  static String _normalize(String value) => value.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ').replaceAll('’', "'");
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final Color textColor = isDark ? AppColors.white : AppColors.black;
+    final Color greyColor = isDark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B;
+    final Color linkColor = isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight;
+
+    final formats = {for (final file in files) _format(file)}.toList()
+      ..sort((a, b) => (_order.indexOf(a) + 100 * (_order.contains(a) ? 0 : 1)).compareTo(_order.indexOf(b) + 100 * (_order.contains(b) ? 0 : 1)));
+    PublicationCategory.initialize();
+    final category = PublicationCategory.all.firstWhereOrNull((c) => c.id == categoryId);
+
+    Widget heading(String text) => Padding(
+          padding: const EdgeInsets.only(top: AppSpacing.s15, bottom: AppSpacing.s8),
+          child: Text(text, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: textColor)),
+        );
+
+    Widget row(JwFile file, bool entire) {
+      final info = JwDocsData.fileInfo[file.url];
+      // Pour une vidéo, le libellé n'est que la résolution
+      final String name = file.video || info == null || info.label.isEmpty ? (file.video ? file.name : jwFileName(file.url)) : info.label;
+      return Material(
+        color: Colors.transparent,
+        child: ListTile(
+          contentPadding: const EdgeInsetsDirectional.only(start: AppSpacing.s12),
+          title: Text(name, style: TextStyle(fontSize: 15, color: textColor)),
+          subtitle: info == null || info.size == 0 ? null : Text(_size(info.size), style: TextStyle(fontSize: 12, color: greyColor)),
+          trailing: Icon(JwIcons.cloud_arrow_down, color: textColor),
+          onTap: () => onPick(file.url, file.video ? title : (info?.label.isNotEmpty == true ? info!.label : title), entire),
+        ),
+      );
+    }
+
+    Widget tab(String format) {
+      final all = [for (final file in files) if (_format(file) == format) file];
+      bool isEntire(JwFile file) => all.length == 1 || _normalize(JwDocsData.fileInfo[file.url]?.label ?? '') == _normalize(title);
+      final entire = all.where(isEntire).toList();
+      final articles = all.where((file) => !isEntire(file)).toList();
+      return ListView(
+        children: [
+          if (entire.isNotEmpty) ...[heading('Publication entière'), for (final file in entire) row(file, true)],
+          if (articles.isNotEmpty) ...[heading('Articles individuels'), for (final file in articles) row(file, false)],
+        ],
+      );
+    }
+
+    return Dialog(
+      insetPadding: const EdgeInsets.all(AppSpacing.s20),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 640, maxHeight: 870),
+        child: DefaultTabController(
+          length: formats.length,
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.s20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Expanded(child: Text(i18n().action_download, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: textColor))),
+                    IconButton(icon: const Icon(JwIcons.x), onPressed: () => Navigator.of(context).pop()),
+                  ],
                 ),
-              ),
-          ],
+                const SizedBox(height: AppSpacing.s15),
+                Row(
+                  children: [
+                    CoverPlaceholder(icon: category?.icon ?? JwIcons.publications_pile, width: 64, height: 64),
+                    const SizedBox(width: AppSpacing.s12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (category != null) Text(category.getName(), style: TextStyle(fontSize: 13, color: greyColor)),
+                          Text(title, style: TextStyle(fontSize: 17, color: linkColor)),
+                          if (code.isNotEmpty) Text(code, style: TextStyle(fontSize: 12, color: greyColor)),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.s15),
+                TabBar(isScrollable: true, tabAlignment: TabAlignment.start, tabs: [for (final format in formats) Tab(text: format)]),
+                Expanded(child: TabBarView(children: [for (final format in formats) tab(format)])),
+              ],
+            ),
+          ),
         ),
       ),
-    ),
-    buttons: [AppDialogButton(label: i18n().action_cancel_uppercase)],
-  );
+    );
+  }
+}
+
+/// Publication JWPUB déjà téléchargée depuis la page [pageUrl], ou null.
+Publication? downloadedJwPublication(String pageUrl) {
+  final saved = AppSharedPreferences().sharedPreferences.getStringList('jwdocs_pub_$pageUrl');
+  if (saved == null) return null;
+  return PublicationRepository()
+      .getAllDownloadedPublications()
+      .firstWhereOrNull((pub) => pub.keySymbol == saved[0] && '${pub.issueTagNumber}' == saved[1] && '${pub.mepsLanguage.languageId}' == saved[2]);
+}
+
+/// Les titres de section de JW Documents (« Responsable de circonscription »...)
+/// reprennent les noms des attributs de publication. Sinon : [fallback].
+Future<int> jwAttributeId(String section, int fallback) async {
+  String normalize(String value) => value.trim().toLowerCase().replaceAll('’', "'");
+  final wanted = normalize(section);
+  if (wanted.isEmpty) return fallback;
+  PublicationAttribute.initialize();
+  for (final attribute in PublicationAttribute.all) {
+    // docs.jw.org est chargé en français
+    if (normalize(await attribute.getNameAsync(const Locale('fr'))) == wanted) return attribute.id;
+  }
+  return fallback;
 }
 
 bool isJwVideo(String url) => jwVideoExtensions.contains(p.extension(jwFileName(url)).toLowerCase());
@@ -98,16 +228,16 @@ Future<void> playJwVideo(BuildContext context, String url, {required String titl
 
 /// Télécharge un fichier de JW Documents puis l'ouvre dans l'application.
 /// Un PDF est rangé directement dans la catégorie [categoryId], sous le titre [title].
-Future<void> downloadAndOpenJwFile(BuildContext context, String url, {required String title, required int categoryId}) async {
+Future<void> downloadAndOpenJwFile(BuildContext context, String url, {required String title, required int categoryId, int attributeId = 0, String pageUrl = ''}) async {
   final File? file = await _download(context, url);
   if (file == null || !context.mounted) return;
 
   final name = p.basename(file.path);
   switch (p.extension(name).toLowerCase()) {
     case '.pdf':
-      await _savePdf(file, title: title, categoryId: categoryId);
+      await _savePdf(file, title: title, categoryId: categoryId, attributeId: attributeId);
     case '.jwpub':
-      await _openJwpub(context, file);
+      await _openJwpub(context, file, pageUrl);
     case '.mp4' || '.m4v' || '.3gp' || '.mp3':
       await _openMedia(context, file);
     default:
@@ -157,7 +287,7 @@ Future<File?> _download(BuildContext context, String url) async {
 }
 
 /// Enregistre le PDF dans la bibliothèque sans rien demander, puis l'ouvre.
-Future<void> _savePdf(File file, {required String title, required int categoryId}) async {
+Future<void> _savePdf(File file, {required String title, required int categoryId, required int attributeId}) async {
   final parsed = PdfPublication.parseFileName(file.path);
   final String keySymbol = parsed?.keySymbol ??
       p.basenameWithoutExtension(file.path).replaceAll(RegExp(r'[^a-zA-Z0-9_-]'), '_').toLowerCase();
@@ -171,7 +301,7 @@ Future<void> _savePdf(File file, {required String title, required int categoryId
       keySymbol: keySymbol,
       language: language,
       categoryId: categoryId,
-      attributeId: PublicationAttribute.all.first.id,
+      attributeId: attributeId,
       year: info.year ?? DateTime.now().year,
       title: title,
     );
@@ -184,7 +314,7 @@ Future<void> _savePdf(File file, {required String title, required int categoryId
   }
 }
 
-Future<void> _openJwpub(BuildContext context, File file) async {
+Future<void> _openJwpub(BuildContext context, File file, String pageUrl) async {
   final publication = await jwpubUnzip(
     await file.readAsBytes(),
     onUnofficialSignature: (result) => showJwpubUnofficialSignatureDialog(context, result: result),
@@ -195,6 +325,10 @@ Future<void> _openJwpub(BuildContext context, File file) async {
     return;
   }
   CatalogDatabase().updateCatalogCategories(EverarySettings().libraryLanguage.value);
+  // Publication entière d'une page : la page ouvrira désormais directement cette publication
+  if (pageUrl.isNotEmpty) {
+    await AppSharedPreferences().sharedPreferences.setStringList('jwdocs_pub_$pageUrl', [publication.keySymbol, '${publication.issueTagNumber}', '${publication.mepsLanguage.languageId}']);
+  }
   showPage(PublicationMenuPage(publication: publication));
 }
 

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:everary/features/jwhub/jwhub_reader.dart';
 import 'package:everary/shared/widgets/dialog_search_field.dart';
 import 'package:sqflite/sqflite.dart';
+import 'package:synchronized/synchronized.dart';
 
 import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/core/constants/bible_clues_info.dart';
@@ -30,6 +31,10 @@ class HistoryDatabase {
   HistoryDatabase._internal();
 
   late Database database;
+
+  /// ATTACH / DETACH agissent sur la connexion partagée : un seul chargement à la fois, sinon l'un
+  /// détache `catalog` au milieu de la requête de l'autre.
+  final Lock _catalogLock = Lock();
 
   static const int _version = 3;
 
@@ -91,11 +96,6 @@ class HistoryDatabase {
   }
 
   Future<List<Map<String, dynamic>>> loadAllHistory(int? bottomBarIndex) async {
-    // Assure-toi que les bases sont bien attachées avant la requête
-    await attachDatabases(database, {
-      'catalog': CatalogDatabase().database.path,
-    });
-
     // Gestion dynamique de la clause WHERE et des arguments
     String whereClause = '';
     List<dynamic> arguments = [];
@@ -105,23 +105,30 @@ class HistoryDatabase {
       arguments.add(bottomBarIndex);
     }
 
-    final result = await database.rawQuery('''
-      SELECT 
-        History.*,
-        cat.ShortTitle AS PublicationTitle,
-        cat.IssueTitle AS PublicationIssueTitle,
-        cat.PublicationTypeId,
-        History.MepsLanguageId
-      FROM History
-      LEFT JOIN catalog.Publication cat 
-        ON cat.MepsLanguageId = History.MepsLanguageId 
-        AND cat.KeySymbol = History.KeySymbol
-        AND cat.IssueTagNumber = History.IssueTagNumber
-      $whereClause
-      ORDER BY History.LastVisited DESC
-    ''', arguments);
-
-    await detachDatabases(database, ['catalog']);
+    final result = await _catalogLock.synchronized(() async {
+      await attachDatabases(database, {
+        'catalog': CatalogDatabase().database.path,
+      });
+      try {
+        return await database.rawQuery('''
+        SELECT 
+          History.*,
+          cat.ShortTitle AS PublicationTitle,
+          cat.IssueTitle AS PublicationIssueTitle,
+          cat.PublicationTypeId,
+          History.MepsLanguageId
+        FROM History
+        LEFT JOIN catalog.Publication cat 
+          ON cat.MepsLanguageId = History.MepsLanguageId 
+          AND cat.KeySymbol = History.KeySymbol
+          AND cat.IssueTagNumber = History.IssueTagNumber
+        $whereClause
+        ORDER BY History.LastVisited DESC
+      ''', arguments);
+      } finally {
+        await detachDatabases(database, ['catalog']);
+      }
+    });
 
     return [
       for (final row in result)

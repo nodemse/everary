@@ -4524,343 +4524,343 @@ abstract class AppLocalizations {
   /// No description provided for @pub_attributes_archive.
   ///
   /// In fr, this message translates to:
-  /// **'PUBLICATIONS PLUS ANCIENNES'**
+  /// **'Publications plus anciennes'**
   String get pub_attributes_archive;
 
   /// No description provided for @pub_attributes_ao_form.
   ///
   /// In fr, this message translates to:
-  /// **'FORMULAIRE AO'**
+  /// **'Formulaire AO'**
   String get pub_attributes_ao_form;
 
   /// No description provided for @pub_attributes_assembly_hall.
   ///
   /// In fr, this message translates to:
-  /// **'SALLE D’ASSEMBLÉE'**
+  /// **'Salle d’assemblée'**
   String get pub_attributes_assembly_hall;
 
   /// No description provided for @pub_attributes_assembly_convention.
   ///
   /// In fr, this message translates to:
-  /// **'ASSEMBLÉE RÉGIONALE ET DE CIRCONSCRIPTION'**
+  /// **'Assemblée régionale et de circonscription'**
   String get pub_attributes_assembly_convention;
 
   /// No description provided for @pub_attributes_b_form.
   ///
   /// In fr, this message translates to:
-  /// **'FORMULAIRE B'**
+  /// **'Formulaire B'**
   String get pub_attributes_b_form;
 
   /// No description provided for @pub_attributes_bethel.
   ///
   /// In fr, this message translates to:
-  /// **'BÉTHEL'**
+  /// **'Béthel'**
   String get pub_attributes_bethel;
 
   /// No description provided for @pub_attributes_circuit_assembly.
   ///
   /// In fr, this message translates to:
-  /// **'ASSEMBLÉE DE CIRCONSCRIPTION'**
+  /// **'Assemblée de circonscription'**
   String get pub_attributes_circuit_assembly;
 
   /// No description provided for @pub_attributes_circuit_overseer.
   ///
   /// In fr, this message translates to:
-  /// **'RESPONSABLE DE CIRCONSCRIPTION'**
+  /// **'Responsable de circonscription'**
   String get pub_attributes_circuit_overseer;
 
   /// No description provided for @pub_attributes_congregation.
   ///
   /// In fr, this message translates to:
-  /// **'ASSEMBLÉE LOCALE'**
+  /// **'Assemblée locale'**
   String get pub_attributes_congregation;
 
   /// No description provided for @pub_attributes_congregation_circuit_overseer.
   ///
   /// In fr, this message translates to:
-  /// **'ASSEMBLÉE LOCALE ET RESPONSABLE DE CIRCONSCRIPTION'**
+  /// **'Assemblée locale et responsable de circonscription'**
   String get pub_attributes_congregation_circuit_overseer;
 
   /// No description provided for @pub_attributes_convention.
   ///
   /// In fr, this message translates to:
-  /// **'ASSEMBLÉE RÉGIONALE'**
+  /// **'Assemblée régionale'**
   String get pub_attributes_convention;
 
   /// No description provided for @pub_attributes_convention_invitation.
   ///
   /// In fr, this message translates to:
-  /// **'INVITATIONS À L\'ASSEMBLÉE RÉGIONALE'**
+  /// **'Invitations à l\'assemblée régionale'**
   String get pub_attributes_convention_invitation;
 
   /// No description provided for @pub_attributes_ca_form.
   ///
   /// In fr, this message translates to:
-  /// **'FORMULAIRE CA'**
+  /// **'Formulaire CA'**
   String get pub_attributes_ca_form;
 
   /// No description provided for @pub_attributes_cn_form.
   ///
   /// In fr, this message translates to:
-  /// **'FORMULAIRE CN'**
+  /// **'Formulaire CN'**
   String get pub_attributes_cn_form;
 
   /// No description provided for @pub_attributes_co_form.
   ///
   /// In fr, this message translates to:
-  /// **'FORMULAIRE CO'**
+  /// **'Formulaire CO'**
   String get pub_attributes_co_form;
 
   /// No description provided for @pub_attributes_dc_form.
   ///
   /// In fr, this message translates to:
-  /// **'FORMULAIRE DC'**
+  /// **'Formulaire DC'**
   String get pub_attributes_dc_form;
 
   /// No description provided for @pub_attributes_design_construction.
   ///
   /// In fr, this message translates to:
-  /// **'DÉVELOPPEMENT-CONSTRUCTION'**
+  /// **'Développement-construction'**
   String get pub_attributes_design_construction;
 
   /// No description provided for @pub_attributes_drama.
   ///
   /// In fr, this message translates to:
-  /// **'REPRÉSENTATIONS THÉÂTRALES'**
+  /// **'Représentations théâtrales'**
   String get pub_attributes_drama;
 
   /// No description provided for @pub_attributes_dramatic_bible_reading.
   ///
   /// In fr, this message translates to:
-  /// **'LECTURES BIBLIQUES THÉÂTRALES'**
+  /// **'Lectures bibliques théâtrales'**
   String get pub_attributes_dramatic_bible_reading;
 
   /// No description provided for @pub_attributes_envelope.
   ///
   /// In fr, this message translates to:
-  /// **'ENVELOPPE'**
+  /// **'Enveloppe'**
   String get pub_attributes_envelope;
 
   /// No description provided for @pub_attributes_examining_the_scriptures.
   ///
   /// In fr, this message translates to:
-  /// **'EXAMINONS LES ÉCRITURES'**
+  /// **'Examinons les Écritures'**
   String get pub_attributes_examining_the_scriptures;
 
   /// No description provided for @pub_attributes_f_form.
   ///
   /// In fr, this message translates to:
-  /// **'FORMULAIRE F'**
+  /// **'Formulaire F'**
   String get pub_attributes_f_form;
 
   /// No description provided for @pub_attributes_financial.
   ///
   /// In fr, this message translates to:
-  /// **'COMPTABILITÉ'**
+  /// **'Comptabilité'**
   String get pub_attributes_financial;
 
   /// No description provided for @pub_attributes_invitation.
   ///
   /// In fr, this message translates to:
-  /// **'INVITATIONS'**
+  /// **'Invitations'**
   String get pub_attributes_invitation;
 
   /// No description provided for @pub_attributes_h_form.
   ///
   /// In fr, this message translates to:
-  /// **'FORMULAIRE H'**
+  /// **'Formulaire H'**
   String get pub_attributes_h_form;
 
   /// No description provided for @pub_attributes_insert.
   ///
   /// In fr, this message translates to:
-  /// **'ENCART'**
+  /// **'Encart'**
   String get pub_attributes_insert;
 
   /// No description provided for @pub_attributes_kingdom_news.
   ///
   /// In fr, this message translates to:
-  /// **'NOUVELLES DU ROYAUME'**
+  /// **'Nouvelles du Royaume'**
   String get pub_attributes_kingdom_news;
 
   /// No description provided for @pub_attributes_large_print.
   ///
   /// In fr, this message translates to:
-  /// **'GROS CARACTÈRES'**
+  /// **'Gros caractères'**
   String get pub_attributes_large_print;
 
   /// No description provided for @pub_attributes_m_form.
   ///
   /// In fr, this message translates to:
-  /// **'FORMULAIRE M'**
+  /// **'Formulaire M'**
   String get pub_attributes_m_form;
 
   /// No description provided for @pub_attributes_medical.
   ///
   /// In fr, this message translates to:
-  /// **'MÉDICAL'**
+  /// **'Médical'**
   String get pub_attributes_medical;
 
   /// No description provided for @pub_attributes_meetings.
   ///
   /// In fr, this message translates to:
-  /// **'RÉUNIONS'**
+  /// **'Réunions'**
   String get pub_attributes_meetings;
 
   /// No description provided for @pub_attributes_ministry.
   ///
   /// In fr, this message translates to:
-  /// **'MINISTÈRE'**
+  /// **'Ministère'**
   String get pub_attributes_ministry;
 
   /// No description provided for @pub_attributes_music.
   ///
   /// In fr, this message translates to:
-  /// **'MUSIQUE'**
+  /// **'Musique'**
   String get pub_attributes_music;
 
   /// No description provided for @pub_attributes_ost.
   ///
   /// In fr, this message translates to:
-  /// **'BANDE ORIGINALE'**
+  /// **'Bande originale'**
   String get pub_attributes_ost;
 
   /// No description provided for @pub_attributes_outline.
   ///
   /// In fr, this message translates to:
-  /// **'PLAN'**
+  /// **'Plan'**
   String get pub_attributes_outline;
 
   /// No description provided for @pub_attributes_pd_form.
   ///
   /// In fr, this message translates to:
-  /// **'FORMULAIRE PD'**
+  /// **'Formulaire PD'**
   String get pub_attributes_pd_form;
 
   /// No description provided for @pub_attributes_poster.
   ///
   /// In fr, this message translates to:
-  /// **'AFFICHE'**
+  /// **'Affiche'**
   String get pub_attributes_poster;
 
   /// No description provided for @pub_attributes_public.
   ///
   /// In fr, this message translates to:
-  /// **'ÉDITION PUBLIQUE'**
+  /// **'Édition publique'**
   String get pub_attributes_public;
 
   /// No description provided for @pub_attributes_reprint.
   ///
   /// In fr, this message translates to:
-  /// **'RÉIMPRESSION'**
+  /// **'Réimpression'**
   String get pub_attributes_reprint;
 
   /// No description provided for @pub_attributes_purchasing.
   ///
   /// In fr, this message translates to:
-  /// **'ACHATS'**
+  /// **'Achats'**
   String get pub_attributes_purchasing;
 
   /// No description provided for @pub_attributes_safety.
   ///
   /// In fr, this message translates to:
-  /// **'SÉCURITÉ'**
+  /// **'Sécurité'**
   String get pub_attributes_safety;
 
   /// No description provided for @pub_attributes_s_form.
   ///
   /// In fr, this message translates to:
-  /// **'FORMULAIRE S'**
+  /// **'Formulaire S'**
   String get pub_attributes_s_form;
 
   /// No description provided for @pub_attributes_sad.
   ///
   /// In fr, this message translates to:
-  /// **'ASSEMBLÉE SPÉCIALE'**
+  /// **'Assemblée spéciale'**
   String get pub_attributes_sad;
 
   /// No description provided for @pub_attributes_script.
   ///
   /// In fr, this message translates to:
-  /// **'SCRIPT'**
+  /// **'Script'**
   String get pub_attributes_script;
 
   /// No description provided for @pub_attributes_schools.
   ///
   /// In fr, this message translates to:
-  /// **'ÉCOLES'**
+  /// **'Écoles'**
   String get pub_attributes_schools;
 
   /// No description provided for @pub_attributes_sign_language.
   ///
   /// In fr, this message translates to:
-  /// **'LANGUE DES SIGNES'**
+  /// **'Langue des signes'**
   String get pub_attributes_sign_language;
 
   /// No description provided for @pub_attributes_simplified.
   ///
   /// In fr, this message translates to:
-  /// **'VERSION FACILE'**
+  /// **'Version facile'**
   String get pub_attributes_simplified;
 
   /// No description provided for @pub_attributes_study.
   ///
   /// In fr, this message translates to:
-  /// **'ÉDITION D’ÉTUDE'**
+  /// **'Édition d’étude'**
   String get pub_attributes_study;
 
   /// No description provided for @pub_attributes_study_questions.
   ///
   /// In fr, this message translates to:
-  /// **'QUESTIONS D\'ÉTUDE'**
+  /// **'Questions d\'étude'**
   String get pub_attributes_study_questions;
 
   /// No description provided for @pub_attributes_study_simplified.
   ///
   /// In fr, this message translates to:
-  /// **'ÉDITION D’ÉTUDE (FACILE)'**
+  /// **'Édition d’étude (facile)'**
   String get pub_attributes_study_simplified;
 
   /// No description provided for @pub_attributes_t_form.
   ///
   /// In fr, this message translates to:
-  /// **'FORMULAIRE T'**
+  /// **'Formulaire T'**
   String get pub_attributes_t_form;
 
   /// No description provided for @pub_attributes_to_form.
   ///
   /// In fr, this message translates to:
-  /// **'FORMULAIRE TO'**
+  /// **'Formulaire TO'**
   String get pub_attributes_to_form;
 
   /// No description provided for @pub_attributes_transcript.
   ///
   /// In fr, this message translates to:
-  /// **'TRANSCRIPTION'**
+  /// **'Transcription'**
   String get pub_attributes_transcript;
 
   /// No description provided for @pub_attributes_vocal_rendition.
   ///
   /// In fr, this message translates to:
-  /// **'VERSION CHANTÉE'**
+  /// **'Version chantée'**
   String get pub_attributes_vocal_rendition;
 
   /// No description provided for @pub_attributes_web.
   ///
   /// In fr, this message translates to:
-  /// **'WEB'**
+  /// **'Web'**
   String get pub_attributes_web;
 
   /// No description provided for @pub_attributes_writing_translation.
   ///
   /// In fr, this message translates to:
-  /// **'RÉDACTION / TRADUCTION'**
+  /// **'Rédaction / traduction'**
   String get pub_attributes_writing_translation;
 
   /// No description provided for @pub_attributes_yearbook.
   ///
   /// In fr, this message translates to:
-  /// **'ANNUAIRES ET RAPPORTS DES ANNÉES DE SERVICE'**
+  /// **'Annuaires et rapports des années de service'**
   String get pub_attributes_yearbook;
 
   /// No description provided for @pub_type_audio_programs.
@@ -10868,6 +10868,12 @@ abstract class AppLocalizations {
   /// **'Couleur d’origine'**
   String get theme_reset_color;
 
+  /// No description provided for @study_empty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune étude personnelle pour le moment.'**
+  String get study_empty;
+
   /// No description provided for @study_section.
   ///
   /// In fr, this message translates to:
@@ -11183,7 +11189,7 @@ abstract class AppLocalizations {
   /// No description provided for @col_empty.
   ///
   /// In fr, this message translates to:
-  /// **'Aucune collection pour le moment.'**
+  /// **'Aucune collection d’étude pour le moment.'**
   String get col_empty;
 
   /// No description provided for @col_entry_empty.
@@ -13064,6 +13070,84 @@ abstract class AppLocalizations {
   /// **'Réorganiser'**
   String get col_reorder;
 
+  /// No description provided for @perso_section_appearance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Apparence'**
+  String get perso_section_appearance;
+
+  /// No description provided for @perso_section_lists.
+  ///
+  /// In fr, this message translates to:
+  /// **'Listes'**
+  String get perso_section_lists;
+
+  /// No description provided for @perso_section_navigation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Navigation'**
+  String get perso_section_navigation;
+
+  /// No description provided for @perso_section_pages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sections des pages'**
+  String get perso_section_pages;
+
+  /// No description provided for @perso_reduce_motion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réduire les animations'**
+  String get perso_reduce_motion;
+
+  /// No description provided for @perso_file_size.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher la taille des fichiers'**
+  String get perso_file_size;
+
+  /// No description provided for @perso_year_symbol.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher l’année et le symbole'**
+  String get perso_year_symbol;
+
+  /// No description provided for @perso_tile_size.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taille des tuiles'**
+  String get perso_tile_size;
+
+  /// No description provided for @perso_tile_title_lines.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lignes de titre des tuiles'**
+  String get perso_tile_title_lines;
+
+  /// No description provided for @perso_home_dividers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Traits entre les sections'**
+  String get perso_home_dividers;
+
+  /// No description provided for @perso_resume_count.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lectures à reprendre'**
+  String get perso_resume_count;
+
+  /// No description provided for @perso_nav_labels.
+  ///
+  /// In fr, this message translates to:
+  /// **'Libellés de la barre du bas'**
+  String get perso_nav_labels;
+
+  /// No description provided for @perso_reset.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réinitialiser la personnalisation'**
+  String get perso_reset;
+
   /// No description provided for @perso_title.
   ///
   /// In fr, this message translates to:
@@ -13129,6 +13213,324 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Ajoute un onglet « Recherche » après « Personnel »'**
   String get settings_show_search_tab_subtitle;
+
+  /// No description provided for @set_cat_appearance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Apparence'**
+  String get set_cat_appearance;
+
+  /// No description provided for @set_cat_appearance_sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème, couleurs, texte, vignettes'**
+  String get set_cat_appearance_sub;
+
+  /// No description provided for @set_cat_navigation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accueil et navigation'**
+  String get set_cat_navigation;
+
+  /// No description provided for @set_cat_navigation_sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Démarrage, onglets, rotation, sortie'**
+  String get set_cat_navigation_sub;
+
+  /// No description provided for @set_cat_reading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecture'**
+  String get set_cat_reading;
+
+  /// No description provided for @set_cat_reading_sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Affichage des documents, descriptions, voix'**
+  String get set_cat_reading_sub;
+
+  /// No description provided for @set_cat_media.
+  ///
+  /// In fr, this message translates to:
+  /// **'Audio et vidéo'**
+  String get set_cat_media;
+
+  /// No description provided for @set_cat_media_sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vitesse, sous-titres, listes de lecture, écrans'**
+  String get set_cat_media_sub;
+
+  /// No description provided for @set_cat_languages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langues'**
+  String get set_cat_languages;
+
+  /// No description provided for @set_cat_languages_sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Application et bibliothèque'**
+  String get set_cat_languages_sub;
+
+  /// No description provided for @set_cat_notifications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications'**
+  String get set_cat_notifications;
+
+  /// No description provided for @set_cat_notifications_sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappels et téléchargements'**
+  String get set_cat_notifications_sub;
+
+  /// No description provided for @set_cat_network.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargements et réseau'**
+  String get set_cat_network;
+
+  /// No description provided for @set_cat_network_sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Données mobiles, mode hors connexion'**
+  String get set_cat_network_sub;
+
+  /// No description provided for @set_cat_data.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde et données'**
+  String get set_cat_data;
+
+  /// No description provided for @set_cat_data_sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cloud, import, export, sauvegarde automatique'**
+  String get set_cat_data_sub;
+
+  /// No description provided for @set_cat_tools.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sécurité et outils'**
+  String get set_cat_tools;
+
+  /// No description provided for @set_cat_tools_sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Verrouillage, widgets'**
+  String get set_cat_tools_sub;
+
+  /// No description provided for @set_cat_storage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Stockage et diagnostic'**
+  String get set_cat_storage;
+
+  /// No description provided for @set_cat_storage_sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cache, journal'**
+  String get set_cat_storage_sub;
+
+  /// No description provided for @set_cat_about.
+  ///
+  /// In fr, this message translates to:
+  /// **'À propos'**
+  String get set_cat_about;
+
+  /// No description provided for @set_cat_about_sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Version, mentions légales'**
+  String get set_cat_about_sub;
+
+  /// No description provided for @set_text_size.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taille du texte des documents'**
+  String get set_text_size;
+
+  /// No description provided for @set_keep_screen_on.
+  ///
+  /// In fr, this message translates to:
+  /// **'Garder l’écran allumé'**
+  String get set_keep_screen_on;
+
+  /// No description provided for @set_confirm_quit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer avant de quitter'**
+  String get set_confirm_quit;
+
+  /// No description provided for @set_orientation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rotation de l’écran'**
+  String get set_orientation;
+
+  /// No description provided for @set_orientation_auto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Automatique'**
+  String get set_orientation_auto;
+
+  /// No description provided for @set_orientation_portrait.
+  ///
+  /// In fr, this message translates to:
+  /// **'Portrait'**
+  String get set_orientation_portrait;
+
+  /// No description provided for @set_orientation_landscape.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paysage'**
+  String get set_orientation_landscape;
+
+  /// No description provided for @set_video_speed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vitesse des vidéos'**
+  String get set_video_speed;
+
+  /// No description provided for @set_audio_speed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vitesse de l’audio'**
+  String get set_audio_speed;
+
+  /// No description provided for @set_subtitles.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sous-titres par défaut'**
+  String get set_subtitles;
+
+  /// No description provided for @set_search.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un réglage'**
+  String get set_search;
+
+  /// No description provided for @set_seek_back.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bouton retour : durée du saut'**
+  String get set_seek_back;
+
+  /// No description provided for @set_seek_forward.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bouton avance : durée du saut'**
+  String get set_seek_forward;
+
+  /// No description provided for @set_sleep_timer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Minuterie d’arrêt'**
+  String get set_sleep_timer;
+
+  /// No description provided for @set_sleep_until.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêt à {time}'**
+  String set_sleep_until(String time);
+
+  /// No description provided for @set_greeting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Salutation sur l’accueil'**
+  String get set_greeting;
+
+  /// No description provided for @set_hello_day.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonjour'**
+  String get set_hello_day;
+
+  /// No description provided for @set_hello_evening.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonsoir'**
+  String get set_hello_evening;
+
+  /// No description provided for @set_accent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couleur d’accent'**
+  String get set_accent;
+
+  /// No description provided for @set_default.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par défaut'**
+  String get set_default;
+
+  /// No description provided for @set_layout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mise en page des documents'**
+  String get set_layout;
+
+  /// No description provided for @set_hide_par_numbers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquer les numéros de paragraphe'**
+  String get set_hide_par_numbers;
+
+  /// No description provided for @set_hide_images.
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquer les illustrations'**
+  String get set_hide_images;
+
+  /// No description provided for @set_dim_images.
+  ///
+  /// In fr, this message translates to:
+  /// **'Atténuer les images en mode sombre'**
+  String get set_dim_images;
+
+  /// No description provided for @set_video_loop.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répétition des vidéos'**
+  String get set_video_loop;
+
+  /// No description provided for @set_audio_loop.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répétition de l’audio'**
+  String get set_audio_loop;
+
+  /// No description provided for @set_loop_one.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le titre en cours'**
+  String get set_loop_one;
+
+  /// No description provided for @set_loop_all.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toute la liste'**
+  String get set_loop_all;
+
+  /// No description provided for @set_video_volume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Volume des vidéos'**
+  String get set_video_volume;
+
+  /// No description provided for @set_audio_volume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Volume de l’audio'**
+  String get set_audio_volume;
+
+  /// No description provided for @set_meeting_times.
+  ///
+  /// In fr, this message translates to:
+  /// **'Horaires dans la réunion Vie chrétienne et Ministère'**
+  String get set_meeting_times;
 }
 
 class _AppLocalizationsDelegate

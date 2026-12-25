@@ -1,4 +1,6 @@
+import 'package:everary/app/services/congregation/congregation_service.dart';
 import 'package:collection/collection.dart';
+import 'package:everary/shared/widgets/image_cached_widget.dart';
 import 'package:everary/shared/layout/page_layout.dart';
 import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/features/workship/pages/assignments_page.dart';
@@ -75,6 +77,8 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
 
     // Changer de congrégation change la prochaine réunion affichée par le widget
     _congregationValue.addListener(_syncMeetingWidget);
+    // Connexion / déconnexion de JW Hub : l'assemblée affichée peut en dépendre
+    JwHubService.instance.addListener(fetchFirstCongregation);
 
     fetchFirstCongregation();
 
@@ -100,6 +104,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
   @override
   void dispose() {
     _congregationValue.removeListener(_syncMeetingWidget);
+    JwHubService.instance.removeListener(fetchFirstCongregation);
     debugForceSkeletons.removeListener(_onDebugSkeletons);
     _tabController.dispose();
     super.dispose();
@@ -125,8 +130,11 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
   }
 
   Future<void> fetchFirstCongregation() async {
-    final congregation = await UserdataDatabase().getCongregations();
+    final congregation = await CongregationService.getMine();
+    if (!mounted) return;
     if (congregation.isEmpty) {
+      // Compte JW Hub déconnecté : son assemblée ne reste pas affichée
+      _congregationValue.value = null;
       return;
     }
     // Par défaut : « mon assemblée » (choisie dans mon profil), sinon la première enregistrée
@@ -153,8 +161,8 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
   // Afficher un menu qui me propose de choisir toutes les congrégations
   void showCongregationsMenu(Offset tapPosition) async {
     // 1. Récupérer la liste des congrégations
-    final congregations = await UserdataDatabase().getCongregations();
-    if (congregations.isEmpty) return;
+    final congregations = await CongregationService.getMine();
+    if (congregations.isEmpty || !mounted) return;
 
     // 2. Afficher le menu flottant
     final selected = await showMenu<Congregation>(
@@ -801,10 +809,11 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
           height: size,
           margin: const EdgeInsetsDirectional.only(end: 10),
           decoration: BoxDecoration(
-            color: isDark ? AppColors.grey4F4F4F : AppColors.grey8E8E8E,
+            color: AppColors.coverPlaceholder,
             borderRadius: BorderRadius.circular(kRoundedBorderRadius),
           ),
-          child: const Center(child: Icon(JwIcons.arena, color: AppColors.white, size: 32)),
+          clipBehavior: Clip.antiAlias,
+          child: const CoverPlaceholder(icon: JwIcons.arena),
         ),
         Expanded(
           child: Column(
@@ -852,10 +861,11 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
           height: menuItemHeight,
           margin: const EdgeInsetsDirectional.only(end: 10),
           decoration: BoxDecoration(
-            color: isDark ? AppColors.grey4F4F4F : AppColors.grey8E8E8E,
+            color: AppColors.coverPlaceholder,
             borderRadius: BorderRadius.circular(kRoundedBorderRadius),
           ),
-          child: const Center(child: Icon(JwIcons.wine_bread, color: AppColors.white, size: 30)),
+          clipBehavior: Clip.antiAlias,
+          child: const CoverPlaceholder(icon: JwIcons.wine_bread),
         ),
         Expanded(
           child: Padding(
@@ -1130,21 +1140,12 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
                                     height: menuItemHeight,
                                     margin: EdgeInsetsDirectional.only(end: 10),
                                     decoration: BoxDecoration(
-                                      color: isDark ? AppColors.grey4F4F4F : AppColors.grey8E8E8E,
+                                      color: AppColors.coverPlaceholder,
                                       borderRadius: BorderRadius.circular(kRoundedBorderRadius),
                                     ),
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(kRoundedBorderRadius),
-                                      child: Container(
-                                        color: isDark ? AppColors.grey4F4F4F : AppColors.grey8E8E8E,
-                                        child: const Center(
-                                          child: Icon(
-                                            JwIcons.document_speaker,
-                                            color: AppColors.white,
-                                            size: 30,
-                                          ),
-                                        ),
-                                      ),
+                                      child: const CoverPlaceholder(icon: JwIcons.document_speaker),
                                     ),
                                   ),
                                   Expanded(

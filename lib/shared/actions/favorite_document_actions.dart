@@ -9,6 +9,8 @@ import 'package:everary/core/uri/jworg_uri.dart';
 import 'package:everary/features/document/widgets/document_dialogs.dart';
 import 'package:everary/shared/dialogs/share_dialog.dart';
 import 'package:everary/data/databases/userdata_database.dart';
+import 'package:everary/features/jwhub/jwhub_docs_api.dart';
+import 'package:everary/features/jwhub/jwhub_reader.dart';
 import 'package:everary/data/services/app_data_service.dart';
 import 'package:everary/data/meps/meps_languages.dart';
 import 'package:everary/data/models/publication/publication.dart';
@@ -30,6 +32,10 @@ String favoriteDocumentTitle(Map item) {
 
 /// Ouvre le document (ou le chapitre de la Bible) d'un favori.
 Future<void> openFavoriteDocument(Map item) async {
+  if (item['KeySymbol'] == 'jwdocs') {
+    await reopenJwArticle(item['DocumentId'] as int, languageSymbol: item['LanguageSymbol'] as String?);
+    return;
+  }
   final pub = PublicationRepository().getPublicationWithMepsLanguageId(
     item['KeySymbol'] ?? '',
     item['IssueTagNumber'] ?? 0,
@@ -164,7 +170,8 @@ List<PopupMenuEntry> favoriteDocumentMenuItems(BuildContext context, Map item) {
           title: title,
           subtitle: keySymbol,
           icon: JwIcons.document_text,
-          link: JwOrgUri.document(wtlocale: languageSymbol, docid: docId, par: null).toString(),
+          link: (keySymbol == 'jwdocs' ? jwDocsShareLink(docId, languageSymbol) : null) ??
+              JwOrgUri.document(wtlocale: languageSymbol, docid: docId, par: null).toString(),
         ),
         child: Row(children: [
           const Icon(JwIcons.share),

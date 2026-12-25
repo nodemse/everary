@@ -1,3 +1,5 @@
+import 'package:everary/features/settings/personalization.dart';
+import 'package:everary/features/jwhub/jwhub_docs_api.dart' show jwDocsShareLink;
 import 'package:everary/features/study/collections_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
@@ -19,8 +21,10 @@ import 'package:everary/data/models/media/media.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/data/services/whats_new_service.dart';
 import 'package:everary/features/document/widgets/document_dialogs.dart';
+import 'package:everary/features/home/widgets/whats_new_section.dart';
 import 'package:everary/features/library/widgets/rectangle_media_item_item.dart';
 import 'package:everary/features/library/widgets/rectangle_publication_item.dart';
+import 'package:everary/features/home/widgets/square_publication_item.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/favorite_document_actions.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
@@ -28,6 +32,41 @@ import 'package:everary/shared/actions/publication_actions.dart';
 import 'package:everary/shared/dialogs/share_dialog.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
+
+/// Liste d'articles jw.org : mêmes lignes et même mise en page que les « Nouveautés ».
+class WhatsNewList extends StatelessWidget {
+  final List<WhatsNewItem> items;
+  final bool isRtl;
+
+  const WhatsNewList({super.key, required this.items, this.isRtl = false});
+
+  /// Vignettes rectangulaires (16:9), comme sur « Récemment en page d'accueil ».
+
+  @override
+  Widget build(BuildContext context) => Directionality(
+        textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: kWhatsNewMaxWidth),
+            child: SizedBox(
+              width: double.infinity,
+              child: ListView.builder(
+                padding: EdgeInsets.all(AppDimensions.getContentPadding()),
+                itemCount: items.length,
+                itemBuilder: (context, index) {
+                  final item = items[index];
+                  return WhatsNewItemWidget(
+                    key: ValueKey('${item.languageSymbol}|${item.mepsDocumentId}|${item.title}'),
+                    item: item,
+                    wideImage: true,
+                  );
+                },
+              ),
+            ),
+          ),
+        ),
+      );
+}
 
 /// Côté de la vignette (carrée) : la même que celle des résultats de recherche.
 double whatsNewImageSize() => AppDimensions.menuItemHeight();
@@ -64,6 +103,8 @@ class _FeedRow extends StatelessWidget {
   /// Hauteur de la zone du nuage (par défaut : vignette + 15). Plus petite = nuage plus haut.
   final double? actionsHeight;
   final VoidCallback? onTap;
+  /// Taille de la vignette ; carrée par défaut.
+  final Size? imageBox;
 
   const _FeedRow({
     required this.imageContent,
@@ -74,14 +115,14 @@ class _FeedRow extends StatelessWidget {
     this.bottomOverlays = const [],
     this.overlayShift = 0,
     this.actionsHeight,
+    this.imageBox,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final bool isRtl = Directionality.of(context) == TextDirection.rtl;
-    final double imageSize = whatsNewImageSize();
+    final Size imageSize = imageBox ?? Size.square(whatsNewImageSize());
 
     return Padding(
       padding: const EdgeInsets.only(
@@ -100,13 +141,11 @@ class _FeedRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    width: imageSize,
-                    height: imageSize,
+                    width: imageSize.width,
+                    height: imageSize.height,
                     margin: const EdgeInsetsDirectional.only(end: 10, start: 5),
                     decoration: BoxDecoration(
-                      color: isDark
-                          ? AppColors.grey4F4F4F
-                          : AppColors.grey8E8E8E,
+                      color: AppColors.coverPlaceholder,
                       borderRadius: BorderRadius.circular(kRoundedBorderRadius),
                     ),
                     child: ClipRRect(
@@ -147,7 +186,7 @@ class _FeedRow extends StatelessWidget {
                   top: 0,
                   start: 0,
                   end: 0,
-                  height: actionsHeight ?? imageSize + 15,
+                  height: actionsHeight ?? imageSize.height + 15,
                   child: Stack(clipBehavior: Clip.none, children: actions),
                 ),
               // Barre de progression : positionnée en bas de la ligne entière.
@@ -155,7 +194,7 @@ class _FeedRow extends StatelessWidget {
                 Positioned(
                   left: 0,
                   right: 0,
-                  bottom: 0,
+                  bottom: -6, // Sous la dernière ligne de texte, sans la toucher
                   height: 2, // Hauteur de la barre de progression
                   child: Stack(clipBehavior: Clip.none, children: bottomOverlays),
                 ),
@@ -180,7 +219,17 @@ class _FeedRow extends StatelessWidget {
 class WhatsNewItemWidget extends StatefulWidget {
   final WhatsNewItem item;
 
-  const WhatsNewItemWidget({super.key, required this.item});
+  /// Vignette rectangulaire (16:9) au lieu de la vignette carrée.
+  final bool wideImage;
+
+  /// Non null : tuile verticale (image de cette taille, titre dessous), comme les favoris.
+  final Size? tileSize;
+
+  /// Remplacent l'ouverture et la date de la nouveauté (lignes de l'historique).
+  final VoidCallback? onTap;
+  final String? ago;
+
+  const WhatsNewItemWidget({super.key, required this.item, this.wideImage = false, this.tileSize, this.onTap, this.ago});
 
   @override
   State<WhatsNewItemWidget> createState() => _WhatsNewItemWidgetState();
@@ -319,6 +368,22 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
     BuildContext context,
     List<PopupMenuEntry> Function(BuildContext) itemBuilder,
   ) {
+    final Size? tile = widget.tileSize;
+    if (tile != null) {
+      // Tuile : « ⋯ » à côté du titre (nouveau design) ou sur l'image, comme les favoris.
+      final bool inline = EverarySettings().isNewDesign;
+      return PopupMenuButton(
+        useRootNavigator: true,
+        padding: inline ? EdgeInsets.zero : const EdgeInsets.all(8),
+        iconSize: inline ? 20 : 24,
+        icon: Icon(
+          JwIcons.three_dots_horizontal,
+          color: inline ? Theme.of(context).primaryColor : AppColors.white,
+          shadows: inline ? null : const [Shadow(color: AppColors.black, blurRadius: 5)],
+        ),
+        itemBuilder: itemBuilder,
+      );
+    }
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
 
     return PositionedDirectional(
@@ -401,7 +466,9 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
             ],
           ),
           onTap: () {
-            final String link = docId != null
+            final String link = _item.keySymbol == 'jwdocs' && docId != null
+                ? jwDocsShareLink(docId, _item.languageSymbol) ?? _item.link
+                : docId != null
                 ? JwOrgUri.document(
                     wtlocale: _item.languageSymbol,
                     docid: docId,
@@ -441,16 +508,107 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
     );
   }
 
+  Widget _buildTile(BuildContext context, Publication? publication, Size size) {
+    final bool jw = EverarySettings().isNewDesign;
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final bool isWholePublication = _item.isWholePublication && publication != null;
+    final Widget menu = isWholePublication
+        ? _buildPublicationMenu(context, publication)
+        : _buildDocumentMenu(context, publication);
+    // Nuage, annulation et progression : ceux des tuiles de publications
+    final square = publication == null ? null : HomeSquarePublicationItem(publication: publication, favorite: true);
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: () => _open(context, publication),
+        child: SizedBox(
+          width: size.width,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Stack(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(jw ? kRoundedBorderRadius : AppRadius.r2),
+                    child: ImageCachedWidget(
+                      imageUrl: _item.imageLink.isNotEmpty ? _item.imageLink : publication?.imageSqr,
+                      icon: publication?.category.icon ?? JwIcons.document_text,
+                      width: size.width,
+                      height: size.height,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  if (_item.hasVideo)
+                    const PositionedDirectional(
+                      start: 4,
+                      bottom: 4,
+                      child: Icon(JwIcons.video, size: 18, color: AppColors.white, shadows: [Shadow(color: AppColors.black, blurRadius: 5)]),
+                    ),
+                  PositionedDirectional(
+                    top: 4,
+                    start: 0,
+                    child: _NewsMarks(
+                      publication: isWholePublication ? publication : null,
+                      row: _favoriteRow,
+                      color: AppColors.white,
+                    ),
+                  ),
+                  if (!jw) PositionedDirectional(top: -5, end: -8, child: menu),
+                  if (square != null) ...[
+                    square.buildDynamicButton(),
+                    square.buildProgressBar(size.width),
+                  ],
+                ],
+              ),
+              const SizedBox(height: AppSpacing.s4),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(
+                      _item.title,
+                      maxLines: Personalization.tileTitleLines,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: jw ? 15 : 12,
+                        height: 1.2,
+                        color: jw ? (isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight) : null,
+                      ),
+                    ),
+                  ),
+                  if (jw) SizedBox(width: 24, height: 24, child: menu),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Ligne « favori » du document, pour l'étoile et le marque-page.
+  Map<String, dynamic>? get _favoriteRow => _item.mepsDocumentId == null || _item.keySymbol.isEmpty
+      ? null
+      : favoriteRowForDocument(
+          keySymbol: _item.keySymbol,
+          issueTagNumber: _item.issueTagNumber,
+          mepsLanguageId: _languageId,
+          languageSymbol: _item.languageSymbol,
+          mepsDocumentId: _item.mepsDocumentId!,
+          title: _item.title,
+        );
+
   Widget _buildRow(BuildContext context, Publication? publication) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final double imageSize = whatsNewImageSize();
+    final Size imageSize = widget.wideImage ? const Size(112, 63) : Size.square(whatsNewImageSize());
     final Color subtitleColor = isDark
         ? AppColors.greyC0C0C0
         : AppColors.grey5B5B5B;
     final Color greyColor = isDark
         ? AppColors.grey8E8E8E
         : AppColors.grey757575;
-    final String ago = _agoText(_item.date);
+    final String ago = widget.ago ?? _agoText(_item.date);
 
     final bool hasPublication = publication != null;
     final bool isWholePublicationRow =
@@ -458,19 +616,20 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
 
     // Image : celle de la publication pour un numéro / une publication, sinon celle de la nouveauté.
     final Widget image;
-    if (isWholePublicationRow) {
+    // En rectangle, l'image large de l'article est préférée à la couverture carrée.
+    if (isWholePublicationRow && !(widget.wideImage && _item.imageLink.isNotEmpty)) {
       image = ImageCachedWidget(
         imageUrl: publication.imageSqr,
         icon: publication.category.icon,
-        width: imageSize,
-        height: imageSize,
+        width: imageSize.width,
+        height: imageSize.height,
         fit: BoxFit.cover,
       );
     } else if (_item.imageLink.isNotEmpty) {
       image = ImageCachedWidget(
         imageUrl: _item.imageLink,
-        width: imageSize,
-        height: imageSize,
+        width: imageSize.width,
+        height: imageSize.height,
         fit: BoxFit.cover,
       );
     } else {
@@ -480,7 +639,16 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
     }
 
     return _FeedRow(
+      imageBox: imageSize,
       imageContent: image,
+      imageOverlays: [
+        if (_item.hasVideo)
+          const PositionedDirectional(
+            start: 4,
+            bottom: 4,
+            child: Icon(JwIcons.video, size: 18, color: AppColors.white, shadows: [Shadow(color: AppColors.black, blurRadius: 5)]),
+          ),
+      ],
       textChildren: [
         if (_item.contextTitle.isNotEmpty)
           Text(
@@ -519,16 +687,7 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
             if (ago.isNotEmpty) Text(ago, style: TextStyle(color: subtitleColor, fontSize: 11)),
             _NewsMarks(
               publication: isWholePublicationRow ? publication : null,
-              row: _item.mepsDocumentId == null || _item.keySymbol.isEmpty
-                  ? null
-                  : favoriteRowForDocument(
-                      keySymbol: _item.keySymbol,
-                      issueTagNumber: _item.issueTagNumber,
-                      mepsLanguageId: _languageId,
-                      languageSymbol: _item.languageSymbol,
-                      mepsDocumentId: _item.mepsDocumentId!,
-                      title: _item.title,
-                    ),
+              row: _favoriteRow,
               color: subtitleColor,
             ),
           ],
@@ -537,7 +696,8 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
       overlays: [
         if (isWholePublicationRow)
           _buildPublicationMenu(context, publication)
-        else
+        // Rien à proposer (chapitre, texte du jour) : pas de menu
+        else if (publication != null || _item.mepsDocumentId != null || _item.link.isNotEmpty)
           _buildDocumentMenu(context, publication),
       ],
       actions: [
@@ -577,12 +737,13 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
           ? [
               PublicationProgressBar(
                 publication: publication,
-                itemHeight: imageSize + 15,
+                // Début de la barre = début du texte (vignette + ses marges de 5 et 10).
+                itemHeight: imageSize.width + 15,
                 greyColor: greyColor,
               ),
             ]
           : const [],
-      onTap: () => _open(context, publication),
+      onTap: widget.onTap ?? () => _open(context, publication),
     );
   }
 
@@ -591,7 +752,10 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
     return FutureBuilder<Publication?>(
       future: _publicationFuture,
       initialData: _initialPublication,
-      builder: (context, snapshot) => _buildRow(context, snapshot.data),
+      builder: (context, snapshot) {
+        final Size? tile = widget.tileSize;
+        return tile == null ? _buildRow(context, snapshot.data) : _buildTile(context, snapshot.data, tile);
+      },
     );
   }
 }
@@ -607,7 +771,10 @@ String _mediaCategory(Media media) => media.primaryCategoryName;
 class WhatsNewMediaItem extends StatelessWidget {
   final Media media;
 
-  const WhatsNewMediaItem({super.key, required this.media});
+  final VoidCallback? onTap;
+  final String? ago;
+
+  const WhatsNewMediaItem({super.key, required this.media, this.onTap, this.ago});
 
   @override
   Widget build(BuildContext context) {
@@ -632,7 +799,7 @@ class WhatsNewMediaItem extends StatelessWidget {
         '';
 
     final DateTime? published = media.firstPublished;
-    final String ago = published != null ? timeAgo(published) : '';
+    final String ago = this.ago ?? (published != null ? timeAgo(published) : '');
     final String category = _mediaCategory(media);
 
     return _FeedRow(
@@ -720,9 +887,9 @@ class WhatsNewMediaItem extends StatelessWidget {
         rectangle.buildDynamicButton(greyColor, showSizeLabel: false),
       ],
       bottomOverlays: [
-        rectangle.buildProgressBar(imageSize, greyColor),
+        rectangle.buildProgressBar(imageSize + 15, greyColor),
       ],
-      onTap: () => media.showPlayer(context),
+      onTap: onTap ?? () => media.showPlayer(context),
     );
   }
 }

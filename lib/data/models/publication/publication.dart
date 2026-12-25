@@ -1,3 +1,4 @@
+import 'package:everary/shared/dialogs/language_dialogs.dart';
 import 'dart:io';
 
 import 'package:async/async.dart';
@@ -397,6 +398,18 @@ class Publication {
 
     PublicationRepository().addPublication(publication);
     return publication;
+  }
+
+  /// Code affiché sous le titre.
+  String get displaySymbol => keySymbol;
+
+  /// Ligne « année · code » des listes.
+  String get listSubtitle => '${formatYear(year, localeCode: mepsLanguage.getSafeLocale())} · $keySymbol';
+
+  /// « Autres langues » : on choisit une langue puis on ouvre la publication.
+  Future<void> showLanguages(BuildContext context) async {
+    final other = await showLanguagePubDialog(context, this);
+    if (other != null && context.mounted) await other.showMenu(context);
   }
 
   void setCategory(PublicationCategory category) {

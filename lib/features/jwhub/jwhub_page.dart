@@ -7,6 +7,7 @@ import 'package:everary/app/shell/main_app_bar.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/utils/format_utils.dart';
+import 'package:everary/features/jwhub/jwhub_api.dart';
 import 'package:everary/features/jwhub/jwhub_docs.dart';
 import 'package:everary/features/jwhub/jwhub_service.dart';
 import 'package:everary/features/jwhub/jwhub_sync_webview.dart';
@@ -22,12 +23,19 @@ class JwHubAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final photo = JwHubService.instance.photoFile;
-    return CircleAvatar(
-      radius: radius,
-      backgroundColor: Theme.of(context).primaryColor.withValues(alpha: 0.2),
-      foregroundImage: photo == null ? null : FileImage(photo),
-      child: Icon(JwIcons.brother, size: radius, color: Theme.of(context).primaryColor),
+    // Écoute le compte : l'avatar est `const`, un setState du parent ne le redessine pas
+    return ListenableBuilder(
+      listenable: JwHubService.instance,
+      builder: (context, _) {
+        final photo = JwHubService.instance.photoFile;
+        return CircleAvatar(
+          radius: radius,
+          backgroundColor: Theme.of(context).primaryColor.withValues(alpha: 0.2),
+          foregroundImage: photo == null ? null : FileImage(photo),
+          // L'icône ne sert qu'en l'absence de photo
+          child: photo == null ? Icon(JwIcons.brother, size: radius, color: Theme.of(context).primaryColor) : null,
+        );
+      },
     );
   }
 }
@@ -51,6 +59,22 @@ class _JwHubPageState extends State<JwHubPage> {
 
   /// La WebView est affichée tant qu'il faut se connecter ou actualiser.
   late bool _syncing = !_account.isConnected || _account.needsLogin;
+
+  bool _loading = false;
+
+  Future<void> _refresh() async {
+    if (_syncing) {
+      setState(() => _syncing = false);
+      return;
+    }
+    setState(() => _loading = true);
+    final done = await JwHubApi.refresh();
+    if (!mounted) return;
+    setState(() {
+      _loading = false;
+      _syncing = !done;
+    });
+  }
 
   Future<void> _disconnect() async {
     await _account.disconnect();
@@ -78,7 +102,7 @@ class _JwHubPageState extends State<JwHubPage> {
               IconTextButton(
                 text: 'Actualiser',
                 icon: const Icon(JwIcons.arrows_circular),
-                onPressed: (_) => setState(() => _syncing = !_syncing),
+                onPressed: (_) => _refresh(),
               ),
               IconTextButton(text: 'Se déconnecter', icon: const Icon(JwIcons.x), inMenu: true, onPressed: (_) => _disconnect()),
             ],
@@ -86,7 +110,12 @@ class _JwHubPageState extends State<JwHubPage> {
         ),
         body: _syncing
             ? JwHubSyncWebview(onSynced: () => setState(() => _syncing = false))
-            : _buildAccount(context),
+            : Column(
+                children: [
+                  if (_loading) const LinearProgressIndicator(),
+                  Expanded(child: _buildAccount(context)),
+                ],
+              ),
       ),
     );
   }
@@ -110,6 +139,75 @@ class _JwHubPageState extends State<JwHubPage> {
               runSpacing: AppSpacing.s8,
               children: [for (final role in _account.roles) Chip(label: Text(role))],
             ),
+            if (_account.syncErrors.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.s12),
+                child: Text(
+                  'Non actualisé : ${_account.syncErrors.join(', ')}',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ),
+            _section('Informations personnelles', [
+              if (_account.birthDate != null)
+                _tile(JwIcons.calendar, _day(_account.birthDate!), 'Date de naissance · ${_age(_account.birthDate!)} ans'),
+              if (_account.birthCountry.isNotEmpty) _tile(JwIcons.language, _account.birthCountry, 'Pays de naissance'),
+              if (_account.nationalities.isNotEmpty) _tile(JwIcons.language, _account.nationalities.join(', '), 'Nationalité'),
+              if (_account.baptismDate != null) _tile(JwIcons.calendar, _day(_account.baptismDate!), 'Date de baptême'),
+              if (_account.maritalStatus.isNotEmpty) _tile(JwIcons.brother, _account.maritalStatus, 'Situation familiale'),
+              if (_account.spouseName.isNotEmpty) _tile(JwIcons.brother, _account.spouseName, 'Conjoint'),
+              if (_account.marriageDate != null) _tile(JwIcons.calendar, _day(_account.marriageDate!), 'Date de mariage'),
+              if (_account.fullPhotoFile != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.s8),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(AppSpacing.s8),
+                      child: Image.file(_account.fullPhotoFile!, height: 220),
+                    ),
+                  ),
+                ),
+            ]),
+            _section('Disponibilités', [
+              if (_account.constructionAvailable != null)
+                _tile(JwIcons.kingdom_hall, _account.constructionAvailable! ? 'Disponible' : 'Non disponible', 'Construction'),
+              for (final (start, end) in _account.unavailablePeriods)
+                _tile(JwIcons.x, _period(start, end), 'Indisponibilité'),
+              if (_account.serviceAvailabilities.isNotEmpty)
+                _tile(JwIcons.checklist, _account.serviceAvailabilities.join(', '), 'Service'),
+              for (final (name, start, end, available) in _account.eventAvailabilities)
+                _tile(
+                  JwIcons.arena,
+                  name,
+                  [if (start != null) _period(start, end ?? start), available ? 'Disponible' : 'Non disponible'].join('\n'),
+                ),
+            ]),
+            _section('Mes demandes', [
+              for (final application in _account.applications)
+                _tile(
+                  JwIcons.envelope,
+                  application.title,
+                  [
+                    application.status,
+                    if (application.submittedOn != null) 'Envoyée le ${_day(application.submittedOn!)}',
+                    if (application.expiresOn != null) 'Expire le ${_day(application.expiresOn!)}',
+                  ].where((e) => e.isNotEmpty).join('\n'),
+                ),
+            ]),
+            _section('Demandes possibles', [
+              for (final application in _account.availableApplications)
+                Material(
+                  color: Colors.transparent,
+                  child: ExpansionTile(
+                    tilePadding: EdgeInsets.zero,
+                    leading: Icon(JwIcons.text_pencil, color: Theme.of(context).primaryColor),
+                    title: Text(application.title),
+                    subtitle: application.dueDate == null ? null : Text('À envoyer avant le ${_day(application.dueDate!)}'),
+                    children: [if (application.details.isNotEmpty) Text(application.details)],
+                  ),
+                ),
+            ]),
             _section('Événements à venir', [
               for (final event in _account.upcomingEvents)
                 _tile(
@@ -138,6 +236,17 @@ class _JwHubPageState extends State<JwHubPage> {
         ),
       ),
     );
+  }
+
+  static String _day(DateTime date) => DateFormat('d MMMM y', getSafeLocale()).format(date);
+
+  static String _period(DateTime start, DateTime end) =>
+      DateUtils.isSameDay(start, end) ? _day(start) : 'Du ${_day(start)} au ${_day(end)}';
+
+  static int _age(DateTime birth) {
+    final now = DateTime.now();
+    final hadBirthday = now.month > birth.month || (now.month == birth.month && now.day >= birth.day);
+    return now.year - birth.year - (hadBirthday ? 0 : 1);
   }
 
   Widget _section(String title, List<Widget> children) {

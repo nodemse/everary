@@ -1,3 +1,4 @@
+import 'package:everary/features/jwhub/jwhub_publication.dart';
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -278,6 +279,36 @@ class _PublicationsItemsBody extends StatelessWidget {
           });
           final Map<PublicationAttribute, List<PdfPublication>> pdfMap = itemsController.filteredPdfs;
 
+          // Entrées JW Documents : rangées avec la section de même titre, et masquées
+          // quand la publication (même code) est déjà téléchargée
+          final owned = <String>{
+            for (final list in itemsController.filteredPublications.values)
+              for (final pub in list)
+                if (pub.isDownloadedNotifier.value) pub.keySymbol.toLowerCase(),
+            for (final list in pdfMap.values)
+              for (final pdf in list) pdf.keySymbol.toLowerCase(),
+          };
+          String normalize(String value) => value.trim().toLowerCase().replaceAll('’', "'");
+          final search = query.trim().toLowerCase();
+          final Map<String, ({String title, List<JwDocsItem> items})> jwSections = {};
+          for (final section in online?.sections ?? const <JwDocsSection>[]) {
+            for (final item in section.items) {
+              if (owned.contains(item.code.toLowerCase())) continue;
+              if (search.isNotEmpty && !'${item.title} ${item.code}'.toLowerCase().contains(search)) continue;
+              jwSections.putIfAbsent(normalize(section.title), () => (title: section.title, items: [])).items.add(item);
+            }
+          }
+
+          // Une publication en ligne non téléchargée laisse sa place à l'entrée JW de même code
+          final jwCodes = {for (final section in jwSections.values) for (final item in section.items) item.code.toLowerCase()};
+          for (final attribute in displayMap.keys.toList()) {
+            displayMap[attribute] = [
+              for (final pub in displayMap[attribute]!)
+                if (pub.isDownloadedNotifier.value || !jwCodes.contains(pub.keySymbol.toLowerCase())) pub,
+            ];
+            if (displayMap[attribute]!.isEmpty) displayMap.remove(attribute);
+          }
+
           // Sections des publications puis des PDF (ordre stable par id d'attribut)
           final List<PublicationAttribute> sections = {...displayMap.keys, ...pdfMap.keys}.toList()
             ..sort((a, b) => a.id.compareTo(b.id));
@@ -312,6 +343,9 @@ class _PublicationsItemsBody extends StatelessWidget {
                 final List<Publication> publicationList = displayMap[attribute] ?? const [];
                 final List<PdfPublication> pdfList = pdfMap[attribute] ?? const [];
 
+                final jwSection = jwSections.remove(attribute.id == 0 ? '' : normalize(itemsController.attributeName(attribute)));
+                final List<JwDocsItem> jwItems = jwSection?.items ?? const [];
+
                 if (attribute.id != 0) {
                   slivers.add(
                     SliverToBoxAdapter(
@@ -336,10 +370,14 @@ class _PublicationsItemsBody extends StatelessWidget {
                       right: contentPadding,
                     ),
                     sliver: SliverGrid.builder(
-                      itemCount: publicationList.length + pdfList.length,
+                      itemCount: publicationList.length + pdfList.length + jwItems.length,
                       gridDelegate: delegate,
                       addAutomaticKeepAlives: false,
                       itemBuilder: (context, index) {
+                        if (index >= publicationList.length + pdfList.length) {
+                          final item = jwItems[index - publicationList.length - pdfList.length];
+                          return RectanglePublicationItem(key: ValueKey(item.url), publication: JwDocsPublication.of(url: item.url, title: item.title, code: item.code, categoryId: categoryId, section: jwSection!.title));
+                        }
                         if (index >= publicationList.length) {
                           final pdf = pdfList[index - publicationList.length];
                           return RectanglePdfItem(key: ValueKey('pdf|${pdf.id}'), pdf: pdf);
@@ -355,8 +393,13 @@ class _PublicationsItemsBody extends StatelessWidget {
                 );
               }
 
-              // Documents JW de la même catégorie, à la suite des publications
-              if (online != null) slivers.addAll(jwDocsSlivers(context, online!.sections, icon ?? JwIcons.publications_pile, categoryId, query: query));
+              // Sections JW sans équivalent parmi les publications
+              slivers.addAll(jwDocsSlivers(
+                context,
+                [for (final section in jwSections.values) JwDocsSection(section.title, section.items)],
+                icon ?? JwIcons.publications_pile,
+                categoryId,
+              ));
               if (onlineStatus != null && online == null) slivers.add(SliverToBoxAdapter(child: onlineStatus));
 
               return CustomScrollView(slivers: slivers);

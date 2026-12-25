@@ -54,7 +54,7 @@ class HomeSquarePublicationItem extends StatelessWidget {
     return PositionedDirectional(top: -5, end: -8, child: button);
   }
 
-  Widget _buildDynamicButton() {
+  Widget buildDynamicButton() {
     return MultiValueListenableBuilder(
       listenables: [
         publication.isDownloadingNotifier,
@@ -131,7 +131,7 @@ class HomeSquarePublicationItem extends StatelessWidget {
     );
   }
 
-  Widget _buildProgressBar(double itemHeight) {
+  Widget buildProgressBar(double itemHeight) {
     return ValueListenableBuilder<bool>(
       valueListenable: publication.isDownloadingNotifier,
       builder: (context, isDownloading, _) {
@@ -204,8 +204,8 @@ class HomeSquarePublicationItem extends StatelessWidget {
                   children: [
                     image,
                     if (!jw) _buildPopupMenu(),
-                    _buildDynamicButton(),
-                    _buildProgressBar(itemWidth),
+                    buildDynamicButton(),
+                    buildProgressBar(itemWidth),
                   ],
                 ),
                 const SizedBox(height: AppSpacing.s4),

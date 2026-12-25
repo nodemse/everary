@@ -2,15 +2,11 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:intl/intl.dart' as intl;
 
-import 'package:everary/shared/widgets/image_menu_region.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/app/shell/app_page.dart';
 import 'package:everary/app/shell/app_search_bar.dart';
 import 'package:everary/core/storage/app_shared_preferences.dart';
-import 'package:everary/core/ui/app_colors.dart';
-import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/ui/theme_extensions.dart';
 import 'package:everary/core/utils/platform_utils.dart';
@@ -18,10 +14,9 @@ import 'package:everary/core/utils/string_utils.dart';
 import 'package:everary/data/databases/history_database.dart';
 import 'package:everary/data/services/app_data_service.dart';
 import 'package:everary/data/services/articles_service.dart';
-import 'package:everary/features/document/models/multimedia.dart';
-import 'package:everary/features/image/pages/full_screen_image_page.dart';
+import 'package:everary/data/services/whats_new_service.dart';
+import 'package:everary/features/home/widgets/whats_new_item_widget.dart';
 import 'package:everary/i18n/i18n.dart';
-import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/dialogs/language_dialogs.dart';
 import 'package:everary/shared/dialogs/messages.dart';
 import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
@@ -138,17 +133,6 @@ class _ArticlesPageState extends State<ArticlesPage> {
     }
   }
 
-  String _formatDate(String timestamp) {
-    final date = DateTime.tryParse(timestamp)?.toLocal();
-    if (date == null) return '';
-    try {
-      final code = EverarySettings().articlesLanguage.value.getSafeLocale().languageCode;
-      return intl.DateFormat.yMMMMd(code).format(date);
-    } catch (_) {
-      return intl.DateFormat('yyyy-MM-dd').format(date);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return AppPage(
@@ -206,142 +190,25 @@ class _ArticlesPageState extends State<ArticlesPage> {
       return emptyStateWidget(i18n().search_results_none, JwIcons.article_stack);
     }
 
-    final double contentPadding = AppDimensions.getContentPadding();
-
-    return Directionality(
-      textDirection: EverarySettings().articlesLanguage.value.isRtl ? TextDirection.rtl : TextDirection.ltr,
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 760),
-          child: ListView.separated(
-            padding: EdgeInsets.all(contentPadding),
-            itemCount: _filtered.length,
-            separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.s16),
-            itemBuilder: (context, index) => _ArticleCard(
-              key: ValueKey(_filtered[index].articleId ?? _filtered[index].link),
-              article: _filtered[index],
-              dateText: _formatDate(_filtered[index].timestamp),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ArticleCard extends StatelessWidget {
-  final Article article;
-  final String dateText;
-
-  const _ArticleCard({super.key, required this.article, required this.dateText});
-
-  void _openArticle(BuildContext context) {
-    showArticleOrDocument(
-      context,
-      title: article.title,
-      link: article.link,
-      mepsDocumentId: article.mepsDocumentId,
-      // La liste est chargée pour la langue des articles des réglages.
-      mepsLanguageId: EverarySettings().articlesLanguage.value.languageId,
-      type: article.type,
-      keySymbol: article.keySymbol,
-      issueTagNumber: article.issueTagNumber,
+    return WhatsNewList(
+      isRtl: EverarySettings().articlesLanguage.value.isRtl,
+      items: [for (final article in _filtered) _asNews(article)],
     );
   }
 
-  void _openImage(String imagePath) {
-    final Multimedia m = Multimedia(filePath: imagePath);
-    showPage(FullScreenImagePage(publication: null, multimedias: [m], multimedia: m));
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    // Pour le plein écran on préfère la plus grande image disponible.
-    final String fullImagePath = article.imagePnr?.path ?? article.imageLsr?.path ?? article.imageLss?.path ?? '';
-    final String imagePath = article.imageLsr?.path ?? article.imageLss?.path ?? article.imagePnr?.path ?? '';
-    final Color textColor = isDark ? AppColors.white : AppColors.black;
-    final Color subColor = isDark ? AppColors.greyC0C0C0 : AppColors.grey111111;
-    final Color dateColor = isDark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B;
-
-    return Material(
-      color: context.appStyles.containerColor,
-      elevation: 1,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Tap sur l'image → plein écran
-          ImageMenuRegion(
-            source: fullImagePath,
-            child: InkWell(
-            onTap: fullImagePath.isEmpty ? null : () => _openImage(fullImagePath),
-            child: AspectRatio(
-              aspectRatio: 16 / 9,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Colors.grey[800],
-                  image: imagePath.isNotEmpty
-                      ? DecorationImage(
-                          image: FileImage(File(imagePath)),
-                          fit: BoxFit.cover,
-                          alignment: Alignment.topCenter,
-                        )
-                      : null,
-                ),
-                child: article.hasVideo
-                    ? const Center(child: Icon(JwIcons.play, color: AppColors.white, size: 48))
-                    : null,
-              ),
-            ),
-          ),
-          ),
-          // Tap sur le texte → ouvre l'article
-          InkWell(
-            onTap: () => _openArticle(context),
-            child: SizedBox(
-              width: double.infinity,
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.s16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (article.contextTitle.isNotEmpty) ...[
-                      Text(
-                        article.contextTitle,
-                        style: TextStyle(fontSize: 14, color: subColor),
-                      ),
-                      const SizedBox(height: AppSpacing.s4),
-                    ],
-                    Text(
-                      article.title,
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                        color: textColor,
-                        height: 1.1,
-                      ),
-                    ),
-                    if (article.description.isNotEmpty) ...[
-                      const SizedBox(height: AppSpacing.s8),
-                      Text(
-                        article.description,
-                        style: TextStyle(fontSize: 16, color: subColor),
-                      ),
-                    ],
-                    if (dateText.isNotEmpty) ...[
-                      const SizedBox(height: AppSpacing.s12),
-                      Text(
-                        dateText,
-                        style: TextStyle(fontSize: 13, color: dateColor),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  WhatsNewItem _asNews(Article article) => WhatsNewItem(
+    contextTitle: article.contextTitle,
+    title: article.title,
+    description: article.description,
+    timestamp: article.timestamp,
+    languageSymbol: article.languageSymbol,
+    keySymbol: article.keySymbol,
+    issueTagNumber: article.issueTagNumber,
+    mepsDocumentId: article.mepsDocumentId,
+    mepsDocumentClass: article.mepsDocumentClass,
+    type: article.type.isEmpty && article.mepsDocumentId != null ? 'PublicationArticle' : article.type,
+    imageNameFragment: '',
+    hasVideo: article.hasVideo,
+    imageOverride: article.imageLsr?.path ?? article.imageLss?.path ?? article.imagePnr?.path ?? '',
+  );
 }

@@ -1,3 +1,4 @@
+import 'package:everary/features/library/widgets/rectangle_publication_item.dart' show ThumbnailRow;
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/features/study/collections_page.dart';
@@ -178,28 +179,27 @@ class _PlaylistsPageState extends State<PlaylistsPage> {
                         ),
                         itemBuilder: (BuildContext context, int index) {
                           Playlist playlist = filteredPlaylists[index];
+                          final ThumbnailRow row = ThumbnailRow(itemHeight);
                           return Material(
                             clipBehavior: Clip.antiAlias,
                             color: EverarySettings().isNewDesign ? Colors.transparent : (Theme.of(context).brightness == Brightness.dark 
                                 ? AppColors.grey292929 
                                 : AppColors.white),
-                            child: InkWell(
+                            child: row.box(InkWell(
                               onTap: () async {
                                 await showPage(PlaylistPage(playlist: playlist));
                                 initPlaylist();
                               },
+                              borderRadius: row.radius,
                               child: Stack(
                                 children: [
                                   Row(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Padding(
-                                        padding: EdgeInsets.all(AppDimensions.thumbnailInset(itemHeight)),
-                                        child: PlaylistThumbnail(playlist: playlist, size: itemHeight - 2 * AppDimensions.thumbnailInset(itemHeight)),
-                                      ),
+                                      row.thumbnail(PlaylistThumbnail(playlist: playlist, size: row.thumb)),
                                       Expanded(
                                         child: Padding(
-                                          padding: const EdgeInsetsDirectional.only(start: 8.0, end: 25.0, top: 4.0, bottom: 4.0),
+                                          padding: EdgeInsetsDirectional.only(start: 8.0 + row.inset, end: 25.0, top: 4.0, bottom: 4.0),
                                           child: Text(
                                             playlist.name,
                                             style: TextStyle(
@@ -241,7 +241,7 @@ class _PlaylistsPageState extends State<PlaylistsPage> {
                                   ),
                                 ],
                               ),
-                            ),
+                            )),
                           );
                         },
                       ),

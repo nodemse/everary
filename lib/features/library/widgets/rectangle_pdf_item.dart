@@ -1,3 +1,5 @@
+import 'package:everary/features/settings/personalization.dart';
+import 'package:everary/features/library/widgets/rectangle_publication_item.dart' show ThumbnailRow;
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
 
@@ -36,43 +38,41 @@ class RectanglePdfItem extends StatelessWidget {
         ? '${formatYear(pdf.year, localeCode: pdf.mepsLanguage.getSafeLocale())} · ${pdf.keySymbol}'
         : pdf.keySymbol;
 
+    final ThumbnailRow row = ThumbnailRow(itemHeight);
+
     return RepaintBoundary(
       child: Material(
         color: jw ? Colors.transparent : (isDark ? AppColors.grey292929 : AppColors.white),
-        child: InkWell(
+        child: row.box(InkWell(
           onTap: () => showPage(PdfViewerPage(pdf: pdf)),
+          borderRadius: row.radius,
           child: SizedBox(
-            height: itemHeight,
+            height: row.height,
             child: Stack(
               children: [
                 Row(
                   children: [
-                    SizedBox(
-                      height: itemHeight,
-                      width: itemHeight,
-                      child: jw
-                          ? Padding(
-                              padding: EdgeInsets.all(AppDimensions.thumbnailInset(itemHeight)),
-                              child: ClipRRect(
+                    row.thumbnail(
+                      jw
+                          ? ClipRRect(
                                 borderRadius: BorderRadius.circular(kRoundedBorderRadius),
                                 child: ImageCachedWidget(
                                   imageUrl: null,
                                   icon: pdf.category?.icon ?? JwIcons.document,
-                                  height: itemHeight,
-                                  width: itemHeight,
+                                  height: row.thumb,
+                                  width: row.thumb,
                                 ),
-                              ),
-                            )
+                              )
                           : ImageCachedWidget(
                               imageUrl: null,
                               icon: pdf.category?.icon ?? JwIcons.document,
-                              height: itemHeight,
-                              width: itemHeight,
+                              height: row.thumb,
+                              width: row.thumb,
                             ),
                     ),
                     Expanded(
                       child: Padding(
-                        padding: EdgeInsetsDirectional.only(start: jw ? 10 : 6, end: 25.0, top: jw ? 2 : 4, bottom: 2.0),
+                        padding: EdgeInsetsDirectional.only(start: (jw ? 10 : 6) + row.inset, end: 25.0, top: jw ? 2 : 4, bottom: 2.0),
                         child: Column(
                           mainAxisAlignment: jw ? MainAxisAlignment.start : MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -86,7 +86,7 @@ class RectanglePdfItem extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                             ),
                             if (jw) const SizedBox(height: AppSpacing.s4) else const Spacer(),
-                            Text(yearSymbol, style: TextStyle(fontSize: 11, color: subtitleColor)),
+                            if (Personalization.showYearSymbol) Text(yearSymbol, style: TextStyle(fontSize: 11, color: subtitleColor)),
                           ],
                         ),
                       ),
@@ -131,7 +131,7 @@ class RectanglePdfItem extends StatelessWidget {
               ],
             ),
           ),
-        ),
+        )),
       ),
     );
   }

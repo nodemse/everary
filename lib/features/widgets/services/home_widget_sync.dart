@@ -1,3 +1,4 @@
+import 'package:everary/app/services/congregation/congregation_service.dart';
 import 'package:everary/features/study/reading_plan.dart';
 import 'package:everary/data/everary/everary_store.dart';
 import 'dart:async';
@@ -184,7 +185,7 @@ class HomeWidgetSync with WidgetsBindingObserver {
       parts.map((e) => (e ?? '').toString().trim()).where((e) => e.isNotEmpty).join(' · ');
 
   Future<void> syncMeeting() async {
-    final congregations = await UserdataDatabase().getCongregations();
+    final congregations = await CongregationService.getMine();
     final congregation = congregations.isEmpty ? null : congregations.first;
 
     if (congregation == null) {

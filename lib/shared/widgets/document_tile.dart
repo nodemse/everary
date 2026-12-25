@@ -1,3 +1,4 @@
+import 'package:everary/features/jwhub/jwhub_docs_api.dart';
 import 'dart:io';
 
 import 'package:collection/collection.dart';
@@ -19,8 +20,6 @@ import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/features/document/models/video_marker.dart';
 import 'package:everary/features/document/widgets/document_dialogs.dart';
 import 'package:everary/i18n/i18n.dart';
-import 'package:everary/data/databases/userdata_database.dart';
-import 'package:everary/data/services/app_data_service.dart';
 import 'package:everary/shared/actions/audio_actions.dart';
 import 'package:everary/shared/actions/favorite_document_actions.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
@@ -180,7 +179,7 @@ class _DocumentTileState extends State<DocumentTile> {
                           height: itemHeight,
                           margin: const EdgeInsetsDirectional.only(end: 10, start: 0),
                           decoration: BoxDecoration(
-                            color: isDark ? AppColors.grey4F4F4F : AppColors.grey8E8E8E,
+                            color: AppColors.coverPlaceholder,
                             borderRadius: BorderRadius.circular(kRoundedBorderRadius),
                           ),
                           child: ClipRRect(
@@ -315,7 +314,7 @@ class _DocumentTileState extends State<DocumentTile> {
     return ValueListenableBuilder<bool>(
       valueListenable: publication.isDownloadedNotifier,
       builder: (context, downloaded, _) {
-        if (!downloaded) return const SizedBox.shrink();
+        if (!downloaded && publication.keySymbol != 'jwdocs') return const SizedBox.shrink();
         return DocumentMarkers(
           keySymbol: publication.keySymbol,
           issueTagNumber: publication.issueTagNumber,
@@ -367,6 +366,14 @@ class _DocumentTileState extends State<DocumentTile> {
         );
       },
     );
+  }
+
+  /// Lien du document à partager.
+  String _documentLink() {
+    final publication = widget.publication;
+    final String language = publication.mepsLanguage.symbol;
+    return (publication.keySymbol == 'jwdocs' ? jwDocsShareLink(widget.mepsDocumentId, language) : null) ??
+        JwOrgUri.document(wtlocale: language, docid: widget.mepsDocumentId, par: null).toString();
   }
 
   Widget _buildPopupMenu(bool isDark, Audio? audio) {
@@ -459,7 +466,7 @@ class _DocumentTileState extends State<DocumentTile> {
         items.add(getCollectionItem(() async => {
           'kind': 'link',
           'title': widget.title,
-          'url': JwOrgUri.document(wtlocale: publication.mepsLanguage.symbol, docid: id, par: null).toString(),
+          'url': _documentLink(),
         }));
 
         items.add(AppPopupMenuItem(
@@ -481,7 +488,7 @@ class _DocumentTileState extends State<DocumentTile> {
           child: Row(children: [const Icon(JwIcons.share), const SizedBox(width: AppSpacing.s8), Text(i18n().action_share)]),
           onTap: () {
             final String uri = publication.documentsManager == null
-                ? JwOrgUri.document(wtlocale: publication.mepsLanguage.symbol, docid: id, par: null).toString()
+                ? _documentLink()
                 : publication.documentsManager!.getDocumentFromMepsDocumentId(id).share(hide: true);
 
             showShareDialog(

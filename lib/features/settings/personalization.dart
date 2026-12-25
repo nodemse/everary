@@ -1,4 +1,7 @@
+import 'package:everary/core/ui/everary_theme.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/i18n/i18n.dart';
@@ -20,7 +23,7 @@ class Personalization {
 
   static Future<void> _set(String key, int value) async {
     await AppSharedPreferences().sharedPreferences.setInt('everary_$key', value);
-    changes.value++;
+    _apply();
   }
 
   /// Onglet ouvert au démarrage (index de la barre de navigation).
@@ -40,6 +43,142 @@ class Personalization {
   static Future<void> setPersonalNotes(int value) => _set('personal_notes', value);
   static int get personalTags => _get('personal_tags', 10);
   static Future<void> setPersonalTags(int value) => _set('personal_tags', value);
+
+  // ── Apparence ──
+  static bool get reduceMotion => _get('reduce_motion', 0) == 1;
+  static Future<void> setReduceMotion(bool value) => _set('reduce_motion', value ? 1 : 0);
+
+  // ── Listes ──
+  static bool get showFileSize => _get('show_file_size', 1) == 1;
+  static Future<void> setShowFileSize(bool value) => _set('show_file_size', value ? 1 : 0);
+  static bool get showYearSymbol => _get('show_year_symbol', 1) == 1;
+  static Future<void> setShowYearSymbol(bool value) => _set('show_year_symbol', value ? 1 : 0);
+
+  // ── Accueil ──
+  /// Largeur des tuiles de l'accueil (nouveau design), en pourcentage.
+  static int get tileScale => _get('tile_scale', 100);
+  static Future<void> setTileScale(int value) => _set('tile_scale', value);
+  static int get tileTitleLines => _get('tile_title_lines', 3);
+  static Future<void> setTileTitleLines(int value) => _set('tile_title_lines', value);
+  static bool get homeDividers => _get('home_dividers', 1) == 1;
+  static Future<void> setHomeDividers(bool value) => _set('home_dividers', value ? 1 : 0);
+
+  /// Nombre de lectures proposées dans « Reprendre la lecture ».
+  static int get resumeCount => _get('resume_count', 1);
+  static Future<void> setResumeCount(int value) => _set('resume_count', value);
+
+  // ── Navigation ──
+  static bool get navLabels => _get('nav_labels', 1) == 1;
+  static Future<void> setNavLabels(bool value) => _set('nav_labels', value ? 1 : 0);
+
+  // ── Appareil ──
+  static bool get keepScreenOn => _get('keep_screen_on', 0) == 1;
+  static Future<void> setKeepScreenOn(bool value) async {
+    await _set('keep_screen_on', value ? 1 : 0);
+    applyDeviceSettings();
+  }
+
+  /// 0 : automatique, 1 : portrait, 2 : paysage.
+  static int get orientation => _get('orientation', 0);
+  static Future<void> setOrientation(int value) async {
+    await _set('orientation', value);
+    applyDeviceSettings();
+  }
+
+  static List<DeviceOrientation> get preferredOrientations => switch (orientation) {
+    1 => const [DeviceOrientation.portraitUp],
+    2 => const [DeviceOrientation.landscapeLeft, DeviceOrientation.landscapeRight],
+    _ => const [],
+  };
+
+  static bool get confirmQuit => _get('confirm_quit', 1) == 1;
+  static Future<void> setConfirmQuit(bool value) => _set('confirm_quit', value ? 1 : 0);
+
+  /// Rotation et veille de l'écran : au démarrage, après un changement et à la sortie d'une vidéo.
+  static Future<void> applyDeviceSettings() async {
+    try {
+      await SystemChrome.setPreferredOrientations(preferredOrientations);
+      await WakelockPlus.toggle(enable: keepScreenOn);
+    } catch (_) {
+      // Plateforme sans rotation ou sans gestion de la veille
+    }
+  }
+
+  // ── Lecteurs et confort ──
+  /// Secondes sautées par les boutons retour et avance des lecteurs.
+  static int get seekBack => _get('seek_back', 5);
+  static Future<void> setSeekBack(int value) => _set('seek_back', value);
+  static int get seekForward => _get('seek_forward', 15);
+  static Future<void> setSeekForward(int value) => _set('seek_forward', value);
+
+  /// Salutation en haut de l'accueil.
+  static bool get greeting => _get('greeting', 0) == 1;
+  static Future<void> setGreeting(bool value) => _set('greeting', value ? 1 : 0);
+
+  // ── Couleurs et polices ──
+  /// Couleur d'accent imposée à tous les thèmes (ARGB) ; 0 : celle du thème.
+  static int get accent => _get('accent', 0);
+  static Color? get accentColor => accent == 0 ? null : Color(accent);
+  static Future<void> setAccent(int value) => _setThemed('accent', value);
+
+  // ── Mise en page des documents ──
+  /// Heures de passage dans le cahier « Vie chrétienne et ministère ».
+  static bool get meetingTimes => _get('meeting_times', 1) == 1;
+  static Future<void> setMeetingTimes(bool value) => _set('meeting_times', value ? 1 : 0);
+
+  static bool get hideParagraphNumbers => _get('hide_par_numbers', 0) == 1;
+  static Future<void> setHideParagraphNumbers(bool value) => _setThemed('hide_par_numbers', value ? 1 : 0);
+  static bool get hideIllustrations => _get('hide_images', 0) == 1;
+  static Future<void> setHideIllustrations(bool value) => _setThemed('hide_images', value ? 1 : 0);
+  static bool get dimImages => _get('dim_images', 0) == 1;
+  static Future<void> setDimImages(bool value) => _setThemed('dim_images', value ? 1 : 0);
+
+  /// Règles ajoutées au thème envoyé aux pages de lecture.
+  static String readerCss() {
+    const scope = ':is(#article-center,#article-left,#article-right,#verse-dialog,.article-dialog)';
+    final css = StringBuffer();
+    if (hideParagraphNumbers) css.write('$scope .parNum{display:none !important;}');
+    if (hideIllustrations) css.write('$scope figure{display:none !important;}');
+    if (dimImages) css.write('body.cc-theme--dark img{filter:brightness(.75);}');
+    return css.toString();
+  }
+
+  /// Réglage visible dans le thème ou les documents : les thèmes et les pages ouvertes sont mis à jour.
+  static Future<void> _setThemed(String key, int value) async {
+    await _set(key, value);
+    EveraryThemes.changes.value++;
+  }
+
+  /// Revient aux réglages d'origine (l'ordre des sections des pages est conservé).
+  static Future<void> reset() async {
+    const keys = [
+      'start_tab', 'text_scale', 'thumbnail_scale', 'personal_notes', 'personal_tags', 'reduce_motion',
+      'show_file_size', 'show_year_symbol',
+      'tile_scale', 'tile_title_lines', 'home_dividers', 'resume_count', 'nav_labels',
+      'keep_screen_on', 'orientation', 'confirm_quit',
+      'seek_back', 'seek_forward', 'greeting',
+      'accent', 
+      'hide_par_numbers', 'hide_images', 'dim_images', 'meeting_times',
+    ];
+    for (final key in keys) {
+      await AppSharedPreferences().sharedPreferences.remove('everary_$key');
+    }
+    applyDeviceSettings();
+    _apply();
+    EveraryThemes.changes.value++;
+  }
+
+  /// Les dimensions sont lues pendant la construction des widgets : tout l'arbre est reconstruit.
+  static void _apply() {
+    changes.value++;
+    void rebuild(Element element) {
+      element.markNeedsBuild();
+      element.visitChildren(rebuild);
+    }
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => WidgetsBinding.instance.rootElement?.visitChildren(rebuild));
+    WidgetsBinding.instance.scheduleFrame();
+  }
 
   static String startTabLabel(int index) => switch (index) {
     1 => i18n().navigation_bible,

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/shared/widgets/image_cached_widget.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/features/home/widgets/home_section_title.dart';
 import 'package:flutter/services.dart';
@@ -250,9 +251,6 @@ class HomeFavoriteItemWidget extends StatelessWidget {
           );
     if (pub != null) return HomeSquarePublicationItem(publication: pub, favorite: true);
 
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color backgroundColor = isDark ? AppColors.grey4F4F4F : AppColors.grey8E8E8E;
-
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -292,17 +290,10 @@ class HomeFavoriteItemWidget extends StatelessWidget {
                             width: AppDimensions.itemWidth(),
                             height: AppDimensions.itemImageHeight(),
                           )
-                        : Container(
-                            color: backgroundColor,
+                        : CoverPlaceholder(
+                            icon: JwIcons.publication_video_music,
                             height: AppDimensions.itemImageHeight(),
                             width: AppDimensions.itemWidth(),
-                            child: const Center(
-                              child: Icon(
-                                JwIcons.publication_video_music,
-                                size: 40,
-                                color: AppColors.white,
-                              ),
-                            ),
                           ),
                   ),
 

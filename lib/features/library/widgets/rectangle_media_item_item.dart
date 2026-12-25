@@ -1,3 +1,5 @@
+import 'package:everary/features/settings/personalization.dart';
+import 'package:everary/features/library/widgets/rectangle_publication_item.dart' show ThumbnailRow;
 import 'package:everary/features/study/collections_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
@@ -136,7 +138,7 @@ class RectangleMediaItemItem extends StatelessWidget {
                     ),
                   ),
                 ),
-                if((showSizeLabel || showSize) && media.fileSize != null && media.fileSize! > 0)
+                if(((showSizeLabel && Personalization.showFileSize) || showSize) && media.fileSize != null && media.fileSize! > 0)
                   PositionedDirectional(
                     bottom: hasUpdate ? 0 : (showSize ? 2 : 0),
                     end: 2,
@@ -257,38 +259,36 @@ class RectangleMediaItemItem extends StatelessWidget {
 
     final imageUrl = media.imagePath ?? media.images?.squareImageUrl ?? media.images?.squareFullSizeImageUrl ?? media.images?.wideImageUrl ?? media.images?.wideFullSizeImageUrl ?? '';
 
+    final ThumbnailRow row = ThumbnailRow(itemHeight);
+
     return Material(
       color: itemBackgroundColor,
-      child: InkWell(
+      child: row.box(InkWell(
         onTap: () => media.showPlayer(context),
+        borderRadius: row.radius,
         child: SizedBox(
-          height: itemHeight,
+          height: row.height,
           child: Stack(
             children: [
               // --- Contenu principal (Image + Texte) ---
               Row(
                 children: [
-                  SizedBox(
-                    height: itemHeight,
-                    width: itemHeight,
-                    child: Padding(
-                      padding: EdgeInsets.all(jw ? AppDimensions.thumbnailInset(itemHeight) : 0),
-                      child: ClipRRect(
+                  row.thumbnail(
+                    ClipRRect(
                         borderRadius: BorderRadius.circular(jw ? kRoundedBorderRadius : 0),
                         child: ImageCachedWidget(
                           imageUrl: imageUrl,
                           icon: media is Audio ? JwIcons.headphones__simple : JwIcons.video,
-                          height: jw ? itemHeight - 8 : itemHeight,
-                          width: jw ? itemHeight - 8 : itemHeight,
+                          height: row.thumb,
+                          width: row.thumb,
                         ),
                       ),
-                    ),
                   ),
                   // Texte
                   Expanded(
                     child: Padding(
                       padding: EdgeInsetsDirectional.only(
-                          start: 6.0,
+                          start: 6.0 + row.inset,
                           end: 25.0,
                           top: searchWidget ? 2.0 : 4.0,
                           bottom: 2.0
@@ -300,7 +300,7 @@ class RectangleMediaItemItem extends StatelessWidget {
                           if(searchWidget)
                             Text(
                               media.getCategoryName(),
-                              style: TextStyle(fontSize: 12, color: subtitleColor),
+                              style: TextStyle(fontSize: 12, color: subtitleColor, height: 1.1),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               textAlign: TextAlign.start, // S'assurer de l'alignement
@@ -316,9 +316,9 @@ class RectangleMediaItemItem extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                           ),
                           const Spacer(),
-                          Text(
+                          if (Personalization.showYearSymbol) Text(
                             '${formatYear(formatDateTime(media.lastModified ?? media.firstPublished.toString()).year)} · ${media.keySymbol}',
-                            style: TextStyle(fontSize: 11, color: subtitleColor),
+                            style: TextStyle(fontSize: 11, color: subtitleColor, height: 1.2),
                           ),
                         ],
                       ),
@@ -366,11 +366,11 @@ class RectangleMediaItemItem extends StatelessWidget {
               buildNoteIndicator(context),
 
               // Barre de progression
-              buildProgressBar(itemHeight, greyColor),
+              buildProgressBar(row.thumb + row.inset, greyColor),
             ],
           ),
         ),
-      ),
+      )),
     );
   }
 }

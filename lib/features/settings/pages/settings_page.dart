@@ -1,3 +1,5 @@
+import 'package:everary/features/settings/settings_search.dart';
+import 'package:everary/features/settings/settings_options.dart';
 import 'package:everary/features/settings/personalization_page.dart';
 import 'package:everary/features/study/prep_reminder.dart';
 import 'package:everary/features/study/read_aloud.dart';
@@ -28,6 +30,7 @@ import 'package:everary/app/services/system/path_service.dart';
 import 'package:everary/app/services/system/secondary_display_service.dart';
 import 'package:everary/app/services/system/rear_display_service.dart';
 import 'package:everary/app/shell/app_page.dart';
+import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
 import 'package:everary/app/shell/main_app_bar.dart';
 import 'package:everary/app/startup/auto_update.dart';
 import 'package:everary/core/constants/constants.dart';
@@ -60,9 +63,59 @@ import 'package:everary/shared/widgets/settings_widget.dart';
 import 'package:everary/shared/widgets/state_widgets.dart';
 import 'package:everary/shared/widgets/app_switch.dart';
 
+enum SettingsCategory {
+  appearance(JwIcons.image),
+  navigation(JwIcons.home),
+  reading(JwIcons.document),
+  media(JwIcons.play_circle),
+  languages(JwIcons.language),
+  notifications(JwIcons.bell),
+  network(JwIcons.cloud_arrow_down),
+  data(JwIcons.cloud),
+  tools(JwIcons.lock),
+  storage(JwIcons.trash),
+  about(JwIcons.information_circle);
+
+  const SettingsCategory(this.icon);
+  final IconData icon;
+
+  String get title => switch (this) {
+        appearance => i18n().set_cat_appearance,
+        navigation => i18n().set_cat_navigation,
+        reading => i18n().set_cat_reading,
+        media => i18n().set_cat_media,
+        languages => i18n().set_cat_languages,
+        notifications => i18n().set_cat_notifications,
+        network => i18n().set_cat_network,
+        data => i18n().set_cat_data,
+        tools => i18n().set_cat_tools,
+        storage => i18n().set_cat_storage,
+        about => i18n().set_cat_about,
+      };
+
+  String get subtitle => switch (this) {
+        appearance => i18n().set_cat_appearance_sub,
+        navigation => i18n().set_cat_navigation_sub,
+        reading => i18n().set_cat_reading_sub,
+        media => i18n().set_cat_media_sub,
+        languages => i18n().set_cat_languages_sub,
+        notifications => i18n().set_cat_notifications_sub,
+        network => i18n().set_cat_network_sub,
+        data => i18n().set_cat_data_sub,
+        tools => i18n().set_cat_tools_sub,
+        storage => i18n().set_cat_storage_sub,
+        about => i18n().set_cat_about_sub,
+      };
+}
+
 class SettingsPage extends StatefulWidget {
   final String? scrollToSection; // Paramètre optionnel pour le scroll
-  const SettingsPage({super.key, this.scrollToSection});
+
+  /// Rubrique affichée ; sans elle, la liste des rubriques.
+  final SettingsCategory? category;
+  /// Titre du réglage à montrer (venu de la recherche).
+  final String? highlight;
+  const SettingsPage({super.key, this.scrollToSection, this.category, this.highlight});
 
   @override
   _SettingsPageState createState() => _SettingsPageState();
@@ -76,6 +129,9 @@ class _SettingsPageState extends State<SettingsPage>
   final GlobalKey _cellularStreamSectionKey = GlobalKey();
   final GlobalKey _cellularDownloadSectionKey = GlobalKey();
   final GlobalKey _offlineModeSectionKey = GlobalKey();
+
+  // Les liens vers un paramètre précis visent tous la rubrique réseau
+  SettingsCategory? get _category => widget.category ?? (widget.scrollToSection != null ? SettingsCategory.network : null);
 
   // Identifiant du paramètre actuellement mis en surbrillance
   String? _highlightedSection;
@@ -898,7 +954,17 @@ class _SettingsPageState extends State<SettingsPage>
     final double contentpadding = AppDimensions.getContentPadding();
 
     return AppPage(
-      appBar: MainAppBar(title: i18n().navigation_settings),
+      appBar: MainAppBar(
+        title: _category?.title ?? i18n().navigation_settings,
+        actions: [
+          if (_category == null)
+            IconTextButton(
+              text: i18n().set_search,
+              icon: const Icon(JwIcons.magnifying_glass),
+              onPressed: (_) => showPage(const SettingsSearchPage()),
+            ),
+        ],
+      ),
       body: Center(
         child: ConstrainedBox(
           constraints: BoxConstraints(maxWidth: kMaxMenuItemWidth),
@@ -907,9 +973,12 @@ class _SettingsPageState extends State<SettingsPage>
               controller: _scrollController,
               padding: EdgeInsets.all(contentpadding),
               physics: const ClampingScrollPhysics(),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: _buildItems(),
+              child: SettingsHighlight(
+                title: widget.highlight,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: _buildItems(_category),
+                ),
               ),
             ),
           ),
@@ -918,8 +987,7 @@ class _SettingsPageState extends State<SettingsPage>
     );
   }
 
-  List<Widget> _buildItems() {
-    return [
+  List<Widget> _colorsItems() => [
       SettingsSectionHeader(i18n().settings_appearance_display_upper),
       SettingsTile(
         title: i18n().settings_appearance,
@@ -982,34 +1050,9 @@ class _SettingsPageState extends State<SettingsPage>
         color: _bibleSelectedColor!,
         onTap: () => showColorSelectionDialog(false),
       ),
-      SettingsTile(
-        title: i18n().settings_show_preaching_tab,
-        subtitle: i18n().settings_show_preaching_tab_subtitle,
-        trailing: ValueListenableBuilder<bool>(
-          valueListenable: EverarySettings().showPreachingTab,
-          builder: (context, value, _) => AppSwitch(
-            value: value,
-            onChanged: (bool newValue) {
-              AppSharedPreferences().setShowPreachingTab(newValue);
-              EverarySettings().showPreachingTab.value = newValue;
-            },
-          ),
-        ),
-      ),
-      SettingsTile(
-        title: i18n().settings_show_search_tab,
-        subtitle: i18n().settings_show_search_tab_subtitle,
-        trailing: ValueListenableBuilder<bool>(
-          valueListenable: EverarySettings().showSearchTab,
-          builder: (context, value, _) => AppSwitch(
-            value: value,
-            onChanged: (bool newValue) {
-              AppSharedPreferences().setShowSearchTab(newValue);
-              EverarySettings().showSearchTab.value = newValue;
-            },
-          ),
-        ),
-      ),
+      ];
+
+  List<Widget> _themeItems() => [
       SettingsTile(
         title: i18n().perso_title,
         subtitle: i18n().perso_subtitle,
@@ -1024,16 +1067,25 @@ class _SettingsPageState extends State<SettingsPage>
           builder: (context, _, _) => Text(EveraryThemes.current.label, style: TextStyle(color: Theme.of(context).primaryColor)),
         ),
       ),
+      ];
+
+  List<Widget> _lockItems() => [
       SettingsTile(
         title: i18n().lock_title,
         subtitle: i18n().lock_subtitle,
         onTap: () => showPage(const LockPage()),
       ),
+      ];
+
+  List<Widget> _backupItems() => [
       SettingsTile(
         title: i18n().bk_title,
         subtitle: i18n().bk_subtitle,
         onTap: () => showPage(const AutoBackupPage()),
       ),
+      ];
+
+  List<Widget> _widgetsItems() => [
       // Widgets de l'écran d'accueil (mobile uniquement) : rangés avec l'apparence
       if (HomeWidgetService().isSupported)
         SettingsTile(
@@ -1049,9 +1101,9 @@ class _SettingsPageState extends State<SettingsPage>
         subtitle: 'Écrire une publication avec le JWPub Creator et générer un fichier .jwpub',
         onTap: () => showPage(const JwpubCreatorPage()),
       ),
+      ];
 
-      const Divider(),
-
+  List<Widget> _videoItems() => [
       if (isDesktop() || _availableDisplays.isNotEmpty) ...[
         SettingsSectionHeader(i18n().settings_video_display_uppercase),
         SettingsTile(
@@ -1194,8 +1246,9 @@ class _SettingsPageState extends State<SettingsPage>
           },
         ),
       ],
+      ];
 
-      SettingsSectionHeader(i18n().settings_menu_display_upper),
+  List<Widget> _menuItems() => [
       SettingsTile(
         title: i18n().settings_show_publication_description,
         subtitle: i18n().settings_show_publication_description_subtitle,
@@ -1245,10 +1298,9 @@ class _SettingsPageState extends State<SettingsPage>
           subtitle: i18n().tts_voice_subtitle,
           onTap: () => showPage(VoicePage(language: EverarySettings().libraryLanguage.value.primaryIetfCode ?? '')),
         ),
+      ];
 
-      const Divider(),
-
-      SettingsSectionHeader(i18n().settings_languages_upper),
+  List<Widget> _langItems() => [
       SettingsTile(
         title: i18n().settings_language_app,
         subtitle: _selectedLocaleVernacular,
@@ -1273,8 +1325,9 @@ class _SettingsPageState extends State<SettingsPage>
           );
         },
       ),
-      const Divider(),
+      ];
 
+  List<Widget> _cloudItems() => [
       SettingsSectionHeader(i18n().settings_cloud_userdata_upper),
       SettingsTile(
         title: i18n().settings_cloud_userdata_import,
@@ -1337,10 +1390,9 @@ class _SettingsPageState extends State<SettingsPage>
         trailing: const Icon(JwIcons.trash),
         onTap: () => handleResetUserdata(context),
       ),
+      ];
 
-      const Divider(),
-
-      SettingsSectionHeader(i18n().settings_notifications_upper),
+  List<Widget> _notifItems() => [
       SettingsTile(
         title: i18n().settings_notifications_daily_text,
         subtitle: i18n().settings_notifications_hour(
@@ -1484,10 +1536,9 @@ class _SettingsPageState extends State<SettingsPage>
           },
         ),
       ),
+      ];
 
-      const Divider(),
-
-      SettingsSectionHeader(i18n().settings_category_download_uppercase),
+  List<Widget> _downloadItems() => [
 
       _highlightable(
         id: 'stream_cellular',
@@ -1545,9 +1596,9 @@ class _SettingsPageState extends State<SettingsPage>
           ),
         ),
       ),
+      ];
 
-      const Divider(),
-
+  List<Widget> _playlistItems() => [
       SettingsSectionHeader(i18n().settings_category_playlists_uppercase),
       SettingsTile(
         title: i18n().settings_start_action,
@@ -1569,9 +1620,9 @@ class _SettingsPageState extends State<SettingsPage>
             : i18n().action_continue,
         onTap: showPlaylistEndActionSelectionDialog,
       ),
+      ];
 
-      const Divider(),
-
+  List<Widget> _legalItems() => [
       SettingsSectionHeader(i18n().settings_category_legal_uppercase),
       SettingsTile(
         title: i18n().terms_title,
@@ -1591,10 +1642,9 @@ class _SettingsPageState extends State<SettingsPage>
           );
         },
       ),
+      ];
 
-      const Divider(),
-
-      SettingsSectionHeader(i18n().settings_cache_upper),
+  List<Widget> _cacheItems() => [
       SettingsTile(
         title: i18n().action_clear_cache,
         trailing: Text(formatFileSize(cacheSize)),
@@ -1642,9 +1692,9 @@ class _SettingsPageState extends State<SettingsPage>
             }
           },
         ),
+      ];
 
-      const Divider(),
-
+  List<Widget> _aboutItems() => [
       SettingsSectionHeader(i18n().settings_about_uppercase),
       SettingsTile(
         title: i18n().settings_application_version,
@@ -1678,6 +1728,32 @@ class _SettingsPageState extends State<SettingsPage>
           ),
         ),
       ),
-    ];
-  }
+      ];
+
+  List<Widget> _buildItems(SettingsCategory? category) => switch (category) {
+        null => _categoryTiles(),
+        SettingsCategory.appearance => [..._themeItems(), ..._colorsItems()],
+        SettingsCategory.navigation => const [NavigationOptions()],
+        SettingsCategory.reading => [const ReadingOptions(), ..._menuItems()],
+        SettingsCategory.media => [const MediaOptions(), ..._playlistItems(), ..._videoItems()],
+        SettingsCategory.languages => _langItems(),
+        SettingsCategory.notifications => _notifItems(),
+        SettingsCategory.network => _downloadItems(),
+        SettingsCategory.data => [..._cloudItems(), const Divider(), ..._backupItems()],
+        SettingsCategory.tools => [..._lockItems(), ..._widgetsItems()],
+        SettingsCategory.storage => _cacheItems(),
+        SettingsCategory.about => [..._aboutItems(), const Divider(), ..._legalItems()],
+      };
+
+  List<Widget> _categoryTiles() => [
+        for (final category in SettingsCategory.values)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: Icon(category.icon),
+            title: Text(category.title),
+            subtitle: Text(category.subtitle),
+            trailing: const Icon(JwIcons.chevron_right),
+            onTap: () => showPage(SettingsPage(category: category)),
+          ),
+      ];
 }

@@ -1,4 +1,7 @@
+import 'package:everary/features/settings/personalization.dart';
 import 'package:everary/features/study/collections_page.dart';
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:everary/app/services/config/settings_service.dart';
@@ -13,6 +16,42 @@ import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/publication_actions.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
 import 'package:everary/shared/widgets/multi_value_listenable_builder.dart';
+
+/// Mise en page commune des lignes « vignette + texte » : la zone cliquable (et sa surbrillance)
+/// commence au bord de la vignette et en prend la hauteur (un peu plus sur petit écran, pour le texte).
+class ThumbnailRow {
+  /// Hauteur minimale nécessaire au texte d'une ligne.
+  static const double _minTextHeight = 68;
+
+  final double itemHeight;
+
+  /// Marge autour de la vignette (nulle dans l'ancien design).
+  final double inset;
+
+  ThumbnailRow(this.itemHeight, {bool enabled = true}) : inset = enabled ? AppDimensions.thumbnailInset(itemHeight) : 0;
+
+  /// Côté de la vignette.
+  double get thumb => itemHeight - 2 * inset;
+
+  double get _vertical => math.min(inset, math.max(0, (itemHeight - _minTextHeight) / 2));
+
+  /// Hauteur de la zone cliquable.
+  double get height => itemHeight - 2 * _vertical;
+
+  BorderRadius get radius => BorderRadius.circular(inset > 0 ? kRoundedBorderRadius : 0);
+
+  /// Entoure la zone cliquable : la place occupée par la ligne ne change pas.
+  Widget box(Widget child) => Padding(
+        padding: EdgeInsetsDirectional.only(start: inset, top: _vertical, bottom: _vertical),
+        child: child,
+      );
+
+  Widget thumbnail(Widget child) => SizedBox(
+        width: thumb,
+        height: height,
+        child: Center(child: SizedBox.square(dimension: thumb, child: child)),
+      );
+}
 
 class RectanglePublicationItem extends StatefulWidget {
   final Publication publication;
@@ -61,7 +100,7 @@ class _RectanglePublicationItemState extends State<RectanglePublicationItem> {
 
   void _computeStatic() {
     final pub = widget.publication;
-    _yearSymbol = '${formatYear(pub.year, localeCode: pub.mepsLanguage.getSafeLocale())} · ${pub.keySymbol}';
+    _yearSymbol = pub.listSubtitle;
     _categoryName = widget.searchWidget ? pub.category.getName() : '';
   }
 
@@ -116,6 +155,7 @@ class _RectanglePublicationItemState extends State<RectanglePublicationItem> {
     final bool hasCoverTitle = pub.coverTitle.isNotEmpty;
 
     final double startPadding = 6 + (isWorkShip ? 4 : 0) + (jwList ? 4 : 0);
+    final ThumbnailRow row = ThumbnailRow(itemHeight, enabled: jw && !isWorkShip);
     final double topPadding = hasIssueTitle || widget.searchWidget || isWorkShip ? 2 : 4;
 
     final TextStyle titleStyle = (isWorkShip || jw)
@@ -123,48 +163,44 @@ class _RectanglePublicationItemState extends State<RectanglePublicationItem> {
         : TextStyle(height: 1.2, fontSize: isDefaultHeight ? 14.5 : 14, color: theme.secondaryHeaderColor);
     final TextStyle contextStyle = isWorkShip
         ? TextStyle(fontSize: 12, color: subtitleColor, height: 1.1)
-        : TextStyle(fontSize: isDefaultHeight ? 11 : 10, color: subtitleColor);
+        : TextStyle(fontSize: isDefaultHeight ? 11 : 10, color: subtitleColor, height: 1.2);
 
     // RepaintBoundary : un item qui change (progression, favori) ne repeint pas les voisins
     return RepaintBoundary(
       child: Material(
         color: background,
-        child: InkWell(
+        child: row.box(InkWell(
           onTap: widget.onTap ?? () => pub.showMenu(context, showDownloadDialog: false),
+          borderRadius: row.radius,
           child: SizedBox(
-            height: itemHeight,
+            height: row.height,
             child: Stack(
               children: [
                 Row(
                   children: [
-                    SizedBox(
-                      height: itemHeight,
-                      width: itemHeight,
+                    row.thumbnail(
                       // Vignette arrondie : nouveau design, et toujours sur la page Culte (isWorkShip)
-                      child: (jw || isWorkShip)
-                          ? Padding(
-                              // Page Culte : vignette pleine taille, comme les tuiles de réunion (DocumentTile)
-                              padding: EdgeInsets.all(isWorkShip ? 0 : AppDimensions.thumbnailInset(itemHeight)),
-                              child: ClipRRect(
+                      (jw || isWorkShip)
+                          // Page Culte : vignette pleine taille, comme les tuiles de réunion (DocumentTile)
+                          ? ClipRRect(
                                 borderRadius: BorderRadius.circular(kRoundedBorderRadius),
                                 child: ImageCachedWidget(
                                   imageUrl: pub.imageSqr,
                                   icon: pub.category.icon,
-                                  height: itemHeight,
-                                  width: itemHeight,
+                                  height: row.thumb,
+                                  width: row.thumb,
                                 ),
-                              ),
-                            )
+                              )
                           : ImageCachedWidget(
                               imageUrl: pub.imageSqr,
                               icon: pub.category.icon,
-                              height: itemHeight,
-                              width: itemHeight,
+                              height: row.thumb,
+                              width: row.thumb,
                             ),
                     ),
                     Expanded(
                       child: Padding(
-                        padding: EdgeInsetsDirectional.only(start: startPadding, end: 25.0, top: topPadding, bottom: 2.0),
+                        padding: EdgeInsetsDirectional.only(start: startPadding + row.inset, end: 25.0, top: topPadding, bottom: 2.0),
                         child: Column(
                           mainAxisAlignment: jwList ? MainAxisAlignment.start : MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -181,7 +217,7 @@ class _RectanglePublicationItemState extends State<RectanglePublicationItem> {
                             if (!hasIssueTitle && !hasCoverTitle)
                               Text(pub.title, style: titleStyle, maxLines: 2, overflow: TextOverflow.ellipsis),
                             if (jwList) const SizedBox(height: AppSpacing.s4) else const Spacer(),
-                            Text(_yearSymbol, style: TextStyle(fontSize: 11, color: subtitleColor)),
+                            if (Personalization.showYearSymbol) Text(_yearSymbol, style: TextStyle(fontSize: 11, color: subtitleColor, height: 1.2)),
                           ],
                         ),
                       ),
@@ -190,11 +226,11 @@ class _RectanglePublicationItemState extends State<RectanglePublicationItem> {
                 ),
                 _buildPopupMenu(context, greyColor),
                 PublicationDynamicButton(publication: pub, showSize: widget.showSize, greyColor: greyColor, favorite: widget.favorite),
-                PublicationProgressBar(publication: pub, itemHeight: itemHeight, greyColor: greyColor),
+                PublicationProgressBar(publication: pub, itemHeight: row.thumb + row.inset, greyColor: greyColor),
               ],
             ),
           ),
-        ),
+        )),
       ),
     );
   }
@@ -257,7 +293,7 @@ class PublicationDynamicButton extends StatelessWidget {
                     ),
                   ),
                 ),
-              if (showSizeLabel || showSize)
+              if ((showSizeLabel && Personalization.showFileSize && publication.size > 0) || showSize)
               PositionedDirectional(
                 bottom: hasUpdate ? 0 : (showSize ? 2 : 0),
                 end: 2,

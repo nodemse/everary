@@ -36,6 +36,7 @@ import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/utils/platform_utils.dart';
 import 'package:everary/core/webview/webview_utils.dart';
 import 'package:everary/features/audio/controllers/media_player.dart';
+import 'package:everary/features/jwhub/jwhub_service.dart';
 import 'package:everary/features/secondary_display/secondary_display_screen.dart';
 import 'package:everary/features/rear_display/rear_display_app.dart';
 import 'package:everary/i18n/i18n.dart';
@@ -242,7 +243,15 @@ Future<void> _initializeServices(bool isMainWindow) async {
     if (!isWeb()) DeeplinkService().initialize(),
     EverarySettings().initialize(),
     windowsWebViewEnvironment,
+    if (isMainWindow) _preloadJwHubAccount(),
   ]);
+}
+
+/// La bannière de la page Personnel affiche ainsi la photo dès sa première image.
+Future<void> _preloadJwHubAccount() async {
+  await JwHubService.instance.ready;
+  final photo = JwHubService.instance.photoFile;
+  if (photo != null) FileImage(photo).resolve(ImageConfiguration.empty);
 }
 
 Future<void> _handleNotificationLaunch() async {

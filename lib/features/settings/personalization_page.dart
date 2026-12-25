@@ -1,4 +1,5 @@
-import 'package:everary/core/storage/app_shared_preferences.dart';
+import 'package:everary/shared/widgets/app_switch.dart';
+import 'package:everary/shared/widgets/settings_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
@@ -10,84 +11,161 @@ import 'package:everary/shared/dialogs/app_dialogs.dart';
 import 'package:everary/shared/layout/page_layout.dart';
 import 'package:everary/shared/widgets/everary_ui.dart';
 
-class PersonalizationPage extends StatelessWidget {
-  const PersonalizationPage({super.key});
+/// Ligne de réglage à choix unique, dans un dialogue.
+Widget settingChoice(BuildContext context, String title, int value, List<int> values, String Function(int) label, Future<void> Function(int) save) {
+  return SettingsTile(
+    title: title,
+    subtitle: label(value),
+    onTap: () => showAppDialog(
+      context: context,
+      titleText: title,
+      buttonAxisAlignment: MainAxisAlignment.end,
+      content: RadioGroup<int>(
+        groupValue: value,
+        onChanged: (selected) {
+          if (selected == null) return;
+          save(selected);
+          Navigator.of(context, rootNavigator: true).pop();
+        },
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final option in values)
+              Material(
+                color: Colors.transparent,
+                child: RadioListTile<int>(title: Text(label(option)), value: option),
+              ),
+          ],
+        ),
+      ),
+      buttons: [AppDialogButton(label: i18n().action_cancel.toUpperCase())],
+    ),
+  );
+}
 
-  Widget _choice(BuildContext context, String title, int value, List<int> values, String Function(int) label, Future<void> Function(int) save) {
-    return ListTile(
-      title: Text(title),
-      subtitle: Text(label(value)),
+const List<int> _accents = [
+  0, 0xFF3F7FD6, 0xFF00897B, 0xFF43A047, 0xFF8E6CD0, 0xFFD6457F, 0xFFE53935, 0xFFEF6C00, 0xFFC79400, 0xFF8D6E63, 0xFF607D8B,
+];
+
+/// Choix de la couleur d'accent parmi des pastilles.
+Widget _accentTile(BuildContext context) => SettingsTile(
+      title: i18n().set_accent,
+      trailing: CircleAvatar(radius: 12, backgroundColor: Personalization.accentColor ?? Theme.of(context).primaryColor),
       onTap: () => showAppDialog(
         context: context,
-        titleText: title,
+        titleText: i18n().set_accent,
+        useHorizontalPadding: true,
         buttonAxisAlignment: MainAxisAlignment.end,
-        content: RadioGroup<int>(
-          groupValue: value,
-          onChanged: (selected) {
-            if (selected == null) return;
-            save(selected);
-            Navigator.of(context, rootNavigator: true).pop();
-          },
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (final option in values)
-                Material(
-                  color: Colors.transparent,
-                  child: RadioListTile<int>(title: Text(label(option)), value: option),
+        content: Wrap(
+          spacing: 12,
+          runSpacing: 12,
+          children: [
+            for (final color in _accents)
+              InkWell(
+                customBorder: const CircleBorder(),
+                onTap: () {
+                  Personalization.setAccent(color);
+                  Navigator.of(context, rootNavigator: true).pop();
+                },
+                child: CircleAvatar(
+                  radius: 20,
+                  backgroundColor: color == 0 ? Theme.of(context).dividerColor : Color(color),
+                  child: Personalization.accent == color
+                      ? const Icon(JwIcons.check, color: Colors.white)
+                      : color == 0
+                          ? const Icon(JwIcons.arrows_circular)
+                          : null,
                 ),
-            ],
-          ),
+              ),
+          ],
         ),
         buttons: [AppDialogButton(label: i18n().action_cancel.toUpperCase())],
       ),
     );
-  }
+
+class PersonalizationPage extends StatelessWidget {
+  const PersonalizationPage({super.key, this.highlight});
+
+  /// Titre du réglage à montrer.
+  final String? highlight;
+
+  Widget _toggle(String title, bool value, Future<void> Function(bool) save) => SettingsTile(
+        title: title,
+        onTap: () => save(!value),
+        trailing: AppSwitch(value: value, onChanged: save),
+      );
+
+  Widget _header(String title) => SettingsSectionHeader(title.toUpperCase());
+
+  void _confirmReset(BuildContext context) => showAppDialog(
+        context: context,
+        titleText: i18n().perso_reset,
+        buttonAxisAlignment: MainAxisAlignment.end,
+        content: const SizedBox.shrink(),
+        buttons: [
+          AppDialogButton(label: i18n().action_cancel.toUpperCase()),
+          AppDialogButton(label: 'OK', onPressed: (_) => Personalization.reset()),
+        ],
+      );
 
   @override
   Widget build(BuildContext context) {
+    String percent(int v) => '$v %';
+    String count(int v) => '$v';
+
     return EveraryPage(
       title: i18n().perso_title,
-      body: ValueListenableBuilder<int>(
+      body: SettingsHighlight(
+        title: highlight,
+        child: ValueListenableBuilder<int>(
         valueListenable: Personalization.changes,
-        builder: (context, _, _) => ListView(
+        // Tout est construit d'un coup : un réglage cherché peut être atteint où qu'il soit
+        builder: (context, _, _) => SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _choice(
-              context,
-              i18n().perso_start_tab,
-              Personalization.startTab,
-              [0, 1, 2, 3, if (EverarySettings().showPreachingTab.value) 4, 5],
-              Personalization.startTabLabel,
-              Personalization.setStartTab,
-            ),
-            _choice(context, i18n().perso_text_size, Personalization.textScale, const [85, 100, 115, 130], (v) => '$v %', Personalization.setTextScale),
-            _choice(context, i18n().perso_thumbnail_size, Personalization.thumbnailScale, const [85, 100, 115, 130], (v) => '$v %', Personalization.setThumbnailScale),
-            _choice(context, i18n().perso_notes_count, Personalization.personalNotes, const [2, 4, 6, 10, 20], (v) => '$v', Personalization.setPersonalNotes),
-            _choice(context, i18n().perso_tags_count, Personalization.personalTags, const [5, 10, 20, 50], (v) => '$v', Personalization.setPersonalTags),
-            // Onglets de la barre du bas
-            for (final (label, notifier, save) in [
-              (i18n().settings_show_preaching_tab, EverarySettings().showPreachingTab, AppSharedPreferences().setShowPreachingTab),
-              (i18n().settings_show_search_tab, EverarySettings().showSearchTab, AppSharedPreferences().setShowSearchTab),
-            ])
-              ValueListenableBuilder<bool>(
-                valueListenable: notifier,
-                builder: (context, value, _) => SwitchListTile(
-                  title: Text(label),
-                  value: value,
-                  onChanged: (newValue) {
-                    save(newValue);
-                    notifier.value = newValue;
-                  },
-                ),
-              ),
-            const Divider(),
+            _header(i18n().perso_section_appearance),
+            settingChoice(context, i18n().perso_text_size, Personalization.textScale, const [70, 85, 90, 100, 110, 115, 130, 150], percent, Personalization.setTextScale),
+            _toggle(i18n().perso_reduce_motion, Personalization.reduceMotion, Personalization.setReduceMotion),
+
+            _accentTile(context),
+
+            _header(i18n().perso_section_lists),
+            settingChoice(context, i18n().perso_thumbnail_size, Personalization.thumbnailScale, const [70, 85, 100, 115, 130, 150], percent, Personalization.setThumbnailScale),
+            _toggle(i18n().perso_file_size, Personalization.showFileSize, Personalization.setShowFileSize),
+            _toggle(i18n().perso_year_symbol, Personalization.showYearSymbol, Personalization.setShowYearSymbol),
+
+            _header(i18n().navigation_home),
+            _toggle(i18n().set_greeting, Personalization.greeting, Personalization.setGreeting),
+            if (EverarySettings().isNewDesign) ...[
+              settingChoice(context, i18n().perso_tile_size, Personalization.tileScale, const [60, 75, 85, 100, 120, 140], percent, Personalization.setTileScale),
+              _toggle(i18n().perso_home_dividers, Personalization.homeDividers, Personalization.setHomeDividers),
+            ],
+            settingChoice(context, i18n().perso_tile_title_lines, Personalization.tileTitleLines, const [1, 2, 3, 4], count, Personalization.setTileTitleLines),
+            settingChoice(context, i18n().perso_resume_count, Personalization.resumeCount, const [0, 1, 2, 3, 5, 10], (v) => v == 0 ? i18n().label_off : '$v', Personalization.setResumeCount),
+
+            _header(i18n().navigation_personal),
+            settingChoice(context, i18n().perso_notes_count, Personalization.personalNotes, const [2, 4, 6, 10, 20], count, Personalization.setPersonalNotes),
+            settingChoice(context, i18n().perso_tags_count, Personalization.personalTags, const [5, 10, 20, 50], count, Personalization.setPersonalTags),
+
+            _header(i18n().perso_section_pages),
             for (final layout in [PageLayout.home, PageLayout.online, PageLayout.library, PageLayout.personal, PageLayout.predication, PageLayout.worship])
               ListTile(
                 title: Text('${i18n().layout_customize} · ${layout.title}'),
                 trailing: const Icon(JwIcons.chevron_right),
                 onTap: () => showPage(CustomizeLayoutPage(layout)),
               ),
+
+            const Divider(),
+            ListTile(
+              title: Text(i18n().perso_reset),
+              trailing: const Icon(JwIcons.arrows_circular),
+              onTap: () => _confirmReset(context),
+            ),
           ],
+          ),
+        ),
         ),
       ),
     );

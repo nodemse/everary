@@ -1,3 +1,5 @@
+import 'package:everary/features/jwhub/jwhub_publication.dart';
+import 'package:everary/features/jwhub/jwhub_reader.dart';
 import 'dart:ui' show ImageFilter;
 import 'dart:io';
 import 'dart:math';
@@ -28,6 +30,7 @@ import 'package:everary/data/models/media/video.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/data/models/userdata/bookmark.dart';
 import 'package:everary/features/bible/pages/bible_chapter_page.dart';
+import 'package:everary/data/online/wol_service.dart';
 import 'package:everary/features/bible/pages/online_bible_book_page.dart';
 import 'package:everary/features/document/models/multimedia.dart';
 import 'package:everary/features/document/models/video_marker.dart';
@@ -79,7 +82,12 @@ class PublicationMenuPage extends StatefulWidget {
     this.embedded = false,
     this.onDocumentSelected,
     this.documentIcon,
+    this.onlineLoader,
   });
+
+  /// Menu en ligne venant d'ailleurs que WOL (JW Documents) : sans médias.
+  final Future<OnlineMenuData> Function()? onlineLoader;
+
 
   /// Vignette des documents sans image (logo d'assemblée...). Par défaut : l'icône de document.
   final IconData? documentIcon;
@@ -121,7 +129,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
   @override
   void initState() {
     super.initState();
-    _model = PublicationMenuController(widget.publication, online: _online);
+    _model = PublicationMenuController(widget.publication, online: _online, onlineLoader: widget.onlineLoader);
     if (_online) {
       _offlineSessionHeld = true;
       enterOnlineSession(); // menu en ligne déjà accepté (mode hors ligne)
@@ -190,7 +198,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
       await Future<void>.delayed(const Duration(milliseconds: 400));
       _model.startBackgroundLoad();
       if (_online && mounted) _loadRemainingTabs();
-      if (mounted && widget.showAppBar && !widget.embedded) {
+      if (mounted && widget.showAppBar && !widget.embedded && widget.onlineLoader == null) {
         _model.initAudio().then((_) {
           if (mounted) setState(() {});
         });
@@ -789,6 +797,8 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
     );
   }
 
+  bool get _jwDocs => widget.publication is JwDocsPublication;
+
   Widget _buildNameItem(BuildContext context, ListItem item) {
     final String? path = widget.publication.path;
     final bool hasImage =
@@ -797,7 +807,8 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
         (path != null || _online);
 
     return DocumentTile(
-      publication: widget.publication,
+      // JW Documents : favoris, marque-pages et partage sont ceux de l'article
+      publication: _jwDocs ? jwDocsArticles(widget.publication.mepsLanguage) : widget.publication,
       mepsDocumentId: item.mepsDocumentId,
       title: item.displayTitle,
       subtitle: item.subTitle,
@@ -1317,7 +1328,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
               closeOnSearch: true,
               title: widget.publication.getShortTitle(),
               subTitle:
-                  "${widget.publication.mepsLanguage.vernacularName} · ${widget.publication.keySymbol}",
+                  "${widget.publication.mepsLanguage.vernacularName} · ${widget.publication.displaySymbol}",
               onSearchTextChanged: (text) => widget
                   .publication
                   .wordsSuggestionsController
@@ -1353,10 +1364,17 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
                   text: i18n().action_bookmarks,
                   icon: const Icon(JwIcons.bookmark),
                   onPressed: (anchorContext) async {
+                    // JW Documents : les marque-pages sont ceux des articles
+                    final Publication marked = _jwDocs ? jwDocsArticles(widget.publication.mepsLanguage) : widget.publication;
                     Bookmark? bookmark = await showBookmarkDialog(
                       context,
-                      widget.publication,
+                      marked,
                     );
+                    if (_jwDocs) {
+                      final id = bookmark?.location.mepsDocumentId;
+                      if (id != null) await reopenJwArticle(id, languageSymbol: marked.mepsLanguage.symbol);
+                      return;
+                    }
                     if (bookmark != null) {
                       // Utilisation de ?? 0 pour éviter le '!'
                       if (bookmark.location.bookNumber != null &&
@@ -1394,16 +1412,16 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
                         }
                       });
                     } else {
-                      showLanguagePubDialog(context, widget.publication).then((
-                        languagePub,
-                      ) async {
-                        if (languagePub != null) {
-                          languagePub.showMenu(context);
-                        }
-                      });
+                      await widget.publication.showLanguages(context);
                     }
                   },
                 ),
+                if (_jwDocs)
+                  IconTextButton(
+                    text: i18n().action_download,
+                    icon: const Icon(JwIcons.cloud_arrow_down),
+                    onPressed: (anchorContext) => widget.publication.download(context),
+                  ),
                 if (_hasMedias())
                   IconTextButton(
                     text: i18n().action_download_media,

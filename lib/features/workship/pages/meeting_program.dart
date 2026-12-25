@@ -1,3 +1,5 @@
+import 'package:everary/features/settings/personalization.dart';
+import 'package:everary/app/services/congregation/congregation_service.dart';
 import 'dart:typed_data';
 
 import 'package:html/dom.dart' as dom;
@@ -94,7 +96,7 @@ List<ProgramPart> parseProgram(List<ProgramNode> nodes) {
 
 /// Jour et heure de la réunion de semaine de l'assemblée, pour la semaine de [date].
 Future<DateTime?> midweekMeetingOfWeek(DateTime date) async {
-  final congregations = await UserdataDatabase().getCongregations();
+  final congregations = await CongregationService.getMine();
   final congregation = congregations.where((c) => c.midweekWeekday != null && c.midweekTime != null).firstOrNull;
   if (congregation == null) return null;
   final monday = DateTime(date.year, date.month, date.day - (date.weekday - 1));
@@ -104,6 +106,7 @@ Future<DateTime?> midweekMeetingOfWeek(DateTime date) async {
 /// Inscrit les heures de passage au-dessus des titres du cahier. L'heure est portée par un attribut,
 /// hors des paragraphes : les surlignages existants ne sont pas décalés.
 Future<String> addMeetingTimes(String html) async {
+  if (!Personalization.meetingTimes) return html;
   final start = await midweekMeetingOfWeek(DateTime.now());
   if (start == null) return html;
   final format = DateFormat('HH:mm');

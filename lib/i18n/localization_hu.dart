@@ -2407,178 +2407,178 @@ class AppLocalizationsHu extends AppLocalizations {
   String get navigation_pubs_by_type_uppercase => 'KATEGÓRIÁK';
 
   @override
-  String get pub_attributes_archive => 'RÉGEBBI KIADVÁNYOK';
+  String get pub_attributes_archive => 'Régebbi kiadványok';
 
   @override
-  String get pub_attributes_ao_form => 'AO NYOMTATVÁNY';
+  String get pub_attributes_ao_form => 'AO nyomtatvány';
 
   @override
-  String get pub_attributes_assembly_hall => 'KONFERENCIATEREM';
+  String get pub_attributes_assembly_hall => 'Konferenciaterem';
 
   @override
-  String get pub_attributes_assembly_convention => 'KONGRESSZUSOK';
+  String get pub_attributes_assembly_convention => 'Kongresszusok';
 
   @override
-  String get pub_attributes_b_form => 'B NYOMTATVÁNY';
+  String get pub_attributes_b_form => 'B nyomtatvány';
 
   @override
-  String get pub_attributes_bethel => 'BÉTEL';
+  String get pub_attributes_bethel => 'Bétel';
 
   @override
-  String get pub_attributes_circuit_assembly => 'KÖRZETKONGRESSZUS';
+  String get pub_attributes_circuit_assembly => 'Körzetkongresszus';
 
   @override
-  String get pub_attributes_circuit_overseer => 'KÖRZETFELVIGYÁZÓ';
+  String get pub_attributes_circuit_overseer => 'Körzetfelvigyázó';
 
   @override
-  String get pub_attributes_congregation => 'GYÜLEKEZET';
+  String get pub_attributes_congregation => 'Gyülekezet';
 
   @override
   String get pub_attributes_congregation_circuit_overseer =>
-      'GYÜLEKEZET ÉS KÖRZETFELVIGYÁZÓ';
+      'Gyülekezet és körzetfelvigyázó';
 
   @override
-  String get pub_attributes_convention => 'REGIONÁLIS KONGRESSZUS';
+  String get pub_attributes_convention => 'Regionális kongresszus';
 
   @override
-  String get pub_attributes_convention_invitation => 'KONGRESSZUSI MEGHÍVÓK';
+  String get pub_attributes_convention_invitation => 'Kongresszusi meghívók';
 
   @override
-  String get pub_attributes_ca_form => 'CA NYOMTATVÁNY';
+  String get pub_attributes_ca_form => 'CA nyomtatvány';
 
   @override
-  String get pub_attributes_cn_form => 'CN NYOMTATVÁNY';
+  String get pub_attributes_cn_form => 'CN nyomtatvány';
 
   @override
-  String get pub_attributes_co_form => 'CO NYOMTATVÁNY';
+  String get pub_attributes_co_form => 'CO nyomtatvány';
 
   @override
-  String get pub_attributes_dc_form => 'DC NYOMTATVÁNY';
+  String get pub_attributes_dc_form => 'DC nyomtatvány';
 
   @override
-  String get pub_attributes_design_construction => 'TERVEZÉS / ÉPÍTKEZÉS';
+  String get pub_attributes_design_construction => 'Tervezés / építkezés';
 
   @override
-  String get pub_attributes_drama => 'DRÁMÁK';
+  String get pub_attributes_drama => 'Drámák';
 
   @override
-  String get pub_attributes_dramatic_bible_reading => 'BIBLIAI HANGJÁTÉKOK';
+  String get pub_attributes_dramatic_bible_reading => 'Bibliai hangjátékok';
 
   @override
-  String get pub_attributes_envelope => 'BORÍTÉK';
+  String get pub_attributes_envelope => 'Boríték';
 
   @override
   String get pub_attributes_examining_the_scriptures =>
-      'VIZSGÁLJUK AZ ÍRÁSOKAT!';
+      'Vizsgáljuk az írásokat!';
 
   @override
-  String get pub_attributes_f_form => 'F NYOMTATVÁNY';
+  String get pub_attributes_f_form => 'F nyomtatvány';
 
   @override
-  String get pub_attributes_financial => 'PÉNZÜGYEK';
+  String get pub_attributes_financial => 'Pénzügyek';
 
   @override
-  String get pub_attributes_invitation => 'MEGHÍVÓK';
+  String get pub_attributes_invitation => 'Meghívók';
 
   @override
-  String get pub_attributes_h_form => 'H NYOMTATVÁNY';
+  String get pub_attributes_h_form => 'H nyomtatvány';
 
   @override
-  String get pub_attributes_insert => 'BETÉT';
+  String get pub_attributes_insert => 'Betét';
 
   @override
-  String get pub_attributes_kingdom_news => 'KIRÁLYSÁGHÍREK';
+  String get pub_attributes_kingdom_news => 'Királysághírek';
 
   @override
-  String get pub_attributes_large_print => 'NAGYBETŰS';
+  String get pub_attributes_large_print => 'Nagybetűs';
 
   @override
-  String get pub_attributes_m_form => 'M NYOMTATVÁNY';
+  String get pub_attributes_m_form => 'M nyomtatvány';
 
   @override
-  String get pub_attributes_medical => 'ORVOSI ÜGYEK';
+  String get pub_attributes_medical => 'Orvosi ügyek';
 
   @override
-  String get pub_attributes_meetings => 'ÖSSZEJÖVETELEK';
+  String get pub_attributes_meetings => 'Összejövetelek';
 
   @override
-  String get pub_attributes_ministry => 'SZOLGÁLAT';
+  String get pub_attributes_ministry => 'Szolgálat';
 
   @override
-  String get pub_attributes_music => 'ZENE';
+  String get pub_attributes_music => 'Zene';
 
   @override
-  String get pub_attributes_ost => 'ZENE';
+  String get pub_attributes_ost => 'Zene';
 
   @override
-  String get pub_attributes_outline => 'VÁZLAT';
+  String get pub_attributes_outline => 'Vázlat';
 
   @override
-  String get pub_attributes_pd_form => 'PD NYOMTATVÁNY';
+  String get pub_attributes_pd_form => 'PD nyomtatvány';
 
   @override
-  String get pub_attributes_poster => 'PLAKÁT';
+  String get pub_attributes_poster => 'Plakát';
 
   @override
-  String get pub_attributes_public => 'NYILVÁNOSSÁGNAK SZÁNT';
+  String get pub_attributes_public => 'Nyilvánosságnak szánt';
 
   @override
-  String get pub_attributes_reprint => 'ÚJRANYOMÁS';
+  String get pub_attributes_reprint => 'Újranyomás';
 
   @override
-  String get pub_attributes_purchasing => 'BESZERZÉS';
+  String get pub_attributes_purchasing => 'Beszerzés';
 
   @override
-  String get pub_attributes_safety => 'BIZTONSÁG';
+  String get pub_attributes_safety => 'Biztonság';
 
   @override
-  String get pub_attributes_s_form => 'S NYOMTATVÁNY';
+  String get pub_attributes_s_form => 'S nyomtatvány';
 
   @override
-  String get pub_attributes_sad => 'KÜLÖNLEGES KONFERENCIA';
+  String get pub_attributes_sad => 'Különleges konferencia';
 
   @override
-  String get pub_attributes_script => 'FORGATÓKÖNYV';
+  String get pub_attributes_script => 'Forgatókönyv';
 
   @override
-  String get pub_attributes_schools => 'ISKOLÁK';
+  String get pub_attributes_schools => 'Iskolák';
 
   @override
-  String get pub_attributes_sign_language => 'JELNYELV';
+  String get pub_attributes_sign_language => 'Jelnyelv';
 
   @override
-  String get pub_attributes_simplified => 'EGYSZERŰSÍTETT';
+  String get pub_attributes_simplified => 'Egyszerűsített';
 
   @override
-  String get pub_attributes_study => 'TANULMÁNYOZÁSRA SZÁNT';
+  String get pub_attributes_study => 'Tanulmányozásra szánt';
 
   @override
-  String get pub_attributes_study_questions => 'TANULMÁNYOZÁSI KÉRDÉSEK';
+  String get pub_attributes_study_questions => 'Tanulmányozási kérdések';
 
   @override
   String get pub_attributes_study_simplified =>
-      'TANULMÁNYOZÁSRA SZÁNT (EGYSZERŰSÍTETT)';
+      'Tanulmányozásra szánt (egyszerűsített)';
 
   @override
-  String get pub_attributes_t_form => 'T NYOMTATVÁNY';
+  String get pub_attributes_t_form => 'T nyomtatvány';
 
   @override
-  String get pub_attributes_to_form => 'TO NYOMTATVÁNY';
+  String get pub_attributes_to_form => 'TO nyomtatvány';
 
   @override
-  String get pub_attributes_transcript => 'LEÍRÁS';
+  String get pub_attributes_transcript => 'Leírás';
 
   @override
-  String get pub_attributes_vocal_rendition => 'KÓRUS ZENEKARRAL';
+  String get pub_attributes_vocal_rendition => 'Kórus zenekarral';
 
   @override
-  String get pub_attributes_web => 'WEB';
+  String get pub_attributes_web => 'Web';
 
   @override
-  String get pub_attributes_writing_translation => 'ÍRÁS / FORDÍTÁS';
+  String get pub_attributes_writing_translation => 'Írás / fordítás';
 
   @override
-  String get pub_attributes_yearbook => 'ÉVKÖNYVEK ÉS ÉVES JELENTÉSEK';
+  String get pub_attributes_yearbook => 'Évkönyvek és éves jelentések';
 
   @override
   String get pub_type_audio_programs => 'Hangfelvételek';
@@ -5974,6 +5974,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get theme_reset_color => 'Original color';
 
   @override
+  String get study_empty => 'No personal study yet.';
+
+  @override
   String get study_section => 'Personal study';
 
   @override
@@ -7129,6 +7132,45 @@ class AppLocalizationsHu extends AppLocalizations {
   String get col_reorder => 'Reorder';
 
   @override
+  String get perso_section_appearance => 'Appearance';
+
+  @override
+  String get perso_section_lists => 'Lists';
+
+  @override
+  String get perso_section_navigation => 'Navigation';
+
+  @override
+  String get perso_section_pages => 'Page sections';
+
+  @override
+  String get perso_reduce_motion => 'Reduce animations';
+
+  @override
+  String get perso_file_size => 'Show file sizes';
+
+  @override
+  String get perso_year_symbol => 'Show year and symbol';
+
+  @override
+  String get perso_tile_size => 'Tile size';
+
+  @override
+  String get perso_tile_title_lines => 'Tile title lines';
+
+  @override
+  String get perso_home_dividers => 'Lines between sections';
+
+  @override
+  String get perso_resume_count => 'Readings to resume';
+
+  @override
+  String get perso_nav_labels => 'Bottom bar labels';
+
+  @override
+  String get perso_reset => 'Reset personalisation';
+
+  @override
   String get perso_title => 'Personalisation';
 
   @override
@@ -7161,4 +7203,165 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get settings_show_search_tab_subtitle =>
       'Adds a “Search” tab after “Personal”';
+
+  @override
+  String get set_cat_appearance => 'Appearance';
+
+  @override
+  String get set_cat_appearance_sub => 'Theme, colors, text, thumbnails';
+
+  @override
+  String get set_cat_navigation => 'Home and navigation';
+
+  @override
+  String get set_cat_navigation_sub => 'Startup, tabs, rotation, exit';
+
+  @override
+  String get set_cat_reading => 'Reading';
+
+  @override
+  String get set_cat_reading_sub => 'Document display, descriptions, voice';
+
+  @override
+  String get set_cat_media => 'Audio and video';
+
+  @override
+  String get set_cat_media_sub => 'Speed, subtitles, playlists, screens';
+
+  @override
+  String get set_cat_languages => 'Languages';
+
+  @override
+  String get set_cat_languages_sub => 'App and library';
+
+  @override
+  String get set_cat_notifications => 'Notifications';
+
+  @override
+  String get set_cat_notifications_sub => 'Reminders and downloads';
+
+  @override
+  String get set_cat_network => 'Downloads and network';
+
+  @override
+  String get set_cat_network_sub => 'Mobile data, offline mode';
+
+  @override
+  String get set_cat_data => 'Backup and data';
+
+  @override
+  String get set_cat_data_sub => 'Cloud, import, export, automatic backup';
+
+  @override
+  String get set_cat_tools => 'Security and tools';
+
+  @override
+  String get set_cat_tools_sub => 'Lock, widgets';
+
+  @override
+  String get set_cat_storage => 'Storage and diagnostics';
+
+  @override
+  String get set_cat_storage_sub => 'Cache, log file';
+
+  @override
+  String get set_cat_about => 'About';
+
+  @override
+  String get set_cat_about_sub => 'Version, legal notices';
+
+  @override
+  String get set_text_size => 'Document text size';
+
+  @override
+  String get set_keep_screen_on => 'Keep the screen on';
+
+  @override
+  String get set_confirm_quit => 'Confirm before quitting';
+
+  @override
+  String get set_orientation => 'Screen rotation';
+
+  @override
+  String get set_orientation_auto => 'Automatic';
+
+  @override
+  String get set_orientation_portrait => 'Portrait';
+
+  @override
+  String get set_orientation_landscape => 'Landscape';
+
+  @override
+  String get set_video_speed => 'Video speed';
+
+  @override
+  String get set_audio_speed => 'Audio speed';
+
+  @override
+  String get set_subtitles => 'Subtitles by default';
+
+  @override
+  String get set_search => 'Search settings';
+
+  @override
+  String get set_seek_back => 'Rewind button step';
+
+  @override
+  String get set_seek_forward => 'Forward button step';
+
+  @override
+  String get set_sleep_timer => 'Sleep timer';
+
+  @override
+  String set_sleep_until(String time) {
+    return 'Stops at $time';
+  }
+
+  @override
+  String get set_greeting => 'Greeting on Home';
+
+  @override
+  String get set_hello_day => 'Hello';
+
+  @override
+  String get set_hello_evening => 'Good evening';
+
+  @override
+  String get set_accent => 'Accent color';
+
+  @override
+  String get set_default => 'Default';
+
+  @override
+  String get set_layout => 'Document layout';
+
+  @override
+  String get set_hide_par_numbers => 'Hide paragraph numbers';
+
+  @override
+  String get set_hide_images => 'Hide illustrations';
+
+  @override
+  String get set_dim_images => 'Dim images in dark mode';
+
+  @override
+  String get set_video_loop => 'Video repeat';
+
+  @override
+  String get set_audio_loop => 'Audio repeat';
+
+  @override
+  String get set_loop_one => 'Current track';
+
+  @override
+  String get set_loop_all => 'Whole list';
+
+  @override
+  String get set_video_volume => 'Video volume';
+
+  @override
+  String get set_audio_volume => 'Audio volume';
+
+  @override
+  String get set_meeting_times => 'Times in the Life and Ministry meeting';
 }

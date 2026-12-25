@@ -1,6 +1,6 @@
 name: everary
 description: "Everary est une application pour enrichir sa spiritualité au quotidien. Grâce à une interface moderne, une navigation rapide et des fonctionnalités spécialement conçues pour les besoins des Témoins de Jéhovah, Everary facilite l'étude personnelle, la consultation des publications et l'organisation de ses activités spirituelles."
-version: 2.6.1+20601
+version: 2.7.0+20700
 publish_to: "none"
 
 environment:
@@ -15,7 +15,7 @@ dependencies:
   intl: ^0.20.3
   collection: ^1.19.1
   uuid: ^4.7.0
-  sqlite3: ^3.9.3
+  sqlite3: ^3.9.4
 
   material_ui: ^1.14.0
   cupertino_ui: ^1.1.8
@@ -41,7 +41,7 @@ dependencies:
   # --- File & Crypto ---
   file_picker: ^13.6.3
   open_file: ^4.0.0
-  archive: ^4.7.1
+  archive: ^4.8.0
   encrypt: ^5.0.3
   crypto: ^3.0.8
   mime: ^2.1.0
@@ -51,11 +51,12 @@ dependencies:
   media_kit_video: ^2.0.1
   media_kit_libs_video: ^1.0.7
   media_kit_libs_windows_video: ^1.0.11
+  wakelock_plus: ^1.8.0
 
   media_metadata: ^2.2.2
   audio_session: ^0.2.4
   audio_service: ^0.18.19
-  audio_service_win: ^0.1.0
+  audio_service_win: ^0.1.1
 
   # --- Web & Network ---
   dio: ^5.11.1
@@ -63,7 +64,7 @@ dependencies:
   native_dio_adapter: ^1.8.0
   dio_http2_adapter: ^2.9.0
   
-  webview_plus: ^1.0.8
+  webview_plus: ^1.0.9
   url_launcher: ^6.3.3
   html: ^0.15.8
 
@@ -78,7 +79,7 @@ dependencies:
   image_picker: ^1.2.4
   photo_view: ^0.15.0
   gal: ^3.0.2
-  image: ^4.13.1
+  image: ^4.14.0
 
   # --- Markdown ---
   gpt_markdown: ^1.4.2
@@ -93,11 +94,11 @@ dependencies:
   desktop_drop: 0.8.4
 
   #searchfield: ^2.0.0
-  flutter_staggered_grid_view: ^0.8.0
+  flutter_staggered_grid_view: ^0.9.0
 
   logger: ^2.8.0
 
-  supabase_flutter: ^2.18.5
+  supabase_flutter: ^2.18.6
 
   # google drive
   google_sign_in_all_platforms: ^2.0.3
@@ -122,7 +123,7 @@ dependencies:
   timezone: any
   async: any
   synchronized: ^3.6.1
-  pdfrx: ^3.7.1
+  pdfrx: ^3.9.0
   flutter_map: ^8.4.0
   latlong2: ^0.10.1
   flutter_tts: ^4.2.5

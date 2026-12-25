@@ -42,7 +42,10 @@ class PublicationMenuController {
   /// true : menu lu en ligne (WOL), converti dans les mêmes classes que le menu hors ligne.
   final bool online;
 
-  PublicationMenuController(this.publication, {this.online = false});
+  /// Menu en ligne venant d'ailleurs que WOL (JW Documents).
+  final Future<OnlineMenuData> Function()? onlineLoader;
+
+  PublicationMenuController(this.publication, {this.online = false, this.onlineLoader});
 
   String get _cacheKey => publication.getUniqueKey();
 
@@ -109,8 +112,7 @@ class PublicationMenuController {
   }
 
   Future<void> _initOnline() async {
-    final wol = WolClient(publication.mepsLanguage);
-    final data = _onlineData = await wol.loadOnlineMenu(publication);
+    final data = _onlineData = await (onlineLoader?.call() ?? WolClient(publication.mepsLanguage).loadOnlineMenu(publication));
 
     tabsWithItems
       ..clear()

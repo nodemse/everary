@@ -1,3 +1,4 @@
+import 'package:everary/app/services/congregation/congregation_service.dart';
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
@@ -51,7 +52,7 @@ abstract final class PrepReminder {
 
   /// Faux quand aucun jour de réunion n'est renseigné pour l'assemblée.
   static Future<bool> hasMeetingDays() async {
-    final congregation = (await UserdataDatabase().getCongregations()).firstOrNull;
+    final congregation = (await CongregationService.getMine()).firstOrNull;
     return congregation != null &&
         (congregation.getMidweekMeeting(DateTime.now()) != null || congregation.getWeekendMeeting(DateTime.now()) != null);
   }
@@ -63,7 +64,7 @@ abstract final class PrepReminder {
         await plugin.cancel(id: id);
       }
       if (!enabled || !CatalogDatabase().isReady) return;
-      final congregation = (await UserdataDatabase().getCongregations()).firstOrNull;
+      final congregation = (await CongregationService.getMine()).firstOrNull;
       if (congregation == null) return;
 
       final now = DateTime.now();

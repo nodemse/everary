@@ -1,3 +1,7 @@
+import 'package:everary/features/jwhub/jwhub_docs_api.dart';
+import 'package:everary/features/jwhub/jwhub_docs_page.dart';
+import 'package:everary/features/jwhub/jwhub_reader.dart';
+import 'package:everary/shared/dialogs/messages.dart';
 import 'package:everary/data/everary/bible_ref.dart';
 import 'package:everary/features/study/collections_page.dart';
 import 'package:everary/features/workship/pages/meeting_program.dart';
@@ -1056,6 +1060,7 @@ class DocumentPageState extends State<DocumentPage>
       className = '${page.className} layout-reading layout-sidebar';
       // Images de la page, dans l'ordre du document (plein écran en ligne)
       doc.multimedias = _wolMultimedias(html);
+      if (widget.publication.keySymbol.startsWith('mwb')) html = await addMeetingTimes(html);
     } catch (e) {
       final message = const HtmlEscape().convert(
         'Impossible de charger ce contenu en ligne. $e',
@@ -1537,6 +1542,8 @@ class DocumentPageState extends State<DocumentPage>
     }
   }
 
+  static final RegExp _nwtVerseLink = RegExp(r'^jwpub://b/NWTR?/(\d+):(\d+):(\d+)(?:-(\d+):(\d+):(\d+))?');
+
   /// Verset(s) en ligne au même format que fetchVerses : le JS affiche le dialogue habituel.
   Future<Map<String, dynamic>> _fetchOnlineVerses(
     Map<String, dynamic> payload,
@@ -1582,6 +1589,43 @@ class DocumentPageState extends State<DocumentPage>
             'Verset JW.ORG impossible à charger : $h',
             error: e,
           );
+        }
+        continue;
+      }
+
+      // Lien « jwpub://b/NWTR/19:90:2-19:90:2 » (versets cités dans un commentaire) : ce n'est pas
+      // un chemin WOL, le verset est demandé à l'API biblique de jw.org.
+      final nwt = _nwtVerseLink.firstMatch(h);
+      if (nwt != null) {
+        try {
+          String code(int group) =>
+              '${int.parse(nwt.group(group)!)}${nwt.group(group + 1)!.padLeft(3, '0')}${nwt.group(group + 2)!.padLeft(3, '0')}'.padLeft(8, '0');
+          final start = code(1);
+          final end = nwt.group(4) == null ? start : code(4);
+          final targets = end == start ? start : '$start-$end';
+
+          var apis = (await dm.loadOnlinePage(dm.selectedDocumentId)).bibleHtmlApis;
+          if (apis.isEmpty) {
+            final ietf = pub.mepsLanguage.primaryIetfCode ?? 'en';
+            apis = await dm.jwOrg.loadBibleHtmlApis(Uri.parse('https://www.jw.org/$ietf/'));
+          }
+          final bible = ['nwtsty', 'nwt', ...apis.keys].where(apis.containsKey).firstOrNull;
+          if (bible == null) continue;
+
+          final pages = await dm.jwOrg.loadBibleVersePages(bibleHtmlApis: apis, bible: bible, targetVerses: targets);
+          if (pages.isEmpty) continue;
+          if (first == null) {
+            first = pages.first;
+            firstBibleSymbol = bible;
+            firstBibleTargets = targets;
+          }
+          sections.add({
+            'index': i,
+            'display': pages.map((page) => page.title).join(', '),
+            'html': pages.map((page) => page.innerHtml).join(),
+          });
+        } catch (e) {
+          AppLogger.logger.w('Verset impossible à charger : $h', error: e);
         }
         continue;
       }
@@ -3237,9 +3281,8 @@ class DocumentPageState extends State<DocumentPage>
         }
 
         // Publication lue en ligne : versets récupérés sur WOL ou JW.ORG
-        // (sauf alertes : leurs liens jwpub://b/NWTR/… se lisent dans les Bibles téléchargées)
-        final useLocalBibles = widget.isAlert &&
-            payload['clicked'].toString().startsWith('jwpub://b/NWTR/') &&
+        // (sauf les liens jwpub://b/NWTR/… : ils se lisent dans les Bibles téléchargées s'il y en a)
+        final useLocalBibles = _nwtVerseLink.hasMatch(payload['clicked'].toString()) &&
             PublicationRepository().getOrderBibles().isNotEmpty;
         if (widget.publication.documentsManager!.online && !useLocalBibles) {
           return await _fetchOnlineVerses(payload);
@@ -3268,6 +3311,28 @@ class DocumentPageState extends State<DocumentPage>
       callback: (args) async {
         final href = args[0];
         final infoPublication = args.length > 1 ? args[1] : null;
+
+        // Extrait d'un article de JW Documents
+        if (href is String && href.startsWith(jwDocsExtractPrefix)) {
+          try {
+            final extracts = await fetchJwDocsExtracts(href, prepareJwDocsVerses);
+            if ((extracts['extractsPublications'] as List).isNotEmpty) return extracts;
+          } catch (e) {
+            AppLogger.logger.w('Extrait JW Documents impossible à charger : $e');
+            showBottomMessage(e is JwDocsException ? '${i18n().message_no_content} (${e.where})' : '${i18n().message_no_content} (${e.runtimeType})');
+            return null;
+          }
+          // Pas d'extrait : on ouvre le document visé (pas pendant un simple aperçu)
+          if (args.length > 2 && args[2] == true) return null;
+          final target = jwDocsExtractTarget(href);
+          if (target == null || !mounted) {
+            showBottomMessage(i18n().message_no_content);
+            return null;
+          }
+          await _closeDialogsIfPortrait();
+          if (mounted) openJwDocs(context, title: 'JW Documents', url: target, icon: JwIcons.publications_pile, categoryId: 17);
+          return null;
+        }
 
         if (widget.publication.documentsManager!.online && href is String) {
           if (JwOrgClient.parseFootnoteLink(href) != null ||
@@ -3683,6 +3748,16 @@ class DocumentPageState extends State<DocumentPage>
       handlerName: 'openMepsDocument',
       callback: (args) async {
         Map<String, dynamic>? document = args[0];
+        if (document != null && document['jwdocsLank'] != null) {
+          await _closeDialogsIfPortrait();
+          if (!mounted) return;
+          openJwDocs(context,
+              title: '${document['titleText']}',
+              url: jwDocsLink('${document['jwdocsLank']}', '${document['jwdocsLanguage']}'),
+              icon: JwIcons.publications_pile,
+              categoryId: 17);
+          return;
+        }
         if (document != null) {
           if (document['mepsDocumentId'] != null) {
             // Conversion de mepsDocumentId et mepsLanguageId

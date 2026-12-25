@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
+import 'package:everary/features/jwhub/jwhub_api.dart';
 import 'package:everary/features/jwhub/jwhub_page.dart';
 import 'package:everary/features/jwhub/jwhub_service.dart';
 import 'package:everary/features/jwhub/jwhub_sync_webview.dart';
@@ -45,8 +46,14 @@ class _JwHubBannerState extends State<JwHubBanner> {
       return;
     }
     _tried = true;
+    _refresh();
+  }
+
+  /// Directement avec les cookies ; la WebView ne sert que si une session est à rouvrir.
+  Future<void> _refresh() async {
+    if (await JwHubApi.refresh() || !mounted) return;
     _refreshing = true;
-    _timeout = Timer(const Duration(seconds: 45), () {
+    _timeout = Timer(const Duration(seconds: 120), () {
       if (!mounted || !_refreshing) return;
       _refreshing = false;
       _account.markNeedsLogin();

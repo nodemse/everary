@@ -7,6 +7,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:share_plus/share_plus.dart';
 
+import 'package:everary/app/services/system/global_key_service.dart';
+import 'package:everary/shared/widgets/dialog_search_field.dart';
+import 'package:everary/core/utils/string_utils.dart';
+import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/app/services/config/app_settings_controller.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/app/services/system/path_service.dart';
@@ -36,46 +40,102 @@ Future<void> applyTheme(BuildContext context, EveraryTheme theme) async {
   WebViewSettingsService().updateTheme(isDark);
 }
 
-/// Fenêtre de choix du thème, avec l'aperçu de chacun.
+/// Fenêtre de choix du thème, avec l'aperçu de chacun : même présentation que l'historique.
 Future<void> showThemeDialog(BuildContext context) async {
-  final custom = await loadCustomThemes();
-  if (!context.mounted) return;
-  final themes = [...EveraryThemes.builtIn, ...custom];
-  final picked = await showDialog<EveraryTheme>(
-    context: context,
-    builder: (context) => AlertDialog(
-      title: Text(i18n().theme_label),
-      contentPadding: const EdgeInsets.symmetric(vertical: AppSpacing.s8),
-      content: SizedBox(
-        width: 360,
-        child: ListView.builder(
-          shrinkWrap: true,
-          itemCount: themes.length,
-          itemBuilder: (context, i) {
-            final theme = themes[i];
-            final selected = EveraryThemes.current.id == theme.id;
-            return ListTile(
-              leading: _ThemeSwatch(theme: theme),
-              title: Text(theme.label),
-              trailing: selected ? Icon(JwIcons.check, color: Theme.of(context).primaryColor) : null,
-              onTap: () => Navigator.of(context).pop(theme),
-            );
-          },
-        ),
+  final themes = [...EveraryThemes.builtIn, ...await loadCustomThemes()];
+  final dialogContext = GlobalKeyService.currentPageKey?.currentContext ?? context;
+  if (!dialogContext.mounted) return;
+
+  final Color subtitleColor = Theme.of(dialogContext).brightness == Brightness.dark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B;
+  final searchController = TextEditingController();
+  var filtered = themes;
+  EveraryTheme? picked;
+
+  await showAppDialog<void>(
+    context: dialogContext,
+    titleText: i18n().theme_label,
+    maxWidth: kMaxDialogWidth,
+    useHorizontalPadding: true,
+    content: StatefulBuilder(
+      builder: (BuildContext context, StateSetter setState) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          DialogSearchField(
+            controller: searchController,
+            hintText: i18n().search_hint,
+            useHorizontalPadding: false,
+            onChanged: (query) => setState(() {
+              filtered = [
+                for (final theme in themes)
+                  if (normalize(theme.label).contains(normalize(query))) theme,
+              ];
+            }),
+          ),
+          const SizedBox(height: AppSpacing.s8),
+          Flexible(
+            child: ListView.builder(
+              shrinkWrap: true,
+              padding: EdgeInsets.zero,
+              itemCount: filtered.length,
+              itemBuilder: (context, index) {
+                final theme = filtered[index];
+                final custom = !EveraryThemes.builtIn.contains(theme);
+                return Material(
+                  color: Colors.transparent,
+                  borderRadius: BorderRadius.circular(4),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () {
+                      picked = theme;
+                      Navigator.of(context).pop();
+                    },
+                    child: Padding(
+                      // 16 px = marge intérieure du champ de recherche : texte aligné avec celui du champ
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: AppSpacing.s6),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(theme.label, style: const TextStyle(fontSize: 16), maxLines: 1, overflow: TextOverflow.ellipsis),
+                                Text(
+                                  custom
+                                      ? i18n().theme_mine
+                                      : theme.newDesign
+                                          ? i18n().theme_new
+                                          : i18n().theme_classic,
+                                  style: TextStyle(fontSize: 13, color: subtitleColor),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ],
+                            ),
+                          ),
+                          if (EveraryThemes.current.id == theme.id) ...[
+                            const SizedBox(width: AppSpacing.s8),
+                            Icon(JwIcons.check, size: 20, color: Theme.of(context).primaryColor),
+                          ],
+                          const SizedBox(width: AppSpacing.s20),
+                          SizedBox.square(dimension: 32, child: FittedBox(child: _ThemeSwatch(theme: theme))),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
       ),
-      actions: [
-        TextButton(
-          onPressed: () {
-            Navigator.of(context).pop();
-            showPage(const ThemesPage());
-          },
-          child: Text(i18n().theme_manage),
-        ),
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(i18n().action_cancel_uppercase)),
-      ],
     ),
+    buttons: [
+      AppDialogButton(label: i18n().theme_manage.toUpperCase(), closeDialog: true, onPressed: (_) => showPage(const ThemesPage())),
+      AppDialogButton(label: i18n().action_close_upper, closeDialog: true),
+    ],
   );
-  if (picked != null && context.mounted) await applyTheme(context, picked);
+  if (picked != null && context.mounted) await applyTheme(context, picked!);
 }
 
 /// Thèmes créés par l'utilisateur.

@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.7.0 (26/12/2026)](#v270-26122026)
 - [v2.6.1 (25/12/2026)](#v261-25122026)
 - [v2.6.0 (25/12/2026)](#v260-25122026)
 - [v2.5.11 (25/12/2026)](#v2511-25122026)
@@ -99,6 +100,32 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.7.0 (26/12/2026)
+
+### Ajouté
+- Paramètres rangés en rubriques, avec une recherche qui mène directement au réglage
+- Accueil et navigation : rotation de l’écran, écran toujours allumé, confirmation avant de quitter
+- Lecture : horaires dans la réunion Vie chrétienne et Ministère (activé par défaut), masquer les numéros de paragraphe ou les illustrations, atténuer les images en mode sombre
+- Audio et vidéo : minuterie d’arrêt, durée des sauts, vitesse, répétition, volume et sous-titres par défaut
+- Personnalisation : couleur d’accent, salutation sur l’accueil, nombre de lectures à reprendre
+- Historique présenté comme les Nouveautés ; recherche dans « Notre sélection » et l’historique
+- Assemblée : celle du compte JW Hub est utilisée si aucune n’est enregistrée
+
+### Modifié
+- Fenêtre des thèmes présentée comme l’historique, avec une recherche
+- Lecture vocale : voix d’homme uniquement
+- JW Documents : mêmes vignettes, menus, favoris et collections que les autres publications
+- Onglet « Recherche » : la même page que la recherche, avec le choix de la langue
+- Données personnelles : une table par fonctionnalité ; l’export vers JW Library reste compatible
+- « Notre sélection » s’adapte à la longueur des titres ; espacements de l’accueil et des listes revus
+
+### Corrigé
+- Liens et versets dans les documents JW Documents et les articles en ligne
+- Une image d’un document ne s’ouvre plus aussi dans le navigateur
+- Surbrillance au toucher ajustée aux vignettes
 
 ---
 

@@ -7,6 +7,17 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+class JwHubApplication {
+  final String title;
+  final String details;
+  final String status;
+  final DateTime? submittedOn;
+  final DateTime? expiresOn;
+  final DateTime? dueDate;
+
+  const JwHubApplication({required this.title, this.details = '', this.status = '', this.submittedOn, this.expiresOn, this.dueDate});
+}
+
 /// Événement du calendrier JW Hub (assemblée, visite, Mémorial...).
 class JwHubEvent {
   final String type;
@@ -67,14 +78,17 @@ class JwHubEvent {
 
 /// Compte JW Hub : dernières données lues, gardées chiffrées sur l'appareil.
 ///
-/// La session elle-même (cookies) reste dans la WebView : ni le mot de passe ni
-/// les cookies ne passent par le code Dart.
+/// La session (cookies) est gardée par la WebView : ni le mot de passe ni les
+/// cookies ne sont enregistrés par l'application (voir jwhub_api.dart).
 class JwHubService extends ChangeNotifier {
   static final JwHubService instance = JwHubService._();
 
   JwHubService._() {
-    _load();
+    ready = _load();
   }
+
+  /// Terminé quand le compte enregistré a été relu.
+  late final Future<void> ready;
 
   static const String _storageKey = 'jwhub_account';
   static const Duration _staleAfter = Duration(hours: 6);
@@ -84,11 +98,15 @@ class JwHubService extends ChangeNotifier {
 
   bool get isConnected => _data != null;
 
+  /// Navigateur de la Webview qui a ouvert la session.
+  String? get userAgent => _data?['userAgent']?.toString();
+
   DateTime? get syncedAt => DateTime.tryParse(_data?['syncedAt']?.toString() ?? '');
 
   bool get isStale {
     final date = syncedAt;
-    return isConnected && (date == null || DateTime.now().difference(date) > _staleAfter);
+    // Compte enregistré avant l'ajout d'une rubrique : on actualise sans attendre
+    return isConnected && (date == null || !_data!.containsKey('errors') || DateTime.now().difference(date) > _staleAfter);
   }
 
   /// Dernière actualisation silencieuse échouée : la session doit être rouverte.
@@ -119,12 +137,21 @@ class JwHubService extends ChangeNotifier {
       'overview': payload['overview'] ?? _data?['overview'],
       'events': payload['events'] ?? _data?['events'],
       'access': payload['access'] ?? _data?['access'],
+      'personal': payload['personal'] ?? _data?['personal'],
+      'availability': payload['availability'] ?? _data?['availability'],
+      'applications': _slimApplications(payload['applications']) ?? _data?['applications'],
+      'errors': payload['errors'],
+      'userAgent': payload['userAgent'] ?? _data?['userAgent'],
       'syncedAt': DateTime.now().toIso8601String(),
       'photoPath': _data?['photoPath'],
+      'fullPhotoPath': _data?['fullPhotoPath'],
     };
     _data = data;
     _needsLogin = false;
-    data['photoPath'] = await _downloadPhoto() ?? data['photoPath'];
+    final primary = _person['primaryPhotoUrl'] ?? _personal['primaryPhotoUrl'] ?? _claim('profile-photo-url');
+    data['photoPath'] = await _downloadPhoto(primary.toString(), 'jwhub_photo', photoFile) ?? data['photoPath'];
+    final full = _personal['fullFrontPhotoUrl']?.toString() ?? '';
+    data['fullPhotoPath'] = await _downloadPhoto(full, 'jwhub_full_photo', fullPhotoFile) ?? data['fullPhotoPath'];
     try {
       await _storage.write(key: _storageKey, value: jsonEncode(data));
     } catch (e) {
@@ -133,25 +160,44 @@ class JwHubService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Des demandes, on ne garde que ce qui est affiché.
+  static Map<String, dynamic>? _slimApplications(dynamic value) {
+    if (value is! Map) return null;
+    return {
+      'applications': value['applications'],
+      'applicationTypes': [
+        for (final type in _maps(value['applicationTypes']))
+          if (type['isEligible'] == true && type['isEnabledForUser'] == true)
+            {
+              'applicationTypeGuid': type['applicationTypeGuid'],
+              'description': type['description'],
+              'details': type['translatedOverviewDescription'],
+              'dueDate': type['applicationDueDate'],
+            },
+      ],
+    };
+  }
+
   Future<void> disconnect() async {
-    final photo = photoFile;
+    final photos = [photoFile, fullPhotoFile];
     _data = null;
     _needsLogin = false;
     notifyListeners();
     await _storage.delete(key: _storageKey);
-    if (photo != null) await photo.delete();
+    for (final photo in photos.nonNulls) {
+      await photo.delete();
+    }
   }
 
-  /// La photo est une URL signée et temporaire : on la télécharge pour la garder.
-  Future<String?> _downloadPhoto() async {
-    final url = (_person['primaryPhotoUrl']?.toString() ?? _claim('profile-photo-url')).replaceAll('&amp;', '&');
+  /// Les photos sont des URL signées et temporaires : on les télécharge pour les garder.
+  Future<String?> _downloadPhoto(String url, String name, File? previous) async {
+    url = url.replaceAll('&amp;', '&');
     if (url.isEmpty) return null;
     try {
       final directory = await getApplicationSupportDirectory();
       // Nom daté : sinon Flutter continue d'afficher l'ancienne image en cache
-      final path = p.join(directory.path, 'jwhub_photo_${DateTime.now().millisecondsSinceEpoch}');
+      final path = p.join(directory.path, '${name}_${DateTime.now().millisecondsSinceEpoch}');
       await Dio().download(url, path);
-      final previous = photoFile;
       if (previous != null) await previous.delete();
       return path;
     } catch (e) {
@@ -162,8 +208,12 @@ class JwHubService extends ChangeNotifier {
 
   // ─── Lecture des données ──────────────────────────────────────────────────
 
-  File? get photoFile {
-    final path = _data?['photoPath']?.toString();
+  File? get photoFile => _file('photoPath');
+
+  File? get fullPhotoFile => _file('fullPhotoPath');
+
+  File? _file(String key) {
+    final path = _data?[key]?.toString();
     if (path == null) return null;
     final file = File(path);
     return file.existsSync() ? file : null;
@@ -171,6 +221,7 @@ class JwHubService extends ChangeNotifier {
 
   Map<String, dynamic> get _overview => _map(_data?['overview']);
   Map<String, dynamic> get _person => _map(_overview['person']);
+  Map<String, dynamic> get _personal => _map(_data?['personal']);
 
   static Map<String, dynamic> _map(dynamic value) => value is Map ? value.cast<String, dynamic>() : const {};
 
@@ -194,6 +245,12 @@ class JwHubService extends ChangeNotifier {
     return _map(_data?['whoami'])['displayName']?.toString() ?? _claim('displayname');
   }
 
+  /// Identifiant de mon assemblée (vide si le compte ne l'indique pas).
+  String get congregationGuid => _claim('congregation-guid');
+
+  /// Nom seul, sans le numéro : pour la rechercher sur jw.org.
+  String get congregationShortName => _map(_person['congregation'])['name']?.toString() ?? _claim('congregation-name');
+
   String get congregationName {
     final congregation = _map(_person['congregation']);
     final name = congregation['name']?.toString() ?? '';
@@ -202,25 +259,21 @@ class JwHubService extends ChangeNotifier {
     return number.isEmpty ? name : '$name ($number)';
   }
 
-  static const Map<String, String> _roleLabels = {
-    'ministerial-servant': 'Assistant ministériel',
-    'ministerialServant': 'Assistant ministériel',
-    'elder': 'Ancien',
-    'publisher': 'Proclamateur',
-    'pioneer': 'Pionnier',
-    'applicant': 'Candidat',
-    'construction-volunteer': 'Volontaire construction',
-  };
-
+  /// Seulement le statut de pionnier permanent et la nomination.
   List<String> get roles {
     final guid = _claim('congregation-guid');
-    final spiritual = _person['spiritualStatus']?.toString() ?? '';
-    return {
+    final all = {
+      _person['spiritualStatus']?.toString() ?? '',
+      ..._strings(_map(_data?['whoami'])['roles']),
+      if (guid.isNotEmpty) ..._claims('cong:$guid:role'),
+    };
+    return [
       if (_person['isRegularPioneer'] == true) 'Pionnier permanent',
-      if (spiritual.isNotEmpty) _roleLabels[spiritual] ?? spiritual,
-      for (final role in [..._strings(_map(_data?['whoami'])['roles']), if (guid.isNotEmpty) ..._claims('cong:$guid:role')])
-        _roleLabels[role] ?? role,
-    }.toList();
+      if (all.contains('elder'))
+        'Ancien'
+      else if (all.contains('ministerialServant') || all.contains('ministerial-servant'))
+        'Assistant ministériel',
+    ];
   }
 
   String get identificationNumber => _person['identificationNumber']?.toString() ?? '';
@@ -259,6 +312,133 @@ class JwHubService extends ChangeNotifier {
   List<(String, String)> get domains => [
         for (final d in _maps(_map(_data?['access'])['domains']))
           (d['domainName']?.toString() ?? '', d['domainTypeName']?.toString() ?? ''),
+      ];
+
+  // ─── Informations personnelles ────────────────────────────────────────────
+
+  static DateTime? _date(dynamic value) => DateTime.tryParse(value?.toString() ?? '');
+
+  DateTime? get birthDate => _date(_personal['birthDate']);
+  DateTime? get baptismDate => _date(_personal['baptismDate']);
+  DateTime? get marriageDate => _date(_personal['marriageDate']);
+
+  static const Map<String, String> _maritalLabels = {
+    'single': 'Célibataire',
+    'married': 'Marié(e)',
+    'widowed': 'Veuf / veuve',
+    'divorced': 'Divorcé(e)',
+    'separated': 'Séparé(e)',
+  };
+
+  String get maritalStatus {
+    final status = _personal['maritalStatus']?.toString() ?? '';
+    return _maritalLabels[status] ?? status;
+  }
+
+  String get spouseName {
+    final spouse = _personal['spouse'];
+    if (spouse is! Map) return spouse?.toString() ?? '';
+    final legal = _map(spouse['legalName']);
+    return spouse['displayName']?.toString() ?? '${legal['firstName'] ?? ''} ${legal['lastName'] ?? ''}'.trim();
+  }
+
+  Map<dynamic, String> get _countryNames =>
+      {for (final country in _maps(_overview['countries'])) country['countryGuid']: country['name']?.toString() ?? ''};
+
+  String get birthCountry => _countryNames[_person['birthCountryGuid']] ?? '';
+
+  List<String> get nationalities => [
+        for (final citizenship in _maps(_person['citizenships'])) _countryNames[citizenship['countryGuid']] ?? '',
+      ].where((e) => e.isNotEmpty).toList();
+
+  // ─── Disponibilités ───────────────────────────────────────────────────────
+
+  Map<String, dynamic> get _availability => _map(_data?['availability']);
+
+  bool? get constructionAvailable => _map(_availability['constructionAvailability'])['isAvailable'] as bool?;
+
+  /// Indisponibilités à venir, jours consécutifs réunis en périodes.
+  List<(DateTime, DateTime)> get unavailablePeriods {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final days = _strings(_map(_availability['constructionAvailability'])['unavailableDates'])
+        .map(DateTime.tryParse)
+        .nonNulls
+        .where((day) => !day.isBefore(today))
+        .toList()
+      ..sort();
+    final periods = <(DateTime, DateTime)>[];
+    for (final day in days) {
+      if (periods.isNotEmpty && DateTime(periods.last.$2.year, periods.last.$2.month, periods.last.$2.day + 1) == day) {
+        periods.last = (periods.last.$1, day);
+      } else {
+        periods.add((day, day));
+      }
+    }
+    return periods;
+  }
+
+  static const Map<String, String> _serviceLabels = {
+    'longTermVolunteer': 'Volontaire à long terme',
+    'shortTermVolunteer': 'Volontaire temporaire',
+    'commuter': 'Volontaire non résident',
+    'remoteVolunteer': 'Télévolontaire',
+    'bethelConsultant': 'Consultant du Béthel',
+    'foreignService': 'Service à l’étranger',
+    'need': 'Là où le besoin est plus grand',
+  };
+
+  List<String> get serviceAvailabilities {
+    final service = _map(_availability['serviceAvailability']);
+    return [for (final entry in _serviceLabels.entries) if (service[entry.key] == true) entry.value];
+  }
+
+  List<(String, DateTime?, DateTime?, bool)> get eventAvailabilities => [
+        for (final e in _maps(_availability['eventAvailabilities']))
+          (e['name']?.toString() ?? '', _date(e['startDate']), _date(e['endDate']), e['isAvailable'] == true),
+      ];
+
+  // ─── Demandes ─────────────────────────────────────────────────────────────
+
+  static const Map<String, String> _statusLabels = {'active': 'Active', 'expired': 'Expirée', 'draft': 'Brouillon'};
+
+  List<JwHubApplication> get applications => [
+        for (final a in _maps(_map(_data?['applications'])['applications']))
+          JwHubApplication(
+            title: a['applicationTypeDescription']?.toString() ?? '',
+            status: _statusLabels[a['status']] ?? a['status']?.toString() ?? '',
+            submittedOn: _date(a['submittedOn'])?.toLocal(),
+            expiresOn: _date(a['expiresOn']),
+          ),
+      ];
+
+  /// Demandes ouvertes que la personne n'a pas encore remplies.
+  List<JwHubApplication> get availableApplications {
+    final data = _map(_data?['applications']);
+    final submitted = {for (final a in _maps(data['applications'])) a['applicationTypeGuid']};
+    return [
+      for (final t in _maps(data['applicationTypes']))
+        if (!submitted.contains(t['applicationTypeGuid']))
+          JwHubApplication(
+            title: t['description']?.toString() ?? '',
+            details: t['details']?.toString() ?? '',
+            dueDate: _date(t['dueDate']),
+          ),
+    ];
+  }
+
+  static const Map<String, String> _sectionLabels = {
+    'events': 'Événements',
+    'access': 'Accès',
+    'overview': 'Profil',
+    'personal': 'Informations personnelles',
+    'availability': 'Disponibilités',
+    'applications': 'Demandes',
+  };
+
+  /// Rubriques illisibles à la dernière actualisation, avec la raison.
+  List<String> get syncErrors => [
+        for (final entry in _map(_data?['errors']).entries) '${_sectionLabels[entry.key] ?? entry.key} (${entry.value})',
       ];
 
   List<JwHubEvent> get events =>

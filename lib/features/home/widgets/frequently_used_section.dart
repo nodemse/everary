@@ -14,9 +14,7 @@ import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/widgets/desktop_scroll_arrows.dart';
 import 'package:everary/shared/widgets/skeleton_widgets.dart';
 
-class FrequentlyUsedSection extends StatelessWidget {
-  final double sizeDivider;
-  const FrequentlyUsedSection({super.key, required this.sizeDivider});
+class FrequentlyUsedSection extends StatelessWidget {  const FrequentlyUsedSection({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +36,6 @@ class FrequentlyUsedSection extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: sizeDivider),
             _buildHeader(context, contentPadding),
             const SizedBox(height: kSpacingTitle),
             if (showSkeleton)

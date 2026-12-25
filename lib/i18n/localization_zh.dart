@@ -2273,7 +2273,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pub_attributes_archive => '早期出版物';
 
   @override
-  String get pub_attributes_ao_form => 'AO表格';
+  String get pub_attributes_ao_form => 'Ao表格';
 
   @override
   String get pub_attributes_assembly_hall => '大会堂';
@@ -2306,16 +2306,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pub_attributes_convention_invitation => '区域大会邀请函';
 
   @override
-  String get pub_attributes_ca_form => 'CA表格';
+  String get pub_attributes_ca_form => 'Ca表格';
 
   @override
-  String get pub_attributes_cn_form => 'CN表格';
+  String get pub_attributes_cn_form => 'Cn表格';
 
   @override
-  String get pub_attributes_co_form => 'CO表格';
+  String get pub_attributes_co_form => 'Co表格';
 
   @override
-  String get pub_attributes_dc_form => 'DC表格';
+  String get pub_attributes_dc_form => 'Dc表格';
 
   @override
   String get pub_attributes_design_construction => '设计及建筑';
@@ -2375,7 +2375,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pub_attributes_outline => '大纲';
 
   @override
-  String get pub_attributes_pd_form => 'PD表格';
+  String get pub_attributes_pd_form => 'Pd表格';
 
   @override
   String get pub_attributes_poster => '海报';
@@ -2423,7 +2423,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pub_attributes_t_form => 'T表格';
 
   @override
-  String get pub_attributes_to_form => 'TO表格';
+  String get pub_attributes_to_form => 'To表格';
 
   @override
   String get pub_attributes_transcript => '文字记录';
@@ -5708,6 +5708,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get theme_reset_color => 'Original color';
 
   @override
+  String get study_empty => '还没有个人研读。';
+
+  @override
   String get study_section => 'Personal study';
 
   @override
@@ -6863,6 +6866,45 @@ class AppLocalizationsZh extends AppLocalizations {
   String get col_reorder => 'Reorder';
 
   @override
+  String get perso_section_appearance => 'Appearance';
+
+  @override
+  String get perso_section_lists => 'Lists';
+
+  @override
+  String get perso_section_navigation => 'Navigation';
+
+  @override
+  String get perso_section_pages => 'Page sections';
+
+  @override
+  String get perso_reduce_motion => 'Reduce animations';
+
+  @override
+  String get perso_file_size => 'Show file sizes';
+
+  @override
+  String get perso_year_symbol => 'Show year and symbol';
+
+  @override
+  String get perso_tile_size => 'Tile size';
+
+  @override
+  String get perso_tile_title_lines => 'Tile title lines';
+
+  @override
+  String get perso_home_dividers => 'Lines between sections';
+
+  @override
+  String get perso_resume_count => 'Readings to resume';
+
+  @override
+  String get perso_nav_labels => 'Bottom bar labels';
+
+  @override
+  String get perso_reset => 'Reset personalisation';
+
+  @override
   String get perso_title => 'Personalisation';
 
   @override
@@ -6895,6 +6937,167 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get settings_show_search_tab_subtitle =>
       'Adds a “Search” tab after “Personal”';
+
+  @override
+  String get set_cat_appearance => 'Appearance';
+
+  @override
+  String get set_cat_appearance_sub => 'Theme, colors, text, thumbnails';
+
+  @override
+  String get set_cat_navigation => 'Home and navigation';
+
+  @override
+  String get set_cat_navigation_sub => 'Startup, tabs, rotation, exit';
+
+  @override
+  String get set_cat_reading => 'Reading';
+
+  @override
+  String get set_cat_reading_sub => 'Document display, descriptions, voice';
+
+  @override
+  String get set_cat_media => 'Audio and video';
+
+  @override
+  String get set_cat_media_sub => 'Speed, subtitles, playlists, screens';
+
+  @override
+  String get set_cat_languages => 'Languages';
+
+  @override
+  String get set_cat_languages_sub => 'App and library';
+
+  @override
+  String get set_cat_notifications => 'Notifications';
+
+  @override
+  String get set_cat_notifications_sub => 'Reminders and downloads';
+
+  @override
+  String get set_cat_network => 'Downloads and network';
+
+  @override
+  String get set_cat_network_sub => 'Mobile data, offline mode';
+
+  @override
+  String get set_cat_data => 'Backup and data';
+
+  @override
+  String get set_cat_data_sub => 'Cloud, import, export, automatic backup';
+
+  @override
+  String get set_cat_tools => 'Security and tools';
+
+  @override
+  String get set_cat_tools_sub => 'Lock, widgets';
+
+  @override
+  String get set_cat_storage => 'Storage and diagnostics';
+
+  @override
+  String get set_cat_storage_sub => 'Cache, log file';
+
+  @override
+  String get set_cat_about => 'About';
+
+  @override
+  String get set_cat_about_sub => 'Version, legal notices';
+
+  @override
+  String get set_text_size => 'Document text size';
+
+  @override
+  String get set_keep_screen_on => 'Keep the screen on';
+
+  @override
+  String get set_confirm_quit => 'Confirm before quitting';
+
+  @override
+  String get set_orientation => 'Screen rotation';
+
+  @override
+  String get set_orientation_auto => 'Automatic';
+
+  @override
+  String get set_orientation_portrait => 'Portrait';
+
+  @override
+  String get set_orientation_landscape => 'Landscape';
+
+  @override
+  String get set_video_speed => 'Video speed';
+
+  @override
+  String get set_audio_speed => 'Audio speed';
+
+  @override
+  String get set_subtitles => 'Subtitles by default';
+
+  @override
+  String get set_search => 'Search settings';
+
+  @override
+  String get set_seek_back => 'Rewind button step';
+
+  @override
+  String get set_seek_forward => 'Forward button step';
+
+  @override
+  String get set_sleep_timer => 'Sleep timer';
+
+  @override
+  String set_sleep_until(String time) {
+    return 'Stops at $time';
+  }
+
+  @override
+  String get set_greeting => 'Greeting on Home';
+
+  @override
+  String get set_hello_day => 'Hello';
+
+  @override
+  String get set_hello_evening => 'Good evening';
+
+  @override
+  String get set_accent => 'Accent color';
+
+  @override
+  String get set_default => 'Default';
+
+  @override
+  String get set_layout => 'Document layout';
+
+  @override
+  String get set_hide_par_numbers => 'Hide paragraph numbers';
+
+  @override
+  String get set_hide_images => 'Hide illustrations';
+
+  @override
+  String get set_dim_images => 'Dim images in dark mode';
+
+  @override
+  String get set_video_loop => 'Video repeat';
+
+  @override
+  String get set_audio_loop => 'Audio repeat';
+
+  @override
+  String get set_loop_one => 'Current track';
+
+  @override
+  String get set_loop_all => 'Whole list';
+
+  @override
+  String get set_video_volume => 'Video volume';
+
+  @override
+  String get set_audio_volume => 'Audio volume';
+
+  @override
+  String get set_meeting_times => 'Times in the Life and Ministry meeting';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -9163,7 +9366,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get pub_attributes_archive => '早期出版物';
 
   @override
-  String get pub_attributes_ao_form => 'AO表格';
+  String get pub_attributes_ao_form => 'Ao表格';
 
   @override
   String get pub_attributes_assembly_hall => '大會堂';
@@ -9196,16 +9399,16 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get pub_attributes_convention_invitation => '區域大會邀請函';
 
   @override
-  String get pub_attributes_ca_form => 'CA表格';
+  String get pub_attributes_ca_form => 'Ca表格';
 
   @override
-  String get pub_attributes_cn_form => 'CN表格';
+  String get pub_attributes_cn_form => 'Cn表格';
 
   @override
-  String get pub_attributes_co_form => 'CO表格';
+  String get pub_attributes_co_form => 'Co表格';
 
   @override
-  String get pub_attributes_dc_form => 'DC表格';
+  String get pub_attributes_dc_form => 'Dc表格';
 
   @override
   String get pub_attributes_design_construction => '設計及建築';
@@ -9265,7 +9468,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get pub_attributes_outline => '大綱';
 
   @override
-  String get pub_attributes_pd_form => 'PD表格';
+  String get pub_attributes_pd_form => 'Pd表格';
 
   @override
   String get pub_attributes_poster => '海報';
@@ -9313,7 +9516,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get pub_attributes_t_form => 'T表格';
 
   @override
-  String get pub_attributes_to_form => 'TO表格';
+  String get pub_attributes_to_form => 'To表格';
 
   @override
   String get pub_attributes_transcript => '文字記錄';
@@ -12563,6 +12766,9 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get theme_reset_color => 'Original color';
 
   @override
+  String get study_empty => '还没有个人研读。';
+
+  @override
   String get study_section => 'Personal study';
 
   @override
@@ -13718,6 +13924,45 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get col_reorder => 'Reorder';
 
   @override
+  String get perso_section_appearance => 'Appearance';
+
+  @override
+  String get perso_section_lists => 'Lists';
+
+  @override
+  String get perso_section_navigation => 'Navigation';
+
+  @override
+  String get perso_section_pages => 'Page sections';
+
+  @override
+  String get perso_reduce_motion => 'Reduce animations';
+
+  @override
+  String get perso_file_size => 'Show file sizes';
+
+  @override
+  String get perso_year_symbol => 'Show year and symbol';
+
+  @override
+  String get perso_tile_size => 'Tile size';
+
+  @override
+  String get perso_tile_title_lines => 'Tile title lines';
+
+  @override
+  String get perso_home_dividers => 'Lines between sections';
+
+  @override
+  String get perso_resume_count => 'Readings to resume';
+
+  @override
+  String get perso_nav_labels => 'Bottom bar labels';
+
+  @override
+  String get perso_reset => 'Reset personalisation';
+
+  @override
   String get perso_title => 'Personalisation';
 
   @override
@@ -13750,6 +13995,167 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   @override
   String get settings_show_search_tab_subtitle =>
       'Adds a “Search” tab after “Personal”';
+
+  @override
+  String get set_cat_appearance => 'Appearance';
+
+  @override
+  String get set_cat_appearance_sub => 'Theme, colors, text, thumbnails';
+
+  @override
+  String get set_cat_navigation => 'Home and navigation';
+
+  @override
+  String get set_cat_navigation_sub => 'Startup, tabs, rotation, exit';
+
+  @override
+  String get set_cat_reading => 'Reading';
+
+  @override
+  String get set_cat_reading_sub => 'Document display, descriptions, voice';
+
+  @override
+  String get set_cat_media => 'Audio and video';
+
+  @override
+  String get set_cat_media_sub => 'Speed, subtitles, playlists, screens';
+
+  @override
+  String get set_cat_languages => 'Languages';
+
+  @override
+  String get set_cat_languages_sub => 'App and library';
+
+  @override
+  String get set_cat_notifications => 'Notifications';
+
+  @override
+  String get set_cat_notifications_sub => 'Reminders and downloads';
+
+  @override
+  String get set_cat_network => 'Downloads and network';
+
+  @override
+  String get set_cat_network_sub => 'Mobile data, offline mode';
+
+  @override
+  String get set_cat_data => 'Backup and data';
+
+  @override
+  String get set_cat_data_sub => 'Cloud, import, export, automatic backup';
+
+  @override
+  String get set_cat_tools => 'Security and tools';
+
+  @override
+  String get set_cat_tools_sub => 'Lock, widgets';
+
+  @override
+  String get set_cat_storage => 'Storage and diagnostics';
+
+  @override
+  String get set_cat_storage_sub => 'Cache, log file';
+
+  @override
+  String get set_cat_about => 'About';
+
+  @override
+  String get set_cat_about_sub => 'Version, legal notices';
+
+  @override
+  String get set_text_size => 'Document text size';
+
+  @override
+  String get set_keep_screen_on => 'Keep the screen on';
+
+  @override
+  String get set_confirm_quit => 'Confirm before quitting';
+
+  @override
+  String get set_orientation => 'Screen rotation';
+
+  @override
+  String get set_orientation_auto => 'Automatic';
+
+  @override
+  String get set_orientation_portrait => 'Portrait';
+
+  @override
+  String get set_orientation_landscape => 'Landscape';
+
+  @override
+  String get set_video_speed => 'Video speed';
+
+  @override
+  String get set_audio_speed => 'Audio speed';
+
+  @override
+  String get set_subtitles => 'Subtitles by default';
+
+  @override
+  String get set_search => 'Search settings';
+
+  @override
+  String get set_seek_back => 'Rewind button step';
+
+  @override
+  String get set_seek_forward => 'Forward button step';
+
+  @override
+  String get set_sleep_timer => 'Sleep timer';
+
+  @override
+  String set_sleep_until(String time) {
+    return 'Stops at $time';
+  }
+
+  @override
+  String get set_greeting => 'Greeting on Home';
+
+  @override
+  String get set_hello_day => 'Hello';
+
+  @override
+  String get set_hello_evening => 'Good evening';
+
+  @override
+  String get set_accent => 'Accent color';
+
+  @override
+  String get set_default => 'Default';
+
+  @override
+  String get set_layout => 'Document layout';
+
+  @override
+  String get set_hide_par_numbers => 'Hide paragraph numbers';
+
+  @override
+  String get set_hide_images => 'Hide illustrations';
+
+  @override
+  String get set_dim_images => 'Dim images in dark mode';
+
+  @override
+  String get set_video_loop => 'Video repeat';
+
+  @override
+  String get set_audio_loop => 'Audio repeat';
+
+  @override
+  String get set_loop_one => 'Current track';
+
+  @override
+  String get set_loop_all => 'Whole list';
+
+  @override
+  String get set_video_volume => 'Video volume';
+
+  @override
+  String get set_audio_volume => 'Audio volume';
+
+  @override
+  String get set_meeting_times => 'Times in the Life and Ministry meeting';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -16018,7 +16424,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get pub_attributes_archive => '早期出版物';
 
   @override
-  String get pub_attributes_ao_form => 'AO表格';
+  String get pub_attributes_ao_form => 'Ao表格';
 
   @override
   String get pub_attributes_assembly_hall => '大會堂';
@@ -16051,16 +16457,16 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get pub_attributes_convention_invitation => '區域大會邀請函';
 
   @override
-  String get pub_attributes_ca_form => 'CA表格';
+  String get pub_attributes_ca_form => 'Ca表格';
 
   @override
-  String get pub_attributes_cn_form => 'CN表格';
+  String get pub_attributes_cn_form => 'Cn表格';
 
   @override
-  String get pub_attributes_co_form => 'CO表格';
+  String get pub_attributes_co_form => 'Co表格';
 
   @override
-  String get pub_attributes_dc_form => 'DC表格';
+  String get pub_attributes_dc_form => 'Dc表格';
 
   @override
   String get pub_attributes_design_construction => '設計及建築';
@@ -16120,7 +16526,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get pub_attributes_outline => '大綱';
 
   @override
-  String get pub_attributes_pd_form => 'PD表格';
+  String get pub_attributes_pd_form => 'Pd表格';
 
   @override
   String get pub_attributes_poster => '海報';
@@ -16168,7 +16574,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get pub_attributes_t_form => 'T表格';
 
   @override
-  String get pub_attributes_to_form => 'TO表格';
+  String get pub_attributes_to_form => 'To表格';
 
   @override
   String get pub_attributes_transcript => '文字記錄';
@@ -19418,6 +19824,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get theme_reset_color => 'Original color';
 
   @override
+  String get study_empty => '还没有个人研读。';
+
+  @override
   String get study_section => 'Personal study';
 
   @override
@@ -20573,6 +20982,45 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get col_reorder => 'Reorder';
 
   @override
+  String get perso_section_appearance => 'Appearance';
+
+  @override
+  String get perso_section_lists => 'Lists';
+
+  @override
+  String get perso_section_navigation => 'Navigation';
+
+  @override
+  String get perso_section_pages => 'Page sections';
+
+  @override
+  String get perso_reduce_motion => 'Reduce animations';
+
+  @override
+  String get perso_file_size => 'Show file sizes';
+
+  @override
+  String get perso_year_symbol => 'Show year and symbol';
+
+  @override
+  String get perso_tile_size => 'Tile size';
+
+  @override
+  String get perso_tile_title_lines => 'Tile title lines';
+
+  @override
+  String get perso_home_dividers => 'Lines between sections';
+
+  @override
+  String get perso_resume_count => 'Readings to resume';
+
+  @override
+  String get perso_nav_labels => 'Bottom bar labels';
+
+  @override
+  String get perso_reset => 'Reset personalisation';
+
+  @override
   String get perso_title => 'Personalisation';
 
   @override
@@ -20605,4 +21053,165 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String get settings_show_search_tab_subtitle =>
       'Adds a “Search” tab after “Personal”';
+
+  @override
+  String get set_cat_appearance => 'Appearance';
+
+  @override
+  String get set_cat_appearance_sub => 'Theme, colors, text, thumbnails';
+
+  @override
+  String get set_cat_navigation => 'Home and navigation';
+
+  @override
+  String get set_cat_navigation_sub => 'Startup, tabs, rotation, exit';
+
+  @override
+  String get set_cat_reading => 'Reading';
+
+  @override
+  String get set_cat_reading_sub => 'Document display, descriptions, voice';
+
+  @override
+  String get set_cat_media => 'Audio and video';
+
+  @override
+  String get set_cat_media_sub => 'Speed, subtitles, playlists, screens';
+
+  @override
+  String get set_cat_languages => 'Languages';
+
+  @override
+  String get set_cat_languages_sub => 'App and library';
+
+  @override
+  String get set_cat_notifications => 'Notifications';
+
+  @override
+  String get set_cat_notifications_sub => 'Reminders and downloads';
+
+  @override
+  String get set_cat_network => 'Downloads and network';
+
+  @override
+  String get set_cat_network_sub => 'Mobile data, offline mode';
+
+  @override
+  String get set_cat_data => 'Backup and data';
+
+  @override
+  String get set_cat_data_sub => 'Cloud, import, export, automatic backup';
+
+  @override
+  String get set_cat_tools => 'Security and tools';
+
+  @override
+  String get set_cat_tools_sub => 'Lock, widgets';
+
+  @override
+  String get set_cat_storage => 'Storage and diagnostics';
+
+  @override
+  String get set_cat_storage_sub => 'Cache, log file';
+
+  @override
+  String get set_cat_about => 'About';
+
+  @override
+  String get set_cat_about_sub => 'Version, legal notices';
+
+  @override
+  String get set_text_size => 'Document text size';
+
+  @override
+  String get set_keep_screen_on => 'Keep the screen on';
+
+  @override
+  String get set_confirm_quit => 'Confirm before quitting';
+
+  @override
+  String get set_orientation => 'Screen rotation';
+
+  @override
+  String get set_orientation_auto => 'Automatic';
+
+  @override
+  String get set_orientation_portrait => 'Portrait';
+
+  @override
+  String get set_orientation_landscape => 'Landscape';
+
+  @override
+  String get set_video_speed => 'Video speed';
+
+  @override
+  String get set_audio_speed => 'Audio speed';
+
+  @override
+  String get set_subtitles => 'Subtitles by default';
+
+  @override
+  String get set_search => 'Search settings';
+
+  @override
+  String get set_seek_back => 'Rewind button step';
+
+  @override
+  String get set_seek_forward => 'Forward button step';
+
+  @override
+  String get set_sleep_timer => 'Sleep timer';
+
+  @override
+  String set_sleep_until(String time) {
+    return 'Stops at $time';
+  }
+
+  @override
+  String get set_greeting => 'Greeting on Home';
+
+  @override
+  String get set_hello_day => 'Hello';
+
+  @override
+  String get set_hello_evening => 'Good evening';
+
+  @override
+  String get set_accent => 'Accent color';
+
+  @override
+  String get set_default => 'Default';
+
+  @override
+  String get set_layout => 'Document layout';
+
+  @override
+  String get set_hide_par_numbers => 'Hide paragraph numbers';
+
+  @override
+  String get set_hide_images => 'Hide illustrations';
+
+  @override
+  String get set_dim_images => 'Dim images in dark mode';
+
+  @override
+  String get set_video_loop => 'Video repeat';
+
+  @override
+  String get set_audio_loop => 'Audio repeat';
+
+  @override
+  String get set_loop_one => 'Current track';
+
+  @override
+  String get set_loop_all => 'Whole list';
+
+  @override
+  String get set_video_volume => 'Video volume';
+
+  @override
+  String get set_audio_volume => 'Audio volume';
+
+  @override
+  String get set_meeting_times => 'Times in the Life and Ministry meeting';
 }

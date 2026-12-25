@@ -1,3 +1,5 @@
+import 'package:everary/shared/widgets/skip_icon.dart';
+import 'package:everary/features/settings/personalization.dart';
 import 'dart:async';
 import 'package:everary/shared/widgets/popup_menu_item_row.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
@@ -354,17 +356,17 @@ class _MediaPlayerWidgetState extends State<MediaPlayerWidget> {
                                 IconButton(
                                   visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
                                   onPressed: () {
-                                    mediaPlayer.seek(mediaPlayer.player.state.position - const Duration(seconds: 5));
+                                    mediaPlayer.seek(mediaPlayer.player.state.position - Duration(seconds: Personalization.seekBack));
                                   },
-                                  icon: const Icon(JwIcons.arrow_circular_left_5, size: 22),
+                                  icon: SkipIcon(forward: false, size: 22),
                                 ),
 
                                 IconButton(
                                   visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
                                   onPressed: () {
-                                    mediaPlayer.seek(mediaPlayer.player.state.position + const Duration(seconds: 15));
+                                    mediaPlayer.seek(mediaPlayer.player.state.position + Duration(seconds: Personalization.seekForward));
                                   },
-                                  icon: const Icon(JwIcons.arrow_circular_right_15, size: 22),
+                                  icon: SkipIcon(forward: true, size: 22),
                                 ),
 
                                 // StreamBuilder Dédié uniquement au Volume

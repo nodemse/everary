@@ -56,14 +56,41 @@ class JwDocsData {
   final String article;
   final List<String> files;
 
-  const JwDocsData({required this.title, required this.sections, required this.article, required this.files});
+  /// Code de la publication (« S-34 »), vide s'il n'est pas indiqué.
+  final String code;
+
+  /// Adresse sur jw.org ou wol.jw.org quand le document n'est pas sur docs.jw.org, sinon vide.
+  final String external;
+
+  /// Titre du menu qui contient le document et classe MEPS (donnés par l'API).
+  final String menuTitle;
+  final int? documentClass;
+
+  /// Locale de la page (« fr »).
+  final String locale;
+
+  const JwDocsData({required this.title, required this.sections, required this.article, required this.files, this.code = '', this.locale = '', this.external = '', this.menuTitle = '', this.documentClass});
+
+  /// Nom et taille des fichiers proposés par les pages lues, par adresse.
+  static final Map<String, ({String label, int size})> fileInfo = {};
 
   bool get isArticle => article.isNotEmpty;
+
+  /// Navigateur annoncé par la Webview, repris par les demandes directes.
+  static String? userAgent;
 
   /// Pages déjà lues pendant cette utilisation de l'application.
   static final Map<String, JwDocsData> cache = {};
 
-  static JwDocsData fromJson(Map<dynamic, dynamic> json) => JwDocsData(
+  static JwDocsData fromJson(Map<dynamic, dynamic> json) {
+    userAgent = json['agent'] as String? ?? userAgent;
+    for (final entry in (json['downloads'] as Map? ?? const {}).entries) {
+      fileInfo[entry.key as String] = (label: entry.value['label'] as String, size: (entry.value['size'] as num).toInt());
+    }
+    return JwDocsData(
+        code: json['code'] as String? ?? '',
+        locale: json['locale'] as String? ?? '',
+        external: json['external'] as String? ?? '',
         title: json['title'] as String,
         article: json['article'] as String,
         files: (json['files'] as List).cast<String>(),
@@ -75,11 +102,16 @@ class JwDocsData {
             ]),
         ],
       );
+  }
 }
 
 /// Lit la page affichée (le HTML est celui de docs.jw.org) et retire tout ce qui est exécutable.
 const String _extractScript = r'''
 (function() {
+  // Redirigé hors de docs.jw.org (cantique, article public) : on rend l'adresse
+  if (location.hostname === 'www.jw.org' || location.hostname === 'wol.jw.org') {
+    return JSON.stringify({external: location.href, title: '', article: '', sections: [], files: []});
+  }
   if (location.hostname !== 'docs.jw.org' || document.readyState !== 'complete') return '';
   const main = document.getElementById('mainContent');
   if (!main || !main.querySelector('h1')) return '';
@@ -116,7 +148,35 @@ const String _extractScript = r'''
   const pattern = /https:\/\/[a-z0-9.-]*jw-cdn\.org\/[^"'<>\s\\]+?\.(?:mp4|m4v|3gp|mp3|jwpub|pdf|docx|rtf|epub)(?:\?[^"'<>\s\\]*)?(?=["'<>\s\\])/g;
   const files = [...new Set(page.match(pattern) || [])];
 
-  return JSON.stringify({title: text(main.querySelector('h1')), article: article, sections: sections, files: files});
+  // Le volet « Télécharger » reçoit ses données en JSON (souvent à plat : les valeurs sont des index)
+  const downloads = {};
+  document.querySelectorAll('[data-props], script[type="application/json"]').forEach((element) => {
+    let data;
+    try { data = JSON.parse(element.getAttribute('data-props') || element.textContent); } catch (e) { return; }
+    const get = (v) => typeof v === 'number' && Array.isArray(data) ? data[v] : v;
+    const visit = (o) => {
+      if (!o || typeof o !== 'object') return;
+      if (o.url !== undefined && o.label !== undefined) {
+        const url = get(o.url);
+        if (typeof url === 'string' && url.includes('jw-cdn.org')) {
+          let label = get(o.label);
+          if (label && typeof label === 'object') label = get(label.plain !== undefined ? label.plain : label.html);
+          downloads[url] = {
+            label: String(label || '').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim(),
+            size: Number(get(o.fileSizeBytes)) || 0,
+          };
+        }
+      }
+      Object.values(o).forEach(visit);
+    };
+    visit(data);
+  });
+
+  const banner = main.querySelector('[data-component="Banner"]');
+  const lank = banner && (banner.getAttribute('data-props') || '').match(/"pub-([a-z]+)-([0-9a-z-]+)"/);
+  const code = lank ? lank[1].toUpperCase() + '-' + lank[2] : '';
+
+  return JSON.stringify({agent: navigator.userAgent, title: text(main.querySelector('h1')), article: article, sections: sections, files: files, downloads: downloads, code: code, locale: (document.documentElement.lang || '').split('-')[0]});
 })();
 ''';
 

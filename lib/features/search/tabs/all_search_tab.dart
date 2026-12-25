@@ -623,11 +623,7 @@ class AllSearchTab extends StatelessWidget {
                           start: 5,
                         ),
                         decoration: BoxDecoration(
-                          color: jw
-                              ? const Color(0xFFA7A7A7)
-                              : isDark
-                              ? AppColors.grey4F4F4F
-                              : AppColors.grey8E8E8E,
+                          color: AppColors.coverPlaceholder,
                           borderRadius: BorderRadius.circular(
                             kRoundedBorderRadius,
                           ),

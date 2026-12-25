@@ -1,3 +1,4 @@
+import 'package:everary/features/jwhub/jwhub_docs_api.dart';
 import 'dart:typed_data';
 
 import 'package:provider/provider.dart';
@@ -424,6 +425,15 @@ class Document {
 
   String share({int? id, hide = false}) {
     String uri = '';
+
+    // Article de JW Documents : le lien est celui de docs.jw.org
+    if (publication.keySymbol == 'jwdocs') {
+      final link = jwDocsShareLink(mepsDocumentId, publication.mepsLanguage.symbol);
+      if (link != null) {
+        if (!hide) SharePlus.instance.share(ShareParams(uri: Uri.parse(link)));
+        return link;
+      }
+    }
 
     if (isBibleChapter()) {
       final int bookNum = bookNumber!;

@@ -72,8 +72,7 @@ class ReadAloud {
     final reader = ReadAloud._(controller, paragraphs);
     await reader._tts.awaitSpeakCompletion(true);
     if (language.isNotEmpty) await reader._tts.setLanguage(language);
-    final voice = savedVoice(language);
-    if (voice != null) await reader._tts.setVoice(voice);
+    await applyVoice(reader._tts, language);
     if (_asAudio) {
       await reader._playAsAudio(title, artwork);
       return;
@@ -101,6 +100,59 @@ class ReadAloud {
     } else {
       await preferences.setString(_voiceKey(language), jsonEncode(voice));
     }
+  }
+
+  /// Seules des voix d'homme sont proposées et utilisées. Android n'indique pas le genre : les voix de Google
+  /// sont reconnues à leur code (« fr-fr-x-frb-local » → « frb »).
+  static const Set<String> _googleMaleCodes = {
+    'frb', 'frd', 'cab', 'cad', // français
+    'iol', 'iom', 'tpd', 'gbb', 'gbd', 'rjs', 'aub', 'aud', 'end', 'ene', // anglais
+    'eed', 'eef', 'esd', 'esf', // espagnol
+    'deb', 'deg', // allemand
+    'itc', 'itd', // italien
+    'ptd', 'jmn', // portugais
+    'bmh', 'dma', // néerlandais
+  };
+
+  static bool isMale(Map<String, String> voice) {
+    final gender = voice['gender']?.toLowerCase() ?? '';
+    if (gender.isNotEmpty && gender != 'unspecified') return gender == 'male';
+    final name = (voice['name'] ?? '').toLowerCase();
+    if (name.contains('female')) return false;
+    if (RegExp(r'(^|[^a-z])male').hasMatch(name)) return true;
+    final code = RegExp(r'-x-([a-z]+)').firstMatch(name)?.group(1);
+    return code != null && _googleMaleCodes.contains(code);
+  }
+
+  /// Voix d'homme installées pour [language], celles qui marchent hors connexion en premier.
+  static Future<List<Map<String, String>>> maleVoices(FlutterTts tts, String language) async {
+    final parts = language.toLowerCase().split(RegExp('[-_]'));
+    if (parts.first.isEmpty) return [];
+    var voices = <Map<String, String>>[];
+    try {
+      voices = [
+        for (final voice in await tts.getVoices as List)
+          {for (final entry in (voice as Map).entries) '${entry.key}': '${entry.value}'},
+      ].where((v) => (v['locale'] ?? '').toLowerCase().split(RegExp('[-_]')).first == parts.first && isMale(v)).toList();
+    } catch (_) {}
+    int rank(Map<String, String> v) =>
+        ((v['locale'] ?? '').toLowerCase().replaceAll('_', '-') == parts.join('-') ? 0 : 2) +
+        ((v['name'] ?? '').contains('network') ? 1 : 0);
+    return voices..sort((a, b) => rank(a) != rank(b) ? rank(a) - rank(b) : (a['name'] ?? '').compareTo(b['name'] ?? ''));
+  }
+
+  /// Voix choisie si c'est une voix d'homme, sinon la première disponible.
+  static Future<void> applyVoice(FlutterTts tts, String language) async {
+    final voices = await maleVoices(tts, language);
+    final saved = savedVoice(language)?['name'];
+    final voice = voices.where((v) => v['name'] == saved).firstOrNull ?? voices.firstOrNull;
+    if (voice == null) {
+      // Aucune voix d'homme reconnue sur l'appareil : la voix du système, rendue plus grave
+      await tts.setPitch(0.75);
+      return;
+    }
+    await tts.setPitch(1.0);
+    await tts.setVoice({'name': voice['name']!, 'locale': voice['locale']!});
   }
 
   Future<void> _playAsAudio(String title, String? artwork) async {
@@ -316,26 +368,17 @@ class _VoicePageState extends State<VoicePage> {
   }
 
   Future<void> _load() async {
-    final prefix = widget.language.split(RegExp('[-_]')).first.toLowerCase();
-    var voices = <Map<String, String>>[];
-    try {
-      voices = [
-        for (final voice in await _tts.getVoices as List)
-          if ('${(voice as Map)['locale']}'.toLowerCase().startsWith(prefix))
-            {'name': '${voice['name']}', 'locale': '${voice['locale']}'},
-      ]..sort((a, b) => '${a['locale']}${a['name']}'.compareTo('${b['locale']}${b['name']}'));
-    } catch (_) {}
+    final voices = await ReadAloud.maleVoices(_tts, widget.language);
     if (mounted) setState(() => _voices = voices);
   }
 
-  Future<void> _choose(Map<String, String>? voice) async {
+  Future<void> _choose(Map<String, String> voice) async {
     await ReadAloud.saveVoice(widget.language, voice);
     if (!mounted) return;
     setState(() => _selected = voice);
     // Écoute immédiate de la voix choisie
     await _tts.stop();
-    if (voice == null) return;
-    await _tts.setVoice(voice);
+    await ReadAloud.applyVoice(_tts, widget.language);
     await _tts.speak(i18n().tts_sample);
   }
 
@@ -348,20 +391,14 @@ class _VoicePageState extends State<VoicePage> {
           ? getLoadingWidget(Theme.of(context).primaryColor)
           : ListView(
               children: [
-                EveraryTile(
-                  title: i18n().tts_voice_default,
-                  dense: true,
-                  icon: JwIcons.speaker,
-                  trailing: _selected == null ? Icon(JwIcons.check, color: Theme.of(context).primaryColor) : null,
-                  onTap: () => _choose(null),
-                ),
                 for (final (i, voice) in voices.indexed)
                   EveraryTile(
                     title: '${i18n().tts_voice_number('${i + 1}')} · ${voice['locale']}',
                     subtitle: voice['name']!,
                     dense: true,
                     icon: JwIcons.speaker,
-                    trailing: _selected?['name'] == voice['name'] ? Icon(JwIcons.check, color: Theme.of(context).primaryColor) : null,
+                    trailing: voice['name'] == (voices.any((v) => v['name'] == _selected?['name']) ? _selected!['name'] : voices.first['name'])
+                        ? Icon(JwIcons.check, color: Theme.of(context).primaryColor) : null,
                     onTap: () => _choose(voice),
                   ),
                 if (voices.isEmpty) Padding(padding: const EdgeInsets.all(AppSpacing.s20), child: Text(i18n().tts_no_voice, textAlign: TextAlign.center)),

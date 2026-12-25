@@ -11,6 +11,7 @@ import 'package:uuid/uuid.dart';
 
 import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/data/databases/userdata_database.dart';
+import 'package:everary/data/everary/everary_tables.dart';
 
 // =============================================================================
 //  DELTAS DE LA BASE userData.db
@@ -74,8 +75,8 @@ const List<String> _locCols = [
 ];
 
 // Ordre = ordre de dépendance (les cibles des FK avant les lignes qui les utilisent)
-const List<_Spec> _specs = [
-  _Spec(entity: 'Location', table: 'Location', idCol: 'LocationId', cols: [..._locCols, 'Title'], keyCols: _locCols, noDelete: true),
+final List<_Spec> _specs = [
+  const _Spec(entity: 'Location', table: 'Location', idCol: 'LocationId', cols: [..._locCols, 'Title'], keyCols: _locCols, noDelete: true),
   _Spec(entity: 'Tag', table: 'Tag', idCol: 'TagId', cols: ['Type', 'Name'], keyCols: ['Type', 'Name'], where: 'Type IN (0, 1)', cascade: [['TagMap', 'TagId']]),
   _Spec(entity: 'UserMark', table: 'UserMark', idCol: 'UserMarkId', guidCol: 'UserMarkGuid', cols: ['ColorIndex', 'StyleIndex', 'Version'], refs: {'LocationId': 'Location'}, cascade: [['BlockRange', 'UserMarkId']]),
   _Spec(entity: 'BlockRange', table: 'BlockRange', idCol: 'BlockRangeId', cols: ['BlockType', 'Identifier', 'StartToken', 'EndToken'], refs: {'UserMarkId': 'UserMark'}, keyCols: ['UserMarkId', 'BlockType', 'Identifier', 'StartToken', 'EndToken']),
@@ -95,14 +96,16 @@ const List<_Spec> _specs = [
   _Spec(entity: 'MinistryTimeEntry', table: 'MinistryTimeEntry', idCol: 'MinistryTimeEntryId', cols: ['Date', 'DurationTicks', 'CreditTicks', 'Notes'], refs: {'PersonId': 'Person'}, cascade: [['MinistryTimeEntryPerson', 'MinistryTimeEntryId'], ['MinistryTimeEntryBibleStudent', 'MinistryTimeEntryId']]),
   _Spec(entity: 'MinistryTimeEntryPerson', table: 'MinistryTimeEntryPerson', refs: {'MinistryTimeEntryId': 'MinistryTimeEntry', 'PersonId': 'Person'}, keyCols: ['MinistryTimeEntryId', 'PersonId']),
   _Spec(entity: 'MinistryTimeEntryBibleStudent', table: 'MinistryTimeEntryBibleStudent', refs: {'MinistryTimeEntryId': 'MinistryTimeEntry', 'PersonId': 'Person'}, keyCols: ['MinistryTimeEntryId', 'PersonId']),
-  _Spec(entity: 'EveraryItem', table: 'EveraryItem', idCol: 'ItemId', cols: ['Type', 'ParentGuid', 'Date', 'Status', 'Position', 'Data', 'LastModified'], tsCol: 'LastModified'),
+  // Une table par fonctionnalité ; les parents sont listés avant leurs enfants
+  for (final table in everaryTables)
+    _Spec(entity: table.name, table: table.name, idCol: 'ItemId', cols: table.syncedColumns, tsCol: 'LastModified'),
 ];
 
 /// Entités toujours appliquées (nécessaires à la résolution des références).
 const Set<String> _supportEntities = {'Location', 'Tag'};
 
 /// Catégories proposées dans l'import partiel.
-const List<DeltaCategory> deltaCategories = [
+final List<DeltaCategory> deltaCategories = [
   DeltaCategory('highlights', 'Surlignages', ['UserMark', 'BlockRange']),
   DeltaCategory('notes', 'Notes', ['Note', 'NoteTag']),
   DeltaCategory('tags', 'Tags et favoris', ['LocationTag']),
@@ -110,7 +113,7 @@ const List<DeltaCategory> deltaCategories = [
   DeltaCategory('inputs', 'Champs de saisie', ['InputField']),
   DeltaCategory('people', 'Personnes, visites, études', ['Congregation', 'Person', 'PersonStatus', 'PersonRole', 'NewVisit', 'NewVisitMap', 'BibleStudy', 'BibleStudyMap']),
   DeltaCategory('ministry', 'Temps de ministère', ['MinistryTimeEntry', 'MinistryTimeEntryPerson', 'MinistryTimeEntryBibleStudent']),
-  DeltaCategory('everary', 'Territoires, courrier, étude et agenda', ['EveraryItem']),
+  DeltaCategory('everary', 'Territoires, courrier, étude et agenda', [for (final table in everaryTables) table.name]),
 ];
 
 // -----------------------------------------------------------------------------
@@ -683,8 +686,33 @@ class UserdataDeltaService {
       seq: manifest['seq'] as int,
       createdAt: DateTime.parse(manifest['createdAt'] as String),
       isFull: manifest['full'] == true,
-      entities: Map<String, dynamic>.from(delta['entities'] as Map),
+      entities: _upgradeLegacyEntities(Map<String, dynamic>.from(delta['entities'] as Map)),
     );
+  }
+
+  /// Delta créé par un appareil encore sur la table unique : ses changements sont répartis
+  /// dans les nouvelles tables.
+  Map<String, dynamic> _upgradeLegacyEntities(Map<String, dynamic> entities) {
+    final legacy = entities.remove(EverarySchema.legacyTable) as Map?;
+    if (legacy == null) return entities;
+
+    Map<String, dynamic> entityOf(String name) =>
+        entities.putIfAbsent(name, () => <String, dynamic>{'u': <dynamic>[], 'd': <dynamic>[]}) as Map<String, dynamic>;
+
+    for (final raw in (legacy['u'] as List?) ?? const []) {
+      final change = raw as Map;
+      final converted = EverarySchema.fromLegacy({...Map<String, Object?>.from(change['d'] as Map), 'Guid': change['k']});
+      if (converted == null) continue;
+      (entityOf(converted.table.name)['u'] as List).add({'k': change['k'], 'd': converted.values..remove('Guid'), 't': ?change['t']});
+    }
+    // Une suppression ne dit pas de quel type il s'agissait : les tables qui ne l'ont pas l'ignorent
+    final deleted = (legacy['d'] as List?) ?? const [];
+    if (deleted.isNotEmpty) {
+      for (final table in everaryTables) {
+        (entityOf(table.name)['d'] as List).addAll(deleted);
+      }
+    }
+    return entities;
   }
 
   /// Ce delta vient-il de cet appareil ?

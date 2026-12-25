@@ -149,6 +149,9 @@ class AppDimensions {
   }
 
   static double itemHeight() {
+    // Nouveau design : lignes resserrées comme sur jw.org (la vignette + 8, soit 16 entre deux
+    // vignettes avec l'espacement de la grille), jamais moins que les 68 nécessaires au texte.
+    if (EverarySettings().isNewDesign) return thumbnailSize() + 8;
     if (isLargeScreen()) {
       return 100;
     } 
@@ -166,7 +169,7 @@ class AppDimensions {
   static double _jwTileWidth() {
     final ui.FlutterView view = ui.PlatformDispatcher.instance.views.first;
     final double screenWidth = view.physicalSize.width / view.devicePixelRatio;
-    return (screenWidth * 0.48).clamp(140.0, 280.0);
+    return (screenWidth * 0.48).clamp(140.0, 280.0) * Personalization.tileScale / 100;
   }
 
   /// Hauteur de l'image d'une vignette de l'accueil.

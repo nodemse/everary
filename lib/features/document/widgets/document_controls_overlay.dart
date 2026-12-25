@@ -1,3 +1,5 @@
+import 'package:everary/shared/dialogs/messages.dart';
+import 'package:everary/features/jwhub/jwhub_docs_page.dart';
 import 'package:everary/features/study/read_aloud.dart';
 import 'package:everary/features/widgets/services/home_widget_pin.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
@@ -33,6 +35,7 @@ import 'package:everary/data/databases/mediator_database.dart';
 import 'package:everary/data/models/media/audio.dart';
 import 'package:everary/features/audio/controllers/media_player.dart';
 import 'package:everary/data/meps/meps_languages.dart';
+import 'package:everary/features/jwhub/jwhub_actions.dart';
 import 'package:everary/data/models/media/media.dart';
 import 'package:everary/data/online/wol_service.dart';
 import 'package:everary/features/jwhub/jwhub_files.dart';
@@ -141,7 +144,22 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
       IconTextButton(
         text: i18n().action_download,
         icon: const Icon(JwIcons.cloud_arrow_down),
-        onPressed: (anchorContext) => showJwDownloadDialog(context, joined.files, title: joined.title, categoryId: joined.categoryId),
+        onPressed: (anchorContext) async {
+          var files = joined.files;
+          // Article lu par l'API : les fichiers sont cherchés dans sa page au moment de télécharger
+          if (files.isEmpty) files = (await loadJwDocs(context, joined.url)).data?.files ?? const [];
+          if (!mounted) return;
+          if (files.isEmpty) {
+            showBottomMessage(i18n().message_no_content);
+            return;
+          }
+          showJwDownloadDialog(context, files, title: joined.title, categoryId: joined.categoryId, attributeId: joined.attributeId);
+        },
+      ),
+      IconTextButton(
+        text: i18n().col_choose,
+        icon: const Icon(JwIcons.note_plus),
+        onPressed: (anchorContext) => addJwDocsToCollection(context, url: joined.url, title: joined.title),
       ),
     ];
   }
@@ -670,6 +688,11 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                       text: i18n().action_languages,
                       icon: Icon(JwIcons.language),
                       onPressed: (anchorContext) async {
+                        final jwArticle = widget.publication.keySymbol == 'jwdocs' ? jwArticleFiles[_currentDocument?.mepsDocumentId] : null;
+                        if (jwArticle != null) {
+                          await showJwDocsLanguages(context, url: jwArticle.url, title: jwArticle.title, menuTitle: jwArticle.menuTitle, categoryId: jwArticle.categoryId, attributeId: jwArticle.attributeId);
+                          return;
+                        }
                         bool isBibleChapter = _currentDocument?.isBibleChapter() ?? false;
                         if(isBibleChapter) {
                           showLanguagePubDialog(context, null, bookNumber: _currentDocument!.bookNumber).then((languagePub) {

@@ -1,3 +1,4 @@
+import 'package:everary/features/jwhub/jwhub_publication.dart';
 import 'package:everary/features/study/collection_share.dart';
 import 'package:everary/data/everary/everary_links.dart';
 import 'dart:async';
@@ -463,6 +464,11 @@ class DeeplinkService {
 
     if (jwUrl == null) {
       debugPrint('Deeplink: aucun lien jw.org dans le texte partagé');
+      return;
+    }
+
+    if (Uri.tryParse(jwUrl)?.host.toLowerCase() == 'docs.jw.org') {
+      await openJwDocsLink(jwUrl);
       return;
     }
     await processJwOrgUrl(jwUrl, openInCurrentContext: true);

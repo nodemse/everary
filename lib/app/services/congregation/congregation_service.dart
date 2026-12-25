@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'package:everary/core/storage/app_shared_preferences.dart';
+import 'package:everary/features/jwhub/jwhub_service.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
@@ -110,6 +113,65 @@ class CongregationService {
       debugPrint('Erreur lors de la récupération des détails : $e');
     }
     return null;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Mon assemblée
+  // ---------------------------------------------------------------------------
+
+  static const String _hubCacheKey = 'jwhub_congregation';
+  static const Duration _hubCacheAge = Duration(days: 7);
+
+  /// Les assemblées enregistrées ; s'il n'y en a aucune, celle du compte JW Hub connecté
+  /// (non enregistrée : elle disparaît à la déconnexion ou dès qu'on en ajoute une).
+  static Future<List<Congregation>> getMine() async {
+    final saved = await UserdataDatabase().getCongregations();
+    if (saved.isNotEmpty) return saved;
+    final hub = await _fromJwHub();
+    return [?hub];
+  }
+
+  static Future<Congregation?> _fromJwHub() async {
+    try {
+      final account = JwHubService.instance;
+      await account.ready;
+      if (!account.isConnected) return null;
+      final guid = account.congregationGuid;
+      final name = account.congregationShortName;
+      final owner = guid.isNotEmpty ? guid : name;
+      if (owner.isEmpty) return null;
+
+      final preferences = AppSharedPreferences().sharedPreferences;
+      Congregation? cached;
+      final raw = preferences.getString(_hubCacheKey);
+      if (raw != null) {
+        final map = jsonDecode(raw) as Map<String, dynamic>;
+        if (map['Owner'] == owner) {
+          cached = Congregation.fromMap(map);
+          final date = DateTime.tryParse('${map['Date']}');
+          if (date != null && DateTime.now().difference(date) < _hubCacheAge) return cached;
+        }
+      }
+
+      var details = guid.isEmpty ? null : await fetchDetails(guid);
+      if (details == null && name.isNotEmpty) {
+        // Identifiant inconnu de la recherche publique : recherche par le nom (sans ambiguïté)
+        final found = await fetchSuggestions(name);
+        final exact = found.where((s) => s.title.toLowerCase().startsWith(name.toLowerCase())).toList();
+        final match = found.length == 1 ? found.first : (exact.length == 1 ? exact.first : null);
+        if (match != null) details = await fetchDetails('${match.query}');
+      }
+      if (details == null) return cached;
+
+      await preferences.setString(
+        _hubCacheKey,
+        jsonEncode({...details.congregation.toMap(), 'Owner': owner, 'Date': DateTime.now().toIso8601String()}),
+      );
+      return details.congregation;
+    } catch (e) {
+      debugPrint('Assemblée JW Hub indisponible : $e');
+      return null;
+    }
   }
 
   // ---------------------------------------------------------------------------

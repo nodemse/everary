@@ -1,3 +1,4 @@
+import 'package:everary/features/library/widgets/rectangle_publication_item.dart' show ThumbnailRow;
 import 'package:everary/features/study/collections_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
@@ -177,33 +178,35 @@ class HomeRectanglePublicationItem extends StatelessWidget {
     final bool jw = EverarySettings().isNewDesign;
     final Color jwTitleColor = isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight;
 
+    final ThumbnailRow row = ThumbnailRow(itemHeight);
+
     return Material(
       color: jw ? Colors.transparent : context.appStyles.containerColor,
-      child: InkWell(
+      child: row.box(InkWell(
         onTap: () => pub.showMenu(context, showDownloadDialog: false),
+        borderRadius: row.radius,
         child: SizedBox(
-          height: itemHeight,
-          width: calculatedWidth,
+          height: row.height,
+          width: calculatedWidth - row.inset,
           child: Stack(
             children: [
               Row(
                 // La Row gère la direction (Image à gauche en LTR, à droite en RTL) par défaut.
                 children: [
-                  Padding(
-                    padding: EdgeInsets.all(jw ? AppDimensions.thumbnailInset(itemHeight) : 0),
-                    child: ClipRRect(
+                  row.thumbnail(
+                    ClipRRect(
                       borderRadius: BorderRadius.circular(jw ? kRoundedBorderRadius : 0),
                       child: ImageCachedWidget(
                         imageUrl: pub.imageSqr,
                         icon: pub.category.icon,
-                        height: jw ? itemHeight - 8 : itemHeight,
-                        width: jw ? itemHeight - 8 : itemHeight,
+                        height: row.thumb,
+                        width: row.thumb,
                       ),
                     ),
                   ),
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsetsDirectional.only(start: 6.0, end: 25.0, top: 4.0, bottom: 4.0),
+                      padding: EdgeInsetsDirectional.only(start: 6.0 + row.inset, end: 25.0, top: 4.0, bottom: 4.0),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -245,11 +248,11 @@ class HomeRectanglePublicationItem extends StatelessWidget {
               _buildDynamicButton(pub, greyColor),
 
               // Barre de progression (Utilise _buildProgressBar avec PositionedDirectional)
-              _buildProgressBar(pub, itemHeight, greyColor),
+              _buildProgressBar(pub, row.thumb + row.inset, greyColor),
             ],
           ),
         ),
-      ),
+      )),
     );
   }
 }

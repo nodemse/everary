@@ -1,4 +1,6 @@
+import 'package:everary/features/library/widgets/rectangle_publication_item.dart' show ThumbnailRow;
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/shared/widgets/image_cached_widget.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
@@ -51,7 +53,6 @@ class FavoriteMissingItem extends StatelessWidget {
 
     final bool jw = EverarySettings().isNewDesign;
     final Color background = jw ? Colors.transparent : (isDark ? AppColors.grey292929 : AppColors.white);
-    final Color squareColor = isDark ? AppColors.grey4F4F4F : AppColors.grey8E8E8E;
     final Color subtitleColor = isDark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B;
 
     final bool isDocument = isFavoriteDocumentRow(item);
@@ -60,38 +61,31 @@ class FavoriteMissingItem extends StatelessWidget {
         ? favoriteSubtitle(item, withLanguage: false)
         : '${item['LanguageVernacularName'] ?? ''}';
 
+    final ThumbnailRow row = ThumbnailRow(itemHeight);
+
     return RepaintBoundary(
       child: Material(
         color: background,
-        child: InkWell(
+        child: row.box(InkWell(
           onTap: () => _import(context),
+          borderRadius: row.radius,
           child: SizedBox(
-            height: itemHeight,
+            height: row.height,
             child: Stack(
               children: [
                 Row(
                   children: [
-                    SizedBox(
-                      height: itemHeight,
-                      width: itemHeight,
-                      child: Padding(
-                        padding: EdgeInsets.all(jw ? AppDimensions.thumbnailInset(itemHeight) : 0),
-                        child: ClipRRect(
+                    row.thumbnail(
+                      ClipRRect(
                           borderRadius: BorderRadius.circular(jw ? kRoundedBorderRadius : 0),
                           child: isDocument
                               ? FavoriteDocumentCover(item: item, width: itemHeight, height: itemHeight)
-                              : ColoredBox(
-                                  color: squareColor,
-                                  child: const Center(
-                                    child: Icon(JwIcons.publication_video_music, size: 40, color: AppColors.white),
-                                  ),
-                                ),
+                              : const CoverPlaceholder(icon: JwIcons.publication_video_music),
                         ),
-                      ),
                     ),
                     Expanded(
                       child: Padding(
-                        padding: EdgeInsetsDirectional.only(start: jw ? 10 : 6, end: 25, top: 4, bottom: 2),
+                        padding: EdgeInsetsDirectional.only(start: (jw ? 10 : 6) + row.inset, end: 25, top: 4, bottom: 2),
                         child: Column(
                           mainAxisAlignment: jw ? MainAxisAlignment.start : MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -149,7 +143,7 @@ class FavoriteMissingItem extends StatelessWidget {
               ],
             ),
           ),
-        ),
+        )),
       ),
     );
   }

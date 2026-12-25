@@ -1,3 +1,5 @@
+import 'package:everary/shared/widgets/skip_icon.dart';
+import 'package:everary/features/settings/personalization.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -679,6 +681,8 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
   @override
   void dispose() {
     _isDisposed = true;
+    // Le lecteur relâche la veille en se fermant : le choix de l'utilisateur est réappliqué ensuite
+    Future.delayed(const Duration(milliseconds: 600), Personalization.applyDeviceSettings);
     final isFloating =
         GlobalKeyService.mainPageKey.currentState?.isVideoFloating.value ??
         false;
@@ -1197,14 +1201,14 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
   }
 
   void _seekBackward() {
-    final newPos = _player.state.position - const Duration(seconds: 5);
+    final newPos = _player.state.position - Duration(seconds: Personalization.seekBack);
     _player.seek(newPos < Duration.zero ? Duration.zero : newPos);
     _showSeekOverlay(-1);
     _startControlsTimer();
   }
 
   void _seekForward() {
-    final newPos = _player.state.position + const Duration(seconds: 15);
+    final newPos = _player.state.position + Duration(seconds: Personalization.seekForward);
     _player.seek(newPos);
     _showSeekOverlay(1);
     _startControlsTimer();
@@ -1238,7 +1242,7 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
         // portrait puis qu'on relâchait juste après, ça provoquait un
         // aller-retour visible (portrait puis re-paysage) quand le
         // téléphone était réellement tenu en paysage.
-        await SystemChrome.setPreferredOrientations([]);
+        await SystemChrome.setPreferredOrientations(Personalization.preferredOrientations);
         await SystemChrome.setEnabledSystemUIMode(
           SystemUiMode.manual,
           overlays: [SystemUiOverlay.top, SystemUiOverlay.bottom],
@@ -1323,7 +1327,7 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
   /// force l'orientation : un verrou resté après la vidéo bloquait la rotation
   /// (et le bouton de rotation du système n'apparaissait plus).
   Future<void> _restorePortraitOnLeave({bool restoreSystemUi = true, bool reshowBars = true}) async {
-    await SystemChrome.setPreferredOrientations([]);
+    await SystemChrome.setPreferredOrientations(Personalization.preferredOrientations);
     if (restoreSystemUi) {
       await SystemChrome.setEnabledSystemUIMode(
         SystemUiMode.manual,
@@ -1386,7 +1390,7 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
       _isFullScreenNotifier.value = false;
       // On relâche la contrainte d'orientation : le téléphone garde son
       // orientation physique (paysage reste paysage).
-      await SystemChrome.setPreferredOrientations([]);
+      await SystemChrome.setPreferredOrientations(Personalization.preferredOrientations);
     } else if (!isWeb() && isDesktop() && _isFullScreenNotifier.value) {
       _isFullScreenNotifier.value = false;
       _setDesktopFullscreen(false);
@@ -2402,8 +2406,8 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
 
                 final isForward = direction == 1;
                 final icon = isForward
-                    ? JwIcons.arrow_circular_right_15
-                    : JwIcons.arrow_circular_left_5;
+                    ? skipIcon(forward: true)
+                    : skipIcon(forward: false);
                 final alignment = isForward
                     ? Alignment.centerRight
                     : Alignment.centerLeft;
@@ -3124,8 +3128,7 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
                                           IconButton(
                                             splashRadius: 1,
                                             onPressed: _seekBackward,
-                                            icon: const Icon(
-                                              JwIcons.arrow_circular_left_5,
+                                            icon: Icon(skipIcon(forward: false),
                                               size: 25,
                                               color: AppColors.white,
                                             ),
@@ -3137,8 +3140,7 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
                                           IconButton(
                                             splashRadius: 1,
                                             onPressed: _seekForward,
-                                            icon: const Icon(
-                                              JwIcons.arrow_circular_right_15,
+                                            icon: Icon(skipIcon(forward: true),
                                               size: 25,
                                               color: AppColors.white,
                                             ),

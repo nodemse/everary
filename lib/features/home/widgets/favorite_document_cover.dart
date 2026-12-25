@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:sqflite/sqflite.dart';
 
-import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/data/repositories/publication_repository.dart';
@@ -130,13 +129,7 @@ class _FavoriteDocumentCoverState extends State<FavoriteDocumentCover> {
     }
 
     if (pub == null) {
-      final bool isDark = Theme.of(context).brightness == Brightness.dark;
-      return Container(
-        width: width,
-        height: height,
-        color: isDark ? AppColors.grey4F4F4F : AppColors.grey8E8E8E,
-        child: const Center(child: Icon(JwIcons.document_text, size: 40, color: AppColors.white)),
-      );
+      return CoverPlaceholder(icon: JwIcons.document_text, width: width, height: height);
     }
 
     // Publication téléchargée : l'image du document lui-même (dès l'affichage, sans ouvrir la publication)

@@ -2415,179 +2415,179 @@ class AppLocalizationsIt extends AppLocalizations {
   String get navigation_pubs_by_type_uppercase => 'PER CATEGORIA';
 
   @override
-  String get pub_attributes_archive => 'PUBBLICAZIONI MENO RECENTI';
+  String get pub_attributes_archive => 'Pubblicazioni meno recenti';
 
   @override
-  String get pub_attributes_ao_form => 'MODULO AO';
+  String get pub_attributes_ao_form => 'Modulo AO';
 
   @override
-  String get pub_attributes_assembly_hall => 'SALE DELLE ASSEMBLEE';
+  String get pub_attributes_assembly_hall => 'Sale delle assemblee';
 
   @override
-  String get pub_attributes_assembly_convention => 'ASSEMBLEE E CONGRESSI';
+  String get pub_attributes_assembly_convention => 'Assemblee e congressi';
 
   @override
-  String get pub_attributes_b_form => 'MODULO B';
+  String get pub_attributes_b_form => 'Modulo B';
 
   @override
-  String get pub_attributes_bethel => 'BETEL';
+  String get pub_attributes_bethel => 'Betel';
 
   @override
-  String get pub_attributes_circuit_assembly => 'ASSEMBLEA DI CIRCOSCRIZIONE';
+  String get pub_attributes_circuit_assembly => 'Assemblea di circoscrizione';
 
   @override
   String get pub_attributes_circuit_overseer =>
-      'SORVEGLIANTE DI CIRCOSCRIZIONE';
+      'Sorvegliante di circoscrizione';
 
   @override
-  String get pub_attributes_congregation => 'CONGREGAZIONE';
+  String get pub_attributes_congregation => 'Congregazione';
 
   @override
   String get pub_attributes_congregation_circuit_overseer =>
-      'CONGREGAZIONE E SORVEGLIANTE DI CIRCOSCRIZIONE';
+      'Congregazione e sorvegliante di circoscrizione';
 
   @override
-  String get pub_attributes_convention => 'CONGRESSO';
+  String get pub_attributes_convention => 'Congresso';
 
   @override
-  String get pub_attributes_convention_invitation => 'INVITI AL CONGRESSO';
+  String get pub_attributes_convention_invitation => 'Inviti al congresso';
 
   @override
-  String get pub_attributes_ca_form => 'MODULO CA';
+  String get pub_attributes_ca_form => 'Modulo CA';
 
   @override
-  String get pub_attributes_cn_form => 'MODULO CN';
+  String get pub_attributes_cn_form => 'Modulo CN';
 
   @override
-  String get pub_attributes_co_form => 'MODULO CO';
+  String get pub_attributes_co_form => 'Modulo CO';
 
   @override
-  String get pub_attributes_dc_form => 'MODULO DC';
+  String get pub_attributes_dc_form => 'Modulo DC';
 
   @override
-  String get pub_attributes_design_construction => 'PROGETTI E COSTRUZIONI';
+  String get pub_attributes_design_construction => 'Progetti e costruzioni';
 
   @override
-  String get pub_attributes_drama => 'DRAMMI';
+  String get pub_attributes_drama => 'Drammi';
 
   @override
-  String get pub_attributes_dramatic_bible_reading => 'BRANI BIBLICI RECITATI';
+  String get pub_attributes_dramatic_bible_reading => 'Brani biblici recitati';
 
   @override
-  String get pub_attributes_envelope => 'BUSTA';
+  String get pub_attributes_envelope => 'Busta';
 
   @override
   String get pub_attributes_examining_the_scriptures =>
-      'ESAMINIAMO LE SCRITTURE';
+      'Esaminiamo le Scritture';
 
   @override
-  String get pub_attributes_f_form => 'MODULO F';
+  String get pub_attributes_f_form => 'Modulo F';
 
   @override
-  String get pub_attributes_financial => 'CONTABILITÀ';
+  String get pub_attributes_financial => 'Contabilità';
 
   @override
-  String get pub_attributes_invitation => 'INVITI';
+  String get pub_attributes_invitation => 'Inviti';
 
   @override
-  String get pub_attributes_h_form => 'MODULO H';
+  String get pub_attributes_h_form => 'Modulo H';
 
   @override
-  String get pub_attributes_insert => 'INSERT';
+  String get pub_attributes_insert => 'Insert';
 
   @override
-  String get pub_attributes_kingdom_news => 'NOTIZIE DEL REGNO';
+  String get pub_attributes_kingdom_news => 'Notizie del Regno';
 
   @override
-  String get pub_attributes_large_print => 'CARATTERI GRANDI';
+  String get pub_attributes_large_print => 'Caratteri grandi';
 
   @override
-  String get pub_attributes_m_form => 'MODULO M';
+  String get pub_attributes_m_form => 'Modulo M';
 
   @override
-  String get pub_attributes_medical => 'ASSISTENZA SANITARIA';
+  String get pub_attributes_medical => 'Assistenza sanitaria';
 
   @override
-  String get pub_attributes_meetings => 'ADUNANZE';
+  String get pub_attributes_meetings => 'Adunanze';
 
   @override
-  String get pub_attributes_ministry => 'MINISTERO';
+  String get pub_attributes_ministry => 'Ministero';
 
   @override
-  String get pub_attributes_music => 'MUSICA';
+  String get pub_attributes_music => 'Musica';
 
   @override
-  String get pub_attributes_ost => 'COLONNA SONORA';
+  String get pub_attributes_ost => 'Colonna sonora';
 
   @override
-  String get pub_attributes_outline => 'SCHEMA';
+  String get pub_attributes_outline => 'Schema';
 
   @override
-  String get pub_attributes_pd_form => 'MODULO PD';
+  String get pub_attributes_pd_form => 'Modulo PD';
 
   @override
-  String get pub_attributes_poster => 'MANIFESTO';
+  String get pub_attributes_poster => 'Manifesto';
 
   @override
-  String get pub_attributes_public => 'EDIZIONE PER IL PUBBLICO';
+  String get pub_attributes_public => 'Edizione per il pubblico';
 
   @override
-  String get pub_attributes_reprint => 'RISTAMPA';
+  String get pub_attributes_reprint => 'Ristampa';
 
   @override
-  String get pub_attributes_purchasing => 'ACQUISTI';
+  String get pub_attributes_purchasing => 'Acquisti';
 
   @override
-  String get pub_attributes_safety => 'SICUREZZA';
+  String get pub_attributes_safety => 'Sicurezza';
 
   @override
-  String get pub_attributes_s_form => 'MODULO S';
+  String get pub_attributes_s_form => 'Modulo S';
 
   @override
-  String get pub_attributes_sad => 'ASSEMBLEA SPECIALE';
+  String get pub_attributes_sad => 'Assemblea speciale';
 
   @override
-  String get pub_attributes_script => 'COPIONE';
+  String get pub_attributes_script => 'Copione';
 
   @override
-  String get pub_attributes_schools => 'SCUOLE';
+  String get pub_attributes_schools => 'Scuole';
 
   @override
-  String get pub_attributes_sign_language => 'LINGUA DEI SEGNI';
+  String get pub_attributes_sign_language => 'Lingua dei segni';
 
   @override
-  String get pub_attributes_simplified => 'EDIZIONE DI FACILE LETTURA';
+  String get pub_attributes_simplified => 'Edizione di facile lettura';
 
   @override
-  String get pub_attributes_study => 'EDIZIONE PER LO STUDIO';
+  String get pub_attributes_study => 'Edizione per lo studio';
 
   @override
-  String get pub_attributes_study_questions => 'DOMANDE PER LO STUDIO';
+  String get pub_attributes_study_questions => 'Domande per lo studio';
 
   @override
   String get pub_attributes_study_simplified =>
-      'EDIZIONE PER LO STUDIO (DI FACILE LETTURA)';
+      'Edizione per lo studio (di facile lettura)';
 
   @override
-  String get pub_attributes_t_form => 'MODULO T';
+  String get pub_attributes_t_form => 'Modulo T';
 
   @override
-  String get pub_attributes_to_form => 'MODULO TO';
+  String get pub_attributes_to_form => 'Modulo TO';
 
   @override
-  String get pub_attributes_transcript => 'TRASCRIZIONE';
+  String get pub_attributes_transcript => 'Trascrizione';
 
   @override
-  String get pub_attributes_vocal_rendition => 'ARRANGIAMENTI CORALI';
+  String get pub_attributes_vocal_rendition => 'Arrangiamenti corali';
 
   @override
-  String get pub_attributes_web => 'WEB';
+  String get pub_attributes_web => 'Web';
 
   @override
-  String get pub_attributes_writing_translation => 'SCRITTORI / TRADUZIONE';
+  String get pub_attributes_writing_translation => 'Scrittori / traduzione';
 
   @override
-  String get pub_attributes_yearbook => 'ANNUARI E RAPPORTI ANNUALI';
+  String get pub_attributes_yearbook => 'Annuari e rapporti annuali';
 
   @override
   String get pub_type_audio_programs => 'Contenuto audio';
@@ -5984,6 +5984,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get theme_reset_color => 'Original color';
 
   @override
+  String get study_empty => 'Ancora nessuno studio personale.';
+
+  @override
   String get study_section => 'Personal study';
 
   @override
@@ -7139,6 +7142,45 @@ class AppLocalizationsIt extends AppLocalizations {
   String get col_reorder => 'Reorder';
 
   @override
+  String get perso_section_appearance => 'Aspetto';
+
+  @override
+  String get perso_section_lists => 'Elenchi';
+
+  @override
+  String get perso_section_navigation => 'Navigazione';
+
+  @override
+  String get perso_section_pages => 'Sezioni delle pagine';
+
+  @override
+  String get perso_reduce_motion => 'Riduci animazioni';
+
+  @override
+  String get perso_file_size => 'Mostra dimensione dei file';
+
+  @override
+  String get perso_year_symbol => 'Mostra anno e simbolo';
+
+  @override
+  String get perso_tile_size => 'Dimensione dei riquadri';
+
+  @override
+  String get perso_tile_title_lines => 'Righe del titolo dei riquadri';
+
+  @override
+  String get perso_home_dividers => 'Linee tra le sezioni';
+
+  @override
+  String get perso_resume_count => 'Letture da riprendere';
+
+  @override
+  String get perso_nav_labels => 'Etichette della barra inferiore';
+
+  @override
+  String get perso_reset => 'Ripristina personalizzazione';
+
+  @override
   String get perso_title => 'Personalisation';
 
   @override
@@ -7171,4 +7213,167 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settings_show_search_tab_subtitle =>
       'Adds a “Search” tab after “Personal”';
+
+  @override
+  String get set_cat_appearance => 'Aspetto';
+
+  @override
+  String get set_cat_appearance_sub => 'Tema, colori, testo, miniature';
+
+  @override
+  String get set_cat_navigation => 'Home e navigazione';
+
+  @override
+  String get set_cat_navigation_sub => 'Avvio, schede, rotazione, uscita';
+
+  @override
+  String get set_cat_reading => 'Lettura';
+
+  @override
+  String get set_cat_reading_sub =>
+      'Visualizzazione documenti, descrizioni, voce';
+
+  @override
+  String get set_cat_media => 'Audio e video';
+
+  @override
+  String get set_cat_media_sub => 'Velocità, sottotitoli, playlist, schermi';
+
+  @override
+  String get set_cat_languages => 'Lingue';
+
+  @override
+  String get set_cat_languages_sub => 'App e biblioteca';
+
+  @override
+  String get set_cat_notifications => 'Notifiche';
+
+  @override
+  String get set_cat_notifications_sub => 'Promemoria e download';
+
+  @override
+  String get set_cat_network => 'Download e rete';
+
+  @override
+  String get set_cat_network_sub => 'Dati mobili, modalità offline';
+
+  @override
+  String get set_cat_data => 'Backup e dati';
+
+  @override
+  String get set_cat_data_sub =>
+      'Cloud, importazione, esportazione, backup automatico';
+
+  @override
+  String get set_cat_tools => 'Sicurezza e strumenti';
+
+  @override
+  String get set_cat_tools_sub => 'Blocco, widget';
+
+  @override
+  String get set_cat_storage => 'Archiviazione e diagnostica';
+
+  @override
+  String get set_cat_storage_sub => 'Cache, registro';
+
+  @override
+  String get set_cat_about => 'Informazioni';
+
+  @override
+  String get set_cat_about_sub => 'Versione, note legali';
+
+  @override
+  String get set_text_size => 'Dimensione del testo dei documenti';
+
+  @override
+  String get set_keep_screen_on => 'Tieni lo schermo acceso';
+
+  @override
+  String get set_confirm_quit => 'Conferma prima di uscire';
+
+  @override
+  String get set_orientation => 'Rotazione dello schermo';
+
+  @override
+  String get set_orientation_auto => 'Automatica';
+
+  @override
+  String get set_orientation_portrait => 'Verticale';
+
+  @override
+  String get set_orientation_landscape => 'Orizzontale';
+
+  @override
+  String get set_video_speed => 'Velocità dei video';
+
+  @override
+  String get set_audio_speed => 'Velocità audio';
+
+  @override
+  String get set_subtitles => 'Sottotitoli predefiniti';
+
+  @override
+  String get set_search => 'Cerca un’impostazione';
+
+  @override
+  String get set_seek_back => 'Salto indietro';
+
+  @override
+  String get set_seek_forward => 'Salto avanti';
+
+  @override
+  String get set_sleep_timer => 'Timer di spegnimento';
+
+  @override
+  String set_sleep_until(String time) {
+    return 'Si ferma alle $time';
+  }
+
+  @override
+  String get set_greeting => 'Saluto nella Home';
+
+  @override
+  String get set_hello_day => 'Buongiorno';
+
+  @override
+  String get set_hello_evening => 'Buonasera';
+
+  @override
+  String get set_accent => 'Colore principale';
+
+  @override
+  String get set_default => 'Predefinito';
+
+  @override
+  String get set_layout => 'Impaginazione dei documenti';
+
+  @override
+  String get set_hide_par_numbers => 'Nascondi i numeri di paragrafo';
+
+  @override
+  String get set_hide_images => 'Nascondi le illustrazioni';
+
+  @override
+  String get set_dim_images => 'Attenua le immagini in modalità scura';
+
+  @override
+  String get set_video_loop => 'Ripetizione video';
+
+  @override
+  String get set_audio_loop => 'Ripetizione audio';
+
+  @override
+  String get set_loop_one => 'Il brano attuale';
+
+  @override
+  String get set_loop_all => 'Tutto l’elenco';
+
+  @override
+  String get set_video_volume => 'Volume video';
+
+  @override
+  String get set_audio_volume => 'Volume audio';
+
+  @override
+  String get set_meeting_times => 'Orari nell’adunanza Vita e ministero';
 }

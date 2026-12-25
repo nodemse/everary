@@ -1,3 +1,4 @@
+import 'package:everary/features/settings/personalization.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/core/ui/everary_theme.dart';
@@ -109,8 +110,8 @@ class LongPressBottomNavBar extends StatelessWidget {
         unselectedItemColor: inactive,
         selectedLabelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
         unselectedLabelStyle: const TextStyle(fontSize: 11),
-        showSelectedLabels: true,
-        showUnselectedLabels: true,
+        showSelectedLabels: Personalization.navLabels,
+        showUnselectedLabels: Personalization.navLabels,
         elevation: 0,
         landscapeLayout: BottomNavigationBarLandscapeLayout.linear,
         onTap: onTap,
@@ -161,8 +162,8 @@ class LongPressBottomNavBar extends StatelessWidget {
       unselectedItemColor: unselectedItemColor,
       selectedLabelStyle: finalSelectedLabelStyle,
       unselectedLabelStyle: unselectedLabelStyle,
-      showSelectedLabels: showSelectedLabels,
-      showUnselectedLabels: showUnselectedLabels,
+      showSelectedLabels: showSelectedLabels && Personalization.navLabels,
+      showUnselectedLabels: showUnselectedLabels && Personalization.navLabels,
       elevation: elevation ?? 0.0,
       landscapeLayout: BottomNavigationBarLandscapeLayout.linear,
       // onTap is still wired so keyboard / accessibility navigation works.
