@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.6.1 (25/12/2026)](#v261-25122026)
 - [v2.6.0 (25/12/2026)](#v260-25122026)
 - [v2.5.11 (25/12/2026)](#v2511-25122026)
 - [v2.5.10 (24/12/2026)](#v2510-24122026)
@@ -98,6 +99,17 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.6.1 (25/12/2026)
+
+### Modifié
+- Courrier : les lettres se déposent dans les boîtes aux lettres (statut « Déposée », plus de partage en PDF)
+
+### Corrigé
+- Courrier de retour dans la prédication
+- « Notre sélection » et « Récemment en page d’accueil » : accents et apostrophes illisibles
 
 ---
 
