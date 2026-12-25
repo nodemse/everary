@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart' show ValueNotifier, compute;
@@ -217,7 +218,8 @@ class FeaturedService {
     final response = await JwApi.httpGet(url);
     if (response.statusCode != 200) return (items: <Map<String, Object?>>[], more: '');
     final data = response.data;
-    return compute(parseJwSynopsis, data is String ? data : String.fromCharCodes(data as List<int>));
+    // La page est en UTF-8 : lue octet par octet, les accents et apostrophes seraient illisibles
+    return compute(parseJwSynopsis, data is String ? data : utf8.decode(data as List<int>, allowMalformed: true));
   }
 
   static Future<void> _download(FeaturedItem item) async {

@@ -6,6 +6,7 @@ import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/everary/bible_ref.dart';
 import 'package:everary/data/everary/everary_item.dart';
 import 'package:everary/data/everary/everary_store.dart';
+import 'package:everary/features/predication/pages/letter_editor_page.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/dialogs/everary_form.dart';
@@ -137,6 +138,20 @@ class PresentationViewPage extends StatelessWidget {
                       label: Text(i18n().pr_open_link),
                       onPressed: () => DeeplinkService().processJwOrgUrl(item.text('link')),
                     ),
+                  OutlinedButton.icon(
+                    icon: const Icon(JwIcons.envelope),
+                    label: Text(i18n().pr_letter),
+                    onPressed: () => showPage(
+                      LetterEditorPage(
+                        initialRecipient: item.text('person'),
+                        initialBody: [
+                          item.text('question'),
+                          if (ref != null) '« ${item.text('text')} » (${ref.label})',
+                          item.text('link'),
+                        ].where((s) => s.isNotEmpty).join('\n\n'),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ],

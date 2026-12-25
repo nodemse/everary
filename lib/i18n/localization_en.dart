@@ -4926,7 +4926,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get predication_letters_menu_subtitle =>
-      'Letter preaching and JW.ORG links';
+      'Letters to leave for those not at home, and QR codes';
 
   @override
   String get predication_forebears_menu_title => 'Forebears';
@@ -5781,7 +5781,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get let_status_draft => 'Draft';
 
   @override
-  String get let_status_sent => 'Sent';
+  String get let_status_sent => 'Delivered';
 
   @override
   String get let_status_replied => 'Reply received';
@@ -5790,7 +5790,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get let_status_follow => 'To follow up';
 
   @override
-  String get let_mark_sent => 'Mark as sent';
+  String get let_mark_sent => 'Mark as delivered';
 
   @override
   String get let_mark_replied => 'Reply received';
@@ -5803,7 +5803,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String let_sent_on(String date) {
-    return 'Sent $date';
+    return 'Delivered on $date';
   }
 
   @override

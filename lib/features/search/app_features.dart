@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/features/backup/auto_backup_page.dart';
 import 'package:everary/features/predication/pages/agenda_page.dart';
+import 'package:everary/features/predication/pages/letter_and_qr_page.dart';
 import 'package:everary/features/predication/pages/preaching_timer_page.dart';
 import 'package:everary/features/predication/pages/presentations_page.dart';
 import 'package:everary/features/predication/pages/territory_page.dart';
@@ -28,6 +29,7 @@ List<({String label, IconData icon, Widget Function() page})> appFeatures() => [
   (label: i18n().ag_title, icon: JwIcons.calendar, page: () => const AgendaPage()),
   (label: i18n().pr_title, icon: JwIcons.persons, page: () => const PresentationsPage()),
   (label: i18n().predication_territories_menu_title, icon: JwIcons.home, page: () => const TerritoryPage()),
+  (label: i18n().predication_letters_menu_title, icon: JwIcons.envelope, page: () => const LettersAndQrPage()),
   (label: i18n().as_title, icon: JwIcons.microphone, page: () => const AssignmentsPage()),
   (label: i18n().theme_label, icon: JwIcons.gear, page: () => const ThemesPage()),
   (label: i18n().lock_title, icon: JwIcons.lock, page: () => const LockPage()),

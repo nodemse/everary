@@ -5012,7 +5012,7 @@ class AppLocalizationsTn extends AppLocalizations {
 
   @override
   String get predication_letters_menu_subtitle =>
-      'Prédication par lettre et liens JW.ORG';
+      'Lettres à déposer chez les absents, et codes QR';
 
   @override
   String get predication_forebears_menu_title => 'Forebears';

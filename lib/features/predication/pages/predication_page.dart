@@ -19,6 +19,7 @@ import 'package:everary/data/models/userdata/person_status.dart';
 import 'package:everary/data/repositories/predication_repository.dart';
 import 'package:everary/features/predication/pages/bible_study_page.dart';
 import 'package:everary/features/predication/pages/forebears_page.dart';
+import 'package:everary/features/predication/pages/letter_and_qr_page.dart';
 import 'package:everary/features/predication/pages/monthly_report_page.dart';
 import 'package:everary/features/predication/pages/predication_stats_page.dart';
 import 'package:everary/features/predication/pages/territory_page.dart';
@@ -549,6 +550,16 @@ class PredicationPageState extends State<PredicationPage> {
                   icon: JwIcons.home,
                   onTap: () {
                     showPage(const TerritoryPage()).then((_) => _loadCounts());
+                  },
+                ),],
+                'letters': [_buildSimpleTile(
+                  context,
+                  greyColor,
+                  title: i18n().predication_letters_menu_title,
+                  subtitle: i18n().predication_letters_menu_subtitle,
+                  icon: JwIcons.envelope,
+                  onTap: () {
+                    showPage(const LettersAndQrPage()).then((_) => _loadCounts());
                   },
                 ),],
                 'forebears': [_buildSimpleTile(

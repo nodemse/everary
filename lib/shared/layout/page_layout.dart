@@ -76,6 +76,7 @@ class PageLayout {
     'agenda': () => i18n().ag_title,
     'presentations': () => i18n().pr_title,
     'territories': () => i18n().predication_territories_menu_title,
+    'letters': () => i18n().predication_letters_menu_title,
     'forebears': () => i18n().predication_forebears_menu_title,
   });
 

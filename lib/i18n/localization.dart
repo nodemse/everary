@@ -9047,7 +9047,7 @@ abstract class AppLocalizations {
   /// No description provided for @predication_letters_menu_subtitle.
   ///
   /// In fr, this message translates to:
-  /// **'Prédication par lettre et liens JW.ORG'**
+  /// **'Lettres à déposer chez les absents, et codes QR'**
   String get predication_letters_menu_subtitle;
 
   /// No description provided for @predication_forebears_menu_title.
@@ -10601,7 +10601,7 @@ abstract class AppLocalizations {
   /// No description provided for @let_status_sent.
   ///
   /// In fr, this message translates to:
-  /// **'Envoyée'**
+  /// **'Déposée'**
   String get let_status_sent;
 
   /// No description provided for @let_status_replied.
@@ -10619,7 +10619,7 @@ abstract class AppLocalizations {
   /// No description provided for @let_mark_sent.
   ///
   /// In fr, this message translates to:
-  /// **'Marquer comme envoyée'**
+  /// **'Marquer comme déposée'**
   String get let_mark_sent;
 
   /// No description provided for @let_mark_replied.
@@ -10643,7 +10643,7 @@ abstract class AppLocalizations {
   /// No description provided for @let_sent_on.
   ///
   /// In fr, this message translates to:
-  /// **'Envoyée le {date}'**
+  /// **'Déposée le {date}'**
   String let_sent_on(String date);
 
   /// No description provided for @let_all.

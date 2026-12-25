@@ -5012,7 +5012,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get predication_letters_menu_subtitle =>
-      'Prédication par lettre et liens JW.ORG';
+      'Lettres à déposer chez les absents, et codes QR';
 
   @override
   String get predication_forebears_menu_title => 'Forebears';
@@ -5875,7 +5875,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get let_status_draft => 'Brouillon';
 
   @override
-  String get let_status_sent => 'Envoyée';
+  String get let_status_sent => 'Déposée';
 
   @override
   String get let_status_replied => 'Réponse reçue';
@@ -5884,7 +5884,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get let_status_follow => 'À relancer';
 
   @override
-  String get let_mark_sent => 'Marquer comme envoyée';
+  String get let_mark_sent => 'Marquer comme déposée';
 
   @override
   String get let_mark_replied => 'Réponse reçue';
@@ -5897,7 +5897,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String let_sent_on(String date) {
-    return 'Envoyée le $date';
+    return 'Déposée le $date';
   }
 
   @override

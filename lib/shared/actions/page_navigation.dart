@@ -12,6 +12,8 @@ import 'package:everary/features/predication/pages/presentations_page.dart';
 import 'package:everary/features/predication/pages/predication_stats_page.dart';
 import 'package:everary/features/predication/pages/person_detail_page.dart';
 import 'package:everary/features/predication/pages/monthly_report_page.dart';
+import 'package:everary/features/predication/pages/letter_editor_page.dart';
+import 'package:everary/features/predication/pages/letter_and_qr_page.dart';
 import 'package:everary/features/predication/pages/bible_study_page.dart';
 import 'package:everary/features/predication/pages/bible_study_detail_page.dart';
 import 'package:everary/features/predication/pages/agenda_page.dart';
@@ -1760,8 +1762,8 @@ Future<void> showPageDailyText(
 /// Pages de la prédication et des notes masquées par le verrouillage.
 Widget _guard(Widget page) {
   if (page is EditMyProfilePage) return LockGate(always: true, child: page);
-  if (page is AgendaPage || page is BibleStudyDetailPage || page is BibleStudyPage ||
-      page is MonthlyReportPage || page is PersonDetailPage ||
+  if (page is AgendaPage || page is BibleStudyDetailPage || page is BibleStudyPage || page is LettersAndQrPage ||
+      page is LetterTemplatesPage || page is LetterEditorPage || page is MonthlyReportPage || page is PersonDetailPage ||
       page is PredicationStatsPage || page is PresentationsPage || page is PresentationViewPage ||
       page is TerritoryDetailPage || page is TerritoryMapPage || page is TerritoryPage || page is VisitDetailPage ||
       page is VisitsPage || page is BrothersAndSistersPage) {
