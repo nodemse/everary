@@ -3,51 +3,47 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "2.6.0",
+    "lastVersion": "2.6.1",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-6-0-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.6.0/everary-2-6-0-arm64-v8a.apk"
+          "name": "everary-2-6-1-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.6.1/everary-2-6-1-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-6-0-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.6.0/everary-2-6-0-armeabi-v7a.apk"
+          "name": "everary-2-6-1-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.6.1/everary-2-6-1-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-6-0-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.6.0/everary-2-6-0-x86_64.apk"
+          "name": "everary-2-6-1-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.6.1/everary-2-6-1-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-6-0.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.6.0/everary-2-6-0.msix",
+        "name": "everary-2-6-1.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.6.1/everary-2-6-1.msix",
         "setup": {
-          "name": "everary-2-6-0-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.6.0/everary-2-6-0-windows-setup.exe"
+          "name": "everary-2-6-1-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.6.1/everary-2-6-1-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-6-0-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.6.0/everary-2-6-0-windows-portable.exe"
+          "name": "everary-2-6-1-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.6.1/everary-2-6-1-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-6-0.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.6.0/everary-2-6-0.msix"
+          "name": "everary-2-6-1.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.6.1/everary-2-6-1.msix"
         }
       },
       "linux": {
-        "name": "everary-2-6-0.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.6.0/everary-2-6-0.AppImage"
-      },
-      "macos": {
-        "name": "everary-2-6-0.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.6.0/everary-2-6-0.dmg"
+        "name": "everary-2-6-1.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.6.1/everary-2-6-1.AppImage"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.6.0 (25/12/2026)\n\n##### Ajouté\n- Accueil : section « Notre sélection » de jw.org (à activer dans « Personnaliser ») et page « Récemment en page d’accueil »\n- Onglet « Recherche » en bas, à activer dans les paramètres\n- Personnalisation : ordre et affichage des onglets de la Bibliothèque, onglets de la barre du bas\n\n##### Modifié\n- Tailles des titres et des vignettes plus compactes\n- Prédication : le code n’est demandé que pour les pages sensibles\n- JW Documents : un seul bouton de téléchargement avec le choix du fichier\n- Collections d’étude : même barre de recherche que les autres pages\n- Note : l’appui long l’ouvre dans une nouvelle fenêtre\n\n##### Corrigé\n- Semaine d’assemblée : plus de titre « Réunion du weekend »\n- Frères et sœurs : la barre de recherche défile avec la liste\n- JW Documents : plus de page d’attente avant le document\n- Interlinéaire : le texte ne se décale plus au toucher d’un lien\n- Menu d’une publication : plus d’espace sous le titre\n\n##### Supprimé\n- Courrier"
+    "changelog": "##### 📢 Mise à jour – v2.6.1 (25/12/2026)\n\n##### Modifié\n- Courrier : les lettres se déposent dans les boîtes aux lettres (statut « Déposée », plus de partage en PDF)\n\n##### Corrigé\n- Courrier de retour dans la prédication\n- « Notre sélection » et « Récemment en page d’accueil » : accents et apostrophes illisibles"
   },
   "resources": {
     "fonts": {
