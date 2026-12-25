@@ -3,47 +3,51 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "2.5.10",
+    "lastVersion": "2.5.11",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-5-10-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.10/everary-2-5-10-arm64-v8a.apk"
+          "name": "everary-2-5-11-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.11/everary-2-5-11-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-5-10-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.10/everary-2-5-10-armeabi-v7a.apk"
+          "name": "everary-2-5-11-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.11/everary-2-5-11-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-5-10-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.10/everary-2-5-10-x86_64.apk"
+          "name": "everary-2-5-11-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.11/everary-2-5-11-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-5-10.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.5.10/everary-2-5-10.msix",
+        "name": "everary-2-5-11.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.5.11/everary-2-5-11.msix",
         "setup": {
-          "name": "everary-2-5-10-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.10/everary-2-5-10-windows-setup.exe"
+          "name": "everary-2-5-11-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.11/everary-2-5-11-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-5-10-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.10/everary-2-5-10-windows-portable.exe"
+          "name": "everary-2-5-11-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.11/everary-2-5-11-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-5-10.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.5.10/everary-2-5-10.msix"
+          "name": "everary-2-5-11.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.5.11/everary-2-5-11.msix"
         }
       },
       "linux": {
-        "name": "everary-2-5-10.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.5.10/everary-2-5-10.AppImage"
+        "name": "everary-2-5-11.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.5.11/everary-2-5-11.AppImage"
+      },
+      "macos": {
+        "name": "everary-2-5-11.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.5.11/everary-2-5-11.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.5.10 (24/12/2026)\n\n##### Ajouté\n- Partage d'une collection avec un autre utilisateur d'Everary (fichier .everarycollection), avec import.\n- Rappel la veille d'une réunion dont la préparation n'est pas terminée, à activer dans les paramètres.\n- Choix de la destination de la sauvegarde automatique : appareil ou Google Drive (avec restauration depuis Drive).\n- Section « Collections d'étude » sur la page Personnel.\n- Semaine d'assemblée : La Tour de Garde étudiée et ses cantiques.\n- Cantiques de la semaine sur la page Culte (remplacent « Autres publications pour les réunions »).\n- Étoile et signet visibles sur les nouveautés.\n\n##### Modifié\n- Nouveau design : tous les carrés ont la même taille.\n- Choix du thème dans une fenêtre.\n- Liens, livres de la Bible et lecteur audio suivent le thème.\n- JW Documents : une vidéo n'apparaît qu'une fois ; un fichier unique s'ouvre directement.\n- Collections : publications, documents et vidéos affichés comme ailleurs et ouverts sur place.\n- Territoires : tout se fait sur la carte, l'ajout d'une photo de plan est retiré.\n\n##### Corrigé\n- La carte « Reprendre la lecture » apparaît sans délai.\n- Page d'attente qui disparaissait puis revenait à l'ouverture d'un article.\n- Titre d'assemblée coupé sur la page Culte."
+    "changelog": "##### 📢 Mise à jour – v2.5.11 (25/12/2026)\n\n##### Ajouté\n- Sélecteur de semaines depuis la page Culte : les semaines à la suite, avec téléchargement au besoin.\n- Collections d'étude : recherche, réorganisation des éléments, ajout depuis la page Personnel, boutons avec dossier.\n- Réglages « Personnalisation » : onglet de démarrage, taille du texte et des vignettes, nombre de notes et de catégories, ordre des pages.\n- Section « En ligne » personnalisable, avec le site Everary.\n\n##### Modifié\n- Culte : les autres publications pour les réunions sont de retour. Les semaines d'assemblée montrent La Tour de Garde, les cantiques et une tuile d'assemblée.\n- Listes de lecture : vignettes aux coins arrondis.\n\n##### Corrigé\n- JW Documents : le retour ne repasse plus par la page d'attente.\n- La table des assemblées n'est plus remise à zéro lors du chargement des données."
   },
   "resources": {
     "fonts": {
