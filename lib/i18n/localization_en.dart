@@ -7076,7 +7076,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get col_reorder => 'Reorder';
 
   @override
-  String get perso_title => 'Personalisation';
+  String get perso_title => 'Personalization';
 
   @override
   String get perso_subtitle => 'Startup, sizes, pages and links';

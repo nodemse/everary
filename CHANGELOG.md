@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.5.11 (25/12/2026)](#v2511-25122026)
 - [v2.5.10 (24/12/2026)](#v2510-24122026)
 - [v2.5.9 (24/12/2026)](#v259-24122026)
 - [v2.5.8 (24/12/2026)](#v258-24122026)
@@ -96,6 +97,24 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.5.11 (25/12/2026)
+
+### Ajouté
+- Sélecteur de semaines depuis la page Culte : les semaines à la suite, avec téléchargement au besoin.
+- Collections d'étude : recherche, réorganisation des éléments, ajout depuis la page Personnel, boutons avec dossier.
+- Réglages « Personnalisation » : onglet de démarrage, taille du texte et des vignettes, nombre de notes et de catégories, ordre des pages.
+- Section « En ligne » personnalisable, avec le site Everary.
+
+### Modifié
+- Culte : les autres publications pour les réunions sont de retour. Les semaines d'assemblée montrent La Tour de Garde, les cantiques et une tuile d'assemblée.
+- Listes de lecture : vignettes aux coins arrondis.
+
+### Corrigé
+- JW Documents : le retour ne repasse plus par la page d'attente.
+- La table des assemblées n'est plus remise à zéro lors du chargement des données.
 
 ---
 

@@ -2109,7 +2109,7 @@
   "prep_reminder_no_days": "Set your congregation's meeting days to get this reminder",
   "prep_reminder_body": "{meeting} tomorrow: {percent}% prepared",
   "col_reorder": "Reorder",
-  "perso_title": "Personalisation",
+  "perso_title": "Personalization",
   "perso_subtitle": "Startup, sizes, pages and links",
   "perso_start_tab": "Tab opened at startup",
   "perso_text_size": "App text size",
