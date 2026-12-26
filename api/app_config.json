@@ -3,51 +3,47 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "2.8.0",
+    "lastVersion": "2.9.0",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-8-0-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.8.0/everary-2-8-0-arm64-v8a.apk"
+          "name": "everary-2-9-0-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.0/everary-2-9-0-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-8-0-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.8.0/everary-2-8-0-armeabi-v7a.apk"
+          "name": "everary-2-9-0-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.0/everary-2-9-0-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-8-0-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.8.0/everary-2-8-0-x86_64.apk"
+          "name": "everary-2-9-0-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.0/everary-2-9-0-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-8-0.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.8.0/everary-2-8-0.msix",
+        "name": "everary-2-9-0.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.0/everary-2-9-0.msix",
         "setup": {
-          "name": "everary-2-8-0-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.8.0/everary-2-8-0-windows-setup.exe"
+          "name": "everary-2-9-0-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.0/everary-2-9-0-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-8-0-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.8.0/everary-2-8-0-windows-portable.exe"
+          "name": "everary-2-9-0-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.0/everary-2-9-0-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-8-0.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.8.0/everary-2-8-0.msix"
+          "name": "everary-2-9-0.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.0/everary-2-9-0.msix"
         }
       },
       "linux": {
-        "name": "everary-2-8-0.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.8.0/everary-2-8-0.AppImage"
-      },
-      "macos": {
-        "name": "everary-2-8-0.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.8.0/everary-2-8-0.dmg"
+        "name": "everary-2-9-0.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.0/everary-2-9-0.AppImage"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.8.0 (26/12/2026)\n\n##### Ajouté\n\n- Collections d'étude : ajouter une vidéo ou un audio en le cherchant par son titre\n- « Réinitialiser » sur chaque personnalisation : réglages, couleurs, thèmes et disposition des pages\n\n##### Modifié\n\n- Publications, vidéos et documents : le même bouton « ⋯ » et le même menu partout\n- Boutons à contour identiques dans toute l'application\n- La bannière de l'accueil, le bouton de recherche et les liens du plan d'un livre biblique suivent le thème\n- Collections : les images s'affichent en entier, telles quelles\n\n##### Corrigé\n\n- La notification de lecture de la Bible ouvre directement le verset où continuer\n- Rappels programmés à l'heure locale, et non plus à l'heure de Paris\n- Bouton « Ouvrir » d'un rappel : il ouvre bien l'application\n- L'historique s'ouvre même quand le catalogue n'est pas encore téléchargé\n- Recherche qui tournait sans fin quand le système n'indique pas l'état du réseau (Linux)\n- Textes restés en français dans l'application en anglais (tri, JW Hub) et double apostrophe des nouveautés"
+    "changelog": "##### 📢 Mise à jour – v2.9.0 (26/12/2026)\n\n##### Ajouté\n\n- Notes : « Copier » et « Partager » dans leur menu\n- Notes affichées dans un texte : « Ajouter à une collection »\n- Administrateurs : notification quand un bug ou une suggestion est publié\n- Scan d'un code QR : ouverture dans l'application quand c'est possible, sinon dans le navigateur ; un simple texte est affiché et peut être copié\n- Aperçu d'une publication resté vide : bouton « Réessayer »\n- Recherche d'une note ou d'une vidéo à ajouter à une collection\n- Interface en arabe : les textes des nouveautés d'Everary sont traduits\n\n##### Modifié\n\n- Onglets d'une publication identiques à ceux de la bibliothèque, avec le même écart sous le titre et la description\n- Vidéos et audios à ajouter à une collection : miniature, durée et pictogramme, comme dans les nouveautés\n- Documents d'une collection : leur image est reprise quand elle existe\n- Menus des notes, images et fichiers audio : mêmes marges que les autres menus\n- Listes des fenêtres alignées sur leur titre\n- Barres de recherche des fenêtres identiques à celle de l'historique\n- Lecteur vidéo : les sous-menus reprennent le pictogramme de leur rubrique\n- Collections : « Ajouter un paragraphe » retiré du menu d'ajout\n\n##### Corrigé\n\n- Un lien vidéo dans une alerte ou un article en ligne ouvre enfin la vidéo"
   },
   "resources": {
     "fonts": {
