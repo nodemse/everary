@@ -3,47 +3,47 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "2.9.0",
+    "lastVersion": "2.9.1",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-9-0-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.0/everary-2-9-0-arm64-v8a.apk"
+          "name": "everary-2-9-1-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.1/everary-2-9-1-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-9-0-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.0/everary-2-9-0-armeabi-v7a.apk"
+          "name": "everary-2-9-1-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.1/everary-2-9-1-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-9-0-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.0/everary-2-9-0-x86_64.apk"
+          "name": "everary-2-9-1-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.1/everary-2-9-1-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-9-0.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.0/everary-2-9-0.msix",
+        "name": "everary-2-9-1.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.1/everary-2-9-1.msix",
         "setup": {
-          "name": "everary-2-9-0-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.0/everary-2-9-0-windows-setup.exe"
+          "name": "everary-2-9-1-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.1/everary-2-9-1-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-9-0-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.0/everary-2-9-0-windows-portable.exe"
+          "name": "everary-2-9-1-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.1/everary-2-9-1-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-9-0.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.0/everary-2-9-0.msix"
+          "name": "everary-2-9-1.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.1/everary-2-9-1.msix"
         }
       },
       "linux": {
-        "name": "everary-2-9-0.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.0/everary-2-9-0.AppImage"
+        "name": "everary-2-9-1.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.1/everary-2-9-1.AppImage"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.9.0 (26/12/2026)\n\n##### Ajouté\n\n- Notes : « Copier » et « Partager » dans leur menu\n- Notes affichées dans un texte : « Ajouter à une collection »\n- Administrateurs : notification quand un bug ou une suggestion est publié\n- Scan d'un code QR : ouverture dans l'application quand c'est possible, sinon dans le navigateur ; un simple texte est affiché et peut être copié\n- Aperçu d'une publication resté vide : bouton « Réessayer »\n- Recherche d'une note ou d'une vidéo à ajouter à une collection\n- Interface en arabe : les textes des nouveautés d'Everary sont traduits\n\n##### Modifié\n\n- Onglets d'une publication identiques à ceux de la bibliothèque, avec le même écart sous le titre et la description\n- Vidéos et audios à ajouter à une collection : miniature, durée et pictogramme, comme dans les nouveautés\n- Documents d'une collection : leur image est reprise quand elle existe\n- Menus des notes, images et fichiers audio : mêmes marges que les autres menus\n- Listes des fenêtres alignées sur leur titre\n- Barres de recherche des fenêtres identiques à celle de l'historique\n- Lecteur vidéo : les sous-menus reprennent le pictogramme de leur rubrique\n- Collections : « Ajouter un paragraphe » retiré du menu d'ajout\n\n##### Corrigé\n\n- Un lien vidéo dans une alerte ou un article en ligne ouvre enfin la vidéo"
+    "changelog": "##### 📢 Mise à jour – v2.9.1 (26/12/2026)\n\n##### Ajouté\n- Publications : ordre des rubriques comme dans JW Library, et bouton « Organiser les rubriques » pour les déplacer ou les masquer\n- Historique de recherche dans toutes les barres de recherche\n- Android : notifications application fermée pour les alertes jw.org, les nouveautés et les suggestions et bugs, avec un réglage pour chacune\n- Événements JW Hub dans l'agenda, avec des rappels 1 heure, 24 heures et 1 semaine avant, au choix\n- Carte d'ensemble : territoires en cours, frères et sœurs et salles du Royaume ; la carte peut pivoter, avec un bouton « Nord »\n- Page des territoires terminés\n- Couleur principale : choix libre de la teinte\n- Suggestions et bugs : tri mémorisé (les plus récents d'abord), badge « Nouveau », statistiques cliquables\n- Documents JW : langue affichée sous le titre de la catégorie\n\n##### Modifié\n- Thème Classique aux couleurs de JW Library\n- Boutons de même taille et bordures aux couleurs du thème\n- Plan de lecture : toucher un jour ouvre la Bible, seule la case le marque comme lu\n- « Non résolus » ne montre plus les retours rejetés ni les doublons\n- Contour des territoires plus visible\n\n##### Corrigé\n- Pages de réglages alignées en haut"
   },
   "resources": {
     "fonts": {
