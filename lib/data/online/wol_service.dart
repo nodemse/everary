@@ -34,6 +34,20 @@ class WolException implements Exception {
   String toString() => message;
 }
 
+/// La publication n'existe ni sur WOL ni sur jw.org : il faut l'importer.
+class WolNotFoundException extends WolException {
+  WolNotFoundException(super.message);
+}
+
+/// Le finder de jw.org renvoie à l'accueil (« /fr/ ») quand il ne connaît pas la publication.
+bool isJwOrgHomePage(Document document) {
+  if (document.querySelector('article.homeContentBodyGridWrapper') != null) return true;
+  final canonical = Uri.tryParse(document.querySelector('link[rel="canonical"]')?.attributes['href'] ?? '');
+  return canonical != null &&
+      canonical.host.endsWith('jw.org') &&
+      canonical.pathSegments.where((s) => s.isNotEmpty).length <= 1;
+}
+
 // ─────────────────────────────── Modèles ───────────────────────────────
 
 class WolLink {
@@ -800,6 +814,7 @@ class WolClient {
     // Chemin final via le header Location du finder ; à défaut, URL directe de la publication.
     // Une erreur WOL (HTTP, réseau) ne doit pas empêcher le repli jw.org : finalPath reste null.
     String? finalPath;
+    var finderFailed = false;
     try {
       final r = await _get(uri.toString(), followRedirects: false);
       finalPath =
@@ -808,6 +823,7 @@ class WolClient {
               ? publicationPath(pubParam)
               : null);
     } catch (e) {
+      finderFailed = true;
       AppLogger.logger.w('Finder WOL en échec pour $pubParam', error: e);
     }
     // Le finder renvoie à l'accueil WOL (/wol/h/...) quand il ne connaît pas la publication
@@ -816,7 +832,8 @@ class WolClient {
       // Repli : le sommaire existe peut-être sur jw.org (ex. numéro de La Tour de Garde à venir).
       final jwMenu = await loadJwOrgMenu(effectiveKey, issueTagNumber);
       if (jwMenu != null) return jwMenu;
-      throw WolException('Publication introuvable en ligne : $pubParam');
+      final message = 'Publication introuvable en ligne : $pubParam';
+      throw finderFailed ? WolException(message) : WolNotFoundException(message);
     }
 
     // Publication d'un seul document (ex. « s-478 ») : le finder mène directement au document.
@@ -864,6 +881,8 @@ class WolClient {
   /// Renvoie null s'il n'y a aucun article lisible (la page n'est pas un sommaire).
   static WolMenu? parseJwOrgMenu(String html, MepsLanguage language) {
     final doc = parse(html);
+    // Les vignettes de l'accueil ne sont pas le sommaire d'une publication
+    if (isJwOrgHomePage(doc)) return null;
     final wol = WolClient(language);
     final cards = <WolCard>[];
     final nav = <String>[];

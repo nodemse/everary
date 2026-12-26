@@ -2263,5 +2263,6 @@
   "terr_finished_list": "Territoires terminés",
   "terr_none_finished": "Aucun territoire terminé",
   "feedback_new_badge": "NOUVEAU",
-  "report_nwp_missing": "NW Publisher n'est pas installé"
+  "report_nwp_missing": "NW Publisher n'est pas installé",
+  "message_publication_import_needed": "Cette publication n'est pas disponible en ligne. Importez-la depuis un fichier."
 }

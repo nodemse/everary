@@ -1491,6 +1491,12 @@ function getVerseNotPresentText(isPlural = false) {
 let _bibleDialogsRefreshing = false;
 let _bibleDialogsRefreshPending = false;
 
+// Empreinte des données affichées par un dialogue : tant qu'elle ne change pas, il n'est pas redessiné
+// (un surlignage fait dans l'article ne recharge plus les versets ouverts).
+function dialogSignature(data) {
+    try { return JSON.stringify(data); } catch (e) { return undefined; }
+}
+
 async function refreshBibleDialogs(opts = {}) {
     const skipRoot = opts.skipRoot || null;
     if (_bibleDialogsRefreshing) {
@@ -1513,6 +1519,7 @@ async function refreshBibleDialogs(opts = {}) {
                     try {
                         const newOptions = await oldOptions.refreshOptions();
                         if (!newOptions) continue;
+                        if (newOptions.signature !== undefined && newOptions.signature === oldOptions.signature) continue;
 
                         // On conserve l'état du dialogue (onglet actif, blocs dépliés...)
                         if (oldOptions.dialogState && newOptions.dialogState) {
@@ -1531,6 +1538,7 @@ async function refreshBibleDialogs(opts = {}) {
                             if (skipRoot && container.contains(skipRoot)) {
                                 // Les onglets internes (tout / commentaire...) se redessinent depuis ces données : on les met à jour
                                 oldOptions.syncLiveData?.(newOptions.verseInfoData);
+                                oldOptions.signature = newOptions.signature;
                                 continue;
                             }
                             await waitDialogTouchEnd();
@@ -10154,6 +10162,7 @@ function showVerseDialog(article, dialogData, payload, replace, linkRect, isNewW
 // Construit les options du dialogue des versets (aussi utilisé pour le rafraîchissement)
 function buildVerseDialogOptions(article, dialogData, payload, replace, linkRect, isNewWindow, tabState = { current: 'text' }) {
     return {
+        signature: dialogSignature(dialogData),
         title: dialogData.title,
         allTitles: dialogData.allTitles,
         type: 'verse',
@@ -10355,6 +10364,7 @@ function showVerseReferencesDialog(article, dialogData, href, linkRect, isNewWin
 // Construit les options du dialogue (aussi utilisé pour le rafraîchissement des userdata)
 function buildVerseReferencesDialogOptions(article, dialogData, href, linkRect, isNewWindow, mid = null) {
     return {
+        signature: dialogSignature(dialogData),
         refreshOptions: async () => {
             if (mid === null || mid === undefined) return null;
             const fresh = await window.webview_plus.callHandler('fetchVersesReference', mid);
@@ -10530,6 +10540,7 @@ function buildVerseInfoDialogOptions(article, verseInfo, href, pid, replace, opt
     };
 
     return {
+        signature: dialogSignature(verseInfo),
         title: verseInfo.title,
         type: 'verse-info',
         article: article,
@@ -11408,6 +11419,7 @@ function buildPdfDialogOptions(article, dialogData, href, linkRect, isNewWindow,
 
 function buildExtractPublicationDialogOptions(article, dialogData, href, linkRect, isNewWindow, infoPublication = null) {
     return {
+        signature: dialogSignature(dialogData),
         refreshOptions: async () => {
             const fresh = await window.webview_plus.callHandler('fetchExtractPublication', href, infoPublication, true);
             return fresh ? buildExtractPublicationDialogOptions(article, fresh, href, linkRect, false, infoPublication) : null;
@@ -11582,6 +11594,7 @@ function showVerseCommentaryDialog(article, dialogData, href, linkRect, isNewWin
 // Construit les options du dialogue (aussi utilisé pour le rafraîchissement des userdata)
 function buildVerseCommentaryDialogOptions(article, dialogData, href, linkRect, isNewWindow) {
     return {
+        signature: dialogSignature(dialogData),
         refreshOptions: async () => {
             const fresh = await window.webview_plus.callHandler('fetchCommentaries', href);
             return fresh ? buildVerseCommentaryDialogOptions(article, fresh, href, linkRect, false) : null;
@@ -11782,6 +11795,7 @@ function normalizeFootnoteData(fn) {
 function buildFootNoteDialogOptions(article, footnote, href, linkRect, isNewWindow, fnid = null) {
     footnote = normalizeFootnoteData(footnote);
     return {
+        signature: dialogSignature(footnote),
         refreshOptions: async () => {
             if (fnid === null || fnid === undefined) return null;
             const fresh = await window.webview_plus.callHandler('fetchFootnote', fnid);

@@ -7465,4 +7465,8 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get report_nwp_missing => 'NW Publisher is not installed';
+
+  @override
+  String get message_publication_import_needed =>
+      'This publication is not available online. Import it from a file.';
 }

@@ -1,4 +1,5 @@
 import 'package:everary/shared/widgets/app_tab_bar.dart';
+import 'package:everary/features/pdf/pdf_import.dart';
 import 'package:everary/features/jwhub/jwhub_publication.dart';
 import 'package:everary/features/jwhub/jwhub_reader.dart';
 import 'dart:ui' show ImageFilter;
@@ -109,6 +110,9 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
 
   bool _isConnected = false;
 
+  // Publication absente de WOL et de jw.org : on propose de l'importer
+  bool _notOnline = false;
+
   // true tant que la publication est lue en ligne ; passe à false dès qu'elle est téléchargée
   late bool _online = widget.online;
   bool _offlineSessionHeld = false;
@@ -182,9 +186,11 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
     // Le test de connexion ne bloque plus l'affichage du menu
     _checkConnection();
 
+    _notOnline = false;
     try {
       await _model.init(autoStartBackgroundLoad: false);
     } catch (e) {
+      _notOnline = e is WolNotFoundException;
       debugPrint('PublicationMenuPage.init: $e');
     }
 
@@ -436,11 +442,25 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(i18n().message_no_content),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
+              child: Text(
+                _notOnline ? i18n().message_publication_import_needed : i18n().message_no_content,
+                textAlign: TextAlign.center,
+              ),
+            ),
             // Aperçu en ligne resté vide (coupure réseau) : on peut relancer sans quitter la page
             if (!widget.publication.isDownloadedNotifier.value) ...[
               const SizedBox(height: AppSpacing.s16),
-              OutlinedButton(onPressed: _retry, child: Text(i18n().action_retry)),
+              if (_notOnline)
+                OutlinedButton(
+                  onPressed: () => importPublicationFiles(context, onImported: () async {
+                    if (mounted) Navigator.of(context).pop();
+                  }),
+                  child: Text(i18n().action_import_publication),
+                )
+              else
+                OutlinedButton(onPressed: _retry, child: Text(i18n().action_retry)),
             ],
           ],
         ),

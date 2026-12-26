@@ -7200,6 +7200,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get report_nwp_missing => 'NW Publisher is not installed';
+
+  @override
+  String get message_publication_import_needed =>
+      'This publication is not available online. Import it from a file.';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -14360,6 +14364,10 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get report_nwp_missing => 'NW Publisher is not installed';
+
+  @override
+  String get message_publication_import_needed =>
+      'This publication is not available online. Import it from a file.';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -21520,4 +21528,8 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get report_nwp_missing => 'NW Publisher is not installed';
+
+  @override
+  String get message_publication_import_needed =>
+      'This publication is not available online. Import it from a file.';
 }

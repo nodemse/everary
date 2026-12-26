@@ -13729,6 +13729,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'NW Publisher n\'est pas installé'**
   String get report_nwp_missing;
+
+  /// No description provided for @message_publication_import_needed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette publication n\'est pas disponible en ligne. Importez-la depuis un fichier.'**
+  String get message_publication_import_needed;
 }
 
 class _AppLocalizationsDelegate

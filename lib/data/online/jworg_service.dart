@@ -311,8 +311,14 @@ class JwOrgClient {
       throw JwOrgException('HTTP $statusCode : $url');
     }
 
+    final html = response.data?.toString() ?? '';
+    // Lien « finder » inconnu : jw.org répond avec son accueil, ce n'est pas l'article demandé
+    if (url.path == '/finder' && url.queryParameters.containsKey('pub') && isJwOrgHomePage(parse(html))) {
+      throw JwOrgException('Publication absente de jw.org : $url');
+    }
+
     return parseArticleHtml(
-      response.data?.toString() ?? '',
+      html,
       path: path,
       url: url,
     );
