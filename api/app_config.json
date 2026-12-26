@@ -3,47 +3,51 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "2.9.1",
+    "lastVersion": "2.9.2",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-9-1-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.1/everary-2-9-1-arm64-v8a.apk"
+          "name": "everary-2-9-2-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.2/everary-2-9-2-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-9-1-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.1/everary-2-9-1-armeabi-v7a.apk"
+          "name": "everary-2-9-2-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.2/everary-2-9-2-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-9-1-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.1/everary-2-9-1-x86_64.apk"
+          "name": "everary-2-9-2-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.2/everary-2-9-2-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-9-1.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.1/everary-2-9-1.msix",
+        "name": "everary-2-9-2.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.2/everary-2-9-2.msix",
         "setup": {
-          "name": "everary-2-9-1-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.1/everary-2-9-1-windows-setup.exe"
+          "name": "everary-2-9-2-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.2/everary-2-9-2-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-9-1-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.1/everary-2-9-1-windows-portable.exe"
+          "name": "everary-2-9-2-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.2/everary-2-9-2-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-9-1.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.1/everary-2-9-1.msix"
+          "name": "everary-2-9-2.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.2/everary-2-9-2.msix"
         }
       },
       "linux": {
-        "name": "everary-2-9-1.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.1/everary-2-9-1.AppImage"
+        "name": "everary-2-9-2.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.2/everary-2-9-2.AppImage"
+      },
+      "macos": {
+        "name": "everary-2-9-2.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.2/everary-2-9-2.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.9.1 (26/12/2026)\n\n##### Ajouté\n- Publications : ordre des rubriques comme dans JW Library, et bouton « Organiser les rubriques » pour les déplacer ou les masquer\n- Historique de recherche dans toutes les barres de recherche\n- Android : notifications application fermée pour les alertes jw.org, les nouveautés et les suggestions et bugs, avec un réglage pour chacune\n- Événements JW Hub dans l'agenda, avec des rappels 1 heure, 24 heures et 1 semaine avant, au choix\n- Carte d'ensemble : territoires en cours, frères et sœurs et salles du Royaume ; la carte peut pivoter, avec un bouton « Nord »\n- Page des territoires terminés\n- Couleur principale : choix libre de la teinte\n- Suggestions et bugs : tri mémorisé (les plus récents d'abord), badge « Nouveau », statistiques cliquables\n- Documents JW : langue affichée sous le titre de la catégorie\n\n##### Modifié\n- Thème Classique aux couleurs de JW Library\n- Boutons de même taille et bordures aux couleurs du thème\n- Plan de lecture : toucher un jour ouvre la Bible, seule la case le marque comme lu\n- « Non résolus » ne montre plus les retours rejetés ni les doublons\n- Contour des territoires plus visible\n\n##### Corrigé\n- Pages de réglages alignées en haut"
+    "changelog": "##### 📢 Mise à jour – v2.9.2 (26/12/2026)\n\n##### Ajouté\n- Rapport de prédication : envoi direct à NW Publisher ou à Hourglass depuis le bouton de partage\n- Publication absente de jw.org : message et bouton « Importer une publication »\n\n##### Corrigé\n- Les versets ouverts ne se rechargent plus quand on surligne dans l'article\n- La page d'accueil de jw.org n'est plus affichée à la place d'une publication inconnue\n- Le rapport partagé en texte indique le nombre de cours bibliques"
   },
   "resources": {
     "fonts": {
