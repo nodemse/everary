@@ -1,3 +1,4 @@
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/core/utils/debug_utils.dart';
 import 'package:everary/app/startup/copy_assets.dart';
 import 'dart:convert';
@@ -99,6 +100,7 @@ class _HtmlContentViewState extends State<HtmlContentView> {
             String themeClass = WebViewSettingsService().theme;
             String hexBgColor = '#${Theme.of(context).scaffoldBackgroundColor.toARGB32().toRadixString(16).substring(2)}';
 
+            controller.evaluateJavascript(EveraryThemes.webScript(Theme.of(context).brightness == Brightness.dark));
             controller.evaluateJavascript("""
               var isRtl = ${widget.isRtl};
               document.body.classList.add(isRtl ? 'dir-rtl' : 'dir-ltr');

@@ -8,8 +8,10 @@ import 'package:everary/data/databases/mediator_database.dart';
 import 'package:everary/data/meps/meps_languages.dart';
 import 'package:everary/data/repositories/publication_repository.dart';
 import 'package:everary/features/library/widgets/rectangle_media_item_item.dart';
+import 'package:everary/features/study/media_picker.dart';
 import 'package:everary/features/library/widgets/rectangle_publication_item.dart';
 import 'package:everary/shared/widgets/document_tile.dart';
+import 'package:everary/shared/widgets/item_menu.dart';
 
 /// Lien d'une collection affiché comme dans les menus de l'application (publication, document, vidéo).
 /// Tant qu'il n'est pas reconnu, [fallback] est affiché.
@@ -19,8 +21,8 @@ class CollectionLinkEntry extends StatefulWidget {
   final String url;
   final String title;
 
-  /// Bouton du menu de la collection (retirer, programmer).
-  final Widget menu;
+  /// Entrées de la collection (retirer, programmer), ajoutées au menu de l'élément.
+  final List<PopupMenuEntry> menu;
   final Widget fallback;
 
   @override
@@ -74,7 +76,7 @@ class _CollectionLinkEntryState extends State<CollectionLinkEntry> {
         return language == null ? null : await _document(link.docid!, language);
       }
       if (link.isMediaItem) {
-        final media = await MediatorDatabase().getMediaItemFromLank(link.lank!, link.wtlocale);
+        final media = await resolveMediaLink(link.lank!, link.wtlocale);
         return media == null ? null : RectangleMediaItemItem(media: media);
       }
     } catch (e) {
@@ -97,8 +99,8 @@ class _CollectionLinkEntryState extends State<CollectionLinkEntry> {
         final item = snapshot.data;
         if (item == null) return widget.fallback;
         return Padding(
-          padding: const EdgeInsetsDirectional.only(start: 16, end: 4, top: 4, bottom: 4),
-          child: Row(children: [Expanded(child: item), widget.menu]),
+          padding: const EdgeInsetsDirectional.only(start: 16, end: 12, top: 4, bottom: 4),
+          child: ExtraMenuItems(items: widget.menu, child: item),
         );
       },
     );

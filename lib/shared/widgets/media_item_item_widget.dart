@@ -1,6 +1,5 @@
-import 'package:everary/features/study/collections_page.dart';
+import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:provider/provider.dart';
 
 import 'package:everary/core/ui/app_colors.dart';
@@ -14,16 +13,12 @@ import 'package:everary/data/controllers/notes_controller.dart';
 import 'package:everary/data/databases/tiles_cache_database.dart';
 import 'package:everary/data/models/media/audio.dart';
 import 'package:everary/data/models/media/media.dart';
-import 'package:everary/data/models/media/video.dart';
 import 'package:everary/data/models/tile.dart';
 import 'package:everary/data/models/userdata/note.dart';
 import 'package:everary/features/library/controllers/video_items_controller.dart';
 import 'package:everary/features/notes/pages/note_page.dart';
 import 'package:everary/i18n/i18n.dart';
-import 'package:everary/shared/actions/audio_actions.dart';
-import 'package:everary/shared/actions/media_menu_items.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
-import 'package:everary/shared/actions/video_actions.dart';
 import 'package:everary/shared/dialogs/confirm_dialog.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
 import 'package:everary/shared/widgets/text_html_widget.dart';
@@ -335,37 +330,9 @@ class _MediaItemItemWidgetState extends State<MediaItemItemWidget> {
     return PositionedDirectional(
       top: -5,
       end: -8,
-      child: PopupMenuButton(
-        useRootNavigator: true,
-        icon: const Icon(JwIcons.three_dots_horizontal, color: AppColors.white, shadows: [Shadow(color: AppColors.black, blurRadius: 5)],
-        ),
-        shadowColor: AppColors.black,
-        elevation: 8, 
-        itemBuilder: (context) {
-          return widget.media is Audio
-              ? [
-            getMediaShareItem(context, widget.media as Audio),
-            if (HomeWidgetService().canPin) getMediaAddToHomeItem(context, widget.media as Audio),
-            getMediaAddPlaylistItem(context, widget.media as Audio),
-            getAudioLanguagesItem(context, widget.media as Audio),
-            getMediaFavoriteItem(widget.media as Audio),
-            getMediaCollectionItem(widget.media as Audio),
-            if (widget.media.isDownloadedNotifier.value && ! widget.media.isDownloadingNotifier.value) getAudioDownloadItem(context, widget.media as Audio),
-            getAudioLyricsItem(context, widget.media as Audio, query: widget.query),
-            getCopyLyricsItem(widget.media as Audio),
-          ] : [
-            getMediaShareItem(context, widget.media as Video),
-            if (HomeWidgetService().canPin) getMediaAddToHomeItem(context, widget.media as Video),
-            getMediaAddPlaylistItem(context, widget.media as Video),
-            getVideoAddNoteItem(context, widget.media as Video),
-            getVideoLanguagesItem(context, widget.media as Video),
-            getMediaFavoriteItem(widget.media as Video),
-            getMediaCollectionItem(widget.media as Video),
-            if (widget.media.isDownloadedNotifier.value && ! widget.media.isDownloadingNotifier.value) getVideoDownloadItem(context, widget.media as Video),
-            getShowSubtitlesItem(context, widget.media as Video, query: widget.query),
-            getCopySubtitlesItem(context, widget.media as Video),
-          ];
-        },
+      child: ItemMenuButton(
+        onImage: true,
+        itemBuilder: (context) => mediaMenuItems(context, widget.media, query: widget.query),
       ),
     );
   }

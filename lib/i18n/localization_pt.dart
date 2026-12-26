@@ -7367,4 +7367,16 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get set_meeting_times => 'Horários na reunião Vida e Ministério';
+
+  @override
+  String get common_reset => 'Reset';
+
+  @override
+  String get hub_sign_in => 'Sign in with JW Hub';
+
+  @override
+  String get hub_sign_in_subtitle => 'Profile, events and documents';
+
+  @override
+  String get hub_session_expired => 'Session expired: tap to sign in again';
 }

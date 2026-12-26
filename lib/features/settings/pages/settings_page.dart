@@ -328,7 +328,7 @@ class _SettingsPageState extends State<SettingsPage>
       curve: Curves.linear,
       decoration: BoxDecoration(
         color: _highlightedSection == id
-            ? Colors.blue.withValues(alpha: 0.2)
+            ? Theme.of(context).primaryColor.withValues(alpha: 0.2)
             : Colors.transparent,
       ),
       child: child,
@@ -576,6 +576,9 @@ class _SettingsPageState extends State<SettingsPage>
       targetTheme,
     );
   }
+
+  Color get _defaultPrimary =>
+      Theme.of(context).brightness == Brightness.dark ? Constants.defaultDarkPrimaryColor : Constants.defaultLightPrimaryColor;
 
   Future<void> _updateBibleColor(Color color) async {
     if (_bibleSelectedColor != color) {
@@ -991,6 +994,7 @@ class _SettingsPageState extends State<SettingsPage>
       SettingsSectionHeader(i18n().settings_appearance_display_upper),
       SettingsTile(
         title: i18n().settings_appearance,
+        onReset: _theme == ThemeMode.system ? null : () => _updateTheme(ThemeMode.system),
         subtitle: _theme == ThemeMode.system
             ? i18n().settings_appearance_system
             : _theme == ThemeMode.light
@@ -1000,6 +1004,7 @@ class _SettingsPageState extends State<SettingsPage>
       ),
       SettingsTile(
         title: i18n().settings_page_transition,
+        onReset: _pageTransition == 'default' ? null : () => _updatePageTransition('default'),
         subtitle: _pageTransition == 'default'
             ? i18n().settings_appearance_system
             : _pageTransition == 'right'
@@ -1043,12 +1048,20 @@ class _SettingsPageState extends State<SettingsPage>
                 title: i18n().settings_main_color,
                 color: _selectedColor!,
                 onTap: () => showColorSelectionDialog(true),
+                onReset: _selectedColor!.toARGB32() == _defaultPrimary.toARGB32() ? null : () => _updatePrimaryColor(_defaultPrimary, _theme),
               ),
       ),
-      SettingsColorTile(
+      // Un thème coloré teinte aussi les livres de la Bible : le choix ne sert que sans thème
+      ValueListenableBuilder<int>(
+        valueListenable: EveraryThemes.changes,
+        builder: (context, _, _) => EveraryThemes.current.light.accent != null
+            ? const SizedBox.shrink()
+            : SettingsColorTile(
         title: i18n().settings_main_books_color,
         color: _bibleSelectedColor!,
         onTap: () => showColorSelectionDialog(false),
+        onReset: _bibleSelectedColor!.toARGB32() == Constants.defaultBibleColor.toARGB32() ? null : () => _updateBibleColor(Constants.defaultBibleColor),
+      ),
       ),
       ];
 

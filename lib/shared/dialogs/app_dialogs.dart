@@ -321,10 +321,9 @@ class AppDialogContent extends StatelessWidget {
       b.closeDialog && b.onPressed == null && b.enabled == null && (b.result == null || b.result == false);
 
   Widget _buildJwButton(BuildContext context, AppDialogButton btn, bool primary, bool isDark, {bool compact = false}) {
-    final JwDesignColors c = JwDesignColors.forBrightness(isDark ? Brightness.dark : Brightness.light);
     final Color accent = jwAccentFill(context);
     final Color onAccent = ThemeData.estimateBrightnessForColor(accent) == Brightness.dark ? Colors.white : Colors.black;
-    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(JwDesignRadius.control));
+    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(EveraryThemes.outlinedRadius));
 
     Widget build(bool enabled) {
       void onTap() {
@@ -347,22 +346,15 @@ class AppDialogContent extends StatelessWidget {
                 shape: shape,
                 // Même bordure (transparente) que le bouton contouré : les deux ont exactement la même taille
                 side: const BorderSide(color: Colors.transparent),
-                minimumSize: const Size(0, 44),
+                minimumSize: const Size(64, EveraryThemes.outlinedHeight),
                 padding: btnPadding,
-                textStyle: const TextStyle(fontFamily: 'NotoSans', fontSize: 16, fontWeight: FontWeight.w600),
+                textStyle: const TextStyle(fontFamily: 'NotoSans', fontSize: 14, fontWeight: FontWeight.w600),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
               child: label,
             )
           : OutlinedButton(
               onPressed: enabled ? onTap : null,
-              style: OutlinedButton.styleFrom(
-                foregroundColor: c.text,
-                side: BorderSide(color: c.text.withValues(alpha: 0.4)),
-                shape: shape,
-                minimumSize: const Size(0, 44),
-                padding: btnPadding,
-                textStyle: const TextStyle(fontFamily: 'NotoSans', fontSize: 16, fontWeight: FontWeight.w600),
-              ),
               child: label,
             );
     }

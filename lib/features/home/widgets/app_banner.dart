@@ -12,6 +12,14 @@ import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/widgets/text_html_widget.dart';
 
+/// Fond et texte des bannières de l'accueil : une teinte de la couleur principale du thème.
+(Color, Color) _bannerColors(BuildContext context) {
+  final theme = Theme.of(context);
+  final dark = theme.brightness == Brightness.dark;
+  final background = Color.alphaBlend(theme.primaryColor.withValues(alpha: dark ? 0.32 : 0.14), theme.scaffoldBackgroundColor);
+  return (background, ThemeData.estimateBrightnessForColor(background) == Brightness.dark ? AppColors.white : AppColors.black);
+}
+
 class AppBanner extends StatefulWidget {
   const AppBanner({super.key});
 
@@ -115,7 +123,7 @@ class AppBannerState extends State<AppBanner> {
       if (mounted) _startTimer(alerts.length);
     });
 
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final (background, foreground) = _bannerColors(context);
 
     return GestureDetector(
       key: const ValueKey('active_banner'),
@@ -123,7 +131,7 @@ class AppBannerState extends State<AppBanner> {
         showPageAlerts(alerts: alerts);
       },
       child: Container(
-        color: isDark ? AppColors.blue143368 : AppColors.bluee8effb,
+        color: background,
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12),
         height: 50,
         child: Row(
@@ -142,7 +150,7 @@ class AppBannerState extends State<AppBanner> {
                         Expanded(
                           child: TextHtmlWidget(
                             text: alert['title'] ?? '',
-                            style: TextStyle(color: isDark ? AppColors.white : AppColors.black, fontSize: 14),
+                            style: TextStyle(color: foreground, fontSize: 14),
                             overflow: TextOverflow.ellipsis,
                             maxLines: 2,
                             isSearch: false,
@@ -160,11 +168,11 @@ class AppBannerState extends State<AppBanner> {
                 valueListenable: _currentPage,
                 builder: (context, currentPage, _) => Text(
                   i18n().label_breaking_news_count(_currentPage.value + 1, alerts.length),
-                  style: TextStyle(color: isDark ? AppColors.white : AppColors.black, fontSize: 12),
+                  style: TextStyle(color: foreground, fontSize: 12),
                 ),
               ),  
             const SizedBox(width: AppSpacing.s8),
-            Icon(JwIcons.chevron_right, color: isDark ? AppColors.white : AppColors.black, size: 18),
+            Icon(JwIcons.chevron_right, color: foreground, size: 18),
           ],
         ),
       ),
@@ -181,6 +189,7 @@ class _AppMessageBanner extends StatelessWidget {
     return ValueListenableBuilder<BannerMessage?>(
       valueListenable: AppConfigService().banner,
       builder: (context, banner, _) {
+        final (background, foreground) = _bannerColors(context);
         return AnimatedSize(
           duration: const Duration(milliseconds: 300),
           alignment: Alignment.topCenter,
@@ -192,16 +201,16 @@ class _AppMessageBanner extends StatelessWidget {
                     width: double.infinity,
                     constraints: const BoxConstraints(minHeight: 50),
                     padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12, vertical: AppSpacing.s6),
-                    decoration: const BoxDecoration(
-                      color: AppColors.blue143368,
-                      border: Border(bottom: BorderSide(color: AppColors.grey5B5B5B)),
+                    decoration: BoxDecoration(
+                      color: background,
+                      border: Border(bottom: BorderSide(color: Theme.of(context).dividerColor)),
                     ),
                     child: Row(
                       children: [
                         Expanded(
                           child: TextHtmlWidget(
                             text: banner.title,
-                            style: const TextStyle(color: AppColors.white, fontSize: 14),
+                            style: TextStyle(color: foreground, fontSize: 14),
                             overflow: TextOverflow.ellipsis,
                             maxLines: 2,
                             isSearch: false,
@@ -209,7 +218,7 @@ class _AppMessageBanner extends StatelessWidget {
                         ),
                         if (banner.hasContent) ...[
                           const SizedBox(width: AppSpacing.s8),
-                          const Icon(JwIcons.chevron_right, color: AppColors.white, size: 18),
+                          Icon(JwIcons.chevron_right, color: foreground, size: 18),
                         ],
                       ],
                     ),

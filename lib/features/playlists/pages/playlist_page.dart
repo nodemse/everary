@@ -509,13 +509,8 @@ class _PlaylistPageState extends State<PlaylistPage> {
   Widget _buildOutlinedButton(IconData icon, String label, VoidCallback onPressed) {
     return OutlinedButton.icon(
       onPressed: onPressed,
-      icon: Icon(icon, size: 23),
-      label: Text(label, style: const TextStyle(fontSize: 15), maxLines: 1, overflow: TextOverflow.ellipsis),
-      style: OutlinedButton.styleFrom(
-        minimumSize: const Size(double.infinity, 40),
-        padding: const EdgeInsets.all(0),
-        fixedSize: const Size.fromHeight(40),
-      ),
+      icon: Icon(icon),
+      label: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
     );
   }
 

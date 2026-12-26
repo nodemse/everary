@@ -13,6 +13,35 @@ class Personalization {
   /// Incrémenté à chaque modification.
   static final ValueNotifier<int> changes = ValueNotifier<int>(0);
 
+  /// Le réglage [key] a-t-il été changé par l'utilisateur ?
+  static bool isChanged(String key) => _stored(key) != null && _stored(key) != _defaults[key];
+
+  static int? _stored(String key) {
+    try {
+      return AppSharedPreferences().sharedPreferences.getInt('everary_$key');
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static const Map<String, int> _defaults = {
+    'start_tab': 0, 'text_scale': 100, 'thumbnail_scale': 100, 'personal_notes': 4, 'personal_tags': 10,
+    'reduce_motion': 0, 'show_file_size': 1, 'show_year_symbol': 1, 'tile_scale': 100, 'tile_title_lines': 3,
+    'home_dividers': 1, 'resume_count': 1, 'nav_labels': 1, 'keep_screen_on': 0, 'orientation': 0,
+    'confirm_quit': 1, 'seek_back': 5, 'seek_forward': 15, 'greeting': 0, 'accent': 0,
+    'hide_par_numbers': 0, 'hide_images': 0, 'dim_images': 0, 'meeting_times': 1,
+  };
+
+  /// Remet les réglages [keys] à leur valeur d'origine.
+  static Future<void> resetKeys(List<String> keys) async {
+    for (final key in keys) {
+      await AppSharedPreferences().sharedPreferences.remove('everary_$key');
+    }
+    applyDeviceSettings();
+    _apply();
+    EveraryThemes.changes.value++;
+  }
+
   static int _get(String key, int fallback) {
     try {
       return AppSharedPreferences().sharedPreferences.getInt('everary_$key') ?? fallback;
@@ -150,23 +179,7 @@ class Personalization {
   }
 
   /// Revient aux réglages d'origine (l'ordre des sections des pages est conservé).
-  static Future<void> reset() async {
-    const keys = [
-      'start_tab', 'text_scale', 'thumbnail_scale', 'personal_notes', 'personal_tags', 'reduce_motion',
-      'show_file_size', 'show_year_symbol',
-      'tile_scale', 'tile_title_lines', 'home_dividers', 'resume_count', 'nav_labels',
-      'keep_screen_on', 'orientation', 'confirm_quit',
-      'seek_back', 'seek_forward', 'greeting',
-      'accent', 
-      'hide_par_numbers', 'hide_images', 'dim_images', 'meeting_times',
-    ];
-    for (final key in keys) {
-      await AppSharedPreferences().sharedPreferences.remove('everary_$key');
-    }
-    applyDeviceSettings();
-    _apply();
-    EveraryThemes.changes.value++;
-  }
+  static Future<void> reset() => resetKeys(_defaults.keys.toList());
 
   /// Les dimensions sont lues pendant la construction des widgets : tout l'arbre est reconstruit.
   static void _apply() {

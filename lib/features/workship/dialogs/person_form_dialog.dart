@@ -47,11 +47,6 @@ Future<PersonFormResult?> showPersonFormDialog(
     maxWidth: kMaxDialogWidth,
     content: StatefulBuilder(
       builder: (context, setDialogState) {
-        final outlienButtonStyle = OutlinedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-          minimumSize: const Size(0, 48),
-        );
-
         return SingleChildScrollView(
           child: Form(
             key: formKey,
@@ -63,7 +58,6 @@ Future<PersonFormResult?> showPersonFormDialog(
                   OutlinedButton.icon(
                     icon: const Icon(Icons.contact_phone_outlined, size: 18),
                     label: Text(deviceContactId == null ? i18n().people_import_from_contacts : i18n().people_linked_contact),
-                    style: outlienButtonStyle,
                     onPressed: () async {
                       final Contact? contact = await ContactService.pickSingleContact();
                       if (contact == null) return;

@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:everary/features/jwhub/jwhub_docs_api.dart';
 import 'dart:io';
 
@@ -5,7 +6,6 @@ import 'package:collection/collection.dart';
 import 'package:everary/features/study/collections_page.dart';
 import 'package:everary/shared/dialogs/share_dialog.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:everary/core/ui/jw_design_theme.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_colors.dart';
@@ -380,11 +380,7 @@ class _DocumentTileState extends State<DocumentTile> {
     final publication = widget.publication;
     final int id = widget.mepsDocumentId;
 
-    return PopupMenuButton(
-      useRootNavigator: true,
-      padding: EdgeInsets.zero,
-      icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, isDark ? AppColors.grey8E8E8E : AppColors.grey757575)),
-      itemBuilder: (context) {
+    return ItemMenuButton(compact: true, itemBuilder: (context) {
         final List<PopupMenuEntry> items = [];
 
         if (audio != null) {
@@ -406,12 +402,12 @@ class _DocumentTileState extends State<DocumentTile> {
             ));
         }
 
-        // Liste de lecture : la vidéo si le document en a une, sinon l'audio
+        
         final Video? playlistVideo = _video;
         if (playlistVideo != null) {
           items.add(AppPopupMenuItem(
             child: Row(children: [const Icon(JwIcons.list_plus), const SizedBox(width: AppSpacing.s8), Text(i18n().action_add_to_playlist)]),
-            // Comme « Vidéo complète » cochée dans le dialogue des marqueurs : on passe directement au choix de la playlist
+            
             onTap: () async {
               final document = publication.documentsManager?.getDocumentFromMepsDocumentId(id);
               final info = document == null ? null : await SignLanguageRepository.findForDocument(publication, document);
@@ -435,7 +431,7 @@ class _DocumentTileState extends State<DocumentTile> {
           ));
         }
 
-        // Document en langue des signes : basculer entre la vidéo et le texte (choix mémorisé par publication)
+        
         if (_video != null) {
           final bool isTextMode = publication.userVideoPresentation == 'text';
           items.add(AppPopupMenuItem(
@@ -452,7 +448,7 @@ class _DocumentTileState extends State<DocumentTile> {
           ));
         }
 
-        // Vidéo téléchargée : possibilité de la supprimer
+        
         final Video? downloadedVideo = (_video != null && _video!.isDownloadedNotifier.value) ? _video : null;
         if (downloadedVideo != null) {
           items.add(AppPopupMenuItem(
@@ -461,7 +457,7 @@ class _DocumentTileState extends State<DocumentTile> {
           ));
         }
 
-        // Favori du document (même libellé que pour une publication)
+        
         items.add(getDocumentFavoriteItem(publication, id, widget.title));
         items.add(getCollectionItem(() async => {
           'kind': 'link',
@@ -503,7 +499,6 @@ class _DocumentTileState extends State<DocumentTile> {
         ));
 
         return items;
-      },
-    );
+      },);
   }
 }

@@ -1,3 +1,4 @@
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/core/utils/debug_utils.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -328,6 +329,7 @@ class _DialogContentHtmlViewState extends State<DialogContentHtmlView> {
               final fontSize = WebViewSettingsService().fontSize;
               final themeClass = WebViewSettingsService().theme;
 
+              controller.evaluateJavascript(EveraryThemes.webScript(Theme.of(context).brightness == Brightness.dark));
               controller.evaluateJavascript("""
               document.body.style.fontSize = '${fontSize}px';
               var container = document.getElementById('content-container');

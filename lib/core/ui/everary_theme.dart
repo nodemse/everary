@@ -320,11 +320,37 @@ abstract final class EveraryThemes {
     theme = theme.copyWith(
       elevatedButtonTheme: ElevatedButtonThemeData(style: squared(theme.elevatedButtonTheme.style)),
       filledButtonTheme: FilledButtonThemeData(style: squared(theme.filledButtonTheme.style)),
-      outlinedButtonTheme: OutlinedButtonThemeData(style: squared(theme.outlinedButtonTheme.style)),
+      outlinedButtonTheme: OutlinedButtonThemeData(style: outlinedStyle(theme)),
       textButtonTheme: TextButtonThemeData(style: squared(theme.textButtonTheme.style)),
     );
     return theme;
   }
+
+  /// Le seul style de bouton à contour de l'application (celui de « Plus de résultats » sur docs.jw.org) :
+  /// contour fin et texte à la couleur des liens, petits coins, même hauteur partout.
+  static ButtonStyle outlinedStyle(ThemeData theme, {Color? color}) {
+    final dark = theme.brightness == Brightness.dark;
+    final main = color ?? linkColor(dark) ?? theme.primaryColor;
+    Color dimmed(Set<WidgetState> states, Color value) =>
+        states.contains(WidgetState.disabled) ? theme.disabledColor : value;
+    return ButtonStyle(
+      foregroundColor: WidgetStateProperty.resolveWith((s) => dimmed(s, main)),
+      iconColor: WidgetStateProperty.resolveWith((s) => dimmed(s, main)),
+      side: WidgetStateProperty.resolveWith((s) => BorderSide(color: dimmed(s, main.withValues(alpha: 0.6)))),
+      overlayColor: WidgetStatePropertyAll(main.withValues(alpha: 0.08)),
+      elevation: const WidgetStatePropertyAll(0),
+      shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(outlinedRadius))),
+      minimumSize: const WidgetStatePropertyAll(Size(64, outlinedHeight)),
+      padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 14)),
+      textStyle: const WidgetStatePropertyAll(TextStyle(fontFamily: 'NotoSans', fontSize: 14, fontWeight: FontWeight.w400)),
+      iconSize: const WidgetStatePropertyAll(18),
+      visualDensity: VisualDensity.standard,
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    );
+  }
+
+  static const double outlinedHeight = 38;
+  static const double outlinedRadius = 5;
 
   /// Couleur des liens (renvois, numéros de versets, titres) du thème courant : toujours colorée, donc distincte
   /// du texte, et assez contrastée avec le fond. null = thème sans couleurs, les liens gardent le style de base.
@@ -361,6 +387,21 @@ abstract final class EveraryThemes {
     return color == null ? (isDark ? '#121212' : '#ffffff') : hex(color);
   }
 
+  /// Script qui pose le thème dans les WebViews simples (plan d'un livre, textes HTML), hors lecteur.
+  static String webScript(bool isDark) => """
+    (function () {
+      var style = document.getElementById('everary-theme');
+      if (!style) {
+        style = document.createElement('style');
+        style.id = 'everary-theme';
+        document.head.appendChild(style);
+      }
+      style.textContent = ${jsonEncode(webCss())};
+      document.body.classList.remove('cc-theme--dark', 'cc-theme--light');
+      document.body.classList.add('cc-theme--${isDark ? 'dark' : 'light'}');
+    })();
+  """;
+
   /// Règles CSS qui reportent le thème dans les documents (lecteur, texte du jour, fenêtres).
   static String webCss() {
     final css = StringBuffer();
@@ -383,7 +424,7 @@ abstract final class EveraryThemes {
       }
       final link = linkFor(colors, mode == 'dark');
       if (link != null) {
-        css.write('$body .page article a,$body .universal-dialog-window article a,$body .article-dialog a,'
+        css.write('$body .page article a,$body .universal-dialog-window article a,$body .article-dialog a,$body article.jwac a,'
             '$body .article-dialog a *,$body.jw-new-design .article-header-bar-title,$body .article-header-bar-title,'
             // Numéros de chapitre et de verset, renvois, notes et ligne « Renvois »
             '$body .jwac .vl:not(.tt),$body .jwac .cl:not(.tt),$body .jwac .verseNum a,$body .jwac .chapterNum a,'

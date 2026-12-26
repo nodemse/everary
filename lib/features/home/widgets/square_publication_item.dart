@@ -1,6 +1,5 @@
-import 'package:everary/features/study/collections_page.dart';
+import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:everary/features/widgets/services/home_widget_service.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_colors.dart';
@@ -8,8 +7,6 @@ import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/ui/theme_extensions.dart';
 import 'package:everary/data/models/publication/publication.dart';
-import 'package:everary/i18n/i18n.dart';
-import 'package:everary/shared/actions/publication_actions.dart';
 import 'package:everary/shared/widgets/blurred_backdrop_image.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
 import 'package:everary/shared/widgets/multi_value_listenable_builder.dart';
@@ -24,30 +21,11 @@ class HomeSquarePublicationItem extends StatelessWidget {
   /// [inline] (nouveau design) : bouton « ⋯ » à côté du titre, sans position absolue.
   Widget _buildPopupMenu({bool inline = false, Color? color}) {
     final Widget button = RepaintBoundary(
-            child: PopupMenuButton(
-              padding: inline ? EdgeInsets.zero : const EdgeInsets.all(8),
-              iconSize: inline ? 20 : 24,
-              useRootNavigator: true,
-              popUpAnimationStyle: AnimationStyle.lerp(
-                const AnimationStyle(curve: Curves.ease),
-                const AnimationStyle(curve: Curves.ease),
-                0.5,
-              ),
-              icon: Icon(
-                JwIcons.three_dots_horizontal,
-                color: inline ? color : AppColors.white,
-                shadows: inline ? null : const [Shadow(color: AppColors.black, blurRadius: 5)],
-              ),
-              shadowColor: AppColors.black,
-              elevation: 8,
-              itemBuilder: (context) => [
-                getPubFavoriteItem(publication),
-                getPubCollectionItem(publication),
-                getPubDownloadItem(context, publication),
-                getPubLanguagesItem(context, i18n().label_languages_more, publication),
-                getPubShareItem(context, publication),
-                if (HomeWidgetService().canPin) getPubAddToHomeItem(context, publication),
-              ],
+            child: ItemMenuButton(
+              compact: inline,
+              onImage: !inline,
+              color: color,
+              itemBuilder: (context) => publicationMenuItems(context, publication),
             )
         );
     if (inline) return button;

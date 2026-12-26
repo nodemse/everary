@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:everary/features/study/collections_page.dart';
 import 'dart:convert';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
@@ -8,7 +9,6 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show compute;
 import 'package:image/image.dart' as img;
 import 'package:material_ui/material_ui.dart';
-import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:pdfrx/pdfrx.dart' as pdfrx;
 import 'package:gal/gal.dart';
 import 'package:http/http.dart' as http;
@@ -17,7 +17,6 @@ import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
-import 'package:everary/core/api/api_service.dart';
 import 'package:everary/core/api/jw_api.dart';
 import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/core/ui/app_colors.dart';
@@ -40,7 +39,6 @@ import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/data/repositories/publication_repository.dart';
 import 'package:everary/features/pdf/pdf_import.dart';
 import 'package:everary/i18n/i18n.dart';
-import 'package:everary/shared/actions/audio_actions.dart';
 import 'package:everary/shared/actions/media_menu_items.dart';
 import 'package:everary/shared/actions/playlist_actions.dart';
 import 'package:everary/shared/actions/video_actions.dart';
@@ -945,38 +943,7 @@ Widget buildMediaTile(BuildContext context, Media media) {
       ),
       subtitle: Text(formatDuration(media.duration)),
       trailing: RepaintBoundary(
-        child: PopupMenuButton(
-          useRootNavigator: true,
-          popUpAnimationStyle: AnimationStyle.lerp(
-            const AnimationStyle(curve: Curves.ease),
-            const AnimationStyle(curve: Curves.ease),
-            0.5,
-          ),
-          icon: Icon(JwIcons.three_dots_horizontal, color:  jwIconColor(context, AppColors.grey9D9D9D)),
-          itemBuilder: (context) => media is Audio
-              ? [
-            getMediaShareItem(context, media),
-            if (HomeWidgetService().canPin) getMediaAddToHomeItem(context, media),
-            getMediaAddPlaylistItem(context, media),
-            getAudioLanguagesItem(context, media),
-            getMediaFavoriteItem(media),
-            getMediaCollectionItem(media),
-            if (media.isDownloadedNotifier.value && !media.isDownloadingNotifier.value) getAudioDownloadItem(context, media),
-            getAudioLyricsItem(context, media),
-            getCopyLyricsItem(media)
-          ] : media is Video ? [
-            getMediaShareItem(context, media),
-            if (HomeWidgetService().canPin) getMediaAddToHomeItem(context, media),
-            getMediaAddPlaylistItem(context, media),
-            getVideoLanguagesItem(context, media),
-            getMediaFavoriteItem(media),
-            getMediaCollectionItem(media),
-            if (!media.isDownloadingNotifier.value) getVideoDownloadItem(context, media),
-            getShowSubtitlesItem(context, media),
-            getCopySubtitlesItem(context, media),
-          ]
-              : [],
-        ),
+        child: ItemMenuButton(itemBuilder: (context) => mediaMenuItems(context, media)),
       ),
       onTap: () {
         Navigator.pop(context);

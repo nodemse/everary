@@ -1,9 +1,7 @@
+import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:everary/features/library/widgets/rectangle_publication_item.dart' show ThumbnailRow;
-import 'package:everary/features/study/collections_page.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:everary/app/services/config/settings_service.dart';
-import 'package:everary/core/ui/jw_design_theme.dart';
 
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
@@ -11,8 +9,6 @@ import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/ui/theme_extensions.dart';
 import 'package:everary/core/utils/format_utils.dart';
 import 'package:everary/data/models/publication/publication.dart';
-import 'package:everary/i18n/i18n.dart';
-import 'package:everary/shared/actions/publication_actions.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
 import 'package:everary/shared/widgets/multi_value_listenable_builder.dart';
 
@@ -116,23 +112,7 @@ class HomeRectanglePublicationItem extends StatelessWidget {
       top: -5,
       end: -8,
       child: RepaintBoundary(
-        child: PopupMenuButton(
-          useRootNavigator: true,
-          popUpAnimationStyle: AnimationStyle.lerp(
-            const AnimationStyle(curve: Curves.ease),
-            const AnimationStyle(curve: Curves.ease),
-            0.5,
-          ),
-          icon: Icon(JwIcons.three_dots_horizontal, color: greyColor),
-          itemBuilder: (context) => [
-            getPubFavoriteItem(publication),
-            getPubCollectionItem(publication),
-            getPubDownloadItem(context, publication),
-            getPubLanguagesItem(context, i18n().label_languages_more, publication),
-            getPubShareItem(context, publication),
-            if (HomeWidgetService().canPin) getPubAddToHomeItem(context, publication),
-          ],
-        ),
+        child: ItemMenuButton(itemBuilder: (context) => publicationMenuItems(context, publication)),
       ),
     );
   }

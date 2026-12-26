@@ -31,10 +31,6 @@ class _SearchResultsPageState extends State<SearchResultsPage>
     with AutomaticKeepAliveClientMixin {
   late Future<SearchPageState> _future;
 
-  // Libellé du bouton de tri (« Trier · Pertinence »)
-  // TODO : remplace par ta clé i18n si tu en as une
-  static const String _sortLabel = 'Trier';
-
   // Garde l'onglet vivant en mémoire quand on switche
   @override
   bool get wantKeepAlive => true;
@@ -165,7 +161,7 @@ class _SearchResultsPageState extends State<SearchResultsPage>
                 Icon(JwIcons.arrows_up_down, size: 22, color: linkColor),
                 const SizedBox(width: AppSpacing.s8),
                 Text(
-                  '$_sortLabel · $selectedLabel',
+                  '${i18n().feedback_sort} · $selectedLabel',
                   style: TextStyle(fontSize: 16, color: linkColor),
                 ),
               ],

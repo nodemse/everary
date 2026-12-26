@@ -1,8 +1,8 @@
+import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:everary/features/study/collections_page.dart';
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/features/home/widgets/favorite_document_cover.dart' show resolveDocumentImagePath;
 import 'package:everary/features/document/widgets/document_dialogs.dart';
 import 'package:everary/i18n/i18n.dart';
@@ -775,20 +775,13 @@ class AllSearchTab extends StatelessWidget {
                             PositionedDirectional(
                               top: -5,
                               end: 0,
-                              child: PopupMenuButton(
-                                useRootNavigator: true,
-                                padding: EdgeInsets.zero,
-                                icon: Icon(
-                                  JwIcons.three_dots_horizontal,
-                                  color: jwIconColor(context, greyColor),
-                                ),
-                                itemBuilder: (context) {
+                              child: ItemMenuButton(compact: true, itemBuilder: (context) {
                                   final List<PopupMenuEntry> menuItems = [];
 
                                   if (publication != null) {
                                     menuItems.addAll([
-                                      // Résultat = un DOCUMENT : on ajoute le document aux favoris (et non sa publication, même si
-                                      // celle-ci est déjà en favoris). Sans document : la publication.
+                                      
+                                      
                                       if (mepsDocumentId != null)
                                         getDocumentFavoriteItem(publication, mepsDocumentId!, title)
                                       else
@@ -865,8 +858,7 @@ class AllSearchTab extends StatelessWidget {
                                   }
 
                                   return menuItems;
-                                },
-                              ),
+                                },),
                             ),
                           ],
                         );

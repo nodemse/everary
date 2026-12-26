@@ -1,3 +1,4 @@
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/features/widgets/services/home_widget_pin.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:everary/core/utils/debug_utils.dart';
@@ -848,6 +849,7 @@ class _HtmlContentViewState extends State<_HtmlContentView> {
     if (controller == null || !mounted || _isLoading.value) return;
     final String themeClass = WebViewSettingsService().theme;
     final String hexBgColor = '#${Theme.of(context).scaffoldBackgroundColor.toARGB32().toRadixString(16).substring(2)}';
+    controller.evaluateJavascript(EveraryThemes.webScript(Theme.of(context).brightness == Brightness.dark));
     controller.evaluateJavascript("""
       var a = document.getElementById('article');
       if (a) {
@@ -944,6 +946,7 @@ class _HtmlContentViewState extends State<_HtmlContentView> {
             String themeClass = WebViewSettingsService().theme;
             String hexBgColor = '#${Theme.of(context).scaffoldBackgroundColor.toARGB32().toRadixString(16).substring(2)}';
 
+            controller.evaluateJavascript(EveraryThemes.webScript(Theme.of(context).brightness == Brightness.dark));
             controller.evaluateJavascript("""
               // 1. Déclaration de la variable et ajout de la classe RTL/LTR
               var isRtl = ${widget.isRtl};

@@ -1,3 +1,4 @@
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/core/utils/debug_utils.dart';
 import 'package:everary/app/startup/copy_assets.dart';
 import 'dart:convert';
@@ -525,6 +526,7 @@ class _HtmlContentViewState extends State<_HtmlContentView> {
     if (controller == null || !mounted || _isLoading.value) return;
     final String themeClass = WebViewSettingsService().theme;
     final String hexBgColor = '#${Theme.of(context).scaffoldBackgroundColor.toARGB32().toRadixString(16).substring(2)}';
+    controller.evaluateJavascript(EveraryThemes.webScript(Theme.of(context).brightness == Brightness.dark));
     controller.evaluateJavascript("""
       var a = document.getElementById('article');
       if (a) {
@@ -597,6 +599,7 @@ class _HtmlContentViewState extends State<_HtmlContentView> {
             final String themeClass = WebViewSettingsService().theme;
             final String hexBgColor = '#${Theme.of(context).scaffoldBackgroundColor.toARGB32().toRadixString(16).substring(2)}';
 
+            controller.evaluateJavascript(EveraryThemes.webScript(Theme.of(context).brightness == Brightness.dark));
             controller.evaluateJavascript("""
               var isRtl = ${widget.isRtl};
               document.body.classList.add(isRtl ? 'dir-rtl' : 'dir-ltr');

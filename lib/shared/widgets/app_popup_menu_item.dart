@@ -174,7 +174,7 @@ Widget _compactMenuChild(Widget child) {
         contentPadding: EdgeInsets.zero,
         titleTextStyle: TextStyle(fontSize: 14),
       ),
-      child: child,
+      child: DefaultTextStyle.merge(style: const TextStyle(fontSize: 14), child: child),
     ),
   );
 }

@@ -159,7 +159,7 @@ class _TransferBackupPageState extends State<TransferBackupPage>
                     decoration: BoxDecoration(
                       color: _mode == _Mode.advertising
                           ? Colors.green.withValues(alpha: 0.2)
-                          : Colors.blue.withValues(alpha: 0.2),
+                          : Theme.of(context).primaryColor.withValues(alpha: 0.2),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
@@ -168,7 +168,7 @@ class _TransferBackupPageState extends State<TransferBackupPage>
                           : JwIcons.cloud_arrow_up,
                       color: _mode == _Mode.advertising
                           ? Colors.green
-                          : Colors.blue,
+                          : Theme.of(context).primaryColor,
                       size: 28,
                     ),
                   ),
@@ -224,7 +224,7 @@ class _TransferBackupPageState extends State<TransferBackupPage>
       case _Mode.advertising:
         return Colors.green;
       case _Mode.discovering:
-        return Colors.blue;
+        return Theme.of(context).primaryColor;
       default:
         return Colors.grey;
     }
@@ -249,7 +249,7 @@ class _TransferBackupPageState extends State<TransferBackupPage>
             icon: JwIcons.cloud_arrow_up,
             label: i18n().transfer_send,
             sublabel: i18n().transfer_search_for_device,
-            color: Colors.blue,
+            color: cs.primary,
             active: _mode == _Mode.discovering,
             onTap: _mode == _Mode.idle ? _startDiscovery : null,
           ),

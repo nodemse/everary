@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -120,6 +121,12 @@ class PageLayout {
     changes.value++;
   }
 
+  /// Revient à l'ordre et aux sections d'origine.
+  Future<void> reset() async {
+    await AppSharedPreferences().sharedPreferences.remove(_key);
+    changes.value++;
+  }
+
   /// Les widgets des sections visibles, dans l'ordre choisi.
   List<Widget> arrange(Map<String, List<Widget>> sections, {Widget? separator}) {
     final layout = load();
@@ -157,14 +164,27 @@ class CustomizeLayoutPage extends StatefulWidget {
 }
 
 class _CustomizeLayoutPageState extends State<CustomizeLayoutPage> {
-  late final List<String> _order = widget.layout.load().order;
-  late final Set<String> _hidden = widget.layout.load().hidden;
+  late List<String> _order = widget.layout.load().order;
+  late Set<String> _hidden = widget.layout.load().hidden;
+
+  Future<void> _reset() async {
+    await widget.layout.reset();
+    if (!mounted) return;
+    final layout = widget.layout.load();
+    setState(() {
+      _order = layout.order;
+      _hidden = layout.hidden;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return EveraryPage(
       title: i18n().layout_customize,
       subTitle: '${widget.layout.title} · ${i18n().home_customize_hint}',
+      actions: [
+        IconTextButton(text: i18n().common_reset, icon: const Icon(JwIcons.arrows_circular), onPressed: (_) => _reset()),
+      ],
       body: ReorderableListView(
         buildDefaultDragHandles: false,
         onReorderItem: (from, to) {

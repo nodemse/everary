@@ -446,7 +446,7 @@ class _ResultsSearchBarState extends State<_ResultsSearchBar> {
             ),
           ),
           Material(
-            color: AppColors.blue4a6da7,
+            color: Theme.of(context).primaryColor,
             borderRadius: BorderRadius.horizontal(right: radius),
             child: InkWell(
               borderRadius: BorderRadius.horizontal(right: radius),

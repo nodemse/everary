@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.8.0 (26/12/2026)](#v280-26122026)
 - [v2.7.0 (26/12/2026)](#v270-26122026)
 - [v2.6.1 (25/12/2026)](#v261-25122026)
 - [v2.6.0 (25/12/2026)](#v260-25122026)
@@ -100,6 +101,31 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.8.0 (26/12/2026)
+
+### Ajouté
+
+- Collections d'étude : ajouter une vidéo ou un audio en le cherchant par son titre
+- « Réinitialiser » sur chaque personnalisation : réglages, couleurs, thèmes et disposition des pages
+
+### Modifié
+
+- Publications, vidéos et documents : le même bouton « ⋯ » et le même menu partout
+- Boutons à contour identiques dans toute l'application
+- La bannière de l'accueil, le bouton de recherche et les liens du plan d'un livre biblique suivent le thème
+- Collections : les images s'affichent en entier, telles quelles
+
+### Corrigé
+
+- La notification de lecture de la Bible ouvre directement le verset où continuer
+- Rappels programmés à l'heure locale, et non plus à l'heure de Paris
+- Bouton « Ouvrir » d'un rappel : il ouvre bien l'application
+- L'historique s'ouvre même quand le catalogue n'est pas encore téléchargé
+- Recherche qui tournait sans fin quand le système n'indique pas l'état du réseau (Linux)
+- Textes restés en français dans l'application en anglais (tri, JW Hub) et double apostrophe des nouveautés
 
 ---
 

@@ -448,11 +448,6 @@ class _PersonDetailPageState extends State<PersonDetailPage> {
     final hasAddress = person.address != null && person.address!.isNotEmpty;
     final hasEmail = person.email != null && person.email!.isNotEmpty;
 
-    final outlineButtonStyle = OutlinedButton.styleFrom(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-      minimumSize: const Size(0, 48),
-    );
-
     final activeStatuses = _statuses.where(_isActive).toList();
     final activeRoles = _roles.where(_isActive).toList();
 
@@ -524,9 +519,9 @@ class _PersonDetailPageState extends State<PersonDetailPage> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  OutlinedButton.icon(onPressed: _call, icon: const Icon(Icons.call, size: 18), style: outlineButtonStyle, label: Text(i18n().person_call)),
+                  OutlinedButton.icon(onPressed: _call, icon: const Icon(Icons.call, size: 18), label: Text(i18n().person_call)),
                   const SizedBox(width: AppSpacing.s12),
-                  OutlinedButton.icon(onPressed: _sms, icon: const Icon(JwIcons.speech_balloon, size: 18), style: outlineButtonStyle, label: Text(i18n().person_message)),
+                  OutlinedButton.icon(onPressed: _sms, icon: const Icon(JwIcons.speech_balloon, size: 18), label: Text(i18n().person_message)),
                 ],
               ),
             const SizedBox(height: AppSpacing.s24),

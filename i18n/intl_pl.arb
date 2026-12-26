@@ -2125,5 +2125,9 @@
   "set_loop_all": "Whole list",
   "set_video_volume": "Video volume",
   "set_audio_volume": "Audio volume",
-  "set_meeting_times": "Times in the Life and Ministry meeting"
+  "set_meeting_times": "Times in the Life and Ministry meeting",
+  "common_reset": "Reset",
+  "hub_sign_in": "Sign in with JW Hub",
+  "hub_sign_in_subtitle": "Profile, events and documents",
+  "hub_session_expired": "Session expired: tap to sign in again"
 }

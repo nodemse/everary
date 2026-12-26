@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/item_menu.dart';
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -300,12 +301,7 @@ class HomeFavoriteItemWidget extends StatelessWidget {
                   PositionedDirectional(
                     top: -5,
                     end: -8,
-                    child: PopupMenuButton(
-                       icon: const Icon(
-                        JwIcons.three_dots_horizontal,
-                        color: AppColors.white,
-                      ),
-                      itemBuilder: (context) => isDocument
+                    child: ItemMenuButton(color: AppColors.white, itemBuilder: (context) => isDocument
                           ? favoriteDocumentMenuItems(context, item)
                           : [
                         AppPopupMenuItem(
@@ -318,8 +314,7 @@ class HomeFavoriteItemWidget extends StatelessWidget {
                             ],
                           ),
                         ),
-                      ],
-                    ),
+                      ],),
                   ),
                 ],
               ),

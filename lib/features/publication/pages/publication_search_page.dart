@@ -1,12 +1,11 @@
+import 'package:everary/shared/widgets/item_menu.dart';
 import 'dart:convert';
 
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:html/parser.dart';
 import 'package:everary/data/jwpub/jwpub_decode.dart';
-import 'package:everary/shared/dialogs/qr_code_dialog.dart';
 import 'package:everary/shared/widgets/app_dropdown_menu.dart';
 
 import 'package:everary/app/shell/app_page.dart';
@@ -595,11 +594,7 @@ class _PublicationSearchPageState extends State<PublicationSearchPage> with Sing
   }
   
   Widget _buildPopupMenu(String title, int docId) {
-    return PopupMenuButton(
-      useRootNavigator: true,
-      padding: EdgeInsets.zero,
-      icon: Icon(JwIcons.three_dots_horizontal, color: Theme.of(context).brightness == Brightness.dark ? AppColors.grey8E8E8E : AppColors.grey757575),
-      itemBuilder: (context) {
+    return ItemMenuButton(compact: true, itemBuilder: (context) {
         List<PopupMenuEntry> menuItems = [];
         menuItems.add(AppPopupMenuItem(child: Row(children: [const Icon(JwIcons.bookmark), const SizedBox(width: AppSpacing.s8), Text(i18n().action_bookmarks)]), onTap: () => showBookmarkDialog(context, widget.publication, mepsDocumentId: docId, title: title, snippet: '', blockType: 0, blockIdentifier: null)));
         menuItems.add(AppPopupMenuItem(child: Row(children: [const Icon(JwIcons.share), const SizedBox(width: AppSpacing.s8), Text(i18n().action_share)]), onTap: () {
@@ -619,8 +614,7 @@ class _PublicationSearchPageState extends State<PublicationSearchPage> with Sing
             );
         }));
         return menuItems;
-      },
-    );
+      },);
   }
 
   @override

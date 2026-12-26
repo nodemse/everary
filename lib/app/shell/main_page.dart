@@ -1,3 +1,4 @@
+import 'package:everary/app/services/system/notification_service.dart';
 import 'package:everary/features/settings/personalization.dart';
 import 'package:everary/app/services/system/search_focus_service.dart';
 import 'package:everary/features/backup/auto_backup.dart';
@@ -280,6 +281,14 @@ class MainPageState extends State<MainPage> {
     );
     // Laisse le démarrage se terminer avant de compresser les données
     Future.delayed(const Duration(seconds: 20), AutoBackup.runIfDue);
+    // Les rappels déjà programmés gardent l'ancien lien tant qu'ils ne sont pas reprogrammés
+    Future.delayed(const Duration(seconds: 4), () {
+      final prefs = AppSharedPreferences();
+      if (isMobile() && prefs.getBibleReadingNotification()) {
+        final time = prefs.getBibleReadingNotificationTime();
+        NotificationService().scheduleBibleReadingReminder(hour: time.hour, minute: time.minute, silent: true);
+      }
+    });
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final prefs = AppSharedPreferences().sharedPreferences;
       final pendingUrl = prefs.getString('pending_notification_url');

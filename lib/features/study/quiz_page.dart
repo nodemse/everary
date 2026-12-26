@@ -160,7 +160,6 @@ class _QuizPageState extends State<QuizPage> {
                 padding: const EdgeInsets.only(bottom: AppSpacing.s8),
                 child: OutlinedButton(
                   style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: AppSpacing.s12),
                     // La bonne réponse en vert, l'erreur choisie en rouge
                     backgroundColor: !answered
                         ? null

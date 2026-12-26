@@ -1,6 +1,5 @@
-import 'package:everary/features/study/collections_page.dart';
+import 'package:everary/shared/widgets/item_menu.dart';
 import 'dart:async';
-import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
@@ -16,12 +15,8 @@ import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/utils/format_utils.dart';
 import 'package:everary/core/utils/image_utils.dart';
 import 'package:everary/data/databases/mediator_database.dart';
-import 'package:everary/data/models/media/audio.dart';
 import 'package:everary/data/models/media/media.dart' as m;
-import 'package:everary/data/models/media/video.dart';
 import 'package:everary/features/audio/controllers/media_player.dart';
-import 'package:everary/shared/actions/audio_actions.dart';
-import 'package:everary/shared/actions/media_menu_items.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
 
 class FullscreenAudioPage extends StatefulWidget {
@@ -212,37 +207,9 @@ class _FullscreenAudioPageState extends State<FullscreenAudioPage> {
                       ),
                       actions: [
                         if (_currentMedia != null)
-                          PopupMenuButton(
-                            useRootNavigator: true,
-                            icon: const Icon(JwIcons.three_dots_horizontal, color: AppColors.white),
-                            itemBuilder: (context) {
-                              final List<PopupMenuEntry> items = [];
-                              
-                              if (_currentMedia is Audio) {
-                                items.addAll([
-                                  getMediaShareItem(context, _currentMedia as Audio),
-                                  if (HomeWidgetService().canPin) getMediaAddToHomeItem(context, _currentMedia as Audio),
-                                  getMediaAddPlaylistItem(context, _currentMedia as Audio),
-                                  getAudioLanguagesItem(context, _currentMedia as Audio),
-                                  getMediaFavoriteItem(_currentMedia as Audio),
-                                  getMediaCollectionItem(_currentMedia as Audio),
-                                ]);
-                                if (_currentMedia!.isDownloadedNotifier.value && !_currentMedia!.isDownloadingNotifier.value) {
-                                  items.add(getAudioDownloadItem(context, _currentMedia as Audio));
-                                }
-                                items.addAll([
-                                  getAudioLyricsItem(context, _currentMedia as Audio),
-                                  getCopyLyricsItem(_currentMedia as Audio)
-                                ]);
-                              } else if (_currentMedia is Video) {
-                                items.addAll([
-                                  getMediaShareItem(context, _currentMedia as Video),
-                                  if (HomeWidgetService().canPin) getMediaAddToHomeItem(context, _currentMedia as Video),
-                                  getMediaAddPlaylistItem(context, _currentMedia as Video),
-                                ]);
-                              }
-                              return items;
-                            },
+                          ItemMenuButton(
+                            color: AppColors.white,
+                            itemBuilder: (context) => _currentMedia == null ? [] : mediaMenuItems(context, _currentMedia!),
                           ),
                       ],
                     ),

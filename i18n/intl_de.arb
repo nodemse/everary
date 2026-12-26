@@ -2186,5 +2186,9 @@
   "set_loop_all": "Ganze Liste",
   "set_video_volume": "Videolautstärke",
   "set_audio_volume": "Audiolautstärke",
-  "set_meeting_times": "Uhrzeiten im Leben-und-Dienst-Treffen"
+  "set_meeting_times": "Uhrzeiten im Leben-und-Dienst-Treffen",
+  "common_reset": "Reset",
+  "hub_sign_in": "Sign in with JW Hub",
+  "hub_sign_in_subtitle": "Profile, events and documents",
+  "hub_session_expired": "Session expired: tap to sign in again"
 }

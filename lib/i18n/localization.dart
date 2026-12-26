@@ -13531,6 +13531,30 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Horaires dans la réunion Vie chrétienne et Ministère'**
   String get set_meeting_times;
+
+  /// No description provided for @common_reset.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réinitialiser'**
+  String get common_reset;
+
+  /// No description provided for @hub_sign_in.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter avec JW Hub'**
+  String get hub_sign_in;
+
+  /// No description provided for @hub_sign_in_subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil, événements et documents'**
+  String get hub_sign_in_subtitle;
+
+  /// No description provided for @hub_session_expired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Session expirée : toucher pour vous reconnecter'**
+  String get hub_session_expired;
 }
 
 class _AppLocalizationsDelegate

@@ -1,3 +1,4 @@
+import 'package:everary/core/utils/network_utils.dart';
 import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -401,8 +402,7 @@ Future<void> showPlaylistPlayer(
   int effectiveStart = startIndex.clamp(0, effectivePlaylist.length - 1);
 
   // ── Connexion : hors ligne ou données mobiles non autorisées ─────────────
-  final List<ConnectivityResult> connectivity = await Connectivity()
-      .checkConnectivity();
+  final List<ConnectivityResult> connectivity = await currentConnectivity();
   final bool offline = connectivity.contains(ConnectivityResult.none);
   final bool blockedCellular =
       !offline &&

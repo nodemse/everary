@@ -105,7 +105,10 @@ class HistoryDatabase {
       arguments.add(bottomBarIndex);
     }
 
-    final result = await _catalogLock.synchronized(() async {
+    // Sans catalogue (premier lancement, hors ligne), l'historique s'affiche sans les titres du catalogue
+    final result = !CatalogDatabase().isReady
+        ? await database.rawQuery('SELECT History.* FROM History $whereClause ORDER BY History.LastVisited DESC', arguments)
+        : await _catalogLock.synchronized(() async {
       await attachDatabases(database, {
         'catalog': CatalogDatabase().database.path,
       });

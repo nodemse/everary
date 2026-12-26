@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/core/storage/app_shared_preferences.dart';
-import 'package:everary/core/utils/network_utils.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/uri/jworg_uri.dart';

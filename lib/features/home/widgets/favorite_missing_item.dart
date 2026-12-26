@@ -1,7 +1,7 @@
+import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:everary/features/library/widgets/rectangle_publication_item.dart' show ThumbnailRow;
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
-import 'package:everary/core/ui/jw_design_theme.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
 
@@ -112,9 +112,7 @@ class FavoriteMissingItem extends StatelessWidget {
                 PositionedDirectional(
                   top: -5,
                   end: -8,
-                  child: PopupMenuButton(
-                    icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, isDark ? AppColors.grey8E8E8E : AppColors.grey757575)),
-                    itemBuilder: (context) => isDocument
+                  child: ItemMenuButton(itemBuilder: (context) => isDocument
                         ? favoriteDocumentMenuItems(context, item)
                         : [
                       AppPopupMenuItem(
@@ -137,8 +135,7 @@ class FavoriteMissingItem extends StatelessWidget {
                           ],
                         ),
                       ),
-                    ],
-                  ),
+                    ],),
                 ),
               ],
             ),

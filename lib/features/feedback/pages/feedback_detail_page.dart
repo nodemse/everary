@@ -1,3 +1,4 @@
+import 'package:everary/core/ui/everary_theme.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -377,11 +378,6 @@ class _FeedbackDetailPageState extends State<FeedbackDetailPage> {
           child: Text(text, style: const TextStyle(fontSize: 12, color: Colors.grey)),
         );
 
-    final adminButtonStyle = OutlinedButton.styleFrom(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-      minimumSize: const Size(0, 48),
-    );
-
     return _section(
       isDark,
       borderColor: Colors.amber,
@@ -448,19 +444,17 @@ class _FeedbackDetailPageState extends State<FeedbackDetailPage> {
             runSpacing: 12,
             children: [
               OutlinedButton.icon(
-                style: adminButtonStyle,
                 icon: const Icon(JwIcons.check_circle__fill, size: 18),
                 label: Text(i18n().feedback_official_response),
                 onPressed: () => FeedbackActions.editResponse(context, _service, item, _myId),
               ),
               OutlinedButton.icon(
-                style: adminButtonStyle,
                 icon: const Icon(JwIcons.pencil, size: 18),
                 label: Text(i18n().action_edit),
                 onPressed: () => FeedbackActions.edit(context, _service, item, _myId, true),
               ),
               OutlinedButton.icon(
-                style: adminButtonStyle.copyWith(foregroundColor: const WidgetStatePropertyAll(Colors.redAccent)),
+                style: EveraryThemes.outlinedStyle(Theme.of(context), color: Colors.redAccent),
                 icon: const Icon(JwIcons.trash, size: 18),
                 label: Text(i18n().action_delete),
                 onPressed: () => FeedbackActions.delete(context, _service, item, _myId, true),

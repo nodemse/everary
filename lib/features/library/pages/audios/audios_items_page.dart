@@ -555,16 +555,11 @@ class _HeaderButtons extends StatelessWidget {
         width: double.infinity,
         child: OutlinedButton.icon(
           onPressed: onPressed,
-          icon: Icon(icon, size: 23),
+          icon: Icon(icon),
           label: Text(
             label,
-            style: const TextStyle(fontSize: 15),
             maxLines: 1,
             overflow: TextOverflow.ellipsis
-          ),
-          style: OutlinedButton.styleFrom(
-            padding: EdgeInsets.zero,
-            fixedSize: const Size.fromHeight(42),
           ),
         ),
       ),

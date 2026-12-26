@@ -1,7 +1,7 @@
+import 'package:everary/shared/widgets/item_menu.dart';
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/features/home/widgets/favorite_document_cover.dart' show resolveDocumentImagePath;
 
 import 'package:everary/app/services/config/settings_service.dart';
@@ -221,18 +221,11 @@ class _WolSearchTabState extends State<WolSearchTab> {
               PositionedDirectional(
                 top: -5, 
                 end: 0, 
-                child: PopupMenuButton(
-                  // On utilise padding: EdgeInsets.zero pour annuler l'espace par défaut autour de l'icône
-                  padding: EdgeInsets.zero,
-                  icon: Icon(
-                    JwIcons.three_dots_horizontal,
-                    color: jwIconColor(context, isDark ? AppColors.grey8E8E8E : AppColors.grey757575),
-                  ),
-                  itemBuilder: (context) {
+                child: ItemMenuButton(compact: true, itemBuilder: (context) {
                     List<PopupMenuEntry> menuItems = [];
 
                     if (pub != null && docId != -1) {
-                      // 1. Bouton Signets (Bookmark)
+                      
                       menuItems.add(
                         AppPopupMenuItem(
                           child: Row(children: [
@@ -252,7 +245,7 @@ class _WolSearchTabState extends State<WolSearchTab> {
                         ),
                       );
 
-                      // 2. Bouton Partager (dialog : lien, QR code, partage système)
+                      
                       menuItems.add(
                         AppPopupMenuItem(
                           child: Row(children: [
@@ -268,10 +261,10 @@ class _WolSearchTabState extends State<WolSearchTab> {
                             ).toString();
 
                             showShareDialog(
-                              this.context, // contexte du State : celui du menu est déjà fermé au onTap
+                              this.context, 
                               title: title,
                               subtitle: pub.getTitle(),
-                              imageUrl: imageUrl ?? '', // image affichée à côté
+                              imageUrl: imageUrl ?? '', 
                               icon: JwIcons.document_text,
                               link: uri,
                             );
@@ -281,8 +274,7 @@ class _WolSearchTabState extends State<WolSearchTab> {
                     }
 
                     return menuItems;
-                  },
-                )
+                  },)
               ),
             ]
           ),

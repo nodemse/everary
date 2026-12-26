@@ -10,7 +10,6 @@ import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/uri/jworg_uri.dart';
 import 'package:everary/core/uri/uri_handler.dart';
-import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/data/repositories/publication_repository.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/dialogs/messages.dart';
@@ -55,7 +54,7 @@ class NotificationService {
     // Initialiser les fuseaux horaires
     tz.initializeTimeZones();
 
-    tz.setLocalLocation(tz.getLocation('Europe/Paris'));
+    tz.setLocalLocation(deviceLocation());
 
     const initSettingsAndroid = AndroidInitializationSettings('@mipmap/ic_launcher');
 
@@ -149,6 +148,7 @@ class NotificationService {
             AndroidNotificationAction(
               'id_open',
               i18n().action_open,
+              showsUserInterface: true,
             ),
           ]
       ),
@@ -367,16 +367,22 @@ class NotificationService {
     }
   }
 
+  /// [silent] : reprogrammation au démarrage, sans demander d'autorisation ni afficher de message.
   Future<void> scheduleBibleReadingReminder({
     int hour = 8,
     int minute = 0,
+    bool silent = false,
   }) async {
     try {
-      final hasPermission = await _checkNotificationPermission();
-      if (!hasPermission) return;
+      if (silent) {
+        if (!(await Permission.notification.status).isGranted) return;
+      } else {
+        final hasPermission = await _checkNotificationPermission();
+        if (!hasPermission) return;
 
-      // Demander permission pour les alarmes exactes (Android 12+)
-      await _requestExactAlarmPermission();
+        // Demander permission pour les alarmes exactes (Android 12+)
+        await _requestExactAlarmPermission();
+      }
 
       final androidDetails = AndroidNotificationDetails(
         'bible_reading_channel_id',
@@ -417,13 +423,14 @@ class NotificationService {
         scheduledDate = scheduledDate.add(const Duration(days: 1));
       }
 
-      Publication? bible = PublicationRepository().getLookUpBible();
-      if(bible != null) {
+      final bool exact = !silent || (await Permission.scheduleExactAlarm.status).isGranted;
+      // Au démarrage la Bible n'est pas encore chargée : le rappel ouvre de toute façon la lecture
+      if (silent || PublicationRepository().getLookUpBible() != null) {
         await notificationPlugin.zonedSchedule(
           id: 101,
           scheduledDate: scheduledDate,
           notificationDetails: notificationDetails,
-          androidScheduleMode: AndroidScheduleMode.exact,
+          androidScheduleMode: exact ? AndroidScheduleMode.exact : AndroidScheduleMode.inexactAllowWhileIdle,
           title: i18n().notification_bible_reading_title,
           body: i18n().notification_bible_reading_body,
           matchDateTimeComponents: DateTimeComponents.time,
@@ -557,4 +564,26 @@ class NotificationService {
 
     return false;
   }
+}
+
+/// Fuseau de l'appareil, sans greffon natif : la zone dont le décalage correspond toute l'année à celui du
+/// système (heure d'été comprise). Sert à programmer les rappels à l'heure locale.
+tz.Location deviceLocation() {
+  final year = DateTime.now().year;
+  final samples = [for (var month = 1; month <= 12; month++) DateTime.utc(year, month, 15, 12)];
+  bool matches(tz.Location location) => samples.every(
+    (at) => tz.TZDateTime.from(at, location).timeZoneOffset == at.toLocal().timeZoneOffset,
+  );
+  final locations = tz.timeZoneDatabase.locations;
+  // Les zones les plus courantes d'abord : à décalage égal, elles suivent les mêmes règles à l'avenir
+  for (final name in const [
+    'Europe/Paris', 'Europe/London', 'America/New_York', 'America/Chicago', 'America/Denver',
+    'America/Los_Angeles', 'America/Sao_Paulo', 'America/Martinique', 'America/Guadeloupe', 'America/Cayenne',
+    'America/Toronto', 'Africa/Abidjan', 'Africa/Kinshasa', 'Indian/Reunion', 'Indian/Antananarivo',
+    'Pacific/Noumea', 'Pacific/Tahiti', 'Asia/Tokyo', 'Australia/Sydney',
+  ]) {
+    final location = locations[name];
+    if (location != null && matches(location)) return location;
+  }
+  return locations.values.firstWhere(matches, orElse: () => tz.UTC);
 }

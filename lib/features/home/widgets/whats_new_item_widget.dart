@@ -1,9 +1,9 @@
+import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:everary/features/settings/personalization.dart';
 import 'package:everary/features/jwhub/jwhub_docs_api.dart' show jwDocsShareLink;
 import 'package:everary/features/study/collections_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
-import 'package:everary/core/ui/jw_design_theme.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_colors.dart';
@@ -372,33 +372,14 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
     if (tile != null) {
       // Tuile : « ⋯ » à côté du titre (nouveau design) ou sur l'image, comme les favoris.
       final bool inline = EverarySettings().isNewDesign;
-      return PopupMenuButton(
-        useRootNavigator: true,
-        padding: inline ? EdgeInsets.zero : const EdgeInsets.all(8),
-        iconSize: inline ? 20 : 24,
-        icon: Icon(
-          JwIcons.three_dots_horizontal,
-          color: inline ? Theme.of(context).primaryColor : AppColors.white,
-          shadows: inline ? null : const [Shadow(color: AppColors.black, blurRadius: 5)],
-        ),
-        itemBuilder: itemBuilder,
-      );
+      return ItemMenuButton(onImage: !inline, color: Theme.of(context).primaryColor, compact: inline, itemBuilder: itemBuilder);
     }
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
 
     return PositionedDirectional(
       top: -5,
       end: 0,
       child: RepaintBoundary(
-        child: PopupMenuButton(
-          useRootNavigator: true,
-          padding: EdgeInsets.zero,
-          icon: Icon(
-            JwIcons.three_dots_horizontal,
-            color: jwIconColor(context, isDark ? AppColors.grey8E8E8E : AppColors.grey757575),
-          ),
-          itemBuilder: itemBuilder,
-        ),
+        child: ItemMenuButton(compact: true, itemBuilder: itemBuilder),
       ),
     );
   }

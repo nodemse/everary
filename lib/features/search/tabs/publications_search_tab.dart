@@ -1,9 +1,6 @@
+import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
-import 'package:everary/features/study/collections_page.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:everary/features/widgets/services/home_widget_service.dart';
-import 'package:everary/core/ui/jw_design_theme.dart';
-import 'package:everary/shared/actions/publication_actions.dart';
 import 'package:everary/shared/dialogs/share_dialog.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
@@ -346,30 +343,12 @@ class PublicationsSearchTab extends StatelessWidget {
                           PositionedDirectional(
                             top: -5,
                             end: -2,
-                            child: PopupMenuButton(
-                              useRootNavigator: true,
-                              padding: EdgeInsets.zero,
-                              icon: Icon(
-                                JwIcons.three_dots_horizontal,
-                                color: jwIconColor(context, greyColor),
-                              ),
-                              itemBuilder: (_) {
+                            child: ItemMenuButton(compact: true, itemBuilder: (_) {
                                 if (publication != null) {
-                                  return [
-                                    getPubFavoriteItem(publication),
-                                    getPubCollectionItem(publication),
-                                    getPubDownloadItem(context, publication),
-                                    getPubLanguagesItem(
-                                      context,
-                                      i18n().label_languages_more,
-                                      publication,
-                                    ),
-                                    getPubShareItem(context, publication),
-                                    if (HomeWidgetService().canPin) getPubAddToHomeItem(context, publication),
-                                  ];
+                                  return publicationMenuItems(context, publication);
                                 }
 
-                                // Fallback si la publication n'est pas trouvée en base locale
+                                
                                 return [
                                   AppPopupMenuItem(
                                     child: Row(
@@ -386,7 +365,7 @@ class PublicationsSearchTab extends StatelessWidget {
                                           title: itemTitle,
                                           imageUrl:
                                               item['imageUrl'] as String? ??
-                                              '', // image affichée à côté
+                                              '', 
                                           icon: JwIcons.book_stack,
                                           link: jwLink,
                                         );
@@ -394,8 +373,7 @@ class PublicationsSearchTab extends StatelessWidget {
                                     },
                                   ),
                                 ];
-                              },
-                            ),
+                              },),
                           ),
                         ],
                       );

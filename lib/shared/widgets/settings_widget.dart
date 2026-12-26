@@ -1,3 +1,5 @@
+import 'package:everary/i18n/i18n.dart';
+import 'package:everary/core/ui/icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/core/ui/app_colors.dart';
@@ -75,11 +77,15 @@ class SettingsTile extends StatelessWidget {
   final VoidCallback? onTap;
   final Widget? trailing;
 
+  /// Renseigné quand le réglage a été changé : un bouton le remet à sa valeur d'origine.
+  final VoidCallback? onReset;
+
   const SettingsTile({
     required this.title,
     this.subtitle,
     this.onTap,
     this.trailing,
+    this.onReset,
     super.key,
   });
 
@@ -113,6 +119,7 @@ class SettingsTile extends StatelessWidget {
                   ],
                 ),
               ),
+              if (onReset != null) SettingsResetButton(onReset!),
               if (trailing != null) ...[
                 const SizedBox(width: AppSpacing.s8),
                 Center(child: trailing!),
@@ -125,15 +132,31 @@ class SettingsTile extends StatelessWidget {
   }
 }
 
+/// Bouton « Réinitialiser » d'un réglage.
+class SettingsResetButton extends StatelessWidget {
+  const SettingsResetButton(this.onReset, {super.key});
+  final VoidCallback onReset;
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+    tooltip: i18n().common_reset,
+    visualDensity: VisualDensity.compact,
+    icon: const Icon(JwIcons.arrows_circular, size: 18),
+    onPressed: onReset,
+  );
+}
+
 class SettingsColorTile extends StatelessWidget {
   final String title;
   final Color color;
   final VoidCallback onTap;
+  final VoidCallback? onReset;
 
   const SettingsColorTile({
     required this.title,
     required this.color,
     required this.onTap,
+    this.onReset,
     super.key,
   });
 
@@ -148,7 +171,12 @@ class SettingsColorTile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: const TextStyle(fontSize: 16)),
+              Row(
+                children: [
+                  Expanded(child: Text(title, style: const TextStyle(fontSize: 16))),
+                  if (onReset != null) SettingsResetButton(onReset!),
+                ],
+              ),
               const SizedBox(height: AppSpacing.s4),
               ColoredBox(
                 color: color,

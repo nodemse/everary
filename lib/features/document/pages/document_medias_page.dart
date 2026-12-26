@@ -1,5 +1,5 @@
+import 'package:everary/shared/widgets/item_menu.dart';
 import 'dart:core';
-import 'package:everary/features/widgets/services/home_widget_service.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:html/parser.dart';
@@ -27,9 +27,7 @@ import 'package:everary/features/document/models/multimedia.dart';
 import 'package:everary/features/image/pages/full_screen_image_page.dart';
 import 'package:everary/features/library/pages/audios/audios_items_page.dart';
 import 'package:everary/i18n/i18n.dart';
-import 'package:everary/shared/actions/media_menu_items.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
-import 'package:everary/shared/actions/video_actions.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
 import 'package:everary/shared/widgets/media_item_item_widget.dart';
 import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
@@ -527,22 +525,7 @@ class _DocumentMediasViewState extends State<DocumentMediasView> {
                       return PositionedDirectional(
                         top: -5,
                         end: -8,
-                        child: PopupMenuButton(
-                          useRootNavigator: true,
-                          icon: const Icon(
-                            JwIcons.three_dots_horizontal,
-                            color: AppColors.white,
-                            shadows: [
-                              Shadow(color: AppColors.black, blurRadius: 5),
-                            ],
-                          ),
-                          itemBuilder: (context) => [
-                            getMediaShareItem(context, video),
-                            if (HomeWidgetService().canPin) getMediaAddToHomeItem(context, video),
-                            getMediaAddPlaylistItem(context, video),
-                            getVideoDownloadItem(context, video),
-                          ],
-                        ),
+                        child: ItemMenuButton(onImage: true, itemBuilder: (context) => mediaMenuItems(context, video)),
                       );
                     },
                   ),

@@ -1,3 +1,5 @@
+import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
+import 'package:everary/features/settings/personalization.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -221,6 +223,16 @@ class ThemesPage extends StatelessWidget {
       title: i18n().theme_label,
       subTitle: i18n().theme_subtitle,
       onAdd: () => showPage(const ThemeEditorPage()),
+      actions: [
+        IconTextButton(
+          text: i18n().common_reset,
+          icon: const Icon(JwIcons.arrows_circular),
+          onPressed: (_) async {
+            await Personalization.resetKeys(['accent']);
+            if (context.mounted) await applyTheme(context, EveraryThemes.builtIn.first);
+          },
+        ),
+      ],
       body: ValueListenableBuilder<int>(
         valueListenable: EveraryThemes.changes,
         builder: (context, _, _) => EveraryListBuilder<List<EveraryTheme>>(

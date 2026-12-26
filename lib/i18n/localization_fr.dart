@@ -7418,4 +7418,17 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get set_meeting_times =>
       'Horaires dans la réunion Vie chrétienne et Ministère';
+
+  @override
+  String get common_reset => 'Réinitialiser';
+
+  @override
+  String get hub_sign_in => 'Se connecter avec JW Hub';
+
+  @override
+  String get hub_sign_in_subtitle => 'Profil, événements et documents';
+
+  @override
+  String get hub_session_expired =>
+      'Session expirée : toucher pour vous reconnecter';
 }

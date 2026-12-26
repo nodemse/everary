@@ -1,3 +1,5 @@
+import 'package:everary/features/study/media_picker.dart';
+import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:everary/core/ui/fluent_theme.dart';
 import 'package:everary/core/utils/platform_utils.dart';
 import 'package:everary/core/ui/app_colors.dart';
@@ -401,7 +403,12 @@ class CollectionPage extends StatelessWidget {
     if (kind == null || !context.mounted) return;
 
     if (kind == 'article' || kind == 'media') {
-      final link = kind == 'article' ? await pickDocumentLink(context) : await pickMediaLink(context);
+      if (kind == 'media') {
+        final media = await pickCollectionMedia(context);
+        if (media != null) await _addEntry(guid, {'kind': 'link', 'title': media.title, 'url': media.url});
+        return;
+      }
+      final link = await pickDocumentLink(context);
       if (link != null) await _addEntry(guid, {'kind': 'link', 'title': link['label'], 'url': link['href']});
       return;
     }
@@ -561,14 +568,13 @@ class CollectionPage extends StatelessWidget {
   }
 
   Widget _entryCard(BuildContext context, EveraryItem entry, {bool plan = false}) {
-    final removeItem = appPopupMenuItem<String>(
-      icon: JwIcons.x,
-      title: i18n().col_remove,
-      onTap: () => EveraryStore.instance.delete(entry.guid),
+    AppPopupMenuItem<String> item(IconData icon, String title, VoidCallback onTap) => AppPopupMenuItem<String>(
+      onTap: onTap,
+      child: Row(children: [Icon(icon), const SizedBox(width: AppSpacing.s8), Text(title)]),
     );
     final menu = <PopupMenuEntry<String>>[
-      if (plan) appPopupMenuItem<String>(icon: JwIcons.calendar, title: i18n().plan_schedule, onTap: () => _plan(context, entry)),
-      removeItem,
+      if (plan) item(JwIcons.calendar, i18n().plan_schedule, () => _plan(context, entry)),
+      item(JwIcons.x, i18n().col_remove, () => EveraryStore.instance.delete(entry.guid)),
     ];
     if (entry.text('kind') == 'note') {
       final note = _noteOf(entry, context.watch<NotesController>().notes);
@@ -580,21 +586,34 @@ class CollectionPage extends StatelessWidget {
       }
     }
     final image = entry.text('kind') == 'image' ? File(entry.text('path')) : null;
-    final menuButton = PopupMenuButton<String>(
-      useRootNavigator: true,
-      icon: Icon(JwIcons.three_dots_horizontal, color: subduedColor(context)),
-      itemBuilder: (context) => menu,
-    );
+    final menuButton = ItemMenuButton(itemBuilder: (context) => menu);
+    if (image != null && image.existsSync()) {
+      // Une image s'affiche telle quelle, sur toute la largeur, sans carte ni texte autour
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        child: Stack(
+          children: [
+            GestureDetector(
+              onTap: () => _showImage(context, entry),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(kRoundedBorderRadius),
+                child: Image.file(image, width: double.infinity, fit: BoxFit.fitWidth),
+              ),
+            ),
+            PositionedDirectional(
+              top: 0,
+              end: 0,
+              child: ItemMenuButton(onImage: true, itemBuilder: (context) => menu),
+            ),
+          ],
+        ),
+      );
+    }
     final card = EveraryCard(
-      onTap: () => image != null ? _showImage(context, entry) : _open(entry),
+      onTap: () => _open(entry),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (image != null && image.existsSync())
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 10),
-              child: Image.file(image, width: 64, height: 64, fit: BoxFit.cover),
-            ),
           if (entry.text('kind') == 'tag')
             Padding(
               padding: const EdgeInsetsDirectional.only(end: 10),
@@ -624,7 +643,7 @@ class CollectionPage extends StatelessWidget {
       key: ValueKey(entry.guid),
       url: entry.text('url'),
       title: _entryTitle(entry),
-      menu: menuButton,
+      menu: menu,
       fallback: card,
     );
   }

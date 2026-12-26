@@ -93,13 +93,23 @@ class OfflineGuardClient extends http.BaseClient {
 ///   l'utilisateur vient d'autoriser une connexion ponctuelle.
 /// - Avec [context] : affiche les dialogs adaptés (pas de connexion, mode hors ligne,
 ///   données cellulaires selon [type] = 'download' | 'stream').
+/// Type de connexion du système. Certains Linux ne savent pas répondre (pas de NetworkManager) : on suppose
+/// alors le réseau présent, et ce sont les requêtes qui échoueront, au lieu d'un chargement sans fin.
+Future<List<ConnectivityResult>> currentConnectivity() async {
+  try {
+    return await Connectivity().checkConnectivity().timeout(const Duration(seconds: 3));
+  } catch (_) {
+    return const [ConnectivityResult.other];
+  }
+}
+
 Future<bool> hasInternetConnection({BuildContext? context, String? type}) async {
   // Mode hors ligne : aucune activité réseau sans accord explicite de l'utilisateur
   if (EverarySettings().offlineMode && context == null && !_isOfflineModeGraceActive) {
     return false;
   }
 
-  final List<ConnectivityResult> connectivityResult = await (Connectivity().checkConnectivity());
+  final List<ConnectivityResult> connectivityResult = await currentConnectivity();
   if (connectivityResult.contains(ConnectivityResult.none)) {
     if(context != null && context.mounted) {
       showNoConnectionDialog(context);

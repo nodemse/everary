@@ -1,20 +1,14 @@
-import 'package:everary/features/study/collections_page.dart';
+import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:everary/features/widgets/services/home_widget_service.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
-import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/core/ui/theme_extensions.dart';
 import 'package:everary/core/utils/format_utils.dart';
 import 'package:everary/data/models/media/audio.dart';
 import 'package:everary/data/models/media/media.dart';
-import 'package:everary/data/models/media/video.dart';
-import 'package:everary/shared/actions/audio_actions.dart';
-import 'package:everary/shared/actions/media_menu_items.dart';
-import 'package:everary/shared/actions/video_actions.dart';
 import 'package:everary/shared/widgets/blurred_backdrop_image.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
 import 'package:everary/shared/widgets/multi_value_listenable_builder.dart';
@@ -27,39 +21,12 @@ class HomeSquareMediaItemItem extends StatelessWidget {
 
   /// [inline] (nouveau design) : bouton « ⋯ » à côté du titre, sans position absolue.
   Widget _buildPopupMenu({bool inline = false, Color? color}) {
-    final Widget button = PopupMenuButton(
-        padding: inline ? EdgeInsets.zero : const EdgeInsets.all(8),
-        iconSize: inline ? 20 : 24,
-        useRootNavigator: true,
-        icon: Icon(
-          JwIcons.three_dots_horizontal,
-          color: inline ? color : AppColors.white,
-          shadows: inline ? null : const [Shadow(color: AppColors.black, blurRadius: 20)],
-        ),
-        itemBuilder: (context) => media is Audio ? [
-          getMediaShareItem(context, media as Audio),
-          if (HomeWidgetService().canPin) getMediaAddToHomeItem(context, media as Audio),
-          getMediaAddPlaylistItem(context, media as Audio),
-          getAudioLanguagesItem(context, media as Audio),
-          getMediaFavoriteItem(media as Audio),
-          getMediaCollectionItem(media as Audio),
-          if (media.isDownloadedNotifier.value && !media.isDownloadingNotifier.value) getAudioDownloadItem(context, media as Audio),
-          getAudioLyricsItem(context, media as Audio),
-          getCopyLyricsItem(media as Audio)
-        ]
-            : media is Video ? [
-          getMediaShareItem(context, media as Video),
-          if (HomeWidgetService().canPin) getMediaAddToHomeItem(context, media as Video),
-          getMediaAddPlaylistItem(context, media as Video),
-          getVideoAddNoteItem(context, media as Video),
-          getVideoLanguagesItem(context, media as Video),
-          getMediaFavoriteItem(media as Video),
-          getMediaCollectionItem(media as Video),
-          if (media.isDownloadedNotifier.value && ! media.isDownloadingNotifier.value) getVideoDownloadItem(context, media as Video),
-          getShowSubtitlesItem(context, media as Video),
-          getCopySubtitlesItem(context, media as Video),
-        ] : [],
-      );
+    final Widget button = ItemMenuButton(
+        compact: inline,
+        onImage: !inline,
+        color: color,
+        itemBuilder: (context) => mediaMenuItems(context, media),
+    );
     if (inline) return button;
     return PositionedDirectional(top: -5, end: -8, child: button);
   }

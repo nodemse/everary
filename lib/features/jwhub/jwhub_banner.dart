@@ -1,3 +1,4 @@
+import 'package:everary/i18n/i18n.dart';
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -72,9 +73,9 @@ class _JwHubBannerState extends State<JwHubBanner> {
     final next = _account.upcomingEvents.firstOrNull;
 
     final subtitle = !connected
-        ? 'Profil, événements et documents'
+        ? i18n().hub_sign_in_subtitle
         : _account.needsLogin
-            ? 'Session expirée : toucher pour vous reconnecter'
+            ? i18n().hub_session_expired
             : [
                 [..._account.roles, _account.congregationName].where((e) => e.isNotEmpty).join(' · '),
                 if (next != null) '${next.label} · ${formatJwHubEventDates(next)}',
@@ -89,7 +90,7 @@ class _JwHubBannerState extends State<JwHubBanner> {
             onTap: () => showPage(const JwHubPage()),
             leading: const JwHubAvatar(),
             title: Text(
-              connected ? _account.displayName : 'Se connecter avec JW Hub',
+              connected ? _account.displayName : i18n().hub_sign_in,
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
             subtitle: Text(subtitle, maxLines: 3, overflow: TextOverflow.ellipsis),
