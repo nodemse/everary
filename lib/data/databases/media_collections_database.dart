@@ -275,8 +275,9 @@ class MediaCollectionsDatabase {
 
   /// Image : même principe, seul le NOM est stocké (ex: w_LSF_20260900_02_r240P.png) si le fichier est dans le dossier Tiles.
   String _toStoredImagePath(String path) {
-    if (path.isEmpty || path.startsWith('http') || !p.isAbsolute(path))
+    if (path.isEmpty || path.startsWith('http') || !p.isAbsolute(path)) {
       return path;
+    }
     final dir = PathService().tilesDirectory.path;
     return p.equals(p.dirname(path), dir) ? p.basename(path) : path;
   }
@@ -286,8 +287,9 @@ class MediaCollectionsDatabase {
     if (path == null ||
         path.isEmpty ||
         path.startsWith('http') ||
-        p.isAbsolute(path))
+        p.isAbsolute(path)) {
       return path;
+    }
     return p.join(PathService().tilesDirectory.path, path);
   }
 

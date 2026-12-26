@@ -52,7 +52,6 @@ import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/dialogs/language_dialogs.dart';
 import 'package:everary/shared/dialogs/publication_dialogs.dart';
-import 'package:everary/shared/dialogs/qr_code_dialog.dart';
 import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
 
 class DocumentControlsOverlay extends StatefulWidget {

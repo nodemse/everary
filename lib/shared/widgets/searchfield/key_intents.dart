@@ -2,8 +2,7 @@ import 'package:everary/shared/widgets/searchfield/searchfield_list_item.dart';
 import 'package:material_ui/material_ui.dart';
 
 class KCallbackAction<T extends Intent> extends CallbackAction<T> {
-  KCallbackAction({required void Function(T) onInvoke})
-      : super(onInvoke: onInvoke);
+  KCallbackAction({required void Function(T) super.onInvoke});
 }
 
 class NextIntent extends Intent {

@@ -20,7 +20,6 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
-import 'dart:ui' show TextScaler;
 
 import 'package:everary/app/services/system/path_service.dart';
 import 'package:material_ui/material_ui.dart';
@@ -725,7 +724,7 @@ class NoteRichPreview extends StatelessWidget {
                 height: h,
                 fit: BoxFit.contain,
                 gaplessPlayback: true,
-                errorBuilder: (_, __, ___) => placeholder,
+                errorBuilder: (_, _, _) => placeholder,
               ),
             ),
           ),

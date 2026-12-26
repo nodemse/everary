@@ -86,11 +86,13 @@ class _SearchFieldAllState extends State<SearchFieldAll> {
         if (mounted && _controller.text.isEmpty) setState(() => _suggestions = items);
       });
     }
-    if (widget.focusOnShortcut)
+    if (widget.focusOnShortcut) {
       SearchFocusService.requests.addListener(_onFocusRequest);
+    }
     _focusNode.addListener(() {
-      if (mounted && _focused != _focusNode.hasFocus)
+      if (mounted && _focused != _focusNode.hasFocus) {
         setState(() => _focused = _focusNode.hasFocus);
+      }
     });
   }
 

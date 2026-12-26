@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/media_duration_badge.dart';
 import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -341,27 +342,7 @@ class _MediaItemItemWidgetState extends State<MediaItemItemWidget> {
     return PositionedDirectional(
       top: 0,
       start: 0,
-      child: Container(
-        color: AppColors.black.withValues(alpha: 0.85),
-        padding: const EdgeInsets.only(left: AppSpacing.s2, right: AppSpacing.s4, top: AppSpacing.s2, bottom: AppSpacing.s2),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            widget.media is Audio 
-              ? Icon(JwIcons.headphones__simple, size: 8, color: AppColors.white) 
-              : const Icon(Icons.play_arrow, size: 8, color: AppColors.white),
-            const SizedBox(width: AppSpacing.s5),
-            Text(
-              formatDuration(widget.media.duration),
-              style: const TextStyle(
-                color: AppColors.white, 
-                fontSize: 10.5,
-                height: 1.1,
-              ),
-            ),
-          ],
-        ),
-      ),
+      child: MediaDurationBadge(label: formatDuration(widget.media.duration), audio: widget.media is Audio),
     );
   }
 

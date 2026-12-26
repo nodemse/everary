@@ -7345,4 +7345,25 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get hub_session_expired => 'Session expired: tap to sign in again';
+
+  @override
+  String get note_open_full_screen => 'Open note full screen';
+
+  @override
+  String get fb_new_bug => 'New bug report';
+
+  @override
+  String get fb_new_suggestion => 'New suggestion';
+
+  @override
+  String get fb_new_reply => 'New reply';
+
+  @override
+  String get fb_new_comment => 'New comment';
+
+  @override
+  String get fb_new_like => 'New like';
+
+  @override
+  String get fb_new_comment_like => 'Like on a comment';
 }

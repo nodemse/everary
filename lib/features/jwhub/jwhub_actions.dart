@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/dialog_search_field.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/core/ui/app_dimens.dart';
@@ -49,6 +50,13 @@ class _LanguagesDialogState extends State<_LanguagesDialog> {
   late final String _lank = jwDocsLank(widget.url) ?? '';
   late final Future<List<Map>> _languages = _load();
   String _query = '';
+  final TextEditingController _search = TextEditingController();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
 
   /// Page lue (cachée) pour y chercher les fichiers d'une langue.
   String? _downloading;
@@ -108,8 +116,10 @@ class _LanguagesDialogState extends State<_LanguagesDialog> {
                       if (widget.menuTitle.isNotEmpty) Text(widget.menuTitle, style: theme.textTheme.bodySmall),
                       Text(widget.title, style: TextStyle(color: theme.primaryColor)),
                       const SizedBox(height: AppSpacing.s8),
-                      TextField(
-                        decoration: InputDecoration(prefixIcon: const Icon(Icons.search), hintText: i18n().search_prompt_languages(all?.length ?? 0)),
+                      DialogSearchField(
+                        controller: _search,
+                        hintText: i18n().search_prompt_languages(all?.length ?? 0),
+                        useHorizontalPadding: false,
                         onChanged: (value) => setState(() => _query = value),
                       ),
                       Expanded(

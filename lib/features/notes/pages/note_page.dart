@@ -1,3 +1,4 @@
+import 'package:everary/shared/actions/note_menu.dart';
 import 'package:everary/features/study/collections_page.dart';
 import 'package:everary/core/utils/debug_utils.dart';
 import 'package:everary/app/startup/copy_assets.dart';
@@ -514,70 +515,32 @@ class _NotePageState extends State<NotePage> {
             icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, isDark ? AppColors.white : AppColors.grey5B5B5B)),
             itemBuilder: (context) => [
               // 1. Option Supprimer
-              AppPopupMenuItem(
-                child: ListTile(
-                  leading: const Icon(JwIcons.trash),
-                  title: Text(i18n().action_delete),
-                  contentPadding: EdgeInsets.zero,
-                  onTap: () {
-                    Navigator.pop(context);
-                    GlobalKeyService.mainPageKey.currentState?.handleBack(context);
-                    _notesController.removeNote(_note.guid);
-                  },
-                ),
+              appPopupMenuItem(
+                icon: JwIcons.trash,
+                title: i18n().action_delete,
+                onTap: () {
+                  GlobalKeyService.mainPageKey.currentState?.handleBack(context);
+                  _notesController.removeNote(_note.guid);
+                },
               ),
               
-              AppPopupMenuItem(
+              appPopupMenuItem(
+                icon: JwIcons.folder,
+                title: i18n().va_collect,
                 onTap: () async {
                   await _flushNote();
                   await collectEntry(() async => noteCollectionData(_note));
                 },
-                child: ListTile(leading: const Icon(JwIcons.folder), title: Text(i18n().va_collect), contentPadding: EdgeInsets.zero),
               ),
 
               // 2. Option Changer la couleur avec la grille intégrée
-              AppPopupMenuItem<String>(
-                enabled: false, // Empêche de fermer le menu au clic sur la grille
-                padding: const EdgeInsets.fromLTRB(12, 8, 12, 12), // 8 en haut : décolle la grille de « Supprimer »
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    SizedBox(
-                      width: 180, // Limite la largeur pour faire une jolie grille de carrés
-                      child: Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: List.generate(9, (index) {
-                          return GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                widget.note.colorIndex = index;
-                              });
-                              _notesController.changeNoteColor(_note.guid, 0, index);
-                              _syncBlockRangeColor(index);
-                              Navigator.pop(context); // Ferme proprement le menu principal
-                              _pushColorToWebView();
-                            },
-                            child: Container(
-                              width: 28,
-                              height: 28,
-                              decoration: BoxDecoration(
-                                color: _note.getIndicatorColor(context, colorId: index),
-                                border: Border.all(
-                                  color: _note.colorIndex == index ? Colors.white : Colors.transparent,
-                                  width: 2,
-                                ),
-                                borderRadius: BorderRadius.circular(0),
-                              ),
-                            ),
-                          );
-                        }),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              ...noteShareMenuItems<dynamic>(_note),
+              noteColorMenuItem<dynamic>(_note, (index) {
+                setState(() => widget.note.colorIndex = index);
+                _notesController.changeNoteColor(_note.guid, 0, index);
+                _syncBlockRangeColor(index);
+                _pushColorToWebView();
+              }),
             ],
           ),
           IconButton(

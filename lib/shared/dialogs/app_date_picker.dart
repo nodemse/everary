@@ -137,8 +137,8 @@ class _AppDatePickerController {
     required this.onDatePickerModeChange,
   })  : selectedDate = ValueNotifier<DateTime?>(initialDate),
         displayedMonth = ValueNotifier<DateTime>(_initialMonth(initialDate, currentDate, firstDate, lastDate)),
-        this.entryMode = ValueNotifier<DatePickerEntryMode>(entryMode),
-        this.pickerMode = ValueNotifier<DatePickerMode>(pickerMode),
+        entryMode = ValueNotifier<DatePickerEntryMode>(entryMode),
+        pickerMode = ValueNotifier<DatePickerMode>(pickerMode),
         okEnabled = ValueNotifier<bool>(true) {
     textController = TextEditingController();
     if (initialDate != null) {

@@ -6,7 +6,6 @@ import 'package:html/parser.dart' as html_parser;
 import 'package:everary/core/uri/jworg_uri.dart';
 import 'package:sqflite/sqflite.dart';
 
-import 'package:everary/core/api/jw_api.dart';
 import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/core/utils/network_utils.dart';
 import 'package:everary/data/databases/tiles_cache_database.dart';

@@ -1,3 +1,4 @@
+import 'package:everary/shared/actions/note_menu.dart';
 import 'package:everary/features/study/collections_page.dart';
 import 'package:everary/features/study/verse_tools.dart';
 import 'package:everary/core/ui/everary_theme.dart';
@@ -13,7 +14,6 @@ import 'package:everary/shared/dialogs/share_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:everary/core/ui/smooth_wheel_scroll.dart';
-import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/jwpub/jwpub_decode.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -70,7 +70,6 @@ import 'package:everary/shared/dialogs/download_dialogs.dart';
 import 'package:everary/shared/dialogs/language_dialogs.dart';
 import 'package:everary/shared/dialogs/publication_dialogs.dart';
 import 'package:everary/shared/widgets/loading_widget.dart';
-import 'package:everary/shared/widgets/app_popup_menu_item.dart';
 import 'package:everary/shared/actions/note_webview_actions.dart';
 
 class DailyTextPage extends StatefulWidget {
@@ -1164,114 +1163,9 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
     controller.addJavaScriptHandler(
       handlerName: 'openNoteMenu',
       callback: (args) async {
-        final String guid = args[0]['Guid'];
-        Note? note = _notesController.getNoteByGuid(guid);
-        final double dx = (args[0]['x'] as num).toDouble();
-        final double dy = (args[0]['y'] as num).toDouble();
-
-        if(note == null) return null;
-
-        // Définir l'emplacement où afficher le menu basé sur le clic JS
-        final RenderBox overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
-        final RelativeRect position = RelativeRect.fromRect(
-          Rect.fromLTWH(dx, dy, 0, 0),
-          Offset.zero & overlay.size,
-        );
-
-        // null tant qu'aucun choix n'est fait : menu fermé sans rien changer => le JS ne recharge rien
-        Map<String, dynamic>? resultToReturn;
-        final int originalColorIndex = note.colorIndex;
-
-        await showMenu<String>(
-          context: context,
-          useRootNavigator: true,
-          position: position,
-          items: [
-            // 0. Option Modifier : passe la carte de la note en mode édition (barre d'outils riche, catégories)
-            // Style compact Fluent (appPopupMenuItem) : le menu se ferme tout seul après onTap.
-            appPopupMenuItem<String>(
-              value: 'edit',
-              icon: JwIcons.pencil,
-              title: 'Modifier', // TODO : remplacer par la clé i18n « modifier » de l'app
-              onTap: () {
-                resultToReturn = {'Edit': true, 'Guid': guid};
-              },
-            ),
-
-            // Ouvrir la note en plein écran (NotePage)
-            appPopupMenuItem<String>(
-              value: 'fullscreen',
-              icon: JwIcons.arrows_outward,
-              title: 'Ouvrir la note en plein écran', // fr uniquement (pas de clé i18n)
-              onTap: () {
-                resultToReturn = {'OpenFull': true, 'Guid': guid};
-              },
-            ),
-
-            // 1. Option Supprimer
-            appPopupMenuItem<String>(
-              value: 'delete',
-              icon: JwIcons.trash,
-              title: i18n().action_delete,
-              onTap: () {
-                // On vide le guid
-                note.guid = '';
-
-                // On prépare l'objet map mis à jour à renvoyer au handler JS
-                resultToReturn = note.toMap();
-
-                note.guid = guid;
-              },
-            ),
-
-            // 2. Option Changer la couleur avec un peu d'espace (padding)
-            AppPopupMenuItem<String>(
-              enabled: false, // Empêche de fermer le menu au clic
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 12), // 8 en haut : décolle la grille de « Supprimer »
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // Grille des 9 couleurs disposées proprement
-                  SizedBox(
-                    width: 180, // Limite la largeur pour forcer un retour à la ligne
-                    child: Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: List.generate(9, (index) {
-                        return GestureDetector(
-                          onTap: () {
-                            // Même couleur que l'actuelle : on ferme simplement le menu, sans rien renvoyer
-                            if (index != originalColorIndex) {
-                              setState(() {
-                                note.colorIndex = index;
-                              });
-                              resultToReturn = note.toMap();
-                            }
-                            Navigator.of(context, rootNavigator: true).pop(); // Ferme proprement le menu root
-                          },
-                          child: Container(
-                            width: 28,
-                            height: 28,
-                            decoration: BoxDecoration(
-                              color: note.getIndicatorColor(context, colorId: index),
-                              border: Border.all(
-                                color: note.colorIndex == index ? Colors.white : Colors.transparent,
-                                width: 2,
-                              ),
-                            ),
-                          ),
-                        );
-                      }),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        );
-
-        return resultToReturn;
+        final Note? note = _notesController.getNoteByGuid(args[0]['Guid'] as String);
+        if (note == null || !mounted) return null;
+        return showNoteMenu(context, note, Offset((args[0]['x'] as num).toDouble(), (args[0]['y'] as num).toDouble()));
       },
     );
 

@@ -330,7 +330,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get action_full_screen_exit => 'الخروج من وضع ملء الشاشة';
 
   @override
-  String get action_keep_system_bars => 'Conserver les barres système';
+  String get action_keep_system_bars => 'إبقاء أشرطة النظام';
 
   @override
   String get action_go_to_playlist => 'الانتقال إلى قائمة التشغيل‏';
@@ -3062,12 +3062,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String message_meeting_week_download_title(Object end, Object start) {
-    return 'Semaine du $start au $end non téléchargée';
+    return 'أسبوع $start إلى $end غير منزَّل';
   }
 
   @override
   String message_meeting_week_download(Object title) {
-    return 'Cette semaine fait partie de « $title ». Souhaitez-vous télécharger cette publication pour la consulter ?';
+    return 'هذا الأسبوع جزء من « $title ». هل تريد تنزيل هذه المطبوعة لقراءته؟';
   }
 
   @override
@@ -3168,7 +3168,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String message_whats_new(Object version) {
-    return 'What\'s New in $version';
+    return 'الجديد في $version';
   }
 
   @override
@@ -5041,47 +5041,47 @@ class AppLocalizationsAr extends AppLocalizations {
       'لا توجد جهات اتصال. أضف أخًا أو أختًا يدويًا،\nأو استوردهم من جهات اتصال هاتفك.';
 
   @override
-  String get pdf_import_title => 'Import PDF';
+  String get pdf_import_title => 'استيراد ملف PDF';
 
   @override
-  String get pdf_import_replace_title => 'Replace PDF';
+  String get pdf_import_replace_title => 'استبدال ملف PDF';
 
   @override
-  String get pdf_import_label_title => 'Title';
+  String get pdf_import_label_title => 'العنوان';
 
   @override
-  String get pdf_import_label_language => 'Language';
+  String get pdf_import_label_language => 'اللغة';
 
   @override
-  String get pdf_import_label_category => 'Category';
+  String get pdf_import_label_category => 'الفئة';
 
   @override
-  String get pdf_import_label_subcategory => 'Subcategory';
+  String get pdf_import_label_subcategory => 'الفئة الفرعية';
 
   @override
-  String get pdf_import_subcategory_none => 'None';
+  String get pdf_import_subcategory_none => 'لا شيء';
 
   @override
-  String get pdf_import_label_year => 'Year';
+  String get pdf_import_label_year => 'السنة';
 
   @override
-  String get pdf_import_year_helper => 'Used for sorting by year';
+  String get pdf_import_year_helper => 'تُستعمل للترتيب حسب السنة';
 
   @override
-  String get pdf_import_choose_language => 'Choose a language';
+  String get pdf_import_choose_language => 'اختر لغة';
 
   @override
-  String get pdf_import_error => 'Error importing PDF';
+  String get pdf_import_error => 'خطأ أثناء استيراد ملف PDF';
 
   @override
-  String get pdf_file_not_found => 'PDF file not found';
+  String get pdf_file_not_found => 'ملف PDF غير موجود';
 
   @override
-  String get pdf_delete_title => 'Delete PDF';
+  String get pdf_delete_title => 'حذف ملف PDF';
 
   @override
   String pdf_delete_confirm(Object title) {
-    return 'Do you want to delete \"$title\"?';
+    return 'هل تريد حذف \"$title\"؟';
   }
 
   @override
@@ -5476,296 +5476,294 @@ class AppLocalizationsAr extends AppLocalizations {
   String get widget_yeartext_none => 'آية السنة غير متوفرة';
 
   @override
-  String get label_hebrew_scriptures => 'Écritures hébraïques';
+  String get label_hebrew_scriptures => 'الأسفار العبرانية';
 
   @override
-  String get label_greek_scriptures => 'Écritures grecques chrétiennes';
+  String get label_greek_scriptures => 'الأسفار اليونانية المسيحية';
 
   @override
-  String get message_jwpub_unofficial_signature_title =>
-      'Publication non officielle';
+  String get message_jwpub_unofficial_signature_title => 'مطبوعة غير رسمية';
 
   @override
   String get message_jwpub_unofficial_signature_no_signature =>
-      'Cette publication n\'a pas pu être vérifiée comme provenant officiellement de JW. Voulez-vous quand même l\'importer ?';
+      'لم يمكن التحقق من أن هذه المطبوعة صادرة رسميا عن JW. هل تريد استيرادها مع ذلك؟';
 
   @override
   String get message_jwpub_unofficial_signature_invalid =>
-      'Cette publication n\'est pas reconnue comme officielle : elle a peut-être été modifiée depuis sa publication d\'origine. Voulez-vous quand même l\'importer ?';
+      'هذه المطبوعة غير معترف بها كمطبوعة رسمية: ربما عُدِّلت بعد نشرها. هل تريد استيرادها مع ذلك؟';
 
   @override
   String everary_delete_confirm(String name) {
-    return 'Delete “$name”? This cannot be undone.';
+    return 'هل تريد حذف «$name»؟ لا يمكن التراجع عن ذلك.';
   }
 
   @override
-  String get everary_field_required => 'Required field';
+  String get everary_field_required => 'حقل مطلوب';
 
   @override
-  String get everary_save_uppercase => 'SAVE';
+  String get everary_save_uppercase => 'حفظ';
 
   @override
-  String get everary_save => 'Save';
+  String get everary_save => 'حفظ';
 
   @override
-  String get terr_new => 'New territory';
+  String get terr_new => 'مقاطعة جديدة';
 
   @override
-  String get terr_edit => 'Edit territory';
+  String get terr_edit => 'تعديل المقاطعة';
 
   @override
-  String get terr_number => 'Number';
+  String get terr_number => 'الرقم';
 
   @override
-  String get terr_name => 'Name or area';
+  String get terr_name => 'الاسم أو المنطقة';
 
   @override
   String get terr_notes => 'Notes';
 
   @override
-  String get terr_available => 'Available';
+  String get terr_available => 'متاحة';
 
   @override
   String terr_out(String date) {
-    return 'Checked out since $date';
+    return 'معطاة منذ $date';
   }
 
   @override
   String terr_due(String date) {
-    return 'Due $date';
+    return 'الموعد $date';
   }
 
   @override
-  String get terr_assignee => 'Assigned to';
+  String get terr_assignee => 'معطاة لـ';
 
   @override
-  String get terr_checkout => 'Check out';
+  String get terr_checkout => 'تسليم';
 
   @override
-  String get terr_return => 'Mark as returned';
+  String get terr_return => 'تسجيل الإرجاع';
 
   @override
-  String get terr_checkout_date => 'Check-out date';
+  String get terr_checkout_date => 'تاريخ التسليم';
 
   @override
-  String get terr_due_date => 'Due date';
+  String get terr_due_date => 'تاريخ الإرجاع المقرر';
 
   @override
-  String get terr_returned_date => 'Return date';
+  String get terr_returned_date => 'تاريخ الإرجاع';
 
   @override
-  String get terr_history => 'History';
+  String get terr_history => 'السجل';
 
   @override
   String terr_history_line(String name, String from, String to) {
-    return '$name — $from to $to';
+    return '$name — من $from إلى $to';
   }
 
   @override
   String terr_history_open(String name, String from) {
-    return '$name — since $from';
+    return '$name — منذ $from';
   }
 
   @override
-  String get terr_map => 'Map';
+  String get terr_map => 'الخريطة';
 
   @override
-  String get terr_all_map => 'All territories map';
+  String get terr_all_map => 'خريطة كل المقاطعات';
 
   @override
-  String get terr_photo_add => 'Add a picture of the map';
+  String get terr_photo_add => 'إضافة صورة للمخطط';
 
   @override
-  String get terr_photo_change => 'Change picture';
+  String get terr_photo_change => 'تغيير الصورة';
 
   @override
-  String get terr_photo_remove => 'Remove picture';
+  String get terr_photo_remove => 'إزالة الصورة';
 
   @override
-  String get terr_addresses => 'Addresses';
+  String get terr_addresses => 'العناوين';
 
   @override
-  String get terr_no_address => 'No address';
+  String get terr_no_address => 'لا يوجد عنوان';
 
   @override
-  String get terr_address_new => 'New address';
+  String get terr_address_new => 'عنوان جديد';
 
   @override
-  String get terr_address_edit => 'Edit address';
+  String get terr_address_edit => 'تعديل العنوان';
 
   @override
-  String get terr_street => 'Address (number and street)';
+  String get terr_street => 'العنوان (الرقم والشارع)';
 
   @override
-  String get terr_householder => 'Householder name';
+  String get terr_householder => 'اسم الساكن';
 
   @override
-  String get terr_status => 'Status';
+  String get terr_status => 'الحالة';
 
   @override
-  String get terr_status_todo => 'To do';
+  String get terr_status_todo => 'للزيارة';
 
   @override
-  String get terr_status_absent => 'Not at home';
+  String get terr_status_absent => 'غير موجود';
 
   @override
-  String get terr_status_done => 'Visited';
+  String get terr_status_done => 'تمت زيارته';
 
   @override
-  String get terr_status_revisit => 'Return visit';
+  String get terr_status_revisit => 'للزيارة المكررة';
 
   @override
-  String get terr_status_no => 'Do not call';
+  String get terr_status_no => 'عدم الزيارة';
 
   @override
   String terr_progress(String done, String total) {
-    return '$done / $total addresses done';
+    return '$done / $total من العناوين تمت';
   }
 
   @override
-  String get terr_count_one => '1 address';
+  String get terr_count_one => 'عنوان واحد';
 
   @override
   String terr_count_other(String count) {
-    return '$count addresses';
+    return '$count من العناوين';
   }
 
   @override
-  String get terr_reset => 'Reset statuses';
+  String get terr_reset => 'إعادة ضبط الحالات';
 
   @override
-  String get terr_to_visit => 'Create a return visit';
+  String get terr_to_visit => 'إنشاء زيارة مكررة';
 
   @override
-  String get terr_visit_created => 'Return visit created';
+  String get terr_visit_created => 'تم إنشاء الزيارة المكررة';
 
   @override
-  String get terr_directions => 'Directions';
+  String get terr_directions => 'الاتجاهات';
 
   @override
-  String get terr_draw => 'Draw area';
+  String get terr_draw => 'رسم المنطقة';
 
   @override
-  String get terr_draw_hint => 'Tap the map to place the area points';
+  String get terr_draw_hint => 'المس الخريطة لوضع نقاط المنطقة';
 
   @override
-  String get terr_draw_undo => 'Remove last point';
+  String get terr_draw_undo => 'إزالة النقطة الأخيرة';
 
   @override
-  String get terr_draw_clear => 'Clear area';
+  String get terr_draw_clear => 'مسح المنطقة';
 
   @override
-  String get terr_draw_save => 'Save area';
+  String get terr_draw_save => 'حفظ المنطقة';
 
   @override
-  String get terr_map_hint => 'Long press the map to add an address';
+  String get terr_map_hint => 'اضغط مطولا على الخريطة لإضافة عنوان';
 
   @override
-  String get terr_search_place => 'Search a place';
+  String get terr_search_place => 'ابحث عن مكان';
 
   @override
-  String get terr_search_info =>
-      'The search sends the typed text to OpenStreetMap.';
+  String get terr_search_info => 'يرسل البحث النص المكتوب إلى OpenStreetMap.';
 
   @override
-  String get terr_my_location => 'My location';
+  String get terr_my_location => 'موقعي';
 
   @override
-  String get terr_location_unavailable => 'Location unavailable';
+  String get terr_location_unavailable => 'الموقع غير متاح';
 
   @override
-  String get terr_not_found => 'Place not found';
+  String get terr_not_found => 'المكان غير موجود';
 
   @override
-  String get terr_place_on_map => 'Place on map';
+  String get terr_place_on_map => 'تحديد على الخريطة';
 
   @override
-  String get terr_tap_to_place => 'Tap the map where the address is';
+  String get terr_tap_to_place => 'المس الخريطة حيث يقع العنوان';
 
   @override
-  String get let_new => 'New letter';
+  String get let_new => 'رسالة جديدة';
 
   @override
-  String get let_templates => 'Letter templates';
+  String get let_templates => 'قوالب الرسائل';
 
   @override
-  String get let_template_new => 'New template';
+  String get let_template_new => 'قالب جديد';
 
   @override
-  String get let_template_name => 'Template name';
+  String get let_template_name => 'اسم القالب';
 
   @override
-  String get let_template_body => 'Template text';
+  String get let_template_body => 'نص القالب';
 
   @override
   String get let_template_help =>
-      'Variables: [name], [address], [date], [verse], [text], [link], [myname]';
+      'المتغيرات: [name]‏، [address]‏، [date]‏، [verse]‏، [text]‏، [link]‏، [myname]';
 
   @override
-  String get let_template_choose => 'Choose a template';
+  String get let_template_choose => 'اختر قالبا';
 
   @override
-  String get let_blank => 'Blank letter';
+  String get let_blank => 'رسالة فارغة';
 
   @override
-  String get let_recipient => 'Recipient';
+  String get let_recipient => 'المرسل إليه';
 
   @override
-  String get let_address => 'Recipient address';
+  String get let_address => 'عنوان المرسل إليه';
 
   @override
-  String get let_subject => 'Subject';
+  String get let_subject => 'الموضوع';
 
   @override
-  String get let_body => 'Letter';
+  String get let_body => 'رسالة';
 
   @override
-  String get let_verse => 'Verse (e.g. John 3:16)';
+  String get let_verse => 'آية (مثلا يوحنا ٣:‏١٦)';
 
   @override
-  String get let_verse_insert => 'Insert verse text';
+  String get let_verse_insert => 'إدراج نص الآية';
 
   @override
-  String get let_verse_not_found => 'Verse not found';
+  String get let_verse_not_found => 'الآية غير موجودة';
 
   @override
-  String get let_link => 'jw.org link';
+  String get let_link => 'رابط jw.org';
 
   @override
-  String get let_qr => 'QR code';
+  String get let_qr => 'رمز QR';
 
   @override
-  String get let_qr_quick => 'Create a QR code';
+  String get let_qr_quick => 'إنشاء رمز QR';
 
   @override
-  String get let_print => 'Print / PDF';
+  String get let_print => 'طباعة / PDF';
 
   @override
-  String get let_share_pdf => 'Share as PDF';
+  String get let_share_pdf => 'مشاركة كملف PDF';
 
   @override
-  String get let_status_draft => 'Draft';
+  String get let_status_draft => 'مسودة';
 
   @override
   String get let_status_sent => 'Sent';
 
   @override
-  String get let_status_replied => 'Reply received';
+  String get let_status_replied => 'وصل الرد';
 
   @override
-  String get let_status_follow => 'To follow up';
+  String get let_status_follow => 'للمتابعة';
 
   @override
   String get let_mark_sent => 'Mark as sent';
 
   @override
-  String get let_mark_replied => 'Reply received';
+  String get let_mark_replied => 'وصل رد';
 
   @override
-  String get let_mark_follow => 'Follow up';
+  String get let_mark_follow => 'متابعة';
 
   @override
-  String get let_mark_draft => 'Back to draft';
+  String get let_mark_draft => 'الرجوع إلى المسودة';
 
   @override
   String let_sent_on(String date) {
@@ -5773,287 +5771,287 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get let_all => 'All';
+  String get let_all => 'الكل';
 
   @override
-  String get let_scan_link => 'Scan to learn more';
+  String get let_scan_link => 'امسح الرمز لمعرفة المزيد';
 
   @override
-  String get let_tpl_visit_name => 'First letter';
+  String get let_tpl_visit_name => 'رسالة أولى';
 
   @override
   String get let_tpl_visit_body =>
-      'Hello [name],\n\nI am writing because I was not able to meet you at home. I wanted to share an encouraging thought from the Bible with you:\n\n[text] ([verse])\n\nYou will find answers to many questions at [link].\n\nKind regards,\n[myname]';
+      'تحية طيبة [name]،\n\nأكتب إليك لأنني لم أتمكن من لقائك في البيت. أحببت أن أشاركك فكرة مشجعة من الكتاب المقدس:\n\n[text] ([verse])\n\nستجد أجوبة عن أسئلة كثيرة على [link].\n\nمع أطيب التمنيات،\n[myname]';
 
   @override
-  String get let_tpl_comfort_name => 'Comfort';
+  String get let_tpl_comfort_name => 'تعزية';
 
   @override
   String get let_tpl_comfort_body =>
-      'Hello [name],\n\nIn hard times everyone needs comfort. The Bible says:\n\n[text] ([verse])\n\nI hope these words will encourage you.\n\n[myname]';
+      'تحية طيبة [name]،\n\nفي الأوقات الصعبة يحتاج كل منا إلى التعزية. يقول الكتاب المقدس:\n\n[text] ([verse])\n\nأرجو أن تشجعك هذه الكلمات.\n\n[myname]';
 
   @override
-  String get let_tpl_invite_name => 'Meeting invitation';
+  String get let_tpl_invite_name => 'دعوة إلى الاجتماع';
 
   @override
   String get let_tpl_invite_body =>
-      'Hello [name],\n\nYou are warmly invited to attend our meetings. Admission is free and no collections are taken.\n\nLearn more: [link]\n\nSee you soon,\n[myname]';
+      'تحية طيبة [name]،\n\nيسرنا أن ندعوك إلى حضور اجتماعاتنا. الدخول مجاني ولا تُجمع التبرعات.\n\nللمزيد: [link]\n\nإلى اللقاء،\n[myname]';
 
   @override
-  String get theme_label => 'Theme';
+  String get theme_label => 'السمة';
 
   @override
-  String get theme_subtitle => 'App colors and style';
+  String get theme_subtitle => 'ألوان التطبيق ومظهره';
 
   @override
-  String get theme_classic => 'Classic';
+  String get theme_classic => 'كلاسيكي';
 
   @override
-  String get theme_new => 'New design';
+  String get theme_new => 'التصميم الجديد';
 
   @override
-  String get theme_sepia => 'Sepia';
+  String get theme_sepia => 'بني داكن';
 
   @override
-  String get theme_oled => 'OLED black';
+  String get theme_oled => 'أسود OLED';
 
   @override
-  String get theme_midnight => 'Midnight blue';
+  String get theme_midnight => 'أزرق ليلي';
 
   @override
-  String get theme_forest => 'Forest';
+  String get theme_forest => 'الغابة';
 
   @override
-  String get theme_rose => 'Dusty rose';
+  String get theme_rose => 'وردي هادئ';
 
   @override
-  String get theme_manage => 'Create and manage themes';
+  String get theme_manage => 'إنشاء السمات وإدارتها';
 
   @override
-  String get theme_mine => 'My themes';
+  String get theme_mine => 'سماتي';
 
   @override
-  String get theme_ready => 'Built-in themes';
+  String get theme_ready => 'السمات المضمنة';
 
   @override
-  String get theme_new_custom => 'New theme';
+  String get theme_new_custom => 'سمة جديدة';
 
   @override
-  String get theme_edit => 'Edit theme';
+  String get theme_edit => 'تعديل السمة';
 
   @override
-  String get theme_name => 'Theme name';
+  String get theme_name => 'اسم السمة';
 
   @override
-  String get theme_base => 'Base style';
+  String get theme_base => 'النمط الأساسي';
 
   @override
-  String get theme_light_part => 'Light mode';
+  String get theme_light_part => 'الوضع الفاتح';
 
   @override
-  String get theme_dark_part => 'Dark mode';
+  String get theme_dark_part => 'الوضع الداكن';
 
   @override
-  String get theme_accent => 'Accent color';
+  String get theme_accent => 'لون التمييز';
 
   @override
-  String get theme_background => 'Background';
+  String get theme_background => 'الخلفية';
 
   @override
-  String get theme_surface => 'Cards and dialogs';
+  String get theme_surface => 'البطاقات والنوافذ';
 
   @override
-  String get theme_preview => 'Preview';
+  String get theme_preview => 'معاينة';
 
   @override
-  String get theme_preview_text => 'Sample text to check the contrast.';
+  String get theme_preview_text => 'نص تجريبي للتحقق من التباين.';
 
   @override
-  String get theme_apply => 'Use this theme';
+  String get theme_apply => 'استخدام هذه السمة';
 
   @override
-  String get theme_share => 'Export theme';
+  String get theme_share => 'تصدير السمة';
 
   @override
-  String get theme_import => 'Import a theme';
+  String get theme_import => 'استيراد سمة';
 
   @override
-  String get theme_import_error => 'This file is not an Everary theme';
+  String get theme_import_error => 'هذا الملف ليس سمة Everary';
 
   @override
-  String get theme_duplicate => 'Duplicate';
+  String get theme_duplicate => 'تكرار';
 
   @override
-  String get theme_reset_color => 'Original color';
+  String get theme_reset_color => 'اللون الأصلي';
 
   @override
   String get study_empty => 'لا يوجد درس شخصي بعد.';
 
   @override
-  String get study_section => 'Personal study';
+  String get study_section => 'الدرس الشخصي';
 
   @override
-  String get rp_title => 'Reading plan';
+  String get rp_title => 'برنامج القراءة';
 
   @override
-  String get rp_subtitle => 'Read the Bible at your own pace';
+  String get rp_subtitle => 'اقرأ الكتاب المقدس على وتيرتك';
 
   @override
-  String get rp_new => 'New plan';
+  String get rp_new => 'برنامج جديد';
 
   @override
   String get rp_empty =>
-      'No reading plan yet. Pick a program or create your own.';
+      'لا يوجد برنامج قراءة بعد. اختر برنامجا أو أنشئ برنامجك.';
 
   @override
-  String get rp_canonical => 'The Bible in one year';
+  String get rp_canonical => 'الكتاب المقدس في سنة';
 
   @override
-  String get rp_chrono => 'The Bible in one year, books in chronological order';
+  String get rp_chrono => 'الكتاب المقدس في سنة، بترتيب زمني';
 
   @override
-  String get rp_nt => 'Greek Scriptures in six months';
+  String get rp_nt => 'الأسفار اليونانية في ستة أشهر';
 
   @override
-  String get rp_gospels => 'The Gospels in one month';
+  String get rp_gospels => 'الأناجيل في شهر';
 
   @override
-  String get rp_wisdom => 'Psalms and Proverbs in three months';
+  String get rp_wisdom => 'المزامير والأمثال في ثلاثة أشهر';
 
   @override
-  String get rp_custom => 'Custom plan';
+  String get rp_custom => 'برنامج خاص';
 
   @override
-  String get rp_name => 'Plan name';
+  String get rp_name => 'اسم البرنامج';
 
   @override
-  String get rp_from_book => 'From book';
+  String get rp_from_book => 'من سفر';
 
   @override
-  String get rp_to_book => 'To book';
+  String get rp_to_book => 'إلى سفر';
 
   @override
-  String get rp_days => 'Number of days';
+  String get rp_days => 'عدد الأيام';
 
   @override
-  String get rp_start => 'Start date';
+  String get rp_start => 'تاريخ البدء';
 
   @override
-  String get rp_today => 'Today’s reading';
+  String get rp_today => 'قراءة اليوم';
 
   @override
   String rp_day(String n) {
-    return 'Day $n';
+    return 'اليوم $n';
   }
 
   @override
-  String get rp_read => 'Read';
+  String get rp_read => 'قراءة';
 
   @override
-  String get rp_mark => 'Mark as read';
+  String get rp_mark => 'تعليم كمقروء';
 
   @override
-  String get rp_done => 'Plan completed, well done!';
+  String get rp_done => 'اكتمل البرنامج، أحسنت!';
 
   @override
   String rp_late(String n) {
-    return '$n day(s) behind';
+    return 'متأخر $n يوما';
   }
 
   @override
   String rp_ahead(String n) {
-    return '$n day(s) ahead';
+    return 'متقدم $n يوما';
   }
 
   @override
-  String get rp_on_time => 'On track';
+  String get rp_on_time => 'في الموعد';
 
   @override
-  String get rp_active => 'Active plan (notification)';
+  String get rp_active => 'البرنامج النشط (الإشعار)';
 
   @override
-  String get rp_set_active => 'Use for the notification';
+  String get rp_set_active => 'استخدامه للإشعار';
 
   @override
-  String get rp_restart => 'Restart';
+  String get rp_restart => 'البدء من جديد';
 
   @override
   String rp_progress(String done, String total) {
-    return '$done of $total days';
+    return '$done من $total يوما';
   }
 
   @override
-  String get rp_no_bible => 'Download a Bible first';
+  String get rp_no_bible => 'نزّل أولا الكتاب المقدس';
 
   @override
-  String get mem_title => 'Memorization';
+  String get mem_title => 'الحفظ';
 
   @override
-  String get mem_subtitle => 'Learn verses by heart';
+  String get mem_subtitle => 'احفظ الآيات عن ظهر قلب';
 
   @override
-  String get mem_empty => 'Add a verse to learn.';
+  String get mem_empty => 'أضف آية لتحفظها.';
 
   @override
-  String get mem_add => 'Add a verse';
+  String get mem_add => 'إضافة آية';
 
   @override
-  String get mem_reference => 'Reference (e.g. John 3:16)';
+  String get mem_reference => 'المرجع (مثلا يوحنا ٣:‏١٦)';
 
   @override
-  String get mem_bad_reference => 'Reference not recognized';
+  String get mem_bad_reference => 'المرجع غير معروف';
 
   @override
   String mem_review(String n) {
-    return 'Review ($n)';
+    return 'مراجعة ($n)';
   }
 
   @override
-  String get mem_review_all => 'Review all';
+  String get mem_review_all => 'مراجعة الكل';
 
   @override
   String mem_next(String date) {
-    return 'Next review: $date';
+    return 'المراجعة القادمة: $date';
   }
 
   @override
-  String get mem_due => 'Due now';
+  String get mem_due => 'حان وقتها';
 
   @override
-  String get mem_cards => 'Card';
+  String get mem_cards => 'بطاقة';
 
   @override
-  String get mem_blanks => 'Fill in the blanks';
+  String get mem_blanks => 'املأ الفراغات';
 
   @override
-  String get mem_initials => 'First letters';
+  String get mem_initials => 'الحروف الأولى';
 
   @override
-  String get mem_show => 'Show answer';
+  String get mem_show => 'إظهار الجواب';
 
   @override
-  String get mem_again => 'Again';
+  String get mem_again => 'مرة أخرى';
 
   @override
-  String get mem_known => 'I know it';
+  String get mem_known => 'أعرفها';
 
   @override
-  String get mem_finished => 'Review finished!';
+  String get mem_finished => 'انتهت المراجعة!';
 
   @override
-  String get mem_tap_word => 'Tap a blank to reveal the word';
+  String get mem_tap_word => 'المس فراغا لإظهار الكلمة';
 
   @override
-  String get col_title => 'Study collections';
+  String get col_title => 'مجموعات الدرس';
 
   @override
-  String get col_subtitle => 'Gather verses, texts and links by topic';
+  String get col_subtitle => 'اجمع الآيات والنصوص والروابط حسب الموضوع';
 
   @override
-  String get col_new => 'New collection';
+  String get col_new => 'مجموعة جديدة';
 
   @override
-  String get col_name => 'Topic';
+  String get col_name => 'الموضوع';
 
   @override
   String get col_description => 'Description';
@@ -6062,170 +6060,170 @@ class AppLocalizationsAr extends AppLocalizations {
   String get col_empty => 'No collection yet.';
 
   @override
-  String get col_entry_empty => 'This collection is empty.';
+  String get col_entry_empty => 'هذه المجموعة فارغة.';
 
   @override
-  String get col_add_verse => 'Add a verse';
+  String get col_add_verse => 'إضافة آية';
 
   @override
-  String get col_add_text => 'Add a paragraph';
+  String get col_add_text => 'إضافة فقرة';
 
   @override
-  String get col_add_link => 'Add a jw.org link (article, video)';
+  String get col_add_link => 'إضافة رابط من jw.org (مقالة، فيديو)';
 
   @override
-  String get col_add_note => 'Add one of my notes';
+  String get col_add_note => 'إضافة إحدى ملاحظاتي';
 
   @override
-  String get col_text => 'Text';
+  String get col_text => 'النص';
 
   @override
-  String get col_link => 'Link';
+  String get col_link => 'الرابط';
 
   @override
-  String get col_link_title => 'Title';
+  String get col_link_title => 'العنوان';
 
   @override
   String get col_source => 'Source';
 
   @override
-  String get col_export => 'Export as PDF';
+  String get col_export => 'تصدير كملف PDF';
 
   @override
-  String get col_copy => 'Copy text';
+  String get col_copy => 'نسخ النص';
 
   @override
-  String get col_choose => 'Add to which collection?';
+  String get col_choose => 'أضف إلى أي مجموعة؟';
 
   @override
-  String get col_added => 'Added to the collection';
+  String get col_added => 'أضيف إلى المجموعة';
 
   @override
-  String get va_title => 'Verse tools';
+  String get va_title => 'أدوات الآية';
 
   @override
-  String get va_memorize => 'Memorize';
+  String get va_memorize => 'حفظ عن ظهر قلب';
 
   @override
-  String get va_collect => 'Add to a collection';
+  String get va_collect => 'إضافة إلى مجموعة';
 
   @override
-  String get va_image => 'Create an image';
+  String get va_image => 'إنشاء صورة';
 
   @override
-  String get va_memorized => 'Added to memorization';
+  String get va_memorized => 'أضيفت إلى الحفظ';
 
   @override
-  String get img_title => 'Verse image';
+  String get img_title => 'صورة الآية';
 
   @override
   String get img_style => 'Style';
 
   @override
-  String get img_square => 'Square';
+  String get img_square => 'مربعة';
 
   @override
   String get img_story => 'Story';
 
   @override
-  String get img_share => 'Share image';
+  String get img_share => 'مشاركة الصورة';
 
   @override
-  String get resume_title => 'Resume reading';
+  String get resume_title => 'متابعة القراءة';
 
   @override
-  String get home_customize => 'Customize home';
+  String get home_customize => 'تخصيص الصفحة الرئيسية';
 
   @override
-  String get home_customize_hint => 'Drag to reorder, switch off to hide';
+  String get home_customize_hint => 'اسحب لإعادة الترتيب، وأوقف للإخفاء';
 
   @override
-  String get home_banner => 'Banner';
+  String get home_banner => 'اللافتة';
 
   @override
-  String get home_daily => 'Daily text';
+  String get home_daily => 'آية اليوم';
 
   @override
-  String get home_resume => 'Resume reading';
+  String get home_resume => 'متابعة القراءة';
 
   @override
   String get home_articles => 'Articles';
 
   @override
-  String get home_favorites => 'Favorites';
+  String get home_favorites => 'المفضلة';
 
   @override
-  String get home_frequent => 'Frequently used';
+  String get home_frequent => 'الأكثر استعمالا';
 
   @override
-  String get home_toolbox => 'Teaching toolbox';
+  String get home_toolbox => 'صندوق أدوات التعليم';
 
   @override
-  String get home_news => 'What’s new';
+  String get home_news => 'الجديد';
 
   @override
-  String get home_online => 'Online';
+  String get home_online => 'على الإنترنت';
 
   @override
-  String get tts_title => 'Read aloud';
+  String get tts_title => 'القراءة بصوت عال';
 
   @override
-  String get tts_speed => 'Speed';
+  String get tts_speed => 'السرعة';
 
   @override
-  String get tts_nothing => 'No text to read on this page';
+  String get tts_nothing => 'لا يوجد نص للقراءة في هذه الصفحة';
 
   @override
-  String get prep_title => 'Prepare the meetings';
+  String get prep_title => 'التحضير للاجتماعات';
 
   @override
-  String get prep_subtitle => 'The week on one screen';
+  String get prep_subtitle => 'الأسبوع في شاشة واحدة';
 
   @override
   String prep_percent(String n) {
-    return '$n% prepared';
+    return 'مُحضَّر بنسبة $n%';
   }
 
   @override
-  String get prep_open => 'Open';
+  String get prep_open => 'فتح';
 
   @override
   String get prep_none =>
-      'This week’s content is not downloaded. Open the Meetings tab to download it.';
+      'محتوى هذا الأسبوع غير منزَّل. افتح علامة تبويب الاجتماعات لتنزيله.';
 
   @override
   String prep_week_total(String n) {
-    return 'Week $n% prepared';
+    return 'الأسبوع مُحضَّر بنسبة $n%';
   }
 
   @override
-  String get stats_title => 'Study statistics';
+  String get stats_title => 'إحصاءات الدرس';
 
   @override
-  String get stats_subtitle => 'Reading time, streaks and goal';
+  String get stats_subtitle => 'وقت القراءة والسلاسل والهدف';
 
   @override
-  String get stats_today => 'Today';
+  String get stats_today => 'اليوم';
 
   @override
-  String get stats_week => 'Last 7 days';
+  String get stats_week => 'آخر ٧ أيام';
 
   @override
-  String get stats_month => 'Last 30 days';
+  String get stats_month => 'آخر ٣٠ يوما';
 
   @override
-  String get stats_streak => 'Current streak';
+  String get stats_streak => 'السلسلة الحالية';
 
   @override
-  String get stats_best => 'Best streak';
+  String get stats_best => 'أطول سلسلة';
 
   @override
   String stats_days(String n) {
-    return '$n d';
+    return '$n ي';
   }
 
   @override
-  String get stats_goal => 'Daily goal';
+  String get stats_goal => 'الهدف اليومي';
 
   @override
   String stats_minutes(String n) {
@@ -6233,698 +6231,698 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get tm_title => 'Ministry timer';
+  String get tm_title => 'مؤقت الخدمة';
 
   @override
-  String get tm_subtitle => 'Track your time and add it to the report';
+  String get tm_subtitle => 'احسب وقتك وأضفه إلى التقرير';
 
   @override
-  String get tm_start => 'Start';
+  String get tm_start => 'بدء';
 
   @override
   String get tm_pause => 'Pause';
 
   @override
-  String get tm_resume => 'Resume';
+  String get tm_resume => 'استئناف';
 
   @override
-  String get tm_finish => 'Finish and add to report';
+  String get tm_finish => 'إنهاء وإضافة إلى التقرير';
 
   @override
-  String get tm_discard => 'Discard';
+  String get tm_discard => 'تجاهل';
 
   @override
-  String get tm_hours => 'Hours';
+  String get tm_hours => 'الساعات';
 
   @override
   String get tm_minutes => 'Minutes';
 
   @override
-  String get tm_note => 'Note';
+  String get tm_note => 'ملاحظة';
 
   @override
-  String get tm_added => 'Added to the report';
+  String get tm_added => 'أضيف إلى التقرير';
 
   @override
-  String get tm_running => 'Running';
+  String get tm_running => 'قيد التشغيل';
 
   @override
-  String get tm_paused => 'Paused';
+  String get tm_paused => 'متوقف مؤقتا';
 
   @override
-  String get ag_title => 'Schedule';
+  String get ag_title => 'المواعيد';
 
   @override
-  String get ag_subtitle => 'Visits, studies and field service';
+  String get ag_subtitle => 'الزيارات والدروس والخدمة';
 
   @override
-  String get ag_new => 'New appointment';
+  String get ag_new => 'موعد جديد';
 
   @override
   String get ag_kind => 'Type';
 
   @override
-  String get ag_outing => 'Field service';
+  String get ag_outing => 'خدمة الحقل';
 
   @override
-  String get ag_visit => 'Return visit';
+  String get ag_visit => 'زيارة مكررة';
 
   @override
-  String get ag_study => 'Bible study';
+  String get ag_study => 'درس في الكتاب المقدس';
 
   @override
-  String get ag_other => 'Other';
+  String get ag_other => 'غير ذلك';
 
   @override
-  String get ag_name => 'Title';
+  String get ag_name => 'العنوان';
 
   @override
   String get ag_date => 'Date';
 
   @override
-  String get ag_time => 'Time';
+  String get ag_time => 'الوقت';
 
   @override
-  String get ag_place => 'Place';
+  String get ag_place => 'المكان';
 
   @override
-  String get ag_with => 'With';
+  String get ag_with => 'مع';
 
   @override
-  String get ag_with_pick => 'Pick from my contacts';
+  String get ag_with_pick => 'اختيار من جهات اتصالي';
 
   @override
   String get ag_notes => 'Notes';
 
   @override
-  String get ag_reminder => 'Remind me';
+  String get ag_reminder => 'تذكيري';
 
   @override
-  String get ag_upcoming => 'Upcoming';
+  String get ag_upcoming => 'القادمة';
 
   @override
-  String get ag_past => 'Past';
+  String get ag_past => 'السابقة';
 
   @override
-  String get ag_empty => 'No appointment.';
+  String get ag_empty => 'لا توجد مواعيد.';
 
   @override
-  String get ag_notifications => '“Who I’m going with” notifications';
+  String get ag_notifications => 'إشعارات «مع من سأخدم»';
 
   @override
-  String get ag_notifications_sub => 'A reminder before each appointment';
+  String get ag_notifications_sub => 'تذكير قبل كل موعد';
 
   @override
-  String get ag_lead => 'Notify me';
+  String get ag_lead => 'إشعاري';
 
   @override
-  String get ag_lead_hour => '1 hour before';
+  String get ag_lead_hour => 'قبل ساعة';
 
   @override
-  String get ag_lead_evening => 'The day before at 7 pm';
+  String get ag_lead_evening => 'في اليوم السابق الساعة ٧ مساء';
 
   @override
-  String get ag_lead_both => 'Both';
+  String get ag_lead_both => 'كلاهما';
 
   @override
   String ag_notif_with(String names) {
-    return 'With $names';
+    return 'مع $names';
   }
 
   @override
-  String get pr_title => 'Presentations';
+  String get pr_title => 'العروض';
 
   @override
-  String get pr_subtitle => 'Prepare what to show each person';
+  String get pr_subtitle => 'حضّر ما ستعرضه على كل شخص';
 
   @override
-  String get pr_new => 'New presentation';
+  String get pr_new => 'عرض جديد';
 
   @override
-  String get pr_person => 'Person';
+  String get pr_person => 'الشخص';
 
   @override
-  String get pr_topic => 'Topic';
+  String get pr_topic => 'الموضوع';
 
   @override
-  String get pr_question => 'Question to ask';
+  String get pr_question => 'السؤال المطروح';
 
   @override
-  String get pr_verse => 'Verse';
+  String get pr_verse => 'الآية';
 
   @override
-  String get pr_publication => 'Publication or video';
+  String get pr_publication => 'مطبوعة أو فيديو';
 
   @override
-  String get pr_link => 'jw.org link';
+  String get pr_link => 'رابط jw.org';
 
   @override
-  String get pr_open_verse => 'Open the verse';
+  String get pr_open_verse => 'فتح الآية';
 
   @override
-  String get pr_open_link => 'Show the publication';
+  String get pr_open_link => 'إظهار المطبوعة';
 
   @override
-  String get pr_letter => 'Write a letter';
+  String get pr_letter => 'كتابة رسالة';
 
   @override
-  String get pr_empty => 'No presentation yet.';
+  String get pr_empty => 'لا توجد عروض بعد.';
 
   @override
-  String get as_title => 'My assignments';
+  String get as_title => 'تعييناتي';
 
   @override
-  String get as_subtitle => 'Topics, dates, reminders and timer';
+  String get as_subtitle => 'المواضيع والتواريخ والتذكيرات والمؤقت';
 
   @override
-  String get as_new => 'New assignment';
+  String get as_new => 'تعيين جديد';
 
   @override
   String get as_type => 'Type';
 
   @override
-  String get as_reading => 'Bible reading';
+  String get as_reading => 'قراءة الكتاب المقدس';
 
   @override
-  String get as_initial => 'Starting a conversation';
+  String get as_initial => 'بدء محادثة';
 
   @override
-  String get as_follow => 'Following up';
+  String get as_follow => 'متابعة الاهتمام';
 
   @override
-  String get as_disciples => 'Making disciples';
+  String get as_disciples => 'تلمذة الناس';
 
   @override
-  String get as_beliefs => 'Explaining your beliefs';
+  String get as_beliefs => 'توضيح معتقداتك';
 
   @override
-  String get as_talk => 'Talk';
+  String get as_talk => 'خطاب';
 
   @override
-  String get as_other => 'Other';
+  String get as_other => 'غير ذلك';
 
   @override
-  String get as_topic => 'Topic';
+  String get as_topic => 'الموضوع';
 
   @override
-  String get as_week => 'Week';
+  String get as_week => 'الأسبوع';
 
   @override
-  String get as_duration => 'Duration (min)';
+  String get as_duration => 'المدة (دقيقة)';
 
   @override
-  String get as_assistant => 'Assistant';
+  String get as_assistant => 'المساعد';
 
   @override
-  String get as_lesson => 'Lesson';
+  String get as_lesson => 'الدرس';
 
   @override
-  String get as_prep => 'Preparation notes';
+  String get as_prep => 'ملاحظات التحضير';
 
   @override
   String as_time(String date, String time) {
-    return '$date at $time';
+    return '$date الساعة $time';
   }
 
   @override
   String as_around(String time) {
-    return 'Your part around $time';
+    return 'دورك نحو الساعة $time';
   }
 
   @override
-  String get as_no_congregation =>
-      'Set the midweek meeting day and time in your congregation';
+  String get as_no_congregation => 'حدّد يوم ووقت اجتماع وسط الأسبوع في جماعتك';
 
   @override
-  String get as_timer => 'Timer';
+  String get as_timer => 'المؤقت';
 
   @override
-  String get as_empty => 'No upcoming assignment.';
+  String get as_empty => 'لا توجد تعيينات قادمة.';
 
   @override
-  String get as_from_program => 'Pick from the program';
+  String get as_from_program => 'اختيار من البرنامج';
 
   @override
-  String get as_program => 'Midweek meeting timetable';
+  String get as_program => 'توقيت اجتماع وسط الأسبوع';
 
   @override
-  String get as_program_sub => 'Estimated times from this week’s workbook';
+  String get as_program_sub => 'أوقات تقديرية حسب دليل هذا الأسبوع';
 
   @override
-  String get as_program_none => 'This week’s workbook is not downloaded';
+  String get as_program_none => 'دليل هذا الأسبوع غير منزَّل';
 
   @override
   String as_reminder_body(String date) {
-    return 'Assignment on $date';
+    return 'تعيين يوم $date';
   }
 
   @override
-  String get an_title => 'Assembly notebook';
+  String get an_title => 'دفتر المحافل';
 
   @override
-  String get an_subtitle => 'Notes per talk and summary';
+  String get an_subtitle => 'ملاحظات لكل خطاب وملخص';
 
   @override
-  String get an_new_event => 'New assembly';
+  String get an_new_event => 'محفل جديد';
 
   @override
-  String get an_event_name => 'Name';
+  String get an_event_name => 'الاسم';
 
   @override
-  String get an_theme => 'Theme';
+  String get an_theme => 'الشعار';
 
   @override
-  String get an_new_talk => 'New talk';
+  String get an_new_talk => 'خطاب جديد';
 
   @override
-  String get an_talk_title => 'Talk title';
+  String get an_talk_title => 'عنوان الخطاب';
 
   @override
-  String get an_speaker => 'Speaker';
+  String get an_speaker => 'الخطيب';
 
   @override
   String get an_notes => 'Notes';
 
   @override
-  String get an_verses => 'Verses (separated by ;)';
+  String get an_verses => 'الآيات (افصل بينها بـ ;)';
 
   @override
-  String get an_empty => 'No assembly yet.';
+  String get an_empty => 'لا توجد محافل بعد.';
 
   @override
-  String get an_takeaway => 'What I want to apply';
+  String get an_takeaway => 'ما أريد تطبيقه';
 
   @override
-  String get lock_title => 'Lock and encryption';
+  String get lock_title => 'القفل والتشفير';
 
   @override
-  String get lock_subtitle => 'Passcode or fingerprint for ministry and notes';
+  String get lock_subtitle => 'رمز أو بصمة للخدمة والملاحظات';
 
   @override
-  String get lock_enable => 'Turn on the lock';
+  String get lock_enable => 'تفعيل القفل';
 
   @override
-  String get lock_disable => 'Turn off the lock';
+  String get lock_disable => 'إيقاف القفل';
 
   @override
-  String get lock_code => 'Passcode (at least 4 characters)';
+  String get lock_code => 'الرمز (٤ محارف على الأقل)';
 
   @override
-  String get lock_code_again => 'Confirm passcode';
+  String get lock_code_again => 'تأكيد الرمز';
 
   @override
-  String get lock_current => 'Current passcode';
+  String get lock_current => 'الرمز الحالي';
 
   @override
-  String get lock_wrong => 'Wrong passcode';
+  String get lock_wrong => 'رمز خاطئ';
 
   @override
-  String get lock_mismatch => 'The passcodes do not match';
+  String get lock_mismatch => 'الرمزان غير متطابقين';
 
   @override
-  String get lock_short => 'The passcode is too short';
+  String get lock_short => 'الرمز قصير جدا';
 
   @override
   String get lock_warning =>
-      'Without this passcode the encrypted data is lost for good: nobody can recover it. Keep it somewhere safe.';
+      'من دون هذا الرمز تضيع البيانات المشفرة نهائيا: لا يمكن لأحد استرجاعها. احتفظ به في مكان آمن.';
 
   @override
   String get lock_scope =>
-      'Encrypted: contacts’ addresses, phones, emails and comments, visit, study and ministry notes, territories, letters, presentations and schedule. Names and your study notes are not encrypted.';
+      'مشفَّر: عناوين جهات الاتصال وهواتفهم وبريدهم وتعليقاتهم، وملاحظات الزيارات والدروس والخدمة، والمقاطعات والرسائل والعروض والمواعيد. الأسماء وملاحظات درسك غير مشفَّرة.';
 
   @override
-  String get lock_predication => 'Protect the ministry';
+  String get lock_predication => 'حماية الخدمة';
 
   @override
-  String get lock_notes => 'Protect the Personal page and notes';
+  String get lock_notes => 'حماية الصفحة الشخصية والملاحظات';
 
   @override
-  String get lock_biometric => 'Unlock with fingerprint or face';
+  String get lock_biometric => 'الفتح بالبصمة أو الوجه';
 
   @override
-  String get lock_now => 'Lock now';
+  String get lock_now => 'القفل الآن';
 
   @override
-  String get lock_enter => 'Enter your passcode';
+  String get lock_enter => 'أدخل رمزك';
 
   @override
-  String get lock_unlock => 'Unlock';
+  String get lock_unlock => 'فتح القفل';
 
   @override
-  String get lock_working => 'Encrypting…';
+  String get lock_working => 'جار التشفير…';
 
   @override
-  String get bk_title => 'Automatic backup';
+  String get bk_title => 'النسخ الاحتياطي التلقائي';
 
   @override
-  String get bk_subtitle => 'Regular copies with history';
+  String get bk_subtitle => 'نسخ منتظمة مع السجل';
 
   @override
-  String get bk_frequency => 'Frequency';
+  String get bk_frequency => 'التكرار';
 
   @override
-  String get bk_never => 'Off';
+  String get bk_never => 'متوقف';
 
   @override
-  String get bk_daily => 'Daily';
+  String get bk_daily => 'كل يوم';
 
   @override
-  String get bk_weekly => 'Weekly';
+  String get bk_weekly => 'كل أسبوع';
 
   @override
-  String get bk_drive => 'Also upload to Google Drive';
+  String get bk_drive => 'الرفع أيضا إلى Google Drive';
 
   @override
-  String get bk_drive_sub => 'Replaces the Drive backup with the latest copy';
+  String get bk_drive_sub => 'يستبدل نسخة Drive بأحدث نسخة';
 
   @override
-  String get bk_now => 'Back up now';
+  String get bk_now => 'النسخ الآن';
 
   @override
-  String get bk_done => 'Backup created';
+  String get bk_done => 'تم إنشاء النسخة';
 
   @override
-  String get bk_failed => 'The backup failed';
+  String get bk_failed => 'فشل النسخ الاحتياطي';
 
   @override
-  String get bk_history => 'History';
+  String get bk_history => 'السجل';
 
   @override
-  String get bk_empty => 'No backup yet.';
+  String get bk_empty => 'لا توجد نسخ بعد.';
 
   @override
-  String get bk_restore => 'Restore';
+  String get bk_restore => 'استرجاع';
 
   @override
   String get bk_restore_confirm =>
-      'Current data will be replaced by this backup. Continue?';
+      'ستُستبدل بياناتك الحالية بهذه النسخة. هل تريد المتابعة؟';
 
   @override
-  String get bk_restored => 'Backup restored';
+  String get bk_restored => 'تم استرجاع النسخة';
 
   @override
   String get bk_local =>
-      'Copies stay inside the app: uninstalling Everary deletes them. Export one or turn on Google Drive to keep it elsewhere.';
+      'تبقى النسخ داخل التطبيق: إزالة Everary تحذفها. صدّر إحداها أو فعّل Google Drive للاحتفاظ بها في مكان آخر.';
 
   @override
-  String get bk_export => 'Export';
+  String get bk_export => 'تصدير';
 
   @override
-  String get qs_title => 'Quick search';
+  String get qs_title => 'بحث سريع';
 
   @override
-  String get qs_hint => 'John 3:16, publication, feature…';
+  String get qs_hint => 'يوحنا ٣:‏١٦، مطبوعة، وظيفة…';
 
   @override
-  String get qs_verse => 'Open the verse';
+  String get qs_verse => 'فتح الآية';
 
   @override
   String qs_everywhere(String query) {
-    return 'Search “$query” everywhere';
+    return 'البحث عن «$query» في كل مكان';
   }
 
   @override
-  String get qs_feature => 'Feature';
+  String get qs_feature => 'وظيفة';
 
   @override
-  String get prep_resume => 'Continue where I left off';
+  String get prep_resume => 'المتابعة من حيث توقفت';
 
   @override
-  String get rp_six_months => 'Whole Bible in 6 months';
+  String get rp_six_months => 'الكتاب المقدس كاملا في ٦ أشهر';
 
   @override
-  String get rp_two_years => 'Whole Bible in 2 years';
+  String get rp_two_years => 'الكتاب المقدس كاملا في سنتين';
 
   @override
-  String get rp_ninety => 'Whole Bible in 90 days';
+  String get rp_ninety => 'الكتاب المقدس كاملا في ٩٠ يوما';
 
   @override
-  String get rp_hebrew => 'Hebrew Scriptures';
+  String get rp_hebrew => 'الأسفار العبرانية';
 
   @override
-  String get rp_gospels_acts => 'Gospels and Acts';
+  String get rp_gospels_acts => 'الأناجيل والأعمال';
 
   @override
-  String get rp_acts => 'Acts of Apostles';
+  String get rp_acts => 'أعمال الرسل';
 
   @override
-  String get rp_paul => 'Paul\'s letters';
+  String get rp_paul => 'رسائل بولس';
 
   @override
-  String get rp_letters => 'James to Jude';
+  String get rp_letters => 'من يعقوب إلى يهوذا';
 
   @override
-  String get rp_revelation => 'Revelation';
+  String get rp_revelation => 'الرؤيا';
 
   @override
-  String get rp_genesis => 'Genesis';
+  String get rp_genesis => 'التكوين';
 
   @override
-  String get rp_pentateuch => 'The first five books';
+  String get rp_pentateuch => 'الأسفار الخمسة الأولى';
 
   @override
-  String get rp_history => 'Historical books';
+  String get rp_history => 'الأسفار التاريخية';
 
   @override
-  String get rp_kings => 'The kings of Israel';
+  String get rp_kings => 'ملوك إسرائيل';
 
   @override
   String get rp_job => 'Job';
 
   @override
-  String get rp_psalms => 'Psalms';
+  String get rp_psalms => 'المزامير';
 
   @override
-  String get rp_proverbs => 'Proverbs, one chapter a day';
+  String get rp_proverbs => 'الأمثال، أصحاح كل يوم';
 
   @override
-  String get rp_poetry => 'Poetic books';
+  String get rp_poetry => 'الأسفار الشعرية';
 
   @override
-  String get rp_major_prophets => 'Major prophets';
+  String get rp_major_prophets => 'الأنبياء الكبار';
 
   @override
-  String get rp_minor_prophets => 'Minor prophets';
+  String get rp_minor_prophets => 'الأنبياء الصغار';
 
   @override
-  String get rp_prophets => 'All the prophets';
+  String get rp_prophets => 'كل الأنبياء';
 
   @override
-  String get rp_mode => 'I choose';
+  String get rp_mode => 'أنا أختار';
 
   @override
-  String get rp_per_day => 'Chapters per day';
+  String get rp_per_day => 'أصحاحات في اليوم';
 
   @override
-  String get rp_amount => 'How many';
+  String get rp_amount => 'كم';
 
   @override
-  String get rp_personal => 'My Bible reading';
+  String get rp_personal => 'قراءتي للكتاب المقدس';
 
   @override
   String get rp_personal_hint =>
-      'Enter the verse you are at, then use “Finish at this verse” while reading.';
+      'أدخل الآية التي وصلت إليها، ثم استخدم «التوقف عند هذه الآية» أثناء القراءة.';
 
   @override
-  String get rp_personal_choose => 'Choose the verse';
+  String get rp_personal_choose => 'اختيار الآية';
 
   @override
-  String get rp_personal_ref => 'Verse (e.g. Genesis 3:1)';
+  String get rp_personal_ref => 'الآية (مثلا التكوين ٣:‏١)';
 
   @override
-  String get rp_personal_invalid => 'Reference not recognised';
+  String get rp_personal_invalid => 'المرجع غير معروف';
 
   @override
   String rp_personal_next(String ref) {
-    return 'Next reading: $ref';
+    return 'القراءة القادمة: $ref';
   }
 
   @override
-  String get rp_finish_here => 'Finish at this verse';
+  String get rp_finish_here => 'التوقف عند هذه الآية';
 
   @override
-  String get rp_finish_verse => 'Last verse read';
+  String get rp_finish_verse => 'آخر آية قرأتها';
 
   @override
-  String get mem_suggestions => 'Well-known verses to learn';
+  String get mem_suggestions => 'آيات معروفة للحفظ';
 
   @override
-  String get mem_other => 'Others';
+  String get mem_other => 'أخرى';
 
   @override
-  String get terr_ongoing => 'In progress';
+  String get terr_ongoing => 'قيد الإنجاز';
 
   @override
-  String get terr_finished => 'Finished';
+  String get terr_finished => 'منتهية';
 
   @override
-  String get terr_go => 'Go there';
+  String get terr_go => 'الذهاب إليها';
 
   @override
-  String get layout_customize => 'Customize';
+  String get layout_customize => 'تخصيص';
 
   @override
-  String get layout_status => 'My status';
+  String get layout_status => 'حالتي';
 
   @override
-  String get layout_study => 'Personal study';
+  String get layout_study => 'الدرس الشخصي';
 
   @override
-  String get layout_notes => 'Notes and tags';
+  String get layout_notes => 'الملاحظات والعلامات';
 
   @override
-  String get layout_summary => 'My hours';
+  String get layout_summary => 'ساعاتي';
 
   @override
-  String get layout_congregation => 'My congregation';
+  String get layout_congregation => 'جماعتي';
 
   @override
-  String get layout_week => 'Week selector';
+  String get layout_week => 'منتقي الأسابيع';
 
   @override
-  String get theme_ocean => 'Ocean';
+  String get theme_ocean => 'المحيط';
 
   @override
-  String get theme_lavender => 'Lavender';
+  String get theme_lavender => 'الخزامى';
 
   @override
-  String get theme_sunset => 'Sunset';
+  String get theme_sunset => 'الغروب';
 
   @override
-  String get theme_cherry => 'Cherry';
+  String get theme_cherry => 'الكرز';
 
   @override
-  String get theme_sand => 'Sand';
+  String get theme_sand => 'الرمل';
 
   @override
-  String get theme_slate => 'Slate';
+  String get theme_slate => 'الأردواز';
 
   @override
-  String get theme_coffee => 'Coffee';
+  String get theme_coffee => 'القهوة';
 
   @override
-  String get theme_mint => 'Mint';
+  String get theme_mint => 'النعناع';
 
   @override
-  String get theme_night => 'Golden night';
+  String get theme_night => 'ليلة ذهبية';
 
   @override
-  String get theme_contrast => 'High contrast';
+  String get theme_contrast => 'تباين عال';
 
   @override
-  String get theme_paper => 'Paper';
+  String get theme_paper => 'الورق';
 
   @override
   String get theme_graphite => 'Graphite';
 
   @override
-  String get theme_bar => 'Top and bottom bars';
+  String get theme_bar => 'الأشرطة العلوية والسفلية';
 
   @override
-  String get theme_text => 'Text';
+  String get theme_text => 'النص';
 
   @override
-  String get theme_corners => 'Corners';
+  String get theme_corners => 'الزوايا';
 
   @override
-  String get theme_default => 'Default';
+  String get theme_default => 'افتراضي';
 
   @override
-  String get theme_corners_square => 'Square';
+  String get theme_corners_square => 'مربعة';
 
   @override
-  String get theme_corners_round => 'Rounded';
+  String get theme_corners_round => 'مستديرة';
 
   @override
-  String get theme_corners_very => 'Very rounded';
+  String get theme_corners_very => 'مستديرة جدا';
 
   @override
-  String get theme_font => 'Font';
+  String get theme_font => 'الخط';
 
   @override
-  String get theme_font_reading => 'Reading';
+  String get theme_font_reading => 'القراءة';
 
   @override
-  String get tts_voice => 'Reading voice';
+  String get tts_voice => 'صوت القراءة';
 
   @override
-  String get tts_voice_subtitle => 'The voice used when a text has no audio';
+  String get tts_voice_subtitle =>
+      'الصوت المستعمل عندما لا يتوفر تسجيل صوتي للنص';
 
   @override
-  String get tts_voice_default => 'System voice';
+  String get tts_voice_default => 'صوت النظام';
 
   @override
   String tts_voice_number(String n) {
-    return 'Voice $n';
+    return 'الصوت $n';
   }
 
   @override
   String get tts_no_voice =>
-      'No voice installed for this language. Add one in your device settings.';
+      'لا يوجد صوت مثبت لهذه اللغة. أضف صوتا من إعدادات جهازك.';
 
   @override
-  String get tts_sample => 'This is the voice that will read your texts.';
+  String get tts_sample => 'هذا هو الصوت الذي سيقرأ نصوصك.';
 
   @override
   String get mem_quiz => 'Quiz';
 
   @override
-  String get mem_quiz_question => 'Which verse is this?';
+  String get mem_quiz_question => 'ما هي هذه الآية؟';
 
   @override
-  String get mem_next_card => 'Next';
+  String get mem_next_card => 'التالي';
 
   @override
-  String get mem_good => 'Correct!';
+  String get mem_good => 'صحيح!';
 
   @override
   String mem_wrong(String ref) {
-    return 'It was $ref';
+    return 'إنها $ref';
   }
 
   @override
-  String get layout_reading => 'Bible reading';
+  String get layout_reading => 'قراءة الكتاب المقدس';
 
   @override
-  String get w_reading_title => 'Bible reading';
+  String get w_reading_title => 'قراءة الكتاب المقدس';
 
   @override
-  String get w_reading_desc => 'The next passage to read, one tap away';
+  String get w_reading_desc => 'المقطع التالي للقراءة بلمسة واحدة';
 
   @override
-  String get w_reading_none => 'Choose a reading plan';
+  String get w_reading_none => 'اختيار برنامج قراءة';
 
   @override
-  String get let_optional => 'optional';
+  String get let_optional => 'اختياري';
 
   @override
-  String get ag_other_name => 'Other name';
+  String get ag_other_name => 'اسم آخر';
 
   @override
-  String get quiz_easy => 'Easy';
+  String get quiz_easy => 'سهل';
 
   @override
-  String get quiz_medium => 'Medium';
+  String get quiz_medium => 'متوسط';
 
   @override
-  String get quiz_hard => 'Hard';
+  String get quiz_hard => 'صعب';
 
   @override
-  String get quiz_mine => 'My verses';
+  String get quiz_mine => 'آياتي';
 
   @override
   String quiz_score(String good, String total) {
-    return '$good right out of $total';
+    return '$good إجابة صحيحة من $total';
   }
 
   @override
-  String get quiz_empty => 'Download a Bible or add verses to memorize.';
+  String get quiz_empty => 'نزّل الكتاب المقدس أو أضف آيات للحفظ.';
 
   @override
-  String get qs_person => 'Person';
+  String get qs_person => 'شخص';
 
   @override
-  String get qs_tag => 'Tag';
+  String get qs_tag => 'علامة';
 
   @override
   String get qs_note => 'Note';
@@ -6933,360 +6931,382 @@ class AppLocalizationsAr extends AppLocalizations {
   String get qs_category => 'Publications';
 
   @override
-  String get qs_recent => 'Recent search';
+  String get qs_recent => 'بحث حديث';
 
   @override
-  String get qs_clear => 'Clear search history';
+  String get qs_clear => 'مسح سجل البحث';
 
   @override
-  String get prep_show_all => 'Expand all';
+  String get prep_show_all => 'توسيع الكل';
 
   @override
-  String get prep_hide_all => 'Collapse all';
+  String get prep_hide_all => 'طي الكل';
 
   @override
-  String get tts_preparing => 'Preparing audio…';
+  String get tts_preparing => 'جار تحضير الصوت…';
 
   @override
-  String get tts_listen => 'Read aloud';
+  String get tts_listen => 'القراءة بصوت عال';
 
   @override
-  String get col_missing => 'This item no longer exists.';
+  String get col_missing => 'لم يعد هذا العنصر موجودا.';
 
   @override
-  String get col_remove => 'Remove from collection';
+  String get col_remove => 'إزالة من المجموعة';
 
   @override
-  String get col_copied => 'Text copied';
+  String get col_copied => 'تم نسخ النص';
 
   @override
-  String get plan_title => 'Personal study plans';
+  String get plan_title => 'برامج الدرس الشخصي';
 
   @override
   String get plan_subtitle =>
-      'Articles, videos and verses to study, ticked off as you go';
+      'مقالات وفيديوهات وآيات للدرس، تُعلَّم أثناء تقدمك';
 
   @override
-  String get plan_new => 'Study plan';
+  String get plan_new => 'برنامج درس';
 
   @override
   String get plan_empty =>
-      'Create a plan, then add articles, videos or verses. The “Add to a collection” menu also works with your plans.';
+      'أنشئ برنامجا ثم أضف مقالات أو فيديوهات أو آيات. قائمة «إضافة إلى مجموعة» تعمل أيضا مع برامجك.';
 
   @override
-  String get plan_add_article => 'An article';
+  String get plan_add_article => 'مقالة';
 
   @override
-  String get plan_add_media => 'A video or audio';
+  String get plan_add_media => 'فيديو أو تسجيل صوتي';
 
   @override
-  String get plan_schedule => 'Schedule a date';
+  String get plan_schedule => 'برمجة تاريخ';
 
   @override
   String plan_planned(String date) {
-    return 'Planned for $date';
+    return 'مبرمج ليوم $date';
   }
 
   @override
   String get history_reopen_impossible =>
-      'Open this article again from JW Documents.';
+      'افتح هذه المقالة من جديد من مستندات JW.';
 
   @override
-  String get bk_destination => 'Save to';
+  String get bk_destination => 'الحفظ في';
 
   @override
-  String get bk_on_device => 'This device';
+  String get bk_on_device => 'هذا الجهاز';
 
   @override
   String get bk_drive_info =>
-      'The latest backup is sent to Google Drive; no copy is kept on the device.';
+      'تُرسل آخر نسخة احتياطية إلى Google Drive، ولا تُحفظ نسخة على الجهاز.';
 
   @override
-  String get bk_restore_drive => 'Restore from Google Drive';
+  String get bk_restore_drive => 'الاسترجاع من Google Drive';
 
   @override
-  String get label_video => 'Video';
+  String get label_video => 'فيديو';
 
   @override
-  String get label_audio_description => 'Audio description';
+  String get label_audio_description => 'وصف صوتي';
 
   @override
-  String get label_songs => 'Songs';
+  String get label_songs => 'الترانيم';
 
   @override
-  String get col_share_file => 'Share with Everary';
+  String get col_share_file => 'المشاركة عبر Everary';
 
   @override
-  String get col_import => 'Import';
+  String get col_import => 'استيراد';
 
   @override
-  String get col_imported => 'Collection added';
+  String get col_imported => 'أضيفت المجموعة';
 
   @override
-  String get col_import_error => 'This file is not an Everary collection';
+  String get col_import_error => 'هذا الملف ليس مجموعة Everary';
 
   @override
-  String get prep_reminder_title => 'Prepare for the meeting';
+  String get prep_reminder_title => 'التحضير للاجتماع';
 
   @override
   String get prep_reminder_subtitle =>
-      'The evening before at 7 pm, if preparation is not finished';
+      'في المساء السابق الساعة ٧ إذا لم يكتمل التحضير';
 
   @override
   String get prep_reminder_no_days =>
-      'Set your congregation\'s meeting days to get this reminder';
+      'حدّد أيام اجتماعات جماعتك لتلقي هذا التذكير';
 
   @override
   String prep_reminder_body(String meeting, String percent) {
-    return '$meeting tomorrow: $percent% prepared';
+    return '$meeting غدا: التحضير مكتمل بنسبة $percent%';
   }
 
   @override
-  String get col_reorder => 'Reorder';
+  String get col_reorder => 'إعادة الترتيب';
 
   @override
-  String get perso_section_appearance => 'Appearance';
+  String get perso_section_appearance => 'المظهر';
 
   @override
-  String get perso_section_lists => 'Lists';
+  String get perso_section_lists => 'القوائم';
 
   @override
   String get perso_section_navigation => 'Navigation';
 
   @override
-  String get perso_section_pages => 'Page sections';
+  String get perso_section_pages => 'أقسام الصفحة';
 
   @override
-  String get perso_reduce_motion => 'Reduce animations';
+  String get perso_reduce_motion => 'تقليل الحركات';
 
   @override
-  String get perso_file_size => 'Show file sizes';
+  String get perso_file_size => 'إظهار أحجام الملفات';
 
   @override
-  String get perso_year_symbol => 'Show year and symbol';
+  String get perso_year_symbol => 'إظهار السنة والرمز';
 
   @override
-  String get perso_tile_size => 'Tile size';
+  String get perso_tile_size => 'حجم المربعات';
 
   @override
-  String get perso_tile_title_lines => 'Tile title lines';
+  String get perso_tile_title_lines => 'أسطر عنوان المربع';
 
   @override
-  String get perso_home_dividers => 'Lines between sections';
+  String get perso_home_dividers => 'خطوط بين الأقسام';
 
   @override
-  String get perso_resume_count => 'Readings to resume';
+  String get perso_resume_count => 'القراءات للمتابعة';
 
   @override
-  String get perso_nav_labels => 'Bottom bar labels';
+  String get perso_nav_labels => 'تسميات الشريط السفلي';
 
   @override
-  String get perso_reset => 'Reset personalisation';
+  String get perso_reset => 'إعادة ضبط التخصيص';
 
   @override
   String get perso_title => 'Personalisation';
 
   @override
-  String get perso_subtitle => 'Startup, sizes, pages and links';
+  String get perso_subtitle => 'بدء التشغيل والأحجام والصفحات والروابط';
 
   @override
-  String get perso_start_tab => 'Tab opened at startup';
+  String get perso_start_tab => 'علامة التبويب عند بدء التشغيل';
 
   @override
-  String get perso_text_size => 'App text size';
+  String get perso_text_size => 'حجم نص التطبيق';
 
   @override
-  String get perso_thumbnail_size => 'Thumbnail size';
+  String get perso_thumbnail_size => 'حجم الصور المصغرة';
 
   @override
-  String get perso_notes_count => 'Notes shown on the Personal page';
+  String get perso_notes_count => 'الملاحظات المعروضة في الصفحة الشخصية';
 
   @override
-  String get perso_tags_count => 'Categories shown on the Personal page';
+  String get perso_tags_count => 'الفئات المعروضة في الصفحة الشخصية';
 
   @override
-  String get featured_title => 'Featured';
+  String get featured_title => 'في الواجهة';
 
   @override
-  String get featured_recent => 'Recently Featured';
+  String get featured_recent => 'في الواجهة مؤخرا';
 
   @override
-  String get settings_show_search_tab => 'Show the Search tab';
+  String get settings_show_search_tab => 'إظهار علامة تبويب البحث';
 
   @override
   String get settings_show_search_tab_subtitle =>
-      'Adds a “Search” tab after “Personal”';
+      'يضيف علامة تبويب «بحث» بعد «شخصي»';
 
   @override
-  String get set_cat_appearance => 'Appearance';
+  String get set_cat_appearance => 'المظهر';
 
   @override
-  String get set_cat_appearance_sub => 'Theme, colors, text, thumbnails';
+  String get set_cat_appearance_sub => 'السمة والألوان والنص والصور المصغرة';
 
   @override
-  String get set_cat_navigation => 'Home and navigation';
+  String get set_cat_navigation => 'الصفحة الرئيسية والتنقل';
 
   @override
-  String get set_cat_navigation_sub => 'Startup, tabs, rotation, exit';
+  String get set_cat_navigation_sub =>
+      'بدء التشغيل وعلامات التبويب والتدوير والخروج';
 
   @override
-  String get set_cat_reading => 'Reading';
+  String get set_cat_reading => 'القراءة';
 
   @override
-  String get set_cat_reading_sub => 'Document display, descriptions, voice';
+  String get set_cat_reading_sub => 'عرض المستندات والأوصاف والصوت';
 
   @override
-  String get set_cat_media => 'Audio and video';
+  String get set_cat_media => 'الصوت والفيديو';
 
   @override
-  String get set_cat_media_sub => 'Speed, subtitles, playlists, screens';
+  String get set_cat_media_sub => 'السرعة والترجمة وقوائم التشغيل والشاشات';
 
   @override
-  String get set_cat_languages => 'Languages';
+  String get set_cat_languages => 'اللغات';
 
   @override
-  String get set_cat_languages_sub => 'App and library';
+  String get set_cat_languages_sub => 'التطبيق والمكتبة';
 
   @override
   String get set_cat_notifications => 'Notifications';
 
   @override
-  String get set_cat_notifications_sub => 'Reminders and downloads';
+  String get set_cat_notifications_sub => 'التذكيرات والتنزيلات';
 
   @override
-  String get set_cat_network => 'Downloads and network';
+  String get set_cat_network => 'التنزيلات والشبكة';
 
   @override
-  String get set_cat_network_sub => 'Mobile data, offline mode';
+  String get set_cat_network_sub => 'بيانات الجوال ووضع عدم الاتصال';
 
   @override
-  String get set_cat_data => 'Backup and data';
+  String get set_cat_data => 'النسخ الاحتياطي والبيانات';
 
   @override
-  String get set_cat_data_sub => 'Cloud, import, export, automatic backup';
+  String get set_cat_data_sub => 'السحابة والاستيراد والتصدير والنسخ التلقائي';
 
   @override
-  String get set_cat_tools => 'Security and tools';
+  String get set_cat_tools => 'الأمان والأدوات';
 
   @override
-  String get set_cat_tools_sub => 'Lock, widgets';
+  String get set_cat_tools_sub => 'القفل والأدوات المصغرة';
 
   @override
-  String get set_cat_storage => 'Storage and diagnostics';
+  String get set_cat_storage => 'التخزين والتشخيص';
 
   @override
-  String get set_cat_storage_sub => 'Cache, log file';
+  String get set_cat_storage_sub => 'ذاكرة التخزين المؤقت وملف السجل';
 
   @override
-  String get set_cat_about => 'About';
+  String get set_cat_about => 'حول التطبيق';
 
   @override
-  String get set_cat_about_sub => 'Version, legal notices';
+  String get set_cat_about_sub => 'الإصدار والإشعارات القانونية';
 
   @override
-  String get set_text_size => 'Document text size';
+  String get set_text_size => 'حجم نص المستندات';
 
   @override
-  String get set_keep_screen_on => 'Keep the screen on';
+  String get set_keep_screen_on => 'إبقاء الشاشة مضاءة';
 
   @override
-  String get set_confirm_quit => 'Confirm before quitting';
+  String get set_confirm_quit => 'التأكيد قبل الخروج';
 
   @override
-  String get set_orientation => 'Screen rotation';
+  String get set_orientation => 'تدوير الشاشة';
 
   @override
-  String get set_orientation_auto => 'Automatic';
+  String get set_orientation_auto => 'تلقائي';
 
   @override
   String get set_orientation_portrait => 'Portrait';
 
   @override
-  String get set_orientation_landscape => 'Landscape';
+  String get set_orientation_landscape => 'أفقي';
 
   @override
-  String get set_video_speed => 'Video speed';
+  String get set_video_speed => 'سرعة الفيديو';
 
   @override
-  String get set_audio_speed => 'Audio speed';
+  String get set_audio_speed => 'سرعة الصوت';
 
   @override
-  String get set_subtitles => 'Subtitles by default';
+  String get set_subtitles => 'الترجمة تلقائيا';
 
   @override
-  String get set_search => 'Search settings';
+  String get set_search => 'إعدادات البحث';
 
   @override
-  String get set_seek_back => 'Rewind button step';
+  String get set_seek_back => 'مدة زر الإرجاع';
 
   @override
-  String get set_seek_forward => 'Forward button step';
+  String get set_seek_forward => 'مدة زر التقديم';
 
   @override
-  String get set_sleep_timer => 'Sleep timer';
+  String get set_sleep_timer => 'مؤقت النوم';
 
   @override
   String set_sleep_until(String time) {
-    return 'Stops at $time';
+    return 'يتوقف الساعة $time';
   }
 
   @override
-  String get set_greeting => 'Greeting on Home';
+  String get set_greeting => 'التحية في الصفحة الرئيسية';
 
   @override
-  String get set_hello_day => 'Hello';
+  String get set_hello_day => 'مرحبا';
 
   @override
-  String get set_hello_evening => 'Good evening';
+  String get set_hello_evening => 'مساء الخير';
 
   @override
-  String get set_accent => 'Accent color';
+  String get set_accent => 'لون التمييز';
 
   @override
-  String get set_default => 'Default';
+  String get set_default => 'افتراضي';
 
   @override
-  String get set_layout => 'Document layout';
+  String get set_layout => 'تنسيق المستندات';
 
   @override
-  String get set_hide_par_numbers => 'Hide paragraph numbers';
+  String get set_hide_par_numbers => 'إخفاء أرقام الفقرات';
 
   @override
-  String get set_hide_images => 'Hide illustrations';
+  String get set_hide_images => 'إخفاء الرسوم';
 
   @override
-  String get set_dim_images => 'Dim images in dark mode';
+  String get set_dim_images => 'تعتيم الصور في الوضع الداكن';
 
   @override
-  String get set_video_loop => 'Video repeat';
+  String get set_video_loop => 'تكرار الفيديو';
 
   @override
-  String get set_audio_loop => 'Audio repeat';
+  String get set_audio_loop => 'تكرار الصوت';
 
   @override
-  String get set_loop_one => 'Current track';
+  String get set_loop_one => 'المقطع الحالي';
 
   @override
-  String get set_loop_all => 'Whole list';
+  String get set_loop_all => 'القائمة كلها';
 
   @override
-  String get set_video_volume => 'Video volume';
+  String get set_video_volume => 'مستوى صوت الفيديو';
 
   @override
-  String get set_audio_volume => 'Audio volume';
+  String get set_audio_volume => 'مستوى صوت التسجيلات';
 
   @override
-  String get set_meeting_times => 'Times in the Life and Ministry meeting';
+  String get set_meeting_times => 'أوقات اجتماع الحياة والخدمة';
 
   @override
-  String get common_reset => 'Reset';
+  String get common_reset => 'إعادة الضبط';
 
   @override
-  String get hub_sign_in => 'Sign in with JW Hub';
+  String get hub_sign_in => 'تسجيل الدخول باستخدام JW Hub';
 
   @override
-  String get hub_sign_in_subtitle => 'Profile, events and documents';
+  String get hub_sign_in_subtitle => 'الملف الشخصي والمناسبات والمستندات';
 
   @override
-  String get hub_session_expired => 'Session expired: tap to sign in again';
+  String get hub_session_expired => 'انتهت الجلسة: المس لتسجيل الدخول من جديد';
+
+  @override
+  String get note_open_full_screen => 'فتح الملاحظة بملء الشاشة';
+
+  @override
+  String get fb_new_bug => 'بلاغ جديد عن خلل';
+
+  @override
+  String get fb_new_suggestion => 'اقتراح جديد';
+
+  @override
+  String get fb_new_reply => 'رد جديد';
+
+  @override
+  String get fb_new_comment => 'تعليق جديد';
+
+  @override
+  String get fb_new_like => 'إعجاب جديد';
+
+  @override
+  String get fb_new_comment_like => 'إعجاب بتعليق';
 }

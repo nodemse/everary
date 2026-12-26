@@ -191,23 +191,11 @@ void showAudioPopupMenu(BuildContext context, Publication publication, Document 
     context: context,
     position: position,
     items: <PopupMenuEntry<String>>[
-      // Écouter l'audio
-      AppPopupMenuItem<String>(
-        value: 'listen', // Utilisation de la constante String
-        child: ListTile(
-          dense: true,
-          leading: Icon(JwIcons.play, color: Theme.of(context).primaryColor),
-          title: Text(i18n().action_play_audio),
-        ),
-      ),
-      // Télécharger l'audio
-      AppPopupMenuItem<String>(
-        value: 'download', // Utilisation de la constante String
-        child: ListTile(
-          dense: true,
-          leading: Icon(publication.audiosNotifier.value.elementAt(audioIndex).isDownloadedNotifier.value ? JwIcons.trash : JwIcons.cloud_arrow_down, color: Theme.of(context).primaryColor),
-          title: Text(publication.audiosNotifier.value.elementAt(audioIndex).isDownloadedNotifier.value ? i18n().action_delete_audio : i18n().action_download_audio),
-        ),
+      appPopupMenuItem<String>(value: 'listen', icon: JwIcons.play, title: i18n().action_play_audio),
+      appPopupMenuItem<String>(
+        value: 'download',
+        icon: publication.audiosNotifier.value.elementAt(audioIndex).isDownloadedNotifier.value ? JwIcons.trash : JwIcons.cloud_arrow_down,
+        title: publication.audiosNotifier.value.elementAt(audioIndex).isDownloadedNotifier.value ? i18n().action_delete_audio : i18n().action_download_audio,
       ),
     ],
   );

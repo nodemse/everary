@@ -408,18 +408,8 @@ class _CongregationsPageState extends State<CongregationsPage> {
   }
 
   Widget _buildPopupMenu(BuildContext context, Congregation congregation, bool isDark) {
-    final primary = Theme.of(context).primaryColor;
-
-    AppPopupMenuItem<String> item(String value, IconData icon, String label) {
-      return AppPopupMenuItem(
-        value: value,
-        child: ListTile(
-          leading: Icon(icon, color: primary),
-          title: Text(label),
-          contentPadding: EdgeInsets.zero,
-        ),
-      );
-    }
+    PopupMenuEntry<String> item(String value, IconData icon, String label) =>
+        appPopupMenuItem<String>(value: value, icon: icon, title: label);
 
     return PopupMenuButton<String>(
       useRootNavigator: true,

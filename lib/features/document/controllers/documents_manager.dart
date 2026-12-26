@@ -175,8 +175,9 @@ class DocumentsManager {
   // Initialise les documents spécifiques à la Bible
   Future<void> initializeBibleDocuments() {
     if (online) return Future.value();
-    if (bibleDocumentsInitialized && documents.isNotEmpty)
+    if (bibleDocumentsInitialized && documents.isNotEmpty) {
       return Future.value();
+    }
     return _bibleInitFuture ??= _initializeBibleDocuments();
   }
 

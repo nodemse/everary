@@ -3,7 +3,6 @@ import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/data/models/media/audio.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/data/repositories/publication_repository.dart';
-import 'package:everary/features/audio/controllers/media_player.dart';
 import 'package:everary/shared/actions/audio_actions.dart';
 import 'package:flutter/widgets.dart';
 import 'package:webview_plus/webview_plus.dart';

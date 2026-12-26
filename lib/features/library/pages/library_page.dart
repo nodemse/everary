@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/app_tab_bar.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -296,13 +297,7 @@ class LibraryPageState extends State<LibraryPage> with TickerProviderStateMixin 
         children: [
           ColoredBox(
             color: EveraryThemes.pageBackground(context, isDark ? AppColors.grey121212 : AppColors.white),
-            child: TabBar(
-              controller: controller,
-              isScrollable: true,
-              tabs: [for (final tab in tabs) Tab(text: _tabLabel(tab))],
-              dividerHeight: 1,
-              dividerColor: EverarySettings().isNewDesign ? null : AppColors.grey5B5B5B,
-            ),
+            child: AppTabBar(controller: controller, labels: [for (final tab in tabs) _tabLabel(tab)]),
           ),
           Expanded(
             child: isDesktop()

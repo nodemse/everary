@@ -121,14 +121,14 @@ class SuggestionDecoration extends BoxDecoration {
   /// The width of the suggestion menu from left to right
   final double? width;
 
-  SuggestionDecoration({
+  const SuggestionDecoration({
     this.padding = EdgeInsets.zero,
     this.itemPadding = const EdgeInsets.symmetric(horizontal: 8),
-    Color? color,
-    BoxBorder? border,
-    BorderRadiusGeometry? borderRadius,
-    List<BoxShadow>? boxShadow,
-    Gradient? gradient,
+    super.color,
+    super.border,
+    super.borderRadius,
+    super.boxShadow,
+    super.gradient,
     this.width,
     this.elevation,
     this.hoverColor,
@@ -136,11 +136,6 @@ class SuggestionDecoration extends BoxDecoration {
     this.selectionColor,
     BoxShape? shape = BoxShape.rectangle,
   }) : super(
-            color: color,
-            border: border,
-            borderRadius: borderRadius,
-            boxShadow: boxShadow,
-            gradient: gradient,
             shape: shape ?? BoxShape.rectangle);
 
   SuggestionDecoration merge(SuggestionDecoration? other) {

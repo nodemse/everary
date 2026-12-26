@@ -15,7 +15,6 @@ import 'package:everary/core/api/jw_api.dart';
 import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/core/utils/format_utils.dart';
 import 'package:everary/core/utils/string_utils.dart';
-import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/data/repositories/predication_repository.dart';
 import 'package:everary/data/services/daily_text_service.dart';
 import 'package:everary/data/services/app_data_service.dart';

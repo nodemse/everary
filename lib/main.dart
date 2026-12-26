@@ -17,7 +17,6 @@ import 'package:flutter_chrome_cast/models/ios/ios_cast_options.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
-import 'package:webview_plus/src/webview_plus_environment.dart';
 import 'package:webview_plus/webview_plus.dart';
 
 import 'package:everary/core/utils/user_activity.dart';

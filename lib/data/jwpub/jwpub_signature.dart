@@ -266,8 +266,8 @@ BigInt _mod(BigInt a, BigInt m) {
   return r.isNegative ? r + m : r;
 }
 
-late final BigInt _d = _mod(BigInt.from(-121665) * BigInt.from(121666).modInverse(_p), _p);
-late final BigInt _sqrtM1 = BigInt.two.modPow((_p - BigInt.one) ~/ BigInt.from(4), _p);
+final BigInt _d = _mod(BigInt.from(-121665) * BigInt.from(121666).modInverse(_p), _p);
+final BigInt _sqrtM1 = BigInt.two.modPow((_p - BigInt.one) ~/ BigInt.from(4), _p);
 
 class _Point {
   final BigInt x, y, z, t;
@@ -292,7 +292,7 @@ BigInt? _recoverX(BigInt y, int sign) {
   return x;
 }
 
-late final _Point _g = () {
+final _Point _g = () {
   final gy = _mod(BigInt.from(4) * BigInt.from(5).modInverse(_p), _p);
   final gx = _recoverX(gy, 0)!;
   return _Point(gx, gy, BigInt.one, _mod(gx * gy, _p));

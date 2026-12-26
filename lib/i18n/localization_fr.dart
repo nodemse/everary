@@ -7431,4 +7431,25 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get hub_session_expired =>
       'Session expirée : toucher pour vous reconnecter';
+
+  @override
+  String get note_open_full_screen => 'Ouvrir la note en plein écran';
+
+  @override
+  String get fb_new_bug => 'Nouveau bug signalé';
+
+  @override
+  String get fb_new_suggestion => 'Nouvelle suggestion';
+
+  @override
+  String get fb_new_reply => 'Nouvelle réponse';
+
+  @override
+  String get fb_new_comment => 'Nouveau commentaire';
+
+  @override
+  String get fb_new_like => 'Nouveau « j’aime »';
+
+  @override
+  String get fb_new_comment_like => '« J’aime » sur un commentaire';
 }

@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/dialog_search_field.dart';
 import 'package:everary/features/study/media_picker.dart';
 import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:everary/core/ui/fluent_theme.dart';
@@ -390,7 +391,6 @@ class CollectionPage extends StatelessWidget {
               ('article', i18n().plan_add_article, JwIcons.document_text),
               ('media', i18n().plan_add_media, JwIcons.video),
               ('verse', i18n().col_add_verse, JwIcons.bible_quote),
-              ('text', i18n().col_add_text, JwIcons.text_pencil),
               ('link', i18n().col_add_link, JwIcons.link),
               ('note', i18n().col_add_note, JwIcons.note),
             ])
@@ -414,29 +414,14 @@ class CollectionPage extends StatelessWidget {
     }
 
     if (kind == 'note') {
-      final notes = context.read<NotesController>().getNotes(limit: 100);
-      final note = await showAppDialog<int>(
+      final note = await showAppDialog<Note>(
         context: context,
         titleText: i18n().col_add_note,
-        content: Builder(
-          builder: (dialogContext) => SizedBox(
-            width: 400,
-            height: 350,
-            child: ListView(
-              children: [
-                for (var i = 0; i < notes.length; i++)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
-                    child: _NotePreview(note: notes[i], onTap: () => Navigator.pop(dialogContext, i)),
-                  ),
-              ],
-            ),
-          ),
-        ),
+        content: _NotePicker(notes: context.read<NotesController>().getNotes()),
         buttons: [AppDialogButton(label: i18n().action_cancel_uppercase)],
       );
       if (note == null) return;
-      await _addEntry(guid, noteCollectionData(notes[note]));
+      await _addEntry(guid, noteCollectionData(note));
       return;
     }
 
@@ -445,10 +430,6 @@ class CollectionPage extends StatelessWidget {
       title: i18n().action_add,
       fields: [
         if (kind == 'verse') FormFieldSpec('ref', i18n().mem_reference, required: true),
-        if (kind == 'text') ...[
-          FormFieldSpec('title', i18n().col_source),
-          FormFieldSpec('text', i18n().col_text, kind: FieldKind.multiline, required: true),
-        ],
         if (kind == 'link') ...[
           FormFieldSpec('title', i18n().col_link_title, required: true),
           FormFieldSpec('url', i18n().col_link, required: true),
@@ -748,6 +729,57 @@ class CollectionPage extends StatelessWidget {
 }
 
 /// Une note dans la liste de choix : sa couleur et son texte mis en forme.
+/// Choix d'une note, avec la même barre de recherche que l'historique et les langues.
+class _NotePicker extends StatefulWidget {
+  const _NotePicker({required this.notes});
+  final List<Note> notes;
+
+  @override
+  State<_NotePicker> createState() => _NotePickerState();
+}
+
+class _NotePickerState extends State<_NotePicker> {
+  final TextEditingController _controller = TextEditingController();
+
+  /// Texte cherché de chaque note, préparé une seule fois.
+  late final List<(Note, String)> _notes = [
+    for (final n in widget.notes) (n, '${n.title} ${richNoteToPlainText(n.content ?? '')}'.toLowerCase()),
+  ];
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final query = _controller.text.trim().toLowerCase();
+    final found = [for (final (note, text) in _notes) if (text.contains(query)) note];
+    return SizedBox(
+      height: 420,
+      child: Column(
+        children: [
+          DialogSearchField(controller: _controller, hintText: i18n().search_hint, onChanged: (_) => setState(() {})),
+          const SizedBox(height: AppSpacing.s4),
+          Expanded(
+            child: found.isEmpty
+                ? Center(child: Text(i18n().no_results))
+                : ListView.builder(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              itemCount: found.length,
+              itemBuilder: (context, i) => Padding(
+                padding: const EdgeInsets.symmetric(vertical: AppSpacing.s4),
+                child: _NotePreview(note: found[i], onTap: () => Navigator.of(context).pop(found[i])),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _NotePreview extends StatelessWidget {
   const _NotePreview({required this.note, required this.onTap});
   final Note note;
@@ -758,6 +790,8 @@ class _NotePreview extends StatelessWidget {
     final color = Theme.of(context).brightness == Brightness.dark ? Colors.white : Colors.black;
     return Material(
       color: note.getColor(context),
+      borderRadius: BorderRadius.circular(kRoundedBorderRadius),
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
         child: Padding(

@@ -13555,6 +13555,48 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Session expirée : toucher pour vous reconnecter'**
   String get hub_session_expired;
+
+  /// No description provided for @note_open_full_screen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir la note en plein écran'**
+  String get note_open_full_screen;
+
+  /// No description provided for @fb_new_bug.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau bug signalé'**
+  String get fb_new_bug;
+
+  /// No description provided for @fb_new_suggestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle suggestion'**
+  String get fb_new_suggestion;
+
+  /// No description provided for @fb_new_reply.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle réponse'**
+  String get fb_new_reply;
+
+  /// No description provided for @fb_new_comment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau commentaire'**
+  String get fb_new_comment;
+
+  /// No description provided for @fb_new_like.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau « j’aime »'**
+  String get fb_new_like;
+
+  /// No description provided for @fb_new_comment_like.
+  ///
+  /// In fr, this message translates to:
+  /// **'« J’aime » sur un commentaire'**
+  String get fb_new_comment_like;
 }
 
 class _AppLocalizationsDelegate

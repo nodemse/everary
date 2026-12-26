@@ -63,7 +63,7 @@ class ChronometerPageState extends State<ChronometerPage> {
               child: ListView.separated(
                 controller: _scrollController,
                 itemCount: _service.laps.length,
-                separatorBuilder: (_, __) => Divider(height: 1, color: theme.dividerColor),
+                separatorBuilder: (_, _) => Divider(height: 1, color: theme.dividerColor),
                 itemBuilder: (context, index) {
                   return ListTile(
                     contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),

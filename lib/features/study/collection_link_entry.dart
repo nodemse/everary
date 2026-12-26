@@ -2,6 +2,8 @@ import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/core/logging/app_logger.dart';
+import 'package:everary/core/ui/app_dimens.dart';
+import 'package:everary/features/home/widgets/favorite_document_cover.dart';
 import 'package:everary/core/uri/jworg_uri.dart';
 import 'package:everary/data/databases/catalog_database.dart';
 import 'package:everary/data/databases/mediator_database.dart';
@@ -88,7 +90,23 @@ class _CollectionLinkEntryState extends State<CollectionLinkEntry> {
   Future<Widget?> _document(int documentId, int language) async {
     final publication = await CatalogDatabase().searchPubFromMepsDocumentId(documentId, language);
     if (publication == null) return null;
-    return DocumentTile(publication: publication, mepsDocumentId: documentId, title: widget.title);
+    // La même vignette que sur les favoris : image du document si la publication est là
+    final size = AppDimensions.menuItemHeight();
+    return DocumentTile(
+      publication: publication,
+      mepsDocumentId: documentId,
+      title: widget.title,
+      cover: FavoriteDocumentCover(
+        width: size,
+        height: size,
+        item: {
+          'KeySymbol': publication.keySymbol,
+          'IssueTagNumber': publication.issueTagNumber,
+          'MepsLanguage': publication.mepsLanguage.languageId,
+          'DocumentId': documentId,
+        },
+      ),
+    );
   }
 
   @override

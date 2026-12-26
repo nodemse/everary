@@ -628,8 +628,9 @@ class Publication {
 
   Future<void> remove() async {
     progressNotifier.value = -1;
-    if (documentsManager?.online != true)
+    if (documentsManager?.online != true) {
       await documentsManager?.database.close();
+    }
     await datedTextManager?.database.close();
     documentsManager = null;
     datedTextManager = null;

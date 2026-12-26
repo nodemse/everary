@@ -628,38 +628,10 @@ void showFloatingMenuAtPosition(
   // 4. Créer les éléments de menu (comme dans l'exemple précédent)
   final List<PopupMenuEntry<String>> items = <PopupMenuEntry<String>>[
     for (int i = 0; i < (extraItems?.length ?? 0); i++)
-      AppPopupMenuItem<String>(
-        value: 'extra_$i',
-        child: ListTile(
-          dense: true,
-          leading: Icon(extraItems![i].icon, color: Theme.of(context).primaryColor),
-          title: Text(extraItems[i].label),
-        ),
-      ),
-    AppPopupMenuItem<String>(
-      value: 'save',
-      child: ListTile(
-        dense: true,
-        leading: Icon(JwIcons.cloud_arrow_down, color: Theme.of(context).primaryColor),
-        title: Text(i18n().action_save_image),
-      ),
-    ),
-    AppPopupMenuItem<String>(
-      value: 'share',
-      child: ListTile(
-        dense: true,
-        leading: Icon(JwIcons.share, color: Theme.of(context).primaryColor),
-        title: Text(i18n().action_share_image),
-      ),
-    ),
-    AppPopupMenuItem<String>(
-      value: 'playlist',
-      child: ListTile(
-        dense: true,
-        leading: Icon(JwIcons.list_play, color: Theme.of(context).primaryColor),
-        title: Text(i18n().action_add_to_playlist),
-      ),
-    ),
+      appPopupMenuItem<String>(value: 'extra_$i', icon: extraItems![i].icon, title: extraItems[i].label),
+    appPopupMenuItem<String>(value: 'save', icon: JwIcons.cloud_arrow_down, title: i18n().action_save_image),
+    appPopupMenuItem<String>(value: 'share', icon: JwIcons.share, title: i18n().action_share_image),
+    appPopupMenuItem<String>(value: 'playlist', icon: JwIcons.list_play, title: i18n().action_add_to_playlist),
   ];
 
   // 5. Afficher le menu

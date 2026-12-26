@@ -159,8 +159,9 @@ Future<void> showBibleBookView(
       await showPage(BibleChapterPage(bible: bible, book: bookNumber));
     } else {
       // Pas téléchargée : lecture directe en ligne (le téléchargement se fait avec le nuage)
-      if (!await hasInternetConnection(context: context) || !context.mounted)
+      if (!await hasInternetConnection(context: context) || !context.mounted) {
         return;
+      }
       final data = await ensureOnlinePublication(bible);
       if (data != null) {
         await showPage(
@@ -224,8 +225,9 @@ Future<void> showChapterView(
       );
     } else {
       // Pas téléchargée : lecture directe en ligne (le téléchargement se fait avec le nuage)
-      if (!await hasInternetConnection(context: context) || !context.mounted)
+      if (!await hasInternetConnection(context: context) || !context.mounted) {
         return;
+      }
       if (await ensureOnlinePublication(bible) != null) {
         await showPageBibleChapter(
           bible,
@@ -1411,8 +1413,9 @@ Future<void> _prepareDocumentsManager(
   int mepsDocumentId,
 ) async {
   // Un gestionnaire créé pour la lecture en ligne ne sert pas à une publication téléchargée
-  if (publication.documentsManager?.online == true)
+  if (publication.documentsManager?.online == true) {
     publication.documentsManager = null;
+  }
 
   // 1. On s'assure que le manager existe
   publication.documentsManager ??= DocumentsManager(

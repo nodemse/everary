@@ -358,7 +358,7 @@ class _VerseView extends StatelessWidget {
             Image.asset(
               _kVerseBackgroundAsset,
               fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => const ColoredBox(color: Colors.black),
+              errorBuilder: (_, _, _) => const ColoredBox(color: Colors.black),
             ),
             Transform.translate(
               offset: Offset(0, -h * 0.05),

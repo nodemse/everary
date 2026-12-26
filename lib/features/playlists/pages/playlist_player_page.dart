@@ -116,8 +116,9 @@ Future<VideoPlayerCoreMedia?> resolvePlaylistItem(PlaylistItem item) async {
   // Bornes de découpe
   final Duration? trimStart = _ticksToDuration(item.startTrimOffsetTicks);
   Duration? trimEnd = _ticksToDuration(item.endTrimOffsetTicks);
-  if (trimStart != null && trimEnd != null && trimEnd <= trimStart)
+  if (trimStart != null && trimEnd != null && trimEnd <= trimStart) {
     trimEnd = null;
+  }
 
   final Duration? ticksDuration = _ticksToDuration(item.durationTicks);
   final double durationSeconds = ticksDuration?.inSeconds.toDouble() ?? 0.0;
@@ -143,8 +144,9 @@ Future<VideoPlayerCoreMedia?> resolvePlaylistItem(PlaylistItem item) async {
           _ticksToDuration(marker['DurationTicks'] as int?) ?? Duration.zero;
       final Duration end = start + length;
       if (markersStart == null || start < markersStart) markersStart = start;
-      if (length > Duration.zero && (markersEnd == null || end > markersEnd))
+      if (length > Duration.zero && (markersEnd == null || end > markersEnd)) {
         markersEnd = end;
+      }
     }
 
     final coreMedia = VideoPlayerCoreMedia(
@@ -286,8 +288,9 @@ Future<SignLanguageVideoInfo?> _loadSignLanguageInfo(
                   documentId,
                   languageId,
                 ));
-    if (publication == null || !publication.isDownloadedNotifier.value)
+    if (publication == null || !publication.isDownloadedNotifier.value) {
       return null;
+    }
 
     if (publication.documentsManager == null) {
       publication.documentsManager = isBible

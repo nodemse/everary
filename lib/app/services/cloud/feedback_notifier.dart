@@ -8,9 +8,10 @@ import 'package:everary/app/services/system/notification_service.dart';
 import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/features/feedback/pages/feedback_detail_page.dart';
+import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 
-/// Notifications du forum : « j'aime » et commentaires.
+/// Notifications du forum : nouveaux bugs et suggestions (administrateurs), « j'aime » et commentaires.
 ///
 /// Suit les tables en temps réel tant que l'application tourne, et compare à l'état déjà vu (enregistré) :
 /// ce qui est arrivé pendant que l'application était fermée est signalé à la réouverture.
@@ -88,7 +89,9 @@ class FeedbackNotifier {
     };
     final List<String> commentIds = [for (final c in comments) c['Id'] as String];
 
-    await prefs.setString(_stateKey, jsonEncode({'likes': likes, 'comments': commentIds}));
+    final List<String> feedbackIds = [for (final f in feedbacks) f['Id'] as String];
+
+    await prefs.setString(_stateKey, jsonEncode({'likes': likes, 'comments': commentIds, 'feedbacks': feedbackIds}));
     // Premier passage : on mémorise seulement, sans notifier tout l'historique
     if (old == null) return;
 
@@ -99,6 +102,21 @@ class FeedbackNotifier {
 
     final List<(int, String, String, String)> out = []; // (id, titre, texte, retour)
 
+    // Un état enregistré par une ancienne version ne connaît pas les retours : rien à comparer cette fois
+    final oldFeedbacks = old['feedbacks'] == null ? null : Set<String>.from(old['feedbacks'] as List);
+    if (_isAdmin && oldFeedbacks != null) {
+      for (final f in feedbacks) {
+        final String id = f['Id'] as String;
+        if (oldFeedbacks.contains(id) || f['UserId'] == me) continue;
+        out.add((
+          'new$id'.hashCode & 0x7fffffff,
+          f['Type'] == 'suggestion' ? i18n().fb_new_suggestion : i18n().fb_new_bug,
+          '${f['Title']}',
+          id,
+        ));
+      }
+    }
+
     for (final c in comments) {
       final String id = c['Id'] as String;
       if (oldComments.contains(id) || c['UserId'] == me) continue;
@@ -108,7 +126,7 @@ class FeedbackNotifier {
       if (!_isAdmin && f['UserId'] != me && !replyToMe) continue;
       out.add((
         id.hashCode & 0x7fffffff,
-        replyToMe ? 'Nouvelle réponse' : 'Nouveau commentaire',
+        replyToMe ? i18n().fb_new_reply : i18n().fb_new_comment,
         '${f['Title']} : ${c['Content']}',
         f['Id'] as String,
       ));
@@ -124,10 +142,10 @@ class FeedbackNotifier {
     }
 
     for (final f in feedbacks) {
-      likeNotice(f, 'f${f['Id']}', f['Id'] as String, 'Nouveau « j\'aime »', '${f['Title']}');
+      likeNotice(f, 'f${f['Id']}', f['Id'] as String, i18n().fb_new_like, '${f['Title']}');
     }
     for (final c in comments) {
-      likeNotice(c, 'c${c['Id']}', c['FeedbackId'] as String, '« J\'aime » sur un commentaire', '${c['Content']}');
+      likeNotice(c, 'c${c['Id']}', c['FeedbackId'] as String, i18n().fb_new_comment_like, '${c['Content']}');
     }
 
     for (final n in out.take(_maxAtOnce)) {

@@ -7,7 +7,6 @@ import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart' show compute;
 import 'package:html/parser.dart' as html_parser;
 import 'package:intl/intl.dart';
-import 'package:everary/core/api/api_service.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 

@@ -329,7 +329,7 @@ class _MarkerListPanelState extends State<MarkerListPanel> {
           width: 56,
           height: 56,
           fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => placeholder(),
+          errorBuilder: (_, _, _) => placeholder(),
         );
       }
       // Image réseau de la publication : mise en cache comme partout ailleurs

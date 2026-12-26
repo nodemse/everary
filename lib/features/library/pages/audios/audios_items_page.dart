@@ -4,7 +4,6 @@ import 'package:everary/features/widgets/services/home_widget_service.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
-import 'package:flutter/rendering.dart';
 import 'package:media_kit/media_kit.dart' as mk;
 
 import 'package:everary/app/shell/app_page.dart';

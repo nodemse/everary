@@ -811,8 +811,9 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
   /// Charge le contenu de la Home une seule fois, et seulement si l'app est autorisée.
   void _startContentLoad() {
     if (_contentLoadStarted ||
-        AppConfigService().access.value != AppAccess.allowed)
+        AppConfigService().access.value != AppAccess.allowed) {
       return;
+    }
     _contentLoadStarted = true;
     AppDataService().loadAllContentData().catchError(
       (e) => AppLogger.logger.e("Erreur lors du chargement des données: $e"),

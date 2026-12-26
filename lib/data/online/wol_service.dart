@@ -598,11 +598,12 @@ class WolClient {
 
     // Chapitre de Bible : /wol/b/r30/lp-f/<pub>/<livre>/<chapitre>
     final b = RegExp(r'^/wol/b/[^/]+/[^/]+/[^/]+/(\d+)/(\d+)$').firstMatch(p);
-    if (b != null)
+    if (b != null) {
       return WolRef(
         bookNumber: int.parse(b.group(1)!),
         chapterNumber: int.parse(b.group(2)!),
       );
+    }
 
     return const WolRef();
   }
@@ -1168,8 +1169,9 @@ class WolClient {
       return await _fetchResponseJson(path);
     } catch (e) {
       // Introduction / vue d'ensemble d'un livre biblique : page HTML sans JSON
-      if (cleanPath(path).contains('/wol/bibledocument/'))
+      if (cleanPath(path).contains('/wol/bibledocument/')) {
         return _responseFromHtml(path);
+      }
       rethrow;
     }
   }
@@ -1304,7 +1306,7 @@ class WolClient {
   }
 
   String _defaultClass() =>
-      'document html5 jwac showRuby ml-${language.symbol} ms-${language.script!.internalName} dir-${language.isRtl ? 'rtl' : 'ltr'}';
+      'document html5 jwac showRuby ml-${language.symbol} ms-${language.script.internalName} dir-${language.isRtl ? 'rtl' : 'ltr'}';
 
   WolPage _toPage(
     String path,
@@ -1487,8 +1489,9 @@ class WolClient {
         );
       }
       final bg = el.attributes['data-bg-image'];
-      if (bg != null && bg.startsWith('/'))
+      if (bg != null && bg.startsWith('/')) {
         el.attributes['data-bg-image'] = '$wolOrigin$bg';
+      }
     }
 
     // Couvertures de vidéos video.js (<div class="vjs-poster" style="background-image: url(...)">) :
@@ -1542,8 +1545,9 @@ class WolClient {
       if (a.attributes.containsKey('data-video') ||
           href.isEmpty ||
           href.startsWith('#') ||
-          href.startsWith('javascript:'))
+          href.startsWith('javascript:')) {
         continue;
+      }
       if (!(href.startsWith('/') || href.contains('wol.jw.org'))) continue;
 
       // Versets (/wol/bc/...) compris : tout passe par jwpub://p/wol (fetchExtractPublication).
@@ -1706,8 +1710,9 @@ class WolClient {
     final sections = <WolSection>[];
     var current = WolSection('');
     void closeSection() {
-      if (current.items.isNotEmpty || current.title.isNotEmpty)
+      if (current.items.isNotEmpty || current.title.isNotEmpty) {
         sections.add(current);
+      }
     }
 
     // Grille de numéros (ex. numéros d'une revue)
@@ -1735,8 +1740,9 @@ class WolClient {
         final i = txt.indexOf('. ');
         if (i > 0) {
           final num = txt.substring(0, i);
-          if (int.tryParse(num) != null)
+          if (int.tryParse(num) != null) {
             playlist.putIfAbsent(num, () => txt.substring(i + 2));
+          }
         }
       }
 

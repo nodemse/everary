@@ -3,9 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:everary/features/home/widgets/home_section_title.dart';
 
 import 'package:everary/core/ui/app_dimens.dart';
-import 'package:everary/core/ui/icons.dart';
-import 'package:everary/core/ui/theme_extensions.dart';
-import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/data/services/app_data_service.dart';
 import 'package:everary/features/home/tabs/frequently_used_page.dart';
 import 'package:everary/features/home/widgets/square_publication_item.dart';

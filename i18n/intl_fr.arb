@@ -2234,5 +2234,12 @@
   "common_reset": "Réinitialiser",
   "hub_sign_in": "Se connecter avec JW Hub",
   "hub_sign_in_subtitle": "Profil, événements et documents",
-  "hub_session_expired": "Session expirée : toucher pour vous reconnecter"
+  "hub_session_expired": "Session expirée : toucher pour vous reconnecter",
+  "note_open_full_screen": "Ouvrir la note en plein écran",
+  "fb_new_bug": "Nouveau bug signalé",
+  "fb_new_suggestion": "Nouvelle suggestion",
+  "fb_new_reply": "Nouvelle réponse",
+  "fb_new_comment": "Nouveau commentaire",
+  "fb_new_like": "Nouveau « j’aime »",
+  "fb_new_comment_like": "« J’aime » sur un commentaire"
 }

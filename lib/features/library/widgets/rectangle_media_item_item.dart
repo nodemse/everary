@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/media_duration_badge.dart';
 import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:everary/features/settings/personalization.dart';
 import 'package:everary/features/library/widgets/rectangle_publication_item.dart' show ThumbnailRow;
@@ -295,27 +296,7 @@ class RectangleMediaItemItem extends StatelessWidget {
               PositionedDirectional(
                 top: 0,
                 start: 0,
-                child: Container(
-                  color: AppColors.black.withValues(alpha: 0.8),
-                  padding: const EdgeInsets.only(left: AppSpacing.s2, right: AppSpacing.s4, top: AppSpacing.s2, bottom: AppSpacing.s2),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      media is Audio 
-                      ? Icon(JwIcons.headphones__simple, size: 8, color: AppColors.white) 
-                      : const Icon(Icons.play_arrow, size: 8, color: AppColors.white),
-                      const SizedBox(width: AppSpacing.s5),
-                      Text(
-                        formatDuration(media.duration),
-                        style: const TextStyle(
-                          color: AppColors.white, 
-                          fontSize: 10.5,
-                          height: 1.1,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                child: MediaDurationBadge(label: formatDuration(media.duration), audio: media is Audio),
               ),
 
               // Menu contextuel

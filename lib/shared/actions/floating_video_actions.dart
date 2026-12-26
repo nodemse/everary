@@ -1,7 +1,6 @@
 import 'package:everary/app/services/media/media_kit_setup.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart' as mk;
-import 'package:media_kit_video/media_kit_video.dart' show VideoController;
 
 import 'package:everary/app/services/media/floating_playback_controller.dart';
 import 'package:everary/app/services/system/global_key_service.dart';

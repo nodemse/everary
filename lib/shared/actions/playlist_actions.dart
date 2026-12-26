@@ -598,8 +598,9 @@ Future<void> importPlaylist(BuildContext context) async {
       context,
       filePath: filePath,
       expectedExtensions: ['jwlplaylist'],
-    ))
+    )) {
       continue;
+    }
 
     BuildContext? dialogContext;
     try {

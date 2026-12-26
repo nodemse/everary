@@ -1344,6 +1344,7 @@ class JwApi {
     'snippet':  item['snippet']       ?? '',
     'context':  item['context']       ?? '',
     'lank':     item['lank']          ?? '',
+    'duration': item['duration']      ?? '',
     'imageUrl': item['image']?['url'] ?? '',
     'links':    item['links']         ?? {},
     'deepLinks':item['deepLinks']     ?? [],

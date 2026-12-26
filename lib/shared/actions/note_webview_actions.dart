@@ -13,7 +13,6 @@ import 'package:webview_plus/webview_plus.dart';
 import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
-import 'package:everary/core/uri/jworg_uri.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/import_actions.dart';
 import 'package:everary/shared/dialogs/app_dialogs.dart';

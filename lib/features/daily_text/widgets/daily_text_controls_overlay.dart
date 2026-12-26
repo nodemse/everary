@@ -27,7 +27,6 @@ import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/dialogs/app_dialogs.dart';
 import 'package:everary/shared/dialogs/language_dialogs.dart';
-import 'package:everary/shared/dialogs/qr_code_dialog.dart';
 import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
 
 class DailyTextControlsOverlay extends StatefulWidget {
@@ -296,7 +295,7 @@ class DailyTextControlsOverlayState extends State<DailyTextControlsOverlay> {
                             subtitle: widget.publication.getTitle(),
                             imageUrl: widget.publication.imageSqr ?? '',
                             icon: widget.publication.category.icon,
-                            link: current!.share(hide: true),
+                            link: current.share(hide: true),
                           );
                         },
                       ),

@@ -252,8 +252,9 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
   /// Doit-on lancer la lecture automatiquement après l'ouverture d'un média ?
   bool _shouldAutoPlay() {
     if (_lastPosition != null) return _wasPlaying; // changement de résolution
-    if (_restarting)
+    if (_restarting) {
       return true; // répétition / relecture : toujours en lecture
+    }
     return !_startPaused; // 0 = lecture, depuis le début, quelle que soit l'action de fin précédente
   }
 
@@ -801,8 +802,9 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
   bool get _isPageActive {
     if (!mounted) return false;
     if (GlobalKeyService.mainPageKey.currentState?.isVideoFloating.value ??
-        false)
+        false) {
       return false;
+    }
     return ModalRoute.of(context)?.isCurrent ?? true;
   }
 
@@ -995,8 +997,9 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
       _wasPlaying = _player.state.playing;
     } else if (_onlineIsPubMedia) {
       if (file.title != null) _titleNotifier.value = file.title!;
-      if (file.duration != null)
+      if (file.duration != null) {
         _durationNotifier.value = Duration(seconds: file.duration!.toInt());
+      }
     }
 
     await playOnlineVideo(file.url);
@@ -1620,78 +1623,34 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
   String _buildResolutionLabel() =>
       '${i18n().message_select_video_size_title} · ${_currentResolutionNotifier.value}';
 
-  AppPopupMenuItem<double> _speedItem(double speed) {
-    return AppPopupMenuItem<double>(
-      value: speed,
-      child: menuRow(JwIcons.play, ValueListenableBuilder<double>(
-        valueListenable: _speedNotifier,
-        builder: (context, currentSpeed, _) {
-          final bool isSelected = speed == currentSpeed;
-          return Text(
-            speed == 1.0
-                ? i18n().label_playback_speed_normal(1.0)
-                : '${speed.toStringAsFixed(1).replaceAll('.', ',')}x',
-            style: TextStyle(
-              color: isSelected
-                  ? Theme.of(context).primaryColor
-                  : Theme.of(context).brightness == Brightness.dark
-                  ? AppColors.white
-                  : AppColors.black,
-              fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-            ),
-          );
-        },
+  /// Choix d'un sous-menu : même icône que l'entrée qui l'ouvre, valeur courante en gras et en couleur.
+  AppPopupMenuItem<T> _choiceItem<T>(T value, IconData icon, String label, ValueListenable<T> current) {
+    return AppPopupMenuItem<T>(
+      value: value,
+      child: menuRow(icon, ValueListenableBuilder<T>(
+        valueListenable: current,
+        builder: (context, selected, _) => Text(
+          label,
+          style: selected == value
+              ? TextStyle(color: Theme.of(context).primaryColor, fontWeight: FontWeight.bold)
+              : TextStyle(color: Theme.of(context).brightness == Brightness.dark ? AppColors.white : AppColors.black),
+        ),
       )),
     );
   }
 
-  AppPopupMenuItem<String> _resolutionItem(String resolution) {
-    return AppPopupMenuItem<String>(
-      value: resolution,
-      child: menuRow(JwIcons.video, ValueListenableBuilder<String>(
-        valueListenable: _currentResolutionNotifier,
-        builder: (context, currentRes, _) {
-          return Text(
-            resolution,
-            style: TextStyle(
-              color: currentRes == resolution
-                  ? Theme.of(context).primaryColor
-                  : Theme.of(context).brightness == Brightness.dark
-                  ? AppColors.white
-                  : AppColors.black,
-              fontWeight: currentRes == resolution
-                  ? FontWeight.bold
-                  : FontWeight.normal,
-            ),
-          );
-        },
-      )),
-    );
-  }
+  AppPopupMenuItem<double> _speedItem(double speed) => _choiceItem(
+    speed,
+    JwIcons.speedometer,
+    speed == 1.0 ? i18n().label_playback_speed_normal(1.0) : '${speed.toStringAsFixed(1).replaceAll('.', ',')}x',
+    _speedNotifier,
+  );
 
-  AppPopupMenuItem<int> _loopItem(int loopMode) {
-    return AppPopupMenuItem<int>(
-      value: loopMode,
-      child: menuRow(JwIcons.arrows_loop, ValueListenableBuilder<int>(
-        valueListenable: _currentLoopModeNotifier,
-        builder: (context, currentLoop, _) {
-          return Text(
-            _getLoopText(loopMode),
-            style: TextStyle(
-              color: currentLoop == loopMode
-                  ? Theme.of(context).primaryColor
-                  : Theme.of(context).brightness == Brightness.dark
-                  ? AppColors.white
-                  : AppColors.black,
-              fontWeight: currentLoop == loopMode
-                  ? FontWeight.bold
-                  : FontWeight.normal,
-            ),
-          );
-        },
-      )),
-    );
-  }
+  AppPopupMenuItem<String> _resolutionItem(String resolution) =>
+      _choiceItem(resolution, JwIcons.video_encoding, resolution, _currentResolutionNotifier);
+
+  AppPopupMenuItem<int> _loopItem(int loopMode) =>
+      _choiceItem(loopMode, JwIcons.arrows_loop, _getLoopText(loopMode), _currentLoopModeNotifier);
 
   Future<void> _showResolutionMenu(BuildContext btnContext) async {
     if (_onlineFiles.isEmpty) {
@@ -1975,8 +1934,9 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
                       onSaved: () async {
                         // Recharge l'élément pour appliquer la nouvelle découpe.
                         final resolved = await resolvePlaylistItem(item);
-                        if (resolved != null && mounted)
+                        if (resolved != null && mounted) {
                           await loadMedia(resolved);
+                        }
                       },
                     ),
                   );
@@ -2099,8 +2059,9 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
       if (!mounted) return;
       final state = GlobalKeyService.mainPageKey.currentState;
       state?.toggleNavBarTransparent(!stacked);
-      if (stacked)
+      if (stacked) {
         state?.toggleNavBarVisibility(_controlsVisibleNotifier.value);
+      }
     });
   }
 
@@ -2273,8 +2234,9 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
                             child: ValueListenableBuilder<bool>(
                               valueListenable: _subtitlesEnabledNotifier,
                               builder: (context, subsEnabled, _) {
-                                if (!subsEnabled)
+                                if (!subsEnabled) {
                                   return const SizedBox.shrink();
+                                }
 
                                 return ValueListenableBuilder<bool>(
                                   valueListenable: _controlsVisibleNotifier,
@@ -2923,8 +2885,9 @@ class VideoPlayerCoreState extends State<VideoPlayerCore> {
                 final bool showEndAction =
                     queue != null && queue.supportsEndAction;
 
-                if (!controlsVisible || (!showNext && !showEndAction))
+                if (!controlsVisible || (!showNext && !showEndAction)) {
                   return const SizedBox.shrink();
+                }
 
                 return PositionedDirectional(
                   top: kToolbarHeight + AppDimensions.getTopPadding() + 4,

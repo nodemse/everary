@@ -7,7 +7,6 @@ import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
-import 'package:everary/core/ui/theme_extensions.dart';
 import 'package:everary/data/models/media/media.dart';
 import 'package:everary/data/services/app_data_service.dart';
 import 'package:everary/data/services/whats_new_service.dart';

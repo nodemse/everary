@@ -64,6 +64,9 @@ class DocumentTile extends StatefulWidget {
   /// Icône quand le document n'a pas d'image.
   final IconData? fallbackIcon;
 
+  /// Vignette toute faite, à la place de [imagePath] (favoris, collections).
+  final Widget? cover;
+
   const DocumentTile({
     super.key,
     required this.publication,
@@ -80,6 +83,7 @@ class DocumentTile extends StatefulWidget {
     this.qrTitle,
     this.isWorkship = false,
     this.fallbackIcon,
+    this.cover,
   });
 
   @override
@@ -187,8 +191,9 @@ class _DocumentTileState extends State<DocumentTile> {
                             child: Stack(
                               fit: StackFit.expand,
                               children: [
+                                if (widget.cover != null) widget.cover!,
                                 // Pas d'image (Introduction, Sommaire...) : icône de document, comme sur jw.org
-                                if (!hasImageFile)
+                                if (widget.cover == null && !hasImageFile)
                                   Center(
                                     child: Icon(
                                       widget.fallbackIcon ?? JwIcons.document_text,
@@ -196,7 +201,7 @@ class _DocumentTileState extends State<DocumentTile> {
                                       size: itemHeight * 0.5,
                                     ),
                                   ),
-                                if (hasImageFile)
+                                if (widget.cover == null && hasImageFile)
                                   Image.file(
                                     File(widget.imagePath!),
                                     fit: BoxFit.cover,

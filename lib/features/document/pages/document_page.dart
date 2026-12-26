@@ -1,3 +1,5 @@
+import 'package:everary/app/services/system/deeplink_service.dart';
+import 'package:everary/shared/actions/note_menu.dart';
 import 'package:everary/features/jwhub/jwhub_docs_api.dart';
 import 'package:everary/features/jwhub/jwhub_docs_page.dart';
 import 'package:everary/features/jwhub/jwhub_reader.dart';
@@ -99,7 +101,6 @@ import 'package:everary/shared/dialogs/download_dialogs.dart';
 import 'package:everary/shared/dialogs/language_dialogs.dart';
 import 'package:everary/shared/dialogs/publication_dialogs.dart';
 import 'package:everary/shared/widgets/loading_widget.dart';
-import 'package:everary/shared/widgets/app_popup_menu_item.dart';
 import 'package:everary/shared/actions/note_webview_actions.dart';
 
 class DocumentPage extends StatefulWidget {
@@ -491,8 +492,9 @@ class DocumentPageState extends State<DocumentPage>
       }
 
       if (MediaPlayer().player.state.playlist.index < 0 ||
-          MediaPlayer().player.state.playlist.medias.isEmpty)
+          MediaPlayer().player.state.playlist.medias.isEmpty) {
         return;
+      }
 
       // La lecture vocale suit elle-même le texte
       final playing = MediaPlayer().player.state.playlist;
@@ -659,8 +661,9 @@ class DocumentPageState extends State<DocumentPage>
     }
 
     if (loadingKey.currentState == null ||
-        loadingKey.currentState!.isLoadingPage)
+        loadingKey.currentState!.isLoadingPage) {
       return;
+    }
 
     // SÉCURITÉ : S'assurer que le notifier d'audios contient bien des éléments
     if (widget.publication.audiosNotifier.value.isEmpty) return;
@@ -1004,8 +1007,9 @@ class DocumentPageState extends State<DocumentPage>
         if (url == null ||
             (!url.contains('/wol/mp/') &&
                 el.attributes['data-img-large-src'] == null &&
-                el.attributes['data-jworg-image'] == null))
+                el.attributes['data-jworg-image'] == null)) {
           continue;
+        }
       } else {
         final m = RegExp(
           r'url\((?:&quot;|"|\x27)?([^)"\x27]+?)(?:&quot;|"|\x27)?\)',
@@ -1131,6 +1135,7 @@ class DocumentPageState extends State<DocumentPage>
         'Lien d’article JW.ORG impossible à ouvrir : $url',
         error: e,
       );
+      await openInBrowser(url);
       return null;
     }
   }
@@ -1486,8 +1491,9 @@ class DocumentPageState extends State<DocumentPage>
     final book = page.book;
     final chapter = page.firstChapter;
     final first = page.firstVerse;
-    if (book == null || chapter == null || first == null)
+    if (book == null || chapter == null || first == null) {
       return {'blockRanges': [], 'notes': []};
+    }
 
     final lastChapter = page.lastChapter ?? chapter;
     final last = page.lastVerse ?? first;
@@ -2899,8 +2905,9 @@ class DocumentPageState extends State<DocumentPage>
         final guid = s['UserMarkGuid'] as String;
         if (_blockRangesController.blockRanges.any(
           (b) => b.userMarkGuid == guid,
-        ))
+        )) {
           return false;
+        }
         final Location? target = locationFromJs(s['Location']);
         await _blockRangesController.addBlockRanges(
           guid,
@@ -3025,128 +3032,9 @@ class DocumentPageState extends State<DocumentPage>
     controller.addJavaScriptHandler(
       handlerName: 'openNoteMenu',
       callback: (args) async {
-        final String guid = args[0]['Guid'];
-        Note? note = _notesController.getNoteByGuid(guid);
-        final double dx = (args[0]['x'] as num).toDouble();
-        final double dy = (args[0]['y'] as num).toDouble();
-
-        if (note == null) return null;
-
-        // Définir l'emplacement où afficher le menu basé sur le clic JS
-        final RenderBox overlay =
-            Overlay.of(context).context.findRenderObject() as RenderBox;
-        final RelativeRect position = RelativeRect.fromRect(
-          Rect.fromLTWH(dx, dy, 0, 0),
-          Offset.zero & overlay.size,
-        );
-
-        // null tant qu'aucun choix n'est fait : menu fermé sans rien changer => le JS ne recharge rien
-        Map<String, dynamic>? resultToReturn;
-        final int originalColorIndex = note.colorIndex;
-
-        await showMenu<String>(
-          context: context,
-          useRootNavigator: true,
-          position: position,
-          items: [
-            // 0. Option Modifier : passe la carte de la note en mode édition (barre d'outils riche, catégories)
-            // Style compact Fluent (appPopupMenuItem) : le menu se ferme tout seul après onTap.
-            appPopupMenuItem<String>(
-              value: 'edit',
-              icon: JwIcons.pencil,
-              title: 'Modifier', // TODO : remplacer par la clé i18n « modifier » de l'app
-              onTap: () {
-                resultToReturn = {'Edit': true, 'Guid': guid};
-              },
-            ),
-
-            // Ouvrir la note en plein écran (NotePage)
-            appPopupMenuItem<String>(
-              value: 'fullscreen',
-              icon: JwIcons.arrows_outward,
-              title: 'Ouvrir la note en plein écran', // fr uniquement (pas de clé i18n)
-              onTap: () {
-                resultToReturn = {'OpenFull': true, 'Guid': guid};
-              },
-            ),
-
-            // 1. Option Supprimer
-            appPopupMenuItem<String>(
-              value: 'delete',
-              icon: JwIcons.trash,
-              title: i18n().action_delete,
-              onTap: () {
-                // On vide le guid
-                note.guid = '';
-
-                // On prépare l'objet map mis à jour à renvoyer au handler JS
-                resultToReturn = note.toMap();
-
-                note.guid = guid;
-              },
-            ),
-
-            // 2. Option Changer la couleur avec un peu d'espace (padding)
-            AppPopupMenuItem<String>(
-              enabled: false, // Empêche de fermer le menu au clic
-              padding: const EdgeInsets.fromLTRB(
-                12,
-                8, // 8 en haut : décolle la grille de « Supprimer »
-                12,
-                12,
-              ), // 0 en haut (top), 12 à gauche, droite et en bas
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // Grille des 9 couleurs disposées proprement
-                  SizedBox(
-                    width: 180, // Limite la largeur pour forcer un retour à la ligne
-                    child: Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: List.generate(9, (index) {
-                        return GestureDetector(
-                          onTap: () {
-                            // Même couleur que l'actuelle : on ferme simplement le menu, sans rien renvoyer
-                            if (index != originalColorIndex) {
-                              setState(() {
-                                note.colorIndex = index;
-                              });
-                              resultToReturn = note.toMap();
-                            }
-                            Navigator.of(
-                              context,
-                              rootNavigator: true,
-                            ).pop(); // Ferme proprement le menu root
-                          },
-                          child: Container(
-                            width: 28,
-                            height: 28,
-                            decoration: BoxDecoration(
-                              color: note.getIndicatorColor(
-                                context,
-                                colorId: index,
-                              ),
-                              border: Border.all(
-                                color: note.colorIndex == index
-                                    ? Colors.white
-                                    : Colors.transparent,
-                                width: 2,
-                              ),
-                            ),
-                          ),
-                        );
-                      }),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        );
-
-        return resultToReturn;
+        final Note? note = _notesController.getNoteByGuid(args[0]['Guid'] as String);
+        if (note == null || !mounted) return null;
+        return showNoteMenu(context, note, Offset((args[0]['x'] as num).toDouble(), (args[0]['y'] as num).toDouble()));
       },
     );
 
@@ -3341,6 +3229,16 @@ class DocumentPageState extends State<DocumentPage>
           }
           final jwOrgUrl = JwOrgClient.parseArticleLink(href);
           if (jwOrgUrl != null) {
+            // Vidéo ou audio : le lien ouvre le lecteur, ce n'est pas un article
+            if (jwOrgUrl.queryParameters.containsKey('lank')) {
+              await _closeDialogsIfPortrait();
+              // Sans langue dans le lien, c'est celle de la publication affichée
+              await DeeplinkService().processJwOrgUrl(jwOrgUrl.replace(queryParameters: {
+                'wtlocale': widget.publication.mepsLanguage.symbol,
+                ...jwOrgUrl.queryParameters,
+              }).toString());
+              return null;
+            }
             return await _openJwOrgArticleLink(jwOrgUrl);
           }
           if (href.startsWith('$wolLinkPrefix/wol/')) {
@@ -3700,8 +3598,9 @@ class DocumentPageState extends State<DocumentPage>
     controller.addJavaScriptHandler(
       handlerName: 'fetchResearchGuideStatus',
       callback: (args) async {
-        if (widget.publication.documentsManager!.online)
+        if (widget.publication.documentsManager!.online) {
           return {'needsDownload': false};
+        }
         try {
           final guide = await _findResearchGuide();
           return {

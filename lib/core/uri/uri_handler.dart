@@ -8,13 +8,13 @@ import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/core/uri/jworg_uri.dart';
 import 'package:everary/data/databases/catalog_database.dart';
-import 'package:everary/data/databases/mediator_database.dart';
 import 'package:everary/data/meps/meps_languages.dart';
 import 'package:everary/data/models/media/audio.dart';
 import 'package:everary/data/models/media/media.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/data/repositories/publication_repository.dart';
 import 'package:everary/features/bible/pages/bible_chapter_page.dart';
+import 'package:everary/features/study/media_picker.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 
 Future<void> handleUri(JwOrgUri uri, {BuildContext? currentContext, bool openInCurrentContext = false}) async {
@@ -27,17 +27,16 @@ Future<void> handleUri(JwOrgUri uri, {BuildContext? currentContext, bool openInC
   try {
     if (uri.isPublication) {
       Publication? publication = await CatalogDatabase().searchPub(uri.pub!, uri.issue!, uri.wtlocale);
-      if (publication != null) {
-        if (!openInCurrentContext) {
-          GlobalKeyService.mainPageKey.currentState!.changeNavBarIndex(0);
-        }
-        // showMenu ouvre directement le document pour une publication à document unique
-        publication.showMenu(context);
+      if (publication == null) return await _openOutside(uri);
+      if (!openInCurrentContext) {
+        GlobalKeyService.mainPageKey.currentState!.changeNavBarIndex(0);
       }
+      // showMenu ouvre directement le document pour une publication à document unique
+      publication.showMenu(context);
     }
     else if (uri.isDocument) {
       int? mepsLanguageId = MepsLanguages.fromSymbol(uri.wtlocale)?.languageId;
-      if (mepsLanguageId == null) return;
+      if (mepsLanguageId == null) return await _openOutside(uri);
 
       int? startParagraphId;
       int? endParagraphId;
@@ -69,7 +68,7 @@ Future<void> handleUri(JwOrgUri uri, {BuildContext? currentContext, bool openInC
     }
     else if (uri.isBibleBook) {
       Publication? biblePub = PublicationRepository().getLookUpBible();
-      if (biblePub == null) return;
+      if (biblePub == null) return await _openOutside(uri);
 
       if (!openInCurrentContext) {
         GlobalKeyService.mainPageKey.currentState!.changeNavBarIndex(1, goToFirstPage: true);
@@ -110,7 +109,7 @@ Future<void> handleUri(JwOrgUri uri, {BuildContext? currentContext, bool openInC
       }
 
       Publication? biblePub = PublicationRepository().getLookUpBible();
-      if (biblePub == null) return;
+      if (biblePub == null) return await _openOutside(uri);
 
       if (!openInCurrentContext) {
         GlobalKeyService.mainPageKey.currentState!.changeNavBarIndex(1, goToFirstPage: true);
@@ -141,9 +140,10 @@ Future<void> handleUri(JwOrgUri uri, {BuildContext? currentContext, bool openInC
         }
       }
 
-      Media? media = await MediatorDatabase().getMediaItemFromLank(uri.lank!, uri.wtlocale);
+      // Catalogue local d'abord ; une vidéo pas encore synchronisée est demandée au serveur
+      Media? media = await resolveMediaLink(uri.lank!, uri.wtlocale.isEmpty ? EverarySettings().libraryLanguage.value.symbol : uri.wtlocale);
 
-      if (media == null) return;
+      if (media == null) return await _openOutside(uri);
 
       if(media is Audio) {
         media.showPlayer(context, initialPosition: startTime);
@@ -163,7 +163,7 @@ Future<void> handleUri(JwOrgUri uri, {BuildContext? currentContext, bool openInC
       // Si Publication a un champ 'id' ou 'symbol' à tester
       Publication? dailyTextPub = dayPubs.firstWhereOrNull((p) => p.keySymbol.contains('es')); // ou p.symbol, p.title, etc.
 
-      if (dailyTextPub == null) return;
+      if (dailyTextPub == null) return await _openOutside(uri);
 
       if (!openInCurrentContext) {
         GlobalKeyService.mainPageKey.currentState!.changeNavBarIndex(0, goToFirstPage: true);
@@ -183,11 +183,23 @@ Future<void> handleUri(JwOrgUri uri, {BuildContext? currentContext, bool openInC
       }
     }
     else {
-      // ouvrir le lien
-      await launchUrl(Uri.parse(uri.toString()));
+      await _openOutside(uri);
     }
   }
   catch (e) {
     AppLogger.logger.e('Erreur lors du traitement de l\'URI: $uri -> $e');
+    await _openOutside(uri);
+  }
+}
+
+/// Ce que l'application ne sait pas afficher s'ouvre dans le navigateur.
+Future<void> _openOutside(JwOrgUri uri) => openInBrowser(Uri.parse(uri.toString()));
+
+Future<bool> openInBrowser(Uri url) async {
+  try {
+    return await launchUrl(url, mode: LaunchMode.externalApplication);
+  } catch (e) {
+    AppLogger.logger.w('Impossible d\'ouvrir $url : $e');
+    return false;
   }
 }

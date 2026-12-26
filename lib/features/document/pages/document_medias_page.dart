@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/media_duration_badge.dart';
 import 'package:everary/shared/widgets/item_menu.dart';
 import 'dart:core';
 
@@ -124,8 +125,9 @@ class _DocumentMediasViewState extends State<DocumentMediasView> {
       'DocumentExtract',
     );
 
-    if (!hasRefParagraphOrdinal || !hasRefMepsDocumentId || !hasDocumentExtract)
+    if (!hasRefParagraphOrdinal || !hasRefMepsDocumentId || !hasDocumentExtract) {
       return;
+    }
 
     try {
       List<Map<String, dynamic>> response = await databasePub.rawQuery(
@@ -198,8 +200,9 @@ class _DocumentMediasViewState extends State<DocumentMediasView> {
                 'publication': publicationPubExtract,
               });
             }
-            if (publicationPubExtract.documentsManager == null)
+            if (publicationPubExtract.documentsManager == null) {
               await databaseExtract.close();
+            }
           }
         }
       }
@@ -487,36 +490,7 @@ class _DocumentMediasViewState extends State<DocumentMediasView> {
                   PositionedDirectional(
                     top: 0,
                     start: 0,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: AppColors.black.withValues(alpha: 0.85),
-                      ),
-                      padding: const EdgeInsetsDirectional.only(
-                        start: AppSpacing.s2,
-                        end: AppSpacing.s4,
-                        top: AppSpacing.s2,
-                        bottom: AppSpacing.s2,
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(
-                            Icons.play_arrow,
-                            size: 8,
-                            color: AppColors.white,
-                          ),
-                          const SizedBox(width: AppSpacing.s5),
-                          Text(
-                            formatDuration(video.duration),
-                            style: const TextStyle(
-                              color: AppColors.white,
-                              fontSize: 10.5,
-                              height: 1.1,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                    child: MediaDurationBadge(label: formatDuration(video.duration), audio: false),
                   ),
                   ValueListenableBuilder<bool>(
                     valueListenable: video.isDownloadedNotifier,

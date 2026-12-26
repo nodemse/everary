@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:html/parser.dart';
 import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/core/utils/network_utils.dart';

@@ -137,8 +137,9 @@ Future<Map<String, dynamic>> fetchChapterInfo(
 
   try {
     final manager = bible.documentsManager;
-    if (manager == null || index < 0 || index >= manager.documents.length)
+    if (manager == null || index < 0 || index >= manager.documents.length) {
       return result;
+    }
 
     final doc = manager.documents[index];
     final int? book = doc.bookNumber;
@@ -536,8 +537,9 @@ Future<Map<String, dynamic>> _fetchChapterTitleInfo(
         final String? title = rows.isNotEmpty
             ? rows.first['ChapterDisplayTitle'] as String?
             : null;
-        if (title != null && title.trim().isNotEmpty)
+        if (title != null && title.trim().isNotEmpty) {
           out['title'] = title.trim();
+        }
       }
     } catch (_) {}
     return out;
@@ -635,8 +637,9 @@ Future<Map<String, dynamic>> _fetchChapterTitleInfo(
       if (rawContent == null ||
           commentaryDocId == null ||
           first == null ||
-          last == null)
+          last == null) {
         continue;
+      }
 
       final String html = decodeBlobContent(
         rawContent as Uint8List,
@@ -1145,8 +1148,9 @@ Future<List<Map<String, dynamic>>> _fetchChapterMarginalGroups(
     if (ids.firstCitationId == null || ids.lastCitationId == null) return out;
     if (!await checkIfColumnsExists(db, 'BibleCitation', [
       'MarginalClassification',
-    ]))
+    ])) {
       return out;
+    }
 
     final String langCode = bible.mepsLanguage.primaryIetfCode ?? '';
 
@@ -1295,8 +1299,9 @@ Future<List<Map<String, dynamic>>> fetchChapterGuideInfo(
 ) async {
   try {
     final manager = bible.documentsManager;
-    if (manager == null || index < 0 || index >= manager.documents.length)
+    if (manager == null || index < 0 || index >= manager.documents.length) {
       return [];
+    }
 
     final doc = manager.documents[index];
     final int? book = doc.bookNumber;
@@ -1392,8 +1397,9 @@ Future<List<Map<String, dynamic>>> fetchChapterGuideInfo(
             if (verseId == null ||
                 ids.numberOf(verseId) == null ||
                 row['Content'] == null ||
-                row['FilePath'] == null)
+                row['FilePath'] == null) {
               continue;
+            }
 
             final Document contentDoc = parse(
               decodeBlobContent(row['Content'] as Uint8List, publication.hash!),
@@ -1447,8 +1453,9 @@ Future<Map<String, dynamic>> fetchVerseGuide(
 
   try {
     final manager = bible.documentsManager;
-    if (manager == null || index < 0 || index >= manager.documents.length)
+    if (manager == null || index < 0 || index >= manager.documents.length) {
       return empty;
+    }
 
     final doc = manager.documents[index];
     final int? book = doc.bookNumber;
@@ -1499,8 +1506,9 @@ Future<Map<String, dynamic>> fetchDocumentFootnotes(
 
   try {
     final manager = publication.documentsManager;
-    if (manager == null || index < 0 || index >= manager.documents.length)
+    if (manager == null || index < 0 || index >= manager.documents.length) {
       return result;
+    }
 
     final doc = manager.documents[index];
     final Database db = manager.database;
@@ -1590,11 +1598,12 @@ Future<Map<String, dynamic>> fetchDocumentFootnotes(
         // Texte de la question (affiché tout en haut des infos du paragraphe)
         String? content;
         try {
-          if (r['Content'] != null)
+          if (r['Content'] != null) {
             content = decodeBlobContent(
               r['Content'] as Uint8List,
               publication.hash!,
             );
+          }
         } catch (e) {
           debugPrint('Document : contenu de la question : $e');
         }

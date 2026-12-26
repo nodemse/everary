@@ -1,10 +1,10 @@
+import 'package:everary/shared/widgets/dialog_search_field.dart';
 import 'dart:async';
 
 import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/app/services/congregation/congregation_service.dart';
-import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/features/search/models/suggestion.dart';
@@ -142,7 +142,6 @@ class _CongregationPickerContentState extends State<CongregationPickerContent> {
     final selectedId = widget.selection.id;
 
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
-    final Color hintColor = isDarkMode ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: kDialogContentPadding),
@@ -151,31 +150,7 @@ class _CongregationPickerContentState extends State<CongregationPickerContent> {
         height: 380,
         child: Column(
           children: [
-            Row(
-              children: [
-                const Icon(JwIcons.magnifying_glass, color: AppColors.greyC0C0C0),
-                const SizedBox(width: AppSpacing.s16),
-                Expanded(
-                  child: TextField(
-                    controller: _searchController,
-                    autocorrect: false,
-                    enableSuggestions: false,
-                    keyboardType: TextInputType.text,
-                    decoration: InputDecoration(
-                      hintText: i18n().action_search,
-                      hintStyle: TextStyle(color: hintColor, fontSize: 16),
-                      isDense: true,
-                      contentPadding: const EdgeInsets.symmetric(vertical: 0),
-                    ),
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Theme.of(context).textTheme.bodyLarge?.color,
-                    ),
-                    onChanged: _onQueryChanged,
-                  ),
-                ),
-              ],
-            ),
+            DialogSearchField(controller: _searchController, hintText: i18n().search_hint, useHorizontalPadding: false, onChanged: _onQueryChanged),
            
             const SizedBox(height: AppSpacing.s10),
             // Hauteur fixe : la structure du Column ne change jamais

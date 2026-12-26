@@ -12,8 +12,7 @@ import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
-import 'package:everary/core/uri/jworg_uri.dart';
-import 'package:everary/core/uri/uri_handler.dart';
+import 'package:everary/shared/actions/open_scanned_code.dart';
 import 'package:everary/core/utils/network_utils.dart';
 import 'package:everary/core/utils/platform_utils.dart';
 import 'package:everary/data/databases/history_database.dart';
@@ -47,17 +46,9 @@ class _HomeAppBarState extends State<HomeAppBar> {
   Future<void> onOpenQrScanner(BuildContext context) async {
     final Barcode? result = await showQrCodeScanner(context);
 
-    if (result != null) {
-      // Le code a été scanné avec succès
-      final String? scannedData = result.rawValue;
-      print('Code QR scanné : $scannedData');
-
-      JwOrgUri uri = JwOrgUri.parse(scannedData!);
-      handleUri(uri);
-    } else {
-      // L'utilisateur a annulé le scanner
-      print('Scanner annulé.');
-    }
+    final String? data = result?.rawValue;
+    if (data == null || !context.mounted) return;
+    await openScannedCode(context, data);
   }
 
   void onOpenLanguageDialog(BuildContext context) async {

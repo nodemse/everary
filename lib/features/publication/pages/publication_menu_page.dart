@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/app_tab_bar.dart';
 import 'package:everary/features/jwhub/jwhub_publication.dart';
 import 'package:everary/features/jwhub/jwhub_reader.dart';
 import 'dart:ui' show ImageFilter;
@@ -10,7 +11,6 @@ import 'package:everary/shared/dialogs/share_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
-import 'package:home_widget/home_widget.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:everary/shared/widgets/document_tile.dart';
 import 'package:path/path.dart' as p;
@@ -140,8 +140,9 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
 
   /// Publication ouverte en ligne puis téléchargée : le menu est reconstruit depuis les données locales.
   Future<void> _onDownloadedChanged() async {
-    if (!_online || !widget.publication.isDownloadedNotifier.value || !mounted)
+    if (!_online || !widget.publication.isDownloadedNotifier.value || !mounted) {
       return;
+    }
     widget.publication.isDownloadedNotifier.removeListener(
       _onDownloadedChanged,
     );
@@ -159,6 +160,15 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
       _isLoading = true;
       _flatItemsCache.clear();
       _model = PublicationMenuController(widget.publication, online: false);
+    });
+    await init();
+  }
+
+  Future<void> _retry() async {
+    setState(() {
+      _isLoading = true;
+      _flatItemsCache.clear();
+      _model = PublicationMenuController(widget.publication, online: _online);
     });
     await init();
   }
@@ -226,8 +236,9 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
   /// soit au moins un média déjà téléchargé (pour pouvoir le supprimer).
   bool _hasMedias() {
     final audios = widget.publication.audiosNotifier.value;
-    if (audios.isEmpty && _pubVideos.isEmpty && _signVideos.isEmpty)
+    if (audios.isEmpty && _pubVideos.isEmpty && _signVideos.isEmpty) {
       return false;
+    }
     final bool anyDownloaded =
         audios.any((a) => a.isDownloadedNotifier.value) ||
         _pubVideos.any((v) => v.isDownloadedNotifier.value) ||
@@ -389,8 +400,9 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
 
   void _syncAudioIndex(List<Audio> audios) {
     if (identical(audios, _audioIndexSource) &&
-        audios.length == _audioIndexLength)
+        audios.length == _audioIndexLength) {
       return;
+    }
 
     final byDocumentId = <Object?, Audio>{};
     final tracks = <Object?>{};
@@ -420,7 +432,19 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
 
     // EMPTY
     if (_model.tabsWithItems.isEmpty) {
-      return Center(child: Text(i18n().message_no_content));
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(i18n().message_no_content),
+            // Aperçu en ligne resté vide (coupure réseau) : on peut relancer sans quitter la page
+            if (!widget.publication.isDownloadedNotifier.value) ...[
+              const SizedBox(height: AppSpacing.s16),
+              OutlinedButton(onPressed: _retry, child: Text(i18n().action_retry)),
+            ],
+          ],
+        ),
+      );
     }
 
     final bool isBible = widget.publication.isBible() || !widget.canPop;
@@ -451,6 +475,9 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
               child: _buildTabBar(isBible, contentpadding),
             ),
           ),
+
+        // Même respiration sous les onglets que dans la bibliothèque
+        if (hasMultipleTabs && !isBible) SliverToBoxAdapter(child: SizedBox(height: contentpadding)),
 
         // CONTENU DE L'ONGLET ACTIF
         if (hasMultipleTabs)
@@ -734,7 +761,8 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
         if (widget.publication.description.isNotEmpty &&
             EverarySettings().showPublicationDescription)
           Padding(
-            padding: EdgeInsets.all(4 + contentpadding),
+            // Au-dessus, le même écart qu'entre le titre et la description ; dessous, c'est le bas de page
+            padding: EdgeInsets.fromLTRB(4 + contentpadding, 4 + contentpadding, 4 + contentpadding, 0),
             child: TextHtmlWidget(
               text: widget.publication.description,
               style: TextStyle(
@@ -747,8 +775,8 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
               isSearch: false,
             ),
           ),
-        // De l'air entre le titre et le premier document
-        const SizedBox(height: AppSpacing.s20),
+        // Les onglets ont déjà leur propre marge haute : on complète seulement
+        SizedBox(height: _tabController != null ? AppSpacing.s8 : AppSpacing.s20),
       ],
     );
   }
@@ -899,68 +927,25 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
   }
 
   Widget _buildTabBar(bool isBible, double contentpadding) {
-    final List<Tab> tabs = _model.tabsWithItems
-        .map((t) => Tab(text: t.tab['Title'] ?? 'Tab'))
-        .toList();
-
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final bar = AppTabBar(
+      controller: _tabController,
+      startPadding: isBible ? 0 : contentpadding,
+      labels: [for (final t in _model.tabsWithItems) (t.tab['Title'] ?? 'Tab') as String],
+    );
+    // En Bible, la barre reste en haut : elle porte le fond de page
     return isBible
-        ? Container(
-            color: EveraryThemes.pageBackground(context, Theme.of(context).brightness == Brightness.dark ? AppColors.grey121212 : AppColors.white),
-            child: TabBar(
-              controller: _tabController,
-              isScrollable: true,
-              dividerHeight: 1,
-              dividerColor: AppColors.grey5B5B5B,
-              tabs: tabs,
-              labelStyle: EverarySettings().isNewDesign
-                  ? const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)
-                  : const TextStyle(letterSpacing: 0.5, fontWeight: FontWeight.bold, fontSize: 16),
-              unselectedLabelStyle: EverarySettings().isNewDesign
-                  ? const TextStyle(fontSize: 16, fontWeight: FontWeight.w400)
-                  : const TextStyle(letterSpacing: 0.5, fontSize: 16),
-              indicatorWeight: 2,
-            ),
-          )
-        : Material(
-            color: Colors.transparent,
-            child: SizedBox(
-              height: EverarySettings().isNewDesign ? 44 : 40, // Force une hauteur plus petite
-              child: TabBar(
-                controller: _tabController,
-                padding: EdgeInsetsDirectional.only(start: contentpadding),
-                isScrollable: true,
-                // Nouveau design : filet fin sur toute la largeur sous les onglets (style jw.org)
-                dividerHeight: EverarySettings().isNewDesign ? 1 : 0,
-                labelPadding: EdgeInsetsDirectional.only(end: contentpadding),
-                indicatorSize: TabBarIndicatorSize.label,
-                splashFactory: InkRipple.splashFactory,
-
-                overlayColor: WidgetStateProperty.resolveWith((states) {
-                  if (states.contains(WidgetState.pressed)) {
-                    return AppColors.grey5B5B5B.withValues(alpha: 0.1);
-                  }
-                  return Colors.transparent;
-                }),
-
-                tabs: tabs, // Assurez-vous que vos widgets Tab n'ont pas de padding interne excessif
-                labelStyle: EverarySettings().isNewDesign
-                    ? const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)
-                    : const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, letterSpacing: 1.5),
-                unselectedLabelStyle: EverarySettings().isNewDesign
-                    ? const TextStyle(fontSize: 16, fontWeight: FontWeight.w400)
-                    : const TextStyle(fontSize: 14, letterSpacing: 1.5),
-                indicatorAnimation: TabIndicatorAnimation.linear,
-                indicatorPadding: const EdgeInsets.only(bottom: AppSpacing.s6),
-              ),
-            ),
-          );
+        ? ColoredBox(color: EveraryThemes.pageBackground(context, isDark ? AppColors.grey121212 : AppColors.white), child: bar)
+        : bar;
   }
 
   String _getBookDisplayTitle(ListItem item, double screenWidth) {
-    if (screenWidth >= breakpointLarge && item.largeTitle.isNotEmpty)
+    if (screenWidth >= breakpointLarge && item.largeTitle.isNotEmpty) {
       return item.largeTitle;
-    if (screenWidth >= breakpointMedium && item.mediumTitle.isNotEmpty)
+    }
+    if (screenWidth >= breakpointMedium && item.mediumTitle.isNotEmpty) {
       return item.mediumTitle;
+    }
     return item.title.isNotEmpty ? item.title : item.displayTitle;
   }
 

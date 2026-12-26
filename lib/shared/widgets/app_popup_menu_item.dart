@@ -9,6 +9,7 @@
 // par
 //   appPopupMenuItem<String>(icon: x, title: '..', onTap: ...)
 
+import 'package:everary/core/ui/app_dimens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/core/ui/fluent_theme.dart';
@@ -34,17 +35,17 @@ PopupMenuEntry<T> appPopupMenuItem<T>({
       title: title,
     );
   }
-  return PopupMenuItem<T>(
+  // Même mise en page (et même espacement) que les menus des publications et des médias
+  return AppPopupMenuItem<T>(
     key: key,
     value: value,
     onTap: onTap,
     enabled: enabled,
-    child: Builder(
-      builder: (context) => ListTile(
-        leading: icon == null ? null : Icon(icon, color: iconColor ?? Theme.of(context).primaryColor),
-        title: Text(title),
-        contentPadding: EdgeInsets.zero,
-      ),
+    child: Row(
+      children: [
+        if (icon != null) ...[Icon(icon, color: iconColor), const SizedBox(width: AppSpacing.s8)],
+        Flexible(child: Text(title)),
+      ],
     ),
   );
 }

@@ -102,7 +102,7 @@ class _ZoomableImageState extends State<ZoomableImage> {
         if (h == 0) return;
         setState(() => _aspect = info.image.width / h);
       },
-      onError: (_, __) {},
+      onError: (_, _) {},
     );
     stream.addListener(_listener!);
   }

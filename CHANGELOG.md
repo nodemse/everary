@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.9.0 (26/12/2026)](#v290-26122026)
 - [v2.8.0 (26/12/2026)](#v280-26122026)
 - [v2.7.0 (26/12/2026)](#v270-26122026)
 - [v2.6.1 (25/12/2026)](#v261-25122026)
@@ -101,6 +102,35 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - [02/09/2025](#02092025)
 
 </details>
+
+---
+
+## v2.9.0 (26/12/2026)
+
+### Ajouté
+
+- Notes : « Copier » et « Partager » dans leur menu
+- Notes affichées dans un texte : « Ajouter à une collection »
+- Administrateurs : notification quand un bug ou une suggestion est publié
+- Scan d'un code QR : ouverture dans l'application quand c'est possible, sinon dans le navigateur ; un simple texte est affiché et peut être copié
+- Aperçu d'une publication resté vide : bouton « Réessayer »
+- Recherche d'une note ou d'une vidéo à ajouter à une collection
+- Interface en arabe : les textes des nouveautés d'Everary sont traduits
+
+### Modifié
+
+- Onglets d'une publication identiques à ceux de la bibliothèque, avec le même écart sous le titre et la description
+- Vidéos et audios à ajouter à une collection : miniature, durée et pictogramme, comme dans les nouveautés
+- Documents d'une collection : leur image est reprise quand elle existe
+- Menus des notes, images et fichiers audio : mêmes marges que les autres menus
+- Listes des fenêtres alignées sur leur titre
+- Barres de recherche des fenêtres identiques à celle de l'historique
+- Lecteur vidéo : les sous-menus reprennent le pictogramme de leur rubrique
+- Collections : « Ajouter un paragraphe » retiré du menu d'ajout
+
+### Corrigé
+
+- Un lien vidéo dans une alerte ou un article en ligne ouvre enfin la vidéo
 
 ---
 

@@ -1,3 +1,4 @@
+import 'package:everary/shared/actions/note_menu.dart';
 import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
@@ -470,6 +471,7 @@ class _NoteItemWidgetState extends State<NoteItemWidget> {
                     title: i18n().va_collect,
                     onTap: () => collectEntry(() async => noteCollectionData(widget.note)),
                   ),
+                  ...noteShareMenuItems<String>(widget.note),
                   ...widget.extraMenuItems,
                   // 1. Option Supprimer
                   appPopupMenuItem<String>(
@@ -481,48 +483,10 @@ class _NoteItemWidgetState extends State<NoteItemWidget> {
                   ),
                   
                   // 2. Option Changer la couleur avec la grille de carrés intégrée
-                  AppPopupMenuItem<String>(
-                    enabled: false, // Empêche le menu de se fermer au clic sur le conteneur
-                    padding: const EdgeInsets.fromLTRB(12, 8, 12, 12), // 8 en haut : décolle la grille de « Supprimer »
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        SizedBox(
-                          width: 180,
-                          child: Wrap(
-                            spacing: 8,
-                            runSpacing: 8,
-                            children: List.generate(9, (index) {
-                              return GestureDetector(
-                                onTap: () {
-                                  setState(() {
-                                    widget.note.colorIndex = index;
-                                  });
-                                  notesController.changeNoteColor(widget.note.guid, 0, index);
-                                  
-                                  // Ferme proprement le menu root (évite de fermer la page entière)
-                                  Navigator.of(context, rootNavigator: true).pop();
-                                },
-                                child: Container(
-                                  width: 28,
-                                  height: 28,
-                                  decoration: BoxDecoration(
-                                    color: widget.note.getIndicatorColor(context, colorId: index),
-                                    border: Border.all(
-                                      color: widget.note.colorIndex == index ? Colors.white : Colors.transparent,
-                                      width: 2,
-                                    ),
-                                    borderRadius: BorderRadius.circular(0),
-                                  ),
-                                ),
-                              );
-                            }),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  noteColorMenuItem<String>(widget.note, (index) {
+                    setState(() => widget.note.colorIndex = index);
+                    notesController.changeNoteColor(widget.note.guid, 0, index);
+                  }),
                 ],
               )
             ),

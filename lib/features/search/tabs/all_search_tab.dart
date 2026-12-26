@@ -275,8 +275,9 @@ class AllSearchTab extends StatelessWidget {
                 }
 
                 final media = snapshot.data;
-                if (media == null || media is! Video)
+                if (media == null || media is! Video) {
                   return const SizedBox.shrink();
+                }
 
                 return MediaItemItemWidget(media: media, query: model.query);
               },
@@ -317,8 +318,9 @@ class AllSearchTab extends StatelessWidget {
                 }
 
                 final media = snapshot.data;
-                if (media == null || media is! Audio)
+                if (media == null || media is! Audio) {
                   return const SizedBox.shrink();
+                }
 
                 return MediaItemItemWidget(media: media, query: model.query);
               },
@@ -783,7 +785,7 @@ class AllSearchTab extends StatelessWidget {
                                       
                                       
                                       if (mepsDocumentId != null)
-                                        getDocumentFavoriteItem(publication, mepsDocumentId!, title)
+                                        getDocumentFavoriteItem(publication, mepsDocumentId, title)
                                       else
                                         getPubFavoriteItem(publication),
                                         getPubCollectionItem(publication),

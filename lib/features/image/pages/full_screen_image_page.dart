@@ -1359,7 +1359,7 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
           end: replacesImage ? null : 16.0 + _captionSidebarWidth(context),
           child: ValueListenableBuilder<bool?>(
             valueListenable: _captionVisible,
-            builder: (context, _, __) {
+            builder: (context, _, _) {
               return FloatingActionButton(
                 heroTag: null,
                 onPressed: () => _toggleCaption(context),

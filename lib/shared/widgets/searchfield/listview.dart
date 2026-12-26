@@ -25,7 +25,7 @@ class SFListview<T> extends StatefulWidget {
   final int maxSuggestionsInViewPort;
   final TextStyle? suggestionStyle;
   final Function(double, double)? onScroll;
-  SFListview(
+  const SFListview(
       {super.key,
       this.maxHeight,
       required this.scrollController,
@@ -220,7 +220,7 @@ class _SFListviewState<T> extends State<SFListview<T>> {
 class KeepAliveListItem extends StatefulWidget {
   final Widget child;
 
-  KeepAliveListItem({required this.child});
+  const KeepAliveListItem({required this.child});
 
   @override
   _KeepAliveListItemState createState() => _KeepAliveListItemState();

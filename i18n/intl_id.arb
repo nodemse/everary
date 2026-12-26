@@ -1355,5 +1355,12 @@
   "common_reset": "Reset",
   "hub_sign_in": "Sign in with JW Hub",
   "hub_sign_in_subtitle": "Profile, events and documents",
-  "hub_session_expired": "Session expired: tap to sign in again"
+  "hub_session_expired": "Session expired: tap to sign in again",
+  "note_open_full_screen": "Open note full screen",
+  "fb_new_bug": "New bug report",
+  "fb_new_suggestion": "New suggestion",
+  "fb_new_reply": "New reply",
+  "fb_new_comment": "New comment",
+  "fb_new_like": "New like",
+  "fb_new_comment_like": "Like on a comment"
 }

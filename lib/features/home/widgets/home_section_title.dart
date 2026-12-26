@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/core/ui/app_colors.dart';
 
-import 'package:everary/features/home/widgets/home_section_title.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_dimens.dart';

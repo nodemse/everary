@@ -46,7 +46,6 @@ import 'package:everary/shared/actions/publication_actions.dart';
 import 'package:everary/shared/dialogs/app_dialogs.dart';
 import 'package:everary/shared/dialogs/language_dialogs.dart';
 
-import 'package:everary/shared/dialogs/qr_code_dialog.dart';
 import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
 import 'package:everary/shared/widgets/searchfield/searchfield_widget.dart';
 import 'package:everary/shared/widgets/state_widgets.dart';

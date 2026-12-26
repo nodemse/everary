@@ -6,7 +6,6 @@ import 'package:html/dom.dart' as dom;
 import 'package:html/parser.dart' as html_parser;
 import 'package:intl/intl.dart';
 
-import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/data/jwpub/jwpub_decode.dart';
 import 'package:everary/data/services/app_data_service.dart';
 import 'package:everary/features/document/controllers/documents_manager.dart';

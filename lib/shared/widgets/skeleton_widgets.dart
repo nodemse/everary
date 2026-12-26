@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:material_ui/material_ui.dart';
 

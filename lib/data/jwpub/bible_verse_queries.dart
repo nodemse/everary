@@ -19,7 +19,6 @@ import 'package:everary/data/controllers/block_ranges_controller.dart';
 import 'package:everary/data/controllers/notes_controller.dart';
 import 'package:everary/data/databases/catalog_database.dart';
 import 'package:everary/data/databases/database_utils.dart';
-import 'package:everary/data/databases/tiles_cache_database.dart';
 import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/data/jwpub/verse_formatting.dart';
 import 'package:everary/data/models/publication/publication.dart';

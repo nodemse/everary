@@ -394,7 +394,11 @@ class AppDialogContent extends StatelessWidget {
             fit: FlexFit.loose,
             child: Padding(
               padding: sidePad,
-              child: adaptHeightToContent ? _DialogScrollable(child: content!) : content!,
+              // Les listes d'un dialogue s'alignent sur son titre
+              child: ListTileTheme.merge(
+                contentPadding: EdgeInsets.symmetric(horizontal: useHorizontalPadding ? 0 : pad),
+                child: adaptHeightToContent ? _DialogScrollable(child: content!) : content!,
+              ),
             ),
           );
 

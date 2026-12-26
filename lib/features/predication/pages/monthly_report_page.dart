@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/dialog_search_field.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:flutter_contacts/flutter_contacts.dart' show Contact;
@@ -1372,9 +1373,6 @@ class _ActivityEditorBottomSheetState
           final Color dividerColor = isDarkMode
               ? AppColors.black
               : AppColors.greyF1F1F1;
-          final Color hintColor = isDarkMode
-              ? AppColors.greyC0C0C0
-              : AppColors.grey5B5B5B;
 
           final double screenHeight = MediaQuery.of(context).size.height;
 
@@ -1385,40 +1383,7 @@ class _ActivityEditorBottomSheetState
               mainAxisSize: MainAxisSize.min,
               children: [
                 // Barre de recherche
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.s10,
-                    vertical: AppSpacing.s8,
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(
-                        JwIcons.magnifying_glass,
-                        color: AppColors.greyC0C0C0,
-                      ),
-                      const SizedBox(width: AppSpacing.s16),
-                      Expanded(
-                        child: TextField(
-                          controller: searchController,
-                          autocorrect: false,
-                          enableSuggestions: false,
-                          keyboardType: TextInputType.text,
-                          decoration: InputDecoration(
-                            hintText: i18n().action_search,
-                            hintStyle: TextStyle(
-                              color: hintColor,
-                              fontSize: 16,
-                            ),
-                            isDense: true,
-                            contentPadding: const EdgeInsets.symmetric(
-                              vertical: 0,
-                            ),
-                          ),
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: Theme.of(context).textTheme.bodyLarge?.color,
-                          ),
-                          onChanged: (value) {
+                DialogSearchField(controller: searchController, hintText: i18n().search_hint, onChanged: (value) {
                             localSetState(() {
                               final keyword = value.toLowerCase().trim();
                               filteredStudents = widget.allBibleStudents.where((
@@ -1433,12 +1398,7 @@ class _ActivityEditorBottomSheetState
                                 return '$firstName $lastName'.contains(keyword);
                               }).toList();
                             });
-                          },
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                          }),
 
                 Divider(color: dividerColor),
 
@@ -1646,9 +1606,6 @@ class _ActivityEditorBottomSheetState
           final Color dividerColor = isDarkMode
               ? AppColors.black
               : AppColors.greyF1F1F1;
-          final Color hintColor = isDarkMode
-              ? AppColors.greyC0C0C0
-              : AppColors.grey5B5B5B;
 
           final double screenHeight = MediaQuery.of(context).size.height;
 
@@ -1659,40 +1616,7 @@ class _ActivityEditorBottomSheetState
               mainAxisSize: MainAxisSize.min,
               children: [
                 // Barre de recherche et bouton d'ajout rapide
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.s10,
-                    vertical: AppSpacing.s8,
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(
-                        JwIcons.magnifying_glass,
-                        color: AppColors.greyC0C0C0,
-                      ),
-                      const SizedBox(width: AppSpacing.s16),
-                      Expanded(
-                        child: TextField(
-                          controller: searchController,
-                          autocorrect: false,
-                          enableSuggestions: false,
-                          keyboardType: TextInputType.text,
-                          decoration: InputDecoration(
-                            hintText: i18n().action_search,
-                            hintStyle: TextStyle(
-                              color: hintColor,
-                              fontSize: 16,
-                            ),
-                            isDense: true,
-                            contentPadding: const EdgeInsets.symmetric(
-                              vertical: 0,
-                            ),
-                          ),
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: Theme.of(context).textTheme.bodyLarge?.color,
-                          ),
-                          onChanged: (value) {
+                DialogSearchField(controller: searchController, hintText: i18n().search_hint, onChanged: (value) {
                             localSetState(() {
                               final keyword = value.toLowerCase().trim();
                               filteredPersons = widget.allPersons.where((p) {
@@ -1702,27 +1626,7 @@ class _ActivityEditorBottomSheetState
                                 return name.contains(keyword);
                               }).toList();
                             });
-                          },
-                        ),
-                      ),
-                      if (supportsDeviceContacts())
-                      IconButton(
-                        icon: Icon(
-                          JwIcons.person_plus,
-                          color: Theme.of(context).primaryColor,
-                        ),
-                        tooltip: i18n().predication_add_from_contacts,
-                        onPressed: () => _addCompanionFromContacts(
-                          dialogContext: context,
-                          query: searchController.text,
-                          localSetState: localSetState,
-                          tempSelectedIds: tempSelectedIds,
-                          onPersonAdded: onPersonAdded,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                          }),
 
                 Divider(color: dividerColor),
 
