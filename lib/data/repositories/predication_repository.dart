@@ -1121,24 +1121,51 @@ class PredicationRepository {
     return buffer.toString();
   }
 
-  /// Mon rapport au format que NW Publisher lit quand on le lui partage :
-  /// https://nwpublisher.com/report/sharedInMinistry=true:bibleStudies=3:hours=12
-  /// Les heures et le crédit ne concernent que les pionniers ; le mois est choisi dans NW Publisher.
-  Future<String> buildNwPublisherReport(int year, int month) async {
+  /// Chiffres de mon rapport mensuel, envoyés aux applications de rapports.
+  /// Les heures et le crédit ne concernent que les pionniers.
+  Future<({bool shared, bool pioneer, int minutes, int credits, int studies})> _monthlyReportFigures(
+    int year,
+    int month,
+  ) async {
     final me = (await getOrCreateMePerson()).personId!;
     final entries = await getMinistryEntriesForMonth(year, month);
     int ticks(String column) => entries.fold<int>(0, (sum, e) => sum + ((e[column] as int?) ?? 0));
-    final hours = ticksToHours(ticks('DurationTicks')).round();
-    final credits = ticksToHours(ticks('CreditTicks')).round();
     final studies = await getMonthlyBibleStudiesCount(year, month);
-    final pioneer = await getCurrentStatusType(me, at: DateTime(year, month + 1, 0)) >= 3;
+    return (
+      shared: entries.isNotEmpty || studies > 0,
+      pioneer: await getCurrentStatusType(me, at: DateTime(year, month + 1, 0)) >= 3,
+      minutes: (ticksToHours(ticks('DurationTicks')) * 60).round(),
+      credits: ticksToHours(ticks('CreditTicks')).round(),
+      studies: studies,
+    );
+  }
+
+  /// Mon rapport au format que NW Publisher lit quand on le lui partage :
+  /// https://nwpublisher.com/report/sharedInMinistry=true:bibleStudies=3:hours=12
+  /// Le mois est choisi dans NW Publisher.
+  Future<String> buildNwPublisherReport(int year, int month) async {
+    final r = await _monthlyReportFigures(year, month);
     final fields = [
-      'sharedInMinistry=${entries.isNotEmpty || studies > 0}',
-      if (studies > 0) 'bibleStudies=$studies',
-      if (pioneer) 'hours=$hours',
-      if (pioneer && credits > 0) 'credit=$credits',
+      'sharedInMinistry=${r.shared}',
+      if (r.studies > 0) 'bibleStudies=${r.studies}',
+      if (r.pioneer) 'hours=${(r.minutes / 60).round()}',
+      if (r.pioneer && r.credits > 0) 'credit=${r.credits}',
     ];
     return 'https://nwpublisher.com/report/${fields.join(':')}';
+  }
+
+  /// Lien qui ouvre le formulaire de rapport de Hourglass déjà rempli.
+  /// minutes=1 signifie « a participé à la prédication » quand aucun temps n'est à rapporter.
+  Future<Uri> buildHourglassReportUrl(int year, int month) async {
+    final r = await _monthlyReportFigures(year, month);
+    final minutes = r.pioneer && r.minutes > 0 ? r.minutes : (r.shared ? 1 : 0);
+    return Uri.https('app.hourglass-app.com', '/report/submit', {
+      'month': '$month',
+      'year': '$year',
+      'minutes': '$minutes',
+      if (r.studies > 0) 'studies': '${r.studies}',
+      if (r.pioneer && r.credits > 0) 'credithours': '${r.credits}',
+    });
   }
 
   Future<void> deleteMinistryTimeEntry(int ministryTimeEntryId) async {

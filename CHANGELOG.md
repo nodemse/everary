@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.9.2 (26/12/2026)](#v292-26122026)
 - [v2.9.1 (26/12/2026)](#v291-26122026)
 - [v2.9.0 (26/12/2026)](#v290-26122026)
 - [v2.8.0 (26/12/2026)](#v280-26122026)
@@ -105,6 +106,17 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.9.2 (26/12/2026)
+
+### Ajouté
+- Rapport de prédication : envoi direct à NW Publisher ou à Hourglass depuis le bouton de partage
+- Publication absente de jw.org : message et bouton « Importer une publication »
+
+### Corrigé
+- Les versets ouverts ne se rechargent plus quand on surligne dans l'article
+- La page d'accueil de jw.org n'est plus affichée à la place d'une publication inconnue
+- Le rapport partagé en texte indique le nombre de cours bibliques
 
 ## v2.9.1 (26/12/2026)
 
