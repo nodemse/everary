@@ -2935,7 +2935,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settings_notifications_upper => 'NOTIFICATIONS & RAPPELS';
 
   @override
-  String get settings_notifications_daily_text => 'Rappel du text du jour';
+  String get settings_notifications_daily_text => 'Rappel du texte du jour';
 
   @override
   String settings_notifications_hour(Object hour) {
@@ -6460,10 +6460,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ag_empty => 'Aucun rendez-vous.';
 
   @override
-  String get ag_notifications => 'Notifications « avec qui je prêche »';
+  String get ag_notifications => 'Rappels de l\'agenda';
 
   @override
-  String get ag_notifications_sub => 'Un rappel avant chaque rendez-vous';
+  String get ag_notifications_sub =>
+      'Rendez-vous, sorties et événements JW Hub';
 
   @override
   String get ag_lead => 'Me prévenir';
@@ -7452,4 +7453,71 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get fb_new_comment_like => '« J’aime » sur un commentaire';
+
+  @override
+  String get section_main => 'Publications principales';
+
+  @override
+  String get section_organize => 'Organiser les rubriques';
+
+  @override
+  String get notif_alert_title => 'Nouvelle alerte jw.org';
+
+  @override
+  String get notif_news_title => 'Nouveauté sur jw.org';
+
+  @override
+  String get notif_alert_setting => 'Alertes jw.org';
+
+  @override
+  String get notif_alert_setting_sub =>
+      'Être prévenu d\'une nouvelle alerte, même application fermée (Android)';
+
+  @override
+  String get notif_news_setting => 'Nouveautés';
+
+  @override
+  String get notif_news_setting_sub =>
+      'Être prévenu des nouveautés de jw.org, même application fermée (Android)';
+
+  @override
+  String get notif_forum_setting => 'Suggestions et bugs';
+
+  @override
+  String get notif_forum_setting_sub =>
+      'Nouveaux retours, réponses et « j\'aime »';
+
+  @override
+  String get ag_lead_day => '24 h avant';
+
+  @override
+  String get ag_lead_week => '1 semaine avant';
+
+  @override
+  String get notif_events => 'Événements';
+
+  @override
+  String get map_title => 'Carte';
+
+  @override
+  String get map_halls => 'Salles du Royaume';
+
+  @override
+  String get map_north => 'Orienter vers le nord';
+
+  @override
+  String get map_geocode_title => 'Placer les adresses';
+
+  @override
+  String get map_geocode_info =>
+      'Pour placer les frères et sœurs et les salles sur la carte, leurs adresses sont envoyées au service de recherche d\'OpenStreetMap. Les noms ne sont pas envoyés.';
+
+  @override
+  String get terr_finished_list => 'Territoires terminés';
+
+  @override
+  String get terr_none_finished => 'Aucun territoire terminé';
+
+  @override
+  String get feedback_new_badge => 'NOUVEAU';
 }

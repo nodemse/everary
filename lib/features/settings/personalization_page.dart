@@ -1,5 +1,7 @@
+import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/shared/widgets/app_switch.dart';
 import 'package:everary/shared/widgets/settings_widget.dart';
+import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
@@ -56,36 +58,64 @@ Widget _accentTile(BuildContext context) => SettingsTile(
       title: i18n().set_accent,
       onReset: _resetter('accent'),
       trailing: CircleAvatar(radius: 12, backgroundColor: Personalization.accentColor ?? Theme.of(context).primaryColor),
-      onTap: () => showAppDialog(
+      onTap: () {
+        var custom = Personalization.accentColor ?? Theme.of(context).primaryColor;
+        showAppDialog(
         context: context,
         titleText: i18n().set_accent,
         useHorizontalPadding: true,
         buttonAxisAlignment: MainAxisAlignment.end,
-        content: Wrap(
-          spacing: 12,
-          runSpacing: 12,
-          children: [
-            for (final color in _accents)
-              InkWell(
-                customBorder: const CircleBorder(),
-                onTap: () {
-                  Personalization.setAccent(color);
-                  Navigator.of(context, rootNavigator: true).pop();
-                },
-                child: CircleAvatar(
-                  radius: 20,
-                  backgroundColor: color == 0 ? Theme.of(context).dividerColor : Color(color),
-                  child: Personalization.accent == color
-                      ? const Icon(JwIcons.check, color: Colors.white)
-                      : color == 0
-                          ? const Icon(JwIcons.arrows_circular)
-                          : null,
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                children: [
+                  for (final color in _accents)
+                    InkWell(
+                      customBorder: const CircleBorder(),
+                      onTap: () {
+                        Personalization.setAccent(color);
+                        Navigator.of(context, rootNavigator: true).pop();
+                      },
+                      child: CircleAvatar(
+                        radius: 20,
+                        backgroundColor: color == 0 ? Theme.of(context).dividerColor : Color(color),
+                        child: Personalization.accent == color
+                            ? const Icon(JwIcons.check, color: Colors.white)
+                            : color == 0
+                                ? const Icon(JwIcons.arrows_circular)
+                                : null,
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.s16),
+              // La barre de teintes : n'importe quelle couleur, pas seulement les pastilles
+              Center(
+                child: ColorPicker(
+                  pickerColor: custom,
+                  onColorChanged: (color) => custom = color,
+                  labelTypes: const [],
+                  enableAlpha: false,
+                  hexInputBar: true,
+                  portraitOnly: true,
+                  colorPickerWidth: (MediaQuery.sizeOf(context).width * 0.7).clamp(200.0, 300.0),
+                  pickerAreaHeightPercent: 0.5,
                 ),
               ),
-          ],
+            ],
+          ),
         ),
-        buttons: [AppDialogButton(label: i18n().action_cancel.toUpperCase())],
-      ),
+        buttons: [
+          AppDialogButton(label: i18n().action_cancel.toUpperCase()),
+          AppDialogButton(label: i18n().action_ok.toUpperCase(), onPressed: (_) => Personalization.setAccent(custom.toARGB32())),
+        ],
+      );
+      },
     );
 
 class PersonalizationPage extends StatelessWidget {

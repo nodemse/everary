@@ -280,8 +280,7 @@ class _AppSearchBarState extends State<AppSearchBar> {
                 },
                 onTapOutside: (event) => {},
                 onMagnifyingGlassTap: widget.onMagnifyingGlassTap,
-                suggestionsNotifier:
-                    widget.suggestionsNotifier ?? ValueNotifier([]),
+                suggestionsNotifier: widget.suggestionsNotifier,
                 autofocus: isWide && !widget.openOnCreate
                     ? false
                     : widget.autofocus,

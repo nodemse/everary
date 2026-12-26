@@ -655,10 +655,6 @@ class _SearchFieldAllState extends State<SearchFieldAll> {
 
     SuggestionItem? selected = item.item;
     if (selected == null) return;
-    if (selected.type == 'clear') {
-      await HistoryDatabase().clearSearchHistory();
-      return;
-    }
     await HistoryDatabase().addSearch(selected.title);
     BuildContext context = GlobalKeyService.mainPageKey.currentState!
         .getCurrentState()

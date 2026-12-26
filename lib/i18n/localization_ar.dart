@@ -6327,10 +6327,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ag_empty => 'لا توجد مواعيد.';
 
   @override
-  String get ag_notifications => 'إشعارات «مع من سأخدم»';
+  String get ag_notifications => 'تذكيرات المفكرة';
 
   @override
-  String get ag_notifications_sub => 'تذكير قبل كل موعد';
+  String get ag_notifications_sub => 'المواعيد والخدمة وأحداث JW Hub';
 
   @override
   String get ag_lead => 'إشعاري';
@@ -7309,4 +7309,70 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fb_new_comment_like => 'إعجاب بتعليق';
+
+  @override
+  String get section_main => 'المطبوعات الرئيسية';
+
+  @override
+  String get section_organize => 'ترتيب الأقسام';
+
+  @override
+  String get notif_alert_title => 'تنبيه جديد على jw.org';
+
+  @override
+  String get notif_news_title => 'جديد على jw.org';
+
+  @override
+  String get notif_alert_setting => 'تنبيهات jw.org';
+
+  @override
+  String get notif_alert_setting_sub =>
+      'إشعار بالتنبيهات الجديدة حتى والتطبيق مغلق (أندرويد)';
+
+  @override
+  String get notif_news_setting => 'الجديد';
+
+  @override
+  String get notif_news_setting_sub =>
+      'إشعار بالمحتوى الجديد على jw.org حتى والتطبيق مغلق (أندرويد)';
+
+  @override
+  String get notif_forum_setting => 'الاقتراحات والأخطاء';
+
+  @override
+  String get notif_forum_setting_sub => 'الملاحظات الجديدة والردود والإعجابات';
+
+  @override
+  String get ag_lead_day => 'قبل 24 ساعة';
+
+  @override
+  String get ag_lead_week => 'قبل أسبوع';
+
+  @override
+  String get notif_events => 'الأحداث';
+
+  @override
+  String get map_title => 'الخريطة';
+
+  @override
+  String get map_halls => 'قاعات الملكوت';
+
+  @override
+  String get map_north => 'التوجيه نحو الشمال';
+
+  @override
+  String get map_geocode_title => 'تحديد العناوين';
+
+  @override
+  String get map_geocode_info =>
+      'لوضع الإخوة والأخوات والقاعات على الخريطة، تُرسل عناوينهم إلى خدمة البحث في OpenStreetMap. لا تُرسل الأسماء.';
+
+  @override
+  String get terr_finished_list => 'المقاطعات المنجزة';
+
+  @override
+  String get terr_none_finished => 'لا توجد مقاطعة منجزة';
+
+  @override
+  String get feedback_new_badge => 'جديد';
 }

@@ -1,3 +1,6 @@
+import 'package:everary/features/jwhub/jwhub_service.dart';
+import 'package:everary/features/predication/pages/agenda_notifications.dart';
+import 'package:everary/app/services/system/background_checks.dart';
 import 'package:everary/app/services/system/notification_service.dart';
 import 'package:everary/features/settings/personalization.dart';
 import 'package:everary/app/services/system/search_focus_service.dart';
@@ -161,6 +164,14 @@ class MainPageState extends State<MainPage> {
     _checkPendingNotification();
     // « J'aime » et commentaires du forum (après le démarrage : Supabase doit être initialisé)
     Future<void>.delayed(const Duration(seconds: 4), FeedbackNotifier.instance.start);
+    // Android : les mêmes nouvelles sont vérifiées application fermée
+    Future<void>.delayed(const Duration(seconds: 8), () async {
+      await NotificationService().requestPermissionOnce();
+      await BackgroundChecks.schedule();
+      // Les événements JW Hub sont rappelés dès qu'ils sont lus ou actualisés
+      JwHubService.instance.addListener(AgendaNotifications.reschedule);
+      await AgendaNotifications.reschedule();
+    });
 
     // Filet de sécurité de la barre du bas (voir _resetStaleTransparency)
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -295,6 +306,7 @@ class MainPageState extends State<MainPage> {
       if (pendingUrl != null && pendingUrl.isNotEmpty) {
         await prefs.remove('pending_notification_url');
         await Future.delayed(const Duration(milliseconds: 500));
+        if (pendingUrl == BackgroundChecks.payloadHome) return;
         if (pendingUrl.startsWith(FeedbackNotifier.payloadPrefix)) {
           FeedbackNotifier.instance.open(pendingUrl);
         } else if (pendingUrl.startsWith(EveraryLinks.scheme)) {

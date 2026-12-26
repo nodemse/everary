@@ -1,14 +1,16 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/everary/everary_item.dart';
 import 'package:everary/data/everary/everary_store.dart';
 import 'package:everary/data/repositories/predication_repository.dart';
+import 'package:everary/features/jwhub/jwhub_page.dart';
+import 'package:everary/features/jwhub/jwhub_service.dart';
 import 'package:everary/features/predication/pages/agenda_notifications.dart';
 import 'package:everary/i18n/i18n.dart';
+import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/dialogs/app_dialogs.dart';
 import 'package:everary/shared/dialogs/everary_form.dart';
 import 'package:everary/shared/widgets/everary_ui.dart';
@@ -138,7 +140,6 @@ class _AgendaPageState extends State<AgendaPage> {
   }
 
   Widget _settings(BuildContext context) {
-    final prefs = AppSharedPreferences().sharedPreferences;
     return EveraryCard(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.s4),
       child: Column(
@@ -148,9 +149,8 @@ class _AgendaPageState extends State<AgendaPage> {
             subtitle: Text(i18n().ag_notifications_sub),
             value: AgendaNotifications.enabled,
             onChanged: (value) async {
-              await prefs.setBool(AgendaNotifications.enabledKey, value);
-              setState(() {});
-              await AgendaNotifications.reschedule();
+              await AgendaNotifications.setEnabled(value);
+              if (mounted) setState(() {});
             },
           ),
           if (AgendaNotifications.enabled)
@@ -159,18 +159,13 @@ class _AgendaPageState extends State<AgendaPage> {
               child: Wrap(
                 spacing: AppSpacing.s8,
                 children: [
-                  for (final (value, label) in [
-                    ('hour', i18n().ag_lead_hour),
-                    ('evening', i18n().ag_lead_evening),
-                    ('both', i18n().ag_lead_both),
-                  ])
-                    ChoiceChip(
+                  for (final (lead, label) in AgendaNotifications.leads)
+                    FilterChip(
                       label: Text(label),
-                      selected: AgendaNotifications.lead == value,
-                      onSelected: (_) async {
-                        await prefs.setString(AgendaNotifications.leadKey, value);
-                        setState(() {});
-                        await AgendaNotifications.reschedule();
+                      selected: AgendaNotifications.hasLead(lead),
+                      onSelected: (value) async {
+                        await AgendaNotifications.setLead(lead, value);
+                        if (mounted) setState(() {});
                       },
                     ),
                 ],
@@ -180,6 +175,14 @@ class _AgendaPageState extends State<AgendaPage> {
       ),
     );
   }
+
+  Widget _hubTile(BuildContext context, JwHubEvent event) => EveraryTile(
+    title: event.label,
+    subtitle: [formatJwHubEventDates(event), event.location].where((s) => s.isNotEmpty).join(' · '),
+    icon: event.isAssembly ? JwIcons.arena : JwIcons.calendar,
+    dense: true,
+    onTap: () => showPage(const JwHubPage()),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -197,7 +200,14 @@ class _AgendaPageState extends State<AgendaPage> {
           final ofDay = sorted.where((e) => e.date == day).toList();
           final upcoming = sorted.where((e) => (e.date ?? '').compareTo(today) >= 0 && e.date != day).toList();
           final past = sorted.where((e) => (e.date ?? '').compareTo(today) < 0 && e.date != day).toList().reversed.take(20).toList();
-          return ListView(
+          return ListenableBuilder(
+            listenable: JwHubService.instance,
+            builder: (context, _) {
+              final selected = DateUtils.dateOnly(_selected);
+              final hub = JwHubService.instance.upcomingEvents;
+              bool covers(JwHubEvent e) =>
+                  !selected.isBefore(DateUtils.dateOnly(e.start)) && !selected.isAfter(DateUtils.dateOnly(e.end));
+              return ListView(
             padding: const EdgeInsets.only(bottom: 90),
             children: [
               CalendarDatePicker(
@@ -207,13 +217,18 @@ class _AgendaPageState extends State<AgendaPage> {
                 onDateChanged: (date) => setState(() => _selected = date),
               ),
               for (final event in ofDay) _tile(context, event),
-              if (events.isEmpty) Padding(padding: const EdgeInsets.all(20), child: Text(i18n().ag_empty, textAlign: TextAlign.center)),
+              for (final event in hub.where(covers)) _hubTile(context, event),
+              if (events.isEmpty && hub.isEmpty) Padding(padding: const EdgeInsets.all(20), child: Text(i18n().ag_empty, textAlign: TextAlign.center)),
               if (upcoming.isNotEmpty) EverarySectionTitle(i18n().ag_upcoming),
               for (final event in upcoming) _tile(context, event),
+              if (hub.isNotEmpty) const EverarySectionTitle('JW Hub'),
+              for (final event in hub.where((e) => !covers(e))) _hubTile(context, event),
               if (past.isNotEmpty) EverarySectionTitle(i18n().ag_past),
               for (final event in past) _tile(context, event),
               _settings(context),
             ],
+              );
+            },
           );
         },
       ),

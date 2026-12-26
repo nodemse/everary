@@ -6363,10 +6363,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ag_empty => 'No appointment.';
 
   @override
-  String get ag_notifications => '“Who I’m going with” notifications';
+  String get ag_notifications => 'Calendar reminders';
 
   @override
-  String get ag_notifications_sub => 'A reminder before each appointment';
+  String get ag_notifications_sub => 'Appointments, outings and JW Hub events';
 
   @override
   String get ag_lead => 'Notify me';
@@ -7344,4 +7344,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fb_new_comment_like => 'Like on a comment';
+
+  @override
+  String get section_main => 'Main publications';
+
+  @override
+  String get section_organize => 'Arrange sections';
+
+  @override
+  String get notif_alert_title => 'New jw.org alert';
+
+  @override
+  String get notif_news_title => 'New on jw.org';
+
+  @override
+  String get notif_alert_setting => 'jw.org alerts';
+
+  @override
+  String get notif_alert_setting_sub =>
+      'Be told about a new alert, even when the app is closed (Android)';
+
+  @override
+  String get notif_news_setting => 'What\'s new';
+
+  @override
+  String get notif_news_setting_sub =>
+      'Be told about new content on jw.org, even when the app is closed (Android)';
+
+  @override
+  String get notif_forum_setting => 'Suggestions and bugs';
+
+  @override
+  String get notif_forum_setting_sub => 'New feedback, replies and likes';
+
+  @override
+  String get ag_lead_day => '24 h before';
+
+  @override
+  String get ag_lead_week => '1 week before';
+
+  @override
+  String get notif_events => 'Events';
+
+  @override
+  String get map_title => 'Map';
+
+  @override
+  String get map_halls => 'Kingdom Halls';
+
+  @override
+  String get map_north => 'Point north';
+
+  @override
+  String get map_geocode_title => 'Place addresses';
+
+  @override
+  String get map_geocode_info =>
+      'To place brothers and sisters and halls on the map, their addresses are sent to the OpenStreetMap search service. Names are not sent.';
+
+  @override
+  String get terr_finished_list => 'Completed territories';
+
+  @override
+  String get terr_none_finished => 'No completed territory';
+
+  @override
+  String get feedback_new_badge => 'NEW';
 }

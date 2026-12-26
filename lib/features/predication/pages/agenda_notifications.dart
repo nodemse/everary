@@ -8,20 +8,59 @@ import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/data/everary/everary_item.dart';
 import 'package:everary/data/everary/everary_links.dart';
 import 'package:everary/data/everary/everary_store.dart';
+import 'package:everary/features/jwhub/jwhub_page.dart';
+import 'package:everary/features/jwhub/jwhub_service.dart';
 import 'package:everary/i18n/i18n.dart';
+
+enum ReminderLead { hour, day, week }
 
 /// Rappels des rendez-vous et des attributions. Tout est reprogrammé à chaque changement.
 abstract final class AgendaNotifications {
   static const String enabledKey = 'everary_agenda_notifications';
 
-  /// 'hour', 'evening' ou 'both'.
-  static const String leadKey = 'everary_agenda_lead';
+  /// Ancien réglage unique ('hour', 'evening' ou 'both'), lu pour les nouveaux interrupteurs.
+  static const String _oldLeadKey = 'everary_agenda_lead';
 
   static const int _firstId = 2000;
   static const int _count = 60;
 
   static bool get enabled => AppSharedPreferences().sharedPreferences.getBool(enabledKey) ?? true;
-  static String get lead => AppSharedPreferences().sharedPreferences.getString(leadKey) ?? 'both';
+
+  /// Délais des rappels, avec leur libellé ; plusieurs peuvent être actifs.
+  static List<(ReminderLead, String)> get leads => [
+    (ReminderLead.hour, i18n().ag_lead_hour),
+    (ReminderLead.day, i18n().ag_lead_day),
+    (ReminderLead.week, i18n().ag_lead_week),
+  ];
+
+  static bool hasLead(ReminderLead lead) {
+    final prefs = AppSharedPreferences().sharedPreferences;
+    final stored = prefs.getBool('everary_agenda_${lead.name}');
+    if (stored != null) return stored;
+    final old = prefs.getString(_oldLeadKey);
+    return switch (lead) {
+      ReminderLead.hour => old != 'evening',
+      ReminderLead.day => old != 'hour',
+      ReminderLead.week => true,
+    };
+  }
+
+  static Future<void> setLead(ReminderLead lead, bool value) async {
+    await AppSharedPreferences().sharedPreferences.setBool('everary_agenda_${lead.name}', value);
+    await reschedule();
+  }
+
+  static Future<void> setEnabled(bool value) async {
+    await AppSharedPreferences().sharedPreferences.setBool(enabledKey, value);
+    await reschedule();
+  }
+
+  static List<DateTime> _momentsFor(DateTime date) => [
+    if (hasLead(ReminderLead.hour)) date.subtract(const Duration(hours: 1)),
+    // Par jours de calendrier : l'heure reste la même au changement d'heure
+    if (hasLead(ReminderLead.day)) DateTime(date.year, date.month, date.day - 1, date.hour, date.minute),
+    if (hasLead(ReminderLead.week)) DateTime(date.year, date.month, date.day - 7, date.hour, date.minute),
+  ];
 
   static DateTime dateTimeOf(EveraryItem item) {
     final day = item.dateTime ?? DateTime.now();
@@ -57,13 +96,18 @@ abstract final class AgendaNotifications {
             if (item.text('with').isNotEmpty) i18n().ag_notif_with(item.text('with')),
             if (item.text('place').isNotEmpty) item.text('place'),
           ].join(' · ');
-          final when = [
-            if (lead != 'evening') date.subtract(const Duration(hours: 1)),
-            if (lead != 'hour') DateTime(date.year, date.month, date.day - 1, 19),
-          ];
-          for (final at in when) {
+          for (final at in _momentsFor(date)) {
             if (at.isAfter(now)) pending.add((at: at, title: title, body: body));
           }
+        }
+      }
+      // Événements du compte JW Hub (assemblées, visite du responsable de circonscription...)
+      await JwHubService.instance.ready;
+      for (final event in JwHubService.instance.upcomingEvents) {
+        final date = event.isAllDay ? DateTime(event.start.year, event.start.month, event.start.day, 9) : event.start;
+        final body = [formatJwHubEventDates(event), event.location].where((s) => s.isNotEmpty).join(' · ');
+        for (final at in _momentsFor(date)) {
+          if (at.isAfter(now)) pending.add((at: at, title: event.label, body: body));
         }
       }
       pending.sort((a, b) => a.at.compareTo(b.at));

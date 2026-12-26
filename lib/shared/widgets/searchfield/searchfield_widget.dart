@@ -13,6 +13,7 @@ import 'package:everary/core/ui/fluent_theme.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/core/utils/platform_utils.dart';
+import 'package:everary/data/databases/history_database.dart';
 import 'package:everary/features/search/models/suggestion.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/widgets/multi_value_listenable_builder.dart';
@@ -24,7 +25,8 @@ class SearchFieldWidget extends StatefulWidget {
   final Function(SearchFieldListItem<SuggestionItem>) onSuggestionTap;
   final Function(String) onSubmit;
   final Function(PointerDownEvent) onTapOutside;
-  final ValueNotifier<List<SuggestionItem>> suggestionsNotifier;
+  /// Suggestions propres à la page ; sans elles, seul l'historique de recherche est proposé.
+  final ValueNotifier<List<SuggestionItem>>? suggestionsNotifier;
   final VoidCallback? onMagnifyingGlassTap;
   final bool autofocus;
   final bool clearTextButton;
@@ -43,7 +45,7 @@ class SearchFieldWidget extends StatefulWidget {
     required this.onSuggestionTap,
     required this.onSubmit,
     required this.onTapOutside,
-    required this.suggestionsNotifier,
+    this.suggestionsNotifier,
     this.onMagnifyingGlassTap,
     this.autofocus = true,
     this.clearTextButton = true,
@@ -65,6 +67,8 @@ class _SearchFieldWidgetState extends State<SearchFieldWidget> {
   bool _focused = false;
   int _selected = -1; // suggestion surlignée avec les flèches du clavier (-1 = aucune)
   List<SuggestionItem> _current = [];
+  List<String> _history = const [];
+  late final ValueNotifier<List<SuggestionItem>> _suggestions = widget.suggestionsNotifier ?? ValueNotifier(const []);
 
   /// Desktop (Fluent) : fond du champ selon l'état repos / survol / focus.
   Color? _desktopFill(BuildContext context) {
@@ -94,6 +98,49 @@ class _SearchFieldWidgetState extends State<SearchFieldWidget> {
     if(widget.query.isNotEmpty) {
       widget.onSearchTextChanged(widget.query);
     }
+    _loadHistory();
+  }
+
+  Future<void> _loadHistory() async {
+    try {
+      final history = await HistoryDatabase().searchHistory('', limit: 30);
+      if (mounted) setState(() => _history = history);
+    } catch (_) {
+      // Base d'historique pas encore ouverte : pas de propositions
+    }
+  }
+
+  /// Champ vide : les recherches précédentes. Sinon les suggestions de la page, à défaut l'historique.
+  List<SuggestionItem> _withHistory(List<SuggestionItem> suggestions) {
+    final text = _controller.text.trim().toLowerCase();
+    if (text.isNotEmpty && suggestions.isNotEmpty) return suggestions;
+    return [
+      for (final query in _history.where((q) => q.toLowerCase().contains(text) && q.toLowerCase() != text).take(8))
+        SuggestionItem(type: 'history', query: query, title: query, icon: JwIcons.arrow_circular_left_clock),
+    ];
+  }
+
+  void _remember(String text) {
+    final query = text.trim();
+    if (query.length < 2) return;
+    HistoryDatabase().addSearch(query).then((_) => _loadHistory()).catchError((_) {});
+  }
+
+  void _select(SearchFieldListItem<SuggestionItem> item) {
+    final suggestion = item.item!;
+    if (suggestion.type != 'history') {
+      _remember(suggestion.title);
+      widget.onSuggestionTap(item);
+      return;
+    }
+    _controller.text = suggestion.title;
+    widget.onSearchTextChanged(suggestion.title);
+    _submit(suggestion.title);
+  }
+
+  void _submit(String text) {
+    _remember(text);
+    widget.onSubmit(text);
   }
 
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
@@ -112,7 +159,7 @@ class _SearchFieldWidgetState extends State<SearchFieldWidget> {
     }
     if ((key == LogicalKeyboardKey.enter || key == LogicalKeyboardKey.numpadEnter) && _selected >= 0 && _selected < n) {
       final item = _current[_selected];
-      widget.onSuggestionTap(SearchFieldListItem<SuggestionItem>(item.title, value: item.title, item: item));
+      _select(SearchFieldListItem<SuggestionItem>(item.title, value: item.title, item: item));
       return KeyEventResult.handled;
     }
     return KeyEventResult.ignored;
@@ -223,7 +270,7 @@ class _SearchFieldWidgetState extends State<SearchFieldWidget> {
   }
 
   void onSubmitText() {
-    widget.onSubmit.call(_controller.text);
+    _submit(_controller.text);
     // on enlève le focus
     FocusScope.of(context).unfocus();
   }
@@ -231,8 +278,9 @@ class _SearchFieldWidgetState extends State<SearchFieldWidget> {
  @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder<List<SuggestionItem>>(
-      valueListenable: widget.suggestionsNotifier,
-      builder: (context, suggestions, child) {
+      valueListenable: _suggestions,
+      builder: (context, pageSuggestions, child) {
+        final suggestions = _withHistory(pageSuggestions);
         _current = suggestions;
         if (_selected >= suggestions.length) _selected = -1;
 
@@ -286,19 +334,21 @@ class _SearchFieldWidgetState extends State<SearchFieldWidget> {
                   _selected = -1;
                   final completer = Completer<List<SuggestionItem>>();
                   void listener() {
-                    if (!completer.isCompleted) completer.complete(widget.suggestionsNotifier.value);
+                    if (!completer.isCompleted) completer.complete(_suggestions.value);
                   }
 
-                  widget.suggestionsNotifier.addListener(listener);
+                  _suggestions.addListener(listener);
                   widget.onSearchTextChanged(text);
 
-                  final fresh = await completer.future.timeout(
-                    const Duration(seconds: 3),
-                    onTimeout: () => widget.suggestionsNotifier.value,
-                  );
-                  widget.suggestionsNotifier.removeListener(listener);
+                  final fresh = text.isEmpty || widget.suggestionsNotifier == null
+                      ? _suggestions.value
+                      : await completer.future.timeout(
+                          const Duration(seconds: 3),
+                          onTimeout: () => _suggestions.value,
+                        );
+                  _suggestions.removeListener(listener);
 
-                  return fresh.map((suggestionItem) => SearchFieldListItem<SuggestionItem>(
+                  return _withHistory(fresh).map((suggestionItem) => SearchFieldListItem<SuggestionItem>(
                     suggestionItem.title,
                     value: suggestionItem.title,
                     item: suggestionItem,
@@ -306,14 +356,12 @@ class _SearchFieldWidgetState extends State<SearchFieldWidget> {
                   )).toList();
                 },
                 onTapOutside: (x) {
+                  // La recherche filtre pendant la frappe : toucher un résultat vaut validation
+                  if (_focusNode.hasFocus && _controller.text.trim().length >= 3) _remember(_controller.text);
                   widget.onTapOutside.call(x);
                 },
-                onSuggestionTap: (item) {
-                  widget.onSuggestionTap(item);
-                },
-                onSubmit: (text) {
-                  widget.onSubmit(text);
-                }
+                onSuggestionTap: _select,
+                onSubmit: _submit
               ),
               ),
             );

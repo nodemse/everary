@@ -3,8 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/i18n/localization.dart';
 
+/// Textes chargés par la tâche d'arrière-plan, où aucune page n'existe.
+AppLocalizations? i18nBackground;
+
 AppLocalizations i18n({BuildContext? context}) {
-  context ??= GlobalKeyService.mainPageKey.currentState!.context;
+  context ??= GlobalKeyService.mainPageKey.currentState?.context;
+  if (context == null) return i18nBackground!;
   return AppLocalizations.of(context)!;
 }
 

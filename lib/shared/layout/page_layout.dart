@@ -90,6 +90,21 @@ class PageLayout {
     'publications': () => i18n().label_other_meeting_publications,
   });
 
+  /// Rubriques d'une catégorie de publications (connues seulement une fois chargées).
+  /// [sections] est dans l'ordre par défaut, celui de JW Library.
+  static PageLayout publications(int categoryId, String title, Map<String, String> sections) {
+    final layout = _publications.putIfAbsent(
+      categoryId,
+      () => PageLayout._('everary_pub_sections_$categoryId', () => title, {}),
+    );
+    layout._sections
+      ..clear()
+      ..addAll({for (final entry in sections.entries) entry.key: () => entry.value});
+    return layout;
+  }
+
+  static final Map<int, PageLayout> _publications = {};
+
   ({List<String> order, Set<String> hidden}) load() {
     final ids = _sections.keys.toList();
     var order = <String>[];

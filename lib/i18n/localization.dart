@@ -5486,7 +5486,7 @@ abstract class AppLocalizations {
   /// No description provided for @settings_notifications_daily_text.
   ///
   /// In fr, this message translates to:
-  /// **'Rappel du text du jour'**
+  /// **'Rappel du texte du jour'**
   String get settings_notifications_daily_text;
 
   /// No description provided for @settings_notifications_hour.
@@ -11711,13 +11711,13 @@ abstract class AppLocalizations {
   /// No description provided for @ag_notifications.
   ///
   /// In fr, this message translates to:
-  /// **'Notifications « avec qui je prêche »'**
+  /// **'Rappels de l\'agenda'**
   String get ag_notifications;
 
   /// No description provided for @ag_notifications_sub.
   ///
   /// In fr, this message translates to:
-  /// **'Un rappel avant chaque rendez-vous'**
+  /// **'Rendez-vous, sorties et événements JW Hub'**
   String get ag_notifications_sub;
 
   /// No description provided for @ag_lead.
@@ -13597,6 +13597,132 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'« J’aime » sur un commentaire'**
   String get fb_new_comment_like;
+
+  /// No description provided for @section_main.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publications principales'**
+  String get section_main;
+
+  /// No description provided for @section_organize.
+  ///
+  /// In fr, this message translates to:
+  /// **'Organiser les rubriques'**
+  String get section_organize;
+
+  /// No description provided for @notif_alert_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle alerte jw.org'**
+  String get notif_alert_title;
+
+  /// No description provided for @notif_news_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveauté sur jw.org'**
+  String get notif_news_title;
+
+  /// No description provided for @notif_alert_setting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Alertes jw.org'**
+  String get notif_alert_setting;
+
+  /// No description provided for @notif_alert_setting_sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Être prévenu d\'une nouvelle alerte, même application fermée (Android)'**
+  String get notif_alert_setting_sub;
+
+  /// No description provided for @notif_news_setting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveautés'**
+  String get notif_news_setting;
+
+  /// No description provided for @notif_news_setting_sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Être prévenu des nouveautés de jw.org, même application fermée (Android)'**
+  String get notif_news_setting_sub;
+
+  /// No description provided for @notif_forum_setting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suggestions et bugs'**
+  String get notif_forum_setting;
+
+  /// No description provided for @notif_forum_setting_sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveaux retours, réponses et « j\'aime »'**
+  String get notif_forum_setting_sub;
+
+  /// No description provided for @ag_lead_day.
+  ///
+  /// In fr, this message translates to:
+  /// **'24 h avant'**
+  String get ag_lead_day;
+
+  /// No description provided for @ag_lead_week.
+  ///
+  /// In fr, this message translates to:
+  /// **'1 semaine avant'**
+  String get ag_lead_week;
+
+  /// No description provided for @notif_events.
+  ///
+  /// In fr, this message translates to:
+  /// **'Événements'**
+  String get notif_events;
+
+  /// No description provided for @map_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte'**
+  String get map_title;
+
+  /// No description provided for @map_halls.
+  ///
+  /// In fr, this message translates to:
+  /// **'Salles du Royaume'**
+  String get map_halls;
+
+  /// No description provided for @map_north.
+  ///
+  /// In fr, this message translates to:
+  /// **'Orienter vers le nord'**
+  String get map_north;
+
+  /// No description provided for @map_geocode_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Placer les adresses'**
+  String get map_geocode_title;
+
+  /// No description provided for @map_geocode_info.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour placer les frères et sœurs et les salles sur la carte, leurs adresses sont envoyées au service de recherche d\'OpenStreetMap. Les noms ne sont pas envoyés.'**
+  String get map_geocode_info;
+
+  /// No description provided for @terr_finished_list.
+  ///
+  /// In fr, this message translates to:
+  /// **'Territoires terminés'**
+  String get terr_finished_list;
+
+  /// No description provided for @terr_none_finished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun territoire terminé'**
+  String get terr_none_finished;
+
+  /// No description provided for @feedback_new_badge.
+  ///
+  /// In fr, this message translates to:
+  /// **'NOUVEAU'**
+  String get feedback_new_badge;
 }
 
 class _AppLocalizationsDelegate

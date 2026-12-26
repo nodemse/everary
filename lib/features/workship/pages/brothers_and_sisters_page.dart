@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/features/predication/pages/territory_map_page.dart';
 import 'package:everary/app/shell/app_page.dart';
 import 'package:everary/app/shell/main_app_bar.dart';
 import 'package:everary/core/ui/app_colors.dart';
@@ -487,6 +488,11 @@ class _BrothersAndSistersPageState extends State<BrothersAndSistersPage> {
           : MainAppBar(
               title: i18n().action_brothers_and_sisters,
               actions: [
+                IconTextButton(
+                  text: i18n().map_title,
+                  icon: const Icon(JwIcons.globe_lands),
+                  onPressed: (context) => showPage(const TerritoryMapPage(layers: {MapLayer.people, MapLayer.halls})),
+                ),
                 IconTextButton(
                   icon: Icon(_hasFilters ? JwIcons.funnel__fill : JwIcons.funnel),
                   onPressed: (context) => _showSortFilterSheet(),

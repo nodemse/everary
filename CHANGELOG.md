@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.9.1 (26/12/2026)](#v291-26122026)
 - [v2.9.0 (26/12/2026)](#v290-26122026)
 - [v2.8.0 (26/12/2026)](#v280-26122026)
 - [v2.7.0 (26/12/2026)](#v270-26122026)
@@ -104,6 +105,29 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.9.1 (26/12/2026)
+
+### Ajouté
+- Publications : ordre des rubriques comme dans JW Library, et bouton « Organiser les rubriques » pour les déplacer ou les masquer
+- Historique de recherche dans toutes les barres de recherche
+- Android : notifications application fermée pour les alertes jw.org, les nouveautés et les suggestions et bugs, avec un réglage pour chacune
+- Événements JW Hub dans l'agenda, avec des rappels 1 heure, 24 heures et 1 semaine avant, au choix
+- Carte d'ensemble : territoires en cours, frères et sœurs et salles du Royaume ; la carte peut pivoter, avec un bouton « Nord »
+- Page des territoires terminés
+- Couleur principale : choix libre de la teinte
+- Suggestions et bugs : tri mémorisé (les plus récents d'abord), badge « Nouveau », statistiques cliquables
+- Documents JW : langue affichée sous le titre de la catégorie
+
+### Modifié
+- Thème Classique aux couleurs de JW Library
+- Boutons de même taille et bordures aux couleurs du thème
+- Plan de lecture : toucher un jour ouvre la Bible, seule la case le marque comme lu
+- « Non résolus » ne montre plus les retours rejetés ni les doublons
+- Contour des territoires plus visible
+
+### Corrigé
+- Pages de réglages alignées en haut
 
 ## v2.9.0 (26/12/2026)
 

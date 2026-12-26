@@ -1,6 +1,8 @@
+import 'package:everary/app/services/system/background_checks.dart';
 import 'package:everary/features/settings/settings_search.dart';
 import 'package:everary/features/settings/settings_options.dart';
 import 'package:everary/features/settings/personalization_page.dart';
+import 'package:everary/features/predication/pages/agenda_notifications.dart';
 import 'package:everary/features/study/prep_reminder.dart';
 import 'package:everary/features/study/read_aloud.dart';
 import 'dart:io';
@@ -968,7 +970,8 @@ class _SettingsPageState extends State<SettingsPage>
             ),
         ],
       ),
-      body: Center(
+      body: Align(
+        alignment: Alignment.topCenter,
         child: ConstrainedBox(
           constraints: BoxConstraints(maxWidth: kMaxMenuItemWidth),
           child: RepaintBoundary(
@@ -1535,6 +1538,45 @@ class _SettingsPageState extends State<SettingsPage>
           },
         ),
       ),
+      SettingsTile(
+        title: i18n().ag_notifications,
+        subtitle: i18n().ag_notifications_sub,
+        trailing: AppSwitch(
+          value: AgendaNotifications.enabled,
+          onChanged: (bool value) async {
+            await AgendaNotifications.setEnabled(value);
+            if (mounted) setState(() {});
+          },
+        ),
+      ),
+      if (AgendaNotifications.enabled)
+        for (final (lead, label) in AgendaNotifications.leads)
+          SettingsTile(
+            title: '${i18n().notif_events} · $label',
+            trailing: AppSwitch(
+              value: AgendaNotifications.hasLead(lead),
+              onChanged: (bool value) async {
+                await AgendaNotifications.setLead(lead, value);
+                if (mounted) setState(() {});
+              },
+            ),
+          ),
+      for (final (key, title, subtitle) in [
+        (BackgroundChecks.alertsKey, i18n().notif_alert_setting, i18n().notif_alert_setting_sub),
+        (BackgroundChecks.newsKey, i18n().notif_news_setting, i18n().notif_news_setting_sub),
+        (BackgroundChecks.forumKey, i18n().notif_forum_setting, i18n().notif_forum_setting_sub),
+      ])
+        SettingsTile(
+          title: title,
+          subtitle: subtitle,
+          trailing: AppSwitch(
+            value: BackgroundChecks.enabled(key),
+            onChanged: (bool value) async {
+              await BackgroundChecks.setEnabled(key, value);
+              if (mounted) setState(() {});
+            },
+          ),
+        ),
       SettingsTile(
         title: i18n().settings_notifications_download_file,
         subtitle: i18n().settings_notifications_download_file_subtitle,

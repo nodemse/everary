@@ -132,8 +132,8 @@ class PrepMeetingPrepPageState extends State<MeetingPrepPage> {
               spacing: AppSpacing.s8,
               children: [
                 for (final link in part.links)
-                  ActionChip(
-                    label: Text(link.label),
+                  OutlinedButton(
+                    child: Text(link.label),
                     onPressed: () => _open(meeting, documentId: link.documentId, paragraph: link.first),
                   ),
               ],

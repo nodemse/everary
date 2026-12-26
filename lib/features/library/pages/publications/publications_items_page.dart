@@ -19,6 +19,8 @@ import 'package:everary/data/models/meps_language.dart';
 import 'package:everary/data/models/publication/pdf_publication.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/data/models/publication/publication_attribute.dart';
+import 'package:everary/shared/layout/page_layout.dart';
+import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/data/models/publication/publication_category.dart';
 import 'package:everary/features/jwhub/jwhub_docs.dart';
 import 'package:everary/features/jwhub/jwhub_docs_page.dart';
@@ -150,6 +152,11 @@ class _PublicationsItemsPageState extends State<PublicationsItemsPage> {
     });
   }
 
+  PageLayout _organizeLayout() => _sectionLayout(_model, widget.category.id, {
+    ..._model.filteredPublications.keys,
+    ..._model.filteredPdfs.keys,
+  });
+
   @override
   Widget build(BuildContext context) {
     // L'app bar ne dépend que du titre ; le corps écoute lui-même le modèle.
@@ -185,6 +192,11 @@ class _PublicationsItemsPageState extends State<PublicationsItemsPage> {
                 icon: const Icon(JwIcons.arrows_up_down),
                 text: i18n().action_sort_by,
                 onPressed: _showSortMenu,
+              ),
+              IconTextButton(
+                icon: const Icon(JwIcons.list_numbered),
+                text: i18n().section_organize,
+                onPressed: (anchorContext) => showPage(CustomizeLayoutPage(_organizeLayout())),
               ),
               IconTextButton(
                 icon: const Icon(JwIcons.arrow_circular_left_clock),
@@ -234,6 +246,21 @@ class _PublicationsItemsPageState extends State<PublicationsItemsPage> {
       );
 }
 
+/// Place par défaut d'une rubrique : la principale, les invitations, les anciennes, puis le reste.
+int _sectionRank(PublicationAttribute attribute) => switch (attribute.id) {
+  0 => 0,
+  58 => 1,
+  32 => 2,
+  _ => 3 + attribute.id,
+};
+
+PageLayout _sectionLayout(PublicationsItemsController controller, int categoryId, Iterable<PublicationAttribute> present) {
+  final sorted = present.toList()..sort((a, b) => _sectionRank(a).compareTo(_sectionRank(b)));
+  return PageLayout.publications(categoryId, controller.category.getName(), {
+    for (final a in sorted) '${a.id}': a.id == 0 ? i18n().section_main : controller.attributeName(a),
+  });
+}
+
 // --- CORPS ---
 
 class _PublicationsItemsBody extends StatelessWidget {
@@ -265,7 +292,7 @@ class _PublicationsItemsBody extends StatelessWidget {
       textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
       child: ListenableBuilder(
         // Le contrôleur se re-notifie lui-même quand une publication est téléchargée / supprimée
-        listenable: itemsController,
+        listenable: Listenable.merge([itemsController, _sectionLayout(itemsController, categoryId, const []).changes]),
         builder: (context, _) {
           if (itemsController.isLoading) {
             return getLoadingWidget(Theme.of(context).primaryColor);
@@ -309,9 +336,13 @@ class _PublicationsItemsBody extends StatelessWidget {
             if (displayMap[attribute]!.isEmpty) displayMap.remove(attribute);
           }
 
-          // Sections des publications puis des PDF (ordre stable par id d'attribut)
-          final List<PublicationAttribute> sections = {...displayMap.keys, ...pdfMap.keys}.toList()
-            ..sort((a, b) => a.id.compareTo(b.id));
+          // Ordre de JW Library par défaut, puis celui choisi par l'utilisateur
+          final byId = {for (final a in {...displayMap.keys, ...pdfMap.keys}) a.id: a};
+          final layoutState = _sectionLayout(itemsController, categoryId, byId.values).load();
+          final List<PublicationAttribute> sections = [
+            for (final id in layoutState.order)
+              if (!layoutState.hidden.contains(id) || itemsController.isSearching) byId[int.parse(id)]!,
+          ];
 
           if (sections.isEmpty && onlineStatus == null) {
             return emptyStateWidget(

@@ -105,7 +105,13 @@ abstract final class EveraryThemes {
   static const String _prefKey = 'everary_theme';
 
   static const List<EveraryTheme> builtIn = [
-    EveraryTheme(id: 'classic', newDesign: false),
+    // Couleurs de JW Library : violet, fond noir et barres gris foncé en mode sombre
+    EveraryTheme(
+      id: 'classic',
+      newDesign: false,
+      light: ThemeColors(accent: Color(0xFF5B3C88)),
+      dark: ThemeColors(accent: Color(0xFFBCA8DD), background: Color(0xFF000000), surface: Color(0xFF292929), bar: Color(0xFF292929)),
+    ),
     EveraryTheme(id: 'new'),
     EveraryTheme(
       id: 'sepia',
@@ -317,13 +323,60 @@ abstract final class EveraryThemes {
     final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(JwDesignRadius.control));
     ButtonStyle squared(ButtonStyle? style) =>
         (style ?? const ButtonStyle()).copyWith(shape: WidgetStatePropertyAll<OutlinedBorder>(shape));
+    final outlined = outlinedStyle(theme);
     theme = theme.copyWith(
       elevatedButtonTheme: ElevatedButtonThemeData(style: squared(theme.elevatedButtonTheme.style)),
-      filledButtonTheme: FilledButtonThemeData(style: squared(theme.filledButtonTheme.style)),
-      outlinedButtonTheme: OutlinedButtonThemeData(style: outlinedStyle(theme)),
+      // Un bouton plein a exactement les dimensions d'un bouton à contour : côte à côte, ils sont égaux
+      filledButtonTheme: FilledButtonThemeData(
+        style: squared(theme.filledButtonTheme.style).copyWith(
+          shape: outlined.shape,
+          minimumSize: outlined.minimumSize,
+          padding: outlined.padding,
+          textStyle: outlined.textStyle,
+          iconSize: outlined.iconSize,
+          visualDensity: outlined.visualDensity,
+          tapTargetSize: outlined.tapTargetSize,
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(style: outlined),
       textButtonTheme: TextButtonThemeData(style: squared(theme.textButtonTheme.style)),
     );
-    return theme;
+    return _harmonized(theme);
+  }
+
+  /// Contours, sélections et fonds teintés de tous les composants Material à la couleur du thème :
+  /// sans cela, segments, puces et curseurs gardent le violet d'origine de Material.
+  static ThemeData _harmonized(ThemeData theme) {
+    final dark = theme.brightness == Brightness.dark;
+    final accent = linkColor(dark) ?? theme.colorScheme.primary;
+    final surface = theme.colorScheme.surface;
+    Color tint(double alpha) => Color.alphaBlend(accent.withValues(alpha: alpha), surface);
+    final onSurface = theme.colorScheme.onSurface;
+    final outline = Color.alphaBlend(accent.withValues(alpha: 0.6), surface);
+    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(outlinedRadius));
+    return theme.copyWith(
+      colorScheme: theme.colorScheme.copyWith(
+        secondary: accent,
+        tertiary: accent,
+        secondaryContainer: tint(0.25),
+        onSecondaryContainer: onSurface,
+        tertiaryContainer: tint(0.25),
+        onTertiaryContainer: onSurface,
+        outline: outline,
+        outlineVariant: tint(0.25),
+        surfaceTint: Colors.transparent,
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          shape: WidgetStatePropertyAll(shape),
+          side: WidgetStatePropertyAll(BorderSide(color: outline)),
+          backgroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? tint(0.25) : Colors.transparent),
+          foregroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? onSurface : accent),
+          minimumSize: const WidgetStatePropertyAll(Size(64, outlinedHeight)),
+        ),
+      ),
+      chipTheme: theme.chipTheme.copyWith(shape: shape, side: BorderSide(color: outline)),
+    );
   }
 
   /// Le seul style de bouton à contour de l'application (celui de « Plus de résultats » sur docs.jw.org) :
@@ -362,7 +415,7 @@ abstract final class EveraryThemes {
     final darkBackground = background.computeLuminance() < 0.3;
     var hsl = HSLColor.fromColor(colors.accent ?? const Color(0xFF4A7FD6));
     // Un accent gris se confondrait avec le texte : on garde sa teinte si elle existe, sinon bleu
-    if (hsl.saturation < 0.45) hsl = hsl.withHue(hsl.saturation < 0.08 ? 212 : hsl.hue).withSaturation(0.65);
+    if (hsl.saturation < 0.35) hsl = hsl.withHue(hsl.saturation < 0.08 ? 212 : hsl.hue).withSaturation(0.65);
     var lightness = hsl.lightness.clamp(darkBackground ? 0.6 : 0.22, darkBackground ? 0.76 : 0.45);
     double contrast(Color color) {
       final a = color.computeLuminance() + 0.05, b = background.computeLuminance() + 0.05;

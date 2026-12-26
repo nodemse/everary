@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:everary/app/services/cloud/feedback_service.dart';
+import 'package:everary/app/services/system/background_checks.dart';
 import 'package:everary/app/services/system/notification_service.dart';
 import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/core/storage/app_shared_preferences.dart';
@@ -59,6 +60,18 @@ class FeedbackNotifier {
     }
   }
 
+  /// Une seule lecture des tables, pour la tâche d'arrière-plan.
+  Future<void> checkOnce() async {
+    final String userId = AppSharedPreferences().getUserId() ?? '';
+    if (userId.isEmpty) return;
+    _userId = userId;
+    _isAdmin = (await FeedbackService().fetchMe(userId))?['IsAdmin'] == true;
+    final db = Supabase.instance.client;
+    _feedbacks = await db.from('Feedbacks').select('Id,UserId,Type,Title,LikedBy');
+    _comments = await db.from('Comments').select('Id,UserId,FeedbackId,ParentCommentId,Content,LikedBy');
+    await _compare();
+  }
+
   // Les comparaisons sont faites l'une après l'autre (jamais deux écritures de l'état en même temps)
   void _schedule() {
     _queue = _queue.then((_) => _compare()).catchError((Object e) {
@@ -73,6 +86,9 @@ class FeedbackNotifier {
     if (feedbacks == null || comments == null || me == null) return;
 
     final prefs = AppSharedPreferences().sharedPreferences;
+    // La tâche d'arrière-plan écrit le même état : on relit ce qu'elle a déjà signalé
+    await prefs.reload();
+    if (!BackgroundChecks.enabled(BackgroundChecks.forumKey)) return;
     Map<String, dynamic>? old;
     try {
       final raw = prefs.getString(_stateKey);

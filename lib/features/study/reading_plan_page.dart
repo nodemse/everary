@@ -264,12 +264,15 @@ class ReadingPlanDetailPage extends StatelessWidget {
                 );
               }
               final day = index - 1;
-              return CheckboxListTile(
-                value: done.contains(day),
-                onChanged: (value) => plan.toggle(day, value ?? false),
+              // La ligne ouvre la Bible ; seule la case marque le jour comme lu
+              return ListTile(
+                leading: const Icon(JwIcons.bible),
                 title: Text(plan.label(day)),
                 subtitle: Text(i18n().rp_day('${day + 1}')),
-                secondary: IconButton(icon: const Icon(JwIcons.bible), onPressed: () => plan.openDay(day)),
+                trailing: Checkbox(value: done.contains(day), onChanged: (value) => plan.toggle(day, value ?? false)),
+                onTap: () async {
+                  if (!await plan.openDay(day)) showBottomMessage(i18n().rp_no_bible);
+                },
               );
             },
           );

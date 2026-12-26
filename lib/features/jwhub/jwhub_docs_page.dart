@@ -281,6 +281,7 @@ class JwDocsPage extends StatelessWidget {
           : AppPage(
         appBar: MainAppBar(
           title: title,
+          subTitle: MepsLanguages.fromSymbol(jwDocsLanguage(url))?.vernacularName,
           actions: [
             if (data != null && data.sections.isNotEmpty && data.files.isNotEmpty)
               IconTextButton(

@@ -68,7 +68,10 @@ String territoryDestination(EveraryItem territory, List<EveraryItem> addresses) 
 }
 
 class TerritoryPage extends StatelessWidget {
-  const TerritoryPage({super.key});
+  const TerritoryPage({super.key, this.finished = false});
+
+  /// false : les territoires en cours ; true : ceux qui sont terminés.
+  final bool finished;
 
   Future<(List<EveraryItem>, Map<String, List<EveraryItem>>)> _load() async {
     final territories = await EveraryStore.instance.list(EveraryTypes.territory);
@@ -77,21 +80,28 @@ class TerritoryPage extends StatelessWidget {
     for (final address in addresses) {
       byParent.putIfAbsent(address.parentGuid ?? '', () => []).add(address);
     }
-    return (territories, byParent);
+    return (territories.where((t) => isTerritoryDone(t) == finished).toList(), byParent);
   }
 
   @override
   Widget build(BuildContext context) {
     return EveraryPage(
-      title: i18n().predication_territories,
+      title: finished ? i18n().terr_finished_list : i18n().predication_territories,
       actions: [
-        IconTextButton(
-          text: i18n().terr_all_map,
-          icon: const Icon(JwIcons.globe_lands),
-          onPressed: (_) => showPage(const TerritoryMapPage()),
-        ),
+        if (!finished) ...[
+          IconTextButton(
+            text: i18n().map_title,
+            icon: const Icon(JwIcons.globe_lands),
+            onPressed: (_) => showPage(const TerritoryMapPage()),
+          ),
+          IconTextButton(
+            text: i18n().terr_finished_list,
+            icon: const Icon(JwIcons.check),
+            onPressed: (_) => showPage(const TerritoryPage(finished: true)),
+          ),
+        ],
       ],
-      onAdd: () async {
+      onAdd: finished ? null : () async {
         final created = await editTerritory(context);
         if (created != null) showPage(TerritoryDetailPage(guid: created.guid));
       },
@@ -99,7 +109,9 @@ class TerritoryPage extends StatelessWidget {
         load: _load,
         builder: (context, data) {
           final (territories, addresses) = data;
-          if (territories.isEmpty) return emptyStateWidget(i18n().predication_no_territory_created, JwIcons.home);
+          if (territories.isEmpty) {
+            return emptyStateWidget(finished ? i18n().terr_none_finished : i18n().predication_no_territory_created, JwIcons.home);
+          }
           return ListView.builder(
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.s8),
             itemCount: territories.length,

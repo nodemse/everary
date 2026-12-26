@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -5,11 +7,15 @@ import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/utils/network_utils.dart';
 import 'package:everary/data/everary/everary_item.dart';
+import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/data/everary/everary_store.dart';
+import 'package:everary/data/everary/sensitive_fields.dart';
+import 'package:everary/data/repositories/predication_repository.dart';
 import 'package:everary/features/predication/pages/territory_detail_page.dart';
 import 'package:everary/features/predication/pages/territory_page.dart';
 import 'package:everary/i18n/i18n.dart';
@@ -21,10 +27,42 @@ import 'package:everary/shared/widgets/everary_ui.dart';
 import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
 
 const String _userAgentPackage = 'app.nodemse.everary';
+const String _geocodeKey = 'everary_geocode_cache';
+const String _geocodeConsentKey = 'everary_geocode_consent';
+
+/// Ce que montre la carte d'ensemble.
+enum MapLayer { territories, people, halls }
+
+typedef _Place = ({String name, String address, LatLng point});
+
+/// Zone d'un territoire : liseré blanc puis trait vif, lisible sur toutes les teintes de la carte.
+List<Polygon> territoryPolygons(List<LatLng> points, {required bool done, String? label}) {
+  final color = done ? addressStatusColors[2] : const Color(0xFFD50000);
+  return [
+    Polygon(points: points, borderColor: Colors.white, borderStrokeWidth: 9),
+    Polygon(
+      points: points,
+      color: color.withValues(alpha: 0.14),
+      borderColor: color,
+      borderStrokeWidth: 5,
+      label: label,
+      labelStyle: const TextStyle(fontFamily: 'NotoSans', color: Colors.black, fontSize: 18, fontWeight: FontWeight.bold),
+    ),
+  ];
+}
 
 /// Carte OpenStreetMap d'un territoire (ou de tous) : zones dessinées et adresses.
 class TerritoryMapPage extends StatefulWidget {
-  const TerritoryMapPage({super.key, this.territoryGuid, this.placeAddressGuid, this.draw = false});
+  const TerritoryMapPage({
+    super.key,
+    this.territoryGuid,
+    this.placeAddressGuid,
+    this.draw = false,
+    this.layers = const {MapLayer.territories, MapLayer.people, MapLayer.halls},
+  });
+
+  /// Couches affichées à l'ouverture de la carte d'ensemble.
+  final Set<MapLayer> layers;
 
   /// Ouvre directement en mode « tracer la zone ».
   final bool draw;
@@ -47,6 +85,11 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
   String? _placing;
   final List<LatLng> _points = [];
   LatLng? _me;
+  late final Set<MapLayer> _layers = {...widget.layers};
+  List<_Place> _people = [];
+  List<_Place> _halls = [];
+  bool _ready = false;
+  double _rotation = 0;
 
   @override
   void initState() {
@@ -54,6 +97,7 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
     _placing = widget.placeAddressGuid;
     EveraryStore.instance.addListener(_load);
     _load();
+    if (widget.territoryGuid == null) WidgetsBinding.instance.addPostFrameCallback((_) => _loadPlaces());
   }
 
   @override
@@ -70,6 +114,11 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
     if (widget.territoryGuid != null) {
       territories = territories.where((t) => t.guid == widget.territoryGuid).toList();
       addresses = addresses.where((a) => a.parentGuid == widget.territoryGuid).toList();
+    } else {
+      // Carte d'ensemble : seulement les territoires en cours
+      territories = territories.where((t) => !isTerritoryDone(t)).toList();
+      final ongoing = {for (final t in territories) t.guid};
+      addresses = addresses.where((a) => ongoing.contains(a.parentGuid)).toList();
     }
     if (!mounted) return;
     final startDrawing = widget.draw && !_loaded;
@@ -80,6 +129,133 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
     });
     if (startDrawing && territories.isNotEmpty) _startDrawing();
   }
+
+  /// Place les frères et sœurs et les salles d'après leur adresse. Les positions trouvées sont gardées
+  /// (chiffrées) : chaque adresse n'est cherchée qu'une fois.
+  Future<void> _loadPlaces() async {
+    final people = [
+      for (final p in await PredicationRepository().getPersonsDirectory())
+        if ('${p['Address'] ?? ''}'.trim().isNotEmpty)
+          (name: '${p['FirstName'] ?? ''} ${p['LastName'] ?? ''}'.trim(), address: '${p['Address']}'.trim(), at: null as LatLng?),
+    ];
+    final halls = [
+      for (final c in await UserdataDatabase().getCongregations())
+        if (c.latitude != null || (c.address ?? '').trim().isNotEmpty)
+          (
+            name: c.name,
+            address: (c.address ?? '').trim(),
+            at: c.latitude == null || c.longitude == null ? null as LatLng? : LatLng(c.latitude!, c.longitude!),
+          ),
+    ];
+
+    final prefs = AppSharedPreferences().sharedPreferences;
+    final cache = <String, dynamic>{};
+    try {
+      final stored = SensitiveFields.open(prefs.getString(_geocodeKey));
+      if (stored != null) cache.addAll(jsonDecode(stored) as Map<String, dynamic>);
+    } catch (_) {}
+
+    void show() {
+      if (!mounted) return;
+      List<_Place> placed(List<({String name, String address, LatLng? at})> list) => [
+        for (final e in list)
+          if (e.at != null)
+            (name: e.name, address: e.address, point: e.at!)
+          else if (cache[e.address] case final List<dynamic> found)
+            (name: e.name, address: e.address, point: LatLng((found[0] as num).toDouble(), (found[1] as num).toDouble())),
+      ];
+      setState(() {
+        _people = placed(people);
+        _halls = placed(halls);
+      });
+      _fit();
+    }
+
+    show();
+    final missing = {
+      for (final e in [...people, ...halls])
+        if (e.at == null && e.address.isNotEmpty && !cache.containsKey(e.address)) e.address,
+    };
+    if (missing.isEmpty || !mounted || !await _geocodeAllowed()) return;
+    if (!mounted || !await hasInternetConnection(context: context)) return;
+    final client = Dio();
+    for (final address in missing) {
+      try {
+        final response = await client.get<List<dynamic>>(
+          'https://nominatim.openstreetmap.org/search',
+          queryParameters: {'q': address, 'format': 'json', 'limit': 1},
+          options: Options(headers: {'User-Agent': 'Everary'}),
+        );
+        final first = response.data?.firstOrNull as Map?;
+        cache[address] = first == null ? false : [double.parse('${first['lat']}'), double.parse('${first['lon']}')];
+        await prefs.setString(_geocodeKey, SensitiveFields.seal(jsonEncode(cache))!);
+      } catch (_) {}
+      if (!mounted) return;
+      show();
+      // Règle d'usage d'OpenStreetMap : une recherche par seconde au plus
+      await Future<void>.delayed(const Duration(milliseconds: 1100));
+    }
+  }
+
+  /// Placer les adresses les envoie à OpenStreetMap : on le demande une fois.
+  Future<bool> _geocodeAllowed() async {
+    final prefs = AppSharedPreferences().sharedPreferences;
+    if (prefs.getBool(_geocodeConsentKey) == true) return true;
+    final ok = await showAppDialog<bool>(
+      context: context,
+      titleText: i18n().map_geocode_title,
+      useHorizontalPadding: true,
+      content: Text(i18n().map_geocode_info),
+      buttons: [
+        AppDialogButton(label: i18n().action_cancel_uppercase, result: false),
+        AppDialogButton(label: i18n().action_ok.toUpperCase(), result: true),
+      ],
+    );
+    if (ok == true) await prefs.setBool(_geocodeConsentKey, true);
+    return ok == true;
+  }
+
+  /// Recadre la carte d'ensemble sur ce qui est affiché.
+  void _fit() {
+    final points = _allPoints;
+    if (!_ready || points.isEmpty) return;
+    if (points.length == 1) {
+      _controller.move(points.first, 16);
+    } else {
+      _controller.fitCamera(CameraFit.coordinates(coordinates: points, padding: const EdgeInsets.all(48), maxZoom: 17));
+    }
+  }
+
+  bool _shows(MapLayer layer) => widget.territoryGuid != null || _layers.contains(layer);
+
+  void _showPlace(_Place place) {
+    showAppDialog<void>(
+      context: context,
+      titleText: place.name,
+      useHorizontalPadding: true,
+      content: Text(place.address),
+      buttons: [
+        AppDialogButton(label: i18n().action_cancel_uppercase),
+        AppDialogButton(
+          label: i18n().terr_go.toUpperCase(),
+          onPressed: (_) => openDirections('${place.point.latitude},${place.point.longitude}'),
+        ),
+      ],
+    );
+  }
+
+  Marker _placeMarker(_Place place, IconData icon, Color color) => Marker(
+    point: place.point,
+    width: 34,
+    height: 34,
+    child: GestureDetector(
+      onTap: () => _showPlace(place),
+      child: Container(
+        decoration: BoxDecoration(color: color, shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 2)),
+        child: Icon(icon, size: 18, color: Colors.white),
+      ),
+    ),
+  );
 
   List<LatLng> _polygonOf(EveraryItem territory) => [
     for (final point in territory.list<dynamic>('polygon'))
@@ -93,8 +269,12 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
   }
 
   List<LatLng> get _allPoints => [
-    for (final t in _territories) ..._polygonOf(t),
-    for (final a in _addresses) ?_positionOf(a),
+    if (_shows(MapLayer.territories)) ...[
+      for (final t in _territories) ..._polygonOf(t),
+      for (final a in _addresses) ?_positionOf(a),
+    ],
+    if (_shows(MapLayer.people)) for (final p in _people) p.point,
+    if (_shows(MapLayer.halls)) for (final h in _halls) h.point,
   ];
 
   Future<void> _onTap(LatLng point) async {
@@ -200,9 +380,14 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
     );
   }
 
-  Widget _button(IconData icon, String tooltip, VoidCallback onPressed) => Padding(
+  Widget _button(IconData icon, String tooltip, VoidCallback onPressed, {double turns = 0}) => Padding(
     padding: const EdgeInsets.only(bottom: AppSpacing.s8),
-    child: FloatingActionButton.small(heroTag: null, tooltip: tooltip, onPressed: onPressed, child: Icon(icon)),
+    child: FloatingActionButton.small(
+      heroTag: null,
+      tooltip: tooltip,
+      onPressed: onPressed,
+      child: Transform.rotate(angle: turns * 2 * 3.141592653589793, child: Icon(icon)),
+    ),
   );
 
   @override
@@ -219,7 +404,7 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
                 : null;
 
     return EveraryPage(
-      title: single == null ? i18n().terr_all_map : '${single.text('number')} ${single.text('name')}'.trim(),
+      title: single == null ? i18n().map_title : '${single.text('number')} ${single.text('name')}'.trim(),
       maxWidth: double.infinity,
       actions: [
         if (single != null && !_drawing)
@@ -248,7 +433,14 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
                     initialCameraFit: points.length > 1
                         ? CameraFit.coordinates(coordinates: points, padding: const EdgeInsets.all(40), maxZoom: 17)
                         : null,
-                    interactionOptions: const InteractionOptions(flags: InteractiveFlag.all & ~InteractiveFlag.rotate),
+                    interactionOptions: const InteractionOptions(flags: InteractiveFlag.all),
+                    onMapReady: () {
+                      _ready = true;
+                      if (single == null) _fit();
+                    },
+                    onPositionChanged: (camera, _) {
+                      if (camera.rotation != _rotation) setState(() => _rotation = camera.rotation);
+                    },
                     onTap: (_, point) => _onTap(point),
                     onLongPress: (_, point) => _onLongPress(point),
                   ),
@@ -261,23 +453,23 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
                     PolygonLayer(
                       polygons: [
                         for (final territory in _territories)
-                          if (!(_drawing && territory.guid == widget.territoryGuid) && _polygonOf(territory).length > 2)
-                            Polygon(
-                              points: _polygonOf(territory),
-                              color: (isTerritoryDone(territory) ? addressStatusColors[2] : color).withValues(alpha: 0.18),
-                              borderColor: isTerritoryDone(territory) ? addressStatusColors[2] : color,
-                              borderStrokeWidth: 3,
+                          if (_shows(MapLayer.territories) &&
+                              !(_drawing && territory.guid == widget.territoryGuid) &&
+                              _polygonOf(territory).length > 2)
+                            ...territoryPolygons(
+                              _polygonOf(territory),
+                              done: isTerritoryDone(territory),
                               label: widget.territoryGuid == null ? territory.text('number') : null,
-                              labelStyle: const TextStyle(fontFamily: 'NotoSans', color: Colors.black, fontSize: 18, fontWeight: FontWeight.bold),
                             ),
-                        if (_drawing && _points.length > 2)
-                          Polygon(points: _points, color: color.withValues(alpha: 0.2), borderColor: color, borderStrokeWidth: 3),
+                        if (_drawing && _points.length > 2) ...territoryPolygons(_points, done: false),
                       ],
                     ),
                     MarkerLayer(
+                      // Les repères restent droits quand la carte tourne
+                      rotate: true,
                       markers: [
                         for (final address in _addresses)
-                          if (_positionOf(address) != null)
+                          if (_shows(MapLayer.territories) && _positionOf(address) != null)
                             Marker(
                               point: _positionOf(address)!,
                               width: 34,
@@ -296,6 +488,10 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
                                 ),
                               ),
                             ),
+                        if (widget.territoryGuid == null && _shows(MapLayer.people))
+                          for (final person in _people) _placeMarker(person, JwIcons.brother, const Color(0xFF6A1B9A)),
+                        if (widget.territoryGuid == null && _shows(MapLayer.halls))
+                          for (final hall in _halls) _placeMarker(hall, JwIcons.kingdom_hall, const Color(0xFF00695C)),
                         for (final point in _drawing ? _points : const <LatLng>[])
                           Marker(point: point, width: 12, height: 12, child: DecoratedBox(decoration: BoxDecoration(color: color, shape: BoxShape.circle))),
                         if (_me != null)
@@ -317,6 +513,32 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
                     ),
                   ],
                 ),
+                if (widget.territoryGuid == null)
+                  Positioned(
+                    top: AppSpacing.s8,
+                    left: AppSpacing.s16,
+                    right: AppSpacing.s16,
+                    child: Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: AppSpacing.s8,
+                      children: [
+                        for (final (layer, label) in [
+                          (MapLayer.territories, i18n().predication_territories),
+                          (MapLayer.people, i18n().action_brothers_and_sisters),
+                          (MapLayer.halls, i18n().map_halls),
+                        ])
+                          FilterChip(
+                            label: Text(label),
+                            backgroundColor: Theme.of(context).colorScheme.surface,
+                            selected: _layers.contains(layer),
+                            onSelected: (value) {
+                              setState(() => value ? _layers.add(layer) : _layers.remove(layer));
+                              _fit();
+                            },
+                          ),
+                      ],
+                    ),
+                  ),
                 if (hint != null)
                   Positioned(
                     top: AppSpacing.s8,
@@ -346,6 +568,14 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
                       if (single != null && !_drawing)
                         _button(JwIcons.square_arrow_up_right, i18n().terr_go, () => openDirections(territoryDestination(single, _addresses))),
                       _button(JwIcons.magnifying_glass, i18n().terr_search_place, _search),
+                      // Comme sur les cartes du téléphone : la flèche n'apparaît que carte tournée
+                      if (_rotation % 360 != 0)
+                        _button(
+                          JwIcons.arrow_up,
+                          i18n().map_north,
+                          () => _controller.rotate(0),
+                          turns: _rotation / 360,
+                        ),
                       _button(JwIcons.compass, i18n().terr_my_location, _locate),
                       _button(JwIcons.plus, '+', () => _controller.move(_controller.camera.center, _controller.camera.zoom + 1)),
                       _button(JwIcons.minus, '-', () => _controller.move(_controller.camera.center, _controller.camera.zoom - 1)),
@@ -367,7 +597,6 @@ class TerritoryPlan extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = isTerritoryDone(territory) ? addressStatusColors[2] : Theme.of(context).primaryColor;
     final zone = [
       for (final point in territory.list<dynamic>('polygon'))
         LatLng((point[0] as num).toDouble(), (point[1] as num).toDouble()),
@@ -394,9 +623,7 @@ class TerritoryPlan extends StatelessWidget {
                     userAgentPackageName: _userAgentPackage,
                     maxZoom: 19,
                   ),
-                  PolygonLayer(
-                    polygons: [Polygon(points: zone, color: color.withValues(alpha: 0.18), borderColor: color, borderStrokeWidth: 3)],
-                  ),
+                  PolygonLayer(polygons: territoryPolygons(zone, done: isTerritoryDone(territory))),
                   MarkerLayer(
                     markers: [
                       for (final address in addresses)

@@ -92,11 +92,7 @@ class LocalSearch {
   /// Recherches précédentes, affichées tant que rien n'est tapé.
   Future<List<SuggestionItem>> recent() async {
     final history = await HistoryDatabase().searchHistory('');
-    if (history.isEmpty) return [];
-    return [
-      for (final query in history) _history(query),
-      SuggestionItem(type: 'clear', query: '', title: i18n().qs_clear, icon: JwIcons.trash),
-    ];
+    return [for (final query in history) _history(query)];
   }
 
   Future<List<SuggestionItem>> search(String query) async {

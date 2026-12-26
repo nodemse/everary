@@ -8,8 +8,8 @@ import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/app/services/cloud/feedback_service.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/app/shell/app_page.dart';
-import 'package:everary/app/shell/main_app_bar.dart';
-import 'package:everary/core/ui/app_colors.dart';
+import 'package:everary/app/shell/app_search_bar.dart';
+import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/features/feedback/dialogs/feedback_dialogs.dart';
@@ -35,13 +35,18 @@ class FeedBackPage extends StatefulWidget {
 class _FeedBackPageState extends State<FeedBackPage> {
   final FeedbackService _service = FeedbackService();
   late final Stream<List<Map<String, dynamic>>> _stream;
-  final TextEditingController _searchController = TextEditingController();
-
   String _searchText = '';
   String _typeFilter = 'all'; // all | bug | suggestion | improvement | other
   String _statusFilter = 'open'; // par défaut : tout ce qui n'est pas résolu (open | all | pending | planned | ...)
   bool _onlyMine = false;
-  String _sort = 'popular'; // popular | recent | comments | updated
+  String _sort = 'recent'; // recent | popular | comments | updated
+
+  static const Set<String> _closed = {'resolved', 'rejected', 'duplicate'};
+  static const String _sortKey = 'everary_feedback_sort';
+  static const String _seenKey = 'everary_feedback_last_visit';
+
+  /// Dernière visite de la page : les retours plus récents sont marqués « Nouveau ».
+  DateTime? _lastVisit;
 
   bool _isAdmin = false;
   String _myName = '';
@@ -52,14 +57,12 @@ class _FeedBackPageState extends State<FeedBackPage> {
   void initState() {
     super.initState();
     _stream = _service.feedbackStream;
+    final prefs = AppSharedPreferences().sharedPreferences;
+    _sort = prefs.getString(_sortKey) ?? _sort;
+    _lastVisit = DateTime.tryParse(prefs.getString(_seenKey) ?? '');
+    prefs.setString(_seenKey, DateTime.now().toUtc().toIso8601String());
     _loadMe();
     FeedbackNotifier.instance.start();
-  }
-
-  @override
-  void dispose() {
-    _searchController.dispose();
-    super.dispose();
   }
 
   Future<void> _loadMe() async {
@@ -87,7 +90,7 @@ class _FeedBackPageState extends State<FeedBackPage> {
       if (_typeFilter != 'all' && item['Type'] != _typeFilter) return false;
       final status = item['Status'] ?? 'pending';
       if (_statusFilter == 'open') {
-        if (status == 'resolved') return false;
+        if (_closed.contains(status)) return false;
       } else if (_statusFilter != 'all' && status != _statusFilter) {
         return false;
       }
@@ -128,9 +131,17 @@ class _FeedBackPageState extends State<FeedBackPage> {
   @override
   Widget build(BuildContext context) {
     return AppPage(
-      appBar: MainAppBar(
+      appBar: AppSearchBar(
         title: i18n().feedback_title,
-        actions: [
+        onSearchTextChanged: (text) => setState(() => _searchText = text),
+        onSubmit: (text) => setState(() => _searchText = text),
+        onReset: () => setState(() => _searchText = ''),
+        additionalActions: [
+          IconTextButton(
+            icon: const Icon(JwIcons.arrows_up_down),
+            text: i18n().feedback_sort,
+            onPressed: _showSortMenu,
+          ),
           if (_isAdmin)
             IconTextButton(
               icon: const Icon(JwIcons.chart_graph),
@@ -195,9 +206,6 @@ class _FeedBackPageState extends State<FeedBackPage> {
 
     return CustomScrollView(
       slivers: [
-        // --- 1. RECHERCHE + TRI ---
-        SliverToBoxAdapter(child: _buildSearchBar(bg)),
-
         // --- 2. BANDEAU ADMIN / STATS ---
         SliverToBoxAdapter(child: _buildHeaderInfo(all, isDark, bg)),
 
@@ -260,59 +268,36 @@ class _FeedBackPageState extends State<FeedBackPage> {
   }
 
   // ---------------------------------------------------------------------------
-  // RECHERCHE
+  // TRI
   // ---------------------------------------------------------------------------
 
-  Widget _buildSearchBar(Color bg) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color greyColor = isDark ? AppColors.grey8E8E8E : AppColors.grey757575;
-    
-    return Container(
-      color: bg,
-      padding: const EdgeInsets.fromLTRB(12, 8, 4, 0),
-      child: Row(
-        children: [
-          Expanded(
-            child: TextField(
-              keyboardType: TextInputType.text,
-              controller: _searchController,
-              onChanged: (val) => setState(() => _searchText = val),
-              decoration: InputDecoration(
-                isDense: true,
-                hintText: i18n().search_bar_search,
-                hintStyle: TextStyle(color: greyColor),
-                prefixIcon: Icon(JwIcons.magnifying_glass, color: greyColor),
-                contentPadding: const EdgeInsets.all(AppSpacing.s10),
-                visualDensity: VisualDensity.compact,
-                border: UnderlineInputBorder(
-                  borderSide: BorderSide(color: greyColor),
-                ),
-                enabledBorder: UnderlineInputBorder(
-                  borderSide: BorderSide(color: greyColor),
-                ),
-                focusedBorder: UnderlineInputBorder(
-                  borderSide: BorderSide(color: greyColor),
-                ),
-              ),
-              cursorColor: Theme.of(context).primaryColor,
-            ),
-          ),
-          PopupMenuButton<String>(
-            tooltip: i18n().feedback_sort,
-            icon: const Icon(JwIcons.arrows_up_down, color: Colors.grey),
-            initialValue: _sort,
-            onSelected: (value) => setState(() => _sort = value),
-            itemBuilder: (context) => [
-              AppPopupMenuItem(value: 'popular', child: menuRow(JwIcons.star, Text(i18n().feedback_sort_popular))),
-              AppPopupMenuItem(value: 'recent', child: menuRow(JwIcons.clock, Text(i18n().feedback_sort_recent))),
-              AppPopupMenuItem(value: 'updated', child: menuRow(JwIcons.arrows_circular, Text(i18n().feedback_sort_updated))),
-              AppPopupMenuItem(value: 'comments', child: menuRow(JwIcons.speech_balloon_three_dots, Text(i18n().feedback_sort_comments))),
-            ],
-          ),
-        ],
+  Future<void> _showSortMenu(BuildContext anchorContext) async {
+    final button = anchorContext.findRenderObject() as RenderBox;
+    final overlay = Navigator.of(context).overlay!.context.findRenderObject() as RenderBox;
+    final value = await showMenu<String>(
+      context: context,
+      position: RelativeRect.fromRect(
+        Rect.fromPoints(
+          button.localToGlobal(Offset.zero, ancestor: overlay),
+          button.localToGlobal(button.size.bottomRight(Offset.zero), ancestor: overlay),
+        ),
+        Offset.zero & overlay.size,
       ),
+      initialValue: _sort,
+      items: [
+        AppPopupMenuItem(value: 'recent', child: menuRow(JwIcons.clock, Text(i18n().feedback_sort_recent))),
+        AppPopupMenuItem(value: 'updated', child: menuRow(JwIcons.arrows_circular, Text(i18n().feedback_sort_updated))),
+        AppPopupMenuItem(value: 'popular', child: menuRow(JwIcons.star, Text(i18n().feedback_sort_popular))),
+        AppPopupMenuItem(value: 'comments', child: menuRow(JwIcons.speech_balloon_three_dots, Text(i18n().feedback_sort_comments))),
+      ],
     );
+    if (value == null || !mounted) return;
+    setState(() => _sort = value);
+    await AppSharedPreferences().sharedPreferences.setString(_sortKey, value);
   }
+
+  bool _isNew(Map<String, dynamic> item) =>
+      _lastVisit != null && item['UserId'] != _myId && asDate(item['CreatedAt']).isAfter(_lastVisit!);
 
   // ---------------------------------------------------------------------------
   // BANDEAU ADMIN + STATS
@@ -326,22 +311,37 @@ class _FeedBackPageState extends State<FeedBackPage> {
     final mine = count((e) => e['UserId'] == _myId);
     final cardColor = feedbackCardColor(context);
 
-    Widget tile(String value, String label, Color color) {
+    Widget tile(String value, String label, Color color, VoidCallback onTap) {
       return Expanded(
-        child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 3),
-          padding: const EdgeInsets.symmetric(vertical: AppSpacing.s8),
-          decoration: BoxDecoration(color: cardColor, borderRadius: BorderRadius.circular(10)),
-          child: Column(
-            children: [
-              Text(value, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: color)),
-              const SizedBox(height: AppSpacing.s2),
-              Text(label, style: const TextStyle(fontSize: 10, color: Colors.grey)),
-            ],
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 3),
+          child: Material(
+            color: cardColor,
+            borderRadius: BorderRadius.circular(10),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: onTap,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: AppSpacing.s8),
+                child: Column(
+                  children: [
+                    Text(value, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: color)),
+                    const SizedBox(height: AppSpacing.s2),
+                    Text(label, style: const TextStyle(fontSize: 10, color: Colors.grey)),
+                  ],
+                ),
+              ),
+            ),
           ),
         ),
       );
     }
+
+    void show({String status = 'all', bool mine = false}) => setState(() {
+      _statusFilter = status;
+      _onlyMine = mine;
+      _typeFilter = 'all';
+    });
 
     return Container(
       color: bg,
@@ -374,10 +374,10 @@ class _FeedBackPageState extends State<FeedBackPage> {
             ),
           Row(
             children: [
-              tile('${all.length}', i18n().feedback_stat_feedbacks, Colors.grey),
-              tile('$inProgress', i18n().feedback_stat_in_progress, Colors.blue),
-              tile('$resolved', i18n().feedback_stat_resolved, Colors.green),
-              tile('$mine', i18n().feedback_stat_mine, Colors.amber),
+              tile('${all.length}', i18n().feedback_stat_feedbacks, Colors.grey, show),
+              tile('$inProgress', i18n().feedback_stat_in_progress, Colors.blue, () => show(status: 'in-progress')),
+              tile('$resolved', i18n().feedback_stat_resolved, Colors.green, () => show(status: 'resolved')),
+              tile('$mine', i18n().feedback_stat_mine, Colors.amber, () => show(mine: true)),
             ],
           ),
         ],
@@ -434,7 +434,7 @@ class _FeedBackPageState extends State<FeedBackPage> {
                 onTap: () => setState(() => _onlyMine = !_onlyMine),
               ),
               _chip(
-                label: 'Non résolus (${all.length - countStatus('resolved')})',
+                label: 'Non résolus (${all.where((e) => !_closed.contains(e['Status'] ?? 'pending')).length})',
                 selected: _statusFilter == 'open',
                 onTap: () => setState(() => _statusFilter = 'open'),
               ),
@@ -599,6 +599,8 @@ class _FeedBackPageState extends State<FeedBackPage> {
                 spacing: 6,
                 runSpacing: 4,
                 children: [
+                  if (_isNew(item))
+                    FeedbackBadge(label: i18n().feedback_new_badge, color: Theme.of(context).primaryColor, icon: JwIcons.star__fill),
                   StatusBadge(status: item['Status']),
                   if (priority == 'high' || priority == 'critical' || priority == 'low') PriorityBadge(priority: priority),
                   if (hasOfficial)

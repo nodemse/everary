@@ -1,4 +1,6 @@
+import 'dart:io';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:everary/app/services/system/background_checks.dart';
 import 'package:everary/data/everary/everary_links.dart';
 import 'package:everary/core/constants/constants.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -109,6 +111,9 @@ class NotificationService {
 
     // Certaines notifications (ex. rapport de prédication) n'ont pas de lien à ouvrir
     if (response.payload == null || response.payload!.isEmpty) return;
+
+    // Alertes et nouveautés : l'application s'ouvre sur l'accueil, où elles s'affichent
+    if (response.payload == BackgroundChecks.payloadHome) return;
 
     if (response.payload!.startsWith(FeedbackNotifier.payloadPrefix)) {
       FeedbackNotifier.instance.open(response.payload!);
@@ -548,6 +553,15 @@ class NotificationService {
   Future<bool> isBibleReadingReminderActive() async {
     final pendingNotifications = await notificationPlugin.pendingNotificationRequests();
     return pendingNotifications.any((notification) => notification.id == 101);
+  }
+
+  /// Au premier lancement : demande l'autorisation des alertes, une seule fois.
+  Future<void> requestPermissionOnce() async {
+    if (!Platform.isAndroid) return;
+    final prefs = AppSharedPreferences().sharedPreferences;
+    if (prefs.getBool('notification_permission_asked') ?? false) return;
+    await prefs.setBool('notification_permission_asked', true);
+    await _checkNotificationPermission();
   }
 
   Future<bool> _checkNotificationPermission() async {
