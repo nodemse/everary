@@ -3,51 +3,51 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "2.7.0",
+    "lastVersion": "2.8.0",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-7-0-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.7.0/everary-2-7-0-arm64-v8a.apk"
+          "name": "everary-2-8-0-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.8.0/everary-2-8-0-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-7-0-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.7.0/everary-2-7-0-armeabi-v7a.apk"
+          "name": "everary-2-8-0-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.8.0/everary-2-8-0-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-7-0-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.7.0/everary-2-7-0-x86_64.apk"
+          "name": "everary-2-8-0-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.8.0/everary-2-8-0-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-7-0.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.7.0/everary-2-7-0.msix",
+        "name": "everary-2-8-0.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.8.0/everary-2-8-0.msix",
         "setup": {
-          "name": "everary-2-7-0-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.7.0/everary-2-7-0-windows-setup.exe"
+          "name": "everary-2-8-0-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.8.0/everary-2-8-0-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-7-0-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.7.0/everary-2-7-0-windows-portable.exe"
+          "name": "everary-2-8-0-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.8.0/everary-2-8-0-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-7-0.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.7.0/everary-2-7-0.msix"
+          "name": "everary-2-8-0.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.8.0/everary-2-8-0.msix"
         }
       },
       "linux": {
-        "name": "everary-2-7-0.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.7.0/everary-2-7-0.AppImage"
+        "name": "everary-2-8-0.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.8.0/everary-2-8-0.AppImage"
       },
       "macos": {
-        "name": "everary-2-7-0.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.7.0/everary-2-7-0.dmg"
+        "name": "everary-2-8-0.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.8.0/everary-2-8-0.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.7.0 (26/12/2026)\n\n##### Ajouté\n- Paramètres rangés en rubriques, avec une recherche qui mène directement au réglage\n- Accueil et navigation : rotation de l’écran, écran toujours allumé, confirmation avant de quitter\n- Lecture : horaires dans la réunion Vie chrétienne et Ministère (activé par défaut), masquer les numéros de paragraphe ou les illustrations, atténuer les images en mode sombre\n- Audio et vidéo : minuterie d’arrêt, durée des sauts, vitesse, répétition, volume et sous-titres par défaut\n- Personnalisation : couleur d’accent, salutation sur l’accueil, nombre de lectures à reprendre\n- Historique présenté comme les Nouveautés ; recherche dans « Notre sélection » et l’historique\n- Assemblée : celle du compte JW Hub est utilisée si aucune n’est enregistrée\n\n##### Modifié\n- Fenêtre des thèmes présentée comme l’historique, avec une recherche\n- Lecture vocale : voix d’homme uniquement\n- JW Documents : mêmes vignettes, menus, favoris et collections que les autres publications\n- Onglet « Recherche » : la même page que la recherche, avec le choix de la langue\n- Données personnelles : une table par fonctionnalité ; l’export vers JW Library reste compatible\n- « Notre sélection » s’adapte à la longueur des titres ; espacements de l’accueil et des listes revus\n\n##### Corrigé\n- Liens et versets dans les documents JW Documents et les articles en ligne\n- Une image d’un document ne s’ouvre plus aussi dans le navigateur\n- Surbrillance au toucher ajustée aux vignettes"
+    "changelog": "##### 📢 Mise à jour – v2.8.0 (26/12/2026)\n\n##### Ajouté\n\n- Collections d'étude : ajouter une vidéo ou un audio en le cherchant par son titre\n- « Réinitialiser » sur chaque personnalisation : réglages, couleurs, thèmes et disposition des pages\n\n##### Modifié\n\n- Publications, vidéos et documents : le même bouton « ⋯ » et le même menu partout\n- Boutons à contour identiques dans toute l'application\n- La bannière de l'accueil, le bouton de recherche et les liens du plan d'un livre biblique suivent le thème\n- Collections : les images s'affichent en entier, telles quelles\n\n##### Corrigé\n\n- La notification de lecture de la Bible ouvre directement le verset où continuer\n- Rappels programmés à l'heure locale, et non plus à l'heure de Paris\n- Bouton « Ouvrir » d'un rappel : il ouvre bien l'application\n- L'historique s'ouvre même quand le catalogue n'est pas encore téléchargé\n- Recherche qui tournait sans fin quand le système n'indique pas l'état du réseau (Linux)\n- Textes restés en français dans l'application en anglais (tri, JW Hub) et double apostrophe des nouveautés"
   },
   "resources": {
     "fonts": {
