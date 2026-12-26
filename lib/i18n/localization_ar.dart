@@ -7375,4 +7375,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get feedback_new_badge => 'جديد';
+
+  @override
+  String get report_nwp_missing => 'تطبيق NW Publisher غير مثبّت';
 }

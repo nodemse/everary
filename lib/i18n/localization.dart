@@ -13723,6 +13723,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'NOUVEAU'**
   String get feedback_new_badge;
+
+  /// No description provided for @report_nwp_missing.
+  ///
+  /// In fr, this message translates to:
+  /// **'NW Publisher n\'est pas installé'**
+  String get report_nwp_missing;
 }
 
 class _AppLocalizationsDelegate

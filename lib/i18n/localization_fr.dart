@@ -7520,4 +7520,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get feedback_new_badge => 'NOUVEAU';
+
+  @override
+  String get report_nwp_missing => 'NW Publisher n\'est pas installé';
 }

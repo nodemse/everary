@@ -1,5 +1,6 @@
 package nodemse.app.everary
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -79,6 +80,20 @@ class MainActivity : AudioServiceFragmentActivity() {
                         val events = ArrayList(pendingShares)
                         pendingShares.clear()
                         result.success(events)
+                    }
+
+                    // Partage un texte directement à une application précise (ex. NW Publisher)
+                    "shareTextToPackage" -> {
+                        val send = Intent(Intent.ACTION_SEND)
+                            .setType("text/plain")
+                            .setPackage(call.argument<String>("package"))
+                            .putExtra(Intent.EXTRA_TEXT, call.argument<String>("text"))
+                        try {
+                            startActivity(send)
+                            result.success(true)
+                        } catch (e: ActivityNotFoundException) {
+                            result.success(false)
+                        }
                     }
 
                     else -> result.notImplemented()

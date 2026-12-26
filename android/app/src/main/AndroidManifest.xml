@@ -554,6 +554,7 @@
 
     <!-- ─── Requêtes intents sortants ─── -->
     <queries>
+        <package android:name="com.jwscheduler.jws" />
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT" />
             <data android:mimeType="text/plain" />

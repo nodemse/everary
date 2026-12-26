@@ -2232,5 +2232,6 @@
   "map_geocode_info": "لوضع الإخوة والأخوات والقاعات على الخريطة، تُرسل عناوينهم إلى خدمة البحث في OpenStreetMap. لا تُرسل الأسماء.",
   "terr_finished_list": "المقاطعات المنجزة",
   "terr_none_finished": "لا توجد مقاطعة منجزة",
-  "feedback_new_badge": "جديد"
+  "feedback_new_badge": "جديد",
+  "report_nwp_missing": "تطبيق NW Publisher غير مثبّت"
 }

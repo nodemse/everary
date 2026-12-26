@@ -5,6 +5,10 @@ import 'package:flutter_contacts/flutter_contacts.dart' show Contact;
 import 'package:intl/intl.dart';
 import 'package:everary/shared/dialogs/app_time_picker.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:everary/features/predication/nw_publisher.dart';
+import 'package:everary/shared/dialogs/messages.dart';
+import 'package:everary/shared/widgets/app_popup_menu_item.dart';
+import 'package:everary/shared/widgets/popup_menu_item_row.dart';
 
 import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/app/shell/app_page.dart';
@@ -244,6 +248,32 @@ class MonthlyReportPageState extends State<MonthlyReportPage> {
     _openEntryEditor(entry: null, targetDate: DateTime(picked.year, picked.month, picked.day));
   }
 
+  Future<void> _showShareMenu(BuildContext anchorContext) async {
+    final button = anchorContext.findRenderObject() as RenderBox;
+    final overlay = Navigator.of(context).overlay!.context.findRenderObject() as RenderBox;
+    final choice = await showMenu<String>(
+      context: context,
+      position: RelativeRect.fromRect(
+        Rect.fromPoints(
+          button.localToGlobal(Offset.zero, ancestor: overlay),
+          button.localToGlobal(button.size.bottomRight(Offset.zero), ancestor: overlay),
+        ),
+        Offset.zero & overlay.size,
+      ),
+      items: [
+        AppPopupMenuItem(value: 'nwp', child: menuRow(JwIcons.globe_lands, const Text('NW Publisher'))),
+        AppPopupMenuItem(value: 'text', child: menuRow(JwIcons.share, Text(i18n().action_share))),
+      ],
+    );
+    if (choice == 'nwp') {
+      final sent = await NwPublisher.send(await _repository.buildNwPublisherReport(_currentYear, _currentMonth));
+      if (!sent) showBottomMessage(i18n().report_nwp_missing);
+    } else if (choice == 'text') {
+      final text = await _repository.buildMonthlyReportText(_currentYear, _currentMonth);
+      await SharePlus.instance.share(ShareParams(text: text));
+    }
+  }
+
   Future<void> _deleteEntry({
     required Map<String, dynamic> entry,
     required DateTime targetDate,
@@ -286,13 +316,7 @@ class MonthlyReportPageState extends State<MonthlyReportPage> {
           ),
           IconTextButton(
             icon: const Icon(JwIcons.share),
-            onPressed: (context) async {
-              final text = await _repository.buildMonthlyReportText(
-                _currentYear,
-                _currentMonth,
-              );
-              await SharePlus.instance.share(ShareParams(text: text));
-            },
+            onPressed: _showShareMenu,
           ),
         ],
       ),

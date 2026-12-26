@@ -2262,5 +2262,6 @@
   "map_geocode_info": "Pour placer les frères et sœurs et les salles sur la carte, leurs adresses sont envoyées au service de recherche d'OpenStreetMap. Les noms ne sont pas envoyés.",
   "terr_finished_list": "Territoires terminés",
   "terr_none_finished": "Aucun territoire terminé",
-  "feedback_new_badge": "NOUVEAU"
+  "feedback_new_badge": "NOUVEAU",
+  "report_nwp_missing": "NW Publisher n'est pas installé"
 }

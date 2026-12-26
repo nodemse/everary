@@ -7503,4 +7503,7 @@ class AppLocalizationsSg extends AppLocalizations {
 
   @override
   String get feedback_new_badge => 'NEW';
+
+  @override
+  String get report_nwp_missing => 'NW Publisher is not installed';
 }

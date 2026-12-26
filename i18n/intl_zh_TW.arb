@@ -2218,5 +2218,6 @@
   "map_geocode_info": "To place brothers and sisters and halls on the map, their addresses are sent to the OpenStreetMap search service. Names are not sent.",
   "terr_finished_list": "Completed territories",
   "terr_none_finished": "No completed territory",
-  "feedback_new_badge": "NEW"
+  "feedback_new_badge": "NEW",
+  "report_nwp_missing": "NW Publisher is not installed"
 }

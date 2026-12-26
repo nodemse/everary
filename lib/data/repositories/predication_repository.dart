@@ -1102,7 +1102,7 @@ class PredicationRepository {
 
     final hours = ticksToHours(totalTicks).round();
     final credits = ticksToHours(creditTicks).round();
-    final studies = 0;
+    final studies = await getMonthlyBibleStudiesCount(year, month);
     final sharedInMinistry = (hours + credits) > 0 || studies > 0;
 
     final monthLabel = _monthYearLabel(year, month);
@@ -1119,6 +1119,26 @@ class PredicationRepository {
     buffer.writeln('• Cours bibliques : $studies');
 
     return buffer.toString();
+  }
+
+  /// Mon rapport au format que NW Publisher lit quand on le lui partage :
+  /// https://nwpublisher.com/report/sharedInMinistry=true:bibleStudies=3:hours=12
+  /// Les heures et le crédit ne concernent que les pionniers ; le mois est choisi dans NW Publisher.
+  Future<String> buildNwPublisherReport(int year, int month) async {
+    final me = (await getOrCreateMePerson()).personId!;
+    final entries = await getMinistryEntriesForMonth(year, month);
+    int ticks(String column) => entries.fold<int>(0, (sum, e) => sum + ((e[column] as int?) ?? 0));
+    final hours = ticksToHours(ticks('DurationTicks')).round();
+    final credits = ticksToHours(ticks('CreditTicks')).round();
+    final studies = await getMonthlyBibleStudiesCount(year, month);
+    final pioneer = await getCurrentStatusType(me, at: DateTime(year, month + 1, 0)) >= 3;
+    final fields = [
+      'sharedInMinistry=${entries.isNotEmpty || studies > 0}',
+      if (studies > 0) 'bibleStudies=$studies',
+      if (pioneer) 'hours=$hours',
+      if (pioneer && credits > 0) 'credit=$credits',
+    ];
+    return 'https://nwpublisher.com/report/${fields.join(':')}';
   }
 
   Future<void> deleteMinistryTimeEntry(int ministryTimeEntryId) async {
