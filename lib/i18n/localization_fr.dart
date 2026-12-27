@@ -7527,4 +7527,7 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get message_publication_import_needed =>
       'Cette publication n\'est pas disponible en ligne. Importez-la depuis un fichier.';
+
+  @override
+  String get search_global => 'Recherche globale';
 }

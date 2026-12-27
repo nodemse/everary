@@ -1,5 +1,7 @@
 import 'package:everary/features/study/collections_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/app/services/config/settings_service.dart';
+import 'package:everary/features/library/widgets/rectangle_publication_item.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
 
 import 'package:everary/core/ui/app_colors.dart';
@@ -218,12 +220,16 @@ class RectangleTopicItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isDarkMode = Theme.of(context).brightness == Brightness.dark;
-    final Color itemBackgroundColor = backgroundColor ?? (isDarkMode ? AppColors.grey292929 : AppColors.white);
+    final bool jw = EverarySettings().isNewDesign;
+    final Color itemBackgroundColor = backgroundColor ?? (jw ? Colors.transparent : (isDarkMode ? AppColors.grey292929 : AppColors.white));
+    final Color jwTitleColor = isDarkMode ? AppColors.linkBlueDark : AppColors.linkBlueLight;
+    final ThumbnailRow row = ThumbnailRow(kItemTopicsHeight);
     final Color subtitleColor = isDarkMode ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B;
 
     return Material(
       color: itemBackgroundColor,
-      child: InkWell(
+      child: row.box(InkWell(
+        borderRadius: row.radius,
         onTap: () {
           if(topic['Type'] == 'heading') {
             showDocumentPage(context, topic['MepsDocumentId'], topic['MepsLanguageId'], startParagraphId: topic['BeginParagraphOrdinal'], endParagraphId: topic['EndParagraphOrdinal'], wordsSelected: query.split(' '));
@@ -233,20 +239,19 @@ class RectangleTopicItem extends StatelessWidget {
           }
         },
         child: SizedBox(
-          height: kItemTopicsHeight,
+          height: row.height,
           child: Stack(
             children: [
               Row(
                 children: [
-                  SizedBox(
-                    height: kItemTopicsHeight,
-                    width: kItemTopicsHeight,
-                    child: ClipRRect(
+                  row.thumbnail(
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(jw ? kRoundedBorderRadius : 0),
                       child: ImageCachedWidget(
                         imageUrl: publication.imageSqr,
                         icon: publication.category.icon,
-                        height: kItemTopicsHeight,
-                        width: kItemTopicsHeight,
+                        height: row.thumb,
+                        width: row.thumb,
                       ),
                     ),
                   ),
@@ -254,7 +259,7 @@ class RectangleTopicItem extends StatelessWidget {
                   // Texte
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsetsDirectional.only(start: 6.0, end: 25.0, top: 2.0, bottom: 2.0),
+                      padding: EdgeInsetsDirectional.only(start: 6.0 + row.inset, end: 25.0, top: 2.0, bottom: 2.0),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -271,7 +276,7 @@ class RectangleTopicItem extends StatelessWidget {
                             style: TextStyle(
                               height: 1.2,
                               fontSize: 14.5,
-                              color: Theme.of(context).secondaryHeaderColor,
+                              color: jw ? jwTitleColor : Theme.of(context).secondaryHeaderColor,
                             ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
@@ -293,11 +298,11 @@ class RectangleTopicItem extends StatelessWidget {
 
               _buildPopupMenu(),
               _buildDynamicButton(),
-              _buildProgressBar(kItemTopicsHeight),
+              _buildProgressBar(row.thumb + row.inset),
             ],
           ),
         ),
-      ),
+      )),
     );
   }
 }

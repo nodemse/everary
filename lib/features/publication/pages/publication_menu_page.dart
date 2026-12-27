@@ -765,7 +765,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
           ),
         const SizedBox(height: AppSpacing.s15),
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16 + contentpadding),
+          padding: EdgeInsets.symmetric(horizontal: (EverarySettings().isNewDesign ? 0 : 16) + contentpadding),
           child: Text(
             widget.publication.getCoverTitle(),
             // Nouveau design : titre à gauche, plus grand (comme sur le site).
@@ -782,7 +782,9 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
             EverarySettings().showPublicationDescription)
           Padding(
             // Au-dessus, le même écart qu'entre le titre et la description ; dessous, c'est le bas de page
-            padding: EdgeInsets.fromLTRB(4 + contentpadding, 4 + contentpadding, 4 + contentpadding, 0),
+            padding: EverarySettings().isNewDesign
+                ? EdgeInsets.fromLTRB(contentpadding, contentpadding, contentpadding, 0)
+                : EdgeInsets.fromLTRB(4 + contentpadding, 4 + contentpadding, 4 + contentpadding, 0),
             child: TextHtmlWidget(
               text: widget.publication.description,
               style: TextStyle(
@@ -791,7 +793,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
                     ? AppColors.white
                     : AppColors.black,
               ),
-              textAlign: TextAlign.center,
+              textAlign: EverarySettings().isNewDesign ? TextAlign.start : TextAlign.center,
               isSearch: false,
             ),
           ),

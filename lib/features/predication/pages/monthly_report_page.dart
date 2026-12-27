@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:everary/shared/widgets/dialog_search_field.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
@@ -265,6 +266,7 @@ class MonthlyReportPageState extends State<MonthlyReportPage> {
         AppPopupMenuItem(value: 'nwp', child: menuRow(JwIcons.globe_lands, const Text('NW Publisher'))),
         AppPopupMenuItem(value: 'hourglass', child: menuRow(JwIcons.clock, const Text('Hourglass'))),
         AppPopupMenuItem(value: 'text', child: menuRow(JwIcons.share, Text(i18n().action_share))),
+        AppPopupMenuItem(value: 'copy', child: menuRow(JwIcons.document_stack, Text(i18n().action_copy))),
       ],
     );
     if (choice == null || !mounted) return;
@@ -274,7 +276,7 @@ class MonthlyReportPageState extends State<MonthlyReportPage> {
     final time = await _repository.getMonthlyReportTime(_currentYear, _currentMonth);
     final hasExtraMinutes = time.minutes % 60 != 0 || time.creditMinutes % 60 != 0;
     // Les applications de rapports ne reçoivent les heures que des pionniers
-    if (hasExtraMinutes && (choice == 'text' || time.pioneer)) {
+    if (hasExtraMinutes && (choice == 'text' || choice == 'copy' || time.pioneer)) {
       roundUp = await _askRounding(time.minutes, time.creditMinutes);
       if (roundUp == null) return;
     }
@@ -288,6 +290,10 @@ class MonthlyReportPageState extends State<MonthlyReportPage> {
     } else if (choice == 'text') {
       final text = await _repository.buildMonthlyReportText(_currentYear, _currentMonth, roundUp: roundUp);
       await SharePlus.instance.share(ShareParams(text: text));
+    } else if (choice == 'copy') {
+      final text = await _repository.buildMonthlyReportText(_currentYear, _currentMonth, roundUp: roundUp);
+      await Clipboard.setData(ClipboardData(text: text));
+      showBottomMessage(i18n().col_copied);
     }
   }
 

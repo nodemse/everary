@@ -491,7 +491,7 @@ class _BrothersAndSistersPageState extends State<BrothersAndSistersPage> {
                 IconTextButton(
                   text: i18n().map_title,
                   icon: const Icon(JwIcons.globe_lands),
-                  onPressed: (context) => showPage(const TerritoryMapPage(layers: {MapLayer.people, MapLayer.halls})),
+                  onPressed: (context) => showPage(const TerritoryMapPage(layers: {MapLayer.people})),
                 ),
                 IconTextButton(
                   icon: Icon(_hasFilters ? JwIcons.funnel__fill : JwIcons.funnel),

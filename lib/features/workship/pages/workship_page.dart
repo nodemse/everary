@@ -1,3 +1,4 @@
+import 'package:everary/features/predication/pages/territory_page.dart';
 import 'package:everary/app/services/congregation/congregation_service.dart';
 import 'package:collection/collection.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
@@ -58,6 +59,8 @@ class WorkShipPage extends StatefulWidget {
 
 class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixin {
   final _congregationValue = ValueNotifier<Congregation?>(null);
+  /// false tant que l'assemblée n'est pas lue (squelette) ; la valeur reste null sans assemblée.
+  final _congregationLoaded = ValueNotifier<bool>(false);
   final _dateOfMeetingValue = ValueNotifier(DateTime.now());
 
   bool _isOtherPublicationsToggle = true;
@@ -135,6 +138,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
     if (congregation.isEmpty) {
       // Compte JW Hub déconnecté : son assemblée ne reste pas affichée
       _congregationValue.value = null;
+      _congregationLoaded.value = true;
       return;
     }
     // Par défaut : « mon assemblée » (choisie dans mon profil), sinon la première enregistrée
@@ -156,6 +160,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
       }
     } catch (_) {}
     _congregationValue.value = mine ?? congregation.firstOrNull;
+    _congregationLoaded.value = true;
   }
 
   // Afficher un menu qui me propose de choisir toutes les congrégations
@@ -550,6 +555,20 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
   }
 
   /// --- ONGLET 1 : RÉUNIONS ---
+  /// Itinéraire vers la salle du Royaume (position connue, sinon adresse).
+  Widget? _directionsButton(Congregation congregation) {
+    final address = (congregation.address ?? '').trim();
+    final destination = congregation.latitude != null && congregation.longitude != null
+        ? '${congregation.latitude},${congregation.longitude}'
+        : address;
+    if (destination.isEmpty) return null;
+    return IconButton(
+      tooltip: i18n().congregations_go_there,
+      icon: Icon(JwIcons.square_arrow_up_right, color: Theme.of(context).primaryColor),
+      onPressed: () => openDirections(destination),
+    );
+  }
+
   Widget _buildMeetingsTab(BuildContext context, bool isDark, double menuItemHeight) {
     return ValueListenableBuilder<DateTime>(
       valueListenable: _dateOfMeetingValue,
@@ -574,9 +593,11 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
         'congregation': [ValueListenableBuilder(
           valueListenable: _dateOfMeetingValue,
           builder: (context, dateValue, child) {
-            return ValueListenableBuilder(
-              valueListenable: _congregationValue,
-              builder: (context, congregation, child) {
+            return ListenableBuilder(
+              listenable: Listenable.merge([_congregationValue, _congregationLoaded]),
+              builder: (context, child) {
+                final congregation = _congregationValue.value;
+                if (!_congregationLoaded.value) return const _CongregationSkeleton();
                 if (congregation == null ||
                     congregation.nextMeeting(dateValue) == null ||
                     JwHubService.instance.assemblyInWeekOf(dateValue) != null) {
@@ -649,6 +670,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
                                   ],
                                 ),
                               ),
+                              SizedBox(width: 50, child: _directionsButton(congregation)),
                             ],
                           ),
                         ),
@@ -1566,4 +1588,28 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
       },
     );
   }
+}
+/// Place du bloc « mon assemblée » (icône et trois lignes) pendant sa lecture.
+class _CongregationSkeleton extends StatelessWidget {
+  const _CongregationSkeleton();
+
+  @override
+  Widget build(BuildContext context) => const Padding(
+    padding: EdgeInsets.only(top: 5, bottom: 20),
+    child: Row(
+      children: [
+        SizedBox(width: 20),
+        SkeletonBox(width: 50, height: 50, radius: 25),
+        Expanded(
+          child: Column(
+            children: [
+              SizedBox(height: 22, child: Center(child: SkeletonBox(width: 190, height: 13))),
+              SizedBox(height: 22, child: Center(child: SkeletonBox(width: 210, height: 13))),
+              SizedBox(height: 22, child: Center(child: SkeletonBox(width: 180, height: 13))),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
 }

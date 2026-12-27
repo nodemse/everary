@@ -284,7 +284,7 @@ class SearchLibraryPageState extends State<SearchLibraryPage> {
                     child: TextButton(
                       onPressed: () => showPage(SearchPage(query: _currentText)),
                       child: Text(
-                        'Recherche Globale',
+                        i18n().search_global,
                         style: TextStyle(color: Theme.of(context).brightness == Brightness.dark ? AppColors.linkBlueDark : AppColors.linkBlueLight, fontSize: 16, fontWeight: FontWeight.bold),
                       ),
                     ),

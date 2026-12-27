@@ -1,3 +1,5 @@
+import 'package:everary/shared/widgets/skeleton_widgets.dart';
+import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/core/ui/app_dimens.dart';
@@ -30,6 +32,9 @@ class _MeetingPrepCardState extends State<MeetingPrepCard> {
   final Set<Listenable> _downloads = {};
   List<PrepMeeting> _meetings = [];
   int _request = 0;
+  /// Tant que la semaine n'est pas lue, la carte garde la place des deux réunions.
+  bool _waiting = true;
+  Timer? _giveUp;
 
   @override
   void initState() {
@@ -38,10 +43,15 @@ class _MeetingPrepCardState extends State<MeetingPrepCard> {
       source.addListener(_load);
     }
     _load();
+    // Aucune publication (rien de téléchargé) : le squelette finit par disparaître
+    _giveUp = Timer(const Duration(seconds: 3), () {
+      if (mounted) setState(() => _waiting = false);
+    });
   }
 
   @override
   void dispose() {
+    _giveUp?.cancel();
     for (final source in _sources) {
       source.removeListener(_load);
     }
@@ -61,7 +71,12 @@ class _MeetingPrepCardState extends State<MeetingPrepCard> {
     try {
       meetings = await loadPrepWeek();
     } catch (_) {}
-    if (mounted && request == _request) setState(() => _meetings = meetings);
+    if (mounted && request == _request) {
+      setState(() {
+        _meetings = meetings;
+        if (meetings.isNotEmpty) _waiting = false;
+      });
+    }
   }
 
   Future<void> _open() async {
@@ -88,6 +103,13 @@ class _MeetingPrepCardState extends State<MeetingPrepCard> {
               Icon(JwIcons.chevron_right, color: titleColor, size: 28),
             ],
           ),
+          if (_waiting && _meetings.isEmpty)
+            for (int i = 0; i < 2; i++) ...const [
+              SizedBox(height: AppSpacing.s12),
+              SizedBox(height: 20, child: Align(alignment: AlignmentDirectional.centerStart, child: SkeletonBox(width: 150, height: 12))),
+              SizedBox(height: AppSpacing.s4),
+              SkeletonBox(width: double.infinity, height: 4),
+            ],
           for (final meeting in _meetings) ...[
             const SizedBox(height: AppSpacing.s12),
             Row(

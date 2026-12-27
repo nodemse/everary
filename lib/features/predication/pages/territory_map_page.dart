@@ -89,6 +89,10 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
   List<_Place> _people = [];
   List<_Place> _halls = [];
   bool _ready = false;
+  /// L'utilisateur a bougé la carte : elle ne se recadre plus toute seule.
+  bool _userMoved = false;
+  bool _geocoding = false;
+  bool _geocodeAgain = false;
   double _rotation = 0;
 
   @override
@@ -168,17 +172,24 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
         _people = placed(people);
         _halls = placed(halls);
       });
-      _fit();
+      if (!_userMoved) _fit();
     }
 
     show();
+    // Seules les couches affichées sont localisées : une adresse masquée n'est envoyée nulle part
     final missing = {
-      for (final e in [...people, ...halls])
+      for (final e in [if (_shows(MapLayer.people)) ...people, if (_shows(MapLayer.halls)) ...halls])
         if (e.at == null && e.address.isNotEmpty && !cache.containsKey(e.address)) e.address,
     };
+    if (_geocoding) {
+      // Une couche a été ajoutée pendant une recherche : on y reviendra à la fin
+      _geocodeAgain = true;
+      return;
+    }
     if (missing.isEmpty || !mounted || !await _geocodeAllowed()) return;
     if (!mounted || !await hasInternetConnection(context: context)) return;
     final client = Dio();
+    _geocoding = true;
     for (final address in missing) {
       try {
         final response = await client.get<List<dynamic>>(
@@ -194,6 +205,11 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
       show();
       // Règle d'usage d'OpenStreetMap : une recherche par seconde au plus
       await Future<void>.delayed(const Duration(milliseconds: 1100));
+    }
+    _geocoding = false;
+    if (_geocodeAgain) {
+      _geocodeAgain = false;
+      await _loadPlaces();
     }
   }
 
@@ -323,6 +339,7 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
       if (!mounted) return;
       final me = LatLng(position.latitude, position.longitude);
       setState(() => _me = me);
+      _userMoved = true;
       _controller.move(me, 17);
     } catch (_) {
       showBottomMessage(i18n().terr_location_unavailable);
@@ -347,6 +364,7 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
         showBottomMessage(i18n().terr_not_found);
         return;
       }
+      _userMoved = true;
       _controller.move(LatLng(double.parse('${first['lat']}'), double.parse('${first['lon']}')), 17);
     } catch (_) {
       showBottomMessage(i18n().terr_not_found);
@@ -378,6 +396,11 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
       ),
       buttons: [AppDialogButton(label: i18n().action_cancel_uppercase)],
     );
+  }
+
+  void _zoom(int step) {
+    _userMoved = true;
+    _controller.move(_controller.camera.center, _controller.camera.zoom + step);
   }
 
   Widget _button(IconData icon, String tooltip, VoidCallback onPressed, {double turns = 0}) => Padding(
@@ -438,7 +461,8 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
                       _ready = true;
                       if (single == null) _fit();
                     },
-                    onPositionChanged: (camera, _) {
+                    onPositionChanged: (camera, hasGesture) {
+                      if (hasGesture) _userMoved = true;
                       if (camera.rotation != _rotation) setState(() => _rotation = camera.rotation);
                     },
                     onTap: (_, point) => _onTap(point),
@@ -533,7 +557,9 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
                             selected: _layers.contains(layer),
                             onSelected: (value) {
                               setState(() => value ? _layers.add(layer) : _layers.remove(layer));
+                              _userMoved = false;
                               _fit();
+                              if (value) _loadPlaces();
                             },
                           ),
                       ],
@@ -577,8 +603,8 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
                           turns: _rotation / 360,
                         ),
                       _button(JwIcons.compass, i18n().terr_my_location, _locate),
-                      _button(JwIcons.plus, '+', () => _controller.move(_controller.camera.center, _controller.camera.zoom + 1)),
-                      _button(JwIcons.minus, '-', () => _controller.move(_controller.camera.center, _controller.camera.zoom - 1)),
+                      _button(JwIcons.plus, '+', () => _zoom(1)),
+                      _button(JwIcons.minus, '-', () => _zoom(-1)),
                     ],
                   ),
                 ),

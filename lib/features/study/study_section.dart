@@ -1,4 +1,6 @@
 import 'package:everary/features/home/widgets/home_section_title.dart';
+import 'package:everary/app/services/config/settings_service.dart';
+import 'package:everary/shared/widgets/skeleton_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/core/ui/app_dimens.dart';
@@ -114,6 +116,7 @@ class _StudySectionState extends State<StudySection> {
             ),
           ),
         ),
+        if (!_loaded) TileSkeletons(box: EverarySettings().isNewDesign ? AppDimensions.thumbnailSize() : 46),
         if (_loaded && _recent.isEmpty) buildEmptyMessage(context, JwIcons.bible, i18n().study_empty),
         for (final item in _recent)
           EveraryTile(dense: true, padding: const EdgeInsets.symmetric(vertical: AppSpacing.s8), title: item.title, subtitle: item.subtitle, icon: item.icon, onTap: item.open),
@@ -212,6 +215,7 @@ class _CollectionsSectionState extends State<CollectionsSection> {
             ),
           ],
         ),
+        if (!_loaded) TileSkeletons(box: EverarySettings().isNewDesign ? AppDimensions.thumbnailSize() : 46, count: 1),
         if (_loaded && _collections.isEmpty)
           buildEmptyMessage(context, JwIcons.checklist, i18n().col_empty)
         else

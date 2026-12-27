@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.9.4 (27/12/2026)](#v294-27122026)
 - [v2.9.3 (27/12/2026)](#v293-27122026)
 - [v2.9.2 (26/12/2026)](#v292-26122026)
 - [v2.9.1 (26/12/2026)](#v291-26122026)
@@ -107,6 +108,25 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.9.4 (27/12/2026)
+
+### Ajouté
+- Assemblées locales : bouton carte (seules les salles sont affichées au départ) et « Partager » dans le menu d'une assemblée
+- Culte : itinéraire vers la salle du Royaume en un tap
+- Territoire : partage de la fiche (itinéraire et adresses, sans les noms)
+- Rapport de prédication : « Copier » le texte du rapport
+- Culte et Personnel : squelettes de chargement pour que la page ne se décale plus
+
+### Modifié
+- La carte n'affiche au départ que ce d'où elle est ouverte : territoires, frères et sœurs ou salles
+- Vérification en arrière-plan toutes les 15 minutes au lieu de 30
+- Onglets resserrés, titre et description d'une publication alignés sur les documents
+- Résultats de recherche au même style que les vidéos et publications
+- Journal des mises à jour : titres à une taille normale
+
+### Corrigé
+- La carte ne se décale plus toute seule pendant qu'on zoome ou qu'on la déplace
 
 ## v2.9.3 (27/12/2026)
 

@@ -464,7 +464,8 @@ class _ReleasesPageState extends State<ReleasesPage> {
                                           ),
                                           styleSheet: GptMarkdownStyleSheet(
                                             heading: HeadingStyle(
-                                              textStyle: TextStyle(fontFamily: 'NotoSans', 
+                                              textStyle: TextStyle(fontFamily: 'NotoSans',
+                                                fontSize: 15,
                                                 color: isDark ? AppColors.white : AppColors.black,
                                                 fontWeight: FontWeight.bold,
                                               ),

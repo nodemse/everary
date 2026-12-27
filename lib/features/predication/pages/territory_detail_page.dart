@@ -1,3 +1,4 @@
+import 'package:share_plus/share_plus.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/core/ui/app_dimens.dart';
@@ -95,6 +96,14 @@ class TerritoryDetailPage extends StatelessWidget {
   const TerritoryDetailPage({super.key, required this.guid});
   final String guid;
 
+  /// Numéro, itinéraire et adresses (sans les noms) : de quoi confier le territoire à quelqu'un.
+  String _shareText(EveraryItem territory, List<EveraryItem> addresses) => [
+    '${territory.text('number')} ${territory.text('name')}'.trim(),
+    'https://www.google.com/maps/search/?api=1&query=${Uri.encodeQueryComponent(territoryDestination(territory, addresses))}',
+    if (addresses.isNotEmpty) '',
+    for (final address in addresses) '• ${address.text('street')}',
+  ].join('\n');
+
   Future<(EveraryItem?, List<EveraryItem>)> _load() async => (
     await EveraryStore.instance.get(guid),
     await EveraryStore.instance.list(EveraryTypes.address, parent: guid),
@@ -117,6 +126,11 @@ class TerritoryDetailPage extends StatelessWidget {
               text: i18n().terr_map,
               icon: const Icon(JwIcons.globe_lands),
               onPressed: (_) => showPage(TerritoryMapPage(territoryGuid: guid)),
+            ),
+            IconTextButton(
+              text: i18n().action_share,
+              icon: const Icon(JwIcons.share),
+              onPressed: (_) => SharePlus.instance.share(ShareParams(text: _shareText(territory, addresses))),
             ),
             IconTextButton(text: i18n().terr_edit, icon: const Icon(JwIcons.pencil), onPressed: (_) => editTerritory(context, territory)),
             IconTextButton(

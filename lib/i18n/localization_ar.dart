@@ -7382,4 +7382,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get message_publication_import_needed =>
       'هذه المطبوعة غير متاحة على الإنترنت. استوردها من ملف.';
+
+  @override
+  String get search_global => 'بحث شامل';
 }

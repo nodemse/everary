@@ -12,13 +12,20 @@ class AppTabBar extends StatelessWidget {
   final TabController? controller;
   final double startPadding;
 
+  static const double _gap = 12;
+
   @override
   Widget build(BuildContext context) => Align(
     alignment: AlignmentDirectional.centerStart,
     child: TabBar(
       controller: controller,
       isScrollable: true,
-      padding: EdgeInsetsDirectional.only(start: startPadding),
+      // Onglets resserrés comme sur JW Documents : le trait déborde un peu du libellé, et le premier
+      // libellé reste aligné sur le contenu de la page
+      labelPadding: const EdgeInsets.symmetric(horizontal: _gap),
+      indicatorSize: TabBarIndicatorSize.tab,
+      tabAlignment: TabAlignment.start,
+      padding: EdgeInsetsDirectional.only(start: startPadding > _gap ? startPadding - _gap : 0),
       tabs: [for (final label in labels) Tab(text: label)],
       dividerHeight: 1,
       dividerColor: EverarySettings().isNewDesign ? null : AppColors.grey5B5B5B,

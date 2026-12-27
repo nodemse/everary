@@ -5,6 +5,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/core/ui/theme_extensions.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:everary/features/predication/pages/territory_map_page.dart';
+import 'package:everary/features/predication/pages/territory_page.dart' show openDirections;
+import 'package:everary/shared/actions/page_navigation.dart';
 
 import 'package:everary/app/services/congregation/congregation_service.dart';
 import 'package:everary/app/shell/app_page.dart';
@@ -311,6 +315,12 @@ class _CongregationsPageState extends State<CongregationsPage> {
         onSuggestionTap: (item) => _handleSuggestionSelection(item.item!.query),
         suggestionsNotifier: suggestionsNotifier,
         additionalActions: [
+          // Carte des assemblées enregistrées
+          IconTextButton(
+            text: i18n().map_title,
+            icon: const Icon(JwIcons.globe_lands),
+            onPressed: (anchorContext) => showPage(const TerritoryMapPage(layers: {MapLayer.halls})),
+          ),
           IconTextButton(
             text: '',
             icon: const Icon(JwIcons.cloud_arrow_down),
@@ -407,6 +417,17 @@ class _CongregationsPageState extends State<CongregationsPage> {
     );
   }
 
+  /// Nom, jours de réunion, adresse et itinéraire : de quoi inviter quelqu'un.
+  String _shareText(Congregation c) => [
+    c.name,
+    if (c.midweekWeekday != null)
+      i18n().congregations_midweek(CongregationService.localizedWeekday(c.midweekWeekday!), CongregationService.formatTime(c.midweekTime)),
+    if (c.weekendWeekday != null)
+      i18n().congregations_weekend(CongregationService.localizedWeekday(c.weekendWeekday!), CongregationService.formatTime(c.weekendTime)),
+    if ((c.address ?? '').trim().isNotEmpty) c.address!.trim(),
+    if (c.latitude != null && c.longitude != null) '${ApiService.getGoogleMapsUrl(c.latitude!, c.longitude!)}',
+  ].join('\n');
+
   Widget _buildPopupMenu(BuildContext context, Congregation congregation, bool isDark) {
     PopupMenuEntry<String> item(String value, IconData icon, String label) =>
         appPopupMenuItem<String>(value: value, icon: icon, title: label);
@@ -421,7 +442,12 @@ class _CongregationsPageState extends State<CongregationsPage> {
               final uri = ApiService.getGoogleMapsUrl(
                   congregation.latitude!, congregation.longitude!);
               launchUrl(uri);
+            } else if ((congregation.address ?? '').trim().isNotEmpty) {
+              openDirections(congregation.address!.trim());
             }
+            break;
+          case 'share':
+            await SharePlus.instance.share(ShareParams(text: _shareText(congregation)));
             break;
           case 'update':
             await _updateCongregation(congregation);
@@ -433,6 +459,7 @@ class _CongregationsPageState extends State<CongregationsPage> {
       },
       itemBuilder: (_) => [
         item('go', Icons.location_on, i18n().congregations_go_there),
+        item('share', JwIcons.share, i18n().action_share),
         item('update', JwIcons.arrows_circular, i18n().action_update),
         item('delete', JwIcons.trash, i18n().action_delete),
       ],

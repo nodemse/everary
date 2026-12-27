@@ -13735,6 +13735,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Cette publication n\'est pas disponible en ligne. Importez-la depuis un fichier.'**
   String get message_publication_import_needed;
+
+  /// No description provided for @search_global.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recherche globale'**
+  String get search_global;
 }
 
 class _AppLocalizationsDelegate

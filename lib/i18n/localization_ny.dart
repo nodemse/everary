@@ -7489,4 +7489,7 @@ class AppLocalizationsNy extends AppLocalizations {
   @override
   String get message_publication_import_needed =>
       'This publication is not available online. Import it from a file.';
+
+  @override
+  String get search_global => 'Global search';
 }

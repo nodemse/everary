@@ -92,7 +92,7 @@ class TerritoryPage extends StatelessWidget {
           IconTextButton(
             text: i18n().map_title,
             icon: const Icon(JwIcons.globe_lands),
-            onPressed: (_) => showPage(const TerritoryMapPage()),
+            onPressed: (_) => showPage(const TerritoryMapPage(layers: {MapLayer.territories})),
           ),
           IconTextButton(
             text: i18n().terr_finished_list,

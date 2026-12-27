@@ -619,3 +619,27 @@ class NoteCardSkeleton extends StatelessWidget {
     );
   }
 }
+/// Tuiles « carré + deux lignes » en attente : même géométrie que les vraies, rien ne se décale à l'arrivée.
+class TileSkeletons extends StatelessWidget {
+  const TileSkeletons({super.key, required this.box, this.count = 2});
+
+  final double box;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      for (int i = 0; i < count; i++)
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Row(
+            children: [
+              SkeletonBox(width: box, height: box, radius: 10),
+              const SizedBox(width: 16),
+              const Expanded(child: SkeletonLines(lines: 2)),
+            ],
+          ),
+        ),
+    ],
+  );
+}

@@ -2234,5 +2234,6 @@
   "terr_none_finished": "لا توجد مقاطعة منجزة",
   "feedback_new_badge": "جديد",
   "report_nwp_missing": "تطبيق NW Publisher غير مثبّت",
-  "message_publication_import_needed": "هذه المطبوعة غير متاحة على الإنترنت. استوردها من ملف."
+  "message_publication_import_needed": "هذه المطبوعة غير متاحة على الإنترنت. استوردها من ملف.",
+  "search_global": "بحث شامل"
 }
