@@ -13,7 +13,7 @@ import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/data/services/whats_new_service.dart';
 import 'package:everary/i18n/i18n.dart';
 
-/// Vérifications faites par Android même quand l'application est fermée (toutes les 30 minutes
+/// Vérifications faites par Android même quand l'application est fermée (toutes les 15 minutes
 /// environ, selon l'économie d'énergie du téléphone) : forum, alertes jw.org et nouveautés.
 class BackgroundChecks {
   static const String _task = 'everary_checks';
@@ -36,9 +36,10 @@ class BackgroundChecks {
       await Workmanager().registerPeriodicTask(
         _task,
         _task,
-        frequency: const Duration(minutes: 30),
+        frequency: const Duration(minutes: 15),
         constraints: Constraints(networkType: NetworkType.connected),
-        existingWorkPolicy: ExistingPeriodicWorkPolicy.keep,
+        // update : les installations qui avaient l'ancien intervalle prennent le nouveau
+        existingWorkPolicy: ExistingPeriodicWorkPolicy.update,
       );
     } catch (e) {
       AppLogger.logger.w('Vérification en arrière-plan indisponible : $e');
