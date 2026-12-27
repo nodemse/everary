@@ -1,3 +1,4 @@
+import 'package:everary/features/workship/widgets/congregation_card.dart';
 import 'package:everary/features/predication/pages/territory_page.dart';
 import 'package:everary/app/services/congregation/congregation_service.dart';
 import 'package:collection/collection.dart';
@@ -141,25 +142,9 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
       _congregationLoaded.value = true;
       return;
     }
-    // Par défaut : « mon assemblée » (choisie dans mon profil), sinon la première enregistrée
-    Congregation? mine;
-    try {
-      final me = await PersonRepository().getOrCreateMePerson();
-      if (me.congregationId != null) {
-        // NB : getCongregationsRaw() ne renvoie pas la colonne Guid → on lit la table directement
-        final rows = await UserdataDatabase().database.query(
-          'Congregation',
-          columns: ['CongregationId', 'Guid'],
-          where: 'CongregationId = ?',
-          whereArgs: [me.congregationId],
-          limit: 1,
-        );
-        if (rows.isNotEmpty) {
-          mine = congregation.where((c) => c.guid == rows.first['Guid']).firstOrNull;
-        }
-      }
-    } catch (_) {}
-    _congregationValue.value = mine ?? congregation.firstOrNull;
+    final preferred = await CongregationService.preferred(congregation);
+    if (!mounted) return;
+    _congregationValue.value = preferred;
     _congregationLoaded.value = true;
   }
 
@@ -555,20 +540,6 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
   }
 
   /// --- ONGLET 1 : RÉUNIONS ---
-  /// Itinéraire vers la salle du Royaume (position connue, sinon adresse).
-  Widget? _directionsButton(Congregation congregation) {
-    final address = (congregation.address ?? '').trim();
-    final destination = congregation.latitude != null && congregation.longitude != null
-        ? '${congregation.latitude},${congregation.longitude}'
-        : address;
-    if (destination.isEmpty) return null;
-    return IconButton(
-      tooltip: i18n().congregations_go_there,
-      icon: Icon(JwIcons.square_arrow_up_right, color: Theme.of(context).primaryColor),
-      onPressed: () => openDirections(destination),
-    );
-  }
-
   Widget _buildMeetingsTab(BuildContext context, bool isDark, double menuItemHeight) {
     return ValueListenableBuilder<DateTime>(
       valueListenable: _dateOfMeetingValue,
@@ -597,86 +568,22 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
               listenable: Listenable.merge([_congregationValue, _congregationLoaded]),
               builder: (context, child) {
                 final congregation = _congregationValue.value;
-                if (!_congregationLoaded.value) return const _CongregationSkeleton();
-                if (congregation == null ||
-                    congregation.nextMeeting(dateValue) == null ||
-                    JwHubService.instance.assemblyInWeekOf(dateValue) != null) {
+                if (!_congregationLoaded.value) return const CongregationSkeleton();
+                final next = congregation?.nextMeeting(dateValue);
+                if (congregation == null || next == null || JwHubService.instance.assemblyInWeekOf(dateValue) != null) {
                   return const SizedBox.shrink();
                 }
-                final nextMeeting = congregation.nextMeeting(dateValue)!;
-                final nextNextMeeting = congregation.nextNextMeeting(dateValue);
-                final date1 = nextMeeting["date"] as DateTime;
-                final type = nextMeeting["type"] as String;
-                // Semaine du Mémorial : logo pain et vin toute la semaine à la place du logo de réunion
-                final icon = _memorialInWeek(dateValue) != null
-                    ? JwIcons.wine_bread
-                    : (type == "midweek") ? JwIcons.sheep__fill : JwIcons.watchtower__fill;
-                final locale = getSafeLocale();
-
-                final dateStr1 = DateFormat("EEEE d MMMM", locale).format(date1);
-                final formatData1 = i18n().label_date_next_meeting(
-                    dateStr1,
-                    DateFormat("HH", locale).format(date1),
-                    DateFormat("mm", locale).format(date1));
-
-                String? formatData2;
-                if (nextNextMeeting != null) {
-                  final date2 = nextNextMeeting["date"] as DateTime;
-                  final dateStr2 = DateFormat("EEEE d MMMM", locale).format(date2);
-                  formatData2 = i18n().label_date_next_meeting(
-                      dateStr2,
-                      DateFormat("HH", locale).format(date2),
-                      DateFormat("mm", locale).format(date2));
-                }
-
-                Offset tapPosition = Offset.zero;
-
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.s15),
-                  child: Material(
-                    color: Colors.transparent,
-                    child: GestureDetector(
-                      onTapDown: (details) => tapPosition = details.globalPosition,
-                      child: InkWell(
-                        onTap: () => showPage(CongregationsPage()),
-                        onLongPress: () => showCongregationsMenu(tapPosition),
-                        child: Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.symmetric(vertical: AppSpacing.s5),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const SizedBox(width: AppSpacing.s20),
-                              Icon(icon, color: Theme.of(context).primaryColor, size: 50),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(congregation.name,
-                                        style: TextStyle(
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.bold,
-                                            color: isDark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B)),
-                                    Text(formatData1,
-                                        style: TextStyle(
-                                            fontSize: 16,
-                                            color: isDark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B)),
-                                    if (formatData2 != null)
-                                      Text(formatData2,
-                                          style: TextStyle(
-                                              fontSize: 16,
-                                              color: isDark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B)),
-                                  ],
-                                ),
-                              ),
-                              SizedBox(width: 50, child: _directionsButton(congregation)),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
+                final after = congregation.nextNextMeeting(dateValue);
+                return CongregationCard(
+                  congregation: congregation,
+                  meetings: [next['date'] as DateTime, if (after != null) after['date'] as DateTime],
+                  // Semaine du Mémorial : logo pain et vin toute la semaine à la place du logo de réunion
+                  icon: _memorialInWeek(dateValue) != null
+                      ? JwIcons.wine_bread
+                      : next['type'] == 'midweek' ? JwIcons.sheep__fill : JwIcons.watchtower__fill,
+                  showCountdown: DateUtils.isSameDay(dateValue, DateTime.now()),
+                  onTap: () => showPage(CongregationsPage()),
+                  onLongPress: showCongregationsMenu,
                 );
               },
             );
@@ -1588,28 +1495,4 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
       },
     );
   }
-}
-/// Place du bloc « mon assemblée » (icône et trois lignes) pendant sa lecture.
-class _CongregationSkeleton extends StatelessWidget {
-  const _CongregationSkeleton();
-
-  @override
-  Widget build(BuildContext context) => const Padding(
-    padding: EdgeInsets.only(top: 5, bottom: 20),
-    child: Row(
-      children: [
-        SizedBox(width: 20),
-        SkeletonBox(width: 50, height: 50, radius: 25),
-        Expanded(
-          child: Column(
-            children: [
-              SizedBox(height: 22, child: Center(child: SkeletonBox(width: 190, height: 13))),
-              SizedBox(height: 22, child: Center(child: SkeletonBox(width: 210, height: 13))),
-              SizedBox(height: 22, child: Center(child: SkeletonBox(width: 180, height: 13))),
-            ],
-          ),
-        ),
-      ],
-    ),
-  );
 }

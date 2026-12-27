@@ -1,3 +1,4 @@
+import 'package:everary/data/services/calendar_export.dart';
 import 'package:everary/shared/dialogs/app_time_picker.dart';
 import 'dart:async';
 
@@ -428,6 +429,23 @@ class _CongregationsPageState extends State<CongregationsPage> {
     if (c.latitude != null && c.longitude != null) '${ApiService.getGoogleMapsUrl(c.latitude!, c.longitude!)}',
   ].join('\n');
 
+  /// Les deux réunions, répétées chaque semaine.
+  List<CalendarEntry> _meetingEntries(Congregation c) => [
+    for (final (kind, date, title) in [
+      ('midweek', c.getMidweekMeeting(DateTime.now()), i18n().navigation_workship_life_and_ministry),
+      ('weekend', c.getWeekendMeeting(DateTime.now()), i18n().navigation_workship_watchtower_study),
+    ])
+      if (date != null)
+        (
+          uid: '${c.guid}-$kind',
+          title: '$title · ${c.name}',
+          start: date,
+          duration: const Duration(hours: 1, minutes: 45),
+          location: (c.address ?? '').trim(),
+          weekly: true,
+        ),
+  ];
+
   Widget _buildPopupMenu(BuildContext context, Congregation congregation, bool isDark) {
     PopupMenuEntry<String> item(String value, IconData icon, String label) =>
         appPopupMenuItem<String>(value: value, icon: icon, title: label);
@@ -449,6 +467,9 @@ class _CongregationsPageState extends State<CongregationsPage> {
           case 'share':
             await SharePlus.instance.share(ShareParams(text: _shareText(congregation)));
             break;
+          case 'calendar':
+            await exportToCalendar(_meetingEntries(congregation));
+            break;
           case 'update':
             await _updateCongregation(congregation);
             break;
@@ -458,7 +479,8 @@ class _CongregationsPageState extends State<CongregationsPage> {
         }
       },
       itemBuilder: (_) => [
-        item('go', Icons.location_on, i18n().congregations_go_there),
+        item('go', JwIcons.compass, i18n().congregations_go_there),
+        item('calendar', JwIcons.calendar, i18n().cal_add_meetings),
         item('share', JwIcons.share, i18n().action_share),
         item('update', JwIcons.arrows_circular, i18n().action_update),
         item('delete', JwIcons.trash, i18n().action_delete),

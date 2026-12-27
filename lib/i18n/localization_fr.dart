@@ -7530,4 +7530,40 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get search_global => 'Recherche globale';
+
+  @override
+  String get day_today => 'Aujourd\'hui';
+
+  @override
+  String get day_tomorrow => 'Demain';
+
+  @override
+  String day_in(String days) {
+    return 'Dans $days jours';
+  }
+
+  @override
+  String get cal_add => 'Ajouter à mon calendrier';
+
+  @override
+  String get cal_add_meetings => 'Ajouter les réunions au calendrier';
+
+  @override
+  String get map_nearby => 'Autour de moi';
+
+  @override
+  String map_unplaced(String count) {
+    return 'Adresses non placées : $count';
+  }
+
+  @override
+  String get home_week => 'Ma semaine';
+
+  @override
+  String home_prepared(String percent) {
+    return 'préparée à $percent %';
+  }
+
+  @override
+  String get action_call => 'Appeler';
 }

@@ -2222,5 +2222,15 @@
   "feedback_new_badge": "NEW",
   "report_nwp_missing": "NW Publisher is not installed",
   "message_publication_import_needed": "This publication is not available online. Import it from a file.",
-  "search_global": "Global search"
+  "search_global": "Global search",
+  "day_today": "Today",
+  "day_tomorrow": "Tomorrow",
+  "day_in": "In {days} days",
+  "cal_add": "Add to my calendar",
+  "cal_add_meetings": "Add meetings to calendar",
+  "map_nearby": "Around me",
+  "map_unplaced": "Addresses not found: {count}",
+  "home_week": "My week",
+  "home_prepared": "{percent}% prepared",
+  "action_call": "Call"
 }

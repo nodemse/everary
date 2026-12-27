@@ -2265,5 +2265,18 @@
   "feedback_new_badge": "NOUVEAU",
   "report_nwp_missing": "NW Publisher n'est pas installé",
   "message_publication_import_needed": "Cette publication n'est pas disponible en ligne. Importez-la depuis un fichier.",
-  "search_global": "Recherche globale"
+  "search_global": "Recherche globale",
+  "day_today": "Aujourd'hui",
+  "day_tomorrow": "Demain",
+  "day_in": "Dans {days} jours",
+  "@day_in": {"placeholders": {"days": {"type": "String"}}},
+  "cal_add": "Ajouter à mon calendrier",
+  "cal_add_meetings": "Ajouter les réunions au calendrier",
+  "map_nearby": "Autour de moi",
+  "map_unplaced": "Adresses non placées : {count}",
+  "@map_unplaced": {"placeholders": {"count": {"type": "String"}}},
+  "home_week": "Ma semaine",
+  "home_prepared": "préparée à {percent} %",
+  "@home_prepared": {"placeholders": {"percent": {"type": "String"}}},
+  "action_call": "Appeler"
 }

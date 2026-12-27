@@ -28,6 +28,7 @@ class PageLayout {
   static final PageLayout home = PageLayout._('everary_home_layout', () => i18n().navigation_home, {
     'banner': () => i18n().home_banner,
     'daily': () => i18n().home_daily,
+    'week': () => i18n().home_week,
     'articles': () => i18n().home_articles,
     'featured': () => i18n().featured_title,
     'lastRead': () => i18n().resume_title,

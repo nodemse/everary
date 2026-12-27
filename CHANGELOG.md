@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.9.5 (27/12/2026)](#v295-27122026)
 - [v2.9.4 (27/12/2026)](#v294-27122026)
 - [v2.9.3 (27/12/2026)](#v293-27122026)
 - [v2.9.2 (26/12/2026)](#v292-26122026)
@@ -108,6 +109,23 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.9.5 (27/12/2026)
+
+### Ajouté
+- Accueil : section « Ma semaine » (prochaine réunion avec sa préparation, rendez-vous et attributions des 7 jours), masquable dans « Personnaliser »
+- Carte : « Autour de moi », liste triée par distance avec itinéraire ; distance affichée sur la fiche d'un repère
+- Carte : liste des adresses non placées, avec « Réessayer »
+- Calendrier du téléphone : ajout des réunions d'une assemblée (chaque semaine) ou d'un rendez-vous de l'agenda
+- Frères et sœurs : adresse affichée, appel et itinéraire en un tap
+
+### Modifié
+- Culte : bloc de l'assemblée redessiné, avec la boussole pour l'itinéraire et « Dans 3 jours »
+- L'itinéraire utilise partout la boussole ; « ma position » a un viseur
+
+### Corrigé
+- Carte : une adresse introuvable une fois n'est plus abandonnée pour toujours, et les compléments (bâtiment, étage…) ne bloquent plus la recherche
+- Texte coupé en bas des lignes de publication quand le titre tient sur deux lignes
 
 ## v2.9.4 (27/12/2026)
 

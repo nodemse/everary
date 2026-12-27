@@ -1,3 +1,4 @@
+import 'package:everary/data/repositories/person_repository.dart';
 import 'dart:convert';
 import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/features/jwhub/jwhub_service.dart';
@@ -129,6 +130,28 @@ class CongregationService {
     if (saved.isNotEmpty) return saved;
     final hub = await _fromJwHub();
     return [?hub];
+  }
+
+  /// « Mon assemblée » (celle de mon profil), sinon la première de la liste.
+  static Future<Congregation?> preferred([List<Congregation>? mine]) async {
+    final congregations = mine ?? await getMine();
+    if (congregations.length < 2) return congregations.firstOrNull;
+    try {
+      final me = await PersonRepository().getOrCreateMePerson();
+      if (me.congregationId != null) {
+        // getCongregationsRaw() ne renvoie pas la colonne Guid : lecture directe de la table
+        final rows = await UserdataDatabase().database.query(
+          'Congregation',
+          columns: ['Guid'],
+          where: 'CongregationId = ?',
+          whereArgs: [me.congregationId],
+          limit: 1,
+        );
+        final found = congregations.firstWhereOrNull((c) => c.guid == rows.firstOrNull?['Guid']);
+        if (found != null) return found;
+      }
+    } catch (_) {}
+    return congregations.first;
   }
 
   static Future<Congregation?> _fromJwHub() async {

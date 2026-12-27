@@ -13741,6 +13741,66 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Recherche globale'**
   String get search_global;
+
+  /// No description provided for @day_today.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd\'hui'**
+  String get day_today;
+
+  /// No description provided for @day_tomorrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demain'**
+  String get day_tomorrow;
+
+  /// No description provided for @day_in.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans {days} jours'**
+  String day_in(String days);
+
+  /// No description provided for @cal_add.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter à mon calendrier'**
+  String get cal_add;
+
+  /// No description provided for @cal_add_meetings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter les réunions au calendrier'**
+  String get cal_add_meetings;
+
+  /// No description provided for @map_nearby.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autour de moi'**
+  String get map_nearby;
+
+  /// No description provided for @map_unplaced.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresses non placées : {count}'**
+  String map_unplaced(String count);
+
+  /// No description provided for @home_week.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ma semaine'**
+  String get home_week;
+
+  /// No description provided for @home_prepared.
+  ///
+  /// In fr, this message translates to:
+  /// **'préparée à {percent} %'**
+  String home_prepared(String percent);
+
+  /// No description provided for @action_call.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appeler'**
+  String get action_call;
 }
 
 class _AppLocalizationsDelegate

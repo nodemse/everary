@@ -1,3 +1,4 @@
+import 'package:everary/features/home/widgets/my_week_section.dart';
 import 'package:everary/features/home/widgets/home_greeting.dart';
 import 'package:everary/features/settings/personalization.dart';
 import 'package:everary/features/home/widgets/featured_section.dart';
@@ -54,6 +55,7 @@ class HomeContent extends StatelessWidget {
     final Map<String, List<Widget>> sections = {
       'banner': [_section(const AppBanner()), _section(const LinearProgress())],
       'daily': [separated(const DailyTextWidget(), fullBleed: true)],
+      'week': [separated(const MyWeekSection())],
       'articles': [separated(const ArticlesWidget(), fullBleed: true)],
       'featured': [separated(const FeaturedSection())],
       'lastRead': [separated(const ResumeReadingSection())],

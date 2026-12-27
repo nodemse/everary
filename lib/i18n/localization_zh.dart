@@ -7207,6 +7207,42 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get search_global => 'Global search';
+
+  @override
+  String get day_today => 'Today';
+
+  @override
+  String get day_tomorrow => 'Tomorrow';
+
+  @override
+  String day_in(String days) {
+    return 'In $days days';
+  }
+
+  @override
+  String get cal_add => 'Add to my calendar';
+
+  @override
+  String get cal_add_meetings => 'Add meetings to calendar';
+
+  @override
+  String get map_nearby => 'Around me';
+
+  @override
+  String map_unplaced(String count) {
+    return 'Addresses not found: $count';
+  }
+
+  @override
+  String get home_week => 'My week';
+
+  @override
+  String home_prepared(String percent) {
+    return '$percent% prepared';
+  }
+
+  @override
+  String get action_call => 'Call';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -14374,6 +14410,42 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get search_global => 'Global search';
+
+  @override
+  String get day_today => 'Today';
+
+  @override
+  String get day_tomorrow => 'Tomorrow';
+
+  @override
+  String day_in(String days) {
+    return 'In $days days';
+  }
+
+  @override
+  String get cal_add => 'Add to my calendar';
+
+  @override
+  String get cal_add_meetings => 'Add meetings to calendar';
+
+  @override
+  String get map_nearby => 'Around me';
+
+  @override
+  String map_unplaced(String count) {
+    return 'Addresses not found: $count';
+  }
+
+  @override
+  String get home_week => 'My week';
+
+  @override
+  String home_prepared(String percent) {
+    return '$percent% prepared';
+  }
+
+  @override
+  String get action_call => 'Call';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -21541,4 +21613,40 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get search_global => 'Global search';
+
+  @override
+  String get day_today => 'Today';
+
+  @override
+  String get day_tomorrow => 'Tomorrow';
+
+  @override
+  String day_in(String days) {
+    return 'In $days days';
+  }
+
+  @override
+  String get cal_add => 'Add to my calendar';
+
+  @override
+  String get cal_add_meetings => 'Add meetings to calendar';
+
+  @override
+  String get map_nearby => 'Around me';
+
+  @override
+  String map_unplaced(String count) {
+    return 'Addresses not found: $count';
+  }
+
+  @override
+  String get home_week => 'My week';
+
+  @override
+  String home_prepared(String percent) {
+    return '$percent% prepared';
+  }
+
+  @override
+  String get action_call => 'Call';
 }

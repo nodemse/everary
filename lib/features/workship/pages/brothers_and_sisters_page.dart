@@ -1,3 +1,5 @@
+import 'package:everary/features/predication/pages/territory_page.dart' show openDirections;
+import 'package:url_launcher/url_launcher.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/features/predication/pages/territory_map_page.dart';
@@ -600,6 +602,7 @@ class _BrothersAndSistersPageState extends State<BrothersAndSistersPage> {
     final fullName = '$firstName $lastName'.trim();
     final congregationName = row['CongregationName'] as String?;
     final phone = row['PhoneNumber'] as String?;
+    final address = ((row['Address'] as String?) ?? '').replaceAll(RegExp(r'\s*[\n\r]+\s*'), ', ').trim();
     final hasContact = row['DeviceContactId'] != null;
     final isSelected = _selectedIds.contains(personId);
     final statusType = row['CurrentStatusType'] as int?;
@@ -647,10 +650,33 @@ class _BrothersAndSistersPageState extends State<BrothersAndSistersPage> {
           fullName,
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),
-        subtitle: Text(subtitleParts.join(' • ')),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (subtitleParts.isNotEmpty) Text(subtitleParts.join(' • ')),
+            if (address.isNotEmpty) Text(address, maxLines: 1, overflow: TextOverflow.ellipsis),
+          ],
+        ),
         trailing: _isSelectionMode
             ? null
-            : (hasContact ? const Icon(JwIcons.text_box, size: 18, color: Colors.grey) : null),
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (hasContact) const Icon(JwIcons.text_box, size: 18, color: Colors.grey),
+                  if (phone != null && phone.isNotEmpty)
+                    IconButton(
+                      tooltip: i18n().action_call,
+                      icon: Icon(Icons.phone_outlined, color: theme.primaryColor),
+                      onPressed: () => launchUrl(Uri(scheme: 'tel', path: phone)),
+                    ),
+                  if (address.isNotEmpty)
+                    IconButton(
+                      tooltip: i18n().terr_go,
+                      icon: Icon(JwIcons.compass, color: theme.primaryColor),
+                      onPressed: () => openDirections(address),
+                    ),
+                ],
+              ),
         onLongPress: () => _toggleSelection(personId),
         onTap: () {
           if (_isSelectionMode) {

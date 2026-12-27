@@ -2235,5 +2235,15 @@
   "feedback_new_badge": "جديد",
   "report_nwp_missing": "تطبيق NW Publisher غير مثبّت",
   "message_publication_import_needed": "هذه المطبوعة غير متاحة على الإنترنت. استوردها من ملف.",
-  "search_global": "بحث شامل"
+  "search_global": "بحث شامل",
+  "day_today": "اليوم",
+  "day_tomorrow": "غدًا",
+  "day_in": "بعد {days} أيام",
+  "cal_add": "إضافة إلى تقويمي",
+  "cal_add_meetings": "إضافة الاجتماعات إلى التقويم",
+  "map_nearby": "بالقرب مني",
+  "map_unplaced": "عناوين لم يُعثر عليها: {count}",
+  "home_week": "أسبوعي",
+  "home_prepared": "مُحضَّر بنسبة {percent}٪",
+  "action_call": "اتصال"
 }

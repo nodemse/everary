@@ -1,5 +1,4 @@
-import 'dart:convert';
-
+import 'package:everary/data/services/geocoding_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -14,7 +13,6 @@ import 'package:everary/core/utils/network_utils.dart';
 import 'package:everary/data/everary/everary_item.dart';
 import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/data/everary/everary_store.dart';
-import 'package:everary/data/everary/sensitive_fields.dart';
 import 'package:everary/data/repositories/predication_repository.dart';
 import 'package:everary/features/predication/pages/territory_detail_page.dart';
 import 'package:everary/features/predication/pages/territory_page.dart';
@@ -27,7 +25,6 @@ import 'package:everary/shared/widgets/everary_ui.dart';
 import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
 
 const String _userAgentPackage = 'app.nodemse.everary';
-const String _geocodeKey = 'everary_geocode_cache';
 const String _geocodeConsentKey = 'everary_geocode_consent';
 
 /// Ce que montre la carte d'ensemble.
@@ -92,6 +89,8 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
   /// L'utilisateur a bougé la carte : elle ne se recadre plus toute seule.
   bool _userMoved = false;
   bool _geocoding = false;
+  /// Adresses des couches affichées qui n'ont pas (encore) de position.
+  List<(String, String)> _unplaced = [];
   bool _geocodeAgain = false;
   double _rotation = 0;
 
@@ -152,25 +151,27 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
           ),
     ];
 
-    final prefs = AppSharedPreferences().sharedPreferences;
-    final cache = <String, dynamic>{};
-    try {
-      final stored = SensitiveFields.open(prefs.getString(_geocodeKey));
-      if (stored != null) cache.addAll(jsonDecode(stored) as Map<String, dynamic>);
-    } catch (_) {}
+    final geocoder = GeocodingService.instance;
 
     void show() {
       if (!mounted) return;
+      LatLng? position(({String name, String address, LatLng? at}) e) {
+        if (e.at != null) return e.at;
+        final found = geocoder.cached(e.address);
+        return found == null ? null : LatLng(found.$1, found.$2);
+      }
+
       List<_Place> placed(List<({String name, String address, LatLng? at})> list) => [
         for (final e in list)
-          if (e.at != null)
-            (name: e.name, address: e.address, point: e.at!)
-          else if (cache[e.address] case final List<dynamic> found)
-            (name: e.name, address: e.address, point: LatLng((found[0] as num).toDouble(), (found[1] as num).toDouble())),
+          if (position(e) case final point?) (name: e.name, address: e.address, point: point),
       ];
       setState(() {
         _people = placed(people);
         _halls = placed(halls);
+        _unplaced = [
+          for (final e in [if (_shows(MapLayer.people)) ...people, if (_shows(MapLayer.halls)) ...halls])
+            if (position(e) == null) (e.name, e.address),
+        ];
       });
       if (!_userMoved) _fit();
     }
@@ -179,7 +180,7 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
     // Seules les couches affichées sont localisées : une adresse masquée n'est envoyée nulle part
     final missing = {
       for (final e in [if (_shows(MapLayer.people)) ...people, if (_shows(MapLayer.halls)) ...halls])
-        if (e.at == null && e.address.isNotEmpty && !cache.containsKey(e.address)) e.address,
+        if (e.at == null && geocoder.shouldSearch(e.address)) e.address,
     };
     if (_geocoding) {
       // Une couche a été ajoutée pendant une recherche : on y reviendra à la fin
@@ -188,23 +189,11 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
     }
     if (missing.isEmpty || !mounted || !await _geocodeAllowed()) return;
     if (!mounted || !await hasInternetConnection(context: context)) return;
-    final client = Dio();
     _geocoding = true;
     for (final address in missing) {
-      try {
-        final response = await client.get<List<dynamic>>(
-          'https://nominatim.openstreetmap.org/search',
-          queryParameters: {'q': address, 'format': 'json', 'limit': 1},
-          options: Options(headers: {'User-Agent': 'Everary'}),
-        );
-        final first = response.data?.firstOrNull as Map?;
-        cache[address] = first == null ? false : [double.parse('${first['lat']}'), double.parse('${first['lon']}')];
-        await prefs.setString(_geocodeKey, SensitiveFields.seal(jsonEncode(cache))!);
-      } catch (_) {}
+      await geocoder.search(address);
       if (!mounted) return;
       show();
-      // Règle d'usage d'OpenStreetMap : une recherche par seconde au plus
-      await Future<void>.delayed(const Duration(milliseconds: 1100));
     }
     _geocoding = false;
     if (_geocodeAgain) {
@@ -249,7 +238,7 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
       context: context,
       titleText: place.name,
       useHorizontalPadding: true,
-      content: Text(place.address),
+      content: Text('${place.address}\n${_distance(place.point)}'),
       buttons: [
         AppDialogButton(label: i18n().action_cancel_uppercase),
         AppDialogButton(
@@ -395,6 +384,85 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
         ),
       ),
       buttons: [AppDialogButton(label: i18n().action_cancel_uppercase)],
+    );
+  }
+
+  /// « à 350 m », depuis ma position si je l'ai demandée, sinon depuis le centre de la carte.
+  String _distance(LatLng point) {
+    final meters = const Distance().as(LengthUnit.Meter, _me ?? _controller.camera.center, point);
+    return meters < 1000 ? '${meters.round()} m' : '${(meters / 1000).toStringAsFixed(1)} km';
+  }
+
+  /// Ce qui est affiché, du plus proche au plus lointain ; un tap centre la carte dessus.
+  void _showNearby() {
+    final places = <(String, String, LatLng, IconData)>[
+      if (_shows(MapLayer.people)) for (final p in _people) (p.name, p.address, p.point, JwIcons.brother),
+      if (_shows(MapLayer.halls)) for (final h in _halls) (h.name, h.address, h.point, JwIcons.kingdom_hall),
+      if (_shows(MapLayer.territories))
+        for (final a in _addresses)
+          if (_positionOf(a) case final point?) (a.text('name'), a.text('street'), point, JwIcons.home),
+    ];
+    final origin = _me ?? _controller.camera.center;
+    const distance = Distance();
+    places.sort((a, b) => distance.distance(origin, a.$3).compareTo(distance.distance(origin, b.$3)));
+    _showList(i18n().map_nearby, [
+      for (final (name, address, point, icon) in places)
+        (dialogContext) => ListTile(
+          leading: Icon(icon),
+          title: Text(name.isEmpty ? address : name),
+          subtitle: Text(name.isEmpty ? _distance(point) : '${_distance(point)} · $address'),
+          trailing: IconButton(
+            tooltip: i18n().terr_go,
+            icon: const Icon(JwIcons.compass),
+            onPressed: () => openDirections('${point.latitude},${point.longitude}'),
+          ),
+          onTap: () {
+            Navigator.pop(dialogContext);
+            _userMoved = true;
+            _controller.move(point, 17);
+          },
+        ),
+    ]);
+  }
+
+  /// Les adresses qu'OpenStreetMap n'a pas trouvées, pour pouvoir les corriger ou réessayer.
+  void _showUnplaced() {
+    _showList(
+      i18n().map_unplaced('${_unplaced.length}'),
+      [
+        for (final (name, address) in _unplaced)
+          (dialogContext) => ListTile(
+            title: Text(name),
+            subtitle: Text(address),
+            trailing: const Icon(JwIcons.compass),
+            onTap: () => openDirections(address),
+          ),
+      ],
+      retry: () {
+        GeocodingService.instance.retry();
+        _loadPlaces();
+      },
+    );
+  }
+
+  void _showList(String title, List<Widget Function(BuildContext)> rows, {VoidCallback? retry}) {
+    showAppDialog<void>(
+      context: context,
+      titleText: title,
+      content: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.55),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [for (final row in rows) Builder(builder: row)],
+          ),
+        ),
+      ),
+      buttons: [
+        AppDialogButton(label: i18n().action_cancel_uppercase),
+        if (retry != null) AppDialogButton(label: i18n().action_retry.toUpperCase(), onPressed: (_) => retry()),
+      ],
     );
   }
 
@@ -559,8 +627,15 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
                               setState(() => value ? _layers.add(layer) : _layers.remove(layer));
                               _userMoved = false;
                               _fit();
-                              if (value) _loadPlaces();
+                              _loadPlaces();
                             },
+                          ),
+                        if (_unplaced.isNotEmpty)
+                          ActionChip(
+                            avatar: const Icon(JwIcons.information_circle, size: 16),
+                            label: Text(i18n().map_unplaced('${_unplaced.length}')),
+                            backgroundColor: Theme.of(context).colorScheme.surface,
+                            onPressed: _showUnplaced,
                           ),
                       ],
                     ),
@@ -592,8 +667,9 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
                             ? _button(JwIcons.check, i18n().terr_draw_save, _saveDrawing)
                             : _button(JwIcons.pencil, i18n().terr_draw, _startDrawing),
                       if (single != null && !_drawing)
-                        _button(JwIcons.square_arrow_up_right, i18n().terr_go, () => openDirections(territoryDestination(single, _addresses))),
+                        _button(JwIcons.compass, i18n().terr_go, () => openDirections(territoryDestination(single, _addresses))),
                       _button(JwIcons.magnifying_glass, i18n().terr_search_place, _search),
+                      _button(Icons.format_list_bulleted, i18n().map_nearby, _showNearby),
                       // Comme sur les cartes du téléphone : la flèche n'apparaît que carte tournée
                       if (_rotation % 360 != 0)
                         _button(
@@ -602,7 +678,7 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
                           () => _controller.rotate(0),
                           turns: _rotation / 360,
                         ),
-                      _button(JwIcons.compass, i18n().terr_my_location, _locate),
+                      _button(Icons.my_location, i18n().terr_my_location, _locate),
                       _button(JwIcons.plus, '+', () => _zoom(1)),
                       _button(JwIcons.minus, '-', () => _zoom(-1)),
                     ],

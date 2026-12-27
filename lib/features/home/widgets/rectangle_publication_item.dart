@@ -186,7 +186,7 @@ class HomeRectanglePublicationItem extends StatelessWidget {
                   ),
                   Expanded(
                     child: Padding(
-                      padding: EdgeInsetsDirectional.only(start: 6.0 + row.inset, end: 25.0, top: 4.0, bottom: 4.0),
+                      padding: EdgeInsetsDirectional.only(start: 6.0 + row.inset, end: 25.0, top: 2.0, bottom: 2.0),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,

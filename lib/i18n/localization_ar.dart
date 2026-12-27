@@ -7385,4 +7385,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get search_global => 'بحث شامل';
+
+  @override
+  String get day_today => 'اليوم';
+
+  @override
+  String get day_tomorrow => 'غدًا';
+
+  @override
+  String day_in(String days) {
+    return 'بعد $days أيام';
+  }
+
+  @override
+  String get cal_add => 'إضافة إلى تقويمي';
+
+  @override
+  String get cal_add_meetings => 'إضافة الاجتماعات إلى التقويم';
+
+  @override
+  String get map_nearby => 'بالقرب مني';
+
+  @override
+  String map_unplaced(String count) {
+    return 'عناوين لم يُعثر عليها: $count';
+  }
+
+  @override
+  String get home_week => 'أسبوعي';
+
+  @override
+  String home_prepared(String percent) {
+    return 'مُحضَّر بنسبة $percent٪';
+  }
+
+  @override
+  String get action_call => 'اتصال';
 }

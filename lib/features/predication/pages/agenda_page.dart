@@ -1,3 +1,4 @@
+import 'package:everary/data/services/calendar_export.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -130,6 +131,17 @@ class _AgendaPageState extends State<AgendaPage> {
       onTap: () => editEvent(context, item: event),
       trailing: EveraryMenu(
         entries: {
+          if (!event.locked)
+            i18n().cal_add: () => exportToCalendar([
+              (
+                uid: event.guid,
+                title: event.text('title'),
+                start: AgendaNotifications.dateTimeOf(event),
+                duration: const Duration(hours: 1),
+                location: event.text('place'),
+                weekly: false,
+              ),
+            ]),
           i18n().action_delete: () async {
             await EveraryStore.instance.delete(event.guid);
             await AgendaNotifications.reschedule();
