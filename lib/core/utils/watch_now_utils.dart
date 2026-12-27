@@ -1,30 +1,21 @@
-/// Lecture de la réponse de l'API des médias pour « Regarder maintenant ».
+/// Lecture de la réponse de l'API « watch-now ».
 library;
 
-/// Les chaînes diffusées en continu : sous-catégories de « VideoOnDemand » que jw.org
-/// propose en continu et n'écarte pas de « Regarder maintenant ».
-List<String> watchNowChannels(Object? category) => [
-  if (category case {'subcategories': final List<dynamic> channels})
-    for (final channel in channels)
-      if (channel case {'key': final String key, 'tags': final List<dynamic> tags})
-        if (tags.contains('StreamThisChannelEnabled') && !tags.contains('WatchNowExclude')) key,
+/// Les vidéos du programme, dans l'ordre du serveur. Les entrées sans clé sont ignorées.
+List<Map<String, dynamic>> watchNowItems(Object? response) => [
+  if (response case {'media': final List<dynamic> medias})
+    for (final media in medias)
+      if (media case {'languageAgnosticNaturalKey': final String _})
+        Map<String, dynamic>.from(media),
 ];
 
-/// Clés des vidéos d'une chaîne, rangées dans ses sous-catégories.
-Set<String> videoKeys(Object? category) {
-  final keys = <String>{};
-  void walk(Object? node) {
-    if (node is! Map) return;
-    for (final item in (node['media'] as List?) ?? const []) {
-      if (item case {'languageAgnosticNaturalKey': final String key}) {
-        if (item['type'] != 'audio') keys.add(key);
-      }
-    }
-    for (final sub in (node['subcategories'] as List?) ?? const []) {
-      walk(sub);
-    }
-  }
-
-  walk(category);
-  return keys;
+/// Publication (ou document), numéro et piste lus dans une clé telle que « pub-jwb_201702_9_VIDEO ».
+({String? keySymbol, int? documentId, int? issue, int? track}) mediaKeyParts(String key) {
+  final match = RegExp(r'^(?:pub-(.+?)|docid-(\d+))(?:_(\d{6,8}))?(?:_(\d+))?_VIDEO$').firstMatch(key);
+  return (
+    keySymbol: match?[1],
+    documentId: int.tryParse(match?[2] ?? ''),
+    issue: int.tryParse(match?[3] ?? ''),
+    track: int.tryParse(match?[4] ?? ''),
+  );
 }

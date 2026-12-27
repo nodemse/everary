@@ -135,6 +135,10 @@ class JwApi {
   // --- Medias URLs ---
   static String getMediaUrl(String? lang, String naturalKey) => ApiService.buildHttps(mediaHost, '/apis/mediator/v1/media-items/${lang ?? EverarySettings().libraryLanguage.value.symbol}/$naturalKey');
   static String getMediaLanguageAvailability(String naturalKey) => ApiService.buildHttps(mediaHost, '/apis/mediator/v1/media-item-availability/$naturalKey');
+  /// Le programme « Regarder maintenant », la même adresse que JW Library.
+  static String watchNow(String languageSymbol) =>
+      'https://b.jw-cdn.org/apis/mediator/v1/watch-now/$languageSymbol/?clientType=jwlibrary';
+
   static String getMediasInCategories(String? lang, String? categoryKey) => ApiService.buildHttps(mediaHost, '/apis/mediator/v1/categories/$lang/$categoryKey');
 
   // --- État ---
