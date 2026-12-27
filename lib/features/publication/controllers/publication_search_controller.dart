@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:html/parser.dart';
 
 import 'package:everary/core/logging/app_logger.dart';
+import 'package:everary/core/utils/scope_paragraphs.dart';
 import 'package:everary/core/utils/search_utils.dart';
 import 'package:everary/data/jwpub/jwpub_decode.dart';
 import 'package:everary/data/models/publication/publication.dart';
@@ -108,6 +109,9 @@ class PublicationSearchController {
       final positions = getWordsPositionsAndParagraphId(doc['TextPositions']);
       final lengths = getWordsLengths(doc['TextLengths']);
       final paragraphs = <int, Map<String, dynamic>>{};
+      // Comme JW Library, « le même paragraphe » se lit dans ScopeParagraphData
+      final scopeData = doc['ScopeParagraphData'] as Uint8List?;
+      final scope = scopeData == null || scopeData.isEmpty ? null : ScopeParagraphs(scopeData);
 
       for (var term = 0; term < unit.spans.length; term++) {
         for (final span in unit.spans[term]) {
@@ -116,7 +120,7 @@ class PublicationSearchController {
             final paragraphId = positions[index]['paragraphId']!;
             final info = paragraphsByDoc[docId]?[paragraphId];
             if (info == null) continue;
-            final paragraph = paragraphs[paragraphId] ??= {
+            final paragraph = paragraphs[scope?.paragraphOf(index) ?? paragraphId] ??= {
               'paragraphId': paragraphId,
               'begin': info['BeginPosition'],
               'end': info['EndPosition'],
@@ -397,19 +401,6 @@ class PublicationSearchController {
     }
 
     return lengthList;
-  }
-
-  List<int> getScopeParagraghData(Uint8List scopeParagraphDataBytes) {
-    final scopeParagraphDataList = <int>[];
-    int index = 0;
-
-    while (index < scopeParagraphDataBytes.length) {
-      final tempValue = [0];
-      index += decodeVLQ(scopeParagraphDataBytes, index, tempValue);
-      scopeParagraphDataList.add(tempValue[0]);
-    }
-
-    return scopeParagraphDataList;
   }
 
   int countUsedBits(int b) {

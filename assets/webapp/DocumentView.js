@@ -7706,6 +7706,7 @@ function loadBaseDialogInfo(index) {
                 kind: 'document',
                 className: res?.className ?? '',
                 footnotes: res?.footnotes ?? [],
+                endnotes: res?.endnotes ?? [],
                 paragraphLabels: res?.paragraphLabels ?? {},   // ordinal du paragraphe -> numéro affiché
                 questions: res?.questions ?? {}                // ordinal d'une question -> {targetOrdinal, targetLabel}
             }));
@@ -8800,7 +8801,7 @@ function renderDocumentBlocks(container, info, sortedNotes) {
         const g = resolveParagraphGroup(ordinal, info);
         let group = groups.get(g.key);
         if (!group) {
-            group = { label: g.label, sortKey: g.sortKey, footnotes: [], notes: [] };
+            group = { label: g.label, sortKey: g.sortKey, footnotes: [], endnotes: [], notes: [] };
             groups.set(g.key, group);
         }
         else {
@@ -8810,6 +8811,7 @@ function renderDocumentBlocks(container, info, sortedNotes) {
     };
 
     info.footnotes.forEach(f => add(f.paragraphOrdinal, 'footnotes', f));
+    (info.endnotes ?? []).forEach(e => add(e.paragraphOrdinal, 'endnotes', e));
     sortedNotes.forEach(n => add(n.BlockIdentifier, 'notes', n));
 
     Array.from(groups.values())
@@ -8823,6 +8825,10 @@ function renderDocumentBlocks(container, info, sortedNotes) {
                 const marker = pageCenter.querySelector(`.fn[data-fnid="${fn.footnoteIndex}"]`);
                 const symbol = (marker?.textContent || '').trim() || String(fn.footnoteIndex);
                 footnotesZone.appendChild(createFootnoteBlock(symbol, fn.content, info.className, marker, fn.footnoteIndex));
+            });
+            // Notes de fin : sous les notes de bas de page du même paragraphe
+            group.endnotes.forEach(en => {
+                footnotesZone.appendChild(createFootnoteBlock(en.label, en.content, info.className, null, null));
             });
 
             const notesZone = block.querySelector('.bv-mynotes');

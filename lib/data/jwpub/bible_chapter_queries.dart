@@ -1493,6 +1493,35 @@ Future<Map<String, dynamic>> fetchVerseGuide(
 ///  - 'paragraphLabels' : ParagraphIndex -> ParagraphNumberLabel (DocumentParagraph) ; absent si le paragraphe n'est pas numéroté
 ///  - 'questions'       : ParagraphOrdinal d'une question -> paragraphe visé (table Question), pour les paragraphes « qu »
 /// Le regroupement par paragraphe (notes de bas de page + notes de l'utilisateur) est fait côté JS.
+/// Les notes de fin d'un article, chacune avec le paragraphe auquel elle se rapporte.
+Future<List<Map<String, dynamic>>> documentEndnotes(Database db, int mepsDocumentId, String hash) async {
+  try {
+    final rows = await db.rawQuery(
+      '''
+      SELECT Endnote.Label, Endnote.Content, DocumentEndnote.ParagraphOrdinal
+      FROM DocumentEndnote
+      INNER JOIN Endnote ON Endnote.EndnoteId = DocumentEndnote.EndnoteId
+      INNER JOIN Document ON Document.DocumentId = DocumentEndnote.DocumentId
+      WHERE Document.MepsDocumentId = ?
+      ORDER BY DocumentEndnote.ParagraphOrdinal, DocumentEndnote.EndnoteIndex
+    ''',
+      [mepsDocumentId],
+    );
+    return [
+      for (final row in rows)
+        if (row['Content'] != null)
+          {
+            'label': row['Label']?.toString() ?? '',
+            'content': decodeBlobContent(row['Content'] as Uint8List, hash),
+            'paragraphOrdinal': row['ParagraphOrdinal'],
+          },
+    ];
+  } catch (_) {
+    // Anciennes publications : pas de notes de fin
+    return [];
+  }
+}
+
 Future<Map<String, dynamic>> fetchDocumentFootnotes(
   Publication publication,
   int index,
@@ -1500,6 +1529,7 @@ Future<Map<String, dynamic>> fetchDocumentFootnotes(
   final Map<String, dynamic> result = {
     'className': '',
     'footnotes': <Map<String, dynamic>>[],
+    'endnotes': <Map<String, dynamic>>[],
     'paragraphLabels': <String, String>{},
     'questions': <String, Map<String, dynamic>>{},
   };
@@ -1553,6 +1583,7 @@ Future<Map<String, dynamic>> fetchDocumentFootnotes(
       });
     }
     result['footnotes'] = footnotes;
+    result['endnotes'] = await documentEndnotes(db, doc.mepsDocumentId, publication.hash!);
 
     // --- Numéros des paragraphes (null = paragraphe non numéroté : on n'affiche pas de numéro) ---
     try {
