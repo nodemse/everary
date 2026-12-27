@@ -4,8 +4,10 @@ import 'package:collection/collection.dart';
 import 'package:html/parser.dart';
 
 import 'package:everary/core/logging/app_logger.dart';
+import 'package:everary/core/utils/search_utils.dart';
 import 'package:everary/data/jwpub/jwpub_decode.dart';
 import 'package:everary/data/models/publication/publication.dart';
+import 'package:everary/features/publication/controllers/search_words.dart';
 import 'package:everary/features/publication/models/position_adjustment.dart';
 
 class PublicationSearchController {
@@ -20,6 +22,8 @@ class PublicationSearchController {
 
   List<String> wordsSelectedDocument = [];
   List<String> wordsSelectedVerse = [];
+  int _documentTermCount = 0;
+  int _verseTermCount = 0;
 
   PublicationSearchController(this.publication);
 
@@ -28,22 +32,20 @@ class PublicationSearchController {
       _documents.clear();
     }
     
-    // On normalise les mots de la recherche pour la comparaison
-    wordsSelectedDocument = query.toLowerCase().trim().split(RegExp(r"[\s']+"));
+    final terms = searchTerms(query);
     nbWordResultsInDocuments = 0;
     documents.clear();
 
-    if (_documents.isEmpty && wordsSelectedDocument.isNotEmpty) {
-      final results = await searchWordInDocuments(wordsSelectedDocument);
-      _documents.addAll(results);
+    if (_documents.isEmpty) {
+      _documentTermCount = terms.length;
+      _documents.addAll(await searchWordInDocuments(terms));
     }
 
-    if (searchScope == 0 || wordsSelectedDocument.length == 1) {
+    if (searchScope == 0 || _documentTermCount == 1) {
       documents = List<Map<String, dynamic>>.from(_documents);
     } 
     else {
       List<Map<String, dynamic>> filteredDocs = [];
-      final int queryLen = wordsSelectedDocument.length;
 
       for (var doc in _documents) {
         final List<dynamic> allParas = doc['paragraphs'];
@@ -51,75 +53,20 @@ class PublicationSearchController {
         int totalExpressionsInDoc = 0;
 
         for (var para in allParas) {
-          final List<dynamic> wordsInPara = para['words'];
-
-          // --- DANS LA BOUCLE DES PARAGRAPHES (searchScope == 1) ---
+          final wordsInPara = List<Map<String, dynamic>>.from(para['words'] as List);
 
           if (searchScope == 1) {
-            // 1. On prépare les mots présents dans CE paragraphe (en minuscule/normalisé)
-            final Set<String> wordsInThisPara = para['words']
-                .map((w) => (w['word'] as String).toLowerCase().trim()).cast<String>()
-                .toSet();
-
-            // 2. On vérifie si TOUS les mots de la recherche sont inclus dans ce set
-            bool allWordsFoundInThisPara = wordsSelectedDocument.every((queryWord) {
-              return wordsInThisPara.contains(queryWord.toLowerCase().trim());
-            });
-
-            if (allWordsFoundInThisPara) {
-              // 3. Optionnel : On ne garde que les mots qui font partie de la recherche pour le surlignage
-              final List<dynamic> highlightedWords = (para['words'] as List).where((w) {
-                return wordsSelectedDocument.contains((w['word'] as String).toLowerCase().trim());
-              }).toList();
-
-              validParagraphs.add({
-                ...para,
-                'words': highlightedWords, // On remplace par les mots filtrés
-              });
-
-              // On compte le nombre de mots trouvés comme occurrences
-              totalExpressionsInDoc += highlightedWords.length;
+            // Tous les mots cherchés dans le même paragraphe
+            if (hasAllTerms(wordsInPara, _documentTermCount)) {
+              validParagraphs.add(para);
+              totalExpressionsInDoc += wordsInPara.length;
             }
-          }
-          else if (searchScope == 2) {
-            // --- MODE PHRASE : SÉQUENCE EXACTE ---
-            final List<Map<String, dynamic>> sortedWords = List.from(wordsInPara);
-            sortedWords.sort((a, b) => (a['index'] as int).compareTo(b['index'] as int));
-
-            List<Map<String, dynamic>> exactMatchHighlights = [];
-            int expressionCount = 0;
-
-            for (int i = 0; i <= sortedWords.length - queryLen; i++) {
-              bool match = true;
-              List<Map<String, dynamic>> potentialHighlights = [];
-
-              for (int j = 0; j < queryLen; j++) {
-                final currentHit = sortedWords[i + j];
-                bool sameWord = currentHit['word'] == wordsSelectedDocument[j];
-                bool consecutive = j == 0 || (currentHit['index'] == sortedWords[i + j - 1]['index'] + 1);
-                
-                if (sameWord && consecutive) {
-                  potentialHighlights.add(currentHit);
-                } else {
-                  match = false;
-                  break;
-                }
-              }
-
-              if (match) {
-                expressionCount++;
-                exactMatchHighlights.addAll(potentialHighlights);
-                i += queryLen - 1; // On saute l'expression trouvée
-              }
-            }
-
-            if (expressionCount > 0) {
-              // On remplace le paragraphe par une version qui ne contient QUE les bons highlights
-              validParagraphs.add({
-                ...para,
-                'words': exactMatchHighlights,
-              });
-              totalExpressionsInDoc += expressionCount;
+          } else if (searchScope == 2) {
+            // Expression exacte
+            final matches = phraseMatches(wordsInPara, _documentTermCount);
+            if (matches.isNotEmpty) {
+              validParagraphs.add({...para, 'words': matches.expand((m) => m).toList()});
+              totalExpressionsInDoc += matches.length;
             }
           }
         }
@@ -165,9 +112,11 @@ class PublicationSearchController {
 
   Future<List<Map<String, dynamic>>> searchWordInDocuments(List<String> queryWords) async {
     if (queryWords.isEmpty) return [];
+    final terms = await expandSearchTerms(publication.documentsManager!.database, queryWords, 'SearchIndexDocument');
+    wordsSelectedDocument = terms?.keys.toList() ?? [];
+    if (terms == null) return [];
 
-    final placeholders = List.filled(queryWords.length, '?').join(', ');
-    //final sqlColumn = buildAccentInsensitiveQuery('');
+    final placeholders = List.filled(terms.length, '?').join(', ');
 
     final sqlQuery = '''
       SELECT TextUnitIndices, PositionalList, PositionalListIndex, Word.Word as WordValue
@@ -176,20 +125,12 @@ class PublicationSearchController {
       WHERE Word.Word IN ($placeholders)
     ''';
 
-    final searchResults = await publication.documentsManager!.database.rawQuery(sqlQuery, queryWords);
+    final searchResults = await publication.documentsManager!.database.rawQuery(sqlQuery, wordsSelectedDocument);
 
     if (searchResults.isEmpty) return [];
 
-    Set<int>? commonDocIds;
-    for (var row in searchResults) {
-      final ids = getTextUnitIds(row['TextUnitIndices'] as Uint8List).toSet();
-      if (commonDocIds == null) {
-        commonDocIds = ids;
-      } else {
-        commonDocIds = commonDocIds.intersection(ids);
-        if (commonDocIds.isEmpty) return [];
-      }
-    }
+    final commonDocIds = _unitsWithAllTerms(searchResults, terms, queryWords.length);
+    if (commonDocIds.isEmpty) return [];
 
     // Map : DocID -> List of { index, word }
     final Map<int, List<Map<String, dynamic>>> aggregatedData = {};
@@ -206,13 +147,14 @@ class PublicationSearchController {
         final docId = currentDocIds[i];
         final count = occs[i];
         
-        if (commonDocIds!.contains(docId)) {
+        if (commonDocIds.contains(docId)) {
           aggregatedOccurrences[docId] = (aggregatedOccurrences[docId] ?? 0) + count;
           final list = aggregatedData.putIfAbsent(docId, () => []);
           for (int j = 0; j < count; j++) {
             list.add({
               'index': pos[posOffset + j],
               'word': wordValue,
+              'terms': terms[wordValue]!,
             });
           }
         }
@@ -220,7 +162,7 @@ class PublicationSearchController {
       }
     }
 
-    final finalDocIds = commonDocIds!.toList();
+    final finalDocIds = commonDocIds.toList();
     final docsList = await getDocuments(finalDocIds);
     final Map<int, Map<String, dynamic>> docsMap = {
       for (var d in docsList) d['DocumentId'] as int: d
@@ -268,6 +210,7 @@ class PublicationSearchController {
           (docParagraphs[paraId]!['words'] as List).add({
             'index': wordIdx,
             'word': wordValue, // On le transmet au paragraphe
+            'terms': hit['terms'],
             'startHighlight': posInfo['startPosition'],
             'endHighlight': (posInfo['startPosition'] as int) + allLengths[wordIdx],
           });
@@ -292,7 +235,7 @@ class PublicationSearchController {
       _verses.clear();
     }
 
-    wordsSelectedVerse = query.toLowerCase().trim().split(RegExp(r"[\s']+"));
+    final terms = searchTerms(query);
     nbWordResultsInVerses = 0;
     verses.clear();
 
@@ -300,58 +243,23 @@ class PublicationSearchController {
       await findRankingBlob();
     }
 
-    if (_verses.isEmpty && wordsSelectedVerse.isNotEmpty) {
-      final results = await searchWordInBibleVerses(wordsSelectedVerse);
-      _verses.addAll(results);
+    if (_verses.isEmpty) {
+      _verseTermCount = terms.length;
+      _verses.addAll(await searchWordInBibleVerses(terms));
     }
 
-    if (!isExactMatch || wordsSelectedVerse.length == 1) {
+    if (!isExactMatch || _verseTermCount == 1) {
       verses = List<Map<String, dynamic>>.from(_verses);
     } 
     else {
       final List<Map<String, dynamic>> matchingVerses = [];
-      final int queryLen = wordsSelectedVerse.length;
-
       for (final verse in _verses) {
-        final List<Map<String, dynamic>> allWords = List<Map<String, dynamic>>.from(verse['words']);
-        // Important : trier par index pour détecter la suite
-        allWords.sort((a, b) => (a['index'] as int).compareTo(b['index'] as int));
-
-        List<Map<String, dynamic>> exactMatchHighlights = [];
-        int expressionCount = 0;
-
-        // On parcourt les mots pour trouver des séquences qui matchent la requête
-        for (int i = 0; i <= allWords.length - queryLen; i++) {
-          bool sequenceMatch = true;
-          List<Map<String, dynamic>> potentialHighlights = [];
-
-          for (int j = 0; j < queryLen; j++) {
-            final currentHit = allWords[i + j];
-            
-            bool sameWord = currentHit['word'] == wordsSelectedVerse[j];
-            bool consecutive = (j == 0) || (currentHit['index'] == allWords[i + j - 1]['index'] + 1);
-
-            if (sameWord && consecutive) {
-              potentialHighlights.add(currentHit);
-            } else {
-              sequenceMatch = false;
-              break;
-            }
-          }
-
-          if (sequenceMatch) {
-            expressionCount++;
-            exactMatchHighlights.addAll(potentialHighlights);
-            // On avance l'index pour ne pas compter deux fois les mots de cette expression
-            i += queryLen - 1; 
-          }
-        }
-
-        if (expressionCount > 0) {
+        final matches = phraseMatches(List<Map<String, dynamic>>.from(verse['words']), _verseTermCount);
+        if (matches.isNotEmpty) {
           matchingVerses.add({
             ...verse,
-            'occurrences': expressionCount, // On remplace par le nombre d'expressions
-            'words': exactMatchHighlights,  // On ne garde QUE les highlights de l'expression
+            'occurrences': matches.length, // Le nombre d'expressions
+            'words': matches.expand((m) => m).toList(), // Seuls les mots de l'expression sont surlignés
           });
         }
       }
@@ -377,9 +285,11 @@ class PublicationSearchController {
 
   Future<List<Map<String, dynamic>>> searchWordInBibleVerses(List<String> queryWords) async {
   if (queryWords.isEmpty) return [];
+  final terms = await expandSearchTerms(publication.documentsManager!.database, queryWords, 'SearchIndexBibleVerse');
+  wordsSelectedVerse = terms?.keys.toList() ?? [];
+  if (terms == null) return [];
 
-  final placeholders = List.filled(queryWords.length, '?').join(', ');
-  //final sqlColumn = buildAccentInsensitiveQuery('');
+  final placeholders = List.filled(terms.length, '?').join(', ');
 
   // 1. On récupère les positions ET le texte du mot (WordValue)
   final searchResults = await publication.documentsManager!.database.rawQuery('''
@@ -387,22 +297,14 @@ class PublicationSearchController {
     FROM SearchIndexBibleVerse
     JOIN Word ON SearchIndexBibleVerse.WordId = Word.WordId
     WHERE Word.Word IN ($placeholders)
-  ''', queryWords);
+  ''', wordsSelectedVerse);
 
   // Si on n'a pas trouvé tous les mots de la requête, on arrête
   if (searchResults.isEmpty) return [];
 
-  // 2. Intersection pour ne garder que les versets qui contiennent TOUS les mots
-  Set<int>? commonBibleVerseIds;
-  for (var row in searchResults) {
-    final ids = getTextUnitIds(row['TextUnitIndices'] as Uint8List).toSet();
-    if (commonBibleVerseIds == null) {
-      commonBibleVerseIds = ids;
-    } else {
-      commonBibleVerseIds = commonBibleVerseIds.intersection(ids);
-      if (commonBibleVerseIds.isEmpty) return [];
-    }
-  }
+  // 2. Seuls les versets qui contiennent tous les mots cherchés
+  final commonBibleVerseIds = _unitsWithAllTerms(searchResults, terms, queryWords.length);
+  if (commonBibleVerseIds.isEmpty) return [];
 
   // 3. Agrégation des données par ID de verset
   // Map : BibleVerseId -> List of { index, word }
@@ -420,7 +322,7 @@ class PublicationSearchController {
       final docId = currentDocIds[i];
       final count = occs[i];
       
-      if (commonBibleVerseIds!.contains(docId)) {
+      if (commonBibleVerseIds.contains(docId)) {
         aggregatedOccurrences[docId] = (aggregatedOccurrences[docId] ?? 0) + count;
         
         final list = aggregatedData.putIfAbsent(docId, () => []);
@@ -428,6 +330,7 @@ class PublicationSearchController {
           list.add({
             'index': pos[posOffset + j],
             'word': wordValue,
+            'terms': terms[wordValue]!,
           });
         }
       }
@@ -435,7 +338,7 @@ class PublicationSearchController {
     }
   }
 
-  final finalBibleVerseIds = commonBibleVerseIds!.toList();
+  final finalBibleVerseIds = commonBibleVerseIds.toList();
   
   // 4. Récupération des contenus des versets
   final bibleVerseList = await getVerses(finalBibleVerseIds);
@@ -499,7 +402,8 @@ class PublicationSearchController {
 
       (verseEntry['words'] as List).add({
         'index': wordIdx,
-        'word': hit['word'], // Transmis pour le filtrage searchBibleVerses
+        'word': hit['word'],
+        'terms': hit['terms'],
         'startHighlight': start,
         'endHighlight': end,
       });
@@ -510,6 +414,18 @@ class PublicationSearchController {
 
   return finalBibleVerses;
 }
+
+  /// Les documents (ou versets) qui contiennent, pour chaque mot saisi, l'un des mots qui y répondent.
+  Set<int> _unitsWithAllTerms(List<Map<String, dynamic>> rows, Map<String, Set<int>> terms, int termCount) {
+    final units = List.generate(termCount, (_) => <int>{});
+    for (final row in rows) {
+      final ids = getTextUnitIds(row['TextUnitIndices'] as Uint8List);
+      for (final term in terms[row['WordValue'] as String]!) {
+        units[term].addAll(ids);
+      }
+    }
+    return units.reduce((common, ids) => common.intersection(ids));
+  }
 
   void sortVerses(int type) {
     if(type == 0) {

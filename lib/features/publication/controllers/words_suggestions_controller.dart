@@ -1,7 +1,6 @@
 // Ajout ou maintien de l'import pour la fonction log()
 
 import 'package:flutter/foundation.dart';
-import 'package:string_similarity/string_similarity.dart';
 
 import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/core/utils/string_utils.dart';
@@ -37,6 +36,9 @@ class WordsSuggestionsController {
         '''
         SELECT Word
         FROM Word
+        LEFT JOIN SearchIndexDocument d ON d.WordId = Word.WordId
+        LEFT JOIN SearchIndexBibleVerse v ON v.WordId = Word.WordId
+        ORDER BY IFNULL(d.WordOccurrenceCount, 0) + IFNULL(v.WordOccurrenceCount, 0) DESC
         ''',
       );
 
@@ -85,18 +87,21 @@ class WordsSuggestionsController {
     // ------------------------------------------------------------
     // 🔍 2. CHERCHER UNIQUEMENT SUR LE DERNIER MOT
     // ------------------------------------------------------------
-    final List<String> matches = _cachedWords.where((word) {
+    final matches = _cachedWords.where((word) {
       return normalize(word).contains(normalizedSearch);
     }).toList();
 
     if (requestId != _latestRequestId) return;
 
-    // Tri par similarité
-    matches.sort((a, b) {
-      double simA = StringSimilarity.compareTwoStrings(normalize(a), normalizedSearch);
-      double simB = StringSimilarity.compareTwoStrings(normalize(b), normalizedSearch);
-      return simB.compareTo(simA);
-    });
+    // Comme JW Library : d'abord les mots qui commencent ainsi, les plus fréquents en tête
+    // (le cache est déjà dans cet ordre), puis ceux qui contiennent la saisie.
+    final starting = matches.where((word) => normalize(word).startsWith(normalizedSearch)).toList();
+    final containing = matches.where((word) => !normalize(word).startsWith(normalizedSearch));
+    matches
+      ..clear()
+      ..addAll([...starting, ...containing]);
+
+    if (requestId != _latestRequestId) return;
 
     // ------------------------------------------------------------
     // 🔗 3. RECONSTRUIRE LES SUGGESTIONS AVEC LE PRÉFIXE
