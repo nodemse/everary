@@ -12,6 +12,7 @@ import 'package:everary/features/jwhub/jwhub_docs.dart';
 import 'package:everary/features/jwhub/jwhub_service.dart';
 import 'package:everary/features/jwhub/jwhub_sync_webview.dart';
 import 'package:everary/features/personal/pages/edit_me_page.dart';
+import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
 
@@ -57,8 +58,11 @@ class JwHubPage extends StatefulWidget {
 class _JwHubPageState extends State<JwHubPage> {
   final JwHubService _account = JwHubService.instance;
 
-  /// La WebView est affichée tant qu'il faut se connecter ou actualiser.
-  late bool _syncing = !_account.isConnected || _account.needsLogin;
+  /// La WebView ne s'affiche que pour se connecter, à la demande si un compte existe.
+  late bool _syncing = !_account.isConnected;
+
+  /// Connecté : la WebView termine la synchronisation, cachée derrière le compte.
+  bool _background = false;
 
   bool _loading = false;
 
@@ -70,10 +74,9 @@ class _JwHubPageState extends State<JwHubPage> {
     setState(() => _loading = true);
     final done = await JwHubApi.refresh();
     if (!mounted) return;
-    setState(() {
-      _loading = false;
-      _syncing = !done;
-    });
+    setState(() => _loading = false);
+    // Session expirée : on le signale, sans ouvrir la WebView de force
+    if (!done) _account.markNeedsLogin();
   }
 
   Future<void> _disconnect() async {
@@ -98,24 +101,49 @@ class _JwHubPageState extends State<JwHubPage> {
               inMenu: true,
               onPressed: (_) => showPage(const EditMyProfilePage()),
             ),
-            if (_account.isConnected) ...[
+            if (_account.isConnected && !_background) ...[
               IconTextButton(
                 text: 'Actualiser',
                 icon: const Icon(JwIcons.arrows_circular),
                 onPressed: (_) => _refresh(),
               ),
+              IconTextButton(text: 'Se reconnecter', icon: const Icon(JwIcons.brother), inMenu: true, onPressed: (_) => setState(() => _syncing = true)),
               IconTextButton(text: 'Se déconnecter', icon: const Icon(JwIcons.x), inMenu: true, onPressed: (_) => _disconnect()),
             ],
           ],
         ),
-        body: _syncing
-            ? JwHubSyncWebview(onSynced: () => setState(() => _syncing = false))
-            : Column(
-                children: [
-                  if (_loading) const LinearProgressIndicator(),
-                  Expanded(child: _buildAccount(context)),
-                ],
+        body: Stack(
+          children: [
+            if (_syncing)
+              Positioned.fill(
+                child: JwHubSyncWebview(
+                  onConnected: () => setState(() => _background = true),
+                  onSynced: () => setState(() {
+                    _syncing = false;
+                    _background = false;
+                  }),
+                ),
               ),
+            // Posé par-dessus la WebView, qui continue de charger tant qu'elle reste montée
+            if (!_syncing || _background)
+              Positioned.fill(
+                child: ColoredBox(
+                  color: Theme.of(context).scaffoldBackgroundColor,
+                  child: Column(
+                    children: [
+                      if (_loading || _background) const LinearProgressIndicator(),
+                      if (_account.needsLogin)
+                        ListTile(
+                          title: Text(i18n().hub_session_expired),
+                          trailing: TextButton(onPressed: () => setState(() => _syncing = true), child: const Text('Se reconnecter')),
+                        ),
+                      Expanded(child: _buildAccount(context)),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

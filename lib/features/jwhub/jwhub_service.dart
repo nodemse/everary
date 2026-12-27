@@ -113,6 +113,9 @@ class JwHubService extends ChangeNotifier {
   bool get needsLogin => _needsLogin;
   bool _needsLogin = false;
 
+  /// Cookies de session par rubrique. Ils donnent accès au compte : ne pas les journaliser.
+  Map<String, String> get cookies => (_data?['cookies'] as Map?)?.cast<String, String>() ?? const {};
+
   void markNeedsLogin() {
     _needsLogin = true;
     notifyListeners();
@@ -142,6 +145,7 @@ class JwHubService extends ChangeNotifier {
       'applications': _slimApplications(payload['applications']) ?? _data?['applications'],
       'errors': payload['errors'],
       'userAgent': payload['userAgent'] ?? _data?['userAgent'],
+      'cookies': payload['cookies'] ?? _data?['cookies'],
       'syncedAt': DateTime.now().toIso8601String(),
       'photoPath': _data?['photoPath'],
       'fullPhotoPath': _data?['fullPhotoPath'],

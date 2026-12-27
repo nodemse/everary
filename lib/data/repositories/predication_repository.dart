@@ -1088,7 +1088,7 @@ class PredicationRepository {
   }
 
   /// Modifie la méthode de génération du rapport texte (sans les éléments supprimés)
-  Future<String> buildMonthlyReportText(int year, int month) async {
+  Future<String> buildMonthlyReportText(int year, int month, {bool? roundUp}) async {
     final entries = await getMinistryEntriesForMonth(year, month);
 
     final totalTicks = entries.fold<int>(
@@ -1100,8 +1100,8 @@ class PredicationRepository {
       (sum, e) => sum + ((e['CreditTicks'] as int?) ?? 0),
     );
 
-    final hours = ticksToHours(totalTicks).round();
-    final credits = ticksToHours(creditTicks).round();
+    final hours = _roundHours((ticksToHours(totalTicks) * 60).round(), roundUp);
+    final credits = _roundHours((ticksToHours(creditTicks) * 60).round(), roundUp);
     final studies = await getMonthlyBibleStudiesCount(year, month);
     final sharedInMinistry = (hours + credits) > 0 || studies > 0;
 
@@ -1121,9 +1121,19 @@ class PredicationRepository {
     return buffer.toString();
   }
 
+  /// Heures entières d'un rapport : au plus proche, sauf si [roundUp] impose le sens.
+  static int _roundHours(int minutes, bool? roundUp) =>
+      roundUp == null ? (minutes / 60).round() : (roundUp ? (minutes + 59) ~/ 60 : minutes ~/ 60);
+
+  /// Temps du mois avant arrondi, pour proposer de l'arrondir avant l'envoi.
+  Future<({bool pioneer, int minutes, int creditMinutes})> getMonthlyReportTime(int year, int month) async {
+    final r = await _monthlyReportFigures(year, month);
+    return (pioneer: r.pioneer, minutes: r.minutes, creditMinutes: r.creditMinutes);
+  }
+
   /// Chiffres de mon rapport mensuel, envoyés aux applications de rapports.
   /// Les heures et le crédit ne concernent que les pionniers.
-  Future<({bool shared, bool pioneer, int minutes, int credits, int studies})> _monthlyReportFigures(
+  Future<({bool shared, bool pioneer, int minutes, int creditMinutes, int studies})> _monthlyReportFigures(
     int year,
     int month,
   ) async {
@@ -1135,7 +1145,7 @@ class PredicationRepository {
       shared: entries.isNotEmpty || studies > 0,
       pioneer: await getCurrentStatusType(me, at: DateTime(year, month + 1, 0)) >= 3,
       minutes: (ticksToHours(ticks('DurationTicks')) * 60).round(),
-      credits: ticksToHours(ticks('CreditTicks')).round(),
+      creditMinutes: (ticksToHours(ticks('CreditTicks')) * 60).round(),
       studies: studies,
     );
   }
@@ -1143,28 +1153,31 @@ class PredicationRepository {
   /// Mon rapport au format que NW Publisher lit quand on le lui partage :
   /// https://nwpublisher.com/report/sharedInMinistry=true:bibleStudies=3:hours=12
   /// Le mois est choisi dans NW Publisher.
-  Future<String> buildNwPublisherReport(int year, int month) async {
+  Future<String> buildNwPublisherReport(int year, int month, {bool? roundUp}) async {
     final r = await _monthlyReportFigures(year, month);
+    final credits = _roundHours(r.creditMinutes, roundUp);
     final fields = [
       'sharedInMinistry=${r.shared}',
       if (r.studies > 0) 'bibleStudies=${r.studies}',
-      if (r.pioneer) 'hours=${(r.minutes / 60).round()}',
-      if (r.pioneer && r.credits > 0) 'credit=${r.credits}',
+      if (r.pioneer) 'hours=${_roundHours(r.minutes, roundUp)}',
+      if (r.pioneer && credits > 0) 'credit=$credits',
     ];
     return 'https://nwpublisher.com/report/${fields.join(':')}';
   }
 
   /// Lien qui ouvre le formulaire de rapport de Hourglass déjà rempli.
   /// minutes=1 signifie « a participé à la prédication » quand aucun temps n'est à rapporter.
-  Future<Uri> buildHourglassReportUrl(int year, int month) async {
+  Future<Uri> buildHourglassReportUrl(int year, int month, {bool? roundUp}) async {
     final r = await _monthlyReportFigures(year, month);
-    final minutes = r.pioneer && r.minutes > 0 ? r.minutes : (r.shared ? 1 : 0);
+    final time = roundUp == null ? r.minutes : _roundHours(r.minutes, roundUp) * 60;
+    final credits = _roundHours(r.creditMinutes, roundUp);
+    final minutes = r.pioneer && time > 0 ? time : (r.shared ? 1 : 0);
     return Uri.https('app.hourglass-app.com', '/report/submit', {
       'month': '$month',
       'year': '$year',
       'minutes': '$minutes',
       if (r.studies > 0) 'studies': '${r.studies}',
-      if (r.pioneer && r.credits > 0) 'credithours': '${r.credits}',
+      if (r.pioneer && credits > 0) 'credithours': '$credits',
     });
   }
 

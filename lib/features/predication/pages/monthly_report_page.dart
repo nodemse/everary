@@ -267,16 +267,45 @@ class MonthlyReportPageState extends State<MonthlyReportPage> {
         AppPopupMenuItem(value: 'text', child: menuRow(JwIcons.share, Text(i18n().action_share))),
       ],
     );
+    if (choice == null || !mounted) return;
+
+    // Des minutes en trop : on demande dans quel sens arrondir avant d'envoyer
+    bool? roundUp;
+    final time = await _repository.getMonthlyReportTime(_currentYear, _currentMonth);
+    final hasExtraMinutes = time.minutes % 60 != 0 || time.creditMinutes % 60 != 0;
+    // Les applications de rapports ne reçoivent les heures que des pionniers
+    if (hasExtraMinutes && (choice == 'text' || time.pioneer)) {
+      roundUp = await _askRounding(time.minutes, time.creditMinutes);
+      if (roundUp == null) return;
+    }
+
     if (choice == 'nwp') {
-      final sent = await NwPublisher.send(await _repository.buildNwPublisherReport(_currentYear, _currentMonth));
+      final sent = await NwPublisher.send(await _repository.buildNwPublisherReport(_currentYear, _currentMonth, roundUp: roundUp));
       if (!sent) showBottomMessage(i18n().report_nwp_missing);
     } else if (choice == 'hourglass') {
-      final url = await _repository.buildHourglassReportUrl(_currentYear, _currentMonth);
+      final url = await _repository.buildHourglassReportUrl(_currentYear, _currentMonth, roundUp: roundUp);
       await launchUrl(url, mode: LaunchMode.externalApplication);
     } else if (choice == 'text') {
-      final text = await _repository.buildMonthlyReportText(_currentYear, _currentMonth);
+      final text = await _repository.buildMonthlyReportText(_currentYear, _currentMonth, roundUp: roundUp);
       await SharePlus.instance.share(ShareParams(text: text));
     }
+  }
+
+  /// Vrai : heure supérieure. Faux : heure inférieure. Null : envoi annulé.
+  Future<bool?> _askRounding(int minutes, int creditMinutes) {
+    if (!mounted) return Future.value();
+    String exact(int m) => _formatHoursMinutes(m / 60);
+    String rounded(int Function(int) round) =>
+        [round(minutes), if (creditMinutes > 0) round(creditMinutes)].map((h) => '${h}h').join(' + ');
+    return showAppDialog<bool>(
+      context: context,
+      titleText: [exact(minutes), if (creditMinutes > 0) exact(creditMinutes)].join(' + '),
+      buttons: [
+        AppDialogButton(label: i18n().action_cancel_uppercase),
+        AppDialogButton(label: '↓ ${rounded((m) => m ~/ 60)}', result: false),
+        AppDialogButton(label: '↑ ${rounded((m) => (m + 59) ~/ 60)}', result: true),
+      ],
+    );
   }
 
   Future<void> _deleteEntry({
@@ -1026,7 +1055,23 @@ class _ActivityEditorBottomSheetState
     }
   }
 
-  Future<void> _autoSave() async {
+  /// 60 minutes deviennent 1 heure, une fois la saisie terminée.
+  void _carryMinutes() {
+    if (!mounted || (minutes < 60 && creditMinutes < 60)) return;
+    setState(() {
+      hours += minutes ~/ 60;
+      minutes %= 60;
+      creditHours += creditMinutes ~/ 60;
+      creditMinutes %= 60;
+    });
+    _autoSave();
+  }
+
+  Future<void> _saving = Future.value();
+
+  Future<void> _autoSave() => _saving = _saving.then((_) => _save(), onError: (_) => _save());
+
+  Future<void> _save() async {
     if (_currentEntryId != null) {
       await widget.repository.updateMinistryTimeEntry(
         ministryTimeEntryId: _currentEntryId!,
@@ -1163,11 +1208,11 @@ class _ActivityEditorBottomSheetState
                         child: _NumberStepperField(
                           label: i18n().predication_minutes_short,
                           value: minutes,
-                          max: 59,
                           onChanged: (v) {
                             setState(() => minutes = v);
                             _autoSave();
                           },
+                          onEditingDone: _carryMinutes,
                         ),
                       ),
                     ],
@@ -1200,11 +1245,11 @@ class _ActivityEditorBottomSheetState
                         child: _NumberStepperField(
                           label: i18n().predication_credit_minutes,
                           value: creditMinutes,
-                          max: 59,
                           onChanged: (v) {
                             setState(() => creditMinutes = v);
                             _autoSave();
                           },
+                          onEditingDone: _carryMinutes,
                         ),
                       ),
                     ],
@@ -1565,6 +1610,9 @@ class _ActivityEditorBottomSheetState
     // Même en cas d'erreur, on relit la base : la personne a pu être insérée
     // avant l'échec et doit apparaître dans la liste sans recharger la page.
     await onPersonAdded(newPersonId ?? -1);
+    if (newPersonId != null && dialogContext.mounted) {
+      Navigator.of(dialogContext).pop(tempSelectedIds);
+    }
   }
 
   /// Crée une personne à partir d'un simple nom tapé dans la recherche
@@ -1779,6 +1827,7 @@ class _NumberStepperField extends StatefulWidget {
   final String label;
   final int value;
   final ValueChanged<int> onChanged;
+  final VoidCallback? onEditingDone;
   final int min;
   final int max;
 
@@ -1786,8 +1835,9 @@ class _NumberStepperField extends StatefulWidget {
     required this.label,
     required this.value,
     required this.onChanged,
-    this.max = 999,
-  }) : min = 0;
+    this.onEditingDone,
+  }) : min = 0,
+       max = 999;
 
   @override
   State<_NumberStepperField> createState() => _NumberStepperFieldState();
@@ -1807,6 +1857,7 @@ class _NumberStepperFieldState extends State<_NumberStepperField> {
       // (au cas où l'utilisateur aurait laissé le champ vide ou invalide).
       if (!_focusNode.hasFocus) {
         _syncControllerToValue();
+        widget.onEditingDone?.call();
       }
     });
   }
@@ -1831,6 +1882,7 @@ class _NumberStepperFieldState extends State<_NumberStepperField> {
   void _step(int delta) {
     final newValue = (widget.value + delta).clamp(widget.min, widget.max);
     widget.onChanged(newValue);
+    widget.onEditingDone?.call();
   }
 
   void _handleTyped(String text) {

@@ -13,7 +13,11 @@ import 'package:everary/main.dart' show webViewEnvironment;
 class JwHubSyncWebview extends StatefulWidget {
   final VoidCallback onSynced;
 
-  const JwHubSyncWebview({super.key, required this.onSynced});
+  /// Appelé dès que la connexion est faite et l'accueil enregistré : les autres
+  /// rubriques se lisent ensuite sans que la WebView ait besoin d'être visible.
+  final VoidCallback? onConnected;
+
+  const JwHubSyncWebview({super.key, required this.onSynced, this.onConnected});
 
   @override
   State<JwHubSyncWebview> createState() => _JwHubSyncWebviewState();
@@ -102,6 +106,11 @@ class _JwHubSyncWebviewState extends State<JwHubSyncWebview> {
         _payload.addAll(data);
         _payload['userAgent'] = result['userAgent'];
         errors.forEach((key, value) => _errors[key] = value.toString());
+        if (isHome && widget.onConnected != null) {
+          await JwHubService.instance.save({..._payload, 'errors': _errors});
+          if (!mounted) return;
+          widget.onConnected!();
+        }
         await _next(controller);
       } else if (!isHome && ++_ticks >= _maxTicks) {
         for (final key in step.urls.keys) {
@@ -124,7 +133,7 @@ class _JwHubSyncWebviewState extends State<JwHubSyncWebview> {
       await controller.loadUrl('https://hub.jw.org/${_todo[_step].section}');
       return;
     }
-    await JwHubService.instance.save({..._payload, 'errors': _errors});
+    await JwHubService.instance.save({..._payload, 'errors': _errors, 'cookies': await JwHubApi.readCookies()});
     if (mounted) widget.onSynced();
   }
 

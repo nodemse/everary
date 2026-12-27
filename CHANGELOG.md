@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.9.3 (27/12/2026)](#v293-27122026)
 - [v2.9.2 (26/12/2026)](#v292-26122026)
 - [v2.9.1 (26/12/2026)](#v291-26122026)
 - [v2.9.0 (26/12/2026)](#v290-26122026)
@@ -106,6 +107,21 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.9.3 (27/12/2026)
+
+### Ajouté
+- Rapport de prédication : quand il reste des minutes, choix d'arrondir à l'heure supérieure ou inférieure avant l'envoi
+- Saisie d'une sortie : à partir de 60 minutes, une heure est ajoutée automatiquement
+
+### Modifié
+- JW Hub : « Actualiser » utilise la session enregistrée, sans rouvrir la page de connexion ; « Se reconnecter » reste disponible
+- JW Hub : à la première connexion, le profil s'affiche tout de suite et la synchronisation se termine en arrière-plan
+
+### Corrigé
+- Windows : la connexion à JW Hub ne reste plus bloquée sur le chargement
+- Sortie de prédication : un contact ajouté est immédiatement sélectionné
+- Sortie de prédication : une modification rapide ne crée plus de période en double
 
 ## v2.9.2 (26/12/2026)
 
