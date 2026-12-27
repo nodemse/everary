@@ -3,51 +3,47 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "2.9.6",
+    "lastVersion": "2.9.7",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-9-6-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.6/everary-2-9-6-arm64-v8a.apk"
+          "name": "everary-2-9-7-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.7/everary-2-9-7-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-9-6-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.6/everary-2-9-6-armeabi-v7a.apk"
+          "name": "everary-2-9-7-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.7/everary-2-9-7-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-9-6-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.6/everary-2-9-6-x86_64.apk"
+          "name": "everary-2-9-7-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.7/everary-2-9-7-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-9-6.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.6/everary-2-9-6.msix",
+        "name": "everary-2-9-7.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.7/everary-2-9-7.msix",
         "setup": {
-          "name": "everary-2-9-6-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.6/everary-2-9-6-windows-setup.exe"
+          "name": "everary-2-9-7-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.7/everary-2-9-7-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-9-6-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.6/everary-2-9-6-windows-portable.exe"
+          "name": "everary-2-9-7-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.7/everary-2-9-7-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-9-6.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.6/everary-2-9-6.msix"
+          "name": "everary-2-9-7.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.7/everary-2-9-7.msix"
         }
       },
       "linux": {
-        "name": "everary-2-9-6.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.6/everary-2-9-6.AppImage"
-      },
-      "macos": {
-        "name": "everary-2-9-6.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.6/everary-2-9-6.dmg"
+        "name": "everary-2-9-7.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.7/everary-2-9-7.AppImage"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.9.6 (27/12/2026)\n\n##### Ajouté\n- Vidéos : « Regarder maintenant », comme sur jw.org, enchaîne des vidéos des chaînes diffusées en continu (remplace « Lecture aléatoire »)\n- Agenda : partage d'un rendez-vous\n- Frères et sœurs : la recherche porte aussi sur l'adresse et le téléphone\n\n##### Corrigé\n- Lecture au hasard des vidéos : elle ne reprenait toujours que les 30 mêmes\n- Audio : chaque piste garde le bon fichier quand la liste en ligne diffère du catalogue\n- Phrases à l'envers : année de service, dernière visite, objectif d'heures, total des séances d'étude, versets et paragraphes, période d'un proclamateur, semaine non téléchargée et statut d'un bug\n- Textes coupés ou débordants sur la page Culte et la panoplie d'enseignant"
+    "changelog": "##### 📢 Mise à jour – v2.9.7 (27/12/2026)\n\n- Recherche dans une publication comme dans JW Library : apostrophe « ’ », mot introuvable, début de mot avec « * », suggestions par fréquence\n- Recherche dans toutes les langues : japonais, chinois, thaï et autres écritures sans espaces, japonais tapé en lettres latines, accents ignorés comme dans JW Library\n- Notes de fin affichées sous leur paragraphe, dans le volet des notes\n- Recherche « dans le même paragraphe » : utilise le découpage en paragraphes de la publication\n- Surlignages : les signes « & », « < » et « > » sont comptés comme dans JW Library\n- Vidéos en langue des signes : les médias d'un paragraphe suivent l'ordre des liens du texte\n- Surlignages : les mots sont comptés comme dans JW Library (arabe, hindi, heures, plages de dates)\n- « Regarder maintenant » suit le programme de JW Library, au lieu d'un tirage au hasard\n- Version web (en préparation) : l'application démarre dans un navigateur"
   },
   "resources": {
     "fonts": {
