@@ -114,6 +114,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 ## Version web (en préparation)
 - Recherche dans une publication comme dans JW Library : apostrophe « ’ », mot introuvable, début de mot avec « * », suggestions par fréquence
 - Recherche dans toutes les langues : japonais, chinois, thaï et autres écritures sans espaces, japonais tapé en lettres latines, accents ignorés comme dans JW Library
+- Surlignages : les signes « & », « < » et « > » sont comptés comme dans JW Library
 - Vidéos en langue des signes : les médias d'un paragraphe suivent l'ordre des liens du texte
 - Surlignages : les mots sont comptés comme dans JW Library (arabe, hindi, heures, plages de dates)
 - « Regarder maintenant » suit le programme de JW Library, au lieu d'un tirage au hasard
