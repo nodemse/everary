@@ -862,7 +862,7 @@ class SignLanguageRepository {
         WHERE dm.DocumentId = ?
           AND (dm.BeginParagraphOrdinal IS NULL OR dm.BeginParagraphOrdinal = '')
           AND (dm.EndParagraphOrdinal IS NULL OR dm.EndParagraphOrdinal = '')
-          AND m.CategoryType = 1 OR m.CategoryType = 5
+          AND (m.CategoryType = 1 OR m.CategoryType = 5)
         ORDER BY m.MultimediaId
       ''', [document.documentId]);
 
@@ -893,7 +893,7 @@ class SignLanguageRepository {
           SELECT vm.MultimediaId AS MultimediaId, COUNT(*) AS C
           FROM VideoMarkerBibleVerseLocation l
           INNER JOIN VideoMarker vm ON vm.VideoMarkerId = l.VideoMarkerId
-          INNER JOIN Multimedia m ON m.MultimediaId = vm.MultimediaId AND m.CategoryType = 1 OR m.CategoryType = 5
+          INNER JOIN Multimedia m ON m.MultimediaId = vm.MultimediaId AND (m.CategoryType = 1 OR m.CategoryType = 5)
           WHERE l.BibleVerseId BETWEEN ? AND ?
           GROUP BY vm.MultimediaId
           ORDER BY C DESC
@@ -997,7 +997,7 @@ class SignLanguageRepository {
         WHERE dm.DocumentId = ?
           AND (dm.BeginParagraphOrdinal IS NULL OR dm.BeginParagraphOrdinal = '')
           AND (dm.EndParagraphOrdinal IS NULL OR dm.EndParagraphOrdinal = '')
-          AND m.CategoryType = 1 OR m.CategoryType = 5
+          AND (m.CategoryType = 1 OR m.CategoryType = 5)
           AND m.MimeType = 'video/mp4'
         ORDER BY m.MultimediaId
         LIMIT 1
