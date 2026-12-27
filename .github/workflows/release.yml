@@ -24,8 +24,8 @@ env:
   FLUTTER_VERSION: "3.50.4"
   # Version publiée sans macOS (aucun runner attribué) : les liens Mac restent sur la précédente.
   # Sans effet sur les versions suivantes.
-  SANS_MACOS_VERSION: "2.9.4"
-  SANS_MACOS_REPLI: "2.9.3"
+  SANS_MACOS_VERSION: "2.9.7"
+  SANS_MACOS_REPLI: "2.9.6"
 
 jobs:
   prepare:
