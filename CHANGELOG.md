@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.9.7 (27/12/2026)](#v297-27122026)
 - [v2.9.6 (27/12/2026)](#v296-27122026)
 - [v2.9.5 (27/12/2026)](#v295-27122026)
 - [v2.9.4 (27/12/2026)](#v294-27122026)
@@ -111,7 +112,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 
 ---
 
-## Version web (en préparation)
+## v2.9.7 (27/12/2026)
 - Recherche dans une publication comme dans JW Library : apostrophe « ’ », mot introuvable, début de mot avec « * », suggestions par fréquence
 - Recherche dans toutes les langues : japonais, chinois, thaï et autres écritures sans espaces, japonais tapé en lettres latines, accents ignorés comme dans JW Library
 - Notes de fin affichées sous leur paragraphe, dans le volet des notes
@@ -120,8 +121,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 - Vidéos en langue des signes : les médias d'un paragraphe suivent l'ordre des liens du texte
 - Surlignages : les mots sont comptés comme dans JW Library (arabe, hindi, heures, plages de dates)
 - « Regarder maintenant » suit le programme de JW Library, au lieu d'un tirage au hasard
-- L'application compile et démarre dans un navigateur : catalogue, bibliothèque, téléchargement et lecture de la Bible
-- Publication : déployer le relais `web_proxy/worker.js`, puis lancer `scripts/build_web.sh`
+- Version web (en préparation) : l'application démarre dans un navigateur
 
 ## v2.9.6 (27/12/2026)
 
