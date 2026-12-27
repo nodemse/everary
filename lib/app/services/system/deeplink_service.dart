@@ -3,7 +3,8 @@ import 'package:everary/features/study/collection_share.dart';
 import 'package:everary/data/everary/everary_links.dart';
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
+import 'dart:io' hide Platform;
+import 'package:everary/core/platform/platform.dart';
 
 import 'package:app_links/app_links.dart';
 import 'package:everary/features/predication/pages/preaching_timer_page.dart';

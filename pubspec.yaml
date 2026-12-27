@@ -132,6 +132,8 @@ dependencies:
   local_auth: ^3.0.4
   geolocator: ^14.2.0
   workmanager: ^0.10.11
+  sqflite_common_ffi_web: ^1.3.2
+  file: ^7.0.1
 
 dependency_overrides:
   # PR media-kit/media-kit#1466 (fork freeKC) : rendu H/W sur Linux avec

@@ -1,10 +1,10 @@
 import 'dart:convert';
-import 'dart:isolate';
 import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:encrypt/encrypt.dart' as enc;
+import 'package:everary/core/platform/background.dart';
 
 /// Chiffrement AES-256-GCM des données sensibles.
 ///
@@ -88,7 +88,7 @@ abstract final class SecureVault {
   /// Emballe [dataKey] avec le code. Calcul lourd : exécuté dans un isolate.
   static Future<Map<String, dynamic>> wrapKey(Uint8List dataKey, String code) async {
     final salt = randomBytes(16);
-    final wrapping = await Isolate.run(() => deriveKey(code, salt, iterations));
+    final wrapping = await runInBackground(() => deriveKey(code, salt, iterations));
     return {'salt': base64Encode(salt), 'rounds': iterations, 'wrapped': _seal(wrapping, dataKey)};
   }
 
@@ -96,7 +96,7 @@ abstract final class SecureVault {
   static Future<Uint8List?> unwrapKey(Map<String, dynamic> keyring, String code) async {
     final salt = base64Decode(keyring['salt'] as String);
     final rounds = (keyring['rounds'] as num).toInt();
-    final wrapping = await Isolate.run(() => deriveKey(code, salt, rounds));
+    final wrapping = await runInBackground(() => deriveKey(code, salt, rounds));
     return _open(wrapping, keyring['wrapped'] as String);
   }
 }

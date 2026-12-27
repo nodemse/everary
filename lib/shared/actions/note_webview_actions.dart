@@ -1,5 +1,6 @@
 import 'dart:convert';
-import 'dart:io';
+import 'dart:io' hide Platform;
+import 'package:everary/core/platform/platform.dart';
 import 'dart:typed_data';
 
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;

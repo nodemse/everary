@@ -1,4 +1,5 @@
-import 'dart:io';
+import 'dart:io' hide Platform;
+import 'package:everary/core/platform/platform.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:everary/app/services/system/background_checks.dart';
 import 'package:everary/data/everary/everary_links.dart';

@@ -1,4 +1,5 @@
-import 'dart:io';
+import 'dart:io' hide Platform;
+import 'package:everary/core/platform/platform.dart';
 
 /// Centralise les clés et valeurs par défaut de SharedPreferences
 class SharedPreferencesKeys {

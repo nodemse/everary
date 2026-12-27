@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
@@ -7,6 +6,7 @@ import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
 
 import 'package:everary/data/models/publication/publication.dart';
+import 'package:everary/core/platform/background.dart';
 
 /// Inverse de [jwpubUnzip] : recrée un fichier .jwpub à partir du dossier d'une publication
 /// téléchargée.
@@ -27,7 +27,7 @@ Future<File?> jwpubZip(Publication pub) async {
   final String outPath = path.join(tmp.path, path.basename(pubPath));
 
   // Le zip est fait dans un isolate pour ne pas figer l'interface.
-  final bool ok = await Isolate.run(() => _buildJwpub(pubPath, outPath));
+  final bool ok = await runInBackground(() => _buildJwpub(pubPath, outPath));
   return ok ? File(outPath) : null;
 }
 

@@ -1,7 +1,8 @@
 import 'package:everary/shared/widgets/skip_icon.dart';
 import 'package:everary/features/settings/personalization.dart';
 import 'dart:async';
-import 'dart:io';
+import 'dart:io' hide Platform;
+import 'package:everary/core/platform/platform.dart';
 
 import 'package:everary/shared/widgets/popup_menu_item_row.dart';
 import 'package:everary/app/services/media/media_kit_setup.dart';

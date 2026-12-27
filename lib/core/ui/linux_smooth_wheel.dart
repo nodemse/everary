@@ -1,4 +1,4 @@
-import 'dart:io' show Platform;
+import 'package:everary/core/platform/platform.dart';
 import 'dart:ui' as ui;
 
 import 'package:flutter/gestures.dart';

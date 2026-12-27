@@ -111,6 +111,10 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 
 ---
 
+## Version web (en préparation)
+- L'application compile et démarre dans un navigateur : catalogue, bibliothèque, téléchargement et lecture de la Bible
+- Publication : déployer le relais `web_proxy/worker.js`, puis lancer `scripts/build_web.sh`
+
 ## v2.9.6 (27/12/2026)
 
 ### Ajouté

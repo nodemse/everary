@@ -1,8 +1,8 @@
 import 'package:everary/features/jwhub/jwhub_publication.dart';
 import 'dart:convert';
 import 'dart:async';
-import 'dart:io';
-import 'dart:isolate';
+import 'dart:io' hide Platform;
+import 'package:everary/core/platform/platform.dart';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
@@ -70,6 +70,7 @@ import 'package:everary/features/document/models/document.dart';
 import 'package:everary/features/document/models/video_marker.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/dialogs/app_dialogs.dart';
+import 'package:everary/core/platform/background.dart';
 
 /// Version de base de données attendue par JW Library (exports .jwlibrary et .jwlplaylist).
 /// À changer ici si JW Library passe à une nouvelle version.
@@ -1869,7 +1870,7 @@ class UserdataDatabase {
   /// IndependentMedia. Retourne {'file': FilePath, 'mime': MimeType}.
   Future<Map<String, String>> addNoteImage(Uint8List bytes, String originalName) async {
     final String ext = path.extension(originalName).replaceFirst('.', '');
-    final NoteImageResult c = await Isolate.run(() => compressNoteImage(bytes, ext));   // hors du thread UI
+    final NoteImageResult c = await runInBackground(() => compressNoteImage(bytes, ext));   // hors du thread UI
 
     final Directory dir = PathService().userDataDirectory;
     final String name = '${const Uuid().v4()}.${c.ext}';

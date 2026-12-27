@@ -1,4 +1,5 @@
-import 'dart:io';
+import 'dart:io' hide Platform;
+import 'package:everary/core/platform/platform.dart';
 import 'dart:ui';
 
 import 'package:flutter/widgets.dart';

@@ -1,7 +1,9 @@
+import 'package:html/parser.dart' as html_parser;
 import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/core/utils/debug_utils.dart';
 import 'dart:convert';
-import 'dart:io';
+import 'dart:io' hide Platform;
+import 'package:everary/core/platform/platform.dart';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
@@ -285,6 +287,8 @@ class _DialogContentHtmlViewState extends State<DialogContentHtmlView> {
 
   @override
   Widget build(BuildContext context) {
+    // Sur le web, une iframe dans un dialogue avale les clics : le texte est rendu par Flutter.
+    if (isWeb()) return _PlainHtmlText(html: widget.html, onScrolledToEnd: widget.onScrolledToEnd);
     final bool relayScroll = !isWeb() && Platform.isMacOS;
     return Stack(
       children: [
@@ -390,6 +394,38 @@ class _DialogContentHtmlViewState extends State<DialogContentHtmlView> {
           },
         ),
       ],
+    );
+  }
+}
+
+/// Titres, paragraphes et listes d'un texte HTML simple.
+class _PlainHtmlText extends StatelessWidget {
+  final String html;
+  final VoidCallback? onScrolledToEnd;
+  const _PlainHtmlText({required this.html, this.onScrolledToEnd});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context).textTheme;
+    final blocks = html_parser.parse(html).querySelectorAll('h1, h2, h3, p, li');
+    return NotificationListener<ScrollNotification>(
+      onNotification: (notification) {
+        if (notification.metrics.extentAfter < 20) onScrolledToEnd?.call();
+        return false;
+      },
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          for (final block in blocks)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Text(
+                '${block.localName == 'li' ? '• ' : ''}${block.text.trim()}',
+                style: block.localName!.startsWith('h') ? theme.titleMedium : theme.bodyMedium,
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

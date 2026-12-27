@@ -1,15 +1,14 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
+import 'dart:io' hide Platform;
+import 'package:everary/core/platform/platform.dart';
 
 import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
 import 'package:background_downloader/background_downloader.dart';
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
-import 'package:dio_http2_adapter/dio_http2_adapter.dart';
 import 'package:flutter/foundation.dart';
-import 'package:native_dio_adapter/native_dio_adapter.dart';
 import 'package:everary/data/models/media/marker.dart';
 import 'package:path/path.dart' as path;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -17,6 +16,8 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/app/services/system/path_service.dart';
 import 'package:everary/core/api/api_service.dart';
+import 'package:everary/core/api/web_proxy.dart';
+import 'package:everary/core/api/http_adapter_web.dart' if (dart.library.ffi) 'package:everary/core/api/http_adapter_io.dart';
 import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/storage/database_paths.dart';
@@ -212,7 +213,7 @@ class JwApi {
       persistentConnection: true,
     ),
   )
-    ..httpClientAdapter = _createAdapter()
+    ..httpClientAdapter = createHttpAdapter()
     // HTTP/2 interdit les en-têtes propres à la connexion (Connection, Keep-Alive, Host…) → le serveur répond 400.
     ..interceptors.add(InterceptorsWrapper(onRequest: (options, handler) {
       // Mode hors ligne : aucune requête ne part sans accord ponctuel de l'utilisateur
@@ -225,24 +226,19 @@ class JwApi {
         );
       }
       options.headers.removeWhere((k, _) => const {'connection', 'host', 'transfer-encoding', 'upgrade', 'proxy-connection'}.contains(k.toLowerCase()));
+      // Un navigateur fixe ces en-têtes lui-même et refuse qu'on les donne.
+      if (kIsWeb) options.headers.removeWhere((k, _) => k.toLowerCase() == 'user-agent' || k.toLowerCase().startsWith('sec-'));
+      if (kIsWeb) _throughProxy(options);
       handler.next(options);
     }));
 
-  /// Pile réseau native (Cronet sur Android, NSURLSession sur iOS/macOS) : HTTP/2, HTTP/3,
-  /// meilleure gestion du réseau. Windows/Linux ne sont pas supportés : adaptateur Dio par défaut.
-  static HttpClientAdapter _createAdapter() {
-    if (Platform.isAndroid || Platform.isIOS || Platform.isMacOS) {
-      try {
-        return NativeAdapter();
-      } catch (e) {
-        AppLogger.logger.w('NativeAdapter indisponible, adaptateur par défaut : $e');
-      }
-    }
-    if (Platform.isWindows || Platform.isLinux) {
-      // HTTP/2 (multiplexage) pour toutes les requêtes API ; repli automatique en HTTP/1.1 si le serveur ne le supporte pas.
-      return Http2Adapter(ConnectionManager(idleTimeout: const Duration(seconds: 30)));
-    }
-    return HttpClientAdapter();
+  static void _throughProxy(RequestOptions options) {
+    final url = proxiedUrl(options.uri);
+    if (url == null) return;
+    options
+      ..baseUrl = ''
+      ..queryParameters = {}
+      ..path = url;
   }
 
   /// Client dédié aux gros téléchargements desktop : HTTP/1.1 avec plusieurs connexions TCP,
@@ -253,11 +249,13 @@ class JwApi {
       receiveTimeout: const Duration(minutes: 2),
       headers: ApiService.getHeaders(),
     ),
-  )..httpClientAdapter = IOHttpClientAdapter(
-      createHttpClient: () => HttpClient()
-        ..maxConnectionsPerHost = 16
-        ..autoUncompress = false,
-    );
+  )..httpClientAdapter = kIsWeb
+        ? createHttpAdapter()
+        : IOHttpClientAdapter(
+            createHttpClient: () => HttpClient()
+              ..maxConnectionsPerHost = 16
+              ..autoUncompress = false,
+          );
 
   /// GET générique (utilisé par le catalogue, les langues, etc.). Ne lève pas d'exception :
   /// renvoie une réponse 500 en cas d'erreur réseau.
@@ -379,6 +377,19 @@ class JwApi {
         last = p;
         onProgress(p);
       }
+    }
+
+    // Un navigateur télécharge en une fois ; le fichier va dans le système de fichiers en mémoire.
+    if (kIsWeb) {
+      final response = await dio.get<List<int>>(
+        url,
+        cancelToken: cancelToken,
+        options: Options(responseType: ResponseType.bytes, headers: headers, receiveTimeout: const Duration(minutes: 10)),
+        onReceiveProgress: (received, total) {
+          if (total > 0) report(received / total);
+        },
+      );
+      return File(savePath).writeAsBytes(response.data!);
     }
 
     try {
@@ -1649,7 +1660,7 @@ class JwApi {
 // ─────────────────────────────────────────────
 
 List<String> _parseLanguagesIsolate(Uint8List bytes) {
-  final lines = LineSplitter.split(utf8.decode(GZipCodec().decode(bytes)));
+  final lines = LineSplitter.split(utf8.decode(GZipDecoder().decodeBytes(bytes)));
   for (final line in lines) {
     final entry = json.decode(line) as Map<String, dynamic>;
     if (entry['type'] == 'languages') {

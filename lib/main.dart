@@ -1,5 +1,6 @@
 import 'dart:async';
-import 'dart:io';
+import 'dart:io' hide Platform;
+import 'package:everary/core/platform/platform.dart';
 import 'dart:ui' show FlutterView;
 
 import 'package:flutter/foundation.dart';
@@ -33,6 +34,7 @@ import 'package:everary/app/startup/copy_assets.dart';
 import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/utils/platform_utils.dart';
+import 'package:everary/core/platform/web_database.dart';
 import 'package:everary/core/webview/webview_utils.dart';
 import 'package:everary/features/audio/controllers/media_player.dart';
 import 'package:everary/features/jwhub/jwhub_service.dart';
@@ -52,6 +54,7 @@ Future<void> main(List<String> args) async {
   }
 
   WidgetsFlutterBinding.ensureInitialized();
+  if (kIsWeb) installWebDatabase(); // avant tout accès à un fichier
   LinuxSmoothWheel.install(); // molette douce (Linux uniquement)
   unawaited(LinuxDesktopIntegration.ensureInstalled()); // icône + entrée de menu (AppImage Linux)
 
@@ -100,7 +103,7 @@ void _startBackgroundWork() {
     AppLogger.logger.e('Erreur MediaPlayer.initialize', error: e, stackTrace: s);
   }));
 
-  unawaited(_warmUpWebViews());
+  if (!kIsWeb) unawaited(_warmUpWebViews()); // sur le web, l’iframe préchargée couvrirait l’écran
   unawaited(_initDeferredServices());
 
   // Ouverture automatique au démarrage si configuré (Desktop)
@@ -214,7 +217,7 @@ Future<void> _initializeServices(bool isMainWindow) async {
   // La création de l'environnement WebView2 (Windows) est lente : on la lance
   // tout de suite, elle s'exécute pendant les autres initialisations.
   Future<void> windowsWebViewEnvironment = Future.value();
-  if (isDesktop()) {
+  if (!kIsWeb && isDesktop()) {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
     if (Platform.isWindows && isMainWindow) {

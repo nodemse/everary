@@ -2,7 +2,8 @@ import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:everary/features/study/collections_page.dart';
 import 'dart:convert';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
-import 'dart:io';
+import 'dart:io' hide Platform;
+import 'package:everary/core/platform/platform.dart';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -46,6 +47,7 @@ import 'package:everary/shared/dialogs/app_dialogs.dart';
 import 'package:everary/shared/dialogs/messages.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
+import 'package:archive/archive.dart';
 
 /// Lien de téléchargement d'un document jw.org.
 /// - PDF : conservé dans la base des PDF (hors catégorie) et ouvert directement dans [PdfViewerPage],
@@ -111,7 +113,7 @@ Future<File> _downloadUngzipped(String fileUrl, Directory directory) async {
   final magic = await raf.read(2);
   await raf.close();
   if (magic.length == 2 && magic[0] == 0x1f && magic[1] == 0x8b) {
-    await file.writeAsBytes(gzip.decode(await file.readAsBytes()), flush: true);
+    await file.writeAsBytes(GZipDecoder().decodeBytes(await file.readAsBytes()), flush: true);
   }
   return file;
 }

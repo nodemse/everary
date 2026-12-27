@@ -1,3 +1,4 @@
+import 'package:everary/core/api/web_proxy.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -233,7 +234,7 @@ class _ImageCachedWidgetState extends State<ImageCachedWidget> {
         // 2. Affichage selon la plateforme
         if (isWeb()) {
           return Image.network(
-            url!,
+            proxiedUrl(Uri.parse(url!)) ?? url!,
             key: ValueKey(_retryCount),
             errorBuilder: _errorBuilder,
             width: widget.width,

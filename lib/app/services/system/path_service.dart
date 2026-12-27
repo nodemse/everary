@@ -1,5 +1,6 @@
 import 'dart:convert';
-import 'dart:io';
+import 'dart:io' hide Platform;
+import 'package:everary/core/platform/platform.dart';
 
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -34,27 +35,25 @@ class PathService {
   Directory? videosDirectory;
 
   Future<void> initialize(bool isMainWindow) async {
-    // --- GESTION DU WEB ---
+    // --- WEB : dossiers du système de fichiers en mémoire ---
     if (isWeb()) {
-      final emptyDir = Directory('');
-      
-      appDirectory = emptyDir;
-      documentsDirectory = emptyDir;
-      publicationsDirectory = emptyDir;
-      tempDirectory = emptyDir;
-      tilesDirectory = emptyDir;
-      webViewDirectory = emptyDir;
-      cacheDirectory = emptyDir;
-      webAppDirectory = emptyDir;
-      yearTextDirectory = emptyDir;
-      codeCacheDirectory = emptyDir;
-      databasesDirectory = emptyDir;
-      dataDirectory = emptyDir;
-      userDataDirectory = emptyDir;
-      
-      musicDirectory = emptyDir;
-      videosDirectory = emptyDir;
-      return; // On arrête l'exécution ici pour le Web
+      Directory dir(String name) => Directory('/everary/$name')..createSync(recursive: true);
+      appDirectory = dir('app');
+      documentsDirectory = dir('documents');
+      publicationsDirectory = dir('publications');
+      tempDirectory = dir('temp');
+      tilesDirectory = dir('tiles');
+      webViewDirectory = dir('webview');
+      cacheDirectory = dir('cache');
+      webAppDirectory = dir('webapp');
+      yearTextDirectory = dir('yeartext');
+      codeCacheDirectory = dir('codecache');
+      databasesDirectory = dir('data');
+      dataDirectory = appDirectory;
+      userDataDirectory = dir('userdata');
+      musicDirectory = dir('music');
+      videosDirectory = dir('videos');
+      return;
     }
 
     // --- LOGIQUE MOBILE / DESKTOP (Inchangée) ---

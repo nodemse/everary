@@ -1,4 +1,4 @@
-import 'dart:io' show Platform;
+import 'package:everary/core/platform/platform.dart';
 
 import 'package:permission_handler/permission_handler.dart';
 

@@ -7,7 +7,8 @@ import 'package:everary/features/home/widgets/home_section_title.dart';
 import 'package:everary/features/study/study_section.dart';
 import 'package:everary/shared/layout/page_layout.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
-import 'dart:io';
+import 'dart:io' hide Platform;
+import 'package:everary/core/platform/platform.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';

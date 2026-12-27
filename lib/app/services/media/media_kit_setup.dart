@@ -1,5 +1,6 @@
 import 'package:audio_session/audio_session.dart';
-import 'dart:io';
+import 'dart:io' hide Platform;
+import 'package:everary/core/platform/platform.dart';
 
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
@@ -32,7 +33,8 @@ class MediaKitSetup {
 
   static void _configureMpvBuffer(Player player) {
     if (player.platform is NativePlayer) {
-      final nativePlayer = player.platform as NativePlayer;
+      // `dynamic` : la version web de NativePlayer ne déclare pas setProperty.
+      final dynamic nativePlayer = player.platform;
       // Force un tampon agressif pour éviter les coupures réseau au réveil de l'app
       nativePlayer.setProperty('cache', 'yes');
       nativePlayer.setProperty('demuxer-max-bytes', '16777216'); // 16 Mo

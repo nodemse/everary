@@ -1,11 +1,11 @@
 {
-    "name": "everary",
-    "short_name": "everary",
+    "name": "Everary",
+    "short_name": "Everary",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#191F35",
-    "theme_color": "#191F35",
-    "description": "A new Flutter project.",
+    "background_color": "#A85C8E",
+    "theme_color": "#A85C8E",
+    "description": "Everary : vidéos, audio et lecture depuis jw.org (application non officielle).",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

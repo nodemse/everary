@@ -1,4 +1,5 @@
-import 'dart:io';
+import 'dart:io' hide Platform;
+import 'package:everary/core/platform/platform.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
@@ -55,7 +56,8 @@ class WebViewSettingsService {
 
   void initWebAppPath() {
     Directory filesDirectory = PathService().webAppDirectory;
-    webappUri = Uri.directory(filesDirectory.path, windows: isWeb() ? true : Platform.isWindows); 
+    // Sur le web, le lecteur est servi avec les ressources de l'application.
+    webappUri = isWeb() ? Uri.parse('assets/assets/webapp/') : Uri.directory(filesDirectory.path, windows: Platform.isWindows);
   }
 
   void updateTheme(bool isDark) {

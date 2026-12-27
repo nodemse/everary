@@ -1,11 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:archive/archive.dart';
 import 'package:collection/collection.dart';
 import 'package:crypto/crypto.dart';
 import 'package:path/path.dart' as path;
+import 'package:everary/core/platform/background.dart';
 
 // ============================================================================
 // TRAVAIL LOURD (zip / unzip / hash) EXÉCUTÉ DANS UN ISOLATE
@@ -209,10 +209,10 @@ Future<bool> unzipPlaylist(List<String> args) async {
   return hasDb;
 }
 
-Future<String> runBackupZip(BackupZipParams p) => Isolate.run(() => buildBackupZip(p));
+Future<String> runBackupZip(BackupZipParams p) => runInBackground(() => buildBackupZip(p));
 
 Future<void> runPlaylistZip(String dbPath, List<String> mediaPaths, String outPath, String manifestJson) =>
-    Isolate.run(() => buildPlaylistZip(PlaylistZipParams(
+    runInBackground(() => buildPlaylistZip(PlaylistZipParams(
           dbFilePath: dbPath,
           mediaFilePaths: mediaPaths,
           outputZipPath: outPath,
@@ -220,14 +220,14 @@ Future<void> runPlaylistZip(String dbPath, List<String> mediaPaths, String outPa
         )));
 
 Future<void> runUnzipBackup(String zipPath, String destPath) =>
-    Isolate.run(() => unzipBackup(UnzipParams(zipPath, destPath)));
+    runInBackground(() => unzipBackup(UnzipParams(zipPath, destPath)));
 
 /// Décompresse dans un dossier temporaire (voir [unzipBackupToStaging]). Retourne true si userData.db est présent.
 Future<bool> runUnzipBackupToStaging(String zipPath, String stagingPath) =>
-    Isolate.run(() => unzipBackupToStaging(UnzipParams(zipPath, stagingPath)));
+    runInBackground(() => unzipBackupToStaging(UnzipParams(zipPath, stagingPath)));
 
 Future<bool> runUnzipPlaylist(String zipPath, String userDataDirPath, String tempDbPath) =>
-    Isolate.run(() => unzipPlaylist([zipPath, userDataDirPath, tempDbPath]));
+    runInBackground(() => unzipPlaylist([zipPath, userDataDirPath, tempDbPath]));
 
 /// Lit le manifest dans un isolate (decodage ZIP lourd). Renvoie [nom, appareil, date ISO].
 Future<List<String>?> readBackupManifest(String filePath) async {
@@ -246,4 +246,4 @@ Future<List<String>?> readBackupManifest(String filePath) async {
 }
 
 Future<List<String>?> runReadBackupManifest(String filePath) =>
-    Isolate.run(() => readBackupManifest(filePath));
+    runInBackground(() => readBackupManifest(filePath));

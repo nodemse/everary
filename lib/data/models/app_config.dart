@@ -3,7 +3,7 @@
 // Modèle de l'API unique (app_config.json). Le parsing est tolérant :
 // un champ absent ou mal typé retombe sur une valeur par défaut au lieu de
 // faire planter le démarrage.
-import 'dart:io' show Platform;
+import 'package:everary/core/platform/platform.dart';
 
 enum AppAccess { allowed, disabled, blacklisted }
 

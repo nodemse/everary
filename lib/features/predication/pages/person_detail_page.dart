@@ -1,5 +1,6 @@
 import 'dart:async';
-import 'dart:io';
+import 'dart:io' hide Platform;
+import 'package:everary/core/platform/platform.dart';
 
 import 'package:android_intent_plus/android_intent.dart';
 import 'package:material_ui/material_ui.dart';

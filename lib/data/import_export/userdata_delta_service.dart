@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
@@ -12,6 +11,7 @@ import 'package:uuid/uuid.dart';
 import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/data/everary/everary_tables.dart';
+import 'package:everary/core/platform/background.dart';
 
 // =============================================================================
 //  DELTAS DE LA BASE userData.db
@@ -407,7 +407,7 @@ class UserdataDeltaService {
     if (await file.exists()) {
       try {
         final text = await file.readAsString();
-        _cache = await Isolate.run(() => _decodeState(text)); // gros JSON : hors thread UI
+        _cache = await runInBackground(() => _decodeState(text)); // gros JSON : hors thread UI
         return _cache!;
       } catch (e) {
         AppLogger.logger.w('État des deltas illisible, réinitialisation', error: e);
@@ -426,7 +426,7 @@ class UserdataDeltaService {
       'applied': s.applied,
       'snapshot': s.snapshot,
     };
-    final json = await Isolate.run(() => _encodeState(payload)); // encodage hors thread UI
+    final json = await runInBackground(() => _encodeState(payload)); // encodage hors thread UI
     await file.writeAsString(json, flush: true);
     _cache = s;
   }
@@ -653,7 +653,7 @@ class UserdataDeltaService {
     final fileName = DeltaFileName.build(st.deviceId, seq);
     final file = File(p.join(tmp.path, fileName));
     // JSON + zip + écriture dans un isolate (un delta complet peut représenter toute la base)
-    await Isolate.run(() => _writeDeltaZip([file.path, manifest, entities]));
+    await runInBackground(() => _writeDeltaZip([file.path, manifest, entities]));
 
     final newSnapshot = <String, Map<String, String>>{};
     for (final s in _specs) {
@@ -676,7 +676,7 @@ class UserdataDeltaService {
 
   Future<DeltaPackage> readPackage(File file) async {
     final path = file.path;
-    final parsed = await Isolate.run(() => _parsePackageFile(path));
+    final parsed = await runInBackground(() => _parsePackageFile(path));
     final manifest = parsed['manifest'] as Map<String, dynamic>;
     final delta = parsed['delta'] as Map<String, dynamic>;
 

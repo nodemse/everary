@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart' hide Category;
@@ -17,6 +16,8 @@ import 'package:everary/data/models/media/media_images.dart';
 import 'package:everary/data/models/media/media_language.dart';
 import 'package:everary/data/models/media/video.dart';
 import 'package:everary/data/models/meps_language.dart';
+import 'package:everary/core/platform/background.dart';
+import 'package:archive/archive.dart';
 
 class MediatorDatabase {
   static final MediatorDatabase _instance = MediatorDatabase._internal();
@@ -780,7 +781,7 @@ class MediatorDatabase {
 
 /// Décompresse et parse le flux NDJSON GZip en un payload structuré.
 Map<String, dynamic> parseMediaPayload(Uint8List bodyBytes) {
-  final decoded    = GZipCodec().decode(bodyBytes);
+  final decoded    = GZipDecoder().decodeBytes(bodyBytes);
   final jsonString = utf8.decode(decoded);
 
   final List<Map<String, dynamic>> languages  = [];
@@ -821,7 +822,7 @@ class _PreparedMedia {
 /// Lance la préparation dans un Isolate. Fonction top-level : son contexte ne
 /// contient que ses 3 paramètres (aucun `this`).
 Future<_PreparedMedia> _prepareMediaInIsolate(Uint8List bodyBytes, String serverEtag, String serverDate) {
-  return Isolate.run(() => _prepareMediaRows(bodyBytes, serverEtag, serverDate));
+  return runInBackground(() => _prepareMediaRows(bodyBytes, serverEtag, serverDate));
 }
 
 _PreparedMedia _prepareMediaRows(Uint8List bodyBytes, String serverEtag, String serverDate) {
