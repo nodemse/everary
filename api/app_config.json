@@ -3,51 +3,47 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "2.9.3",
+    "lastVersion": "2.9.4",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-9-3-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.3/everary-2-9-3-arm64-v8a.apk"
+          "name": "everary-2-9-4-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.4/everary-2-9-4-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-9-3-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.3/everary-2-9-3-armeabi-v7a.apk"
+          "name": "everary-2-9-4-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.4/everary-2-9-4-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-9-3-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.3/everary-2-9-3-x86_64.apk"
+          "name": "everary-2-9-4-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.4/everary-2-9-4-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-9-3.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.3/everary-2-9-3.msix",
+        "name": "everary-2-9-4.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.4/everary-2-9-4.msix",
         "setup": {
-          "name": "everary-2-9-3-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.3/everary-2-9-3-windows-setup.exe"
+          "name": "everary-2-9-4-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.4/everary-2-9-4-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-9-3-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.3/everary-2-9-3-windows-portable.exe"
+          "name": "everary-2-9-4-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.4/everary-2-9-4-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-9-3.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.3/everary-2-9-3.msix"
+          "name": "everary-2-9-4.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.4/everary-2-9-4.msix"
         }
       },
       "linux": {
-        "name": "everary-2-9-3.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.3/everary-2-9-3.AppImage"
-      },
-      "macos": {
-        "name": "everary-2-9-3.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.3/everary-2-9-3.dmg"
+        "name": "everary-2-9-4.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.4/everary-2-9-4.AppImage"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.9.3 (27/12/2026)\n\n##### Ajouté\n- Rapport de prédication : quand il reste des minutes, choix d'arrondir à l'heure supérieure ou inférieure avant l'envoi\n- Saisie d'une sortie : à partir de 60 minutes, une heure est ajoutée automatiquement\n\n##### Modifié\n- JW Hub : « Actualiser » utilise la session enregistrée, sans rouvrir la page de connexion ; « Se reconnecter » reste disponible\n- JW Hub : à la première connexion, le profil s'affiche tout de suite et la synchronisation se termine en arrière-plan\n\n##### Corrigé\n- Windows : la connexion à JW Hub ne reste plus bloquée sur le chargement\n- Sortie de prédication : un contact ajouté est immédiatement sélectionné\n- Sortie de prédication : une modification rapide ne crée plus de période en double"
+    "changelog": "##### 📢 Mise à jour – v2.9.4 (27/12/2026)\n\n##### Ajouté\n- Assemblées locales : bouton carte (seules les salles sont affichées au départ) et « Partager » dans le menu d'une assemblée\n- Culte : itinéraire vers la salle du Royaume en un tap\n- Territoire : partage de la fiche (itinéraire et adresses, sans les noms)\n- Rapport de prédication : « Copier » le texte du rapport\n- Culte et Personnel : squelettes de chargement pour que la page ne se décale plus\n\n##### Modifié\n- La carte n'affiche au départ que ce d'où elle est ouverte : territoires, frères et sœurs ou salles\n- Vérification en arrière-plan toutes les 15 minutes au lieu de 30\n- Onglets resserrés, titre et description d'une publication alignés sur les documents\n- Résultats de recherche au même style que les vidéos et publications\n- Journal des mises à jour : titres à une taille normale\n\n##### Corrigé\n- La carte ne se décale plus toute seule pendant qu'on zoome ou qu'on la déplace"
   },
   "resources": {
     "fonts": {
