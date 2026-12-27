@@ -72,9 +72,14 @@ class WordsSuggestionsController {
     // ------------------------------------------------------------
     List<String> parts = text.trim().split(" ");
     String lastWord = parts.last;
-    String prefix = parts.length > 1
-        ? "${parts.sublist(0, parts.length - 1).join(" ")} "
-        : "";
+    // Comme JW Library : un mot précédent inconnu est complété par le plus fréquent qui commence ainsi
+    final previous = [
+      for (final part in parts.sublist(0, parts.length - 1))
+        _cachedWords.contains(part.toLowerCase())
+            ? part
+            : _cachedWords.firstWhere((w) => w.startsWith(part.toLowerCase()), orElse: () => part),
+    ];
+    String prefix = previous.isEmpty ? "" : "${previous.join(" ")} ";
 
     // Si dernier mot vide (l’utilisateur vient d'appuyer espace)
     if (lastWord.trim().isEmpty) {
