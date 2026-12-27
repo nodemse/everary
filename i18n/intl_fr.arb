@@ -2279,6 +2279,6 @@
   "home_prepared": "préparée à {percent} %",
   "@home_prepared": {"placeholders": {"percent": {"type": "String"}}},
   "action_call": "Appeler",
-  "video_shuffle_latest": "Nouveautés au hasard",
-  "video_latest_none": "Aucune nouvelle vidéo disponible"
+  "video_latest_none": "Aucune nouvelle vidéo disponible",
+  "video_watch_now": "Regarder maintenant"
 }

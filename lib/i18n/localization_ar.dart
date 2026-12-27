@@ -7423,8 +7423,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get action_call => 'اتصال';
 
   @override
-  String get video_shuffle_latest => 'خلط الأحدث';
+  String get video_latest_none => 'لا يوجد فيديو جديد';
 
   @override
-  String get video_latest_none => 'لا يوجد فيديو جديد';
+  String get video_watch_now => 'شاهد الآن';
 }

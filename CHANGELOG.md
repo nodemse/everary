@@ -114,12 +114,12 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 ## v2.9.6 (27/12/2026)
 
 ### Ajouté
-- Vidéos : « Nouveautés au hasard », lecture des dernières vidéos de jw.org dans le désordre
+- Vidéos : « Regarder maintenant », comme sur jw.org, enchaîne des vidéos des chaînes diffusées en continu (remplace « Lecture aléatoire »)
 - Agenda : partage d'un rendez-vous
 - Frères et sœurs : la recherche porte aussi sur l'adresse et le téléphone
 
 ### Corrigé
-- Lecture aléatoire des vidéos : elle tire dans tout le catalogue au lieu de reprendre toujours les 30 mêmes
+- Lecture au hasard des vidéos : elle ne reprenait toujours que les 30 mêmes
 - Audio : chaque piste garde le bon fichier quand la liste en ligne diffère du catalogue
 - Phrases à l'envers : année de service, dernière visite, objectif d'heures, total des séances d'étude, versets et paragraphes, période d'un proclamateur, semaine non téléchargée et statut d'un bug
 - Textes coupés ou débordants sur la page Culte et la panoplie d'enseignant

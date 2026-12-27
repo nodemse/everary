@@ -7568,8 +7568,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get action_call => 'Appeler';
 
   @override
-  String get video_shuffle_latest => 'Nouveautés au hasard';
+  String get video_latest_none => 'Aucune nouvelle vidéo disponible';
 
   @override
-  String get video_latest_none => 'Aucune nouvelle vidéo disponible';
+  String get video_watch_now => 'Regarder maintenant';
 }

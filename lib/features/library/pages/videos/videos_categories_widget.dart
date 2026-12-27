@@ -1,11 +1,10 @@
 import 'package:everary/shared/dialogs/messages.dart';
-import 'package:everary/data/services/latest_videos.dart';
+import 'package:everary/data/services/watch_now.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
-import 'package:everary/data/databases/mediator_database.dart';
 import 'package:everary/data/models/media/media_category.dart';
 import 'package:everary/features/library/widgets/media_category_button.dart';
 import 'package:everary/features/library/widgets/responsive_categories_wrap_layout.dart';
@@ -25,21 +24,16 @@ class _VideosCategoriesWidgetState extends State<VideosCategoriesWidget>
   @override
   bool get wantKeepAlive => true;
 
-  Future<void> _shuffle() async {
-    final medias = await MediatorDatabase().shuffleMedias(
-      EverarySettings().libraryLanguage.value.symbol,
-      limit: 30,
-    );
-    if (!mounted || medias.isEmpty) return;
-    medias.first.showPlayer(context, medias: medias);
-  }
+  bool _loading = false;
 
-  /// Les dernières vidéos publiées, dans le désordre.
-  Future<void> _shuffleLatest() async {
-    final medias = await loadLatestVideos(EverarySettings().libraryLanguage.value);
+  Future<void> _watchNow() async {
+    if (_loading) return;
+    _loading = true;
+    showBottomMessage(i18n().widget_loading);
+    final medias = await loadWatchNow(EverarySettings().libraryLanguage.value);
+    _loading = false;
     if (!mounted) return;
     if (medias.isEmpty) return showBottomMessage(i18n().video_latest_none);
-    medias.shuffle();
     medias.first.showPlayer(context, medias: medias);
   }
 
@@ -60,11 +54,8 @@ class _VideosCategoriesWidgetState extends State<VideosCategoriesWidget>
           : TextDirection.ltr,
       type: 'video',
       iconData: JwIcons.tv,
-      text: i18n().action_shuffle,
-      onTap: _shuffle,
-      secondText: i18n().video_shuffle_latest,
-      secondIcon: JwIcons.arrows_twisted_right,
-      onSecondTap: _shuffleLatest,
+      text: i18n().video_watch_now,
+      onTap: _watchNow,
       children: [
         for (final category in widget.categories.subCategories)
           CategoryButton(

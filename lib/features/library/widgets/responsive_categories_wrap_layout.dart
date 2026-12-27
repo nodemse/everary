@@ -13,10 +13,6 @@ class ResponsiveCategoriesWrapLayout extends StatelessWidget {
   final IconData iconData;
   final String text;
   final VoidCallback? onTap;
-  /// Second bouton, à côté du premier.
-  final String? secondText;
-  final IconData? secondIcon;
-  final VoidCallback? onSecondTap;
 
   const ResponsiveCategoriesWrapLayout({
     super.key,
@@ -26,9 +22,6 @@ class ResponsiveCategoriesWrapLayout extends StatelessWidget {
     this.iconData = JwIcons.tv,
     this.text = '',
     this.onTap,
-    this.secondText,
-    this.secondIcon,
-    this.onSecondTap,
   });
 
   @override
@@ -60,17 +53,7 @@ class ResponsiveCategoriesWrapLayout extends StatelessWidget {
                       top: contentPadding + 12,
                       bottom: 12 + contentPadding,
                     ),
-                    child: Center(
-                      child: Wrap(
-                        alignment: WrapAlignment.center,
-                        spacing: AppSpacing.s8,
-                        runSpacing: AppSpacing.s8,
-                        children: [
-                          _button(iconData, text, onTap),
-                          if (secondText != null) _button(secondIcon ?? iconData, secondText!, onSecondTap),
-                        ],
-                      ),
-                    ),
+                    child: Center(child: _button(iconData, text, onTap)),
                   ),
                 ),
               SliverPadding(

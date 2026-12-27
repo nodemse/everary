@@ -7245,10 +7245,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get action_call => 'Call';
 
   @override
-  String get video_shuffle_latest => 'Shuffle latest';
+  String get video_latest_none => 'No new video available';
 
   @override
-  String get video_latest_none => 'No new video available';
+  String get video_watch_now => 'Watch now';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -14454,10 +14454,10 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get action_call => 'Call';
 
   @override
-  String get video_shuffle_latest => 'Shuffle latest';
+  String get video_latest_none => 'No new video available';
 
   @override
-  String get video_latest_none => 'No new video available';
+  String get video_watch_now => 'Watch now';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -21663,8 +21663,8 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get action_call => 'Call';
 
   @override
-  String get video_shuffle_latest => 'Shuffle latest';
+  String get video_latest_none => 'No new video available';
 
   @override
-  String get video_latest_none => 'No new video available';
+  String get video_watch_now => 'Watch now';
 }
