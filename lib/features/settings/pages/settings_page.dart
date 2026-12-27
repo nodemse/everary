@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/color_picker_host.dart';
 import 'package:everary/app/services/system/background_checks.dart';
 import 'package:everary/features/settings/settings_search.dart';
 import 'package:everary/features/settings/settings_options.dart';
@@ -784,7 +785,7 @@ class _SettingsPageState extends State<SettingsPage>
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                ColorPicker(
+                ColorPickerHost(child: ColorPicker(
                   pickerColor: tempColor,
                   labelTypes: const [],
                   onColorChanged: (Color color) {
@@ -795,7 +796,7 @@ class _SettingsPageState extends State<SettingsPage>
                   portraitOnly: true,
                   // Facultatif : tu peux aussi ajuster la largeur max si besoin ici
                   colorPickerWidth: pickerWidth,
-                ),
+                )),
               ],
             ),
           );

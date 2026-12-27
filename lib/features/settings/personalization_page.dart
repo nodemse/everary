@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/color_picker_host.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/shared/widgets/app_switch.dart';
 import 'package:everary/shared/widgets/settings_widget.dart';
@@ -96,7 +97,7 @@ Widget _accentTile(BuildContext context) => SettingsTile(
               const SizedBox(height: AppSpacing.s16),
               // La barre de teintes : n'importe quelle couleur, pas seulement les pastilles
               Center(
-                child: ColorPicker(
+                child: ColorPickerHost(child: ColorPicker(
                   pickerColor: custom,
                   onColorChanged: (color) => custom = color,
                   labelTypes: const [],
@@ -105,7 +106,7 @@ Widget _accentTile(BuildContext context) => SettingsTile(
                   portraitOnly: true,
                   colorPickerWidth: (MediaQuery.sizeOf(context).width * 0.7).clamp(200.0, 300.0),
                   pickerAreaHeightPercent: 0.5,
-                ),
+                )),
               ),
             ],
           ),

@@ -56,4 +56,10 @@ void main() {
       isNull,
     );
   });
+
+  test('réunit les blocs qui partagent un numéro de paragraphe', () {
+    const html = '<p data-pid="3">1 </p><ul><li><p data-pid="3">Deux</p></li></ul><p data-pid="4">x</p>';
+    expect(paragraphBlocks(html, 3, ''), '<p data-pid="3">1 </p><p data-pid="3">Deux</p>');
+    expect(paragraphBlocks(html, 4, 'x'), 'x');
+  });
 }

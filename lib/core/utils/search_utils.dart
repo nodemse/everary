@@ -181,3 +181,13 @@ List<SearchSpan> phraseSpans(List<List<SearchSpan>> spans) {
   }
   return phrases;
 }
+
+/// Le texte d'un paragraphe tel que l'index le compte. Dans certains articles (aperçus de livres),
+/// plusieurs blocs portent le même numéro : ils se suivent dans l'index. `slice` est le premier.
+String paragraphBlocks(String documentHtml, int paragraphId, String slice) {
+  final blocks = RegExp(
+    '<(p|h[1-6])\\b[^>]*\\bdata-pid="$paragraphId"[^>]*>.*?</\\1>',
+    dotAll: true,
+  ).allMatches(documentHtml).toList();
+  return blocks.length < 2 ? slice : blocks.map((block) => block[0]!).join();
+}

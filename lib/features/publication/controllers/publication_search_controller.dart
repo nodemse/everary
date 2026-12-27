@@ -509,20 +509,15 @@ class PublicationSearchController {
     }
   }
 
+  /// `TextPositions` compte dans le texte d'origine (numéro du verset et appels de notes compris) :
+  /// on applique chaque correction située à cette position ou avant.
   int adjustPosition(int originalPosition, List<PositionAdjustment> adjustments) {
-    int adjustedPosition = originalPosition;
-
+    var adjustedPosition = originalPosition;
     for (final adj in adjustments) {
-      if (adj.position < adjustedPosition) {
-        if (adj.type == AdjustmentType.delete) {
-          adjustedPosition -= adj.length;
-        }
-        else if (adj.type == AdjustmentType.insert) {
-          adjustedPosition += adj.length;
-        }
+      if (adj.position <= originalPosition) {
+        adjustedPosition += adj.type == AdjustmentType.delete ? -adj.length : adj.length;
       }
     }
-
     return adjustedPosition;
   }
 }

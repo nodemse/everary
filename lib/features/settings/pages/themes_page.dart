@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/color_picker_host.dart';
 import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
 import 'package:everary/features/settings/personalization.dart';
 import 'dart:convert';
@@ -401,7 +402,7 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
       context: context,
       titleText: title,
       content: SingleChildScrollView(
-        child: ColorPicker(
+        child: ColorPickerHost(child: ColorPicker(
           pickerColor: initial,
           labelTypes: const [],
           enableAlpha: false,
@@ -409,7 +410,7 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
           portraitOnly: true,
           colorPickerWidth: (MediaQuery.sizeOf(context).width * 0.7).clamp(200.0, 300.0),
           onColorChanged: (color) => picked = color,
-        ),
+        )),
       ),
       leftButtons: [
         AppDialogButton(label: i18n().theme_reset_color.toUpperCase(), onPressed: (_) => setState(() => set(null))),

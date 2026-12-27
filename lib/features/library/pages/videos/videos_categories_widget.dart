@@ -29,7 +29,6 @@ class _VideosCategoriesWidgetState extends State<VideosCategoriesWidget>
   Future<void> _watchNow() async {
     if (_loading) return;
     _loading = true;
-    showBottomMessage(i18n().widget_loading);
     final medias = await loadWatchNow(EverarySettings().libraryLanguage.value);
     _loading = false;
     if (!mounted) return;

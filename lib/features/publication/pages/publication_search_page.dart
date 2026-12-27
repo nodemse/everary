@@ -1,3 +1,4 @@
+import 'package:everary/core/utils/search_utils.dart';
 import 'package:everary/shared/widgets/item_menu.dart';
 import 'dart:convert';
 
@@ -400,7 +401,11 @@ class _PublicationSearchPageState extends State<PublicationSearchPage> with Sing
 
     final begin = p['begin'] as int;
     final end = p['end'] as int;
-    final paraHtml = utf8.decode(decodedContent.sublist(begin, end));
+    var paraHtml = utf8.decode(decodedContent.sublist(begin, end));
+    final paragraphId = p['paragraphId'] as int?;
+    if (paragraphId != null) {
+      paraHtml = paragraphBlocks(utf8.decode(decodedContent, allowMalformed: true), paragraphId, paraHtml);
+    }
 
     return TextSpan(
       children: _buildHighlightedTextSpans(
