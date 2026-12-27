@@ -7566,4 +7566,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get action_call => 'Appeler';
+
+  @override
+  String get video_shuffle_latest => 'Nouveautés au hasard';
+
+  @override
+  String get video_latest_none => 'Aucune nouvelle vidéo disponible';
 }

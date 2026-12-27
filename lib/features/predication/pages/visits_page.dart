@@ -147,7 +147,7 @@ class VisitsPageState extends State<VisitsPage> {
       final date = DateTime.tryParse(lastVisitDate);
       final locale = getSafeLocale();
       final formatted = date != null ? DateFormat('d MMMM y', locale).format(date) : lastVisitDate;
-      subtitle = i18n().predication_last_visit(formatted.toString(), visitCount.toString());
+      subtitle = i18n().predication_last_visit(visitCount.toString(), formatted.toString());
     }
 
     final accent = Theme.of(context).primaryColor;

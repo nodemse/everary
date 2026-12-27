@@ -255,7 +255,7 @@ class _PredicationStatsPageState extends State<PredicationStatsPage> {
     return _card(
       context,
       icon: JwIcons.speedometer,
-      title: i18n().predication_service_year_title(_yearStart.year.toString(), _yearEnd.year.toString()),
+      title: i18n().predication_service_year_title(_yearEnd.year.toString(), _yearStart.year.toString()),
       children: [
         _kv(i18n().predication_total_preaching_credit, _fmt(total), bold: true),
         _kv('Prédication', _fmt(preach)),

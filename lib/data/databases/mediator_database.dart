@@ -765,6 +765,7 @@ class MediatorDatabase {
       LEFT JOIN ${MediatorDatabase.tableCategory} c 
         ON m.PrimaryCategory = c.CategoryId
       WHERE m.LanguageSymbol = ? AND m.Type = ?
+      ORDER BY RANDOM()
       LIMIT ?
     ''', [symbol, isVideo ? 'VIDEO' : 'AUDIO', limit]);
 
@@ -773,7 +774,6 @@ class MediatorDatabase {
     // 2. On transforme les lignes en objets Media
     // Note : Assure-toi que Media.fromMap gère les colonnes i.* et CategoryName
     final medias = rows.map((row) => _rowToMedia(row)).toList();
-    medias.shuffle();
     return medias;
   }
 }

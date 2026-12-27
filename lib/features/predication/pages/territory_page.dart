@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_dimens.dart';
@@ -48,12 +47,6 @@ Future<void> setTerritoryDone(EveraryItem territory, bool done) async {
   territory.date = DateTime.now().toIso8601String();
   await EveraryStore.instance.save(territory);
 }
-
-/// Ouvre l'itinéraire dans Google Maps, vers une position ou une adresse.
-Future<void> openDirections(String destination) => launchUrl(
-  Uri.https('www.google.com', '/maps/dir/', {'api': '1', 'destination': destination}),
-  mode: LaunchMode.externalApplication,
-);
 
 /// Destination d'un territoire : le centre de la zone, sinon la première adresse, sinon son nom.
 String territoryDestination(EveraryItem territory, List<EveraryItem> addresses) {

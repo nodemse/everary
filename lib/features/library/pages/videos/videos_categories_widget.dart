@@ -1,3 +1,5 @@
+import 'package:everary/shared/dialogs/messages.dart';
+import 'package:everary/data/services/latest_videos.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
@@ -32,6 +34,15 @@ class _VideosCategoriesWidgetState extends State<VideosCategoriesWidget>
     medias.first.showPlayer(context, medias: medias);
   }
 
+  /// Les dernières vidéos publiées, dans le désordre.
+  Future<void> _shuffleLatest() async {
+    final medias = await loadLatestVideos(EverarySettings().libraryLanguage.value);
+    if (!mounted) return;
+    if (medias.isEmpty) return showBottomMessage(i18n().video_latest_none);
+    medias.shuffle();
+    medias.first.showPlayer(context, medias: medias);
+  }
+
   @override
   Widget build(BuildContext context) {
     super.build(context);
@@ -51,6 +62,9 @@ class _VideosCategoriesWidgetState extends State<VideosCategoriesWidget>
       iconData: JwIcons.tv,
       text: i18n().action_shuffle,
       onTap: _shuffle,
+      secondText: i18n().video_shuffle_latest,
+      secondIcon: JwIcons.arrows_twisted_right,
+      onSecondTap: _shuffleLatest,
       children: [
         for (final category in widget.categories.subCategories)
           CategoryButton(

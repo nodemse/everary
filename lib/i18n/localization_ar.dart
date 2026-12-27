@@ -7421,4 +7421,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get action_call => 'اتصال';
+
+  @override
+  String get video_shuffle_latest => 'خلط الأحدث';
+
+  @override
+  String get video_latest_none => 'لا يوجد فيديو جديد';
 }

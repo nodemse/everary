@@ -254,7 +254,7 @@ class _PersonDetailPageState extends State<PersonDetailPage> {
   String _periodText(Map<String, dynamic> row) {
     final start = _dbToDate(row['StartDate'] as String?);
     final end = _dbToDate(row['EndDate'] as String?);
-    if (start != null && end != null) return i18n().person_period_from_to(_formatDate(start), _formatDate(end));
+    if (start != null && end != null) return i18n().person_period_from_to(_formatDate(end), _formatDate(start));
     if (start != null) return i18n().person_period_since(_formatDate(start));
     if (end != null) return i18n().person_period_until(_formatDate(end));
     return i18n().person_dates_not_provided;

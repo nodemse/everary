@@ -13801,6 +13801,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Appeler'**
   String get action_call;
+
+  /// No description provided for @video_shuffle_latest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveautés au hasard'**
+  String get video_shuffle_latest;
+
+  /// No description provided for @video_latest_none.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune nouvelle vidéo disponible'**
+  String get video_latest_none;
 }
 
 class _AppLocalizationsDelegate

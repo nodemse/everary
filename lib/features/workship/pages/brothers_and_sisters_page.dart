@@ -1,4 +1,4 @@
-import 'package:everary/features/predication/pages/territory_page.dart' show openDirections;
+import 'package:everary/core/utils/maps_utils.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -69,7 +69,13 @@ class _BrothersAndSistersPageState extends State<BrothersAndSistersPage> {
 
   Future<void> _load() async {
     setState(() => _loading = true);
-    final persons = await _repository.getPersonsDirectory(search: _search);
+    final query = _search.trim().toLowerCase();
+    final persons = [
+      for (final p in await _repository.getPersonsDirectory())
+        if (query.isEmpty ||
+            '${p['FirstName']} ${p['LastName']} ${p['Address'] ?? ''} ${p['PhoneNumber'] ?? ''}'.toLowerCase().contains(query))
+          p,
+    ];
     if (!mounted) return;
     setState(() {
       _persons = persons;

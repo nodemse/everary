@@ -632,7 +632,7 @@ class _FeedbackDetailPageState extends State<FeedbackDetailPage> {
                   statusInfo(h['NewStatus']).icon,
                   statusInfo(h['NewStatus']).color,
                   h['UserId'] != null
-                      ? i18n().feedback_status_changed_by(statusInfo(h['NewStatus']).label, displayName(h).toString())
+                      ? i18n().feedback_status_changed_by(displayName(h).toString(), statusInfo(h['NewStatus']).label)
                       : i18n().feedback_status_changed(statusInfo(h['NewStatus']).label),
                   h['CreatedAt'],
                 ),

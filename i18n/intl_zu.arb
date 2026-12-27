@@ -1395,5 +1395,7 @@
   "map_unplaced": "Addresses not found: {count}",
   "home_week": "My week",
   "home_prepared": "{percent}% prepared",
-  "action_call": "Call"
+  "action_call": "Call",
+  "video_shuffle_latest": "Shuffle latest",
+  "video_latest_none": "No new video available"
 }

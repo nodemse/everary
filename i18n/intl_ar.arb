@@ -2245,5 +2245,7 @@
   "map_unplaced": "عناوين لم يُعثر عليها: {count}",
   "home_week": "أسبوعي",
   "home_prepared": "مُحضَّر بنسبة {percent}٪",
-  "action_call": "اتصال"
+  "action_call": "اتصال",
+  "video_shuffle_latest": "خلط الأحدث",
+  "video_latest_none": "لا يوجد فيديو جديد"
 }

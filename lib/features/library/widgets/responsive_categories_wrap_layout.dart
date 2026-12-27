@@ -13,6 +13,10 @@ class ResponsiveCategoriesWrapLayout extends StatelessWidget {
   final IconData iconData;
   final String text;
   final VoidCallback? onTap;
+  /// Second bouton, à côté du premier.
+  final String? secondText;
+  final IconData? secondIcon;
+  final VoidCallback? onSecondTap;
 
   const ResponsiveCategoriesWrapLayout({
     super.key,
@@ -22,6 +26,9 @@ class ResponsiveCategoriesWrapLayout extends StatelessWidget {
     this.iconData = JwIcons.tv,
     this.text = '',
     this.onTap,
+    this.secondText,
+    this.secondIcon,
+    this.onSecondTap,
   });
 
   @override
@@ -54,18 +61,14 @@ class ResponsiveCategoriesWrapLayout extends StatelessWidget {
                       bottom: 12 + contentPadding,
                     ),
                     child: Center(
-                      child: ElevatedButton.icon(
-                        onPressed: onTap,
-                        icon: Icon(iconData, size: 23),
-                        style: ElevatedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s8, vertical: AppSpacing.s16),
-                          elevation: 0,
-                          minimumSize: Size.zero,
-                          visualDensity: VisualDensity.compact,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.r4)),
-                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        ),
-                        label: Text(text, style: const TextStyle(fontSize: 16)),
+                      child: Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: AppSpacing.s8,
+                        runSpacing: AppSpacing.s8,
+                        children: [
+                          _button(iconData, text, onTap),
+                          if (secondText != null) _button(secondIcon ?? iconData, secondText!, onSecondTap),
+                        ],
                       ),
                     ),
                   ),
@@ -98,4 +101,18 @@ class ResponsiveCategoriesWrapLayout extends StatelessWidget {
       ),
     );
   }
+
+  Widget _button(IconData icon, String label, VoidCallback? onPressed) => ElevatedButton.icon(
+    onPressed: onPressed,
+    icon: Icon(icon, size: 23),
+    style: ElevatedButton.styleFrom(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s8, vertical: AppSpacing.s16),
+      elevation: 0,
+      minimumSize: Size.zero,
+      visualDensity: VisualDensity.compact,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.r4)),
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    ),
+    label: Text(label, style: const TextStyle(fontSize: 16)),
+  );
 }

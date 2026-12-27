@@ -1,3 +1,4 @@
+import 'package:everary/core/utils/maps_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
@@ -6,7 +7,6 @@ import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/utils/format_utils.dart';
 import 'package:everary/data/models/userdata/congregation.dart';
-import 'package:everary/features/predication/pages/territory_page.dart' show openDirections;
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/widgets/skeleton_widgets.dart';
 

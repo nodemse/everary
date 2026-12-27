@@ -63,7 +63,7 @@ Future<bool> showDownloadMeetingWeekDialog(BuildContext context, Publication pub
   bool accepted = false;
   await showAppDialog<void>(
     context: context,
-    titleText: i18n().message_meeting_week_download_title(format(start), format(end)),
+    titleText: i18n().message_meeting_week_download_title(format(end), format(start)),
     contentText: i18n().message_meeting_week_download(publication.getTitle()),
     buttons: [
       AppDialogButton(label: i18n().action_cancel_uppercase, closeDialog: true),

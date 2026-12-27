@@ -1,3 +1,4 @@
+import 'package:everary/core/utils/media_match.dart';
 import 'dart:async';
 import 'dart:math';
 
@@ -385,27 +386,19 @@ class MediaPlayer {
         final response = await JwApi.httpGet(apiUrl, responseType: ResponseType.json);
 
         if (response.statusCode == 200) {
-          bool onlineIsNotEmpty = response.data['category'] != null && response.data['category']['media'] != null;
+          final apiMedia = indexByNaturalKey(response.data['category']?['media']);
 
-          for (int i = 0; i < audios.length; i++) {
-            Audio audio = audios[i];
-
-            if (audio.isDownloadedNotifier.value) {
-              finalAudios.add(audio);
+          for (final audio in audios) {
+            final file = (apiMedia[audio.naturalKey]?['files'] as List?)?.firstOrNull as Map?;
+            if (!audio.isDownloadedNotifier.value && file != null) {
+              audio.fileUrl = file['progressiveDownloadURL'];
+              audio.lastModified = file['modifiedDatetime'];
+              audio.bitRate = file['bitRate'];
+              audio.duration = file['duration'];
+              audio.mimeType = file['mimetype'];
             }
-            else {
-              final apiMedia = response.data['category']['media'][i];
-              if (onlineIsNotEmpty) {
-                if (apiMedia['naturalKey'] != null) {
-                  audio.fileUrl = apiMedia['files'][0]['progressiveDownloadURL'];
-                  audio.lastModified = apiMedia['files'][0]['modifiedDatetime'];
-                  audio.bitRate = apiMedia['files'][0]['bitRate'];
-                  audio.duration = apiMedia['files'][0]['duration'];
-                  audio.mimeType = apiMedia['files'][0]['mimetype'];
-                  finalAudios.add(audio);
-                }
-              }
-            }
+            // Sans fiche en ligne, la piste garde ses informations du catalogue
+            if (audio.isDownloadedNotifier.value || (audio.fileUrl ?? '').isNotEmpty) finalAudios.add(audio);
           }
         }
         else {
@@ -416,7 +409,8 @@ class MediaPlayer {
         finalAudios.addAll(audios);
       }
 
-      int startIndex = audios.indexOf(first);
+      // L'index porte sur la liste réellement lue, pas sur la liste d'origine
+      int startIndex = finalAudios.indexOf(first).clamp(0, finalAudios.length);
 
       if (shuffle) {
         // Mélange fait ici, en Dart, avant de donner la liste à media_kit :

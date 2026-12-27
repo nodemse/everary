@@ -1,3 +1,4 @@
+import 'package:everary/core/utils/maps_utils.dart';
 import 'package:everary/data/services/calendar_export.dart';
 import 'package:everary/shared/dialogs/app_time_picker.dart';
 import 'dart:async';
@@ -8,7 +9,6 @@ import 'package:everary/core/ui/theme_extensions.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:everary/features/predication/pages/territory_map_page.dart';
-import 'package:everary/features/predication/pages/territory_page.dart' show openDirections;
 import 'package:everary/shared/actions/page_navigation.dart';
 
 import 'package:everary/app/services/congregation/congregation_service.dart';

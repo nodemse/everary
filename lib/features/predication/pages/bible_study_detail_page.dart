@@ -232,7 +232,7 @@ class BibleStudyDetailPageState extends State<BibleStudyDetailPage> {
                           child: Text(
                             _sessions.length == 1
                                 ? i18n().predication_sessions_total_one(formatDurationShort(totalDuration))
-                                : i18n().predication_sessions_total_other(formatDurationShort(totalDuration), _sessions.length.toString()),
+                                : i18n().predication_sessions_total_other(_sessions.length.toString(), formatDurationShort(totalDuration)),
                             style: TextStyle(fontWeight: FontWeight.w600, color: subtitleColor, fontSize: 13),
                           ),
                         ),
@@ -283,8 +283,8 @@ class BibleStudyDetailPageState extends State<BibleStudyDetailPage> {
             nextSession['LocationId'] == session['LocationId'] &&
             nextStart - 1 > blockIdentifier) {
           marker = isVerse
-              ? i18n().predication_marker_verses_range(blockIdentifier.toString(), (nextStart - 1).toString())
-              : i18n().predication_marker_paragraphs_range(blockIdentifier.toString(), (nextStart - 1).toString());
+              ? i18n().predication_marker_verses_range((nextStart - 1).toString(), blockIdentifier.toString())
+              : i18n().predication_marker_paragraphs_range((nextStart - 1).toString(), blockIdentifier.toString());
         }
       }
       if (!isCompleted) marker = i18n().predication_marker_todo(marker);

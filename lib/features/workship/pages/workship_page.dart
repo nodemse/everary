@@ -1,5 +1,4 @@
 import 'package:everary/features/workship/widgets/congregation_card.dart';
-import 'package:everary/features/predication/pages/territory_page.dart';
 import 'package:everary/app/services/congregation/congregation_service.dart';
 import 'package:collection/collection.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
@@ -27,10 +26,8 @@ import 'package:everary/core/uri/jworg_uri.dart';
 import 'package:everary/core/utils/format_utils.dart';
 import 'package:everary/data/databases/catalog_database.dart';
 import 'package:everary/data/databases/history_database.dart';
-import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/data/models/userdata/congregation.dart';
-import 'package:everary/data/repositories/person_repository.dart';
 import 'package:everary/data/services/app_data_service.dart';
 import 'package:everary/features/document/controllers/documents_manager.dart';
 import 'package:everary/features/document/models/document.dart';

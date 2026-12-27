@@ -136,7 +136,9 @@ class _RectanglePublicationItemState extends State<RectanglePublicationItem> {
 
     final double startPadding = 6 + (isWorkShip ? 4 : 0) + (jwList ? 4 : 0);
     final ThumbnailRow row = ThumbnailRow(itemHeight, enabled: jw && !isWorkShip);
-    final double topPadding = hasIssueTitle || widget.searchWidget || isWorkShip ? 2 : 4;
+    // Ligne très basse : sans marge, les trois niveaux de texte tiennent tout juste
+    final bool tight = row.height < 66;
+    final double topPadding = tight ? 0 : (hasIssueTitle || widget.searchWidget || isWorkShip ? 2 : 4);
 
     final TextStyle titleStyle = (isWorkShip || jw)
         ? TextStyle(fontSize: 14.5, color: titleColor, height: 1.1)
@@ -180,7 +182,7 @@ class _RectanglePublicationItemState extends State<RectanglePublicationItem> {
                     ),
                     Expanded(
                       child: Padding(
-                        padding: EdgeInsetsDirectional.only(start: startPadding + row.inset, end: 25.0, top: topPadding, bottom: 2.0),
+                        padding: EdgeInsetsDirectional.only(start: startPadding + row.inset, end: 25.0, top: topPadding, bottom: tight ? 0 : 2.0),
                         child: Column(
                           mainAxisAlignment: jwList ? MainAxisAlignment.start : MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,

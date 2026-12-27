@@ -1,3 +1,4 @@
+import 'package:share_plus/share_plus.dart';
 import 'package:everary/data/services/calendar_export.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -142,6 +143,16 @@ class _AgendaPageState extends State<AgendaPage> {
                 weekly: false,
               ),
             ]),
+          if (!event.locked)
+            i18n().action_share: () => SharePlus.instance.share(
+              ShareParams(
+                text: [
+                  event.text('title'),
+                  '${DateFormat.yMMMMEEEEd(locale).format(date)} ${event.text('time')}',
+                  event.text('place'),
+                ].where((s) => s.trim().isNotEmpty).join('\n'),
+              ),
+            ),
           i18n().action_delete: () async {
             await EveraryStore.instance.delete(event.guid);
             await AgendaNotifications.reschedule();

@@ -1,6 +1,6 @@
+import 'package:everary/core/utils/maps_utils.dart';
 import 'package:everary/data/services/geocoding_service.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
@@ -342,22 +342,11 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
       fields: [FormFieldSpec('query', i18n().terr_search_info, required: true)],
     );
     if (values == null || !mounted || !await hasInternetConnection(context: context)) return;
-    try {
-      final response = await Dio().get<List<dynamic>>(
-        'https://nominatim.openstreetmap.org/search',
-        queryParameters: {'q': values['query'], 'format': 'json', 'limit': 1},
-        options: Options(headers: {'User-Agent': 'Everary'}),
-      );
-      final first = response.data?.firstOrNull as Map?;
-      if (first == null) {
-        showBottomMessage(i18n().terr_not_found);
-        return;
-      }
-      _userMoved = true;
-      _controller.move(LatLng(double.parse('${first['lat']}'), double.parse('${first['lon']}')), 17);
-    } catch (_) {
-      showBottomMessage(i18n().terr_not_found);
-    }
+    final found = await GeocodingService.instance.search('${values['query']}');
+    if (!mounted) return;
+    if (found == null) return showBottomMessage(i18n().terr_not_found);
+    _userMoved = true;
+    _controller.move(LatLng(found.$1, found.$2), 17);
   }
 
   void _showAddress(EveraryItem address) {

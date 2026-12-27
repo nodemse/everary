@@ -391,7 +391,7 @@ class PredicationPageState extends State<PredicationPage> {
                                   Text(
                                     _ministryStatus!.isGoalReached
                                         ? '${i18n().predication_goal_reached} (${_formatHours(_ministryStatus!.targetHours!)})'
-                                        : i18n().predication_goal_remaining(_formatHours(_ministryStatus!.targetHours!), _formatHours(_ministryStatus!.remainingHours)),
+                                        : i18n().predication_goal_remaining(_formatHours(_ministryStatus!.remainingHours), _formatHours(_ministryStatus!.targetHours!)),
                                     style: theme.textTheme.labelSmall?.copyWith(color: greyColor),
                                   ),
                                 ],
@@ -424,7 +424,7 @@ class PredicationPageState extends State<PredicationPage> {
                                           Text(
                                             monthlyRemaining <= 0
                                                 ? '${i18n().predication_goal_reached} (${_formatHours(monthlyTarget)})'
-                                                : i18n().predication_monthly_goal_remaining(_formatHours(monthlyTarget), _formatHours(monthlyRemaining)),
+                                                : i18n().predication_monthly_goal_remaining(_formatHours(monthlyRemaining), _formatHours(monthlyTarget)),
                                             style: theme.textTheme.labelSmall?.copyWith(color: greyColor),
                                           ),
                                         ],
@@ -461,7 +461,7 @@ class PredicationPageState extends State<PredicationPage> {
                                   Text(
                                     _ministryStatus!.isGoalReached
                                         ? '${i18n().predication_goal_annual_reached} (${_formatHours(_ministryStatus!.targetHours!)})'
-                                        : i18n().predication_annual_goal_remaining(_formatHours(_ministryStatus!.targetHours!), _formatHours(_ministryStatus!.remainingHours)),
+                                        : i18n().predication_annual_goal_remaining(_formatHours(_ministryStatus!.remainingHours), _formatHours(_ministryStatus!.targetHours!)),
                                     style: theme.textTheme.labelSmall?.copyWith(color: greyColor),
                                   ),
                                 ],

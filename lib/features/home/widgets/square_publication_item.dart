@@ -176,6 +176,7 @@ class HomeSquarePublicationItem extends StatelessWidget {
         child: SizedBox(
             width: itemWidth,
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Stack(
@@ -188,7 +189,7 @@ class HomeSquarePublicationItem extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.s4),
                 if (!jw)
-                  SizedBox(
+                  Flexible(child: SizedBox(
                     width: itemWidth,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s2),
@@ -200,9 +201,9 @@ class HomeSquarePublicationItem extends StatelessWidget {
                         textAlign: TextAlign.start,
                       ),
                     ),
-                  )
+                  ))
                 else
-                  Row(
+                  Flexible(child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(
@@ -219,7 +220,7 @@ class HomeSquarePublicationItem extends StatelessWidget {
                         child: _buildPopupMenu(inline: true, color: Theme.of(context).primaryColor),
                       ),
                     ],
-                  ),
+                  )),
               ],
             )
         ),

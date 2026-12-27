@@ -7509,4 +7509,10 @@ class AppLocalizationsEe extends AppLocalizations {
 
   @override
   String get action_call => 'Call';
+
+  @override
+  String get video_shuffle_latest => 'Shuffle latest';
+
+  @override
+  String get video_latest_none => 'No new video available';
 }
