@@ -3092,7 +3092,32 @@ function addVideoCover(article, publicationPath) {
 // ============= OPTIMISATIONS PRINCIPALES =============
 
 // parNum n'est volontairement pas ici : il n'est ignoré que lorsqu'il est dans une balise <sup> (voir processTextNodes)
-const skipClasses = new Set(["fn", "m", "cl", "vl", "dc-button--primary", "gen-field", "word", "escape", "punctuation", "xrefLink"]);
+// ─── Découpage en mots, numéroté comme dans JW Library ─────────────────────
+// Les surlignages sont enregistrés par numéro de mot et de signe : les deux applications doivent compter pareil.
+// On coupe aux espaces, on détache la ponctuation aux deux bouts du groupe, puis quelques signes partout ; tout le reste
+// (voyelles arabes ou hindi, « jw.org », « 1,5 », « 3€ ») reste collé. Le « : » ne coupe pas dans un renvoi.
+const TOKEN_SPACES = /((?:(?!\uFEFF)[\s\u200B])+)/u;
+const ALWAYS_SPLIT = '\\u2012-\\u2018\\u201A-\\u205E\\u3000-\\u3020\\uFF01-\\uFF0F\\uFF1A-\\uFF20' +
+    '\\uFF3B-\\uFF40\\uFF5B-\\uFF65\\uFFE0-\\uFFEE!();?\\[\\]{}';
+const SPLIT_SIGNS = new RegExp(`([${ALWAYS_SPLIT}:])`, 'u');
+const SPLIT_SIGNS_IN_REF = new RegExp(`([${ALWAYS_SPLIT}])`, 'u');
+const EDGE_PUNCTUATION = /^(\p{P}*)(.*?)(\p{P}*)$/su;
+
+function splitTokens(text, inRef) {
+    const tokens = [];
+    const add = (value, type) => { if (value) tokens.push({ value, type }); };
+    text.split(TOKEN_SPACES).forEach((chunk, i) => {
+        if (i % 2) return add(chunk, 'escape');
+        const [, before, middle, after] = chunk.match(EDGE_PUNCTUATION);
+        for (const sign of before) add(sign, 'punctuation');
+        middle.split(inRef ? SPLIT_SIGNS_IN_REF : SPLIT_SIGNS)
+            .forEach((part, j) => add(part, j % 2 ? 'punctuation' : 'word'));
+        for (const sign of after) add(sign, 'punctuation');
+    });
+    return tokens;
+}
+
+const skipClasses = new Set(["fn", "en", "fcc", "dc-button--secondary", "dc-button--tertiary", "m", "cl", "vl", "dc-button--primary", "gen-field", "word", "escape", "punctuation", "xrefLink"]);
 
 function wrapWordsWithSpan(article, isBible) {
     // Bible : les versets, et le titre du chapitre (<header><h1 data-pid>) qui est un paragraphe sélectionnable
@@ -3112,10 +3137,8 @@ const isBibleRefLink = el => !!el && el.tagName === 'A' && el.classList.contains
 //    createElement + className + textContent + appendChild par mot : 3-4 appels DOM par mot) ;
 //  - le verdict « ce parent est-il à ignorer ? » est mémorisé par élément (au lieu de remonter tout l'arbre
 //    pour chaque nœud texte) ;
-//  - le type du token vient des groupes de capture de la regex (au lieu de 3 regex Unicode par token).
+//  - le type du token est donné par splitTokens.
 const SKIP_CLASSES_SELECTOR = [...skipClasses].map(c => `.${c}`).join(',');
-const WORD_TOKEN_REGEX = /([\p{L}\p{N}]+(?:[^\p{L}\p{N}\s][\p{L}\p{N}]+)*)|(\s+)|([^\p{L}\p{N}\s])/gu;
-const ZERO_WIDTH_ONLY_REGEX = /^[​-‍⁠﻿]+$/;
 const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;' };
 const escapeTokenHtml = s => s.replace(/[&<>]/g, ch => HTML_ESCAPES[ch]);
 const _wrapTemplate = document.createElement('template');
@@ -3151,22 +3174,11 @@ function processTextNodes(element, protectBibleRefLinks = false) {
     while (walker.nextNode()) nodes.push(walker.currentNode);
 
     for (const node of nodes) {
-        let html = '';
+        const inRef = !!node.parentElement.closest('a.b, a.xt');
+        const html = splitTokens(node.textContent, inRef)
+            .map(t => `<span class="${t.type}">${escapeTokenHtml(t.value)}</span>`)
+            .join('');
 
-        for (const match of node.textContent.matchAll(WORD_TOKEN_REGEX)) {
-            if (match[1] !== undefined) {
-                html += `<span class="word">${escapeTokenHtml(match[1])}</span>`;
-                continue;
-            }
-            const token = match[0];
-            // espace ou caractère invisible (ex. &ZeroWidthSpace;) : wrappé dans <span class="escape">
-            // pour permettre la sélection continue (classe .selected) et le surlignage
-            if (match[2] !== undefined || ZERO_WIDTH_ONLY_REGEX.test(token)) {
-                html += `<span class="escape">${escapeTokenHtml(token)}</span>`;
-                continue;
-            }
-            html += `<span class="punctuation">${escapeTokenHtml(token)}</span>`;
-        }
         if (!html) continue;
 
         _wrapTemplate.innerHTML = html;

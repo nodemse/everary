@@ -112,6 +112,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 ---
 
 ## Version web (en préparation)
+- Surlignages : les mots sont comptés comme dans JW Library (arabe, hindi, heures, plages de dates)
 - « Regarder maintenant » suit le programme de JW Library, au lieu d'un tirage au hasard
 - L'application compile et démarre dans un navigateur : catalogue, bibliothèque, téléchargement et lecture de la Bible
 - Publication : déployer le relais `web_proxy/worker.js`, puis lancer `scripts/build_web.sh`
