@@ -3,47 +3,51 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "2.9.4",
+    "lastVersion": "2.9.5",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-9-4-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.4/everary-2-9-4-arm64-v8a.apk"
+          "name": "everary-2-9-5-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.5/everary-2-9-5-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-9-4-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.4/everary-2-9-4-armeabi-v7a.apk"
+          "name": "everary-2-9-5-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.5/everary-2-9-5-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-9-4-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.4/everary-2-9-4-x86_64.apk"
+          "name": "everary-2-9-5-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.5/everary-2-9-5-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-9-4.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.4/everary-2-9-4.msix",
+        "name": "everary-2-9-5.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.5/everary-2-9-5.msix",
         "setup": {
-          "name": "everary-2-9-4-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.4/everary-2-9-4-windows-setup.exe"
+          "name": "everary-2-9-5-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.5/everary-2-9-5-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-9-4-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.4/everary-2-9-4-windows-portable.exe"
+          "name": "everary-2-9-5-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.5/everary-2-9-5-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-9-4.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.4/everary-2-9-4.msix"
+          "name": "everary-2-9-5.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.5/everary-2-9-5.msix"
         }
       },
       "linux": {
-        "name": "everary-2-9-4.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.4/everary-2-9-4.AppImage"
+        "name": "everary-2-9-5.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.5/everary-2-9-5.AppImage"
+      },
+      "macos": {
+        "name": "everary-2-9-5.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.5/everary-2-9-5.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.9.4 (27/12/2026)\n\n##### Ajouté\n- Assemblées locales : bouton carte (seules les salles sont affichées au départ) et « Partager » dans le menu d'une assemblée\n- Culte : itinéraire vers la salle du Royaume en un tap\n- Territoire : partage de la fiche (itinéraire et adresses, sans les noms)\n- Rapport de prédication : « Copier » le texte du rapport\n- Culte et Personnel : squelettes de chargement pour que la page ne se décale plus\n\n##### Modifié\n- La carte n'affiche au départ que ce d'où elle est ouverte : territoires, frères et sœurs ou salles\n- Vérification en arrière-plan toutes les 15 minutes au lieu de 30\n- Onglets resserrés, titre et description d'une publication alignés sur les documents\n- Résultats de recherche au même style que les vidéos et publications\n- Journal des mises à jour : titres à une taille normale\n\n##### Corrigé\n- La carte ne se décale plus toute seule pendant qu'on zoome ou qu'on la déplace"
+    "changelog": "##### 📢 Mise à jour – v2.9.5 (27/12/2026)\n\n##### Ajouté\n- Accueil : section « Ma semaine » (prochaine réunion avec sa préparation, rendez-vous et attributions des 7 jours), masquable dans « Personnaliser »\n- Carte : « Autour de moi », liste triée par distance avec itinéraire ; distance affichée sur la fiche d'un repère\n- Carte : liste des adresses non placées, avec « Réessayer »\n- Calendrier du téléphone : ajout des réunions d'une assemblée (chaque semaine) ou d'un rendez-vous de l'agenda\n- Frères et sœurs : adresse affichée, appel et itinéraire en un tap\n\n##### Modifié\n- Culte : bloc de l'assemblée redessiné, avec la boussole pour l'itinéraire et « Dans 3 jours »\n- L'itinéraire utilise partout la boussole ; « ma position » a un viseur\n\n##### Corrigé\n- Carte : une adresse introuvable une fois n'est plus abandonnée pour toujours, et les compléments (bâtiment, étage…) ne bloquent plus la recherche\n- Texte coupé en bas des lignes de publication quand le titre tient sur deux lignes"
   },
   "resources": {
     "fonts": {
