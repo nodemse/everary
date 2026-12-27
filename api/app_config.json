@@ -3,51 +3,51 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "2.9.5",
+    "lastVersion": "2.9.6",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-9-5-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.5/everary-2-9-5-arm64-v8a.apk"
+          "name": "everary-2-9-6-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.6/everary-2-9-6-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-9-5-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.5/everary-2-9-5-armeabi-v7a.apk"
+          "name": "everary-2-9-6-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.6/everary-2-9-6-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-9-5-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.5/everary-2-9-5-x86_64.apk"
+          "name": "everary-2-9-6-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.6/everary-2-9-6-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-9-5.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.5/everary-2-9-5.msix",
+        "name": "everary-2-9-6.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.6/everary-2-9-6.msix",
         "setup": {
-          "name": "everary-2-9-5-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.5/everary-2-9-5-windows-setup.exe"
+          "name": "everary-2-9-6-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.6/everary-2-9-6-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-9-5-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.5/everary-2-9-5-windows-portable.exe"
+          "name": "everary-2-9-6-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.6/everary-2-9-6-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-9-5.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.5/everary-2-9-5.msix"
+          "name": "everary-2-9-6.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.6/everary-2-9-6.msix"
         }
       },
       "linux": {
-        "name": "everary-2-9-5.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.5/everary-2-9-5.AppImage"
+        "name": "everary-2-9-6.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.6/everary-2-9-6.AppImage"
       },
       "macos": {
-        "name": "everary-2-9-5.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.5/everary-2-9-5.dmg"
+        "name": "everary-2-9-6.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.6/everary-2-9-6.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.9.5 (27/12/2026)\n\n##### Ajouté\n- Accueil : section « Ma semaine » (prochaine réunion avec sa préparation, rendez-vous et attributions des 7 jours), masquable dans « Personnaliser »\n- Carte : « Autour de moi », liste triée par distance avec itinéraire ; distance affichée sur la fiche d'un repère\n- Carte : liste des adresses non placées, avec « Réessayer »\n- Calendrier du téléphone : ajout des réunions d'une assemblée (chaque semaine) ou d'un rendez-vous de l'agenda\n- Frères et sœurs : adresse affichée, appel et itinéraire en un tap\n\n##### Modifié\n- Culte : bloc de l'assemblée redessiné, avec la boussole pour l'itinéraire et « Dans 3 jours »\n- L'itinéraire utilise partout la boussole ; « ma position » a un viseur\n\n##### Corrigé\n- Carte : une adresse introuvable une fois n'est plus abandonnée pour toujours, et les compléments (bâtiment, étage…) ne bloquent plus la recherche\n- Texte coupé en bas des lignes de publication quand le titre tient sur deux lignes"
+    "changelog": "##### 📢 Mise à jour – v2.9.6 (27/12/2026)\n\n##### Ajouté\n- Vidéos : « Regarder maintenant », comme sur jw.org, enchaîne des vidéos des chaînes diffusées en continu (remplace « Lecture aléatoire »)\n- Agenda : partage d'un rendez-vous\n- Frères et sœurs : la recherche porte aussi sur l'adresse et le téléphone\n\n##### Corrigé\n- Lecture au hasard des vidéos : elle ne reprenait toujours que les 30 mêmes\n- Audio : chaque piste garde le bon fichier quand la liste en ligne diffère du catalogue\n- Phrases à l'envers : année de service, dernière visite, objectif d'heures, total des séances d'étude, versets et paragraphes, période d'un proclamateur, semaine non téléchargée et statut d'un bug\n- Textes coupés ou débordants sur la page Culte et la panoplie d'enseignant"
   },
   "resources": {
     "fonts": {
