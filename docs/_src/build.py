@@ -42,6 +42,7 @@ LANGS = {
         "hero_text": "La Bible, les publications, les vidéos, tes notes et ta prédication réunies au même endroit. Sur ton téléphone, ta tablette et ton ordinateur.",
         "hero_cta": f"Télécharger Everary {VERSION[:3]}",
         "hero_cta2": "Voir les fonctionnalités",
+        "hero_web": "Ouvrir dans le navigateur",
         "hero_note": "Gratuit, sans publicité. Android, Windows, macOS et Linux.",
         "disclaimer": "<strong>Application non officielle.</strong> Everary est un projet indépendant, sans affiliation ni approbation de Watch Tower Bible and Tract Society of Pennsylvania ou de jw.org. Les publications, vidéos, enregistrements audio et images restent la propriété de leurs détenteurs et proviennent de jw.org. Everary ne produit ni ne modifie aucun contenu spirituel : elle facilite l'accès aux ressources déjà disponibles.",
         "features_title": "Tout ce dont tu as besoin, au même endroit",
@@ -177,6 +178,7 @@ LANGS = {
         "hero_text": "The Bible, publications, videos, your notes and your ministry, all in one place. On your phone, your tablet and your computer.",
         "hero_cta": f"Download Everary {VERSION[:3]}",
         "hero_cta2": "See the features",
+        "hero_web": "Open in the browser",
         "hero_note": "Free, no ads. Android, Windows, macOS and Linux.",
         "disclaimer": "<strong>Unofficial app.</strong> Everary is an independent project, not affiliated with or endorsed by the Watch Tower Bible and Tract Society of Pennsylvania or jw.org. Publications, videos, audio recordings and images remain the property of their owners and come from jw.org. Everary does not create or change any spiritual content: it makes the resources already available easier to reach.",
         "features_title": "Everything you need, in one place",
@@ -471,6 +473,7 @@ def home_page(code, t):
         <p>{t['hero_text']}</p>
         <div class="heros-actions">
           <a class="bouton bouton-or" href="#telecharger">{t['hero_cta']}</a>
+          <a class="bouton bouton-ligne" href="../app/">{t['hero_web']}</a>
           <a class="bouton bouton-ligne" href="#fonctionnalites">{t['hero_cta2']}</a>
         </div>
         <p class="heros-note">{t['hero_note']}</p>

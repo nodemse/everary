@@ -5,8 +5,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-: "${EVERARY_PROXY:?Indiquer l’adresse du relais dans EVERARY_PROXY}"
-flutter build web --release --base-href /everary/app/ --dart-define=EVERARY_PROXY="$EVERARY_PROXY"
+[ -n "${EVERARY_PROXY:-}" ] || echo "Attention : sans EVERARY_PROXY, ni le catalogue ni les publications ne se chargeront."
+flutter build web --release --base-href /everary/app/ --dart-define=EVERARY_PROXY="${EVERARY_PROXY:-}"
 
 # CanvasKit vient du CDN de Flutter.
 rm -rf build/web/canvaskit build/web/flutter.js.map build/web/.last_build_id

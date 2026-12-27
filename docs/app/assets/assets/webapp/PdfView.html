@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta content="text/html" charset="UTF-8">
+  <meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="stylesheet" href="pdfjs/pdf_viewer.min.css" />
+  <link rel="stylesheet" href="PdfView.css" />
+</head>
+<body>
+  <div id="pdf-container">
+    <div id="viewer" class="pdfViewer"></div>
+  </div>
+
+  <!-- Menu contextuel -->
+  <div id="context-menu" class="context-menu">
+    <div class="context-menu-item" data-action="copy">Copier</div>
+    <div class="context-menu-item" data-action="share">Partager</div>
+  </div>
+
+  <!-- Scripts CLASSIQUES (pas type="module") : sous Windows (WebView2), une page file:// ne peut charger
+       ni module ES ni Worker. Le `export{...}` final de pdf.min.js et de pdf.worker.min.js (PDF.js 4.4.168)
+       a été retiré pour cette raison. Ils définissent globalThis.pdfjsLib et globalThis.pdfjsWorker ; quand
+       pdfjsWorker existe, PDF.js l'exécute sur la page au lieu de créer un Worker. -->
+  <script src="pdfjs/pdf.min.js"></script>
+  <script src="pdfjs/pdf.worker.min.js"></script>
+  <script src="PdfView.js"></script>
+</body>
+</html>
