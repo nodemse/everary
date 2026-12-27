@@ -1511,7 +1511,26 @@ class SignLanguageRepository {
           if (_mediaKey(e.attachment.media) != null) _mediaKey(e.attachment.media)!,
       };
 
-      for (final row in mediaRows) {
+      // Dans un même paragraphe, JW Library suit l'ordre des liens du texte (absent des anciennes publications)
+      final linkRows = await _safeQuery(db, '''
+        SELECT dm.MultimediaId AS MultimediaId, MIN(dh.SortPosition) AS SortPosition
+        FROM DocumentMultimedia dm
+        INNER JOIN Multimedia m ON m.MultimediaId = dm.MultimediaId
+        INNER JOIN Hyperlink h ON m.MepsLanguageIndex = h.MepsLanguageIndex AND m.KeySymbol IS h.KeySymbol
+          AND m.Track IS h.Track AND m.MepsDocumentId IS h.MepsDocumentId AND m.IssueTagNumber IS h.IssueTagNumber
+        INNER JOIN DocumentHyperlink dh ON dh.HyperlinkId = h.HyperlinkId AND dh.DocumentId = dm.DocumentId
+          AND dh.BeginParagraphOrdinal BETWEEN dm.BeginParagraphOrdinal AND dm.EndParagraphOrdinal
+        WHERE dm.DocumentId = ?
+        GROUP BY dm.MultimediaId
+      ''', [document.documentId]);
+      final linkOrder = {for (final row in linkRows) row['MultimediaId']: row['SortPosition'] as int? ?? 0};
+      final orderedMediaRows = [...mediaRows]..sort((a, b) {
+        final byParagraph = ((a['BeginOrdinal'] as int?) ?? 0).compareTo((b['BeginOrdinal'] as int?) ?? 0);
+        if (byParagraph != 0) return byParagraph;
+        return (linkOrder[a['MultimediaId']] ?? 1 << 30).compareTo(linkOrder[b['MultimediaId']] ?? 1 << 30);
+      });
+
+      for (final row in orderedMediaRows) {
         final map = Map<String, dynamic>.from(row);
 
         // Les médias sjjm ne sont jamais pris dans les médias
