@@ -3,47 +3,51 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "2.9.7",
+    "lastVersion": "2.9.8",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-9-7-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.7/everary-2-9-7-arm64-v8a.apk"
+          "name": "everary-2-9-8-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.8/everary-2-9-8-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-9-7-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.7/everary-2-9-7-armeabi-v7a.apk"
+          "name": "everary-2-9-8-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.8/everary-2-9-8-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-9-7-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.7/everary-2-9-7-x86_64.apk"
+          "name": "everary-2-9-8-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.8/everary-2-9-8-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-9-7.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.7/everary-2-9-7.msix",
+        "name": "everary-2-9-8.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.8/everary-2-9-8.msix",
         "setup": {
-          "name": "everary-2-9-7-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.7/everary-2-9-7-windows-setup.exe"
+          "name": "everary-2-9-8-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.8/everary-2-9-8-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-9-7-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.7/everary-2-9-7-windows-portable.exe"
+          "name": "everary-2-9-8-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.8/everary-2-9-8-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-9-7.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.7/everary-2-9-7.msix"
+          "name": "everary-2-9-8.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.8/everary-2-9-8.msix"
         }
       },
       "linux": {
-        "name": "everary-2-9-7.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.7/everary-2-9-7.AppImage"
+        "name": "everary-2-9-8.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.8/everary-2-9-8.AppImage"
+      },
+      "macos": {
+        "name": "everary-2-9-8.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.8/everary-2-9-8.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.9.7 (27/12/2026)\n\n- Recherche dans une publication comme dans JW Library : apostrophe « ’ », mot introuvable, début de mot avec « * », suggestions par fréquence\n- Recherche dans toutes les langues : japonais, chinois, thaï et autres écritures sans espaces, japonais tapé en lettres latines, accents ignorés comme dans JW Library\n- Notes de fin affichées sous leur paragraphe, dans le volet des notes\n- Recherche « dans le même paragraphe » : utilise le découpage en paragraphes de la publication\n- Surlignages : les signes « & », « < » et « > » sont comptés comme dans JW Library\n- Vidéos en langue des signes : les médias d'un paragraphe suivent l'ordre des liens du texte\n- Surlignages : les mots sont comptés comme dans JW Library (arabe, hindi, heures, plages de dates)\n- « Regarder maintenant » suit le programme de JW Library, au lieu d'un tirage au hasard\n- Version web (en préparation) : l'application démarre dans un navigateur"
+    "changelog": "##### 📢 Mise à jour – v2.9.8 (28/12/2026)\n\n- Recherche dans les versets et les articles : les bons mots sont mis en gras (fin du décalage)\n- « Regarder maintenant » : plus de message de chargement\n- Thèmes et couleurs : le champ Hex du sélecteur de couleur n'affiche plus d'erreur\n- Vidéos en langue des signes : trois recherches de vidéo corrigées"
   },
   "resources": {
     "fonts": {
