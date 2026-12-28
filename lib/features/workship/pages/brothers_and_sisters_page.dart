@@ -1,3 +1,4 @@
+import 'package:everary/app/services/congregation/contact_service.dart';
 import 'package:everary/core/utils/maps_utils.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:material_ui/material_ui.dart';
@@ -84,6 +85,13 @@ class _BrothersAndSistersPageState extends State<BrothersAndSistersPage> {
       _selectedIds.removeWhere((id) => !_persons.any((p) => p['PersonId'] == id));
       if (_selectedIds.isEmpty) _isSelectionMode = false;
     });
+  }
+
+  Future<void> _refreshFromContacts() async {
+    final count = await ContactService.refreshDirectory(_repository);
+    if (!mounted) return;
+    await _load();
+    showBottomMessage(i18n().contacts_refresh_done('$count'));
   }
 
   // --- Tri / filtres ---
@@ -501,6 +509,12 @@ class _BrothersAndSistersPageState extends State<BrothersAndSistersPage> {
                   icon: const Icon(JwIcons.globe_lands),
                   onPressed: (context) => showPage(const TerritoryMapPage(layers: {MapLayer.people})),
                 ),
+                if (supportsDeviceContacts())
+                  IconTextButton(
+                    text: i18n().contacts_refresh,
+                    icon: const Icon(JwIcons.arrows_circular),
+                    onPressed: (context) => _refreshFromContacts(),
+                  ),
                 IconTextButton(
                   icon: Icon(_hasFilters ? JwIcons.funnel__fill : JwIcons.funnel),
                   onPressed: (context) => _showSortFilterSheet(),

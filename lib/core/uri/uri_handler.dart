@@ -145,15 +145,8 @@ Future<void> handleUri(JwOrgUri uri, {BuildContext? currentContext, bool openInC
 
       if (media == null) return await _openOutside(uri);
 
-      if(media is Audio) {
-        media.showPlayer(context, initialPosition: startTime);
-      }
-      else {
-        if (!openInCurrentContext) {
-          GlobalKeyService.mainPageKey.currentState!.changeNavBarIndex(0, goToFirstPage: true);
-        }
-        media.showPlayer(context, initialPosition: startTime);
-      }
+      // Le lecteur s'ouvre PAR-DESSUS la page affichée : le retour y ramène (alerte info, article...).
+      media.showPlayer(context, initialPosition: startTime);
     }
     else if (uri.isDailyText) {
       final date = (uri.date == null || uri.date == 'today') ? DateTime.now() : DateTime.parse(uri.date!);

@@ -1,3 +1,4 @@
+import 'package:everary/core/utils/maps_utils.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:everary/data/services/calendar_export.dart';
 import 'package:intl/intl.dart';
@@ -204,8 +205,65 @@ class _AgendaPageState extends State<AgendaPage> {
     subtitle: [formatJwHubEventDates(event), event.location].where((s) => s.isNotEmpty).join(' · '),
     icon: event.isAssembly ? JwIcons.arena : JwIcons.calendar,
     dense: true,
-    onTap: () => showPage(const JwHubPage()),
+    onTap: () => _showHubEvent(context, event),
   );
+
+  /// Détail d'un événement de JW Hub, avec ce qu'on peut en faire.
+  Future<void> _showHubEvent(BuildContext context, JwHubEvent event) {
+    final dates = formatJwHubEventDates(event);
+    final details = [event.label, dates, event.location].where((s) => s.isNotEmpty).join('\n');
+    Widget action(IconData icon, String label, VoidCallback onTap) => Builder(
+      builder: (dialogContext) => ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: Icon(icon),
+        title: Text(label),
+        onTap: () {
+          Navigator.pop(dialogContext);
+          onTap();
+        },
+      ),
+    );
+    return showAppDialog<void>(
+      context: context,
+      titleText: event.label,
+      useHorizontalPadding: true,
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (event.title.isNotEmpty && event.title != event.label)
+              Text(event.title, style: const TextStyle(fontWeight: FontWeight.bold)),
+            const SizedBox(height: AppSpacing.s8),
+            SelectableText([dates, event.location].where((s) => s.isNotEmpty).join('\n')),
+            const SizedBox(height: AppSpacing.s8),
+            if (event.location.isNotEmpty) action(JwIcons.compass, i18n().terr_go, () => openDirections(event.location)),
+            action(
+              JwIcons.calendar,
+              i18n().cal_add,
+              () => exportToCalendar([
+                (
+                  uid: 'jwhub-${event.type}-${event.start.millisecondsSinceEpoch}',
+                  title: event.label,
+                  start: event.start,
+                  duration: event.isAllDay
+                      ? Duration(days: DateUtils.dateOnly(event.end).difference(DateUtils.dateOnly(event.start)).inDays + 1)
+                      : event.end.difference(event.start),
+                  location: event.location,
+                  weekly: false,
+                ),
+              ]),
+            ),
+            action(JwIcons.share, i18n().action_share, () => SharePlus.instance.share(ShareParams(text: details))),
+          ],
+        ),
+      ),
+      buttons: [
+        AppDialogButton(label: i18n().action_cancel_uppercase),
+        AppDialogButton(label: i18n().agenda_open_hub.toUpperCase(), onPressed: (_) => showPage(const JwHubPage())),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {

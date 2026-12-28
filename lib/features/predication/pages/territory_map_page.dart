@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/ui/app_dimens.dart';
@@ -22,15 +21,20 @@ import 'package:everary/shared/dialogs/app_dialogs.dart';
 import 'package:everary/shared/dialogs/everary_form.dart';
 import 'package:everary/shared/dialogs/messages.dart';
 import 'package:everary/shared/widgets/everary_ui.dart';
+import 'package:everary/shared/widgets/map_style.dart';
+import 'package:everary/app/services/congregation/congregation_service.dart';
+import 'package:everary/data/everary/secure_vault.dart';
+import 'package:everary/data/models/userdata/congregation.dart';
+import 'package:everary/shared/dialogs/congregation_details_dialog.dart';
+import 'package:everary/features/predication/pages/person_detail_page.dart';
 import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
 
-const String _userAgentPackage = 'app.nodemse.everary';
 const String _geocodeConsentKey = 'everary_geocode_consent';
 
 /// Ce que montre la carte d'ensemble.
 enum MapLayer { territories, people, halls }
 
-typedef _Place = ({String name, String address, LatLng point});
+typedef _Place = ({String name, String address, LatLng point, VoidCallback? more});
 
 /// Zone d'un territoire : liseré blanc puis trait vif, lisible sur toutes les teintes de la carte.
 List<Polygon> territoryPolygons(List<LatLng> points, {required bool done, String? label}) {
@@ -138,8 +142,15 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
   Future<void> _loadPlaces() async {
     final people = [
       for (final p in await PredicationRepository().getPersonsDirectory())
-        if ('${p['Address'] ?? ''}'.trim().isNotEmpty)
-          (name: '${p['FirstName'] ?? ''} ${p['LastName'] ?? ''}'.trim(), address: '${p['Address']}'.trim(), at: null as LatLng?),
+        // Coffre verrouillé : l'adresse est encore chiffrée, elle n'est ni affichée ni envoyée
+        if ('${p['Address'] ?? ''}'.trim().isNotEmpty && !SecureVault.isEncrypted('${p['Address']}'))
+          (
+            name: '${p['FirstName'] ?? ''} ${p['LastName'] ?? ''}'.trim(),
+            address: '${p['Address']}'.trim(),
+            at: null as LatLng?,
+            person: p['PersonId'] as int?,
+            hall: null as Congregation?,
+          ),
     ];
     final halls = [
       for (final c in await UserdataDatabase().getCongregations())
@@ -148,6 +159,8 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
             name: c.name,
             address: (c.address ?? '').trim(),
             at: c.latitude == null || c.longitude == null ? null as LatLng? : LatLng(c.latitude!, c.longitude!),
+            person: null as int?,
+            hall: c as Congregation?,
           ),
     ];
 
@@ -155,15 +168,15 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
 
     void show() {
       if (!mounted) return;
-      LatLng? position(({String name, String address, LatLng? at}) e) {
+      LatLng? position(({String name, String address, LatLng? at, int? person, Congregation? hall}) e) {
         if (e.at != null) return e.at;
         final found = geocoder.cached(e.address);
         return found == null ? null : LatLng(found.$1, found.$2);
       }
 
-      List<_Place> placed(List<({String name, String address, LatLng? at})> list) => [
+      List<_Place> placed(List<({String name, String address, LatLng? at, int? person, Congregation? hall})> list) => [
         for (final e in list)
-          if (position(e) case final point?) (name: e.name, address: e.address, point: point),
+          if (position(e) case final point?) (name: e.name, address: e.address, point: point, more: _moreAbout(e.person, e.hall)),
       ];
       setState(() {
         _people = placed(people);
@@ -190,6 +203,7 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
     if (missing.isEmpty || !mounted || !await _geocodeAllowed()) return;
     if (!mounted || !await hasInternetConnection(context: context)) return;
     _geocoding = true;
+    showBottomMessage(i18n().map_placing('${missing.length}'));
     for (final address in missing) {
       await geocoder.search(address);
       if (!mounted) return;
@@ -220,6 +234,15 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
     return ok == true;
   }
 
+  /// Fiche complète d'un frère, d'une sœur ou d'une salle.
+  VoidCallback? _moreAbout(int? personId, Congregation? hall) {
+    if (hall != null) {
+      return () => showCongregationDetailsDialog(context, details: CongregationDetails(congregation: hall), isAlreadyFavorite: true);
+    }
+    if (personId == null) return null;
+    return () => showPage(PersonDetailPage(personId: personId));
+  }
+
   /// Recadre la carte d'ensemble sur ce qui est affiché.
   void _fit() {
     final points = _allPoints;
@@ -241,6 +264,7 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
       content: Text('${place.address}\n${_distance(place.point)}'),
       buttons: [
         AppDialogButton(label: i18n().action_cancel_uppercase),
+        if (place.more != null) AppDialogButton(label: i18n().map_see_more.toUpperCase(), onPressed: (_) => place.more!()),
         AppDialogButton(
           label: i18n().terr_go.toUpperCase(),
           onPressed: (_) => openDirections('${place.point.latitude},${place.point.longitude}'),
@@ -339,12 +363,16 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
     final values = await showEveraryForm(
       context,
       title: i18n().terr_search_place,
-      fields: [FormFieldSpec('query', i18n().terr_search_info, required: true)],
+      fields: [FormFieldSpec('query', i18n().map_search_label, required: true)],
+      submitLabel: i18n().action_search_uppercase,
+      note: i18n().terr_search_info,
     );
     if (values == null || !mounted || !await hasInternetConnection(context: context)) return;
     final found = await GeocodingService.instance.search('${values['query']}');
     if (!mounted) return;
-    if (found == null) return showBottomMessage(i18n().terr_not_found);
+    if (found == null) {
+      return showBottomMessage(GeocodingService.instance.unreachable ? i18n().map_search_unreachable : i18n().terr_not_found);
+    }
     _userMoved = true;
     _controller.move(LatLng(found.$1, found.$2), 17);
   }
@@ -526,11 +554,7 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
                     onLongPress: (_, point) => _onLongPress(point),
                   ),
                   children: [
-                    TileLayer(
-                      urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                      userAgentPackageName: _userAgentPackage,
-                      maxZoom: 19,
-                    ),
+                    const MapBaseLayer(),
                     PolygonLayer(
                       polygons: [
                         for (final territory in _territories)
@@ -579,19 +603,7 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
                           Marker(point: _me!, width: 22, height: 22, child: const Icon(JwIcons.circle__fill, color: Color(0xFF1E88E5), size: 20)),
                       ],
                     ),
-                    Align(
-                      alignment: Alignment.bottomLeft,
-                      child: GestureDetector(
-                        onTap: () => launchUrl(Uri.parse('https://www.openstreetmap.org/copyright')),
-                        child: const ColoredBox(
-                          color: Color(0xB3FFFFFF),
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                            child: Text('© OpenStreetMap', style: TextStyle(fontSize: 11, color: Colors.black)),
-                          ),
-                        ),
-                      ),
-                    ),
+                    const MapCredit(),
                   ],
                 ),
                 if (widget.territoryGuid == null)
@@ -659,6 +671,7 @@ class _TerritoryMapPageState extends State<TerritoryMapPage> {
                         _button(JwIcons.compass, i18n().terr_go, () => openDirections(territoryDestination(single, _addresses))),
                       _button(JwIcons.magnifying_glass, i18n().terr_search_place, _search),
                       _button(Icons.format_list_bulleted, i18n().map_nearby, _showNearby),
+                      _button(Icons.layers_outlined, i18n().map_style_title, () => showMapStyleDialog(context)),
                       // Comme sur les cartes du téléphone : la flèche n'apparaît que carte tournée
                       if (_rotation % 360 != 0)
                         _button(
@@ -709,11 +722,7 @@ class TerritoryPlan extends StatelessWidget {
                   interactionOptions: const InteractionOptions(flags: InteractiveFlag.none),
                 ),
                 children: [
-                  TileLayer(
-                    urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                    userAgentPackageName: _userAgentPackage,
-                    maxZoom: 19,
-                  ),
+                  const MapBaseLayer(),
                   PolygonLayer(polygons: territoryPolygons(zone, done: isTerritoryDone(territory))),
                   MarkerLayer(
                     markers: [
@@ -733,16 +742,7 @@ class TerritoryPlan extends StatelessWidget {
                           ),
                     ],
                   ),
-                  const Align(
-                    alignment: Alignment.bottomLeft,
-                    child: ColoredBox(
-                      color: Color(0xB3FFFFFF),
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                        child: Text('© OpenStreetMap', style: TextStyle(fontSize: 11, color: Colors.black)),
-                      ),
-                    ),
-                  ),
+                  const MapCredit(tappable: false),
                 ],
               ),
               Positioned.fill(

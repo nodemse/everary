@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform;
 import 'package:everary/features/settings/personalization.dart';
 import 'dart:math';
 import 'dart:ui' as ui;
@@ -227,6 +228,15 @@ class AppDimensions {
 
   static double getAppBarHeight() {
     return isDesktop() ? kNavigationBarWidth : kToolbarHeight;
+  }
+
+  /// Fenêtre partagée (écran fractionné, fenêtre flottante) : l'app n'occupe qu'une partie de l'écran.
+  static bool isSplitWindow() {
+    final view = WidgetsBinding.instance.platformDispatcher.views.first;
+    if (defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.iOS) return false;
+    final screen = view.display.size;
+    final window = view.physicalSize;
+    return window.width * window.height < 0.8 * screen.width * screen.height;
   }
 
   static double getTopPadding() {

@@ -86,7 +86,7 @@ class WhatsNewItem {
       issueTagNumber: issueTagNumber,
       mepsDocumentId: mepsDocumentId,
     );
-    return built.isNotEmpty ? built : pageUrl;
+    return pageUrl.isNotEmpty ? pageUrl : built;
   }
 
   /// URL de l'image (reconstruite à partir du nom de fichier). Vide si pas d'image.

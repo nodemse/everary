@@ -354,6 +354,8 @@ class DocumentPageState extends State<DocumentPage>
   @override
   void didChangeMetrics() {
     if (!_controllerReady) return;
+    // En fenêtre partagée les barres restent fixes : les masquer recalculait toute la page à chaque fois (saccades)
+    if (AppDimensions.isSplitWindow()) controlsKey.currentState?.toggleOnScroll(true);
     // La rotation se termine en plusieurs temps (MediaQuery puis layout de la WebView) : deux passages
     _insetsTimer?.cancel();
     _insetsTimer2?.cancel();
@@ -382,6 +384,7 @@ class DocumentPageState extends State<DocumentPage>
     // Valeurs COURANTES lues sur la vue (et non figées à l'init) : en paysage, la barre d'état / les encoches changent
     final Map<String, dynamic> insets = {
       'keepSystemBars': WebViewSettingsService().keepSystemBars.value,
+      'splitWindow': AppDimensions.isSplitWindow(),
       'topPadding': AppDimensions.getTopPadding(),
       'bottomPadding': AppDimensions.getBottomPadding(),
       'appBarHeight': kToolbarHeight,
@@ -2434,6 +2437,7 @@ class DocumentPageState extends State<DocumentPage>
             'platform': getCurrentPlatform(),
 
             'isFullscreenMode': isFullscreenMode,
+            'splitWindow': AppDimensions.isSplitWindow(),
             'isReadingMode': webViewData.isReadingMode,
             'hideHighlights': webViewData.hideHighlights,
             'isBlockingHorizontallyMode':

@@ -2247,5 +2247,34 @@
   "home_prepared": "مُحضَّر بنسبة {percent}٪",
   "action_call": "اتصال",
   "video_latest_none": "لا يوجد فيديو جديد",
-  "video_watch_now": "شاهد الآن"
+  "video_watch_now": "شاهد الآن",
+  "map_style_title": "نوع الخريطة",
+  "map_style_standard": "عادية",
+  "map_style_relief": "تضاريس",
+  "map_style_detailed": "مفصّلة",
+  "map_style_cycle": "للدراجات",
+  "map_style_satellite": "قمر صناعي (فرنسا)",
+  "map_dark_title": "خريطة داكنة",
+  "map_dark_auto": "مثل التطبيق",
+  "map_dark_on": "دائمًا",
+  "map_dark_off": "أبدًا",
+  "map_see_more": "عرض المزيد",
+  "map_search_label": "عنوان أو مكان",
+  "map_search_unreachable": "‏OpenStreetMap لا يستجيب. تحقّق من الاتصال ثم أعد المحاولة.",
+  "map_placing": "جارٍ وضع {count} من العناوين على الخريطة…",
+  "cong_refresh_all": "تحديث الكل",
+  "contacts_refresh": "التحديث من جهات الاتصال",
+  "contacts_refresh_done": "السجلات المحدّثة: {count}",
+  "agenda_open_hub": "فتح JW Hub",
+  "notif_update_title": "تحديث Everary",
+  "notif_update_body": "الإصدار {version} متوفر",
+  "@notif_update_body": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "notif_update_setting": "تحديثات التطبيق",
+  "notif_update_setting_sub": "إشعار بالإصدار الجديد حتى والتطبيق مغلق"
 }

@@ -7522,4 +7522,78 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get video_watch_now => 'Watch now';
+
+  @override
+  String get map_style_title => 'Type de carte';
+
+  @override
+  String get map_style_standard => 'Plan';
+
+  @override
+  String get map_style_relief => 'Relief';
+
+  @override
+  String get map_style_detailed => 'Plan détaillé';
+
+  @override
+  String get map_style_cycle => 'Vélo';
+
+  @override
+  String get map_style_satellite => 'Satellite (France)';
+
+  @override
+  String get map_dark_title => 'Carte sombre';
+
+  @override
+  String get map_dark_auto => 'Comme l\'application';
+
+  @override
+  String get map_dark_on => 'Toujours';
+
+  @override
+  String get map_dark_off => 'Jamais';
+
+  @override
+  String get map_see_more => 'Voir plus';
+
+  @override
+  String get map_search_label => 'Adresse ou lieu';
+
+  @override
+  String get map_search_unreachable =>
+      'OpenStreetMap ne répond pas. Vérifiez la connexion puis réessayez.';
+
+  @override
+  String map_placing(String count) {
+    return 'Placement de $count adresses sur la carte…';
+  }
+
+  @override
+  String get cong_refresh_all => 'Tout actualiser';
+
+  @override
+  String get contacts_refresh => 'Actualiser depuis les contacts';
+
+  @override
+  String contacts_refresh_done(String count) {
+    return 'Fiches mises à jour : $count';
+  }
+
+  @override
+  String get agenda_open_hub => 'Ouvrir JW Hub';
+
+  @override
+  String get notif_update_title => 'Mise à jour d’Everary';
+
+  @override
+  String notif_update_body(String version) {
+    return 'La version $version est disponible';
+  }
+
+  @override
+  String get notif_update_setting => 'Mises à jour de l’application';
+
+  @override
+  String get notif_update_setting_sub =>
+      'Être prévenu d’une nouvelle version, même application fermée';
 }

@@ -2171,7 +2171,13 @@
   "set_seek_forward": "Forward button step",
   "set_sleep_timer": "Sleep timer",
   "set_sleep_until": "Stops at {time}",
-  "@set_sleep_until": {"placeholders": {"time": {"type": "String"}}},
+  "@set_sleep_until": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "set_greeting": "Greeting on Home",
   "set_hello_day": "Hello",
   "set_hello_evening": "Good evening",
@@ -2234,5 +2240,34 @@
   "home_prepared": "{percent}% prepared",
   "action_call": "Call",
   "video_latest_none": "No new video available",
-  "video_watch_now": "Watch now"
+  "video_watch_now": "Watch now",
+  "map_style_title": "Map type",
+  "map_style_standard": "Standard",
+  "map_style_relief": "Terrain",
+  "map_style_detailed": "Detailed",
+  "map_style_cycle": "Cycling",
+  "map_style_satellite": "Satellite (France)",
+  "map_dark_title": "Dark map",
+  "map_dark_auto": "Same as the app",
+  "map_dark_on": "Always",
+  "map_dark_off": "Never",
+  "map_see_more": "See more",
+  "map_search_label": "Address or place",
+  "map_search_unreachable": "OpenStreetMap is not responding. Check your connection and try again.",
+  "map_placing": "Placing {count} addresses on the map…",
+  "cong_refresh_all": "Refresh all",
+  "contacts_refresh": "Update from contacts",
+  "contacts_refresh_done": "Records updated: {count}",
+  "agenda_open_hub": "Open JW Hub",
+  "notif_update_title": "Everary update",
+  "notif_update_body": "Version {version} is available",
+  "@notif_update_body": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "notif_update_setting": "App updates",
+  "notif_update_setting_sub": "Be told about a new version, even when the app is closed"
 }

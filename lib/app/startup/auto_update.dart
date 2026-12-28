@@ -72,11 +72,11 @@ class EveraryAutoUpdater {
       final currentVersion = (await PackageInfo.fromPlatform()).version;
       final download = await _resolveDownload(app);
 
-      final bool hasNewer = app.lastVersion.isNotEmpty && _isNewerVersion(app.lastVersion, currentVersion);
+      final bool hasNewer = app.lastVersion.isNotEmpty && isNewerVersion(app.lastVersion, currentVersion);
 
       if (hasNewer && download != null) {
         final bool forced = app.mandatory ||
-            (app.minSupportedVersion.isNotEmpty && _isNewerVersion(app.minSupportedVersion, currentVersion));
+            (app.minSupportedVersion.isNotEmpty && isNewerVersion(app.minSupportedVersion, currentVersion));
 
         // Toutes les nouveautés entre la version installée et la dernière (ex. 2.1.4 -> 2.1.6 :
         // 2.1.5 ET 2.1.6). Repli sur le changelog de l'API si le CHANGELOG.md est injoignable.
@@ -230,10 +230,10 @@ class EveraryAutoUpdater {
     for (final r in releases) {
       final v = (r['version'] as String?) ?? '';
       if (v.isEmpty) continue;
-      if (_isNewerVersion(v, toInclusive)) continue;
+      if (isNewerVersion(v, toInclusive)) continue;
       final inRange = (fromExclusive == null || fromExclusive.isEmpty)
           ? v == toInclusive
-          : _isNewerVersion(v, fromExclusive);
+          : isNewerVersion(v, fromExclusive);
       if (!inRange) continue;
       final ts = DateTime.tryParse((r['timestamp'] as String?) ?? '');
       final date = ts == null
@@ -245,7 +245,7 @@ class EveraryAutoUpdater {
     return parts.join('\n\n');
   }
 
-  static bool _isNewerVersion(String newV, String oldV) {
+  static bool isNewerVersion(String newV, String oldV) {
     final newParts = newV.split('.').map((e) => int.tryParse(e) ?? 0).toList();
     final oldParts = oldV.split('.').map((e) => int.tryParse(e) ?? 0).toList();
     final length = newParts.length > oldParts.length ? newParts.length : oldParts.length;

@@ -323,8 +323,8 @@ class _CongregationsPageState extends State<CongregationsPage> {
             onPressed: (anchorContext) => showPage(const TerritoryMapPage(layers: {MapLayer.halls})),
           ),
           IconTextButton(
-            text: '',
-            icon: const Icon(JwIcons.cloud_arrow_down),
+            text: i18n().cong_refresh_all,
+            icon: const Icon(JwIcons.arrows_circular),
             onPressed: (anchorContext) => _updateAllCongregations(),
           ),
         ],

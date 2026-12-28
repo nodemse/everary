@@ -1,3 +1,4 @@
+import 'package:everary/app/services/system/desktop_update_watcher.dart';
 import 'package:everary/features/jwhub/jwhub_service.dart';
 import 'package:everary/features/predication/pages/agenda_notifications.dart';
 import 'package:everary/app/services/system/background_checks.dart';
@@ -164,10 +165,12 @@ class MainPageState extends State<MainPage> {
     _checkPendingNotification();
     // « J'aime » et commentaires du forum (après le démarrage : Supabase doit être initialisé)
     Future<void>.delayed(const Duration(seconds: 4), FeedbackNotifier.instance.start);
-    // Android : les mêmes nouvelles sont vérifiées application fermée
+    // Les mêmes nouvelles sont vérifiées application fermée
     Future<void>.delayed(const Duration(seconds: 8), () async {
       await NotificationService().requestPermissionOnce();
       await BackgroundChecks.schedule();
+      // Windows et Linux : la nouvelle version est signalée application fermée
+      await DesktopUpdateWatcher.sync(enabled: BackgroundChecks.enabled(BackgroundChecks.updatesKey));
       // Les événements JW Hub sont rappelés dès qu'ils sont lus ou actualisés
       JwHubService.instance.addListener(AgendaNotifications.reschedule);
       await AgendaNotifications.reschedule();

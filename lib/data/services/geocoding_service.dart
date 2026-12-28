@@ -60,8 +60,19 @@ class GeocodingService {
 
   void retry() => _failed.clear();
 
+  /// La dernière recherche n'a pas pu joindre OpenStreetMap (réseau coupé ou service refusé).
+  bool unreachable = false;
+
+  /// Coffre verrouillé : la position reste en mémoire pour cette fois, sans être écrite en clair.
+  Future<void> _remember() async {
+    try {
+      await AppSharedPreferences().sharedPreferences.setString(_key, SensitiveFields.seal(jsonEncode(_entries))!);
+    } catch (_) {}
+  }
+
   Future<Coordinates?> search(String address) async {
     var offline = false;
+    unreachable = false;
     for (final variant in addressVariants(address)) {
       // Règle d'usage d'OpenStreetMap : une recherche par seconde au plus
       final wait = const Duration(milliseconds: 1100) - DateTime.now().difference(_lastRequest);
@@ -71,18 +82,24 @@ class GeocodingService {
         final response = await Dio().get<List<dynamic>>(
           'https://nominatim.openstreetmap.org/search',
           queryParameters: {'q': variant, 'format': 'json', 'limit': 1},
-          options: Options(headers: {'User-Agent': 'Everary'}),
+          // Règle d'usage de Nominatim : un nom d'application et un moyen de la contacter
+          options: Options(
+            headers: {'User-Agent': 'Everary (https://github.com/nodemse/everary)'},
+            connectTimeout: const Duration(seconds: 10),
+            receiveTimeout: const Duration(seconds: 10),
+          ),
         );
         final first = response.data?.firstOrNull as Map?;
         if (first == null) continue;
         final found = (double.parse('${first['lat']}'), double.parse('${first['lon']}'));
         _entries[address] = [found.$1, found.$2];
-        await AppSharedPreferences().sharedPreferences.setString(_key, SensitiveFields.seal(jsonEncode(_entries))!);
+        await _remember();
         return found;
       } catch (_) {
         offline = true;
       }
     }
+    unreachable = offline;
     if (!offline) _failed.add(address);
     return null;
   }

@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.9.9 (28/12/2026)](#v299-28122026)
 - [v2.9.8 (28/12/2026)](#v298-28122026)
 - [v2.9.7 (27/12/2026)](#v297-27122026)
 - [v2.9.6 (27/12/2026)](#v296-27122026)
@@ -112,6 +113,17 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.9.9 (28/12/2026)
+
+- Nouveau : notification quand une mise à jour d'Everary est disponible, même application fermée (Android, Windows, Linux)
+- Carte : choix du type de carte et du mode sombre, bouton « Voir plus » sur une fiche, recherche de lieu réparée, adresses des frères et sœurs placées sur la carte
+- Frères et sœurs : actualiser adresses, téléphones et e-mails depuis les contacts du téléphone
+- Agenda : toucher un événement affiche son détail
+- Accueil : « Ma semaine » sous « Reprendre la lecture » ; « Notre sélection » ouvre le bon article ; vignette vidéo dans les articles, qui ouvre le lecteur
+- Alerte info : texte sélectionnable, et le retour depuis une vidéo revient sur l'alerte
+- Écran partagé : les barres ne bougent plus pendant le défilement
+- Congrégations : bouton « Tout actualiser » avec son icône
 
 ## v2.9.8 (28/12/2026)
 - Recherche dans les versets et les articles : les bons mots sont mis en gras (fin du décalage)

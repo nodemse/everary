@@ -41,6 +41,8 @@ Future<Map<String, dynamic>?> showEveraryForm(
   BuildContext context, {
   required String title,
   required List<FormFieldSpec> fields,
+  String? submitLabel,
+  String? note,
 }) async {
   final values = <String, dynamic>{
     for (final f in fields) f.key: f.initial ?? (f.kind == FieldKind.toggle ? false : ''),
@@ -69,6 +71,7 @@ Future<Map<String, dynamic>?> showEveraryForm(
                   padding: const EdgeInsets.only(bottom: AppSpacing.s12),
                   child: _buildField(context, field, values, controllers, setState),
                 ),
+              if (note != null) Text(note, style: Theme.of(context).textTheme.bodySmall),
             ],
           ),
         ),
@@ -77,7 +80,7 @@ Future<Map<String, dynamic>?> showEveraryForm(
     buttons: [
       AppDialogButton(label: i18n().action_cancel_uppercase, result: false),
       AppDialogButton(
-        label: i18n().everary_save_uppercase,
+        label: submitLabel ?? i18n().everary_save_uppercase,
         closeDialog: false,
         onPressed: (ctx) {
           if (formKey.currentState?.validate() ?? false) Navigator.pop(ctx, true);

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:html/dom.dart' show Element;
+import 'package:html/dom.dart' as dom;
 import 'package:html/parser.dart' show parse, parseFragment;
 
 import 'package:everary/core/api/jw_api.dart';
@@ -310,10 +311,16 @@ class JwOrgClient {
     if (statusCode < 200 || statusCode >= 300) {
       throw JwOrgException('HTTP $statusCode : $url');
     }
+    // 202 sans contenu : jw.org demande une vérification anti-robot que seul un navigateur peut passer
+    if (statusCode == 202) {
+      throw JwOrgException('jw.org demande une vérification, réessayez plus tard ou ouvrez la page dans le navigateur');
+    }
 
     final html = response.data?.toString() ?? '';
     // Lien « finder » inconnu : jw.org répond avec son accueil, ce n'est pas l'article demandé
-    if (url.path == '/finder' && url.queryParameters.containsKey('pub') && isJwOrgHomePage(parse(html))) {
+    if (url.path == '/finder' &&
+        (url.queryParameters.containsKey('pub') || url.queryParameters.containsKey('docid')) &&
+        isJwOrgHomePage(parse(html))) {
       throw JwOrgException('Publication absente de jw.org : $url');
     }
 
@@ -322,6 +329,47 @@ class JwOrgClient {
       path: path,
       url: url,
     );
+  }
+
+  /// Les vidéos d'une page jw.org sont chargées par ses scripts : on n'en garde que la vignette, au même
+  /// format que sur WOL, pour l'ouvrir dans le lecteur de l'application.
+  static void _insertVideoCovers(dom.Document document, Element content) {
+    final seen = <String>{};
+    final covers = <Element>[];
+    for (final video in document.querySelectorAll('.jsIncludeVideo[data-jsonurl]')) {
+      final query = Uri.tryParse(video.attributes['data-jsonurl'] ?? '')?.queryParameters ?? const {};
+      final link = Uri(
+        scheme: 'webpubvid',
+        host: '',
+        queryParameters: {
+          for (final key in ['pub', 'issue', 'docid', 'track', 'langwritten'])
+            if ((query[key] ?? '').isNotEmpty) key: query[key]!,
+        },
+      ).toString();
+      final poster = video.attributes['data-poster'] ?? '';
+      if (poster.isEmpty || !(query.containsKey('pub') || query.containsKey('docid')) || !seen.add(link)) continue;
+      covers.add(
+        Element.tag('a')
+          ..attributes['data-video'] = link
+          ..append(
+            Element.tag('img')
+              ..classes.add('video-cover')
+              ..attributes['src'] = poster
+              ..attributes['style'] = 'width:100%',
+          ),
+      );
+    }
+    // Le lecteur et sa liste de formats sont inutiles : seule la vignette reste
+    for (final player in content.querySelectorAll('.jsIncludeVideo, .jsVideoPoster')) {
+      player.remove();
+    }
+    if (covers.isEmpty) return;
+    final holder = Element.tag('div')..classes.add('jwVideoCovers');
+    covers.forEach(holder.append);
+    final header = content.querySelector('header');
+    final parent = header?.parent ?? content;
+    final next = header == null ? content.nodes.firstOrNull : parent.nodes.skip(parent.nodes.indexOf(header) + 1).firstOrNull;
+    parent.insertBefore(holder, next);
   }
 
   /// Convertit la page JW.ORG en contenu compatible avec l'enveloppe du lecteur WOL.
@@ -516,6 +564,8 @@ class JwOrgClient {
     )) {
       element.remove();
     }
+
+    _insertVideoCovers(document, content);
 
     final bibleHtmlApis = <String, String>{};
     final pageConfig = document.querySelector('#pageConfig');

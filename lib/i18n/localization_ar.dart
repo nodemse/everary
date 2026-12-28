@@ -7427,4 +7427,78 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get video_watch_now => 'شاهد الآن';
+
+  @override
+  String get map_style_title => 'نوع الخريطة';
+
+  @override
+  String get map_style_standard => 'عادية';
+
+  @override
+  String get map_style_relief => 'تضاريس';
+
+  @override
+  String get map_style_detailed => 'مفصّلة';
+
+  @override
+  String get map_style_cycle => 'للدراجات';
+
+  @override
+  String get map_style_satellite => 'قمر صناعي (فرنسا)';
+
+  @override
+  String get map_dark_title => 'خريطة داكنة';
+
+  @override
+  String get map_dark_auto => 'مثل التطبيق';
+
+  @override
+  String get map_dark_on => 'دائمًا';
+
+  @override
+  String get map_dark_off => 'أبدًا';
+
+  @override
+  String get map_see_more => 'عرض المزيد';
+
+  @override
+  String get map_search_label => 'عنوان أو مكان';
+
+  @override
+  String get map_search_unreachable =>
+      '‏OpenStreetMap لا يستجيب. تحقّق من الاتصال ثم أعد المحاولة.';
+
+  @override
+  String map_placing(String count) {
+    return 'جارٍ وضع $count من العناوين على الخريطة…';
+  }
+
+  @override
+  String get cong_refresh_all => 'تحديث الكل';
+
+  @override
+  String get contacts_refresh => 'التحديث من جهات الاتصال';
+
+  @override
+  String contacts_refresh_done(String count) {
+    return 'السجلات المحدّثة: $count';
+  }
+
+  @override
+  String get agenda_open_hub => 'فتح JW Hub';
+
+  @override
+  String get notif_update_title => 'تحديث Everary';
+
+  @override
+  String notif_update_body(String version) {
+    return 'الإصدار $version متوفر';
+  }
+
+  @override
+  String get notif_update_setting => 'تحديثات التطبيق';
+
+  @override
+  String get notif_update_setting_sub =>
+      'إشعار بالإصدار الجديد حتى والتطبيق مغلق';
 }

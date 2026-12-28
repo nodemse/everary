@@ -783,6 +783,7 @@ class ArticlesWidgetState extends State<ArticlesWidget> {
           type: article.type,
           keySymbol: article.keySymbol,
           issueTagNumber: article.issueTagNumber,
+          hasVideo: article.hasVideo,
         );
       },
       style: ElevatedButton.styleFrom(

@@ -1634,7 +1634,13 @@
   "message_jwpub_unofficial_signature_no_signature": "Cette publication n'a pas pu être vérifiée comme provenant officiellement de JW. Voulez-vous quand même l'importer ?",
   "message_jwpub_unofficial_signature_invalid": "Cette publication n'est pas reconnue comme officielle : elle a peut-être été modifiée depuis sa publication d'origine. Voulez-vous quand même l'importer ?",
   "everary_delete_confirm": "Supprimer « {name} » ? Cette action est irréversible.",
-  "@everary_delete_confirm": {"placeholders": {"name": {"type": "String"}}},
+  "@everary_delete_confirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "everary_field_required": "Champ obligatoire",
   "everary_save_uppercase": "ENREGISTRER",
   "everary_save": "Enregistrer",
@@ -1645,9 +1651,21 @@
   "terr_notes": "Notes",
   "terr_available": "Disponible",
   "terr_out": "En cours depuis le {date}",
-  "@terr_out": {"placeholders": {"date": {"type": "String"}}},
+  "@terr_out": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "terr_due": "À rendre avant le {date}",
-  "@terr_due": {"placeholders": {"date": {"type": "String"}}},
+  "@terr_due": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "terr_assignee": "Attribué à",
   "terr_checkout": "Sortir le territoire",
   "terr_return": "Marquer comme rendu",
@@ -1656,9 +1674,30 @@
   "terr_returned_date": "Date de retour",
   "terr_history": "Historique",
   "terr_history_line": "{name} — du {from} au {to}",
-  "@terr_history_line": {"placeholders": {"name": {"type": "String"}, "from": {"type": "String"}, "to": {"type": "String"}}},
+  "@terr_history_line": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
   "terr_history_open": "{name} — depuis le {from}",
-  "@terr_history_open": {"placeholders": {"name": {"type": "String"}, "from": {"type": "String"}}},
+  "@terr_history_open": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      }
+    }
+  },
   "terr_map": "Carte",
   "terr_all_map": "Carte de tous les territoires",
   "terr_photo_add": "Ajouter une photo du plan",
@@ -1677,10 +1716,25 @@
   "terr_status_revisit": "À revisiter",
   "terr_status_no": "Ne pas visiter",
   "terr_progress": "{done} / {total} adresses faites",
-  "@terr_progress": {"placeholders": {"done": {"type": "String"}, "total": {"type": "String"}}},
+  "@terr_progress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "terr_count_one": "1 adresse",
   "terr_count_other": "{count} adresses",
-  "@terr_count_other": {"placeholders": {"count": {"type": "String"}}},
+  "@terr_count_other": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "terr_reset": "Réinitialiser les statuts",
   "terr_to_visit": "Créer une nouvelle visite",
   "terr_visit_created": "Nouvelle visite créée",
@@ -1727,7 +1781,13 @@
   "let_mark_follow": "À relancer",
   "let_mark_draft": "Repasser en brouillon",
   "let_sent_on": "Déposée le {date}",
-  "@let_sent_on": {"placeholders": {"date": {"type": "String"}}},
+  "@let_sent_on": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "let_all": "Toutes",
   "let_scan_link": "Scannez pour en savoir plus",
   "let_tpl_visit_name": "Première lettre",
@@ -1784,20 +1844,47 @@
   "rp_start": "Date de début",
   "rp_today": "Lecture du jour",
   "rp_day": "Jour {n}",
-  "@rp_day": {"placeholders": {"n": {"type": "String"}}},
+  "@rp_day": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "rp_read": "Lire",
   "rp_mark": "Marquer comme lu",
   "rp_done": "Plan terminé, bravo !",
   "rp_late": "{n} jour(s) de retard",
-  "@rp_late": {"placeholders": {"n": {"type": "String"}}},
+  "@rp_late": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "rp_ahead": "{n} jour(s) d’avance",
-  "@rp_ahead": {"placeholders": {"n": {"type": "String"}}},
+  "@rp_ahead": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "rp_on_time": "À jour",
   "rp_active": "Plan actif (notification)",
   "rp_set_active": "Utiliser pour la notification",
   "rp_restart": "Recommencer",
   "rp_progress": "{done} sur {total} jours",
-  "@rp_progress": {"placeholders": {"done": {"type": "String"}, "total": {"type": "String"}}},
+  "@rp_progress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "rp_no_bible": "Téléchargez d’abord une Bible",
   "mem_title": "Mémorisation",
   "mem_subtitle": "Apprendre des versets par cœur",
@@ -1806,10 +1893,22 @@
   "mem_reference": "Référence (ex. : Jean 3:16)",
   "mem_bad_reference": "Référence non reconnue",
   "mem_review": "Réviser ({n})",
-  "@mem_review": {"placeholders": {"n": {"type": "String"}}},
+  "@mem_review": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "mem_review_all": "Tout réviser",
   "mem_next": "Prochaine révision : {date}",
-  "@mem_next": {"placeholders": {"date": {"type": "String"}}},
+  "@mem_next": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "mem_due": "À réviser",
   "mem_cards": "Carte",
   "mem_blanks": "Texte à trous",
@@ -1866,11 +1965,23 @@
   "prep_title": "Préparer les réunions",
   "prep_subtitle": "La semaine sur un seul écran",
   "prep_percent": "{n} % préparé",
-  "@prep_percent": {"placeholders": {"n": {"type": "String"}}},
+  "@prep_percent": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "prep_open": "Ouvrir",
   "prep_none": "Le contenu de cette semaine n’est pas téléchargé. Ouvrez l’onglet Réunions pour le télécharger.",
   "prep_week_total": "Semaine préparée à {n} %",
-  "@prep_week_total": {"placeholders": {"n": {"type": "String"}}},
+  "@prep_week_total": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "stats_title": "Statistiques d’étude",
   "stats_subtitle": "Temps de lecture, séries et objectif",
   "stats_today": "Aujourd’hui",
@@ -1879,10 +1990,22 @@
   "stats_streak": "Série en cours",
   "stats_best": "Meilleure série",
   "stats_days": "{n} j",
-  "@stats_days": {"placeholders": {"n": {"type": "String"}}},
+  "@stats_days": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "stats_goal": "Objectif quotidien",
   "stats_minutes": "{n} min",
-  "@stats_minutes": {"placeholders": {"n": {"type": "String"}}},
+  "@stats_minutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "tm_title": "Chrono de prédication",
   "tm_subtitle": "Compter son temps et l’ajouter au rapport",
   "tm_start": "Démarrer",
@@ -1922,7 +2045,13 @@
   "ag_lead_evening": "La veille à 19 h",
   "ag_lead_both": "Les deux",
   "ag_notif_with": "Avec {names}",
-  "@ag_notif_with": {"placeholders": {"names": {"type": "String"}}},
+  "@ag_notif_with": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "pr_title": "Présentations",
   "pr_subtitle": "Préparer ce que vous montrerez à chaque personne",
   "pr_new": "Nouvelle présentation",
@@ -1954,9 +2083,24 @@
   "as_lesson": "Leçon",
   "as_prep": "Notes de préparation",
   "as_time": "{date} à {time}",
-  "@as_time": {"placeholders": {"date": {"type": "String"}, "time": {"type": "String"}}},
+  "@as_time": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "as_around": "Passage vers {time}",
-  "@as_around": {"placeholders": {"time": {"type": "String"}}},
+  "@as_around": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "as_no_congregation": "Indiquez le jour et l’heure de la réunion de semaine dans votre assemblée",
   "as_timer": "Minuteur",
   "as_empty": "Aucune attribution à venir.",
@@ -1965,7 +2109,13 @@
   "as_program_sub": "Heures estimées d’après le cahier de la semaine",
   "as_program_none": "Le cahier de cette semaine n’est pas téléchargé",
   "as_reminder_body": "Attribution le {date}",
-  "@as_reminder_body": {"placeholders": {"date": {"type": "String"}}},
+  "@as_reminder_body": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "an_title": "Cahier d’assemblée",
   "an_subtitle": "Notes par discours et bilan",
   "an_new_event": "Nouvelle assemblée",
@@ -2019,7 +2169,13 @@
   "qs_hint": "Jean 3:16, publication, fonction…",
   "qs_verse": "Ouvrir le verset",
   "qs_everywhere": "Rechercher « {query} » partout",
-  "@qs_everywhere": {"placeholders": {"query": {"type": "String"}}},
+  "@qs_everywhere": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
   "qs_feature": "Fonction",
   "prep_resume": "Reprendre là où j’en suis",
   "rp_six_months": "Bible entière en 6 mois",
@@ -2051,7 +2207,13 @@
   "rp_personal_ref": "Verset (ex. Genèse 3:1)",
   "rp_personal_invalid": "Référence non reconnue",
   "rp_personal_next": "Prochaine lecture : {ref}",
-  "@rp_personal_next": {"placeholders": {"ref": {"type": "String"}}},
+  "@rp_personal_next": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
   "rp_finish_here": "Finir à ce verset",
   "rp_finish_verse": "Dernier verset lu",
   "mem_suggestions": "Versets très connus à apprendre",
@@ -2091,7 +2253,13 @@
   "tts_voice_subtitle": "La voix utilisée quand un texte n'a pas d'audio",
   "tts_voice_default": "Voix du système",
   "tts_voice_number": "Voix {n}",
-  "@tts_voice_number": {"placeholders": {"n": {"type": "String"}}},
+  "@tts_voice_number": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "tts_no_voice": "Aucune voix installée pour cette langue. Ajoutez-en dans les réglages de votre appareil.",
   "tts_sample": "Voici la voix qui lira vos textes.",
   "mem_quiz": "Quiz",
@@ -2099,7 +2267,13 @@
   "mem_next_card": "Suivant",
   "mem_good": "Bonne réponse !",
   "mem_wrong": "C'était {ref}",
-  "@mem_wrong": {"placeholders": {"ref": {"type": "String"}}},
+  "@mem_wrong": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
   "layout_reading": "Lecture de la Bible",
   "w_reading_title": "Lecture de la Bible",
   "w_reading_desc": "Le prochain passage à lire, en un toucher",
@@ -2111,7 +2285,16 @@
   "quiz_hard": "Difficile",
   "quiz_mine": "Mes versets",
   "quiz_score": "{good} bonnes sur {total}",
-  "@quiz_score": {"placeholders": {"good": {"type": "String"}, "total": {"type": "String"}}},
+  "@quiz_score": {
+    "placeholders": {
+      "good": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "quiz_empty": "Téléchargez une Bible ou ajoutez des versets à mémoriser.",
   "qs_person": "Personne",
   "qs_tag": "Catégorie",
@@ -2134,7 +2317,13 @@
   "plan_add_media": "Une vidéo ou un audio",
   "plan_schedule": "Prévoir une date",
   "plan_planned": "Prévu le {date}",
-  "@plan_planned": {"placeholders": {"date": {"type": "String"}}},
+  "@plan_planned": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "history_reopen_impossible": "Rouvrez cet article depuis JW Documents.",
   "bk_destination": "Enregistrer sur",
   "bk_on_device": "Cet appareil",
@@ -2151,7 +2340,16 @@
   "prep_reminder_subtitle": "La veille à 19 h, si la préparation n'est pas terminée",
   "prep_reminder_no_days": "Renseignez les jours de réunion de votre assemblée pour recevoir ce rappel",
   "prep_reminder_body": "{meeting} demain : préparé à {percent} %",
-  "@prep_reminder_body": {"placeholders": {"meeting": {"type": "String"}, "percent": {"type": "String"}}},
+  "@prep_reminder_body": {
+    "placeholders": {
+      "meeting": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "col_reorder": "Réorganiser",
   "perso_section_appearance": "Apparence",
   "perso_section_lists": "Listes",
@@ -2214,7 +2412,13 @@
   "set_seek_forward": "Bouton avance : durée du saut",
   "set_sleep_timer": "Minuterie d’arrêt",
   "set_sleep_until": "Arrêt à {time}",
-  "@set_sleep_until": {"placeholders": {"time": {"type": "String"}}},
+  "@set_sleep_until": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "set_greeting": "Salutation sur l’accueil",
   "set_hello_day": "Bonjour",
   "set_hello_evening": "Bonsoir",
@@ -2269,16 +2473,77 @@
   "day_today": "Aujourd'hui",
   "day_tomorrow": "Demain",
   "day_in": "Dans {days} jours",
-  "@day_in": {"placeholders": {"days": {"type": "String"}}},
+  "@day_in": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
   "cal_add": "Ajouter à mon calendrier",
   "cal_add_meetings": "Ajouter les réunions au calendrier",
   "map_nearby": "Autour de moi",
   "map_unplaced": "Adresses non placées : {count}",
-  "@map_unplaced": {"placeholders": {"count": {"type": "String"}}},
+  "@map_unplaced": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "home_week": "Ma semaine",
   "home_prepared": "préparée à {percent} %",
-  "@home_prepared": {"placeholders": {"percent": {"type": "String"}}},
+  "@home_prepared": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "action_call": "Appeler",
   "video_latest_none": "Aucune nouvelle vidéo disponible",
-  "video_watch_now": "Regarder maintenant"
+  "video_watch_now": "Regarder maintenant",
+  "map_style_title": "Type de carte",
+  "map_style_standard": "Plan",
+  "map_style_relief": "Relief",
+  "map_style_detailed": "Plan détaillé",
+  "map_style_cycle": "Vélo",
+  "map_style_satellite": "Satellite (France)",
+  "map_dark_title": "Carte sombre",
+  "map_dark_auto": "Comme l'application",
+  "map_dark_on": "Toujours",
+  "map_dark_off": "Jamais",
+  "map_see_more": "Voir plus",
+  "map_search_label": "Adresse ou lieu",
+  "map_search_unreachable": "OpenStreetMap ne répond pas. Vérifiez la connexion puis réessayez.",
+  "map_placing": "Placement de {count} adresses sur la carte…",
+  "@map_placing": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "cong_refresh_all": "Tout actualiser",
+  "contacts_refresh": "Actualiser depuis les contacts",
+  "contacts_refresh_done": "Fiches mises à jour : {count}",
+  "@contacts_refresh_done": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "agenda_open_hub": "Ouvrir JW Hub",
+  "notif_update_title": "Mise à jour d’Everary",
+  "notif_update_body": "La version {version} est disponible",
+  "@notif_update_body": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "notif_update_setting": "Mises à jour de l’application",
+  "notif_update_setting_sub": "Être prévenu d’une nouvelle version, même application fermée"
 }

@@ -340,6 +340,7 @@ Future<void> showWhatsNewItem(BuildContext context, WhatsNewItem item) async {
     type: item.type,
     keySymbol: item.keySymbol,
     issueTagNumber: item.issueTagNumber,
+    hasVideo: item.hasVideo,
   );
 }
 
@@ -354,14 +355,16 @@ Future<void> _showArticleOnlineWolFirst({
   int? issueTagNumber,
   String? type,
   String? publicationTitle,
+  bool hasVideo = false,
 }) async {
   debugPrint('🔵 [_showArticleOnlineWolFirst] title: $title');
   debugPrint('🔵 [_showArticleOnlineWolFirst] mepsDocumentId: $mepsDocumentId, language: ${language.symbol}');
   debugPrint('🔵 [_showArticleOnlineWolFirst] type: $type, keySymbol: $keySymbol');
 
   // Les actualités (NewsArticlePage) ne sont que sur jw.org.
-  if (type == 'NewsArticlePage') {
-    debugPrint('🟡 [_showArticleOnlineWolFirst] NewsArticlePage → jw.org');
+  // Les vidéos d'une page n'existent que sur jw.org : WOL n'en affiche pas.
+  if (type == 'NewsArticlePage' || hasVideo) {
+    debugPrint('🟡 [_showArticleOnlineWolFirst] → jw.org');
     await showPageArticle(title, link, language: language, useBreadcrumbSubtitle: true);
     return;
   }
@@ -456,6 +459,7 @@ Future<void> showArticleOrDocument(
   String? type,
   String? keySymbol,
   int? issueTagNumber,
+  bool hasVideo = false,
 }) async {
   // « PublicationIssue » (numéro) ou « Publication » (publication classique, sans numéro) : pas de
   // document précis, c'est la publication entière → on la cherche dans le catalogue (clé + numéro
@@ -541,6 +545,7 @@ Future<void> showArticleOrDocument(
               keySymbol: keySymbol,
               issueTagNumber: issueTagNumber,
               type: type,
+              hasVideo: hasVideo,
               publicationTitle: catalogPub.getTitle(),
             );
           }
@@ -587,6 +592,7 @@ Future<void> showArticleOrDocument(
                 keySymbol: keySymbol,
                 issueTagNumber: issueTagNumber,
                 type: type,
+              hasVideo: hasVideo,
                 publicationTitle: publication.getTitle(),
               );
             }
@@ -627,6 +633,7 @@ Future<void> showArticleOrDocument(
     keySymbol: keySymbol,
     issueTagNumber: issueTagNumber,
     type: type,
+              hasVideo: hasVideo,
   );
 }
 
@@ -1040,7 +1047,10 @@ Future<void> showWhatsNewOnlineItem(
       MepsLanguages.fromSymbol(item.languageSymbol) ??
       EverarySettings().latestLanguage.value;
 
-  if (item.type == 'NewsArticlePage') {
+  // Page connue de jw.org (accueil, « Récemment ») : on ouvre exactement celle-là. WOL n'a ni les
+  // rubriques ni les vidéos, et le lien « finder » retombe alors sur l'accueil.
+  final directPage = item.pageUrl.isNotEmpty && !item.pageUrl.contains('/finder') && !item.isWholePublication;
+  if (item.type == 'NewsArticlePage' || directPage) {
     await showPageArticle(
       item.title,
       item.link,

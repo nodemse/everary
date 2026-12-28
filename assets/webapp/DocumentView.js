@@ -18,6 +18,7 @@ let isDesktop = false;
 let controlsVisible = true;
 // Barres (app bar + bottom nav) qui suivent le doigt : 1 = visibles, 0 = masquées. Activé par Flutter (progressiveBars).
 let progressiveBars = false;
+let splitWindow = false; // écran fractionné : barres fixes, sans masquage au défilement
 let keepSystemBars = false; // barres système conservées : leur place reste réservée quand app bar / bottom nav sont masquées
 let barsProgress = 1;
 let barsSettleTimer = null;
@@ -707,7 +708,8 @@ function updateSystemInsets(data) {
         return;
     }
     const before = [TOP_PADDING, BOTTOM_PADDING, APPBAR_FIXED_HEIGHT, BOTTOMNAVBAR_FIXED_HEIGHT,
-        AUDIO_PLAYER_FIXED_HEIGHT, NOTE_WIDGET_FIXED_HEIGHT, controlsVisible, keepSystemBars].join('|');
+        AUDIO_PLAYER_FIXED_HEIGHT, NOTE_WIDGET_FIXED_HEIGHT, controlsVisible, keepSystemBars, splitWindow].join('|');
+    if (data.splitWindow !== undefined)         splitWindow = !!data.splitWindow;
     if (data.keepSystemBars !== undefined)      keepSystemBars = !isDesktop && !!data.keepSystemBars;
     if (data.topPadding !== undefined)          TOP_PADDING = isDesktop ? 0 : data.topPadding;
     if (data.bottomPadding !== undefined)       BOTTOM_PADDING = isDesktop ? 0 : data.bottomPadding;
@@ -722,7 +724,7 @@ function updateSystemInsets(data) {
     bottomNavBarHeight = barsInsetBottom(controlsVisible ? 1 : 0);
 
     const after = [TOP_PADDING, BOTTOM_PADDING, APPBAR_FIXED_HEIGHT, BOTTOMNAVBAR_FIXED_HEIGHT,
-        AUDIO_PLAYER_FIXED_HEIGHT, NOTE_WIDGET_FIXED_HEIGHT, controlsVisible, keepSystemBars].join('|');
+        AUDIO_PLAYER_FIXED_HEIGHT, NOTE_WIDGET_FIXED_HEIGHT, controlsVisible, keepSystemBars, splitWindow].join('|');
     if (before === after) return; // rien n'a changé : pas de recalcul (évite les saccades après rotation)
 
     // La sidebar est calée sur l'app bar et la bottom nav bar : mise à jour IMMÉDIATE (étape légère)
@@ -1891,6 +1893,7 @@ function _initFromFlutterNow(data) {
         lightPrimaryColor          = data.lightPrimaryColor;
         darkPrimaryColor           = data.darkPrimaryColor;
         isFullscreenMode           = data.isFullscreenMode;
+        splitWindow                = !!data.splitWindow;
         isReadingMode              = data.isReadingMode;
         hideHighlights             = !!data.hideHighlights;
         if (data.bible) NoteUI.setBible(data.bible);
@@ -2053,6 +2056,7 @@ function initFromFlutterSubtitles(data) {
         lightPrimaryColor          = data.lightPrimaryColor;
         darkPrimaryColor           = data.darkPrimaryColor;
         isFullscreenMode           = data.isFullscreenMode;
+        splitWindow                = !!data.splitWindow;
         isReadingMode              = data.isReadingMode;
         hideHighlights             = !!data.hideHighlights;
         if (data.bible) NoteUI.setBible(data.bible);
@@ -3023,6 +3027,14 @@ function addVideoCover(article, publicationPath) {
         if (img) {
             // 2. On ajoute la classe "video-cover" à l'image
             img.classList.add("video-cover");
+            // Vignette d'une page jw.org : bouton lecture, comme sur les couvertures de WOL
+            if (link.parentElement?.classList.contains('jwVideoCovers')) {
+                const play = document.createElement("div");
+                play.classList.add("jwf-jw-icons-all", "jwi-play");
+                play.style = "position:absolute;bottom:10px;left:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:24px;color:white;background-color:rgba(0,0,0,0.7)";
+                link.style.cssText = "display:block;position:relative;margin-bottom:16px";
+                link.appendChild(play);
+            }
         }
 
         // Le reste du code pour le clic reste identique
@@ -13804,11 +13816,11 @@ function processScroll(pageElement) {
     if (isTouchDragging && !dragAtTop) directionChangePending = false;
 
     // Barres qui suivent le doigt : leur position (0..1) suit le scroll, puis se cale à 0 ou 1 quand il s'arrête
-    if (progressiveBars && isFullscreenMode && !reflowLocked && !isTouchDragging) {
+    if (progressiveBars && isFullscreenMode && !splitWindow && !reflowLocked && !isTouchDragging) {
         updateBarsFromScroll(scrollTop - lastScrollTop, scrollTop);
     }
 
-    if (!progressiveBars && isFullscreenMode && !reflowLocked && (!isTouchDragging || dragAtTop)) {
+    if (!progressiveBars && isFullscreenMode && !splitWindow && !reflowLocked && (!isTouchDragging || dragAtTop)) {
         const scrollDelta = scrollTop - lastScrollTop;
         let scrollDirection = scrollDelta > 0 ? "down" : scrollDelta < 0 ? "up" : "none";
         const now = Date.now();
@@ -14019,10 +14031,17 @@ function setupLinksListeners(article, infoPublication = null, item = null) {
     // Empêche le menu contextuel du navigateur (qui apparaît suite à un clic droit ou un appui long)
     // Dans setupLinksListeners (autour de la ligne 900)
     article.addEventListener('contextmenu', (event) => {
+        if (usesNativeSelection(event.target)) return; // menu du système : copier, partager...
         event.stopPropagation();
 
         onClickOnPage(article, event, infoPublication, item, true);
     }, false);
+}
+
+// Alertes info : pas de surlignage, mais la sélection de texte du système
+function usesNativeSelection(target) {
+    const element = target?.nodeType === 1 ? target : target?.parentElement;
+    return !!element?.closest?.('#newsAlerts');
 }
 
 function setupPageCenterListeners() {
@@ -14046,7 +14065,7 @@ function attachSelectionListeners(host, ctx) {
 
     // On définit le début de l'action (Touch ou Clic)
     const handleStart = (e) => {
-        if (isReadingMode || hideHighlights) return;
+        if (isReadingMode || hideHighlights || usesNativeSelection(e.target)) return;
         if (isZooming || isPageZoomLocked()) return;   // mode zoom d'une image : le doigt déplace l'image
         selTouchActive = true;
         { const tt = ownTouch(e); if (tt) { startX = tt.clientX; startY = tt.clientY; } }
@@ -14214,7 +14233,7 @@ function attachSelectionListeners(host, ctx) {
         let penGesture = null;
 
         host.addEventListener('pointerdown', (e) => {
-            if (e.pointerType !== 'pen' || e.button !== 0 || isReadingMode) return;
+            if (e.pointerType !== 'pen' || e.button !== 0 || isReadingMode || usesNativeSelection(e.target)) return;
             if (e.target?.closest?.('[data-video]')) return;
             selTouchActive = true;
             activateSelectionForGesture(host, ctx);
@@ -16226,7 +16245,7 @@ function isPageZoomLocked() {
 
 /** Zoom sur une image : masque les barres comme lors d'un défilement vers le bas (plein écran mobile). */
 function hideControlsForZoom() {
-    if (isDesktop || !isFullscreenMode || !controlsVisible) return;
+    if (isDesktop || !isFullscreenMode || splitWindow || !controlsVisible) return;
     try {
         window.webview_plus.callHandler('onScroll', pageCenter.scrollTop, 'down');
     } catch (_) {}

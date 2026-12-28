@@ -7462,4 +7462,78 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get video_watch_now => 'Watch now';
+
+  @override
+  String get map_style_title => 'Map type';
+
+  @override
+  String get map_style_standard => 'Standard';
+
+  @override
+  String get map_style_relief => 'Terrain';
+
+  @override
+  String get map_style_detailed => 'Detailed';
+
+  @override
+  String get map_style_cycle => 'Cycling';
+
+  @override
+  String get map_style_satellite => 'Satellite (France)';
+
+  @override
+  String get map_dark_title => 'Dark map';
+
+  @override
+  String get map_dark_auto => 'Same as the app';
+
+  @override
+  String get map_dark_on => 'Always';
+
+  @override
+  String get map_dark_off => 'Never';
+
+  @override
+  String get map_see_more => 'See more';
+
+  @override
+  String get map_search_label => 'Address or place';
+
+  @override
+  String get map_search_unreachable =>
+      'OpenStreetMap is not responding. Check your connection and try again.';
+
+  @override
+  String map_placing(String count) {
+    return 'Placing $count addresses on the map…';
+  }
+
+  @override
+  String get cong_refresh_all => 'Refresh all';
+
+  @override
+  String get contacts_refresh => 'Update from contacts';
+
+  @override
+  String contacts_refresh_done(String count) {
+    return 'Records updated: $count';
+  }
+
+  @override
+  String get agenda_open_hub => 'Open JW Hub';
+
+  @override
+  String get notif_update_title => 'Everary update';
+
+  @override
+  String notif_update_body(String version) {
+    return 'Version $version is available';
+  }
+
+  @override
+  String get notif_update_setting => 'App updates';
+
+  @override
+  String get notif_update_setting_sub =>
+      'Be told about a new version, even when the app is closed';
 }

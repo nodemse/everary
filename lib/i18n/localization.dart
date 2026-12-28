@@ -13813,6 +13813,138 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Regarder maintenant'**
   String get video_watch_now;
+
+  /// No description provided for @map_style_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type de carte'**
+  String get map_style_title;
+
+  /// No description provided for @map_style_standard.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plan'**
+  String get map_style_standard;
+
+  /// No description provided for @map_style_relief.
+  ///
+  /// In fr, this message translates to:
+  /// **'Relief'**
+  String get map_style_relief;
+
+  /// No description provided for @map_style_detailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plan détaillé'**
+  String get map_style_detailed;
+
+  /// No description provided for @map_style_cycle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vélo'**
+  String get map_style_cycle;
+
+  /// No description provided for @map_style_satellite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Satellite (France)'**
+  String get map_style_satellite;
+
+  /// No description provided for @map_dark_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte sombre'**
+  String get map_dark_title;
+
+  /// No description provided for @map_dark_auto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comme l\'application'**
+  String get map_dark_auto;
+
+  /// No description provided for @map_dark_on.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toujours'**
+  String get map_dark_on;
+
+  /// No description provided for @map_dark_off.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jamais'**
+  String get map_dark_off;
+
+  /// No description provided for @map_see_more.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir plus'**
+  String get map_see_more;
+
+  /// No description provided for @map_search_label.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse ou lieu'**
+  String get map_search_label;
+
+  /// No description provided for @map_search_unreachable.
+  ///
+  /// In fr, this message translates to:
+  /// **'OpenStreetMap ne répond pas. Vérifiez la connexion puis réessayez.'**
+  String get map_search_unreachable;
+
+  /// No description provided for @map_placing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Placement de {count} adresses sur la carte…'**
+  String map_placing(String count);
+
+  /// No description provided for @cong_refresh_all.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout actualiser'**
+  String get cong_refresh_all;
+
+  /// No description provided for @contacts_refresh.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actualiser depuis les contacts'**
+  String get contacts_refresh;
+
+  /// No description provided for @contacts_refresh_done.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fiches mises à jour : {count}'**
+  String contacts_refresh_done(String count);
+
+  /// No description provided for @agenda_open_hub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir JW Hub'**
+  String get agenda_open_hub;
+
+  /// No description provided for @notif_update_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mise à jour d’Everary'**
+  String get notif_update_title;
+
+  /// No description provided for @notif_update_body.
+  ///
+  /// In fr, this message translates to:
+  /// **'La version {version} est disponible'**
+  String notif_update_body(String version);
+
+  /// No description provided for @notif_update_setting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mises à jour de l’application'**
+  String get notif_update_setting;
+
+  /// No description provided for @notif_update_setting_sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Être prévenu d’une nouvelle version, même application fermée'**
+  String get notif_update_setting_sub;
 }
 
 class _AppLocalizationsDelegate

@@ -583,7 +583,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
 
                     final audioVisible = GlobalKeyService.mainPageKey.currentState?.audioWidgetVisible.value ?? false;
                     final noteVisible = GlobalKeyService.mainPageKey.currentState?.noteWidgetVisible.value ?? false;
-                    final isFullscreenMode = isDesktop() ? false : webViewData.isFullScreenMode;
+                    final isFullscreenMode = isDesktop() || AppDimensions.isSplitWindow() ? false : webViewData.isFullScreenMode;
 
                     final double topPadding = AppDimensions.getTopPadding();
                     final double bottomPadding = AppDimensions.getBottomPadding();

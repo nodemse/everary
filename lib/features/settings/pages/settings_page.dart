@@ -1,3 +1,5 @@
+import 'package:everary/app/services/system/desktop_update_watcher.dart';
+import 'package:everary/shared/widgets/map_style.dart';
 import 'package:everary/shared/widgets/color_picker_host.dart';
 import 'package:everary/app/services/system/background_checks.dart';
 import 'package:everary/features/settings/settings_search.dart';
@@ -994,6 +996,11 @@ class _SettingsPageState extends State<SettingsPage>
     );
   }
 
+  Future<void> _setMapPreference(Future<void> change) async {
+    await change;
+    if (mounted) setState(() {});
+  }
+
   List<Widget> _colorsItems() => [
       SettingsSectionHeader(i18n().settings_appearance_display_upper),
       SettingsTile(
@@ -1015,6 +1022,18 @@ class _SettingsPageState extends State<SettingsPage>
             ? i18n().settings_page_transition_right
             : i18n().settings_page_transition_bottom,
         onTap: showPageTransitionSelectionDialog,
+      ),
+      SettingsTile(
+        title: i18n().map_style_title,
+        onReset: MapPreferences.instance.style == MapStyle.standard ? null : () => _setMapPreference(MapPreferences.instance.setStyle(MapStyle.standard)),
+        subtitle: MapPreferences.instance.style.label,
+        onTap: () => _setMapPreference(showMapStyleDialog(context)),
+      ),
+      SettingsTile(
+        title: i18n().map_dark_title,
+        onReset: MapPreferences.instance.darkMode == MapDarkMode.auto ? null : () => _setMapPreference(MapPreferences.instance.setDarkMode(MapDarkMode.auto)),
+        subtitle: MapPreferences.instance.darkMode.label,
+        onTap: () => _setMapPreference(showMapDarkDialog(context)),
       ),
       if (EverarySettings().isAdmin)
         SettingsTile(
@@ -1562,6 +1581,19 @@ class _SettingsPageState extends State<SettingsPage>
               },
             ),
           ),
+      if (Platform.isAndroid || DesktopUpdateWatcher.supported)
+        SettingsTile(
+          title: i18n().notif_update_setting,
+          subtitle: i18n().notif_update_setting_sub,
+          trailing: AppSwitch(
+            value: BackgroundChecks.enabled(BackgroundChecks.updatesKey),
+            onChanged: (bool value) async {
+              await BackgroundChecks.setEnabled(BackgroundChecks.updatesKey, value);
+              await DesktopUpdateWatcher.sync(enabled: value);
+              if (mounted) setState(() {});
+            },
+          ),
+        ),
       for (final (key, title, subtitle) in [
         (BackgroundChecks.alertsKey, i18n().notif_alert_setting, i18n().notif_alert_setting_sub),
         (BackgroundChecks.newsKey, i18n().notif_news_setting, i18n().notif_news_setting_sub),
