@@ -13832,12 +13832,6 @@ abstract class AppLocalizations {
   /// **'Relief'**
   String get map_style_relief;
 
-  /// No description provided for @map_style_detailed.
-  ///
-  /// In fr, this message translates to:
-  /// **'Plan détaillé'**
-  String get map_style_detailed;
-
   /// No description provided for @map_style_cycle.
   ///
   /// In fr, this message translates to:

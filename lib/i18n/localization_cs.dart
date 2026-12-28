@@ -7523,9 +7523,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get map_style_relief => 'Relief';
 
   @override
-  String get map_style_detailed => 'Plan détaillé';
-
-  @override
   String get map_style_cycle => 'Vélo';
 
   @override

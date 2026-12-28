@@ -10,7 +10,6 @@ import 'package:everary/shared/dialogs/app_dialogs.dart';
 enum MapStyle {
   standard('https://tile.openstreetmap.org/{z}/{x}/{y}.png', 19, '© OpenStreetMap', 'https://www.openstreetmap.org/copyright'),
   relief('https://a.tile.opentopomap.org/{z}/{x}/{y}.png', 17, '© OpenStreetMap, SRTM · © OpenTopoMap (CC-BY-SA)', 'https://opentopomap.org/about'),
-  detailed('https://a.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', 19, '© OpenStreetMap · HOT / OSM France', 'https://www.openstreetmap.org/copyright'),
   cycle('https://a.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png', 19, 'CyclOSM · © OpenStreetMap', 'https://www.cyclosm.org'),
   satellite(
     'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS'
@@ -30,7 +29,6 @@ enum MapStyle {
   String get label => switch (this) {
     MapStyle.standard => i18n().map_style_standard,
     MapStyle.relief => i18n().map_style_relief,
-    MapStyle.detailed => i18n().map_style_detailed,
     MapStyle.cycle => i18n().map_style_cycle,
     MapStyle.satellite => i18n().map_style_satellite,
   };

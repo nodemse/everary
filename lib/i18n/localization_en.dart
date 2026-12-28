@@ -7473,9 +7473,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get map_style_relief => 'Terrain';
 
   @override
-  String get map_style_detailed => 'Detailed';
-
-  @override
   String get map_style_cycle => 'Cycling';
 
   @override

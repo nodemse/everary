@@ -7438,9 +7438,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get map_style_relief => 'تضاريس';
 
   @override
-  String get map_style_detailed => 'مفصّلة';
-
-  @override
   String get map_style_cycle => 'للدراجات';
 
   @override
