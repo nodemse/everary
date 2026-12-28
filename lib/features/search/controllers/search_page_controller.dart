@@ -246,7 +246,12 @@ class SearchPageController {
     final results = await Future.wait(futures);
 
     // Aplatit la liste et retire les résultats vides
-    final allVerses = results.expand((e) => e).toList();
+    // Un paragraphe qui cite deux fois le verset n'apparaît qu'une fois
+    final seen = <String>{};
+    final allVerses = results
+        .expand((e) => e)
+        .where((row) => seen.add('${(row['publication'] as Publication).databasePath}:${row['DocumentId']}:${row['ParagraphOrdinal']}'))
+        .toList();
 
     verses = allVerses;
     return allVerses;
@@ -255,6 +260,7 @@ class SearchPageController {
   Future<List<Map<String, dynamic>>> _fetchVerseFromPublication(Publication publication, int verseId) async {
 
     DocumentsManager? documentsManager = publication.documentsManager;
+    if (documentsManager == null && publication.databasePath == null) return [];
     Database db = documentsManager != null ? documentsManager.database : await openReadOnlyDatabase(publication.databasePath!, singleInstance: false);
 
     Future<bool> tableExists(String name) async {

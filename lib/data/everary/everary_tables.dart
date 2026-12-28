@@ -213,6 +213,10 @@ const List<EveraryTable> everaryTables = [
     EveraryColumn('reminder', 'HasReminder', ColumnKind.boolean),
     EveraryColumn('offset', 'ProgramOffset', ColumnKind.integer),
   ]),
+  EveraryTable(EveraryTypes.publicTalk, 'PublicTalk', [
+    EveraryColumn('documentId', 'MepsDocumentId', ColumnKind.integer),
+    EveraryColumn('title', 'Title'),
+  ]),
   EveraryTable(EveraryTypes.meetingPrep, 'MeetingPrep', [
     EveraryColumn('done', 'DoneItems', ColumnKind.json),
   ]),

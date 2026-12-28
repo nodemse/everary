@@ -2,6 +2,8 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:everary/app/services/system/path_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:path/path.dart' as p;
@@ -226,7 +228,14 @@ class _BackupInfoTile extends StatelessWidget {
 Future<void> handleImport(BuildContext context) async {
   try {
     final files = await FilePicker.pickFiles(type: FileType.any);
-    final filePath = files.first.path ?? '';
+    var filePath = files.first.path ?? '';
+    // Un navigateur ne donne pas de chemin : le contenu est recopié dans un fichier en mémoire
+    if (kIsWeb) {
+      final copy = File('${PathService().tempDirectory.path}/${files.first.name}');
+      await copy.create(recursive: true);
+      await copy.writeAsBytes(await files.first.readAsBytes());
+      filePath = copy.path;
+    }
 
     // Validation du fichier
     final allowedExtensions = ['jwlibrary', 'everary'];
@@ -268,7 +277,11 @@ Future<void> handleExport(BuildContext context, {bool isJwLibrary = false}) asyn
     loading.close();
 
     if (backupFile != null && await backupFile.exists()) {
-      if(isDesktop()) {
+      if (kIsWeb) {
+        // Le navigateur télécharge le fichier
+        await FilePicker.saveFile(fileName: p.basename(backupFile.path), bytes: await backupFile.readAsBytes());
+      }
+      else if(isDesktop()) {
         // saveFile exige `bytes` et écrit lui-même le fichier choisi. On lui passe un tableau vide
         // (rien en mémoire) puis on copie la sauvegarde par-dessus, nativement : une seule écriture.
         Uri? outputFile = await FilePicker.saveFile(

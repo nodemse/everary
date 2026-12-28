@@ -1,3 +1,4 @@
+#include <flutter_windows.h>
 #include <flutter/dart_project.h>
 #include <flutter/flutter_view_controller.h>
 #include <windows.h>
@@ -41,16 +42,27 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
 
   FlutterWindow window(project);
 
-  // Taille normale de la fenêtre
-  Win32Window::Size size(1280, 720);
+  // Centrée dans la zone utile de l'écran principal (barre des tâches exclue). Create() multiplie
+  // position et taille par l'échelle d'affichage : le calcul se fait donc en unités logiques, sinon
+  // la fenêtre est décalée dès que l'affichage est agrandi (125 %, 150 %...).
+  const POINT primary = {0, 0};
+  HMONITOR monitor = ::MonitorFromPoint(primary, MONITOR_DEFAULTTOPRIMARY);
+  MONITORINFO info = {};
+  info.cbSize = sizeof(info);
+  RECT area = {0, 0, ::GetSystemMetrics(SM_CXSCREEN), ::GetSystemMetrics(SM_CYSCREEN)};
+  if (::GetMonitorInfo(monitor, &info)) {
+    area = info.rcWork;
+  }
+  const double scale = FlutterDesktopGetDpiForMonitor(monitor) / 96.0;
+  const int area_width = static_cast<int>((area.right - area.left) / scale);
+  const int area_height = static_cast<int>((area.bottom - area.top) / scale);
 
-  // Calcul du centre de l'écran principal
-  int screen_width = ::GetSystemMetrics(SM_CXSCREEN);
-  int screen_height = ::GetSystemMetrics(SM_CYSCREEN);
-  int origin_x = (screen_width - size.width) / 2;
-  int origin_y = (screen_height - size.height) / 2;
-
-  Win32Window::Point origin(origin_x, origin_y);
+  // 1280 x 720, réduite sur les petits écrans
+  const int width = area_width < 1280 ? area_width : 1280;
+  const int height = area_height < 720 ? area_height : 720;
+  Win32Window::Size size(width, height);
+  Win32Window::Point origin(static_cast<int>(area.left / scale) + (area_width - width) / 2,
+                            static_cast<int>(area.top / scale) + (area_height - height) / 2);
 
   // Création de la fenêtre avec le titre "Everary"
   if (!window.Create(L"Everary", origin, size)) {

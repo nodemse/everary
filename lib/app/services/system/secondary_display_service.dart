@@ -123,6 +123,19 @@ class SecondaryDisplayService {
   static String get yearTextLocale => yearTextLocaleNotifier.value;
   static set yearTextLocale(String value) => yearTextLocaleNotifier.value = value;
 
+  // ── Versets ─────────────────────────────────────────────────────────────────
+
+  static const String _autoVerseKey = 'secondary_display_auto_verse';
+
+  /// Faux (par défaut) : un verset ne passe à l'écran que sur demande.
+  static final ValueNotifier<bool> autoVerseNotifier = ValueNotifier(false);
+
+  static Future<void> setAutoVerse(bool value) async {
+    autoVerseNotifier.value = value;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_autoVerseKey, value);
+  }
+
   // ── Source du texte de l'année ──────────────────────────────────────────────
 
   static const String _yearTextModeKey = 'secondary_display_year_text_mode';
@@ -132,6 +145,7 @@ class SecondaryDisplayService {
 
   static Future<void> loadYearTextMode() async {
     final prefs = await SharedPreferences.getInstance();
+    autoVerseNotifier.value = prefs.getBool(_autoVerseKey) ?? false;
     final String? name = prefs.getString(_yearTextModeKey);
     yearTextModeNotifier.value = YearTextMode.values.firstWhere(
       (m) => m.name == name,

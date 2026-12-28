@@ -1,3 +1,6 @@
+import 'package:everary/data/everary/everary_item.dart';
+import 'package:everary/data/everary/everary_store.dart';
+import 'package:everary/data/everary/public_talks.dart';
 import 'package:everary/features/workship/widgets/congregation_card.dart';
 import 'package:everary/app/services/congregation/congregation_service.dart';
 import 'package:collection/collection.dart';
@@ -258,6 +261,8 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
   }
 
   void _showPublicTalksDialog() async {
+  // La semaine affichée à l'ouverture, même si elle change pendant que la liste est ouverte
+  final DateTime week = _dateOfMeetingValue.value;
   DocumentsManager documentsManager;
 
   if (AppDataService().publicTalkPub.value!.documentsManager != null) {
@@ -373,7 +378,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
   );
 
   if (result != null) {
-    AppDataService().selectedPublicTalk.value = result;
+    await PublicTalks.set(week, mepsDocumentId: result.mepsDocumentId, title: result.title);
   }
 }
 
@@ -515,6 +520,21 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
             ),
           ),
           
+          if (tab == 0) PinnedHeaderSliver(
+            child: Material(
+              color: EveraryThemes.pageBackground(context, isDark ? AppColors.grey121212 : AppColors.white),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: kMaxMenuItemWidth),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: contentpadding),
+                    child: _weekSelector(context),
+                  ),
+                ),
+              ),
+            ),
+          ),
+
           // 4. Contenu variable selon l'onglet
           SliverPadding(
             padding: EdgeInsets.all(contentpadding),
@@ -535,6 +555,52 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
       ),
     );
   }
+
+  /// Sélecteur de semaine, gardé en haut de page : les flèches restent à portée pendant le défilement.
+  Widget _weekSelector(BuildContext context) => Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            IconButton(
+              onPressed: () async {
+                DateTime newDate = _dateOfMeetingValue.value.subtract(const Duration(days: 7));
+                List<Publication> dayPubs = await CatalogDatabase().getPublicationsForTheDay(
+                    EverarySettings().workshipLanguage.value,
+                    date: newDate);
+                refreshSelectedDay(newDate);
+                refreshMeetingsPubs(pubs: dayPubs, date: newDate);
+              },
+              icon: Icon(JwIcons.chevron_left),
+            ),
+            TextButton(
+              onPressed: () async {
+                DateTime? selectedDay = await showMonthCalendarDialog(context, _dateOfMeetingValue.value);
+                if (selectedDay != null) {
+                  List<Publication> dayPubs = await CatalogDatabase().getPublicationsForTheDay(
+                      EverarySettings().workshipLanguage.value,
+                      date: selectedDay);
+                  refreshSelectedDay(selectedDay);
+                  refreshMeetingsPubs(pubs: dayPubs, date: selectedDay);
+                }
+              },
+              child: ValueListenableBuilder(
+                valueListenable: _dateOfMeetingValue,
+                builder: (context, value, _) =>
+                    Text(formatWeekRange(value), style: const TextStyle(fontSize: 14), maxLines: 1),
+              ),
+            ),
+            IconButton(
+              onPressed: () async {
+                DateTime newDate = _dateOfMeetingValue.value.add(const Duration(days: 7));
+                List<Publication> dayPubs = await CatalogDatabase().getPublicationsForTheDay(
+                    EverarySettings().workshipLanguage.value,
+                    date: newDate);
+                refreshSelectedDay(newDate);
+                refreshMeetingsPubs(pubs: dayPubs, date: newDate);
+              },
+              icon: Icon(JwIcons.chevron_right),
+            ),
+          ],
+        );
 
   /// --- ONGLET 1 : RÉUNIONS ---
   Widget _buildMeetingsTab(BuildContext context, bool isDark, double menuItemHeight) {
@@ -586,53 +652,6 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
             );
           },
         ),
-        ],
-        // Sélecteur de semaine
-        'week': [Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            IconButton(
-              onPressed: () async {
-                DateTime newDate = _dateOfMeetingValue.value.subtract(const Duration(days: 7));
-                List<Publication> dayPubs = await CatalogDatabase().getPublicationsForTheDay(
-                    EverarySettings().workshipLanguage.value,
-                    date: newDate);
-                refreshSelectedDay(newDate);
-                refreshMeetingsPubs(pubs: dayPubs, date: newDate);
-              },
-              icon: Icon(JwIcons.chevron_left),
-            ),
-            TextButton(
-              onPressed: () async {
-                DateTime? selectedDay = await showMonthCalendarDialog(context, _dateOfMeetingValue.value);
-                if (selectedDay != null) {
-                  List<Publication> dayPubs = await CatalogDatabase().getPublicationsForTheDay(
-                      EverarySettings().workshipLanguage.value,
-                      date: selectedDay);
-                  refreshSelectedDay(selectedDay);
-                  refreshMeetingsPubs(pubs: dayPubs, date: selectedDay);
-                }
-              },
-              child: ValueListenableBuilder(
-                valueListenable: _dateOfMeetingValue,
-                builder: (context, value, _) =>
-                    Text(formatWeekRange(value), style: const TextStyle(fontSize: 14), maxLines: 1),
-              ),
-            ),
-            IconButton(
-              onPressed: () async {
-                DateTime newDate = _dateOfMeetingValue.value.add(const Duration(days: 7));
-                List<Publication> dayPubs = await CatalogDatabase().getPublicationsForTheDay(
-                    EverarySettings().workshipLanguage.value,
-                    date: newDate);
-                refreshSelectedDay(newDate);
-                refreshMeetingsPubs(pubs: dayPubs, date: newDate);
-              },
-              icon: Icon(JwIcons.chevron_right),
-            ),
-          ],
-        ),
-        const SizedBox(height: AppSpacing.s8),
         ],
         'prep': [
         if (assembly == null) ...[
@@ -1039,9 +1058,12 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
 
             return Directionality(
               textDirection: isRTL ? TextDirection.rtl : TextDirection.ltr,
-              child: ValueListenableBuilder<Document?>(
-                valueListenable: AppDataService().selectedPublicTalk,
-                builder: (context, selectedTalk, _) {
+              child: ListenableBuilder(
+                listenable: Listenable.merge([_dateOfMeetingValue, EveraryStore.instance]),
+                builder: (context, _) => FutureBuilder<EveraryItem?>(
+                future: PublicTalks.of(_dateOfMeetingValue.value),
+                builder: (context, snapshot) {
+                  final EveraryItem? selectedTalk = snapshot.data;
                   return Column(
                     children: [
                       Material(
@@ -1051,7 +1073,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
                           onTap: () {
                             if (selectedTalk != null) {
                               showPageDocument(
-                                  publicTalkPub, selectedTalk.mepsDocumentId);
+                                  publicTalkPub, selectedTalk.integer('documentId'));
                             } else {
                               _showPublicTalksDialog();
                             }
@@ -1076,13 +1098,13 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
                                   ),
                                   Expanded(
                                     child: Padding(
-                                      padding: const EdgeInsetsDirectional.only(top: 1.0, end: 30),
+                                      padding: EdgeInsetsDirectional.only(top: 1.0, end: selectedTalk == null ? 30 : 64),
                                       child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           Text(publicTalkPub.getTitle().toUpperCase(), style: contextStyle, maxLines: 1, overflow: TextOverflow.ellipsis),
                                           const SizedBox(height: AppSpacing.s2),
-                                          Text(selectedTalk?.title ?? i18n().label_workship_public_talk_choosing, style: titleStyle, maxLines: 2, overflow: TextOverflow.ellipsis),
+                                          Text(selectedTalk?.text('title') ?? i18n().label_workship_public_talk_choosing, style: titleStyle, maxLines: 2, overflow: TextOverflow.ellipsis),
                                         ],
                                       ),
                                     ),
@@ -1090,6 +1112,17 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
                                 ],
                               ),
 
+                              // Retirer en un geste le discours de cette semaine
+                              if (selectedTalk != null)
+                                PositionedDirectional(
+                                  top: -5,
+                                  end: 36,
+                                  child: IconButton(
+                                    tooltip: i18n().action_public_talk_remove,
+                                    icon: Icon(JwIcons.x, size: 18, color: jwIconColor(context, isDark ? AppColors.grey8E8E8E : AppColors.grey757575)),
+                                    onPressed: () => PublicTalks.remove(_dateOfMeetingValue.value),
+                                  ),
+                                ),
                               PositionedDirectional(
                                 top: -5,
                                 end: 0,
@@ -1113,7 +1146,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
                                       if (selectedTalk != null)
                                         AppPopupMenuItem(
                                           onTap: () {
-                                            AppDataService().selectedPublicTalk.value = null;
+                                            PublicTalks.remove(_dateOfMeetingValue.value);
                                           },
                                           child: Row(
                                             children: [
@@ -1135,6 +1168,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
                     ],
                   );
                 },
+                ),
               ),
             );
           },

@@ -1,3 +1,4 @@
+import 'package:everary/app/services/system/news_links.dart';
 import 'package:everary/app/services/system/desktop_update_watcher.dart';
 import 'package:everary/features/jwhub/jwhub_service.dart';
 import 'package:everary/features/predication/pages/agenda_notifications.dart';
@@ -310,7 +311,9 @@ class MainPageState extends State<MainPage> {
         await prefs.remove('pending_notification_url');
         await Future.delayed(const Duration(milliseconds: 500));
         if (pendingUrl == BackgroundChecks.payloadHome) return;
-        if (pendingUrl.startsWith(FeedbackNotifier.payloadPrefix)) {
+        if (pendingUrl.startsWith(NewsLinks.prefix)) {
+          NewsLinks.open(pendingUrl);
+        } else if (pendingUrl.startsWith(FeedbackNotifier.payloadPrefix)) {
           FeedbackNotifier.instance.open(pendingUrl);
         } else if (pendingUrl.startsWith(EveraryLinks.scheme)) {
           EveraryLinks.open(pendingUrl);

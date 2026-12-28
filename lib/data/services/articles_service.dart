@@ -421,6 +421,23 @@ Future<T> _timedA<T>(String label, Future<T> Function() action) async {
 
 /// Récupération en ligne. [publishLocal] = false si loadLocalArticles a déjà
 /// été appelé (évite de republier la même liste).
+/// Article mis en avant sur l'accueil de jw.org, sans passer par les bases de données
+/// (vérification en arrière-plan). Null si la page n'en a pas.
+Future<Map<String, Object?>?> fetchBillboardFields(String languageSymbol) async {
+  // Le lien « finder » sans document mène à l'accueil de la langue
+  final page = await fetchPageIfChanged(
+    'https://www.jw.org/finder?wtlocale=$languageSymbol',
+    storedLastModified: null,
+    haveLocalData: false,
+  );
+  if (!page.changed) return null;
+  final dynamic data = page.response!.data;
+  final String body = data is String ? data : utf8.decode(data as List<int>);
+  final block = extractClassBlock(body, 'billboard');
+  final fields = _extractBillboardFields(block ?? body);
+  return fields == null || (fields['title'] as String).isEmpty ? null : fields;
+}
+
 Future<void> fetchArticles(MepsLanguage language, {bool publishLocal = true}) async {
   final total = Stopwatch()..start();
   try {

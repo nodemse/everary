@@ -7416,6 +7416,19 @@ class AppLocalizationsLv extends AppLocalizations {
   String get notif_alert_title => 'New jw.org alert';
 
   @override
+  String get notif_article_title => 'Nouvel article sur jw.org';
+
+  @override
+  String get va_second_screen => 'Afficher sur le second écran';
+
+  @override
+  String get va_second_screen_off => 'Retirer le verset du second écran';
+
+  @override
+  String get settings_auto_verse_display =>
+      'Afficher automatiquement les versets consultés';
+
+  @override
   String get notif_news_title => 'New on jw.org';
 
   @override

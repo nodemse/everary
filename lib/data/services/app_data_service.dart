@@ -115,7 +115,6 @@ class AppDataService {
   final weekendMeetingPub = ValueNotifier<Publication?>(null);
   final weekendMeeting = ValueNotifier<Map<String, dynamic>?>(null);
   final publicTalkPub = ValueNotifier<Publication?>(null);
-  final selectedPublicTalk = ValueNotifier<Document?>(null);
 
   final otherMeetingsPublications = ValueNotifier<List<Publication>>([]);
 

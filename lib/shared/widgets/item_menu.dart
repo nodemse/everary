@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/icons.dart';
-import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/data/models/media/audio.dart';
 import 'package:everary/data/models/media/media.dart';
 import 'package:everary/data/models/media/video.dart';
@@ -88,7 +87,8 @@ class ItemMenuButton extends StatelessWidget {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final Color iconColor = onImage
         ? AppColors.white
-        : color ?? jwIconColor(context, isDark ? AppColors.grey8E8E8E : AppColors.grey757575);
+        // Gris et non la couleur principale : sur de longues listes, les « ••• » colorés prenaient le dessus
+        : color ?? (isDark ? AppColors.grey8E8E8E : AppColors.grey757575);
     final extra = ExtraMenuItems.of(context);
     return PopupMenuButton(
       useRootNavigator: true,

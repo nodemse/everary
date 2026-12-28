@@ -83,7 +83,6 @@ class PageLayout {
   });
 
   static final PageLayout worship = PageLayout._('everary_worship_layout', () => i18n().navigation_workship, {
-    'week': () => i18n().layout_week,
     'congregation': () => i18n().layout_congregation,
     'midweek': () => i18n().navigation_workship_life_and_ministry,
     'weekend': () => i18n().navigation_workship_watchtower_study,

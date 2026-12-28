@@ -1,4 +1,5 @@
 import 'dart:io' hide Platform;
+import 'package:everary/app/services/system/news_links.dart';
 import 'package:everary/core/platform/platform.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:everary/app/services/system/background_checks.dart';
@@ -115,6 +116,11 @@ class NotificationService {
 
     // Alertes et nouveautés : l'application s'ouvre sur l'accueil, où elles s'affichent
     if (response.payload == BackgroundChecks.payloadHome) return;
+
+    if (response.payload!.startsWith(NewsLinks.prefix)) {
+      NewsLinks.open(response.payload!);
+      return;
+    }
 
     if (response.payload!.startsWith(FeedbackNotifier.payloadPrefix)) {
       FeedbackNotifier.instance.open(response.payload!);

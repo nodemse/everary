@@ -409,6 +409,12 @@ class MediaPlayer {
         finalAudios.addAll(audios);
       }
 
+      if (finalAudios.isEmpty) {
+        // Aucune fiche reconnue : au moins la piste choisie, demandée seule
+        await fetchAudioData(first);
+        return;
+      }
+
       // L'index porte sur la liste réellement lue, pas sur la liste d'origine
       int startIndex = finalAudios.indexOf(first).clamp(0, finalAudios.length);
 

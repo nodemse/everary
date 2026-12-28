@@ -13616,6 +13616,30 @@ abstract class AppLocalizations {
   /// **'Nouvelle alerte jw.org'**
   String get notif_alert_title;
 
+  /// No description provided for @notif_article_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvel article sur jw.org'**
+  String get notif_article_title;
+
+  /// No description provided for @va_second_screen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher sur le second écran'**
+  String get va_second_screen;
+
+  /// No description provided for @va_second_screen_off.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer le verset du second écran'**
+  String get va_second_screen_off;
+
+  /// No description provided for @settings_auto_verse_display.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher automatiquement les versets consultés'**
+  String get settings_auto_verse_display;
+
   /// No description provided for @notif_news_title.
   ///
   /// In fr, this message translates to:

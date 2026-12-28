@@ -16,13 +16,17 @@ import 'package:everary/data/everary/bible_ref.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/widgets/everary_ui.dart';
 
-const List<({List<Color> colors, Color text})> _styles = [
-  (colors: [Color(0xFF4A6DA7), Color(0xFF243B66)], text: Colors.white),
-  (colors: [Color(0xFFF6EEDC), Color(0xFFE8D7B4)], text: Color(0xFF4A3218)),
-  (colors: [Color(0xFF2F6B45), Color(0xFF123322)], text: Colors.white),
-  (colors: [Color(0xFF9C4668), Color(0xFF4B1F33)], text: Colors.white),
-  (colors: [Color(0xFF111111), Color(0xFF000000)], text: Color(0xFFEDEDED)),
-  (colors: [Color(0xFFFFFFFF), Color(0xFFF1F1F1)], text: Color(0xFF222222)),
+/// Fond des versets sur le second écran, proposé en premier.
+const String _screenBackground = 'assets/webapp/images/background_verse.png';
+
+const List<({List<Color> colors, Color text, String? image})> _styles = [
+  (colors: [Color(0xFF1B2233), Color(0xFF05070C)], text: Color(0xFFF7F7F5), image: _screenBackground),
+  (colors: [Color(0xFF4A6DA7), Color(0xFF243B66)], text: Colors.white, image: null),
+  (colors: [Color(0xFFF6EEDC), Color(0xFFE8D7B4)], text: Color(0xFF4A3218), image: null),
+  (colors: [Color(0xFF2F6B45), Color(0xFF123322)], text: Colors.white, image: null),
+  (colors: [Color(0xFF9C4668), Color(0xFF4B1F33)], text: Colors.white, image: null),
+  (colors: [Color(0xFF111111), Color(0xFF000000)], text: Color(0xFFEDEDED), image: null),
+  (colors: [Color(0xFFFFFFFF), Color(0xFFF1F1F1)], text: Color(0xFF222222), image: null),
 ];
 
 /// Image d'un verset à partager.
@@ -85,6 +89,7 @@ class _VerseImagePageState extends State<VerseImagePage> {
                             padding: const EdgeInsets.all(30),
                             decoration: BoxDecoration(
                               gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: style.colors),
+                              image: style.image == null ? null : DecorationImage(image: AssetImage(style.image!), fit: BoxFit.cover),
                             ),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -127,7 +132,11 @@ class _VerseImagePageState extends State<VerseImagePage> {
                       child: CircleAvatar(
                         radius: 18,
                         backgroundColor: i == _style ? Theme.of(context).primaryColor : Colors.grey,
-                        child: CircleAvatar(radius: 16, backgroundColor: _styles[i].colors.first),
+                        child: CircleAvatar(
+                          radius: 16,
+                          backgroundColor: _styles[i].colors.first,
+                          backgroundImage: _styles[i].image == null ? null : AssetImage(_styles[i].image!),
+                        ),
                       ),
                     ),
                 ],

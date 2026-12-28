@@ -1762,7 +1762,19 @@ function createNoBibleBlock() {
 // identiques à 1 frame d'écart) avant d'initialiser, avec un filet à ~3 s.
 let __initWaitTries = 0;
 let __initLastSize = '';
+// Habillage du lecteur vidéo des pages web (réglages des sous-titres, barre de commandes) : sans son
+// programme il s'affiche en clair dans l'article. Les vidéos s'ouvrent dans le lecteur de l'application.
+function hideWebVideoControls() {
+    if (document.getElementById('no-web-video-controls')) return;
+    const style = document.createElement('style');
+    style.id = 'no-web-video-controls';
+    style.textContent = '.vjs-modal-dialog, .vjs-text-track-settings, .vjs-caption-settings, .vjs-control-bar, '
+        + '.vjs-menu, .vjs-loading-spinner, .vjs-error-display, .vjs-control-text, .vjs-big-play-button { display: none !important; }';
+    document.head.appendChild(style);
+}
+
 function initFromFlutter(data) {
+    hideWebVideoControls();
     const w = window.innerWidth;
     const h = window.innerHeight;
     const sizeKey = w + 'x' + h;

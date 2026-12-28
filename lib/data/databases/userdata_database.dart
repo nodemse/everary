@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:everary/features/jwhub/jwhub_publication.dart';
 import 'dart:convert';
 import 'dart:async';
@@ -71,6 +72,7 @@ import 'package:everary/features/document/models/video_marker.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/dialogs/app_dialogs.dart';
 import 'package:everary/core/platform/background.dart';
+import 'package:everary/core/platform/web_database.dart';
 
 /// Version de base de données attendue par JW Library (exports .jwlibrary et .jwlplaylist).
 /// À changer ici si JW Library passe à une nouvelle version.
@@ -3905,6 +3907,7 @@ class UserdataDatabase {
         await userDataDir.delete(recursive: true);
       }
       await stagingDir.rename(userDataDir.path);
+      if (kIsWeb) await fileToDatabase(getUserdataDatabasePath());
 
       AppLogger.logger.i('Fichier userData.db importé avec succès. Chemin : ${getUserdataDatabasePath()}');
       await _reload_db();
@@ -3928,7 +3931,7 @@ class UserdataDatabase {
     }
 
     // Demander la permission de stockage
-    if (requestPermission) {
+    if (requestPermission && !kIsWeb) {
       PermissionStatus status = await Permission.manageExternalStorage.request();
       if (!status.isGranted) {
         AppLogger.logger.w('Permission de stockage non accordée. Impossible d\'exporter la sauvegarde.');
@@ -3957,6 +3960,7 @@ class UserdataDatabase {
       
       // Fichier DB original
       File userDataFile = File(path.join(userDataDir.path, 'userData.db'));
+      if (kIsWeb) await databaseToFile(userDataFile.path);
       String dbPathToZip = userDataFile.path;
 
       // --- LOGIQUE DE MODIFICATION DES COULEURS ---
@@ -3967,6 +3971,7 @@ class UserdataDatabase {
 
         // 2. Appliquer les modifications sur la copie
         await _modifyColorIndexesInTempDb(tempDbPath);
+        if (kIsWeb) await databaseToFile(tempDbPath);
 
         dbPathToZip = tempDbPath;
       } else {

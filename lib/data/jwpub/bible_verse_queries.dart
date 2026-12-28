@@ -149,7 +149,7 @@ Future<Map<String, dynamic>> fetchVerses(Map<String, dynamic> payload, Publicati
 
                 sectionBuffer.write(decodedHtml);
 
-                if (i == 0 && payload['preview'] != true) {
+                if (i == 0 && payload['preview'] != true && SecondaryDisplayService.autoVerseNotifier.value) {
                   SecondaryDisplayService.setVerse(titleLarge, decodedHtml);
                 }
               }

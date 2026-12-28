@@ -7320,6 +7320,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notif_alert_title => 'تنبيه جديد على jw.org';
 
   @override
+  String get notif_article_title => 'مقالة جديدة على jw.org';
+
+  @override
+  String get va_second_screen => 'العرض على الشاشة الثانية';
+
+  @override
+  String get va_second_screen_off => 'إزالة الآية من الشاشة الثانية';
+
+  @override
+  String get settings_auto_verse_display => 'عرض الآيات المفتوحة تلقائيًا';
+
+  @override
   String get notif_news_title => 'جديد على jw.org';
 
   @override

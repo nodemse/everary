@@ -20,13 +20,35 @@ List<String> addressVariants(String address) {
     caseSensitive: false,
   );
   final main = parts.where((p) => !complement.hasMatch(p)).toList();
-  return {
+  final simple = <String>{
     parts.join(', '),
     if (main.isNotEmpty) main.join(', '),
     // La rue et la ville seulement (première et dernière parties)
     if (main.length > 2) '${main.first}, ${main.last}',
-  }.toList();
+  };
+  // Écritures d'une même rue : OpenStreetMap écrit « Deuxième » là où l'on saisit « 2ème » ou « 2e »
+  final base = simple.last;
+  final spelled = base.replaceAllMapped(RegExp(r'\b(\d{1,2})\s?(?:ère|ere|er|ème|eme|ième|ieme|e)(?![\p{L}\d])', caseSensitive: false, unicode: true), (m) {
+    final n = int.parse(m[1]!);
+    return n >= 1 && n <= _ordinals.length ? _ordinals[n - 1] : m[0]!;
+  });
+  // « 6c », « 12 bis » : le complément du numéro est souvent inconnu, puis le numéro entier
+  String plainNumber(String value) => value.replaceFirstMapped(RegExp(r'^(\d+)\s?(?:bis|ter|quater|[a-h])\b', caseSensitive: false), (m) => m[1]!);
+  String noNumber(String value) => value.replaceFirst(RegExp(r'^\d+\s?(?:bis|ter|quater|[a-h])?\b[\s,]*', caseSensitive: false), '');
+  return {
+    ...simple,
+    spelled,
+    plainNumber(base),
+    plainNumber(spelled),
+    // Au pire la rue, sans le numéro
+    noNumber(spelled),
+  }.where((v) => v.isNotEmpty).toList();
 }
+
+const List<String> _ordinals = [
+  'Première', 'Deuxième', 'Troisième', 'Quatrième', 'Cinquième', 'Sixième', 'Septième', 'Huitième', 'Neuvième', 'Dixième',
+  'Onzième', 'Douzième', 'Treizième', 'Quatorzième', 'Quinzième', 'Seizième', 'Dix-septième', 'Dix-huitième', 'Dix-neuvième', 'Vingtième',
+];
 
 /// Positions des adresses, gardées chiffrées sur l'appareil. Seules les réussites sont mémorisées :
 /// une adresse introuvable ou corrigée est retentée à la prochaine ouverture.

@@ -17,7 +17,7 @@
     const COLORS = ['gray', 'yellow', 'green', 'blue', 'pink', 'orange', 'purple', 'red', 'brown'];
     const STYLES = ['highlight', 'underline', 'text'];
     const BR_ATTR = 'block-range-id';
-    const SKIP = new Set(['fn', 'm', 'cl', 'vl', 'dc-button--primary', 'gen-field', 'word', 'escape', 'punctuation', 'xrefLink']);
+    const SKIP = new Set(["en", "fcc", "dc-button--secondary", "dc-button--tertiary", 'fn', 'm', 'cl', 'vl', 'dc-button--primary', 'gen-field', 'word', 'escape', 'punctuation', 'xrefLink']);
 
     const ALL_STYLE_CLASSES = [];
     STYLES.forEach(s => COLORS.forEach(c => ALL_STYLE_CLASSES.push(`${s}-${c}`)));
@@ -51,7 +51,35 @@
         return `${STYLES[style] ?? STYLES[0]}-${COLORS[((color % COLORS.length) + COLORS.length) % COLORS.length]}`;
     }
 
-    // ── Découpe du texte en mots (même règle que DocumentView.js : wrapWordsWithSpan) ──
+    // ── Découpe du texte en mots (même règle que DocumentView.js : splitTokens) ──
+    const TOKEN_SPACES = /((?:(?!\uFEFF)[\s\u200B])+)/u;
+    const ALWAYS_SPLIT = '\\u2012-\\u2018\\u201A-\\u205E\\u3000-\\u3020\\uFF01-\\uFF0F\\uFF1A-\\uFF20' +
+        '\\uFF3B-\\uFF40\\uFF5B-\\uFF65\\uFFE0-\\uFFEE!();?\\[\\]{}';
+    const SPLIT_SIGNS = new RegExp(`([${ALWAYS_SPLIT}:])`, 'u');
+    const SPLIT_SIGNS_IN_REF = new RegExp(`([${ALWAYS_SPLIT}])`, 'u');
+    const EDGE_PUNCTUATION = /^(\p{P}*)(.*?)(\p{P}*)$/su;
+
+    const HTML_SIGNS = /([&<>])/u;
+
+    function splitTokens(text, inRef) {
+        const tokens = [];
+        const add = (value, type) => { if (value) tokens.push({ value, type }); };
+        text.split(TOKEN_SPACES).forEach((chunk, i) => {
+            if (i % 2) return add(chunk, 'escape');
+            // « & », « < » et « > » (écrits &amp; &lt; &gt; dans la publication) comptent toujours à part
+            chunk.split(HTML_SIGNS).forEach((piece, k) => k % 2 ? add(piece, 'punctuation') : splitPiece(piece));
+        });
+        return tokens;
+
+        function splitPiece(piece) {
+            const [, before, middle, after] = piece.match(EDGE_PUNCTUATION);
+            for (const sign of before) add(sign, 'punctuation');
+            middle.split(inRef ? SPLIT_SIGNS_IN_REF : SPLIT_SIGNS)
+                .forEach((part, j) => add(part, j % 2 ? 'punctuation' : 'word'));
+            for (const sign of after) add(sign, 'punctuation');
+        }
+    }
+
     function wrapWords(element) {
         const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, {
             acceptNode: (node) => {
@@ -67,18 +95,13 @@
         const nodes = [];
         while (walker.nextNode()) nodes.push(walker.currentNode);
 
-        const regex = /[\p{L}\p{N}]+(?:[^\p{L}\p{N}\s][\p{L}\p{N}]+)*|\s+|[^\p{L}\p{N}\s]/gu;
         for (const node of nodes) {
             const fragment = document.createDocumentFragment();
-            for (const match of node.textContent.matchAll(regex)) {
-                const token = match[0];
+            const inRef = !!node.parentElement.closest('a.b, a.xt');
+            for (const token of splitTokens(node.textContent, inRef)) {
                 const span = document.createElement('span');
-                if (!/\S/.test(token) || /^[​-‍⁠﻿]+$/.test(token)) {
-                    span.className = 'escape';
-                } else {
-                    span.className = /[\p{L}\p{N}]/u.test(token) ? 'word' : 'punctuation';
-                }
-                span.textContent = token;
+                span.className = token.type;
+                span.textContent = token.value;
                 fragment.appendChild(span);
             }
             node.parentNode.replaceChild(fragment, node);

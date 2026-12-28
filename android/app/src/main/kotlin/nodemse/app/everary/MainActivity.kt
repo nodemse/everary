@@ -2,6 +2,7 @@ package nodemse.app.everary
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.res.Configuration
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -82,6 +83,11 @@ class MainActivity : AudioServiceFragmentActivity() {
                         result.success(events)
                     }
 
+                    // Écran partagé ou fenêtre flottante : Android le sait mieux que la taille de la vue
+                    "isInMultiWindowMode" -> result.success(
+                        Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && isInMultiWindowMode
+                    )
+
                     // Partage un texte directement à une application précise (ex. NW Publisher)
                     "shareTextToPackage" -> {
                         val send = Intent(Intent.ACTION_SEND)
@@ -105,6 +111,11 @@ class MainActivity : AudioServiceFragmentActivity() {
         if (isFreshLaunch && !isLaunchedFromHistory(intent)) {
             pendingShares.addAll(extractShares(intent))
         }
+    }
+
+    override fun onMultiWindowModeChanged(isInMultiWindowMode: Boolean, newConfig: Configuration) {
+        super.onMultiWindowModeChanged(isInMultiWindowMode, newConfig)
+        channel?.invokeMethod("onMultiWindowChanged", isInMultiWindowMode)
     }
 
     // Appli déjà ouverte (singleTask) : nouvel Intent

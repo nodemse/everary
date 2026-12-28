@@ -13,6 +13,7 @@ import 'package:everary/features/jwhub/jwhub_page.dart';
 import 'package:everary/features/jwhub/jwhub_service.dart';
 import 'package:everary/features/predication/pages/agenda_notifications.dart';
 import 'package:everary/i18n/i18n.dart';
+import 'package:everary/shared/widgets/dot_calendar.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/dialogs/app_dialogs.dart';
 import 'package:everary/shared/dialogs/everary_form.dart';
@@ -291,11 +292,14 @@ class _AgendaPageState extends State<AgendaPage> {
               return ListView(
             padding: const EdgeInsets.only(bottom: 90),
             children: [
-              CalendarDatePicker(
-                initialDate: _selected,
-                firstDate: DateTime(2020),
-                lastDate: DateTime(2100),
-                onDateChanged: (date) => setState(() => _selected = date),
+              DotCalendar(
+                selected: _selected,
+                marked: {
+                  for (final event in sorted)
+                    if (DateTime.tryParse(event.date ?? '') case final date?) DateUtils.dateOnly(date),
+                  for (final event in hub) ...DotCalendar.daysBetween(event.start, event.end),
+                },
+                onChanged: (date) => setState(() => _selected = date),
               ),
               for (final event in ofDay) _tile(context, event),
               for (final event in hub.where(covers)) _hubTile(context, event),

@@ -44,6 +44,19 @@ final class _MemoryOverrides extends IOOverrides {
   bool fseIdenticalSync(String path1, String path2) => fs.identicalSync(path1, path2);
 }
 
+/// Recopie la base gardée par le navigateur dans le fichier [path] (avant de l'exporter).
+Future<void> databaseToFile(String path) async {
+  if (!await databaseFactoryFfiWebNoWebWorker.databaseExists(path)) return;
+  await File(path).create(recursive: true);
+  await File(path).writeAsBytes(await databaseFactoryFfiWebNoWebWorker.readDatabaseBytes(path));
+}
+
+/// Remplace la base du navigateur par le fichier [path] (après une restauration).
+Future<void> fileToDatabase(String path) async {
+  await databaseFactoryFfiWebNoWebWorker.deleteDatabase(path);
+  await databaseFactoryFfiWebNoWebWorker.writeDatabaseBytes(path, await File(path).readAsBytes());
+}
+
 /// La fabrique de bases du navigateur, avec un passage par les fichiers : une base écrite
 /// comme un fichier (publication extraite, base copiée) est chargée à sa première ouverture.
 DatabaseFactory _bridge(DatabaseFactory inner) {

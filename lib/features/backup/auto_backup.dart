@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
@@ -29,7 +30,8 @@ abstract final class AutoBackup {
   }
 
   static Future<bool> runIfDue() async {
-    if (days <= 0) return false;
+    // Dans un navigateur, les fichiers ne survivent pas au rechargement
+    if (kIsWeb || days <= 0) return false;
     final last = AppSharedPreferences().sharedPreferences.getInt(_lastKey) ?? 0;
     if (DateTime.now().difference(DateTime.fromMillisecondsSinceEpoch(last)).inHours < days * 24) return false;
     return run();

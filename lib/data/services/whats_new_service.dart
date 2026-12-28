@@ -336,19 +336,21 @@ Future<void> _fetchWhatsNewImpl(List<MepsLanguage> languages, {bool publishLocal
   logTiming('⏱ [Nouveautés] TOTAL fetchWhatsNew : ${total.elapsedMilliseconds} ms');
 }
 
-/// Titres des nouveautés de jw.org sans passer par les bases de données (vérification en
-/// arrière-plan) : identifiant → titre.
-Future<Map<String, String>> fetchWhatsNewTitles(String symbol) async {
+/// Nouveautés de jw.org sans passer par les bases de données (vérification en arrière-plan).
+Future<List<({String id, WhatsNewItem item})>> fetchWhatsNewNotices(String symbol) async {
   final url = JwOrgUri.document(wtlocale: symbol, docid: _kWhatsNewDocId).toString();
   final page = await fetchPageIfChanged(url, storedLastModified: null, haveLocalData: false);
-  if (!page.changed) return {};
+  if (!page.changed) return const [];
   final dynamic data = page.response!.data;
   final String body = data is String ? data : utf8.decode(data as List<int>);
   final block = extractClassBlock(body, 'whatsNewItems');
-  return {
+  return [
     for (final f in _extractWhatsNewFields(block ?? body))
-      '${f['MepsDocumentId'] ?? f['Title']}_${f['KeySymbol']}_${f['IssueTagNumber']}': f['Title'] as String,
-  };
+      (
+        id: '${f['MepsDocumentId'] ?? f['Title']}_${f['KeySymbol']}_${f['IssueTagNumber']}',
+        item: WhatsNewItem.fromDb({...f, 'LanguageSymbol': symbol}),
+      ),
+  ];
 }
 
 /// Retourne true si les nouveautés de la langue ont été remplacées.

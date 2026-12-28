@@ -11,12 +11,14 @@ import 'package:workmanager/workmanager.dart';
 
 import 'package:everary/app/services/cloud/feedback_notifier.dart';
 import 'package:everary/app/services/cloud/feedback_service.dart';
+import 'package:everary/app/services/system/news_links.dart';
 import 'package:everary/app/startup/auto_update.dart';
 import 'package:everary/core/api/api_service.dart';
 import 'package:everary/core/api/jw_api.dart';
 import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/data/models/app_config.dart';
+import 'package:everary/data/services/articles_service.dart';
 import 'package:everary/data/services/whats_new_service.dart';
 import 'package:everary/i18n/i18n.dart';
 
@@ -73,7 +75,7 @@ class BackgroundChecks {
 
   static Future<void> _guard(String label, Future<void> Function() check) async {
     try {
-      await check().timeout(const Duration(seconds: 60));
+      await check().timeout(const Duration(seconds: 90));
     } catch (e) {
       AppLogger.logger.w('Vérification $label : $e');
     }
@@ -112,19 +114,85 @@ class BackgroundChecks {
       channel: const AndroidNotificationDetails('alerts_channel_id', 'Alertes', importance: Importance.high, priority: Priority.high),
       title: i18n().notif_alert_title,
       items: {
-        for (final alert in alerts) '${alert['guid'] ?? alert['title']}': _plain('${alert['title'] ?? ''}'),
+        for (final alert in alerts) '${alert['guid'] ?? alert['title']}': (body: _plain('${alert['title'] ?? ''}'), payload: payloadHome),
       },
     );
   }
 
+  static const AndroidNotificationDetails _newsChannel = AndroidNotificationDetails('news_channel_id', 'Nouveautés');
+
+  /// Nouveautés de jw.org, vidéos et musiques, puis article de l'accueil. Chaque source a sa propre
+  /// mémoire : une nouvelle source ne notifie pas tout son contenu d'un coup.
   static Future<void> _news() async {
     final stored = AppSharedPreferences().sharedPreferences.get('libraryLanguage');
     final symbol = stored is String ? stored : (stored is List && stored.length > 1 ? '${stored[1]}' : i18nBackground!.meps_language);
+
+    await _guard('nouveautés jw.org', () async {
+      await _notifyNew(
+        key: '${_seenNews}_$symbol',
+        channel: _newsChannel,
+        title: i18n().notif_news_title,
+        items: {
+          for (final notice in await fetchWhatsNewNotices(symbol))
+            notice.id: (
+              body: notice.item.title,
+              payload: NewsLinks.document(
+                language: symbol,
+                title: notice.item.title,
+                keySymbol: notice.item.keySymbol,
+                issueTagNumber: notice.item.issueTagNumber,
+                docId: notice.item.mepsDocumentId,
+                type: notice.item.type,
+              ),
+            ),
+        },
+      );
+    });
+    for (final category in const ['LatestVideos', 'AudioInternationalMusic', 'AudioOriginalSongs']) {
+      await _guard(category, () => _medias(symbol, category));
+    }
+    await _guard('article de l\'accueil', () => _billboard(symbol));
+  }
+
+  static Future<void> _medias(String symbol, String category) async {
+    final response = await JwApi.httpGet('${JwApi.getMediasInCategories(symbol, category)}?detailed=0', responseType: ResponseType.json);
+    if (response.statusCode != 200) return;
+    final media = response.data['category']?['media'];
+    if (media is! List) return;
     await _notifyNew(
-      key: '${_seenNews}_$symbol',
-      channel: const AndroidNotificationDetails('news_channel_id', 'Nouveautés'),
+      key: 'seen_media_${category}_$symbol',
+      channel: _newsChannel,
       title: i18n().notif_news_title,
-      items: await fetchWhatsNewTitles(symbol),
+      items: {
+        for (final item in media.whereType<Map>())
+          if (item['languageAgnosticNaturalKey'] case final String key)
+            key: (body: '${item['title'] ?? ''}', payload: NewsLinks.media(language: symbol, naturalKey: key)),
+      },
+    );
+  }
+
+  static Future<void> _billboard(String symbol) async {
+    final fields = await fetchBillboardFields(symbol);
+    if (fields == null) return;
+    final title = fields['title'] as String;
+    final docId = fields['mepsDocumentId'] as int?;
+    await _notifyNew(
+      key: 'seen_billboard_$symbol',
+      channel: _newsChannel,
+      title: i18n().notif_article_title,
+      items: {
+        '${docId ?? title}': (
+          body: title,
+          payload: NewsLinks.document(
+            language: symbol,
+            title: title,
+            keySymbol: fields['keySymbol'] as String? ?? '',
+            issueTagNumber: fields['issueTagNumber'] as int? ?? 0,
+            docId: docId,
+            type: fields['type'] as String? ?? '',
+          ),
+        ),
+      },
     );
   }
 
@@ -133,7 +201,7 @@ class BackgroundChecks {
     required String key,
     required AndroidNotificationDetails channel,
     required String title,
-    required Map<String, String> items,
+    required Map<String, ({String body, String payload})> items,
   }) async {
     if (items.isEmpty) return;
     final prefs = AppSharedPreferences().sharedPreferences;
@@ -147,8 +215,8 @@ class BackgroundChecks {
       await FlutterLocalNotificationsPlugin().show(
         id: entry.key.hashCode & 0x7fffffff,
         title: title,
-        body: entry.value,
-        payload: payloadHome,
+        body: entry.value.body,
+        payload: entry.value.payload,
         notificationDetails: NotificationDetails(android: channel),
       );
     }

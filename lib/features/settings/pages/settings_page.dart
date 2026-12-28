@@ -1185,6 +1185,14 @@ class _SettingsPageState extends State<SettingsPage>
               );
             },
           ),
+        if (_showDisplaySecondaryScreen)
+          ValueListenableBuilder<bool>(
+            valueListenable: SecondaryDisplayService.autoVerseNotifier,
+            builder: (context, auto, _) => SettingsTile(
+              title: i18n().settings_auto_verse_display,
+              trailing: AppSwitch(value: auto, onChanged: SecondaryDisplayService.setAutoVerse),
+            ),
+          ),
         // Affichage du choix de l'écran uniquement si l'option est activée et qu'il y a des écrans disponibles
         if (_showDisplaySecondaryScreen && _availableDisplays.isNotEmpty)
           SettingsTile(

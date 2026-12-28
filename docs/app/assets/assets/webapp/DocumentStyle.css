@@ -102,6 +102,12 @@ html, body {
     -webkit-tap-highlight-color: transparent;
 }
 
+/* Alertes info : texte sélectionnable avec le menu du système */
+#newsAlerts, #newsAlerts * {
+    -webkit-user-select: text !important;
+    user-select: text !important;
+}
+
 body.selectable {
     -webkit-user-select: text;
     user-select: text;

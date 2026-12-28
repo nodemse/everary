@@ -117,6 +117,13 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
     final bool isVerseMatch = model.isVerseMatch(query);
 
     List<TabItem> tabs = [
+      // Un verset cherché : ses notes d'étude, le guide de recherche et les citations d'abord
+      if (isVerseMatch)
+        TabItem(
+          type: SearchTabType.verses,
+          label: i18n().label_research_verses,
+          builder: (ctx) => VersesSearchTab(model: model),
+        ),
       if (hasConnection) ...[
         TabItem(
           type: SearchTabType.all,
@@ -149,12 +156,6 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
           builder: (ctx) => SearchResultsPage(model: model, path: 'bible'),
         ),
       ],
-      if (isVerseMatch)
-        TabItem(
-          type: SearchTabType.verses,
-          label: i18n().label_research_verses,
-          builder: (ctx) => VersesSearchTab(model: model),
-        ),
       TabItem(
         type: SearchTabType.images,
         label: i18n().label_research_images,
@@ -186,7 +187,8 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
 
     if (mounted && generation == _generation) {
       // Recherche de l'index réel de l'onglet demandé dans la liste dynamique
-      int targetIndex = tabs.indexWhere((t) => t.type == wantedTab);
+      final SearchTabType target = isVerseMatch && wantedTab == SearchTabType.all ? SearchTabType.verses : wantedTab;
+      int targetIndex = tabs.indexWhere((t) => t.type == target);
 
       // Fallback vers 0 si l'onglet demandé n'est pas disponible (ex: hors ligne)
       if (targetIndex == -1) {

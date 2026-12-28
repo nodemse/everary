@@ -1132,7 +1132,17 @@ class DocumentPageState extends State<DocumentPage>
     final dm = widget.publication.documentsManager!;
     try {
       final page = await dm.jwOrg.loadArticleUrl(url);
-      return await _wolReferenceData(WolResponse(true, [page]));
+      final data = await _wolReferenceData(WolResponse(true, [page]));
+      // Lien vers certains paragraphes : l'extrait ne montre qu'eux, pas tout l'article
+      final range = JwOrgClient.paragraphRange(url);
+      if (range != null) {
+        for (final item in (data['extractsPublications'] as List).cast<Map<String, dynamic>>()) {
+          item['content'] = JwOrgClient.keepParagraphs('${item['content']}', range.$1, range.$2);
+          item['startParagraphId'] = range.$1;
+          item['endParagraphId'] = range.$2;
+        }
+      }
+      return data;
     } catch (e) {
       AppLogger.logger.w(
         'Lien d’article JW.ORG impossible à ouvrir : $url',

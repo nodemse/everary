@@ -53,6 +53,7 @@ abstract final class EveraryTypes {
   static const assignment = 'assignment';
   static const theme = 'theme';
   static const personalReading = 'personal_reading';
+  static const publicTalk = 'public_talk';
 
   /// Types chiffrés quand le verrouillage est activé.
   static const Set<String> sensitive = {

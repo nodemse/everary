@@ -308,6 +308,10 @@ class JwOrgClient {
       responseType: ResponseType.plain,
     );
     final statusCode = response.statusCode ?? 500;
+    if (statusCode == 404) {
+      final direct = await _linkFromWhatsNew(url);
+      if (direct != null) return _loadArticle(direct, path: path);
+    }
     if (statusCode < 200 || statusCode >= 300) {
       throw JwOrgException('HTTP $statusCode : $url');
     }
@@ -321,6 +325,10 @@ class JwOrgClient {
     if (url.path == '/finder' &&
         (url.queryParameters.containsKey('pub') || url.queryParameters.containsKey('docid')) &&
         isJwOrgHomePage(parse(html))) {
+      // Article tout juste mis en ligne : le lien « finder » ne le connaît pas encore, la page
+      // « Nouveautés » donne déjà son adresse
+      final direct = await _linkFromWhatsNew(url);
+      if (direct != null) return _loadArticle(direct, path: path);
       throw JwOrgException('Publication absente de jw.org : $url');
     }
 
@@ -329,6 +337,62 @@ class JwOrgClient {
       path: path,
       url: url,
     );
+  }
+
+  /// Paragraphes visés par un lien d'article (« par=3-5 », « #p3 », « #h=3:0-5:12 »), ou null.
+  static (int, int)? paragraphRange(Uri url) {
+    final par = RegExp(r'^(\d+)(?:-(\d+))?$').firstMatch(url.queryParameters['par'] ?? '');
+    if (par != null) return (int.parse(par[1]!), int.parse(par[2] ?? par[1]!));
+    final anchor = RegExp(r'^(?:p=?(\d+)(?:-p?(\d+))?|h=(\d+)(?::\d+)?(?:-(\d+)(?::\d+)?)?)$').firstMatch(url.fragment);
+    if (anchor == null) return null;
+    final first = int.parse(anchor[1] ?? anchor[3]!);
+    return (first, int.parse(anchor[2] ?? anchor[4] ?? '$first'));
+  }
+
+  /// Ne garde de [html] que les paragraphes [first] à [last]. Inchangé si aucun n'est trouvé.
+  static String keepParagraphs(String html, int first, int last) {
+    final fragment = parseFragment(html);
+    int? number(Element element) =>
+        int.tryParse(element.attributes['data-pid'] ?? RegExp(r'^p(\d+)$').firstMatch(element.id)?.group(1) ?? '');
+    final kept = [
+      for (final element in fragment.querySelectorAll('[data-pid], [id^="p"]'))
+        if (number(element) case final n? when n >= first && n <= last) element,
+    ];
+    if (kept.isEmpty) return html;
+    // L'enveloppe de l'article porte la langue et le style
+    final article = fragment.querySelector('article');
+    final body = kept.map((e) => e.outerHtml).join();
+    if (article == null) return body;
+    final shell = article.clone(false)..innerHtml = body;
+    return shell.outerHtml;
+  }
+
+  /// Page « Nouveautés » de jw.org.
+  static const int _whatsNewDocId = 1011267;
+
+  /// Adresse directe d'un document d'après la page « Nouveautés », pour un lien « finder » resté sans réponse.
+  static Future<Uri?> _linkFromWhatsNew(Uri url) async {
+    final docId = url.queryParameters['docid'];
+    final language = url.queryParameters['wtlocale'];
+    if (url.path != '/finder' || docId == null || language == null || docId == '$_whatsNewDocId') return null;
+    try {
+      final response = await JwApi.httpGet(
+        JwOrgUri.document(wtlocale: language, docid: _whatsNewDocId).toString(),
+        responseType: ResponseType.plain,
+      );
+      if (response.statusCode != 200) return null;
+      return articleLinkIn(response.data?.toString() ?? '', docId);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Lien du titre de l'élément qui porte la classe « docId-[docId] » dans une page jw.org.
+  static Uri? articleLinkIn(String html, String docId) {
+    final href = parse(html).querySelector('.synopsis.docId-$docId h3 a')?.attributes['href'];
+    if (href == null || href.isEmpty) return null;
+    final direct = _validatedArticleUrl(Uri.parse('https://www.jw.org').resolve(href).toString());
+    return direct == null || direct.path == '/finder' ? null : direct;
   }
 
   /// Les vidéos d'une page jw.org sont chargées par ses scripts : on n'en garde que la vignette, au même
@@ -360,7 +424,7 @@ class JwOrgClient {
       );
     }
     // Le lecteur et sa liste de formats sont inutiles : seule la vignette reste
-    for (final player in content.querySelectorAll('.jsIncludeVideo, .jsVideoPoster')) {
+    for (final player in content.querySelectorAll('.jsIncludeVideo, .jsVideoPoster, .vjs-modal-dialog, .vjs-control-bar')) {
       player.remove();
     }
     if (covers.isEmpty) return;

@@ -1,3 +1,4 @@
+import 'package:everary/core/utils/readable_color.dart';
 import 'package:everary/shared/widgets/item_menu.dart';
 import 'dart:async';
 import 'dart:io';
@@ -36,6 +37,7 @@ class _FullscreenAudioPageState extends State<FullscreenAudioPage> {
   bool? _currentIsStream;
   ImageCachedWidget? _currentImageWidget;
   Color _dominantColor = AppColors.black;
+
 
   late bool _isPlaying;
   late Duration _currentPosition;
@@ -161,12 +163,12 @@ class _FullscreenAudioPageState extends State<FullscreenAudioPage> {
 
       if (!mounted) return;
       setState(() {
-        _dominantColor = palette;
+        _dominantColor = readableBackground(palette);
       });
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _dominantColor = AppColors.greyD8D8D8;
+        _dominantColor = AppColors.grey5B5B5B;
       });
     }
   }

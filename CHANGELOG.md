@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.9.10 (28/12/2026)](#v2910-28122026)
 - [v2.9.9 (28/12/2026)](#v299-28122026)
 - [v2.9.8 (28/12/2026)](#v298-28122026)
 - [v2.9.7 (27/12/2026)](#v297-27122026)
@@ -113,6 +114,26 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.9.10 (28/12/2026)
+
+- Audio : les musiques se chargent de nouveau ; fond du lecteur assombri pour que le texte reste lisible
+- Notifications de nouveautés : vidéos et musiques comprises, ouverture directe du contenu, et notification pour un nouvel article à la une
+- Article tout juste mis en ligne : retrouvé à partir de la page « Nouveautés »
+- Extraits d'articles de jw.org : seuls les paragraphes cités sont affichés
+- Articles du web : la fenêtre de réglages du lecteur vidéo ne s'affiche plus dans le texte
+- Recherche d'un verset : notes d'étude, guide de recherche, et le lien qui cite le verset mis en couleur
+- Discours publics : programmés semaine par semaine, gardés dans la sauvegarde, avec un bouton pour les retirer
+- Second écran : le verset ne s'affiche plus tout seul (option dans les réglages) ; boutons pour l'afficher et le retirer
+- Image d'un verset : le fond du second écran est proposé en premier
+- Culte : les flèches de semaine restent accessibles pendant le défilement
+- Agenda : un point marque les jours qui ont quelque chose
+- Carte : davantage d'adresses placées (rangs en toutes lettres, « bis », « 6c »)
+- Windows : la fenêtre s'ouvre au centre de l'écran
+- Écran partagé : détection par Android lui-même, pour que les barres restent fixes
+- Menus « ••• » en gris neutre, croix d'annulation de téléchargement replacée
+- Version web : export et import de la sauvegarde
+- Bibliothèques réseau (dio) mises à jour
 
 ## v2.9.9 (28/12/2026)
 

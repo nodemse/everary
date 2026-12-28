@@ -18,6 +18,7 @@ let isDesktop = false;
 let controlsVisible = true;
 // Barres (app bar + bottom nav) qui suivent le doigt : 1 = visibles, 0 = masquées. Activé par Flutter (progressiveBars).
 let progressiveBars = false;
+let splitWindow = false; // écran fractionné : barres fixes, sans masquage au défilement
 let keepSystemBars = false; // barres système conservées : leur place reste réservée quand app bar / bottom nav sont masquées
 let barsProgress = 1;
 let barsSettleTimer = null;
@@ -707,7 +708,8 @@ function updateSystemInsets(data) {
         return;
     }
     const before = [TOP_PADDING, BOTTOM_PADDING, APPBAR_FIXED_HEIGHT, BOTTOMNAVBAR_FIXED_HEIGHT,
-        AUDIO_PLAYER_FIXED_HEIGHT, NOTE_WIDGET_FIXED_HEIGHT, controlsVisible, keepSystemBars].join('|');
+        AUDIO_PLAYER_FIXED_HEIGHT, NOTE_WIDGET_FIXED_HEIGHT, controlsVisible, keepSystemBars, splitWindow].join('|');
+    if (data.splitWindow !== undefined)         splitWindow = !!data.splitWindow;
     if (data.keepSystemBars !== undefined)      keepSystemBars = !isDesktop && !!data.keepSystemBars;
     if (data.topPadding !== undefined)          TOP_PADDING = isDesktop ? 0 : data.topPadding;
     if (data.bottomPadding !== undefined)       BOTTOM_PADDING = isDesktop ? 0 : data.bottomPadding;
@@ -722,7 +724,7 @@ function updateSystemInsets(data) {
     bottomNavBarHeight = barsInsetBottom(controlsVisible ? 1 : 0);
 
     const after = [TOP_PADDING, BOTTOM_PADDING, APPBAR_FIXED_HEIGHT, BOTTOMNAVBAR_FIXED_HEIGHT,
-        AUDIO_PLAYER_FIXED_HEIGHT, NOTE_WIDGET_FIXED_HEIGHT, controlsVisible, keepSystemBars].join('|');
+        AUDIO_PLAYER_FIXED_HEIGHT, NOTE_WIDGET_FIXED_HEIGHT, controlsVisible, keepSystemBars, splitWindow].join('|');
     if (before === after) return; // rien n'a changé : pas de recalcul (évite les saccades après rotation)
 
     // La sidebar est calée sur l'app bar et la bottom nav bar : mise à jour IMMÉDIATE (étape légère)
@@ -1760,7 +1762,19 @@ function createNoBibleBlock() {
 // identiques à 1 frame d'écart) avant d'initialiser, avec un filet à ~3 s.
 let __initWaitTries = 0;
 let __initLastSize = '';
+// Habillage du lecteur vidéo des pages web (réglages des sous-titres, barre de commandes) : sans son
+// programme il s'affiche en clair dans l'article. Les vidéos s'ouvrent dans le lecteur de l'application.
+function hideWebVideoControls() {
+    if (document.getElementById('no-web-video-controls')) return;
+    const style = document.createElement('style');
+    style.id = 'no-web-video-controls';
+    style.textContent = '.vjs-modal-dialog, .vjs-text-track-settings, .vjs-caption-settings, .vjs-control-bar, '
+        + '.vjs-menu, .vjs-loading-spinner, .vjs-error-display, .vjs-control-text, .vjs-big-play-button { display: none !important; }';
+    document.head.appendChild(style);
+}
+
 function initFromFlutter(data) {
+    hideWebVideoControls();
     const w = window.innerWidth;
     const h = window.innerHeight;
     const sizeKey = w + 'x' + h;
@@ -1891,6 +1905,7 @@ function _initFromFlutterNow(data) {
         lightPrimaryColor          = data.lightPrimaryColor;
         darkPrimaryColor           = data.darkPrimaryColor;
         isFullscreenMode           = data.isFullscreenMode;
+        splitWindow                = !!data.splitWindow;
         isReadingMode              = data.isReadingMode;
         hideHighlights             = !!data.hideHighlights;
         if (data.bible) NoteUI.setBible(data.bible);
@@ -2053,6 +2068,7 @@ function initFromFlutterSubtitles(data) {
         lightPrimaryColor          = data.lightPrimaryColor;
         darkPrimaryColor           = data.darkPrimaryColor;
         isFullscreenMode           = data.isFullscreenMode;
+        splitWindow                = !!data.splitWindow;
         isReadingMode              = data.isReadingMode;
         hideHighlights             = !!data.hideHighlights;
         if (data.bible) NoteUI.setBible(data.bible);
@@ -3023,6 +3039,14 @@ function addVideoCover(article, publicationPath) {
         if (img) {
             // 2. On ajoute la classe "video-cover" à l'image
             img.classList.add("video-cover");
+            // Vignette d'une page jw.org : bouton lecture, comme sur les couvertures de WOL
+            if (link.parentElement?.classList.contains('jwVideoCovers')) {
+                const play = document.createElement("div");
+                play.classList.add("jwf-jw-icons-all", "jwi-play");
+                play.style = "position:absolute;bottom:10px;left:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:24px;color:white;background-color:rgba(0,0,0,0.7)";
+                link.style.cssText = "display:block;position:relative;margin-bottom:16px";
+                link.appendChild(play);
+            }
         }
 
         // Le reste du code pour le clic reste identique
@@ -3092,7 +3116,39 @@ function addVideoCover(article, publicationPath) {
 // ============= OPTIMISATIONS PRINCIPALES =============
 
 // parNum n'est volontairement pas ici : il n'est ignoré que lorsqu'il est dans une balise <sup> (voir processTextNodes)
-const skipClasses = new Set(["fn", "m", "cl", "vl", "dc-button--primary", "gen-field", "word", "escape", "punctuation", "xrefLink"]);
+// ─── Découpage en mots, numéroté comme dans JW Library ─────────────────────
+// Les surlignages sont enregistrés par numéro de mot et de signe : les deux applications doivent compter pareil.
+// On coupe aux espaces, on détache la ponctuation aux deux bouts du groupe, puis quelques signes partout ; tout le reste
+// (voyelles arabes ou hindi, « jw.org », « 1,5 », « 3€ ») reste collé. Le « : » ne coupe pas dans un renvoi.
+const TOKEN_SPACES = /((?:(?!\uFEFF)[\s\u200B])+)/u;
+const ALWAYS_SPLIT = '\\u2012-\\u2018\\u201A-\\u205E\\u3000-\\u3020\\uFF01-\\uFF0F\\uFF1A-\\uFF20' +
+    '\\uFF3B-\\uFF40\\uFF5B-\\uFF65\\uFFE0-\\uFFEE!();?\\[\\]{}';
+const SPLIT_SIGNS = new RegExp(`([${ALWAYS_SPLIT}:])`, 'u');
+const SPLIT_SIGNS_IN_REF = new RegExp(`([${ALWAYS_SPLIT}])`, 'u');
+const EDGE_PUNCTUATION = /^(\p{P}*)(.*?)(\p{P}*)$/su;
+
+const HTML_SIGNS = /([&<>])/u;
+
+function splitTokens(text, inRef) {
+    const tokens = [];
+    const add = (value, type) => { if (value) tokens.push({ value, type }); };
+    text.split(TOKEN_SPACES).forEach((chunk, i) => {
+        if (i % 2) return add(chunk, 'escape');
+        // « & », « < » et « > » (écrits &amp; &lt; &gt; dans la publication) comptent toujours à part
+        chunk.split(HTML_SIGNS).forEach((piece, k) => k % 2 ? add(piece, 'punctuation') : splitPiece(piece));
+    });
+    return tokens;
+
+    function splitPiece(piece) {
+        const [, before, middle, after] = piece.match(EDGE_PUNCTUATION);
+        for (const sign of before) add(sign, 'punctuation');
+        middle.split(inRef ? SPLIT_SIGNS_IN_REF : SPLIT_SIGNS)
+            .forEach((part, j) => add(part, j % 2 ? 'punctuation' : 'word'));
+        for (const sign of after) add(sign, 'punctuation');
+    }
+}
+
+const skipClasses = new Set(["fn", "en", "fcc", "dc-button--secondary", "dc-button--tertiary", "m", "cl", "vl", "dc-button--primary", "gen-field", "word", "escape", "punctuation", "xrefLink"]);
 
 function wrapWordsWithSpan(article, isBible) {
     // Bible : les versets, et le titre du chapitre (<header><h1 data-pid>) qui est un paragraphe sélectionnable
@@ -3112,10 +3168,8 @@ const isBibleRefLink = el => !!el && el.tagName === 'A' && el.classList.contains
 //    createElement + className + textContent + appendChild par mot : 3-4 appels DOM par mot) ;
 //  - le verdict « ce parent est-il à ignorer ? » est mémorisé par élément (au lieu de remonter tout l'arbre
 //    pour chaque nœud texte) ;
-//  - le type du token vient des groupes de capture de la regex (au lieu de 3 regex Unicode par token).
+//  - le type du token est donné par splitTokens.
 const SKIP_CLASSES_SELECTOR = [...skipClasses].map(c => `.${c}`).join(',');
-const WORD_TOKEN_REGEX = /([\p{L}\p{N}]+(?:[^\p{L}\p{N}\s][\p{L}\p{N}]+)*)|(\s+)|([^\p{L}\p{N}\s])/gu;
-const ZERO_WIDTH_ONLY_REGEX = /^[​-‍⁠﻿]+$/;
 const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;' };
 const escapeTokenHtml = s => s.replace(/[&<>]/g, ch => HTML_ESCAPES[ch]);
 const _wrapTemplate = document.createElement('template');
@@ -3151,22 +3205,11 @@ function processTextNodes(element, protectBibleRefLinks = false) {
     while (walker.nextNode()) nodes.push(walker.currentNode);
 
     for (const node of nodes) {
-        let html = '';
+        const inRef = !!node.parentElement.closest('a.b, a.xt');
+        const html = splitTokens(node.textContent, inRef)
+            .map(t => `<span class="${t.type}">${escapeTokenHtml(t.value)}</span>`)
+            .join('');
 
-        for (const match of node.textContent.matchAll(WORD_TOKEN_REGEX)) {
-            if (match[1] !== undefined) {
-                html += `<span class="word">${escapeTokenHtml(match[1])}</span>`;
-                continue;
-            }
-            const token = match[0];
-            // espace ou caractère invisible (ex. &ZeroWidthSpace;) : wrappé dans <span class="escape">
-            // pour permettre la sélection continue (classe .selected) et le surlignage
-            if (match[2] !== undefined || ZERO_WIDTH_ONLY_REGEX.test(token)) {
-                html += `<span class="escape">${escapeTokenHtml(token)}</span>`;
-                continue;
-            }
-            html += `<span class="punctuation">${escapeTokenHtml(token)}</span>`;
-        }
         if (!html) continue;
 
         _wrapTemplate.innerHTML = html;
@@ -7687,6 +7730,7 @@ function loadBaseDialogInfo(index) {
                 kind: 'document',
                 className: res?.className ?? '',
                 footnotes: res?.footnotes ?? [],
+                endnotes: res?.endnotes ?? [],
                 paragraphLabels: res?.paragraphLabels ?? {},   // ordinal du paragraphe -> numéro affiché
                 questions: res?.questions ?? {}                // ordinal d'une question -> {targetOrdinal, targetLabel}
             }));
@@ -8781,7 +8825,7 @@ function renderDocumentBlocks(container, info, sortedNotes) {
         const g = resolveParagraphGroup(ordinal, info);
         let group = groups.get(g.key);
         if (!group) {
-            group = { label: g.label, sortKey: g.sortKey, footnotes: [], notes: [] };
+            group = { label: g.label, sortKey: g.sortKey, footnotes: [], endnotes: [], notes: [] };
             groups.set(g.key, group);
         }
         else {
@@ -8791,6 +8835,7 @@ function renderDocumentBlocks(container, info, sortedNotes) {
     };
 
     info.footnotes.forEach(f => add(f.paragraphOrdinal, 'footnotes', f));
+    (info.endnotes ?? []).forEach(e => add(e.paragraphOrdinal, 'endnotes', e));
     sortedNotes.forEach(n => add(n.BlockIdentifier, 'notes', n));
 
     Array.from(groups.values())
@@ -8804,6 +8849,10 @@ function renderDocumentBlocks(container, info, sortedNotes) {
                 const marker = pageCenter.querySelector(`.fn[data-fnid="${fn.footnoteIndex}"]`);
                 const symbol = (marker?.textContent || '').trim() || String(fn.footnoteIndex);
                 footnotesZone.appendChild(createFootnoteBlock(symbol, fn.content, info.className, marker, fn.footnoteIndex));
+            });
+            // Notes de fin : sous les notes de bas de page du même paragraphe
+            group.endnotes.forEach(en => {
+                footnotesZone.appendChild(createFootnoteBlock(en.label, en.content, info.className, null, null));
             });
 
             const notesZone = block.querySelector('.bv-mynotes');
@@ -13779,11 +13828,11 @@ function processScroll(pageElement) {
     if (isTouchDragging && !dragAtTop) directionChangePending = false;
 
     // Barres qui suivent le doigt : leur position (0..1) suit le scroll, puis se cale à 0 ou 1 quand il s'arrête
-    if (progressiveBars && isFullscreenMode && !reflowLocked && !isTouchDragging) {
+    if (progressiveBars && isFullscreenMode && !splitWindow && !reflowLocked && !isTouchDragging) {
         updateBarsFromScroll(scrollTop - lastScrollTop, scrollTop);
     }
 
-    if (!progressiveBars && isFullscreenMode && !reflowLocked && (!isTouchDragging || dragAtTop)) {
+    if (!progressiveBars && isFullscreenMode && !splitWindow && !reflowLocked && (!isTouchDragging || dragAtTop)) {
         const scrollDelta = scrollTop - lastScrollTop;
         let scrollDirection = scrollDelta > 0 ? "down" : scrollDelta < 0 ? "up" : "none";
         const now = Date.now();
@@ -13994,10 +14043,17 @@ function setupLinksListeners(article, infoPublication = null, item = null) {
     // Empêche le menu contextuel du navigateur (qui apparaît suite à un clic droit ou un appui long)
     // Dans setupLinksListeners (autour de la ligne 900)
     article.addEventListener('contextmenu', (event) => {
+        if (usesNativeSelection(event.target)) return; // menu du système : copier, partager...
         event.stopPropagation();
 
         onClickOnPage(article, event, infoPublication, item, true);
     }, false);
+}
+
+// Alertes info : pas de surlignage, mais la sélection de texte du système
+function usesNativeSelection(target) {
+    const element = target?.nodeType === 1 ? target : target?.parentElement;
+    return !!element?.closest?.('#newsAlerts');
 }
 
 function setupPageCenterListeners() {
@@ -14021,7 +14077,7 @@ function attachSelectionListeners(host, ctx) {
 
     // On définit le début de l'action (Touch ou Clic)
     const handleStart = (e) => {
-        if (isReadingMode || hideHighlights) return;
+        if (isReadingMode || hideHighlights || usesNativeSelection(e.target)) return;
         if (isZooming || isPageZoomLocked()) return;   // mode zoom d'une image : le doigt déplace l'image
         selTouchActive = true;
         { const tt = ownTouch(e); if (tt) { startX = tt.clientX; startY = tt.clientY; } }
@@ -14189,7 +14245,7 @@ function attachSelectionListeners(host, ctx) {
         let penGesture = null;
 
         host.addEventListener('pointerdown', (e) => {
-            if (e.pointerType !== 'pen' || e.button !== 0 || isReadingMode) return;
+            if (e.pointerType !== 'pen' || e.button !== 0 || isReadingMode || usesNativeSelection(e.target)) return;
             if (e.target?.closest?.('[data-video]')) return;
             selTouchActive = true;
             activateSelectionForGesture(host, ctx);
@@ -16201,7 +16257,7 @@ function isPageZoomLocked() {
 
 /** Zoom sur une image : masque les barres comme lors d'un défilement vers le bas (plein écran mobile). */
 function hideControlsForZoom() {
-    if (isDesktop || !isFullscreenMode || !controlsVisible) return;
+    if (isDesktop || !isFullscreenMode || splitWindow || !controlsVisible) return;
     try {
         window.webview_plus.callHandler('onScroll', pageCenter.scrollTop, 'down');
     } catch (_) {}

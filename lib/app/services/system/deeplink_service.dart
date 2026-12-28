@@ -145,6 +145,9 @@ class DeeplinkService {
     // 1. Canal natif Android : le handler est posé AVANT de demander les partages en attente
     if (Platform.isAndroid) {
       platform.setMethodCallHandler(_handleNativeCall);
+      try {
+        AppDimensions.multiWindow = await platform.invokeMethod<bool>('isInMultiWindowMode') ?? false;
+      } catch (_) {}
     }
 
     // 1b. Windows/Linux : fichiers ouverts via « Ouvrir avec » dans une instance déjà en cours
@@ -242,6 +245,10 @@ class DeeplinkService {
   }
 
   Future<dynamic> _handleNativeCall(MethodCall call) async {
+    if (call.method == 'onMultiWindowChanged') {
+      AppDimensions.multiWindow = call.arguments == true;
+      return;
+    }
     switch (call.method) {
       case 'onSharedUrl':
       case 'onSharedFile':

@@ -7,9 +7,10 @@ void main() {
     expect(addressVariants('12 rue des Lilas\nBâtiment B\n2ème étage\n67000 Strasbourg'), [
       '12 rue des Lilas, Bâtiment B, 2ème étage, 67000 Strasbourg',
       '12 rue des Lilas, 67000 Strasbourg',
+      'rue des Lilas, 67000 Strasbourg',
     ]);
     expect(addressVariants('  '), isEmpty);
-    expect(addressVariants('1 place Kléber, Strasbourg'), ['1 place Kléber, Strasbourg']);
+    expect(addressVariants('1 place Kléber, Strasbourg'), ['1 place Kléber, Strasbourg', 'place Kléber, Strasbourg']);
   });
 
   test('calendrier : heures locales, répétition et échappement', () {

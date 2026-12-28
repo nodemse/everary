@@ -7,6 +7,9 @@ import 'package:html/parser.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
+import 'package:everary/core/utils/verse_links.dart';
+import 'package:everary/data/everary/bible_ref.dart';
+import 'package:everary/features/search/tabs/verse_study_section.dart';
 import 'package:everary/data/jwpub/jwpub_decode.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/features/search/controllers/search_page_controller.dart';
@@ -25,16 +28,59 @@ class VersesSearchTab extends StatefulWidget {
 }
 
 class _VersesSearchTabState extends State<VersesSearchTab> {
-  @override
-  void initState() {
-    super.initState();
+  late final BibleRef? _reference = BibleRef.parse(widget.model.query);
+
+  /// Texte des paragraphes déjà décodés : le décodage d'un article entier est lent.
+  final Map<String, String> _paragraphs = {};
+
+  String _paragraphHtml(Map<String, dynamic> item, Publication publication) {
+    final begin = item['BeginPosition'];
+    final end = item['EndPosition'];
+    if (begin == null || end == null || item['Content'] == null) return '';
+    return _paragraphs.putIfAbsent('${publication.hash}:${item['DocumentId']}:$begin', () {
+      try {
+        return utf8.decode(decodeBlobParagraph(item['Content'], publication.hash!).sublist(begin, end));
+      } catch (_) {
+        return '';
+      }
+    });
+  }
+
+  /// Le paragraphe, avec en couleur le lien biblique qui cite le verset cherché.
+  Widget _paragraph(String html, TextStyle style) {
+    final reference = _reference;
+    final verse = reference?.verse;
+    if (reference == null || verse == null) return Text(parse(html).body?.text ?? '', style: style);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Text.rich(
+      TextSpan(children: [
+        for (final part in splitByCitation(html, reference.book, reference.chapter, verse))
+          TextSpan(
+            text: part.text,
+            style: part.cited
+                ? TextStyle(
+                    backgroundColor: isDark ? const Color(0x66FFB300) : const Color(0x80FFD54F),
+                    fontWeight: FontWeight.w600)
+                : null,
+          ),
+      ]),
+      style: style,
+    );
+  }
+
+  Widget _withStudy(Widget results) {
+    final reference = _reference;
+    if (reference?.verse == null) return results;
+    return ListView(
+      children: [VerseStudySection(reference: reference!), results],
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return FutureBuilder<List<Map<String, dynamic>>?>(
+    return _withStudy(FutureBuilder<List<Map<String, dynamic>>?>(
       future: widget.model.fetchVerses(),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
@@ -68,6 +114,8 @@ class _VersesSearchTabState extends State<VersesSearchTab> {
         }
 
         return ListView.separated(
+          shrinkWrap: _reference?.verse != null,
+          physics: _reference?.verse != null ? const NeverScrollableScrollPhysics() : null,
           padding: const EdgeInsets.symmetric(vertical: AppSpacing.s8),
           separatorBuilder: (context, index) => Divider(
             height: 10,
@@ -78,23 +126,8 @@ class _VersesSearchTabState extends State<VersesSearchTab> {
           itemBuilder: (context, index) {
             final item = results[index];
 
-            String paragraphText = '';
-            final beginPosition = item['BeginPosition'];
-            final endPosition = item['EndPosition'];
             final publication = item['publication'] as Publication;
-
-            if (beginPosition != null && endPosition != null) {
-              final documentBlob = decodeBlobParagraph(
-                item['Content'],
-                publication.hash!,
-              );
-              final paragraphBlob = documentBlob.sublist(
-                beginPosition,
-                endPosition,
-              );
-              final paragraphHtml = utf8.decode(paragraphBlob);
-              paragraphText = parse(paragraphHtml).body?.text ?? '';
-            }
+            final html = _paragraphHtml(item, publication);
 
             return item['Content'] == null
                 ? const SizedBox.shrink()
@@ -191,9 +224,9 @@ class _VersesSearchTabState extends State<VersesSearchTab> {
                             // ---------------------------------------
                             //     TEXTE DU PARAGRAPHE
                             // ---------------------------------------
-                            Text(
-                              paragraphText,
-                              style: TextStyle(
+                            _paragraph(
+                              html,
+                              TextStyle(
                                 fontSize: 15,
                                 height: 1.5,
                                 color: isDark
@@ -295,6 +328,6 @@ class _VersesSearchTabState extends State<VersesSearchTab> {
           },
         );
       },
-    );
+    ));
   }
 }

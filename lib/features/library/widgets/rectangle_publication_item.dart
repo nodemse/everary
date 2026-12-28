@@ -246,7 +246,7 @@ class PublicationDynamicButton extends StatelessWidget {
 
         if (isDownloading) {
           return PositionedDirectional(
-            bottom: -4,
+            bottom: 6, // Au-dessus de la barre de progression
             end: 2,
             height: 40,
             child: IconButton(

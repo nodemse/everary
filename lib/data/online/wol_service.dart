@@ -1517,6 +1517,10 @@ class WolClient {
     // la div est vide (donc invisible) -> on la remplace par une vraie image. Si un élément
     // [data-video] se trouve dans le même conteneur, la couverture devient <a data-video><img class="video-cover">,
     // que addVideoCover (DocumentView.js) transforme en vidéo cliquable ; sinon, simple image.
+    // Fenêtre de réglages et barre de commandes du lecteur web : inutiles sans son programme
+    for (final control in frag.querySelectorAll('.vjs-modal-dialog, .vjs-control-bar, .vjs-text-track-settings')) {
+      control.remove();
+    }
     for (final poster in frag.querySelectorAll('.vjs-poster')) {
       final m = RegExp(
         r'''url\(\s*(?:&quot;|["'])?([^)"']+?)(?:&quot;|["'])?\s*\)''',

@@ -230,8 +230,12 @@ class AppDimensions {
     return isDesktop() ? kNavigationBarWidth : kToolbarHeight;
   }
 
+  /// Mode multi-fenêtre signalé par Android (voir DeeplinkService).
+  static bool multiWindow = false;
+
   /// Fenêtre partagée (écran fractionné, fenêtre flottante) : l'app n'occupe qu'une partie de l'écran.
   static bool isSplitWindow() {
+    if (multiWindow) return true;
     final view = WidgetsBinding.instance.platformDispatcher.views.first;
     if (defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.iOS) return false;
     final screen = view.display.size;
