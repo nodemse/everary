@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.9.8 (28/12/2026)](#v298-28122026)
 - [v2.9.7 (27/12/2026)](#v297-27122026)
 - [v2.9.6 (27/12/2026)](#v296-27122026)
 - [v2.9.5 (27/12/2026)](#v295-27122026)
@@ -111,6 +112,12 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.9.8 (28/12/2026)
+- Recherche dans les versets et les articles : les bons mots sont mis en gras (fin du décalage)
+- « Regarder maintenant » : plus de message de chargement
+- Thèmes et couleurs : le champ Hex du sélecteur de couleur n'affiche plus d'erreur
+- Vidéos en langue des signes : trois recherches de vidéo corrigées
 
 ## v2.9.7 (27/12/2026)
 - Recherche dans une publication comme dans JW Library : apostrophe « ’ », mot introuvable, début de mot avec « * », suggestions par fréquence
