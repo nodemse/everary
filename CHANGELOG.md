@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.9.12 (29/12/2026)](#v2912-29122026)
 - [v2.9.11 (29/12/2026)](#v2911-29122026)
 - [v2.9.10 (28/12/2026)](#v2910-28122026)
 - [v2.9.9 (28/12/2026)](#v299-28122026)
@@ -115,6 +116,13 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.9.12 (29/12/2026)
+
+### Corrections
+- Les « ••• » des menus sont de nouveau gris dans le nouveau design.
+- Texte du jour : les boutons Partager, Signet, Visite et Étude biblique d'un paragraphe fonctionnent.
+- Toucher la notification de mise à jour lance directement le téléchargement, application ouverte ou fermée (Android).
 
 ## v2.9.11 (29/12/2026)
 

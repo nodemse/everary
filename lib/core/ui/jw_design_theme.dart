@@ -355,7 +355,8 @@ Color jwAccentFill(BuildContext context) {
       : t.primaryColor;
 }
 
-/// Couleur des icônes « ⋯ » et autres icônes secondaires : en nouveau design elles
-/// sont noires (clair) / blanches (sombre) au lieu des gris de l'ancien design.
-Color jwIconColor(BuildContext context, Color oldColor) =>
-    EverarySettings().isNewDesign ? Theme.of(context).primaryColor : oldColor;
+/// Gris des « ••• » et des petites icônes de liste, dans les deux designs : la couleur principale les
+/// faisait prendre le dessus sur les titres.
+Color jwIconColor(BuildContext context, Color oldColor) => Theme.of(context).brightness == Brightness.dark
+    ? const Color(0xFF8E8E8E)
+    : const Color(0xFF757575);

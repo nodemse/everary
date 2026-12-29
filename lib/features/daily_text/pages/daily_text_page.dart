@@ -10,6 +10,8 @@ import 'dart:convert';
 
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
+import 'package:everary/features/document/widgets/document_dialogs.dart';
+import 'package:everary/features/predication/controllers/reading_session_actions.dart';
 import 'package:everary/shared/dialogs/share_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -1552,12 +1554,63 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
     controller.addJavaScriptHandler(
       handlerName: 'share',
       callback: (args) async {
-        final arg = args[0];
-        final int id = arg['id'];
-
-        showDocumentShareDialog(context, _publication.documentsManager!.getCurrentDocument(), id: id);
+        // Le texte du jour n'est pas un document de la publication : son lien est celui de la date
+        final datedText = _publication.datedTextManager!.getCurrentDatedText();
+        showShareDialog(
+          context,
+          title: datedText.getTitle(),
+          subtitle: datedText.publication.getTitle(),
+          imageUrl: datedText.publication.imageSqr ?? '',
+          icon: datedText.publication.category.icon,
+          link: datedText.share(hide: true),
+        );
       },
     );
+
+    controller.addJavaScriptHandler(
+      handlerName: 'bookmark',
+      callback: (args) async {
+        final int? id = args[0]['id'];
+        final datedText = _publication.datedTextManager!.getCurrentDatedText();
+        final bookmark = await showBookmarkDialog(
+          context,
+          datedText.publication,
+          webViewController: _controller,
+          mepsDocumentId: datedText.mepsDocumentId,
+          title: datedText.getTitle(),
+          snippet: '${args[0]['snippet']}'.trim(),
+          blockType: id != null ? 1 : 0,
+          blockIdentifier: id,
+        );
+        // Les signets de ce jour sont relus au prochain affichage
+        datedText.userdataLoaded = false;
+        final document = bookmark?.location.mepsDocumentId;
+        if (mounted && document != null && document != datedText.mepsDocumentId) {
+          showDocumentPage(context, document, datedText.publication.mepsLanguage.languageId,
+              startParagraphId: bookmark!.blockIdentifier, endParagraphId: bookmark.blockIdentifier);
+        }
+      },
+    );
+
+    for (final (handler, log) in [('visit', logVisitSessionFromReading), ('bibleStudy', logBibleStudySessionFromReading)]) {
+      controller.addJavaScriptHandler(
+        handlerName: handler,
+        callback: (args) async {
+          final datedText = _publication.datedTextManager!.getCurrentDatedText();
+          await log(
+            context,
+            keySymbol: datedText.publication.keySymbol,
+            issueTagNumber: datedText.publication.issueTagNumber,
+            mepsLanguageId: datedText.publication.mepsLanguage.languageId,
+            documentId: datedText.mepsDocumentId,
+            publicationTitle: datedText.publication.title,
+            documentTitle: datedText.getTitle(),
+            blockType: 1,
+            blockId: args[0]['id'],
+          );
+        },
+      );
+    }
 
     // Gestionnaire pour les modifications des champs de formulaire
     controller.addJavaScriptHandler(

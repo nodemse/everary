@@ -30,6 +30,19 @@ import 'package:everary/shared/dialogs/messages.dart';
 class EveraryAutoUpdater {
   /// Dernière version proposée pendant cette session (évite un 2e dialog) et dialog en cours.
   static String? _promptedVersion;
+  /// La notification a été touchée : le téléchargement commence sans demander confirmation.
+  static bool _installDirectly = false;
+
+  /// Vérifie la version publiée et, s'il y en a une plus récente, la télécharge et l'installe.
+  static Future<void> updateNow() async {
+    _installDirectly = true;
+    _promptedVersion = null;
+    try {
+      await checkAndUpdate(showBannerNoUpdate: true);
+    } finally {
+      _installDirectly = false;
+    }
+  }
   static bool _updateDialogOpen = false;
 
   /// Vérification MANUELLE (page des paramètres) : `showBannerNoUpdate: true`
@@ -100,7 +113,9 @@ class EveraryAutoUpdater {
             _updateDialogOpen = true;
             _promptedVersion = app.lastVersion;
             try {
-              done = await _showUpdateDialog(context, app.lastVersion, changelog, download, forced: forced);
+              done = _installDirectly
+                  ? await _downloadAndInstall(context, download, app.lastVersion, changelog)
+                  : await _showUpdateDialog(context, app.lastVersion, changelog, download, forced: forced);
             }
             finally {
               _updateDialogOpen = false;

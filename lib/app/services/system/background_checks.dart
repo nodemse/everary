@@ -34,6 +34,8 @@ class BackgroundChecks {
   static const String _lastRunKey = 'background_last_run';
   static const String _notifiedUpdate = 'notified_update';
   static const String payloadHome = 'everary-home';
+  /// Toucher cette notification lance directement la mise à jour.
+  static const String payloadUpdate = 'everary-update';
   static const String _seenAlerts = 'seen_alerts';
   static const String _seenNews = 'seen_news';
 
@@ -109,7 +111,7 @@ class BackgroundChecks {
       id: 'update'.hashCode & 0x7fffffff,
       title: i18n().notif_update_title,
       body: i18n().notif_update_body(app.lastVersion),
-      payload: payloadHome,
+      payload: payloadUpdate,
       notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails('updates_channel_id', 'Mises à jour', importance: Importance.high, priority: Priority.high),
       ),
