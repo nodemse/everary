@@ -2278,5 +2278,8 @@
   "notif_background_last": "Last check: {date}",
   "@notif_background_last": {"placeholders": {"date": {"type": "String"}}},
   "notif_background_allow": "Allow",
-  "search_verse_cited": "Cited in publications"
+  "search_verse_cited": "Cited in publications",
+  "fb_to_test": "Please test: is it fixed?",
+  "fb_to_test_body": "“{title}” is being tested. Tell us in a comment whether it is solved.",
+  "@fb_to_test_body": {"placeholders": {"title": {"type": "String"}}}
 }

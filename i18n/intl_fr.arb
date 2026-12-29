@@ -2554,5 +2554,8 @@
   "notif_background_last": "Dernière vérification : {date}",
   "@notif_background_last": {"placeholders": {"date": {"type": "String"}}},
   "notif_background_allow": "Autoriser",
-  "search_verse_cited": "Cité dans les publications"
+  "search_verse_cited": "Cité dans les publications",
+  "fb_to_test": "À tester : est-ce réglé ?",
+  "fb_to_test_body": "« {title} » est en test. Dites-nous en commentaire si c'est résolu ou non.",
+  "@fb_to_test_body": {"placeholders": {"title": {"type": "String"}}}
 }

@@ -13993,6 +13993,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Cité dans les publications'**
   String get search_verse_cited;
+
+  /// No description provided for @fb_to_test.
+  ///
+  /// In fr, this message translates to:
+  /// **'À tester : est-ce réglé ?'**
+  String get fb_to_test;
+
+  /// No description provided for @fb_to_test_body.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {title} » est en test. Dites-nous en commentaire si c\'est résolu ou non.'**
+  String fb_to_test_body(String title);
 }
 
 class _AppLocalizationsDelegate

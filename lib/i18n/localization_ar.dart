@@ -7528,4 +7528,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get search_verse_cited => 'مذكورة في المطبوعات';
+
+  @override
+  String get fb_to_test => 'للتجربة: هل تم الحل؟';
+
+  @override
+  String fb_to_test_body(String title) {
+    return '«$title» قيد التجربة. أخبرنا في تعليق إن كانت المشكلة قد حُلّت.';
+  }
 }

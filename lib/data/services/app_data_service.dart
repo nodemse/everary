@@ -68,6 +68,8 @@ class AppDataService {
   final frequentlyUsed = ValueNotifier<List<Publication>>([]);
   final teachingToolboxMedias = ValueNotifier<List<Media>>([]);
   final teachingToolboxPublications = ValueNotifier<List<Publication?>>([]);
+  /// Titre de chaque publication de la boîte à outils selon son numéro d'ordre (écran administrateur).
+  Map<int, String> toolboxTitles = {};
   final teachingToolboxTractsPublications = ValueNotifier<List<Publication?>>([]);
   final latestPublications = ValueNotifier<List<Publication>>([]);
   final latestMedias = ValueNotifier<List<Media>>([]);
@@ -890,6 +892,10 @@ class AppDataService {
     final List<int> toolboxOrder = AppConfigService().toolboxOrder;
     final List<int> tractsOrder = AppConfigService().tractsOrder;
     _toolboxSignature = '$toolboxOrder|$tractsOrder';
+
+    toolboxTitles = {
+      for (final row in rows) row['SortOrder'] as int: Publication.fromJson(row, language: language).getShortTitle(),
+    };
 
     List<Publication?> build(List<int> order) {
       final result = <Publication?>[];

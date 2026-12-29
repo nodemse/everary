@@ -8,6 +8,7 @@ import 'package:everary/app/services/system/background_checks.dart';
 import 'package:everary/app/services/system/notification_service.dart';
 import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/core/storage/app_shared_preferences.dart';
+import 'package:everary/features/feedback/models/feedback_info.dart';
 import 'package:everary/features/feedback/pages/feedback_detail_page.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
@@ -72,7 +73,7 @@ class FeedbackNotifier {
     // mémoriser les nouveautés comme déjà vues sans les avoir signalées.
     final me = await db.from('Users').select('IsAdmin').eq('UserId', userId).maybeSingle();
     _isAdmin = me?['IsAdmin'] == true;
-    _feedbacks = await db.from('Feedbacks').select('Id,UserId,Type,Title,LikedBy');
+    _feedbacks = await db.from('Feedbacks').select('Id,UserId,Type,Title,LikedBy,Status,LastModifiedBy');
     _comments = await db.from('Comments').select('Id,UserId,FeedbackId,ParentCommentId,Content,LikedBy');
     await _compare();
   }
@@ -112,7 +113,10 @@ class FeedbackNotifier {
 
     final List<String> feedbackIds = [for (final f in feedbacks) f['Id'] as String];
 
-    await prefs.setString(_stateKey, jsonEncode({'likes': likes, 'comments': commentIds, 'feedbacks': feedbackIds}));
+    final Map<String, dynamic> statuses = {for (final f in feedbacks) f['Id'] as String: f['Status'] ?? 'pending'};
+
+    await prefs.setString(
+        _stateKey, jsonEncode({'likes': likes, 'comments': commentIds, 'feedbacks': feedbackIds, 'statuses': statuses}));
     // Premier passage : on mémorise seulement, sans notifier tout l'historique
     if (old == null) return;
 
@@ -136,6 +140,22 @@ class FeedbackNotifier {
           id,
         ));
       }
+    }
+
+    // Mes retours dont quelqu'un d'autre a changé le statut ; « En test » demande une réponse
+    final oldStatuses = old['statuses'] as Map?;
+    for (final f in feedbacks) {
+      final String id = f['Id'] as String;
+      final before = oldStatuses?[id];
+      final status = statuses[id] as String;
+      if (before == null || before == status || f['UserId'] != me || f['LastModifiedBy'] == me) continue;
+      final testing = status == 'testing';
+      out.add((
+        'status$id$status'.hashCode & 0x7fffffff,
+        testing ? i18n().fb_to_test : i18n().feedback_status_changed(statusInfo(status).label),
+        testing ? i18n().fb_to_test_body('${f['Title']}') : '${f['Title']}',
+        id,
+      ));
     }
 
     for (final c in comments) {

@@ -7563,4 +7563,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get search_verse_cited => 'Cited in publications';
+
+  @override
+  String get fb_to_test => 'Please test: is it fixed?';
+
+  @override
+  String fb_to_test_body(String title) {
+    return '“$title” is being tested. Tell us in a comment whether it is solved.';
+  }
 }

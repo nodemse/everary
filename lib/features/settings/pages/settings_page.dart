@@ -1,3 +1,4 @@
+import 'package:everary/features/admin/app_config_page.dart';
 import 'package:everary/app/services/system/desktop_update_watcher.dart';
 import 'package:everary/shared/widgets/map_style.dart';
 import 'package:everary/shared/widgets/color_picker_host.dart';
@@ -1781,6 +1782,13 @@ class _SettingsPageState extends State<SettingsPage>
           ],
         ),
       ),
+      if (EverarySettings().isAdmin)
+        SettingsTile(
+          title: "Configuration de l'application",
+          subtitle: 'Bannière, message, mises à jour, Mémorial, boîte à outils',
+          trailing: const Icon(Icons.tune, color: Colors.orange),
+          onTap: () => showPage(const AppConfigPage()),
+        ),
       if (EverarySettings().isAdmin)
         SettingsTile(
           title: 'Debug Page',

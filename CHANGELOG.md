@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.9.13 (29/12/2026)](#v2913-29122026)
 - [v2.9.12 (29/12/2026)](#v2912-29122026)
 - [v2.9.11 (29/12/2026)](#v2911-29122026)
 - [v2.9.10 (28/12/2026)](#v2910-28122026)
@@ -116,6 +117,15 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.9.13 (29/12/2026)
+
+### Suggestions et bugs
+- Une notification vous prévient quand le statut de votre suggestion ou de votre bug change.
+- Au statut « En test », elle vous demande de dire en commentaire si c'est résolu.
+
+### Administration
+- Écran « Configuration de l'application » : bannière, message de démarrage, mises à jour, Mémorial et boîte à outils.
 
 ## v2.9.12 (29/12/2026)
 

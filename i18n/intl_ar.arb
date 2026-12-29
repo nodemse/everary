@@ -2285,5 +2285,8 @@
   "notif_background_last": "آخر تحقق: {date}",
   "@notif_background_last": {"placeholders": {"date": {"type": "String"}}},
   "notif_background_allow": "سماح",
-  "search_verse_cited": "مذكورة في المطبوعات"
+  "search_verse_cited": "مذكورة في المطبوعات",
+  "fb_to_test": "للتجربة: هل تم الحل؟",
+  "fb_to_test_body": "«{title}» قيد التجربة. أخبرنا في تعليق إن كانت المشكلة قد حُلّت.",
+  "@fb_to_test_body": {"placeholders": {"title": {"type": "String"}}}
 }

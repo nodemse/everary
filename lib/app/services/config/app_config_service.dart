@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/app/services/config/terms_service.dart';
 import 'package:everary/app/services/config/whats_new_dialog_service.dart';
 import 'package:everary/app/services/system/global_key_service.dart';
@@ -131,6 +132,9 @@ class AppConfigService {
     });
   }
 
+  /// Applique tout de suite la configuration que l'administrateur vient de publier.
+  void applyLocal(Map<String, dynamic> json) => _publish(AppConfig.fromJson(json));
+
   void _publish(AppConfig c) {
     config.value = c;
     banner.value = c.banner.isVisible ? c.banner : null;
@@ -138,6 +142,8 @@ class AppConfigService {
   }
 
   AppAccess _computeAccess(AppConfig c) {
+    // L'administrateur garde toujours l'accès : c'est lui qui peut réactiver l'application
+    if (EverarySettings().isAdmin) return AppAccess.allowed;
     if (!c.app.enabled) return AppAccess.disabled;
 
     final id = deviceId?.trim().toLowerCase();
