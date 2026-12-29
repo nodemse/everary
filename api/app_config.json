@@ -3,51 +3,47 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "2.9.12",
+    "lastVersion": "2.9.13",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-9-12-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.12/everary-2-9-12-arm64-v8a.apk"
+          "name": "everary-2-9-13-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.13/everary-2-9-13-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-9-12-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.12/everary-2-9-12-armeabi-v7a.apk"
+          "name": "everary-2-9-13-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.13/everary-2-9-13-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-9-12-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.12/everary-2-9-12-x86_64.apk"
+          "name": "everary-2-9-13-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.13/everary-2-9-13-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-9-12.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.12/everary-2-9-12.msix",
+        "name": "everary-2-9-13.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.13/everary-2-9-13.msix",
         "setup": {
-          "name": "everary-2-9-12-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.12/everary-2-9-12-windows-setup.exe"
+          "name": "everary-2-9-13-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.13/everary-2-9-13-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-9-12-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.12/everary-2-9-12-windows-portable.exe"
+          "name": "everary-2-9-13-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.13/everary-2-9-13-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-9-12.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.12/everary-2-9-12.msix"
+          "name": "everary-2-9-13.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.13/everary-2-9-13.msix"
         }
       },
       "linux": {
-        "name": "everary-2-9-12.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.12/everary-2-9-12.AppImage"
-      },
-      "macos": {
-        "name": "everary-2-9-12.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.12/everary-2-9-12.dmg"
+        "name": "everary-2-9-13.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.13/everary-2-9-13.AppImage"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.9.12 (29/12/2026)\n\n##### Corrections\n- Les « ••• » des menus sont de nouveau gris dans le nouveau design.\n- Texte du jour : les boutons Partager, Signet, Visite et Étude biblique d'un paragraphe fonctionnent.\n- Toucher la notification de mise à jour lance directement le téléchargement, application ouverte ou fermée (Android)."
+    "changelog": "##### 📢 Mise à jour – v2.9.13 (29/12/2026)\n\n##### Suggestions et bugs\n- Une notification vous prévient quand le statut de votre suggestion ou de votre bug change.\n- Au statut « En test », elle vous demande de dire en commentaire si c'est résolu.\n\n##### Administration\n- Écran « Configuration de l'application » : bannière, message de démarrage, mises à jour, Mémorial et boîte à outils."
   },
   "resources": {
     "fonts": {
