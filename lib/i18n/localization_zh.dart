@@ -7333,6 +7333,24 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get notif_update_setting_sub =>
       'Être prévenu d’une nouvelle version, même application fermée';
+
+  @override
+  String get notif_background_title => 'Vérification application fermée';
+
+  @override
+  String get notif_background_never =>
+      'Pas encore effectuée. Autorisez l\'application à travailler en arrière-plan.';
+
+  @override
+  String notif_background_last(String date) {
+    return 'Dernière vérification : $date';
+  }
+
+  @override
+  String get notif_background_allow => 'Autoriser';
+
+  @override
+  String get search_verse_cited => 'Cité dans les publications';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).

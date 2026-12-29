@@ -7,6 +7,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:workmanager/workmanager.dart';
 
 import 'package:everary/app/services/cloud/feedback_notifier.dart';
@@ -30,6 +31,7 @@ class BackgroundChecks {
   static const String newsKey = 'notify_news';
   static const String forumKey = 'notify_forum';
   static const String updatesKey = 'notify_updates';
+  static const String _lastRunKey = 'background_last_run';
   static const String _notifiedUpdate = 'notified_update';
   static const String payloadHome = 'everary-home';
   static const String _seenAlerts = 'seen_alerts';
@@ -38,6 +40,19 @@ class BackgroundChecks {
   static bool enabled(String key) => AppSharedPreferences().sharedPreferences.getBool(key) ?? true;
 
   static Future<void> setEnabled(String key, bool value) => AppSharedPreferences().sharedPreferences.setBool(key, value);
+
+  /// Dernier passage de la tâche d'arrière-plan : permet de voir si le téléphone la laisse tourner.
+  static DateTime? get lastRun => DateTime.tryParse(AppSharedPreferences().sharedPreferences.getString(_lastRunKey) ?? '');
+
+  /// Demande à ne pas être endormie par l'économie de batterie ; déjà accordé, ouvre la fiche de
+  /// l'application (démarrage automatique sur Xiaomi, Oppo, Vivo…).
+  static Future<void> allowInBackground() async {
+    if (await Permission.ignoreBatteryOptimizations.isGranted) {
+      await openAppSettings();
+    } else {
+      await Permission.ignoreBatteryOptimizations.request();
+    }
+  }
 
   /// À appeler au démarrage de l'application (Android seulement).
   static Future<void> schedule() async {
@@ -61,6 +76,7 @@ class BackgroundChecks {
     await AppSharedPreferences().initialize();
     final prefs = AppSharedPreferences().sharedPreferences;
     await prefs.reload();
+    await prefs.setString(_lastRunKey, DateTime.now().toIso8601String());
     i18nBackground = await i18nLocale(Locale(AppSharedPreferences().getLocale()));
     await FlutterLocalNotificationsPlugin().initialize(
       settings: const InitializationSettings(android: AndroidInitializationSettings('@mipmap/ic_launcher')),
@@ -103,7 +119,7 @@ class BackgroundChecks {
 
   static Future<void> _forum() async {
     if ((AppSharedPreferences().getUserId() ?? '').isEmpty) return;
-    await FeedbackService.initialize();
+    await FeedbackService.initialize(background: true);
     await FeedbackNotifier.instance.checkOnce();
   }
 

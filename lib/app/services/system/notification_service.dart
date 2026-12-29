@@ -201,9 +201,10 @@ class NotificationService {
     required String title,
     required String body,
     required String payload,
+    bool askPermission = true,
   }) async {
     try {
-      if (!await _checkNotificationPermission()) return;
+      if (askPermission && !await _checkNotificationPermission()) return;
       await notificationPlugin.show(
         id: id,
         title: title,

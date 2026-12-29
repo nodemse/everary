@@ -780,7 +780,53 @@ function repinPrimaryButtons() {
     requestAnimationFrame(() => pinPrimaryButtons(document.body));
 }
 
+// En thème sombre, un encadré à fond clair peut garder le texte clair du thème : il devient illisible dans
+// un extrait (les règles propres à sa publication n'y sont pas). Ces textes-là repassent en foncé.
+function fixUnreadableText(root) {
+    if (!root || !root.isConnected || !document.body.classList.contains('cc-theme--dark')) return;
+    const parse = color => {
+        const v = (color.match(/[\d.]+/g) || []).map(Number);
+        return v.length < 3 ? null : { r: v[0], g: v[1], b: v[2], a: v.length > 3 ? v[3] : 1 };
+    };
+    const luminance = c => {
+        const f = x => (x /= 255) <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+        return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+    };
+    root.querySelectorAll('*').forEach(el => {
+        if (!Array.from(el.childNodes).some(n => n.nodeType === 3 && n.textContent.trim())) return;
+        // Fond réellement visible derrière le texte ; aucun fond opaque : le fond sombre du dialogue
+        let background = null;
+        for (let e = el; e && e !== root && !background; e = e.parentElement) {
+            const c = parse(getComputedStyle(e).backgroundColor);
+            if (c && c.a > 0.5) background = c;
+        }
+        const text = background && parse(getComputedStyle(el).color);
+        if (!text) return;
+        const [light, dark] = [luminance(background), luminance(text)].sort((a, b) => b - a);
+        if ((light + 0.05) / (dark + 0.05) < 2) {
+            el.style.setProperty('color', luminance(background) > 0.3 ? '#292929' : '#f0f0f0', 'important');
+        }
+    });
+}
+
+let contrastPending = new Set();
+function scheduleContrastFix(node) {
+    const element = node && (node.nodeType === 1 ? node : node.parentElement);
+    if (!element) return;
+    const dialogs = element.closest('.article-dialog') ? [element.closest('.article-dialog')] : element.querySelectorAll('.article-dialog');
+    if (!dialogs.length) return;
+    if (!contrastPending.size) {
+        setTimeout(() => {
+            const all = contrastPending;
+            contrastPending = new Set();
+            all.forEach(fixUnreadableText);
+        }, 250);
+    }
+    dialogs.forEach(d => contrastPending.add(d));
+}
+
 new MutationObserver(mutations => {
+    mutations.forEach(m => m.addedNodes.forEach(scheduleContrastFix));
     mutations.forEach(m => m.addedNodes.forEach(ensureDialogLayoutClasses));
     requestAnimationFrame(() => mutations.forEach(m => m.addedNodes.forEach(pinPrimaryButtons)));
 }).observe(document.documentElement, { childList: true, subtree: true });
@@ -3872,8 +3918,42 @@ function scrollAndLock(element) {
     element.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
-function selectWords(words, jumpToWord) {
+// Le lien biblique [link] cite-t-il le verset [verse] = [livre, chapitre, verset] ? Sans coordonnées dans
+// le lien, on compare son libellé à ce qui a été tapé.
+function linkCitesVerse(link, verse, typed) {
+    const position = (b, c, v) => b * 1000000 + c * 1000 + v;
+    const wanted = position(verse[0], verse[1], verse[2]);
+    const href = link.getAttribute('href') || '';
+    const covers = (first, last) => wanted >= first && wanted <= (last || first);
+    // Publications : « 43:3:16-43:3:18 » ; articles en ligne : « 43003016-43003018,45005008 »
+    const ranges = href.match(/\d+:\d+:\d+(?:-\d+:\d+:\d+)?/g);
+    if (ranges) {
+        return ranges.some(range => covers(...range.split('-').map(part => position(...part.split(':').map(Number)))));
+    }
+    if (href.startsWith('jwpub://b/jworg/')) {
+        const targets = href.match(/\d{7,8}(?:-\d{7,8})?/g) || [];
+        return targets.some(range => covers(...range.split('-').map(Number)));
+    }
+    const plain = text => text.toLowerCase().replace(/[\s\u00a0.]+/g, '');
+    return plain(link.textContent) === plain(typed);
+}
+
+function selectWords(words, jumpToWord, verse) {
     pageCenter.querySelectorAll('.searched').forEach(el => el.classList.remove('searched', 'active'));
+    // Un verset cherché : seuls les liens qui le citent, colorés en entier
+    if (verse) {
+        pageCenter.querySelectorAll('a').forEach(link => {
+            const href = link.getAttribute('href') || '';
+            const bible = href.startsWith('jwpub://b/') || link.classList.contains('b') || link.classList.contains('jsBibleLink');
+            if (bible && linkCitesVerse(link, verse, words.join(' '))) link.classList.add('searched');
+        });
+        const found = pageCenter.querySelectorAll('a.searched');
+        if (jumpToWord && found.length > 0) {
+            found[0].classList.add('active');
+            scrollAndLock(found[0]);
+        }
+        return found.length;
+    }
 
     const wordElements = getAllWords();
     const normalizedSearchWords = words.map(w => w.toLowerCase());

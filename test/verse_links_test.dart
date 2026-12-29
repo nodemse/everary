@@ -11,4 +11,17 @@ void main() {
     expect(linkCitesVerse('jwpub://b/NWTR/45:5:8', 45, 5, 8), isTrue);
     expect(linkCitesVerse('jwpub://p/F:1', 45, 5, 8), isFalse);
   });
+
+  test('garde le passage autour de la citation', () {
+    final parts = excerptAroundCitation([
+      (text: 'mot ' * 100, cited: false),
+      (text: 'Jean 3:16', cited: true),
+      (text: ' suite' * 100, cited: false),
+    ]);
+    final text = parts.map((p) => p.text).join();
+    expect(text, contains('Jean 3:16'));
+    expect(text.startsWith('…'), isTrue);
+    expect(text.endsWith('…'), isTrue);
+    expect(text.length, lessThan(460));
+  });
 }

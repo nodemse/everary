@@ -2279,5 +2279,11 @@
     }
   },
   "notif_update_setting": "تحديثات التطبيق",
-  "notif_update_setting_sub": "إشعار بالإصدار الجديد حتى والتطبيق مغلق"
+  "notif_update_setting_sub": "إشعار بالإصدار الجديد حتى والتطبيق مغلق",
+  "notif_background_title": "التحقق والتطبيق مغلق",
+  "notif_background_never": "لم يتم بعد. اسمح للتطبيق بالعمل في الخلفية.",
+  "notif_background_last": "آخر تحقق: {date}",
+  "@notif_background_last": {"placeholders": {"date": {"type": "String"}}},
+  "notif_background_allow": "سماح",
+  "search_verse_cited": "مذكورة في المطبوعات"
 }

@@ -2548,5 +2548,11 @@
     }
   },
   "notif_update_setting": "Mises à jour de l’application",
-  "notif_update_setting_sub": "Être prévenu d’une nouvelle version, même application fermée"
+  "notif_update_setting_sub": "Être prévenu d’une nouvelle version, même application fermée",
+  "notif_background_title": "Vérification application fermée",
+  "notif_background_never": "Pas encore effectuée. Autorisez l'application à travailler en arrière-plan.",
+  "notif_background_last": "Dernière vérification : {date}",
+  "@notif_background_last": {"placeholders": {"date": {"type": "String"}}},
+  "notif_background_allow": "Autoriser",
+  "search_verse_cited": "Cité dans les publications"
 }

@@ -2272,5 +2272,11 @@
     }
   },
   "notif_update_setting": "App updates",
-  "notif_update_setting_sub": "Be told about a new version, even when the app is closed"
+  "notif_update_setting_sub": "Be told about a new version, even when the app is closed",
+  "notif_background_title": "Checks while the app is closed",
+  "notif_background_never": "Not run yet. Allow the app to work in the background.",
+  "notif_background_last": "Last check: {date}",
+  "@notif_background_last": {"placeholders": {"date": {"type": "String"}}},
+  "notif_background_allow": "Allow",
+  "search_verse_cited": "Cited in publications"
 }

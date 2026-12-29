@@ -7510,4 +7510,22 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get notif_update_setting_sub =>
       'إشعار بالإصدار الجديد حتى والتطبيق مغلق';
+
+  @override
+  String get notif_background_title => 'التحقق والتطبيق مغلق';
+
+  @override
+  String get notif_background_never =>
+      'لم يتم بعد. اسمح للتطبيق بالعمل في الخلفية.';
+
+  @override
+  String notif_background_last(String date) {
+    return 'آخر تحقق: $date';
+  }
+
+  @override
+  String get notif_background_allow => 'سماح';
+
+  @override
+  String get search_verse_cited => 'مذكورة في المطبوعات';
 }

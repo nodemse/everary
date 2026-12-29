@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.9.11 (29/12/2026)](#v2911-29122026)
 - [v2.9.10 (28/12/2026)](#v2910-28122026)
 - [v2.9.9 (28/12/2026)](#v299-28122026)
 - [v2.9.8 (28/12/2026)](#v298-28122026)
@@ -114,6 +115,21 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.9.11 (29/12/2026)
+
+### Recherche de versets
+- Dans un article, seuls les liens qui citent le verset cherché sont surlignés, en entier.
+- Onglet « Versets » repensé : carte du verset (ouvrir, copier, partager), notes d'étude, guide de recherche, puis les citations avec le passage concerné.
+- Les listes de chapitres ne sont plus comptées comme des citations.
+
+### JW Hub
+- Ajout des événements à venir à l'agenda du téléphone.
+- E-mail, appel, SMS et itinéraire depuis vos coordonnées.
+
+### Corrections
+- Notifications des suggestions et bugs application fermée, et nouveau réglage pour autoriser le travail en arrière-plan.
+- Texte invisible dans certains encadrés des extraits en thème sombre.
 
 ## v2.9.10 (28/12/2026)
 

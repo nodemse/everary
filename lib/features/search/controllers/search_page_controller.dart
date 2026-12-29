@@ -306,6 +306,7 @@ class SearchPageController {
           GROUP BY dm.DocumentId
         ) m ON m.DocumentId = bc.DocumentId
         WHERE ? BETWEEN bc.FirstBibleVerseId AND bc.LastBibleVerseId
+          AND bc.LastBibleVerseId - bc.FirstBibleVerseId <= 40
       ''', [verseId]);
       } else {
         results = await db.rawQuery('''
@@ -321,6 +322,7 @@ class SearchPageController {
         LEFT JOIN DocumentParagraph dp ON dp.DocumentId = bc.DocumentId 
           AND dp.ParagraphIndex = bc.ParagraphOrdinal
         WHERE ? BETWEEN bc.FirstBibleVerseId AND bc.LastBibleVerseId
+          AND bc.LastBibleVerseId - bc.FirstBibleVerseId <= 40
       ''', [verseId]);
       }
 

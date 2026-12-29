@@ -28,8 +28,10 @@ class FeedbackService {
   static const String videoBucket = 'feedback-videos';
 
   /// À appeler au démarrage de l'app (comme avant).
-  static Future<void> initialize() async {
+  static Future<void> initialize({bool background = false}) async {
     await Supabase.initialize(
+      // Sans écran, pas de lien entrant à surveiller
+      authOptions: FlutterAuthClientOptions(detectSessionInUri: !background),
       url: 'https://${Keys.supabaseUrl}',
       anonKey: Keys.supabaseKey,
       // Mode hors ligne : les requêtes Supabase sont refusées comme les autres

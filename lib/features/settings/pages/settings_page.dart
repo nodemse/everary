@@ -1618,6 +1618,20 @@ class _SettingsPageState extends State<SettingsPage>
             },
           ),
         ),
+      if (Platform.isAndroid)
+        SettingsTile(
+          title: i18n().notif_background_title,
+          subtitle: BackgroundChecks.lastRun == null
+              ? i18n().notif_background_never
+              : i18n().notif_background_last(DateFormat('d MMM HH:mm', getSafeLocale()).format(BackgroundChecks.lastRun!)),
+          trailing: TextButton(
+            onPressed: () async {
+              await BackgroundChecks.allowInBackground();
+              if (mounted) setState(() {});
+            },
+            child: Text(i18n().notif_background_allow),
+          ),
+        ),
       SettingsTile(
         title: i18n().settings_notifications_download_file,
         subtitle: i18n().settings_notifications_download_file_subtitle,

@@ -8,6 +8,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.provider.CalendarContract
 import android.provider.OpenableColumns
 import android.view.ActionMode
 import android.view.Menu
@@ -87,6 +88,23 @@ class MainActivity : AudioServiceFragmentActivity() {
                     "isInMultiWindowMode" -> result.success(
                         Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && isInMultiWindowMode
                     )
+
+                    // Ouvre l'agenda du téléphone avec un événement prérempli (aucune permission requise)
+                    "insertEvent" -> {
+                        val insert = Intent(Intent.ACTION_INSERT)
+                            .setData(CalendarContract.Events.CONTENT_URI)
+                            .putExtra(CalendarContract.Events.TITLE, call.argument<String>("title"))
+                            .putExtra(CalendarContract.Events.EVENT_LOCATION, call.argument<String>("location"))
+                            .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, call.argument<Number>("begin")?.toLong())
+                            .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, call.argument<Number>("end")?.toLong())
+                            .putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, call.argument<Boolean>("allDay") == true)
+                        try {
+                            startActivity(insert)
+                            result.success(true)
+                        } catch (e: ActivityNotFoundException) {
+                            result.success(false)
+                        }
+                    }
 
                     // Partage un texte directement à une application précise (ex. NW Publisher)
                     "shareTextToPackage" -> {

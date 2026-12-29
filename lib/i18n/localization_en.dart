@@ -7545,4 +7545,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notif_update_setting_sub =>
       'Be told about a new version, even when the app is closed';
+
+  @override
+  String get notif_background_title => 'Checks while the app is closed';
+
+  @override
+  String get notif_background_never =>
+      'Not run yet. Allow the app to work in the background.';
+
+  @override
+  String notif_background_last(String date) {
+    return 'Last check: $date';
+  }
+
+  @override
+  String get notif_background_allow => 'Allow';
+
+  @override
+  String get search_verse_cited => 'Cited in publications';
 }

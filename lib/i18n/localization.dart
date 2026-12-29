@@ -13963,6 +13963,36 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Être prévenu d’une nouvelle version, même application fermée'**
   String get notif_update_setting_sub;
+
+  /// No description provided for @notif_background_title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérification application fermée'**
+  String get notif_background_title;
+
+  /// No description provided for @notif_background_never.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore effectuée. Autorisez l\'application à travailler en arrière-plan.'**
+  String get notif_background_never;
+
+  /// No description provided for @notif_background_last.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernière vérification : {date}'**
+  String notif_background_last(String date);
+
+  /// No description provided for @notif_background_allow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autoriser'**
+  String get notif_background_allow;
+
+  /// No description provided for @search_verse_cited.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cité dans les publications'**
+  String get search_verse_cited;
 }
 
 class _AppLocalizationsDelegate

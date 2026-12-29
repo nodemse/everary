@@ -8,6 +8,7 @@ import 'package:everary/data/everary/bible_ref.dart';
 import 'package:everary/features/study/collections_page.dart';
 import 'package:everary/features/workship/pages/meeting_program.dart';
 import 'package:everary/features/study/verse_tools.dart';
+import 'package:everary/core/utils/select_words_script.dart';
 import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/data/jwpub/verse_study_queries.dart';
 import 'package:everary/shared/actions/dialog_audio_actions.dart';
@@ -2567,9 +2568,6 @@ class DocumentPageState extends State<DocumentPage>
       handlerName: 'selectWords',
       callback: (args) async {
         if (widget.wordsSelected.isNotEmpty) {
-          final wordsSelected = widget.wordsSelected.isNotEmpty
-              ? jsonEncode(widget.wordsSelected)
-              : '[]';
           final bool goToTheFirstMatch =
               widget.startBlockIdentifierId == null &&
               widget.endBlockIdentifierId == null &&
@@ -2577,7 +2575,7 @@ class DocumentPageState extends State<DocumentPage>
               widget.lastVerseNumber == null;
           controlsKey.currentState?.totalMatchesNotifier.value =
               await controller.evaluateJavascript(
-                "selectWords($wordsSelected, $goToTheFirstMatch);",
+                selectWordsScript(widget.wordsSelected, jump: goToTheFirstMatch),
               );
 
           if ((controlsKey.currentState?.totalMatchesNotifier.value ?? 0) > 0) {

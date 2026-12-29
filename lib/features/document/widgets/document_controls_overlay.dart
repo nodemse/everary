@@ -1,3 +1,4 @@
+import 'package:everary/core/utils/select_words_script.dart';
 import 'package:everary/shared/dialogs/messages.dart';
 import 'package:everary/features/jwhub/jwhub_docs_page.dart';
 import 'package:everary/features/study/read_aloud.dart';
@@ -516,8 +517,7 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                     showPage(PublicationSearchPage(publication: widget.publication, query: text));
                   },
                   onSubmit: (text) async {
-                    final safeQuery = jsonEncode([text]);
-                     totalMatchesNotifier.value = await _controller.evaluateJavascript("selectWords($safeQuery, true);");
+                     totalMatchesNotifier.value = await _controller.evaluateJavascript(selectWordsScript([text], jump: true));
                 
                     if(totalMatchesNotifier.value > 0) {
                       matchIndexNotifier.value = 1;
@@ -540,10 +540,7 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                     String query = item.item!.query;
                     _query = query;
                 
-                    // Encodage JS sûr
-                    final safeQuery = jsonEncode([query]); // Exemple : ["mot"]
-                
-                    totalMatchesNotifier.value = await _controller.evaluateJavascript("selectWords($safeQuery, true);");
+                    totalMatchesNotifier.value = await _controller.evaluateJavascript(selectWordsScript([query], jump: true));
                 
                     if(totalMatchesNotifier.value > 0) {
                       matchIndexNotifier.value = 1;

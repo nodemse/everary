@@ -29,6 +29,7 @@ class FeedbackNotifier {
   final List<StreamSubscription> _subs = [];
   String? _userId;
   bool _isAdmin = false;
+  bool _background = false;
 
   List<Map<String, dynamic>>? _feedbacks;
   List<Map<String, dynamic>>? _comments;
@@ -65,8 +66,12 @@ class FeedbackNotifier {
     final String userId = AppSharedPreferences().getUserId() ?? '';
     if (userId.isEmpty) return;
     _userId = userId;
-    _isAdmin = (await FeedbackService().fetchMe(userId))?['IsAdmin'] == true;
+    _background = true;
     final db = Supabase.instance.client;
+    // Sans cette réponse on ne sait pas si c'est l'administrateur : on abandonne plutôt que de
+    // mémoriser les nouveautés comme déjà vues sans les avoir signalées.
+    final me = await db.from('Users').select('IsAdmin').eq('UserId', userId).maybeSingle();
+    _isAdmin = me?['IsAdmin'] == true;
     _feedbacks = await db.from('Feedbacks').select('Id,UserId,Type,Title,LikedBy');
     _comments = await db.from('Comments').select('Id,UserId,FeedbackId,ParentCommentId,Content,LikedBy');
     await _compare();
@@ -170,6 +175,8 @@ class FeedbackNotifier {
         title: n.$2,
         body: n.$3,
         payload: '$payloadPrefix${n.$4}',
+        // Aucune fenêtre ne peut demander une autorisation depuis l'arrière-plan
+        askPermission: !_background,
       );
     }
   }

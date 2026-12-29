@@ -36,3 +36,40 @@ List<VersePart> splitByCitation(String html, int book, int chapter, int verse) {
   walk(parseFragment(html), false);
   return parts;
 }
+
+/// Raccourcit un long paragraphe en gardant ce qui entoure la première citation.
+List<VersePart> excerptAroundCitation(List<VersePart> parts, {int before = 160, int after = 260}) {
+  final index = parts.indexWhere((part) => part.cited);
+  if (index < 0) return parts;
+  final result = <VersePart>[];
+
+  // Avant : on remonte depuis la citation
+  var left = before;
+  for (var i = index - 1; i >= 0; i--) {
+    final text = parts[i].text;
+    if (text.length <= left) {
+      result.insert(0, parts[i]);
+      left -= text.length;
+    } else {
+      final cut = text.indexOf(' ', text.length - left);
+      result.insert(0, (text: '…${cut < 0 ? '' : text.substring(cut)}', cited: parts[i].cited));
+      break;
+    }
+  }
+  result.add(parts[index]);
+
+  var right = after;
+  for (var i = index + 1; i < parts.length; i++) {
+    final text = parts[i].text;
+    if (parts[i].cited || text.length <= right) {
+      result.add(parts[i]);
+      right -= text.length;
+      if (right < 0) right = 0;
+    } else {
+      final cut = text.lastIndexOf(' ', right);
+      result.add((text: '${cut < 0 ? '' : text.substring(0, cut)}…', cited: false));
+      break;
+    }
+  }
+  return result;
+}

@@ -1,4 +1,6 @@
+import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:intl/intl.dart' show DateFormat;
+import 'package:url_launcher/url_launcher.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:webview_plus/webview_plus.dart';
 
@@ -7,6 +9,8 @@ import 'package:everary/app/shell/main_app_bar.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/utils/format_utils.dart';
+import 'package:everary/core/utils/maps_utils.dart';
+import 'package:everary/features/jwhub/jwhub_event_dialog.dart';
 import 'package:everary/features/jwhub/jwhub_api.dart';
 import 'package:everary/features/jwhub/jwhub_docs.dart';
 import 'package:everary/features/jwhub/jwhub_service.dart';
@@ -242,12 +246,21 @@ class _JwHubPageState extends State<JwHubPage> {
                   event.isAssembly ? JwIcons.arena : JwIcons.calendar,
                   event.label,
                   [formatJwHubEventDates(event), event.title, event.location].where((e) => e.isNotEmpty).join('\n'),
+                  () => showHubEventDialog(context, event),
+                  [(JwIcons.plus, i18n().cal_add, () => addHubEventToCalendar(event))],
                 ),
             ]),
             _section('Coordonnées', [
-              for (final email in _account.emails) _tile(JwIcons.envelope, email),
-              for (final phone in _account.phones) _tile(JwIcons.brother, phone),
-              for (final address in _account.addresses) _tile(JwIcons.kingdom_hall, address),
+              for (final email in _account.emails)
+                _tile(JwIcons.envelope, email, null, () => _open(Uri(scheme: 'mailto', path: email))),
+              for (final phone in _account.phones)
+                _tile(JwIcons.brother, phone, null, () => _open(Uri(scheme: 'tel', path: _digits(phone))), [
+                  (JwIcons.speech_balloon, 'SMS', () => _open(Uri(scheme: 'sms', path: _digits(phone)))),
+                ]),
+              for (final address in _account.addresses)
+                _tile(JwIcons.kingdom_hall, address, null, () => openDirections(address.replaceAll('\n', ', ')), [
+                  (JwIcons.compass, i18n().terr_go, () => openDirections(address.replaceAll('\n', ', '))),
+                ]),
               if (_account.identificationNumber.isNotEmpty) _tile(JwIcons.information_packet, _account.identificationNumber, 'Identifiant'),
             ]),
             _section('Langues', [for (final language in _account.languages) _tile(JwIcons.language, language)]),
@@ -289,13 +302,28 @@ class _JwHubPageState extends State<JwHubPage> {
     );
   }
 
-  Widget _tile(IconData icon, String title, [String? subtitle]) => Material(
+  static String _digits(String phone) => phone.replaceAll(RegExp(r'[^0-9+]'), '');
+
+  static Future<void> _open(Uri uri) => launchUrl(uri, mode: LaunchMode.externalApplication);
+
+  /// Ligne du profil ; [onTap] l'ouvre (e-mail, appel, itinéraire) et un appui long la copie.
+  Widget _tile(IconData icon, String title,
+          [String? subtitle, VoidCallback? onTap, List<(IconData, String, VoidCallback)> actions = const []]) =>
+      Material(
         color: Colors.transparent,
         child: ListTile(
           contentPadding: EdgeInsets.zero,
           leading: Icon(icon, color: Theme.of(context).primaryColor),
-          title: SelectableText(title),
+          title: onTap == null ? SelectableText(title) : Text(title),
           subtitle: subtitle == null || subtitle.isEmpty ? null : Text(subtitle),
+          onTap: onTap,
+          onLongPress: onTap == null ? null : () => Clipboard.setData(ClipboardData(text: title)),
+          trailing: actions.isEmpty
+              ? null
+              : Row(mainAxisSize: MainAxisSize.min, children: [
+                  for (final (actionIcon, label, run) in actions)
+                    IconButton(tooltip: label, icon: Icon(actionIcon, size: 22), onPressed: run),
+                ]),
         ),
       );
 }
