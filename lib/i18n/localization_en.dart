@@ -7571,4 +7571,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String fb_to_test_body(String title) {
     return '“$title” is being tested. Tell us in a comment whether it is solved.';
   }
+
+  @override
+  String get search_history_remove => 'Remove this search from your history?';
+
+  @override
+  String get let_show_recipient => 'Add a recipient';
+
+  @override
+  String get let_add_verse => 'Add a verse';
 }

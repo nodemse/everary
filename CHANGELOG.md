@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.9.14 (30/12/2026)](#v2914-30122026)
 - [v2.9.13 (29/12/2026)](#v2913-29122026)
 - [v2.9.12 (29/12/2026)](#v2912-29122026)
 - [v2.9.11 (29/12/2026)](#v2911-29122026)
@@ -117,6 +118,20 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.9.14 (30/12/2026)
+
+### Recherche et documents
+- Appui long sur une recherche passée pour la retirer de l'historique.
+- Un appui long sur un lien n'ouvre plus la publication en double.
+- En écran fractionné, les barres de l'application se masquent à nouveau au défilement.
+
+### Culte, prédication et affichage
+- Plus de croix sur le discours public ; un titre de semaine long ne pousse plus la flèche.
+- Agenda : même choix « avec qui » que le rapport mensuel, avec ajout depuis les contacts.
+- Barre du bas : le texte s'adapte au nombre d'icônes.
+- Lettres : destinataire facultatif à afficher, et plusieurs versets possibles.
+- Panoplie d'enseignant : les « ⋯ » sont gris comme ailleurs.
 
 ## v2.9.13 (29/12/2026)
 

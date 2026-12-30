@@ -7536,4 +7536,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String fb_to_test_body(String title) {
     return '«$title» قيد التجربة. أخبرنا في تعليق إن كانت المشكلة قد حُلّت.';
   }
+
+  @override
+  String get search_history_remove => 'هل تريد إزالة عملية البحث هذه من السجل؟';
+
+  @override
+  String get let_show_recipient => 'إضافة المرسل إليه';
+
+  @override
+  String get let_add_verse => 'إضافة آية';
 }

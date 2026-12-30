@@ -14,6 +14,7 @@ import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/core/utils/platform_utils.dart';
 import 'package:everary/data/databases/history_database.dart';
+import 'package:everary/shared/widgets/searchfield/remove_search.dart';
 import 'package:everary/features/search/models/suggestion.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/widgets/multi_value_listenable_builder.dart';
@@ -192,6 +193,13 @@ class _SearchFieldWidgetState extends State<SearchFieldWidget> {
   // Construction d'un élément de suggestion (CORRIGÉ : gestion de l'icône)
   // -------------------------------------------------------------------
   Widget _buildSuggestionItem(BuildContext context, SuggestionItem suggestionItem) {
+    final row = _suggestionRow(context, suggestionItem);
+    if (suggestionItem.type != 'history') return row;
+    void remove() => confirmRemoveSearch(this.context, suggestionItem.title, _loadHistory);
+    return GestureDetector(behavior: HitTestBehavior.opaque, onLongPress: remove, onSecondaryTap: remove, child: row);
+  }
+
+  Widget _suggestionRow(BuildContext context, SuggestionItem suggestionItem) {
     // Utilisation directe des propriétés de SuggestionItem (caption et subtitle)
     final bool hasSubtitle = suggestionItem.subtitle?.isNotEmpty == true;
 

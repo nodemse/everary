@@ -18,7 +18,7 @@ let isDesktop = false;
 let controlsVisible = true;
 // Barres (app bar + bottom nav) qui suivent le doigt : 1 = visibles, 0 = masquées. Activé par Flutter (progressiveBars).
 let progressiveBars = false;
-let splitWindow = false; // écran fractionné : barres fixes, sans masquage au défilement
+let splitWindow = false; // écran fractionné : barres masquées d'un coup, sans suivre le doigt (saccades)
 let keepSystemBars = false; // barres système conservées : leur place reste réservée quand app bar / bottom nav sont masquées
 let barsProgress = 1;
 let barsSettleTimer = null;
@@ -7556,8 +7556,9 @@ function _showDialog(options) {
 
     showBackAllDialogs();
 
-    // 1. SI l'utilisateur ne demande PAS explicitement une nouvelle fenêtre (newWindows)
-    if (!options.isNewWindow) {
+    // 1. Une cible déjà ouverte est réaffichée, même à l'appui long (« nouvelle fenêtre ») : le navigateur envoie
+    // alors à la fois un « contextmenu » et un « click », qui ouvraient la même publication deux fois.
+    if (!options.isNewWindow || key) {
         // On parcourt toutes les fenêtres ouvertes à la recherche de la clé unique
         for (const win of dialogWindowsHistory) {
             const existingTabNum = win.tabs.findIndex(tab => tab.uniqueDialogKey === key);
@@ -13912,7 +13913,7 @@ function processScroll(pageElement) {
         updateBarsFromScroll(scrollTop - lastScrollTop, scrollTop);
     }
 
-    if (!progressiveBars && isFullscreenMode && !splitWindow && !reflowLocked && (!isTouchDragging || dragAtTop)) {
+    if ((!progressiveBars || splitWindow) && isFullscreenMode && !reflowLocked && (!isTouchDragging || dragAtTop)) {
         const scrollDelta = scrollTop - lastScrollTop;
         let scrollDirection = scrollDelta > 0 ? "down" : scrollDelta < 0 ? "up" : "none";
         const now = Date.now();
@@ -16337,7 +16338,7 @@ function isPageZoomLocked() {
 
 /** Zoom sur une image : masque les barres comme lors d'un défilement vers le bas (plein écran mobile). */
 function hideControlsForZoom() {
-    if (isDesktop || !isFullscreenMode || splitWindow || !controlsVisible) return;
+    if (isDesktop || !isFullscreenMode || !controlsVisible) return;
     try {
         window.webview_plus.callHandler('onScroll', pageCenter.scrollTop, 'down');
     } catch (_) {}

@@ -83,6 +83,8 @@ class HistoryDatabase {
     return [for (final row in rows) row['Query'] as String];
   }
 
+  Future<void> removeSearch(String query) => database.delete('SearchHistory', where: 'Query = ?', whereArgs: [query]);
+
   Future<void> clearSearchHistory() => database.delete('SearchHistory');
 
   Future<void> close() async {

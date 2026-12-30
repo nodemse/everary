@@ -1,4 +1,5 @@
 import 'package:everary/data/databases/history_database.dart';
+import 'package:everary/shared/widgets/searchfield/remove_search.dart';
 import 'package:everary/features/search/local_search.dart';
 import 'package:everary/data/everary/bible_ref.dart';
 import 'package:everary/shared/widgets/searchfield/decoration.dart';
@@ -313,9 +314,18 @@ class _SearchFieldAllState extends State<SearchFieldAll> {
 
   SearchFieldListItem<SuggestionItem> _buildSuggestionItem(
     SuggestionItem item,
-  ) => isDesktop()
-      ? _buildDesktopSuggestionItem(item)
-      : _buildMobileSuggestionItem(item);
+  ) {
+    final row = isDesktop() ? _buildDesktopSuggestionItem(item) : _buildMobileSuggestionItem(item);
+    if (item.type != 'history') return row;
+    void remove() => confirmRemoveSearch(context, item.title, () {
+          if (mounted) setState(() => _suggestions = _suggestions.where((s) => s.title != item.title).toList());
+        });
+    return SearchFieldListItem<SuggestionItem>(
+      row.searchKey,
+      item: item,
+      child: GestureDetector(behavior: HitTestBehavior.opaque, onLongPress: remove, onSecondaryTap: remove, child: row.child),
+    );
+  }
 
   SearchFieldListItem<SuggestionItem> _buildMobileSuggestionItem(
     SuggestionItem item,

@@ -2281,5 +2281,8 @@
   "search_verse_cited": "Cited in publications",
   "fb_to_test": "Please test: is it fixed?",
   "fb_to_test_body": "“{title}” is being tested. Tell us in a comment whether it is solved.",
-  "@fb_to_test_body": {"placeholders": {"title": {"type": "String"}}}
+  "@fb_to_test_body": {"placeholders": {"title": {"type": "String"}}},
+  "search_history_remove": "Remove this search from your history?",
+  "let_show_recipient": "Add a recipient",
+  "let_add_verse": "Add a verse"
 }

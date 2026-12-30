@@ -2288,5 +2288,8 @@
   "search_verse_cited": "مذكورة في المطبوعات",
   "fb_to_test": "للتجربة: هل تم الحل؟",
   "fb_to_test_body": "«{title}» قيد التجربة. أخبرنا في تعليق إن كانت المشكلة قد حُلّت.",
-  "@fb_to_test_body": {"placeholders": {"title": {"type": "String"}}}
+  "@fb_to_test_body": {"placeholders": {"title": {"type": "String"}}},
+  "search_history_remove": "هل تريد إزالة عملية البحث هذه من السجل؟",
+  "let_show_recipient": "إضافة المرسل إليه",
+  "let_add_verse": "إضافة آية"
 }

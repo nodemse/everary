@@ -571,7 +571,8 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
               },
               icon: Icon(JwIcons.chevron_left),
             ),
-            TextButton(
+            Expanded(
+              child: TextButton(
               onPressed: () async {
                 DateTime? selectedDay = await showMonthCalendarDialog(context, _dateOfMeetingValue.value);
                 if (selectedDay != null) {
@@ -584,8 +585,10 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
               },
               child: ValueListenableBuilder(
                 valueListenable: _dateOfMeetingValue,
-                builder: (context, value, _) =>
-                    Text(formatWeekRange(value), style: const TextStyle(fontSize: 14), maxLines: 1),
+                builder: (context, value, _) => FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(formatWeekRange(value), style: const TextStyle(fontSize: 14), maxLines: 1)),
+              ),
               ),
             ),
             IconButton(
@@ -1098,7 +1101,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
                                   ),
                                   Expanded(
                                     child: Padding(
-                                      padding: EdgeInsetsDirectional.only(top: 1.0, end: selectedTalk == null ? 30 : 64),
+                                      padding: EdgeInsetsDirectional.only(top: 1.0, end: 30),
                                       child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
@@ -1112,17 +1115,6 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
                                 ],
                               ),
 
-                              // Retirer en un geste le discours de cette semaine
-                              if (selectedTalk != null)
-                                PositionedDirectional(
-                                  top: -5,
-                                  end: 36,
-                                  child: IconButton(
-                                    tooltip: i18n().action_public_talk_remove,
-                                    icon: Icon(JwIcons.x, size: 18, color: jwIconColor(context, isDark ? AppColors.grey8E8E8E : AppColors.grey757575)),
-                                    onPressed: () => PublicTalks.remove(_dateOfMeetingValue.value),
-                                  ),
-                                ),
                               PositionedDirectional(
                                 top: -5,
                                 end: 0,

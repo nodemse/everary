@@ -2557,5 +2557,8 @@
   "search_verse_cited": "Cité dans les publications",
   "fb_to_test": "À tester : est-ce réglé ?",
   "fb_to_test_body": "« {title} » est en test. Dites-nous en commentaire si c'est résolu ou non.",
-  "@fb_to_test_body": {"placeholders": {"title": {"type": "String"}}}
+  "@fb_to_test_body": {"placeholders": {"title": {"type": "String"}}},
+  "search_history_remove": "Retirer cette recherche de l'historique ?",
+  "let_show_recipient": "Indiquer un destinataire",
+  "let_add_verse": "Ajouter un verset"
 }

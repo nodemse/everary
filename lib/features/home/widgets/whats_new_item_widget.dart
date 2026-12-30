@@ -373,7 +373,7 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
     if (tile != null) {
       // Tuile : « ⋯ » à côté du titre (nouveau design) ou sur l'image, comme les favoris.
       final bool inline = EverarySettings().isNewDesign;
-      return ItemMenuButton(onImage: !inline, color: Theme.of(context).primaryColor, compact: inline, itemBuilder: itemBuilder);
+      return ItemMenuButton(onImage: !inline, compact: inline, itemBuilder: itemBuilder);
     }
 
     return PositionedDirectional(

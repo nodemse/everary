@@ -7610,4 +7610,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String fb_to_test_body(String title) {
     return '« $title » est en test. Dites-nous en commentaire si c\'est résolu ou non.';
   }
+
+  @override
+  String get search_history_remove =>
+      'Retirer cette recherche de l\'historique ?';
+
+  @override
+  String get let_show_recipient => 'Indiquer un destinataire';
+
+  @override
+  String get let_add_verse => 'Ajouter un verset';
 }

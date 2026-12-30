@@ -217,7 +217,7 @@ class HomeSquarePublicationItem extends StatelessWidget {
                       SizedBox(
                         width: 24,
                         height: 24,
-                        child: _buildPopupMenu(inline: true, color: Theme.of(context).primaryColor),
+                        child: _buildPopupMenu(inline: true),
                       ),
                     ],
                   )),

@@ -1,4 +1,5 @@
 import 'package:share_plus/share_plus.dart';
+import 'package:everary/features/predication/widgets/persons_picker_dialog.dart';
 import 'package:everary/data/services/calendar_export.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -33,57 +34,24 @@ const Map<String, IconData> _icons = {
   'other': JwIcons.calendar,
 };
 
-/// Choix de personnes (contacts ou nom libre) ; renvoie leurs noms séparés par des virgules.
+/// Même sélecteur que dans le rapport mensuel ; renvoie les noms séparés par des virgules.
 Future<String?> _pickPersons(BuildContext context, String current) async {
-  final persons = await PredicationRepository().getPersonsDirectory();
+  final repository = PredicationRepository();
+  String fullName(Map<String, dynamic> p) => '${p['FirstName'] ?? ''} ${p['LastName'] ?? ''}'.trim();
+  final persons = List<Map<String, dynamic>>.from(await repository.getPersonsDirectory());
   if (!context.mounted) return null;
-  final selected = current.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty).toSet();
-  final names = <String>{
-    ...selected,
-    for (final p in persons) '${p['FirstName'] ?? ''} ${p['LastName'] ?? ''}'.trim(),
-  }.where((n) => n.isNotEmpty).toList();
-  final other = TextEditingController();
-  final ok = await showAppDialog<bool>(
-    context: context,
-    titleText: i18n().ag_with,
-    useHorizontalPadding: true,
-    content: StatefulBuilder(
-      builder: (context, setState) => SizedBox(
-        width: 400,
-        height: 350,
-        child: ListView(
-          children: [
-            TextField(
-              controller: other,
-              decoration: InputDecoration(labelText: i18n().ag_other_name, suffixIcon: const Icon(JwIcons.plus)),
-              onSubmitted: (value) => setState(() {
-                final name = value.trim();
-                if (name.isEmpty) return;
-                if (!names.contains(name)) names.insert(0, name);
-                selected.add(name);
-                other.clear();
-              }),
-            ),
-            for (final name in names)
-              CheckboxListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(name),
-                value: selected.contains(name),
-                onChanged: (v) => setState(() => v == true ? selected.add(name) : selected.remove(name)),
-              ),
-          ],
-        ),
-      ),
-    ),
-    buttons: [
-      AppDialogButton(label: i18n().action_cancel_uppercase, result: false),
-      AppDialogButton(label: i18n().action_ok.toUpperCase(), result: true),
-    ],
-  );
-  if (ok != true) return null;
-  // Un nom saisi sans valider compte aussi
-  if (other.text.trim().isNotEmpty) selected.add(other.text.trim());
-  return selected.join(', ');
+  final names = current.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty).toList();
+  final selected = <int>[];
+  var free = 0;
+  for (final name in names) {
+    final known = persons.where((p) => fullName(p) == name).firstOrNull;
+    // Un nom saisi librement auparavant reste proposé, coché
+    if (known == null) persons.add({'PersonId': --free, 'FirstName': name, 'LastName': ''});
+    selected.add(known?['PersonId'] as int? ?? free);
+  }
+  final ids = await showPersonsPickerDialog(context, repository: repository, allPersons: persons, selected: selected);
+  if (ids == null) return null;
+  return [for (final p in persons) if (ids.contains(p['PersonId'])) fullName(p)].join(', ');
 }
 
 Future<void> editEvent(BuildContext context, {EveraryItem? item, DateTime? day}) async {

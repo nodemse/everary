@@ -14005,6 +14005,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'« {title} » est en test. Dites-nous en commentaire si c\'est résolu ou non.'**
   String fb_to_test_body(String title);
+
+  /// No description provided for @search_history_remove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer cette recherche de l\'historique ?'**
+  String get search_history_remove;
+
+  /// No description provided for @let_show_recipient.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquer un destinataire'**
+  String get let_show_recipient;
+
+  /// No description provided for @let_add_verse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un verset'**
+  String get let_add_verse;
 }
 
 class _AppLocalizationsDelegate

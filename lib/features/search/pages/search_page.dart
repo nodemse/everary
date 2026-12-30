@@ -12,6 +12,7 @@ import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/utils/network_utils.dart';
 import 'package:everary/data/databases/history_database.dart';
+import 'package:everary/shared/widgets/searchfield/remove_search.dart';
 import 'package:everary/features/search/controllers/search_page_controller.dart';
 import 'package:everary/features/search/pages/search_results_page.dart';
 import 'package:everary/features/search/tabs/dictionary_search_tab.dart';
@@ -313,6 +314,7 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
                         leading: const Icon(JwIcons.arrow_circular_left_clock, size: 20),
                         title: Text(query),
                         onTap: () => _onNewSearch(query),
+                        onLongPress: () => confirmRemoveSearch(context, query, _loadHistory),
                       ),
                   ],
                 ),

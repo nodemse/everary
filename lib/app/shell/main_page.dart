@@ -522,6 +522,14 @@ class MainPageState extends State<MainPage> {
     bool isWebview, {
     bool keepSystemBars = false,
   }) async {
+    // Écran fractionné : seules les barres de l'app se masquent, on ne touche pas à celles du système
+    if (AppDimensions.isSplitWindow()) {
+      await SystemChrome.setEnabledSystemUIMode(
+        SystemUiMode.manual,
+        overlays: [SystemUiOverlay.top, SystemUiOverlay.bottom],
+      );
+      return;
+    }
     // Mode « barres système conservées » (document / texte du jour) : seules l'app bar et la bottom nav se masquent
     // au scroll, les barres système restent visibles (même couleur que l'app bar / la bottom nav, voir _navBarOverlayStyle).
     if (keepSystemBars &&

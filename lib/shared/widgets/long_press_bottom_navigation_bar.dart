@@ -83,7 +83,30 @@ class LongPressBottomNavBar extends StatelessWidget {
           'currentIndex must be a valid index into items',
         );
 
-  Widget _buildJw(BuildContext context) {
+  /// Taille des libellés selon la place laissée à chaque icône : le plus long (« Prédication ») tient en entier.
+  double _labelSize(BuildContext context, double width, double preferred) {
+    var widest = 0.0;
+    final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.0);
+    for (final item in items) {
+      final painter = TextPainter(
+        text: TextSpan(
+            text: item.label,
+            style: DefaultTextStyle.of(context).style.copyWith(fontSize: preferred, fontWeight: FontWeight.bold)),
+        textDirection: Directionality.of(context),
+        textScaler: scaler,
+        maxLines: 1,
+      )..layout();
+      if (painter.width > widest) widest = painter.width;
+      painter.dispose();
+    }
+    final room = width / items.length - 4;
+    return widest <= room || widest == 0 ? preferred : (preferred * room / widest).clamp(7.5, preferred);
+  }
+
+  Widget _buildJw(BuildContext context) =>
+      LayoutBuilder(builder: (context, box) => _jwBar(context, _labelSize(context, box.maxWidth, 11)));
+
+  Widget _jwBar(BuildContext context, double labelSize) {
     // Barre transparente (vidéo / image plein écran) : icônes claires, comme en thème sombre.
     final bool overMedia = backgroundColor != null && backgroundColor!.a == 0;
     final bool isDark = overMedia || Theme.of(context).brightness == Brightness.dark;
@@ -108,8 +131,8 @@ class LongPressBottomNavBar extends StatelessWidget {
         backgroundColor: bg,
         selectedItemColor: active,
         unselectedItemColor: inactive,
-        selectedLabelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
-        unselectedLabelStyle: const TextStyle(fontSize: 11),
+        selectedLabelStyle: TextStyle(fontSize: labelSize, fontWeight: FontWeight.bold),
+        unselectedLabelStyle: TextStyle(fontSize: labelSize),
         showSelectedLabels: Personalization.navLabels,
         showUnselectedLabels: Personalization.navLabels,
         elevation: 0,
@@ -137,6 +160,10 @@ class LongPressBottomNavBar extends StatelessWidget {
     // Nouveau design : séparation fine en haut, libellé actif en gras (sans halo),
     // icônes et libellés neutres (noir/blanc, gris pour les inactifs).
     if (EverarySettings().isNewDesign) return _buildJw(context);
+    return LayoutBuilder(builder: (context, box) => _classicBar(context, _labelSize(context, box.maxWidth, 12)));
+  }
+
+  Widget _classicBar(BuildContext context, double labelSize) {
     final Color glowColor =
         selectedItemColor ?? Theme.of(context).primaryColor;
 
@@ -144,6 +171,7 @@ class LongPressBottomNavBar extends StatelessWidget {
     // and a matching text shadow.
     final TextStyle finalSelectedLabelStyle =
         (selectedLabelStyle ?? const TextStyle(fontSize: 12.0)).copyWith(
+      fontSize: labelSize,
       color: selectedItemColor,
       shadows: [
         Shadow(
@@ -161,7 +189,7 @@ class LongPressBottomNavBar extends StatelessWidget {
       selectedItemColor: selectedItemColor,
       unselectedItemColor: unselectedItemColor,
       selectedLabelStyle: finalSelectedLabelStyle,
-      unselectedLabelStyle: unselectedLabelStyle,
+      unselectedLabelStyle: (unselectedLabelStyle ?? const TextStyle()).copyWith(fontSize: labelSize),
       showSelectedLabels: showSelectedLabels && Personalization.navLabels,
       showUnselectedLabels: showUnselectedLabels && Personalization.navLabels,
       elevation: elevation ?? 0.0,
