@@ -3,47 +3,47 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "2.9.13",
+    "lastVersion": "2.9.14",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-9-13-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.13/everary-2-9-13-arm64-v8a.apk"
+          "name": "everary-2-9-14-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-9-13-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.13/everary-2-9-13-armeabi-v7a.apk"
+          "name": "everary-2-9-14-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-9-13-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.13/everary-2-9-13-x86_64.apk"
+          "name": "everary-2-9-14-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-9-13.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.13/everary-2-9-13.msix",
+        "name": "everary-2-9-14.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14.msix",
         "setup": {
-          "name": "everary-2-9-13-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.13/everary-2-9-13-windows-setup.exe"
+          "name": "everary-2-9-14-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-9-13-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.13/everary-2-9-13-windows-portable.exe"
+          "name": "everary-2-9-14-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-9-13.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.13/everary-2-9-13.msix"
+          "name": "everary-2-9-14.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14.msix"
         }
       },
       "linux": {
-        "name": "everary-2-9-13.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.13/everary-2-9-13.AppImage"
+        "name": "everary-2-9-14.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14.AppImage"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.9.13 (29/12/2026)\n\n##### Suggestions et bugs\n- Une notification vous prévient quand le statut de votre suggestion ou de votre bug change.\n- Au statut « En test », elle vous demande de dire en commentaire si c'est résolu.\n\n##### Administration\n- Écran « Configuration de l'application » : bannière, message de démarrage, mises à jour, Mémorial et boîte à outils."
+    "changelog": "##### 📢 Mise à jour – v2.9.14 (30/12/2026)\n\n##### Recherche et documents\n- Appui long sur une recherche passée pour la retirer de l'historique.\n- Un appui long sur un lien n'ouvre plus la publication en double.\n- En écran fractionné, les barres de l'application se masquent à nouveau au défilement.\n\n##### Culte, prédication et affichage\n- Plus de croix sur le discours public ; un titre de semaine long ne pousse plus la flèche.\n- Agenda : même choix « avec qui » que le rapport mensuel, avec ajout depuis les contacts.\n- Barre du bas : le texte s'adapte au nombre d'icônes.\n- Lettres : destinataire facultatif à afficher, et plusieurs versets possibles.\n- Panoplie d'enseignant : les « ⋯ » sont gris comme ailleurs."
   },
   "resources": {
     "fonts": {
