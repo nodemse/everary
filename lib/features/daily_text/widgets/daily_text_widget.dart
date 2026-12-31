@@ -16,12 +16,6 @@ import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/widgets/skeleton_widgets.dart';
 
-/// Sur téléphone, la hauteur suit le texte : une hauteur fixe laissait un grand vide sous la barre du haut.
-double? _fixedHeight(double height) => AppDimensions.isLargeScreen() ? height : null;
-
-EdgeInsets get _padding =>
-    EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppDimensions.isLargeScreen() ? AppSpacing.s2 : AppSpacing.s12);
-
 class DailyTextWidget extends StatelessWidget {
   const DailyTextWidget({super.key});
 
@@ -80,11 +74,10 @@ class DailyTextWidget extends StatelessWidget {
   Widget _buildLoading(BuildContext context, double height) {
     return Container(
       width: double.infinity,
-      height: _fixedHeight(height),
-      padding: _padding,
+      height: height,
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s2),
       color: EveraryThemes.pageBackground(context, Theme.of(context).brightness == Brightness.dark ? AppColors.grey121212 : AppColors.white),
       child: const Column(
-        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           _DailyTextDateHeader(),
@@ -101,11 +94,10 @@ class DailyTextWidget extends StatelessWidget {
   Widget _buildCachedContent(BuildContext context, String text, double height) {
     return Container(
       width: double.infinity,
-      height: _fixedHeight(height),
-      padding: _padding,
+      height: height,
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s2),
       color: EveraryThemes.pageBackground(context, Theme.of(context).brightness == Brightness.dark ? AppColors.grey121212 : AppColors.white),
       child: Column(
-        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const _DailyTextDateHeader(),
@@ -136,15 +128,14 @@ class DailyTextWidget extends StatelessWidget {
       },
       child: Container(
         width: double.infinity,
-        height: _fixedHeight(height),
-        padding: _padding,
+        height: height,
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s2),
         color: EveraryThemes.pageBackground(context, isDark ? AppColors.grey121212 : AppColors.white),
         child: Stack(
           alignment: Alignment.center,
           clipBehavior: Clip.none,
           children: [
             Column(
-              mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 // Publication téléchargée : la date est toujours visible (même pendant la lecture du texte).
@@ -233,12 +224,11 @@ class _WelcomeSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      height: _fixedHeight(dailyTextItemHeight),
+      height: dailyTextItemHeight,
       color: EveraryThemes.pageBackground(context, Theme.of(context).brightness == Brightness.dark ? AppColors.grey121212 : AppColors.white),
-      padding: _padding,
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s2),
       alignment: Alignment.center,
       child: Column(
-        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(

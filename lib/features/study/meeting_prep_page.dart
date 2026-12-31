@@ -7,6 +7,8 @@ import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/data/everary/everary_item.dart';
 import 'package:everary/data/everary/everary_store.dart';
 import 'package:everary/data/models/publication/publication.dart';
+import 'package:everary/data/repositories/publication_repository.dart';
+import 'package:everary/shared/actions/note_webview_actions.dart' show findDownloadedBible;
 import 'package:everary/data/services/app_data_service.dart';
 import 'package:everary/features/study/meeting_prep_data.dart';
 import 'package:everary/i18n/i18n.dart';
@@ -90,13 +92,13 @@ class PrepMeetingPrepPageState extends State<MeetingPrepPage> {
     await EveraryStore.instance.save(meeting.done);
   }
 
-  Future<void> _open(PrepMeeting meeting, {int? paragraph, int? documentId}) async {
+  Future<void> _open(PrepMeeting meeting, {int? paragraph, int? lastParagraph, int? documentId}) async {
     await showDocumentPage(
       context,
       documentId ?? meeting.documentId,
       meeting.publication.mepsLanguage.languageId,
       startParagraphId: paragraph,
-      endParagraphId: paragraph,
+      endParagraphId: lastParagraph ?? paragraph,
     );
     if (mounted) setState(() => _reload++);
   }
@@ -105,14 +107,28 @@ class PrepMeetingPrepPageState extends State<MeetingPrepPage> {
   Future<void> _openPart(PrepMeeting meeting, PrepPart part) async {
     final reading = part.reading;
     if (reading == null) return _open(meeting, paragraph: part.startParagraph, documentId: part.documentId);
+    // La Bible choisie si elle est téléchargée, sinon une autre Bible téléchargée
+    final language = meeting.publication.mepsLanguage.languageId;
+    final bible = PublicationRepository()
+            .getAllPublications()
+            .where((p) =>
+                p.isBible() &&
+                p.isDownloadedNotifier.value &&
+                p.keySymbol == EverarySettings().lookupBible.value &&
+                p.mepsLanguage.languageId == language)
+            .firstOrNull ??
+        findDownloadedBible();
     await showChapterView(
       context,
-      EverarySettings().lookupBible.value,
-      meeting.publication.mepsLanguage.languageId,
+      bible?.keySymbol ?? EverarySettings().lookupBible.value,
+      bible?.mepsLanguage.languageId ?? language,
       reading.book,
       reading.chapter,
       lastBookNumber: reading.book,
       lastChapterNumber: reading.lastChapter,
+      // Les versets de la semaine sont mis en évidence
+      firstVerseNumber: reading.verse,
+      lastVerseNumber: reading.lastVerse,
     );
     if (mounted) setState(() => _reload++);
   }
@@ -151,7 +167,7 @@ class PrepMeetingPrepPageState extends State<MeetingPrepPage> {
                 for (final link in part.links)
                   OutlinedButton(
                     child: Text(link.label),
-                    onPressed: () => _open(meeting, documentId: link.documentId, paragraph: link.first),
+                    onPressed: () => _open(meeting, documentId: link.documentId, paragraph: link.first, lastParagraph: link.last),
                   ),
               ],
             ),
@@ -178,7 +194,7 @@ class PrepMeetingPrepPageState extends State<MeetingPrepPage> {
           }
           final total = meetings.fold<double>(0, (sum, m) => sum + m.progress) / meetings.length;
           return ListView(
-            padding: const EdgeInsets.only(bottom: 30),
+            padding: const EdgeInsets.only(top: AppSpacing.s16, bottom: 30),
             children: [
               EveraryCard(child: EveraryProgress(value: total, label: i18n().prep_week_total('${(total * 100).round()}'))),
               for (final meeting in meetings) ...[

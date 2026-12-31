@@ -206,7 +206,7 @@ class AppDimensions {
       return isDesktop() ? 160 : 170;
     } 
     else {
-      return 130;
+      return 120; // hauteur fixe : la date et quatre lignes de verset
     }
   }
 

@@ -16,7 +16,7 @@ class PrepPart {
   PrepPart({required this.paragraph, required this.title, this.startParagraph, this.documentId, this.reading});
 
   /// Lecture de la Bible de la semaine : premier chapitre à ouvrir.
-  final ({int book, int chapter, int lastChapter})? reading;
+  final ({int book, int chapter, int verse, int lastChapter, int lastVerse})? reading;
 
   /// Document de la question quand il n'est pas celui de la réunion (étude biblique).
   final int? documentId;
@@ -47,7 +47,7 @@ final RegExp _publicationLink = RegExp(r'^jwpub://p/[A-Za-z]+:(\d+)(?:/(\d+)(?:-
 
 String _text(dom.Element node) => node.text.replaceAll(_spaces, ' ').trim();
 
-final RegExp _bibleLink = RegExp(r'^jwpub://b/[^/]+/(\d+):(\d+):\d+(?:-\d+:(\d+):\d+)?');
+final RegExp _bibleLink = RegExp(r'^jwpub://b/[^/]+/(\d+):(\d+):(\d+)(?:-\d+:(\d+):(\d+))?');
 
 /// « Lecture hebdomadaire : Ézéchiel 9-10 », d'après le titre biblique en tête du cahier.
 PrepPart? weeklyReadingPart(dom.DocumentFragment html, String Function(String) title) {
@@ -58,10 +58,17 @@ PrepPart? weeklyReadingPart(dom.DocumentFragment html, String Function(String) t
     // Le titre du cahier est en capitales
     final text = _text(heading).toLowerCase().replaceFirstMapped(RegExp(r'\p{L}', unicode: true), (m) => m[0]!.toUpperCase());
     final chapter = int.parse(match.group(2)!);
+    final verse = int.parse(match.group(3)!);
     return PrepPart(
       paragraph: 0,
       title: title(text),
-      reading: (book: int.parse(match.group(1)!), chapter: chapter, lastChapter: int.tryParse(match.group(3) ?? '') ?? chapter),
+      reading: (
+        book: int.parse(match.group(1)!),
+        chapter: chapter,
+        verse: verse,
+        lastChapter: int.tryParse(match.group(4) ?? '') ?? chapter,
+        lastVerse: int.tryParse(match.group(5) ?? '') ?? verse,
+      ),
     );
   }
   return null;

@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.9.17 (31/12/2026)](#v2917-31122026)
 - [v2.9.16 (31/12/2026)](#v2916-31122026)
 - [v2.9.15 (31/12/2026)](#v2915-31122026)
 - [v2.9.14 (30/12/2026)](#v2914-30122026)
@@ -120,6 +121,16 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.9.17 (31/12/2026)
+
+- Lecture hebdomadaire : un appui ouvre la Bible avec les versets de la semaine mis en évidence.
+- Étude biblique : les liens sélectionnent tous les paragraphes indiqués, plus seulement le premier.
+- Interlinéaire : nouvelle mise en page pour que les lignes ne se chevauchent plus.
+- Verset : la barre d'onglets s'affiche tout de suite, le texte ne se décale plus.
+- Notifications : un appui ouvre la mise à jour, le texte du jour ou l'annonce.
+- La barre du bas ramène à l'accueil depuis les Paramètres.
+- Texte du jour : de nouveau une hauteur fixe ; marge ajoutée dans la préparation des réunions.
 
 ## v2.9.16 (31/12/2026)
 

@@ -3203,6 +3203,25 @@ function wrapWordsWithSpan(article, isBible) {
     for (let i = 0; i < paragraphs.length; i++) {
         processTextNodes(paragraphs[i], isBible);
     }
+    stackInterlinear(article);
+}
+
+// Interlinéaire : le moteur recalcule mal les lignes à annotations <rt> après un toucher ou un surlignage, et
+// elles se chevauchent. Chaque groupe devient un bloc ordinaire : l'annotation, puis le texte (espaces conservés).
+function stackInterlinear(article) {
+    for (const ruby of article.querySelectorAll('ruby:not(.il)')) {
+        const rts = ruby.querySelectorAll(':scope > rt');
+        // Le chinois et le japonais gardent leur mise en page d'origine
+        if (rts.length !== 1 || ruby.closest('.ms-CHINESE, .ms-JAPANESE')) continue;
+        const base = document.createElement('span');
+        base.className = 'rb';
+        base.append(...[...ruby.childNodes].filter(n => n.nodeName !== 'RT' && n.nodeName !== 'RP'));
+        ruby.append(base);
+        ruby.classList.add('il');
+        // Les espaces étant conservés, un retour à la ligne du source ne doit pas couper le bloc
+        const texts = document.createTreeWalker(base, NodeFilter.SHOW_TEXT);
+        while (texts.nextNode()) texts.currentNode.nodeValue = texts.currentNode.nodeValue.replace(/[\t\r\n]+/g, ' ');
+    }
 }
 
 // Les renvois Bible ne sont pas surlignables dans un chapitre ni dans un dialog de verset.
@@ -10208,8 +10227,25 @@ async function addVerseStudyTabs(article, dialogContent, textPanel, dialogData, 
         return fresh;
     };
 
-    // Au redessin (retour d'une page...), la barre est reposée tout de suite avec les données connues :
-    // seul le contenu est actualisé, la barre ne disparaît plus
+    // La barre est posée tout de suite, pour que le texte ne descende pas quand les données arrivent :
+    // le verset et « … », puis les autres onglets
+    const bar = document.createElement('div');
+    bar.className = 'verse-info-tab-bar verse-study-tab-bar';
+    const tabButton = (key, iconClass) => {
+        const button = document.createElement('button');
+        button.classList.add('jwf-jw-icons-all', iconClass, 'verse-info-tab-btn');
+        if (key) button.dataset.tab = key;
+        return button;
+    };
+    const textButton = tabButton('text', 'jwi-bible');
+    textButton.classList.add('is-active');
+    // Outils : mémoriser, ajouter à une collection, créer une image
+    const tools = tabButton(null, 'jwi-three-dots-horizontal');
+    tools.addEventListener('click', () => window.webview_plus?.callHandler('everaryVerseTools', request));
+    bar.append(textButton, tools);
+    dialogContent.insertBefore(bar, textPanel);
+
+    // Au redessin (retour d'une page...), les données connues servent d'abord, puis elles sont actualisées
     const cached = tabState.study;
     let study = cached || await fetchStudy();
     if (!study || !textPanel.isConnected) return;
@@ -10226,8 +10262,6 @@ async function addVerseStudyTabs(article, dialogContent, textPanel, dialogData, 
         ['notes', 'jwi-text-pencil'],
     ].filter(([key]) => key === 'text' || (study[key] || []).length > 0);
 
-    const bar = document.createElement('div');
-    bar.className = 'verse-info-tab-bar verse-study-tab-bar';
     const panel = document.createElement('div');
     const href = `verse-study-${verse.bookNumber}-${verse.chapterNumber}-${verse.firstVerseNumber}`;
 
@@ -10255,20 +10289,11 @@ async function addVerseStudyTabs(article, dialogContent, textPanel, dialogData, 
     };
 
     tabs.forEach(([key, iconClass]) => {
-        const button = document.createElement('button');
-        button.classList.add('jwf-jw-icons-all', iconClass, 'verse-info-tab-btn');
-        button.dataset.tab = key;
+        const button = key === 'text' ? textButton : tabButton(key, iconClass);
         button.addEventListener('click', () => show(key, true));
-        bar.appendChild(button);
+        if (button !== textButton) bar.insertBefore(button, tools);
     });
 
-    // Outils : mémoriser, ajouter à une collection, créer une image
-    const tools = document.createElement('button');
-    tools.classList.add('jwf-jw-icons-all', 'jwi-three-dots-horizontal', 'verse-info-tab-btn');
-    tools.addEventListener('click', () => window.webview_plus?.callHandler('everaryVerseTools', request));
-    bar.appendChild(tools);
-
-    dialogContent.insertBefore(bar, textPanel);
     dialogContent.appendChild(panel);
     show(tabs.some(([key]) => key === tabState.current) ? tabState.current : 'text');
 

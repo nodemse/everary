@@ -1,20 +1,15 @@
-import 'dart:io' hide Platform;
-import 'package:everary/app/startup/auto_update.dart';
-import 'package:everary/app/services/system/news_links.dart';
+import 'package:everary/app/services/system/notification_router.dart';
 import 'package:everary/core/platform/platform.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:everary/app/services/system/background_checks.dart';
 import 'package:everary/data/everary/everary_links.dart';
 import 'package:everary/core/constants/constants.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
-import 'package:everary/app/services/cloud/feedback_notifier.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/uri/jworg_uri.dart';
-import 'package:everary/core/uri/uri_handler.dart';
 import 'package:everary/data/repositories/publication_repository.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/dialogs/messages.dart';
@@ -115,36 +110,7 @@ class NotificationService {
     // Certaines notifications (ex. rapport de prédication) n'ont pas de lien à ouvrir
     if (response.payload == null || response.payload!.isEmpty) return;
 
-    // Alertes et nouveautés : l'application s'ouvre sur l'accueil, où elles s'affichent
-    if (response.payload == BackgroundChecks.payloadHome) return;
-
-    if (response.payload == BackgroundChecks.payloadUpdate) {
-      EveraryAutoUpdater.updateNow();
-      return;
-    }
-
-    if (response.payload!.startsWith(NewsLinks.prefix)) {
-      NewsLinks.open(response.payload!);
-      return;
-    }
-
-    if (response.payload!.startsWith(FeedbackNotifier.payloadPrefix)) {
-      FeedbackNotifier.instance.open(response.payload!);
-      return;
-    }
-
-    if (response.payload!.startsWith(EveraryLinks.scheme)) {
-      EveraryLinks.open(response.payload!);
-      return;
-    }
-
-    try {
-      final uri = JwOrgUri.parse(response.payload!);
-      handleUri(uri);
-    }
-    catch (e) {
-      print('ERREUR: $e');
-    }
+    openNotificationPayload(response.payload!);
   }
 
   // Annuler une notification

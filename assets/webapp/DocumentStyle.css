@@ -2387,3 +2387,25 @@ body.no-highlights [block-range-id] {
 .showRuby:not(.ms-CHINESE):not(.ms-JAPANESE) ruby > rt {
     line-height: 1 !important;
 }
+/* Annotation posée au-dessus de son texte sans mise en page « ruby » (voir stackInterlinear) */
+ruby.il {
+    display: inline-block !important;
+    text-align: center;
+    text-indent: 0;
+    line-height: 1.25 !important;
+}
+ruby.il > .rb {
+    display: block;
+    white-space: pre; /* les espaces entre les mots restent */
+}
+ruby.il > rt {
+    display: block;
+    line-height: 1.2 !important;
+    white-space: nowrap;
+}
+.showRuby ruby.il > rt {
+    padding: 0 3px;
+}
+article:not(.showRuby):not(.pub-int) ruby.il > rt {
+    display: none;
+}

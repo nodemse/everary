@@ -1,5 +1,4 @@
-import 'package:everary/app/startup/auto_update.dart';
-import 'package:everary/app/services/system/news_links.dart';
+import 'package:everary/app/services/system/notification_router.dart';
 import 'package:everary/app/services/system/desktop_update_watcher.dart';
 import 'package:everary/features/jwhub/jwhub_service.dart';
 import 'package:everary/features/predication/pages/agenda_notifications.dart';
@@ -10,7 +9,6 @@ import 'package:everary/app/services/system/search_focus_service.dart';
 import 'package:everary/features/backup/auto_backup.dart';
 import 'package:everary/data/everary/app_lock.dart';
 import 'package:everary/features/study/study_tracker.dart';
-import 'package:everary/data/everary/everary_links.dart';
 import 'package:everary/app/services/cloud/feedback_notifier.dart';
 import 'package:everary/app/services/media/media_kit_setup.dart';
 import 'package:everary/shared/services/bars_scroll.dart';
@@ -310,21 +308,7 @@ class MainPageState extends State<MainPage> {
       final pendingUrl = prefs.getString('pending_notification_url');
       if (pendingUrl != null && pendingUrl.isNotEmpty) {
         await prefs.remove('pending_notification_url');
-        await Future.delayed(const Duration(milliseconds: 500));
-        if (pendingUrl == BackgroundChecks.payloadHome) return;
-        if (pendingUrl == BackgroundChecks.payloadUpdate) {
-          await EveraryAutoUpdater.updateNow();
-          return;
-        }
-        if (pendingUrl.startsWith(NewsLinks.prefix)) {
-          NewsLinks.open(pendingUrl);
-        } else if (pendingUrl.startsWith(FeedbackNotifier.payloadPrefix)) {
-          FeedbackNotifier.instance.open(pendingUrl);
-        } else if (pendingUrl.startsWith(EveraryLinks.scheme)) {
-          EveraryLinks.open(pendingUrl);
-        } else {
-          DeeplinkService().processJwOrgUrl(pendingUrl);
-        }
+        await openNotificationPayload(pendingUrl);
       }
     });
   }
@@ -773,6 +757,8 @@ class MainPageState extends State<MainPage> {
     currentNavigationBottomBarIndex.value = index;
 
     if (index == widget.navigationShell.currentIndex || goToFirstPage) {
+      // Les pages ouvertes par-dessus l'onglet (Paramètres…) se ferment : goBranch ne les retire pas
+      widget.branchNavigatorKeys[index].currentState?.popUntil((route) => route.isFirst);
       widget.navigationShell.goBranch(
         index,
         initialLocation:
