@@ -132,12 +132,33 @@ class CongregationService {
     return [?hub];
   }
 
-  /// « Mon assemblée » (celle de mon profil), sinon la première de la liste.
+  static const _selectedKey = 'selected_congregation';
+
+  /// Change à chaque choix d'assemblée : les horaires affichés se rechargent.
+  static final ValueNotifier<int> selection = ValueNotifier(0);
+
+  /// Assemblée choisie dans Culte (appui long) : ses horaires servent partout. Le choix vaut tant que
+  /// « mon assemblée » du profil ne change pas.
+  static Future<void> select(Congregation congregation) async {
+    int? mine;
+    try {
+      mine = (await PersonRepository().getOrCreateMePerson()).congregationId;
+    } catch (_) {}
+    await AppSharedPreferences().sharedPreferences.setStringList(_selectedKey, [congregation.guid, '$mine']);
+    selection.value++;
+  }
+
+  /// L'assemblée choisie, sinon « mon assemblée » (celle de mon profil), sinon la première de la liste.
   static Future<Congregation?> preferred([List<Congregation>? mine]) async {
     final congregations = mine ?? await getMine();
     if (congregations.length < 2) return congregations.firstOrNull;
     try {
       final me = await PersonRepository().getOrCreateMePerson();
+      final selected = AppSharedPreferences().sharedPreferences.getStringList(_selectedKey);
+      if (selected != null && selected.length == 2 && selected[1] == '${me.congregationId}') {
+        final chosen = congregations.firstWhereOrNull((c) => c.guid == selected[0]);
+        if (chosen != null) return chosen;
+      }
       if (me.congregationId != null) {
         // getCongregationsRaw() ne renvoie pas la colonne Guid : lecture directe de la table
         final rows = await UserdataDatabase().database.query(

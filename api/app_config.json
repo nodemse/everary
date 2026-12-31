@@ -53,9 +53,9 @@
   },
   "messages": {
     "banner": {
-      "enabled": true,
-      "title": "Bug ou suggestion « En test » ? Dites-moi si c'est réglé",
-      "content": "<p>Quand votre suggestion ou votre bug passe au statut <strong>« En test »</strong>, essayez la dernière version puis <strong>répondez en commentaire</strong> : est-ce résolu, ou non ?</p><p>Vous retrouvez vos retours dans <em>Suggestions et bugs</em>. À partir de la version 2.9.13, vous recevez une notification à ce moment-là (notifications activées et compte connecté).</p><p><em>When your report is marked “Testing”, please tell us in a comment whether it is fixed.</em></p>"
+      "enabled": false,
+      "title": "",
+      "content": ""
     },
     "dialog": {
       "enabled": false,

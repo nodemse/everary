@@ -351,6 +351,9 @@ class _PublicationsItemsBody extends StatelessWidget {
             );
           }
 
+          // Rien encore à montrer pendant la lecture de JW Documents : chargement au centre de l'écran
+          if (sections.isEmpty && jwSections.isEmpty && online == null) return Center(child: onlineStatus);
+
           return LayoutBuilder(
             builder: (context, constraints) {
               final double contentPadding = AppDimensions.getContentPadding();

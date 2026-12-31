@@ -184,8 +184,7 @@ class HomeWidgetSync with WidgetsBindingObserver {
       parts.map((e) => (e ?? '').toString().trim()).where((e) => e.isNotEmpty).join(' · ');
 
   Future<void> syncMeeting() async {
-    final congregations = await CongregationService.getMine();
-    final congregation = congregations.isEmpty ? null : congregations.first;
+    final congregation = await CongregationService.preferred();
 
     if (congregation == null) {
       await _service.updateMeeting(title: i18n().widget_meeting_none, subtitle: i18n().widget_meeting_none_hint);

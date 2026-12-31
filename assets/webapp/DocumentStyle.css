@@ -2387,3 +2387,19 @@ body.no-highlights [block-range-id] {
 .showRuby:not(.ms-CHINESE):not(.ms-JAPANESE) ruby > rt {
     line-height: 1 !important;
 }
+/* Annotation empilée au-dessus de son texte (voir stackInterlinear) : rien ne bouge au toucher */
+ruby.il {
+    display: inline-block !important;
+    text-align: center;
+    text-indent: 0;
+    line-height: 1.25 !important;
+}
+ruby.il > .rb {
+    display: block;
+}
+ruby.il > rt {
+    display: block;
+    line-height: 1.2 !important;
+    white-space: nowrap;
+    padding: 0 3px;
+}

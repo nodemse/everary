@@ -1,6 +1,7 @@
 import 'package:everary/data/everary/everary_item.dart';
 import 'package:everary/data/everary/everary_store.dart';
 import 'package:everary/data/everary/public_talks.dart';
+import 'package:everary/features/study/prep_reminder.dart';
 import 'package:everary/features/workship/widgets/congregation_card.dart';
 import 'package:everary/app/services/congregation/congregation_service.dart';
 import 'package:collection/collection.dart';
@@ -183,6 +184,9 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
     // 3. Mettre à jour la congrégation sélectionnée
     if (selected != null) {
       _congregationValue.value = selected;
+      await CongregationService.select(selected);
+      _syncMeetingWidget();
+      PrepReminder.reschedule();
     }
   }
 

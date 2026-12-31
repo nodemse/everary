@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.9.15 (31/12/2026)](#v2915-31122026)
 - [v2.9.14 (30/12/2026)](#v2914-30122026)
 - [v2.9.13 (29/12/2026)](#v2913-29122026)
 - [v2.9.12 (29/12/2026)](#v2912-29122026)
@@ -118,6 +119,12 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.9.15 (31/12/2026)
+
+- Culte : l'assemblée choisie par un appui long est mémorisée ; ses horaires servent partout (accueil, rappels, widget, cahier).
+- Interlinéaire : le texte ne se décale plus quand on touche un mot ou un verset.
+- JW Documents : le chargement est au centre de l'écran.
 
 ## v2.9.14 (30/12/2026)
 

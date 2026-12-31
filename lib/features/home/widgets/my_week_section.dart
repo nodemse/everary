@@ -32,7 +32,7 @@ class MyWeekSection extends StatefulWidget {
 class _MyWeekSectionState extends State<MyWeekSection> {
   static const int _maxEvents = 3;
 
-  late final List<Listenable> _sources = [EveraryStore.instance, UserdataDatabase.studyChanges, CatalogDatabase().ready];
+  late final List<Listenable> _sources = [EveraryStore.instance, UserdataDatabase.studyChanges, CatalogDatabase().ready, CongregationService.selection];
   ({DateTime date, Congregation congregation, double? progress})? _meeting;
   List<(DateTime, EveraryItem)> _events = const [];
   int _request = 0;

@@ -1,3 +1,4 @@
+import 'package:everary/data/models/userdata/congregation.dart';
 import 'package:everary/features/settings/personalization.dart';
 import 'package:everary/app/services/congregation/congregation_service.dart';
 import 'dart:typed_data';
@@ -96,7 +97,9 @@ List<ProgramPart> parseProgram(List<ProgramNode> nodes) {
 /// Jour et heure de la réunion de semaine de l'assemblée, pour la semaine de [date].
 Future<DateTime?> midweekMeetingOfWeek(DateTime date) async {
   final congregations = await CongregationService.getMine();
-  final congregation = congregations.where((c) => c.midweekWeekday != null && c.midweekTime != null).firstOrNull;
+  bool hasTime(Congregation c) => c.midweekWeekday != null && c.midweekTime != null;
+  final chosen = await CongregationService.preferred(congregations);
+  final congregation = chosen != null && hasTime(chosen) ? chosen : congregations.where(hasTime).firstOrNull;
   if (congregation == null) return null;
   final monday = DateTime(date.year, date.month, date.day - (date.weekday - 1));
   return congregation.getMidweekMeeting(monday);
