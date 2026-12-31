@@ -171,16 +171,16 @@ Everary est **adaptatif** : l'interface s'ajuste automatiquement à la taille de
 ## 📥 Installation
 
 <!-- DOWNLOADS:START (généré par scripts/sync_version_refs.py, ne pas modifier à la main) -->
-Dernière version : **2.9.14** — toutes les versions sont sur la page [**Releases**](https://github.com/nodemse/everary/releases).
+Dernière version : **2.9.15** — toutes les versions sont sur la page [**Releases**](https://github.com/nodemse/everary/releases).
 
 | Plateforme | Fichier | Téléchargement |
 |---|---|---|
-| 🤖 Android (téléphone / tablette) | `everary-2-9-14-arm64-v8a.apk` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14-arm64-v8a.apk) |
-| 🪟 Windows | `everary-2-9-14.msix` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14.msix) |
-| 🪟 Windows (installeur .exe) | `everary-2-9-14-windows-setup.exe` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14-windows-setup.exe) |
-| 🪟 Windows (portable, .exe unique) | `everary-2-9-14-windows-portable.exe` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14-windows-portable.exe) |
-| 🍎 macOS | `everary-2-9-12.dmg` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.12/everary-2-9-12.dmg) |
-| 🐧 Linux | `everary-2-9-14.AppImage` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14.AppImage) |
+| 🤖 Android (téléphone / tablette) | `everary-2-9-15-arm64-v8a.apk` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.15/everary-2-9-15-arm64-v8a.apk) |
+| 🪟 Windows | `everary-2-9-15.msix` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.15/everary-2-9-15.msix) |
+| 🪟 Windows (installeur .exe) | `everary-2-9-15-windows-setup.exe` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.15/everary-2-9-15-windows-setup.exe) |
+| 🪟 Windows (portable, .exe unique) | `everary-2-9-15-windows-portable.exe` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.15/everary-2-9-15-windows-portable.exe) |
+| 🍎 macOS | `everary-2-9-15.dmg` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.15/everary-2-9-15.dmg) |
+| 🐧 Linux | `everary-2-9-15.AppImage` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.15/everary-2-9-15.AppImage) |
 <!-- DOWNLOADS:END -->
 
 ### Android
@@ -212,8 +212,8 @@ Prérequis : un environnement GTK 3 et **WebKitGTK 4.1** (paquet `libwebkit2gtk-
 Si tu as téléchargé le `.AppImage` directement, le navigateur retire le droit d'exécution (erreur « Permission non accordée ») : clic droit → **Propriétés** → **Permissions** → *Autoriser l'exécution*, ou :
 
 ```bash
-chmod +x everary-2-9-14.AppImage
-./everary-2-9-14.AppImage
+chmod +x everary-2-9-15.AppImage
+./everary-2-9-15.AppImage
 ```
 
 Au premier lancement, Everary s'ajoute tout seul au menu des applications (icône et lanceur dans `~/.local/share`) et se met ensuite à jour automatiquement. Range l'AppImage dans un dossier modifiable (par exemple `~/Applications`, pas `/opt`) pour que la mise à jour puisse le remplacer.
@@ -600,16 +600,16 @@ Everary est **adaptatif** : l'interface s'ajuste automatiquement à la taille de
 ## 📥 Installation
 
 <!-- DOWNLOADS:START (généré par scripts/sync_version_refs.py, ne pas modifier à la main) -->
-Dernière version : **2.9.14** — toutes les versions sont sur la page [**Releases**](https://github.com/nodemse/everary/releases).
+Dernière version : **2.9.15** — toutes les versions sont sur la page [**Releases**](https://github.com/nodemse/everary/releases).
 
 | Plateforme | Fichier | Téléchargement |
 |---|---|---|
-| 🤖 Android (téléphone / tablette) | `everary-2-9-14-arm64-v8a.apk` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14-arm64-v8a.apk) |
-| 🪟 Windows | `everary-2-9-14.msix` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14.msix) |
-| 🪟 Windows (installeur .exe) | `everary-2-9-14-windows-setup.exe` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14-windows-setup.exe) |
-| 🪟 Windows (portable, .exe unique) | `everary-2-9-14-windows-portable.exe` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14-windows-portable.exe) |
-| 🍎 macOS | `everary-2-9-12.dmg` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.12/everary-2-9-12.dmg) |
-| 🐧 Linux | `everary-2-9-14.AppImage` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14.AppImage) |
+| 🤖 Android (téléphone / tablette) | `everary-2-9-15-arm64-v8a.apk` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.15/everary-2-9-15-arm64-v8a.apk) |
+| 🪟 Windows | `everary-2-9-15.msix` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.15/everary-2-9-15.msix) |
+| 🪟 Windows (installeur .exe) | `everary-2-9-15-windows-setup.exe` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.15/everary-2-9-15-windows-setup.exe) |
+| 🪟 Windows (portable, .exe unique) | `everary-2-9-15-windows-portable.exe` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.15/everary-2-9-15-windows-portable.exe) |
+| 🍎 macOS | `everary-2-9-15.dmg` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.15/everary-2-9-15.dmg) |
+| 🐧 Linux | `everary-2-9-15.AppImage` | [Télécharger](https://github.com/nodemse/everary/releases/download/v2.9.15/everary-2-9-15.AppImage) |
 <!-- DOWNLOADS:END -->
 
 ### Android
@@ -637,8 +637,8 @@ Prérequis : un environnement GTK 3 et **WebKitGTK 4.1** (paquet `libwebkit2gtk-
 Si tu as téléchargé le `.AppImage` directement, le navigateur retire le droit d'exécution (erreur « Permission non accordée ») : clic droit → **Propriétés** → **Permissions** → *Autoriser l'exécution*, ou :
 
 ```bash
-chmod +x everary-2-9-14.AppImage
-./everary-2-9-14.AppImage
+chmod +x everary-2-9-15.AppImage
+./everary-2-9-15.AppImage
 ```
 
 Au premier lancement, Everary s'ajoute tout seul au menu des applications (icône et lanceur dans `~/.local/share`) et se met ensuite à jour automatiquement. Range l'AppImage dans un dossier modifiable (par exemple `~/Applications`, pas `/opt`) pour que la mise à jour puisse le remplacer.

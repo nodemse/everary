@@ -3,47 +3,51 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "2.9.14",
+    "lastVersion": "2.9.15",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-9-14-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14-arm64-v8a.apk"
+          "name": "everary-2-9-15-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.15/everary-2-9-15-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-9-14-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14-armeabi-v7a.apk"
+          "name": "everary-2-9-15-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.15/everary-2-9-15-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-9-14-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14-x86_64.apk"
+          "name": "everary-2-9-15-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.15/everary-2-9-15-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-9-14.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14.msix",
+        "name": "everary-2-9-15.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.15/everary-2-9-15.msix",
         "setup": {
-          "name": "everary-2-9-14-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14-windows-setup.exe"
+          "name": "everary-2-9-15-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.15/everary-2-9-15-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-9-14-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14-windows-portable.exe"
+          "name": "everary-2-9-15-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.15/everary-2-9-15-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-9-14.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14.msix"
+          "name": "everary-2-9-15.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.15/everary-2-9-15.msix"
         }
       },
       "linux": {
-        "name": "everary-2-9-14.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.14/everary-2-9-14.AppImage"
+        "name": "everary-2-9-15.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.15/everary-2-9-15.AppImage"
+      },
+      "macos": {
+        "name": "everary-2-9-15.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.15/everary-2-9-15.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.9.14 (30/12/2026)\n\n##### Recherche et documents\n- Appui long sur une recherche passée pour la retirer de l'historique.\n- Un appui long sur un lien n'ouvre plus la publication en double.\n- En écran fractionné, les barres de l'application se masquent à nouveau au défilement.\n\n##### Culte, prédication et affichage\n- Plus de croix sur le discours public ; un titre de semaine long ne pousse plus la flèche.\n- Agenda : même choix « avec qui » que le rapport mensuel, avec ajout depuis les contacts.\n- Barre du bas : le texte s'adapte au nombre d'icônes.\n- Lettres : destinataire facultatif à afficher, et plusieurs versets possibles.\n- Panoplie d'enseignant : les « ⋯ » sont gris comme ailleurs."
+    "changelog": "##### 📢 Mise à jour – v2.9.15 (31/12/2026)\n\n- Culte : l'assemblée choisie par un appui long est mémorisée ; ses horaires servent partout (accueil, rappels, widget, cahier).\n- Interlinéaire : le texte ne se décale plus quand on touche un mot ou un verset.\n- JW Documents : le chargement est au centre de l'écran."
   },
   "resources": {
     "fonts": {
