@@ -3,51 +3,51 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "2.9.16",
+    "lastVersion": "2.9.17",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-2-9-16-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.16/everary-2-9-16-arm64-v8a.apk"
+          "name": "everary-2-9-17-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.17/everary-2-9-17-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-2-9-16-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.16/everary-2-9-16-armeabi-v7a.apk"
+          "name": "everary-2-9-17-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.17/everary-2-9-17-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-2-9-16-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.16/everary-2-9-16-x86_64.apk"
+          "name": "everary-2-9-17-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.17/everary-2-9-17-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-2-9-16.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.16/everary-2-9-16.msix",
+        "name": "everary-2-9-17.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.17/everary-2-9-17.msix",
         "setup": {
-          "name": "everary-2-9-16-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.16/everary-2-9-16-windows-setup.exe"
+          "name": "everary-2-9-17-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.17/everary-2-9-17-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-2-9-16-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.16/everary-2-9-16-windows-portable.exe"
+          "name": "everary-2-9-17-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.17/everary-2-9-17-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-2-9-16.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v2.9.16/everary-2-9-16.msix"
+          "name": "everary-2-9-17.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v2.9.17/everary-2-9-17.msix"
         }
       },
       "linux": {
-        "name": "everary-2-9-16.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.16/everary-2-9-16.AppImage"
+        "name": "everary-2-9-17.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.17/everary-2-9-17.AppImage"
       },
       "macos": {
-        "name": "everary-2-9-16.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v2.9.16/everary-2-9-16.dmg"
+        "name": "everary-2-9-17.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v2.9.17/everary-2-9-17.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v2.9.16 (31/12/2026)\n\n- Accueil : les annonces affichées par JW Library apparaissent aussi en bannière.\n- Accueil : moins de vide entre la barre du haut et le texte du jour.\n- Préparer les réunions : la lecture hebdomadaire de la Bible est la première tâche.\n- Interlinéaire : retour à la mise en page précédente (la 2.9.15 collait les mots)."
+    "changelog": "##### 📢 Mise à jour – v2.9.17 (31/12/2026)\n\n- Lecture hebdomadaire : un appui ouvre la Bible avec les versets de la semaine mis en évidence.\n- Étude biblique : les liens sélectionnent tous les paragraphes indiqués, plus seulement le premier.\n- Interlinéaire : nouvelle mise en page pour que les lignes ne se chevauchent plus.\n- Verset : la barre d'onglets s'affiche tout de suite, le texte ne se décale plus.\n- Notifications : un appui ouvre la mise à jour, le texte du jour ou l'annonce.\n- La barre du bas ramène à l'accueil depuis les Paramètres.\n- Texte du jour : de nouveau une hauteur fixe ; marge ajoutée dans la préparation des réunions."
   },
   "resources": {
     "fonts": {
