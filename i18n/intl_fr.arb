@@ -2336,6 +2336,8 @@
   "col_import": "Importer",
   "col_imported": "Collection ajoutée",
   "col_import_error": "Ce fichier n'est pas une collection Everary",
+  "prep_weekly_reading": "Lecture hebdomadaire : {passage}",
+  "@prep_weekly_reading": {"placeholders": {"passage": {"type": "String"}}},
   "prep_reminder_title": "Préparer la réunion",
   "prep_reminder_subtitle": "La veille à 19 h, si la préparation n'est pas terminée",
   "prep_reminder_no_days": "Renseignez les jours de réunion de votre assemblée pour recevoir ce rappel",

@@ -13040,6 +13040,12 @@ abstract class AppLocalizations {
   /// **'Ce fichier n\'est pas une collection Everary'**
   String get col_import_error;
 
+  /// No description provided for @prep_weekly_reading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecture hebdomadaire : {passage}'**
+  String prep_weekly_reading(String passage);
+
   /// No description provided for @prep_reminder_title.
   ///
   /// In fr, this message translates to:

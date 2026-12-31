@@ -2104,6 +2104,8 @@
   "col_import": "استيراد",
   "col_imported": "أضيفت المجموعة",
   "col_import_error": "هذا الملف ليس مجموعة Everary",
+  "prep_weekly_reading": "قراءة الكتاب المقدس الأسبوعية: {passage}",
+  "@prep_weekly_reading": {"placeholders": {"passage": {"type": "String"}}},
   "prep_reminder_title": "التحضير للاجتماع",
   "prep_reminder_subtitle": "في المساء السابق الساعة ٧ إذا لم يكتمل التحضير",
   "prep_reminder_no_days": "حدّد أيام اجتماعات جماعتك لتلقي هذا التذكير",

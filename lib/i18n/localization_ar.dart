@@ -7024,6 +7024,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get col_import_error => 'هذا الملف ليس مجموعة Everary';
 
   @override
+  String prep_weekly_reading(String passage) {
+    return 'قراءة الكتاب المقدس الأسبوعية: $passage';
+  }
+
+  @override
   String get prep_reminder_title => 'التحضير للاجتماع';
 
   @override

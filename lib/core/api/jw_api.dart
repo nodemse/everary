@@ -1422,18 +1422,38 @@ class JwApi {
     }
   }
 
+  /// Alertes d'information : celles que JW Library affiche (servies avec son jeton public), puis celles de
+  /// l'accueil de jw.org. Les premières n'existent pas sur le site.
   static Future<List<dynamic>> fetchAlerts(String langSymbol) async {
     if (isNetworkBlockedByOfflineMode) return []; // mode hors ligne : rien à récupérer
-    try {
-      final uri = Uri.https(mediaHost, '/apis/alerts/list', {
-        'type': 'news', 'lang': langSymbol, 'context': 'homePage',
-      });
-      final r = await _getUri(uri, headers: await authorizationHeader);
-      return (r?.data?['alerts'] as List?) ?? [];
-    } catch (e, stack) {
-      AppLogger.logger.e('Erreur fetchAlerts', error: e, stackTrace: stack);
-      return [];
+
+    Future<List<dynamic>> list(Uri uri, Future<Map<String, String>> headers) async {
+      try {
+        final r = await _getUri(uri, headers: await headers);
+        return (r?.data?['alerts'] as List?) ?? [];
+      } catch (e, stack) {
+        AppLogger.logger.e('Erreur fetchAlerts', error: e, stackTrace: stack);
+        return [];
+      }
     }
+
+    final query = {'type': 'news', 'lang': langSymbol};
+    final results = await Future.wait([
+      list(Uri.https(_appHost, '/apis/alerts/list', query), _libraryHeader()),
+      list(Uri.https(mediaHost, '/apis/alerts/list', {...query, 'context': 'homePage'}), authorizationHeader),
+    ]);
+    final seen = <String>{};
+    return [
+      for (final alert in [...results[0], ...results[1]])
+        if (seen.add('${alert['title']}')) alert,
+    ];
+  }
+
+  static const String _appHost = 'app.jw-cdn.org';
+
+  static Future<Map<String, String>> _libraryHeader() async {
+    final r = await _get('https://$_appHost/tokens/jwl-public.jwt', responseType: ResponseType.plain);
+    return {'Authorization': 'Bearer ${(r?.data as String?)?.trim()}'};
   }
 
   // ── WOL — Watchtower Online Library ──────────

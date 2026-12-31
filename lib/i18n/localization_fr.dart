@@ -7164,6 +7164,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get col_import_error => 'Ce fichier n\'est pas une collection Everary';
 
   @override
+  String prep_weekly_reading(String passage) {
+    return 'Lecture hebdomadaire : $passage';
+  }
+
+  @override
   String get prep_reminder_title => 'Préparer la réunion';
 
   @override

@@ -8,11 +8,15 @@ import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/data/databases/userdata_database.dart';
 import 'package:everary/data/jwpub/jwpub_decode.dart';
 import 'package:everary/data/models/publication/publication.dart';
+import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 
 /// Élément à préparer : une partie du cahier ou une question de La Tour de Garde.
 class PrepPart {
-  PrepPart({required this.paragraph, required this.title, this.startParagraph, this.documentId});
+  PrepPart({required this.paragraph, required this.title, this.startParagraph, this.documentId, this.reading});
+
+  /// Lecture de la Bible de la semaine : premier chapitre à ouvrir.
+  final ({int book, int chapter, int lastChapter})? reading;
 
   /// Document de la question quand il n'est pas celui de la réunion (étude biblique).
   final int? documentId;
@@ -21,7 +25,7 @@ class PrepPart {
   final List<PrepPart> children = [];
 
   /// Identifiant de la case cochée.
-  String get key => documentId == null ? '$paragraph' : '$documentId:$paragraph';
+  String get key => reading != null ? 'reading' : (documentId == null ? '$paragraph' : '$documentId:$paragraph');
 
   /// Identifiant du titre ou de la question (sert à enregistrer la case cochée).
   final int paragraph;
@@ -42,6 +46,26 @@ final RegExp _spaces = RegExp(r'[\s\u00a0]+');
 final RegExp _publicationLink = RegExp(r'^jwpub://p/[A-Za-z]+:(\d+)(?:/(\d+)(?:-(\d+))?)?');
 
 String _text(dom.Element node) => node.text.replaceAll(_spaces, ' ').trim();
+
+final RegExp _bibleLink = RegExp(r'^jwpub://b/[^/]+/(\d+):(\d+):\d+(?:-\d+:(\d+):\d+)?');
+
+/// « Lecture hebdomadaire : Ézéchiel 9-10 », d'après le titre biblique en tête du cahier.
+PrepPart? weeklyReadingPart(dom.DocumentFragment html, String Function(String) title) {
+  for (final heading in html.querySelectorAll('h2')) {
+    final link = heading.querySelector('a[href^="jwpub://b/"]');
+    final match = _bibleLink.firstMatch(link?.attributes['href'] ?? '');
+    if (match == null) continue;
+    // Le titre du cahier est en capitales
+    final text = _text(heading).toLowerCase().replaceFirstMapped(RegExp(r'\p{L}', unicode: true), (m) => m[0]!.toUpperCase());
+    final chapter = int.parse(match.group(2)!);
+    return PrepPart(
+      paragraph: 0,
+      title: title(text),
+      reading: (book: int.parse(match.group(1)!), chapter: chapter, lastChapter: int.tryParse(match.group(3) ?? '') ?? chapter),
+    );
+  }
+  return null;
+}
 
 /// Cahier : les parties qui ont une case à remplir ou une vidéo, et l'étude biblique avec ses liens.
 List<PrepPart> midweekParts(dom.DocumentFragment html) {
@@ -190,5 +214,7 @@ Future<List<PrepPart>> loadPrepParts(Publication publication, int documentId, {r
     part.prepared = part.fields.any(filled.contains);
     if (part.links.isNotEmpty) await _loadStudy(part, language);
   }
-  return parts;
+  // En tout premier : la lecture de la Bible de la semaine
+  final reading = weeklyReadingPart(html, i18n().prep_weekly_reading);
+  return [?reading, ...parts];
 }

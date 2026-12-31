@@ -2105,6 +2105,8 @@
   "col_import": "Import",
   "col_imported": "Collection added",
   "col_import_error": "This file is not an Everary collection",
+  "prep_weekly_reading": "Weekly Bible reading: {passage}",
+  "@prep_weekly_reading": {"placeholders": {"passage": {"type": "String"}}},
   "prep_reminder_title": "Prepare for the meeting",
   "prep_reminder_subtitle": "The evening before at 7 pm, if preparation is not finished",
   "prep_reminder_no_days": "Set your congregation's meeting days to get this reminder",

@@ -3203,22 +3203,6 @@ function wrapWordsWithSpan(article, isBible) {
     for (let i = 0; i < paragraphs.length; i++) {
         processTextNodes(paragraphs[i], isBible);
     }
-    stackInterlinear(article);
-}
-
-// Interlinéaire : le moteur replaçait les annotations <rt> autrement après un toucher ou un surlignage, et les lignes
-// se décalaient. Le texte de base est réuni dans un seul bloc, placé sous son annotation (mise en page fixe).
-function stackInterlinear(article) {
-    for (const ruby of article.querySelectorAll('ruby:not(.il)')) {
-        const rt = ruby.querySelector(':scope > rt');
-        // Le chinois et le japonais gardent leur propre mise en page (annotations multiples)
-        if (!rt || ruby.querySelectorAll(':scope > rt').length > 1 || ruby.closest('.ms-CHINESE, .ms-JAPANESE')) continue;
-        const base = document.createElement('span');
-        base.className = 'rb';
-        base.append(...[...ruby.childNodes].filter(n => n.nodeName !== 'RT' && n.nodeName !== 'RP'));
-        ruby.append(base); // annotation en haut, texte dessous : c'est lui qui donne l'alignement de la ligne
-        ruby.classList.add('il');
-    }
 }
 
 // Les renvois Bible ne sont pas surlignables dans un chapitre ni dans un dialog de verset.

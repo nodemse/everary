@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v2.9.16 (31/12/2026)](#v2916-31122026)
 - [v2.9.15 (31/12/2026)](#v2915-31122026)
 - [v2.9.14 (30/12/2026)](#v2914-30122026)
 - [v2.9.13 (29/12/2026)](#v2913-29122026)
@@ -119,6 +120,13 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v2.9.16 (31/12/2026)
+
+- Accueil : les annonces affichées par JW Library apparaissent aussi en bannière.
+- Accueil : moins de vide entre la barre du haut et le texte du jour.
+- Préparer les réunions : la lecture hebdomadaire de la Bible est la première tâche.
+- Interlinéaire : retour à la mise en page précédente (la 2.9.15 collait les mots).
 
 ## v2.9.15 (31/12/2026)
 

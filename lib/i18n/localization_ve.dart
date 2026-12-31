@@ -7138,6 +7138,11 @@ class AppLocalizationsVe extends AppLocalizations {
   String get col_import_error => 'This file is not an Everary collection';
 
   @override
+  String prep_weekly_reading(String passage) {
+    return 'Lecture hebdomadaire : $passage';
+  }
+
+  @override
   String get prep_reminder_title => 'Prepare for the meeting';
 
   @override

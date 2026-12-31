@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/databases/userdata_database.dart';
@@ -100,6 +101,22 @@ class PrepMeetingPrepPageState extends State<MeetingPrepPage> {
     if (mounted) setState(() => _reload++);
   }
 
+  /// La lecture de la semaine s'ouvre dans la Bible, les autres parties dans le cahier.
+  Future<void> _openPart(PrepMeeting meeting, PrepPart part) async {
+    final reading = part.reading;
+    if (reading == null) return _open(meeting, paragraph: part.startParagraph, documentId: part.documentId);
+    await showChapterView(
+      context,
+      EverarySettings().lookupBible.value,
+      meeting.publication.mepsLanguage.languageId,
+      reading.book,
+      reading.chapter,
+      lastBookNumber: reading.book,
+      lastChapterNumber: reading.lastChapter,
+    );
+    if (mounted) setState(() => _reload++);
+  }
+
   Widget _part(PrepMeeting meeting, PrepPart part, {bool child = false}) {
     final expanded = _expanded.contains(part.key);
     final answered = part.children.where(meeting.isDone).length;
@@ -123,7 +140,7 @@ class PrepMeetingPrepPageState extends State<MeetingPrepPage> {
               : part.video
               ? const Icon(JwIcons.video, size: 20)
               : null,
-          onTap: () => _open(meeting, paragraph: part.startParagraph, documentId: part.documentId),
+          onTap: () => _openPart(meeting, part),
         ),
         if (part.links.isNotEmpty && !child)
           Padding(
