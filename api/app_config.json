@@ -3,51 +3,51 @@
     "enabled": true,
     "mandatory": false,
     "adminOnlyUpdate": false,
-    "lastVersion": "3.0.0",
+    "lastVersion": "3.1.0",
     "minSupportedVersion": "2.0.0",
     "disabledMessage": "",
     "blacklistedDevices": [],
     "downloads": {
       "android": {
         "arm64-v8a": {
-          "name": "everary-3-0-0-arm64-v8a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v3.0.0/everary-3-0-0-arm64-v8a.apk"
+          "name": "everary-3-1-0-arm64-v8a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v3.1.0/everary-3-1-0-arm64-v8a.apk"
         },
         "armeabi-v7a": {
-          "name": "everary-3-0-0-armeabi-v7a.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v3.0.0/everary-3-0-0-armeabi-v7a.apk"
+          "name": "everary-3-1-0-armeabi-v7a.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v3.1.0/everary-3-1-0-armeabi-v7a.apk"
         },
         "x86_64": {
-          "name": "everary-3-0-0-x86_64.apk",
-          "url": "https://github.com/nodemse/everary/releases/download/v3.0.0/everary-3-0-0-x86_64.apk"
+          "name": "everary-3-1-0-x86_64.apk",
+          "url": "https://github.com/nodemse/everary/releases/download/v3.1.0/everary-3-1-0-x86_64.apk"
         }
       },
       "windows": {
-        "name": "everary-3-0-0.msix",
-        "url": "https://github.com/nodemse/everary/releases/download/v3.0.0/everary-3-0-0.msix",
+        "name": "everary-3-1-0.msix",
+        "url": "https://github.com/nodemse/everary/releases/download/v3.1.0/everary-3-1-0.msix",
         "setup": {
-          "name": "everary-3-0-0-windows-setup.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v3.0.0/everary-3-0-0-windows-setup.exe"
+          "name": "everary-3-1-0-windows-setup.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v3.1.0/everary-3-1-0-windows-setup.exe"
         },
         "portable": {
-          "name": "everary-3-0-0-windows-portable.exe",
-          "url": "https://github.com/nodemse/everary/releases/download/v3.0.0/everary-3-0-0-windows-portable.exe"
+          "name": "everary-3-1-0-windows-portable.exe",
+          "url": "https://github.com/nodemse/everary/releases/download/v3.1.0/everary-3-1-0-windows-portable.exe"
         },
         "msix": {
-          "name": "everary-3-0-0.msix",
-          "url": "https://github.com/nodemse/everary/releases/download/v3.0.0/everary-3-0-0.msix"
+          "name": "everary-3-1-0.msix",
+          "url": "https://github.com/nodemse/everary/releases/download/v3.1.0/everary-3-1-0.msix"
         }
       },
       "linux": {
-        "name": "everary-3-0-0.AppImage",
-        "url": "https://github.com/nodemse/everary/releases/download/v3.0.0/everary-3-0-0.AppImage"
+        "name": "everary-3-1-0.AppImage",
+        "url": "https://github.com/nodemse/everary/releases/download/v3.1.0/everary-3-1-0.AppImage"
       },
       "macos": {
-        "name": "everary-3-0-0.dmg",
-        "url": "https://github.com/nodemse/everary/releases/download/v3.0.0/everary-3-0-0.dmg"
+        "name": "everary-3-1-0.dmg",
+        "url": "https://github.com/nodemse/everary/releases/download/v3.1.0/everary-3-1-0.dmg"
       }
     },
-    "changelog": "##### 📢 Mise à jour – v3.0.0 (02/01/2027)\n\nUn nouveau design, aligné sur la nouvelle version de JW Library. L'ancien design a été retiré.\n\n**Interface**\n\n- Accueil, Bible, Bibliothèque, Étude individuelle, Recherche et Paramètres entièrement revus.\n- Barre latérale sur les grands écrans (ordinateur, tablette, pliable).\n- Section « Réunions » sur l'accueil, avec le choix de la semaine et l'accès à la page Culte.\n- Onglet Recherche toujours affiché ; onglet Culte masqué par défaut (réactivable dans les paramètres).\n- Les entrées « Rechercher » ont été retirées des menus.\n- Bibliothèque : pages Téléchargé, Favoris, Publications, Vidéos, Enregistrements audio et « Consultés récemment ».\n- Les livres de la Bible sont en bleu par défaut.\n\n**Documents**\n\n- Volet « Contenus d'étude » sur le côté, notes et catégories modifiables d'un seul clic.\n- Bas de page avec la publication et les boutons « Précédent » et « Suivant ».\n- Vidéos : lecture directement dans le volet « Référence ».\n- Galerie d'images en plein écran : compteur, légende et miniatures.\n- Les réponses à choix (« Vrai / Faux ») sont enregistrées et restaurées.\n\n**Médias et partage**\n\n- Chaque vidéo a sa page avant la lecture.\n- Téléchargement : anneau de progression avec annulation, sur les vignettes, les listes et la page vidéo.\n- Partage d'un JWPUB : le fichier d'origine est conservé avec sa signature, il reste donc valide.\n\n**Données**\n\n- Vos notes, surlignages et marque-pages sont copiés au premier lancement dans un nouveau dossier, rangé comme dans JW Library. L'ancien dossier n'est pas supprimé.\n- Pensez à faire une sauvegarde avant la mise à jour."
+    "changelog": "##### 📢 Mise à jour – v3.1.0 (02/01/2027)\n\n##### Nouveautés\n- Les vidéos se lisent directement sur leur page et dans la galerie d'images, avec le plein écran.\n- « Nouvelle fenêtre » sur Android, dans les menus des publications et des médias.\n- « Voir les médias » : bouton « Autres cantiques », sections Vidéos et Images sur deux colonnes.\n- Le réglage « Apparence du texte » agrandit aussi le reste de l'application.\n- Fondu entre les pages et à l'ouverture des documents.\n\n##### Améliorations\n- Résultats bibliques présentés comme dans JW Library : référence, menu « ⋯ », mots trouvés en gras.\n- Statistiques à plat, surfaces et accents qui suivent le thème choisi.\n- Chargement avec un arc fin.\n- Accueil : bannière et texte du jour mieux proportionnés, images des vidéos et des audios dans « Consultés récemment ».\n- Les boutons flottants « + » sont passés dans la barre du haut.\n\n##### Corrections\n- Un marque-page n'est plus ajouté en double."
   },
   "resources": {
     "fonts": {
