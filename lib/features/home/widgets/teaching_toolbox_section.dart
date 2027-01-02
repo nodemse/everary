@@ -135,7 +135,7 @@ class TeachingToolboxSection extends StatelessWidget {
                       ),
                     ],
 
-                    if (hasMainItems && hasTracts) SizedBox(height: EverarySettings().isNewDesign ? AppSpacing.s20 : AppSpacing.s10),
+                    if (hasMainItems && hasTracts) SizedBox(height: AppSpacing.s20),
 
                     if (hasTracts) ...[
                       SizedBox(
@@ -169,12 +169,15 @@ class TeachingToolboxSection extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () => showPage(const TeachingToolboxPage()),
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: contentPadding),
-            child: HomeSectionTitleRow(text: i18n().navigation_ministry),
+        // « Tout voir » poussé à droite, comme JW Library
+        Expanded(
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => showPage(const TeachingToolboxPage()),
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: contentPadding),
+              child: HomeSectionTitleRow(text: i18n().navigation_ministry),
+            ),
           ),
         ),
         Padding(
@@ -191,12 +194,7 @@ class TeachingToolboxSection extends StatelessWidget {
                     }
                   });
                 },
-                child: EverarySettings().isNewDesign
-                    ? Icon(JwIcons.language, color: Theme.of(context).primaryColor)
-                    : Text(
-                        mepsLanguage.vernacularName ?? mepsLanguage.englishName ?? '',
-                        style: TextStyle(color: Theme.of(context).primaryColor),
-                      ),
+                child: Icon(JwIcons.language, color: Theme.of(context).primaryColor),
               );
             },
           ),

@@ -25,6 +25,7 @@ import 'package:everary/shared/actions/favorite_document_actions.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/actions/playlist_actions.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
+import 'package:everary/shared/widgets/download_status_line.dart';
 
 /// Tuile unique d'un document de publication (menu d'une publication, page « Adoration »...).
 ///
@@ -233,14 +234,18 @@ class _DocumentTileState extends State<DocumentTile> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               if (showSubtitle)
-                                Text(subtitle, style: TextStyle(color: secondaryColor, fontSize: 12, height: isWorkShip ? 1.1 : 1.2), maxLines: 1, overflow: TextOverflow.ellipsis),
+                                Text(subtitle, style: TextStyle(color: secondaryColor, fontSize: 14, height: 1.2), maxLines: 1, overflow: TextOverflow.ellipsis),
                               const SizedBox(height: AppSpacing.s2),
                               Text(
                                 title,
-                                style: TextStyle(color: isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight, fontSize: isWorkShip ? 14.5 : 16.5, height: 1.1),
+                                style: TextStyle(color: isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight, fontSize: 16, height: 1.25),
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                               ),
+                              if (isWorkShip && _video == null) ...[
+                                const SizedBox(height: AppSpacing.s2),
+                                DownloadStatusLine.publication(widget.publication, showFavorite: false),
+                              ],
                               if (showDescription) ...[
                                 const SizedBox(height: AppSpacing.s2),
                                 Text(description, style: TextStyle(color: isDark ? AppColors.white : AppColors.black, fontSize: 12), maxLines: 4, overflow: TextOverflow.ellipsis),

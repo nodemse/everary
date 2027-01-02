@@ -1878,6 +1878,9 @@ Future<T?> showPage<T>(Widget page) async {
     } else if (page is PlaylistPlayerPage &&
         EverarySettings().playlistStartupAction == 0) {
       mainPageState.toggleNavBarVisibility(false);
+    } else if (page is FullScreenImagePage) {
+      mainPageState.toggleNavBarVisibility(true);
+      mainPageState.toggleBottomNavBarVisibility(false);
     } else if (page is NotePage) {
       mainPageState.toggleNavBarVisibility(false, hideSystemUi: false);
     } else {

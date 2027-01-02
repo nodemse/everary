@@ -5,30 +5,42 @@ import 'package:archive/archive.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
 
+import 'package:everary/core/api/jw_api.dart';
+import 'package:everary/data/jwpub/jwpub_import.dart';
+import 'package:everary/data/jwpub/jwpub_signature.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/core/platform/background.dart';
 
-/// Inverse de [jwpubUnzip] : recrée un fichier .jwpub à partir du dossier d'une publication
-/// téléchargée.
+/// Fichier .jwpub à partager pour une publication téléchargée, dans le dossier temporaire.
 ///
-/// Structure d'un .jwpub (zip) :
-///   manifest.json
-///   contents        (zip contenant tous les autres fichiers : base de données, images...)
+/// Dans l'ordre : la copie d'origine gardée à l'installation, sinon le fichier officiel
+/// retéléchargé (publications installées avant que la copie soit gardée). Ces deux cas
+/// conservent la signature JASPER. À défaut (hors ligne, publication personnelle), le zip
+/// est reconstruit à partir du dossier : [signed] vaut alors false.
 ///
-/// Retourne le fichier généré (dans le dossier temporaire), ou null en cas d'erreur.
-Future<File?> jwpubZip(Publication pub) async {
+/// Retourne null en cas d'erreur.
+Future<({File file, bool signed})?> jwpubForSharing(Publication pub) async {
   final String? pubPath = pub.path;
   if (pubPath == null) return null;
-
-  final Directory dir = Directory(pubPath);
-  if (!await dir.exists()) return null;
+  if (!await Directory(pubPath).exists()) return null;
 
   final Directory tmp = await getTemporaryDirectory();
   final String outPath = path.join(tmp.path, path.basename(pubPath));
 
+  final File original = File(path.join(pubPath, kOriginalJwpubName));
+  if (!await original.exists()) {
+    final Uint8List? bytes = await JwApi.downloadOfficialJwpub(pub);
+    if (bytes != null) await original.writeAsBytes(bytes);
+  }
+
+  if (await original.exists()) {
+    final bool signed = (await verifyJwpubSignatureAsync(await original.readAsBytes())).isOfficial;
+    return (file: await original.copy(outPath), signed: signed);
+  }
+
   // Le zip est fait dans un isolate pour ne pas figer l'interface.
   final bool ok = await runInBackground(() => _buildJwpub(pubPath, outPath));
-  return ok ? File(outPath) : null;
+  return ok ? (file: File(outPath), signed: false) : null;
 }
 
 bool _buildJwpub(String pubPath, String outPath) {
@@ -42,6 +54,8 @@ bool _buildJwpub(String pubPath, String outPath) {
 
     final String relative = path.relative(entity.path, from: pubPath).replaceAll('\\', '/');
     final Uint8List bytes = entity.readAsBytesSync();
+
+    if (relative == kOriginalJwpubName) continue;
 
     if (relative == 'manifest.json') {
       manifestBytes = bytes; // va à la racine du .jwpub, pas dans "contents"

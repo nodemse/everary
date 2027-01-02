@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/core/ui/everary_theme.dart';
-import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
@@ -120,12 +119,10 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
       centerTitle: desktopSearchWidget != null &&
           (actions == null || actions!.isEmpty),
       // Nouveau design : fine séparation sous la barre, sur mobile comme sur desktop.
-      shape: (isDesktop() || EverarySettings().isNewDesign) && iconsColor == null
+      shape: iconsColor == null
           ? Border(
               bottom: BorderSide(
-                color: EverarySettings().isNewDesign
-                    ? (isDark ? const Color(0xFF3C3C3C) : const Color(0xFFD8D8D8))
-                    : (isDark ? AppColors.grey333333 : AppColors.greyC0C0C0),
+                color: (isDark ? const Color(0xFF3C3C3C) : const Color(0xFFD8D8D8)),
                 width: 1,
               ),
             )

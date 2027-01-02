@@ -1,7 +1,6 @@
 import 'package:everary/core/ui/everary_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:everary/app/services/config/settings_service.dart';
 
 /// Palette centralisée de l'application[cite: 2].
 ///
@@ -9,6 +8,9 @@ import 'package:everary/app/services/config/settings_service.dart';
 /// - La section « Rôles » donne des noms sémantiques aux usages les plus courants : à privilégier dans le nouveau code[cite: 2].
 /// - Pour changer une teinte dans toute l'application, il suffit de modifier sa valeur ici[cite: 2].
 class AppColors {
+  /// Bleu des tuiles et boutons pleins de JW Library (chapitres, « Nouvelle note »).
+  static const jwBlue = Color(0xFF4A6DA7);
+
   const AppColors._();
 
   // ---- grey
@@ -68,8 +70,8 @@ class AppColors {
 
   // ---- blue app
   /// Couleur des liens. Nouveau design : celle du site (#4A6DA7 clair / #9FB9E3 sombre).
-  static Color get linkBlueLight => EveraryThemes.linkColor(false) ?? (EverarySettings().isNewDesign ? const Color(0xFF4A6DA7) : const Color(0xFF2F5FA5));
-  static Color get linkBlueDark => EveraryThemes.linkColor(true) ?? (EverarySettings().isNewDesign ? const Color(0xFF9FB9E3) : const Color(0xFF8DA9D9));
+  static Color get linkBlueLight => EveraryThemes.linkColor(false) ?? (const Color(0xFF4A6DA7));
+  static Color get linkBlueDark => EveraryThemes.linkColor(true) ?? (const Color(0xFF9FB9E3));
 
   // ---- Selected color / Handle color
   static const Color handleColorLight = Color(0xFF4A6DA7);
@@ -97,28 +99,28 @@ class AppColors {
 
   // ---- Bookmarks
   /// Light
-  static const Color bookmarkLight0 = Color(0xFF8A4363);
-  static const Color bookmarkLight1 = Color(0xFF756598);
-  static const Color bookmarkLight2 = Color(0xFF6A7FAD);
-  static const Color bookmarkLight3 = Color(0xFF66B0B1);
-  static const Color bookmarkLight4 = Color(0xFF5F8D64);
-  static const Color bookmarkLight5 = Color(0xFF7DBC7A);
-  static const Color bookmarkLight6 = Color(0xFFCACE76);
-  static const Color bookmarkLight7 = Color(0xFFC78455);
-  static const Color bookmarkLight8 = Color(0xFFC26350);
-  static const Color bookmarkLight9 = Color(0xFF8E6343);
+  static const Color bookmarkLight0 = Color(0xFF9B1A4B);
+  static const Color bookmarkLight1 = Color(0xFF664194);
+  static const Color bookmarkLight2 = Color(0xFF4A6DA7);
+  static const Color bookmarkLight3 = Color(0xFF37A5AF);
+  static const Color bookmarkLight4 = Color(0xFF1D8642);
+  static const Color bookmarkLight5 = Color(0xFF47C681);
+  static const Color bookmarkLight6 = Color(0xFFBBD72E);
+  static const Color bookmarkLight7 = Color(0xFFC3673C);
+  static const Color bookmarkLight8 = Color(0xFFA43D3B);
+  static const Color bookmarkLight9 = Color(0xFF9D5D07);
   
   /// Dark
-  static const Color bookmarkDark0 = Color(0xFFB72B6B);
-  static const Color bookmarkDark1 = Color(0xFF7956A8);
-  static const Color bookmarkDark2 = Color(0xFF5A81C2);
-  static const Color bookmarkDark3 = Color(0xFF46B3BE);
-  static const Color bookmarkDark4 = Color(0xFF1FA356);
-  static const Color bookmarkDark5 = Color(0xFF5CD293);
-  static const Color bookmarkDark6 = Color(0xFFC8E253);
-  static const Color bookmarkDark7 = Color(0xFFDA7B50);
-  static const Color bookmarkDark8 = Color(0xFFC25856);
-  static const Color bookmarkDark9 = Color(0xFFA35E00);
+  static const Color bookmarkDark0 = Color(0xFFB32D61);
+  static const Color bookmarkDark1 = Color(0xFF7B57A7);
+  static const Color bookmarkDark2 = Color(0xFF6385BF);
+  static const Color bookmarkDark3 = Color(0xFF51BDC7);
+  static const Color bookmarkDark4 = Color(0xFF179E54);
+  static const Color bookmarkDark5 = Color(0xFF67DA9C);
+  static const Color bookmarkDark6 = Color(0xFFD2EB5C);
+  static const Color bookmarkDark7 = Color(0xFFD97E54);
+  static const Color bookmarkDark8 = Color(0xFFBD5856);
+  static const Color bookmarkDark9 = Color(0xFFB47119);
 
   // ---- Note
   /// Light
@@ -133,13 +135,13 @@ class AppColors {
   static const Color noteLight8 = Color(0xFFF1E0CE);
   
   /// Dark
-  static const Color noteDark0 = Color(0xFF292929);
-  static const Color noteDark1 = Color(0xFF49400E);
-  static const Color noteDark2 = Color(0xFF233315);
-  static const Color noteDark3 = Color(0xFF203646);
-  static const Color noteDark4 = Color(0xFF401F2C);
-  static const Color noteDark5 = Color(0xFF49290E);
-  static const Color noteDark6 = Color(0xFF2D2438);
+  static const Color noteDark0 = Color(0xFF3C3C3C);
+  static const Color noteDark1 = Color(0xFF4D3D00);
+  static const Color noteDark2 = Color(0xFF224D00);
+  static const Color noteDark3 = Color(0xFF003D59);
+  static const Color noteDark4 = Color(0xFF590224);
+  static const Color noteDark5 = Color(0xFF592400);
+  static const Color noteDark6 = Color(0xFF2A1048);
   static const Color noteDark7 = Color(0xFF441A1B);
   static const Color noteDark8 = Color(0xFF382B18);
 

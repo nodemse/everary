@@ -315,7 +315,7 @@ class LanguageTile extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 1),
       child: Material(
-        color: isSelected ? accent.withValues(alpha: 0.22) : Colors.transparent,
+        color: isSelected ? accent.withValues(alpha: 0.11) : Colors.transparent,
         borderRadius: BorderRadius.circular(4),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -381,16 +381,20 @@ class LanguageSectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsetsDirectional.only(bottom: bottom, top: top),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontSize: 15,
-          color: Theme.of(context).brightness == Brightness.dark ? Colors.white : const Color(0xFF121212),
-          fontWeight: FontWeight.bold,
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // Trait au-dessus de chaque section, comme JW Library
+        Divider(height: 1, thickness: 1, color: isDark ? const Color(0xFF3F3F3F) : const Color(0xFFD8D8D8)),
+        Padding(
+          padding: EdgeInsetsDirectional.only(bottom: bottom, top: top + 12),
+          child: Text(
+            text,
+            style: TextStyle(fontSize: 16, color: isDark ? Colors.white : const Color(0xFF121212), fontWeight: FontWeight.bold),
+          ),
         ),
-      ),
+      ],
     );
   }
 }

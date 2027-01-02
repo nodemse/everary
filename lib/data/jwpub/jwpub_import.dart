@@ -23,6 +23,10 @@ import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/actions/publication_actions.dart';
 import 'package:everary/shared/dialogs/confirm_dialog.dart';
 
+/// Copie intacte du .jwpub, gardée dans le dossier de la publication pour le partage :
+/// la signature JASPER est dans le commentaire du zip, un zip reconstruit la perd.
+const String kOriginalJwpubName = 'original.jwpub';
+
 /// Importe un .jwpub depuis ses octets bruts.
 ///
 /// [onUnofficialSignature] est appelé UNIQUEMENT si la signature JASPER (voir
@@ -119,6 +123,8 @@ Future<Publication?> jwpubUnzip(
     final filePath = path.join(destinationDir.path, file.name);
     await File(filePath).writeAsBytes(file.content);
   }
+
+  await File(path.join(destinationDir.path, kOriginalJwpubName)).writeAsBytes(bytes);
 
   Publication? finalPub = await PubCollectionsDatabase().insertPublicationFromManifest(
     manifestData, 

@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/everary_ui.dart';
 import 'package:everary/features/jwhub/jwhub_publication.dart';
 import 'dart:async';
 
@@ -7,7 +8,6 @@ import 'package:everary/shared/widgets/popup_menu_item_row.dart';
 import 'package:everary/app/shell/app_page.dart';
 import 'package:everary/app/shell/app_search_bar.dart';
 import 'package:everary/core/ui/app_colors.dart';
-import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/utils/network_utils.dart';
@@ -118,6 +118,9 @@ class _PublicationsItemsPageState extends State<PublicationsItemsPage> {
     }
   }
 
+  /// Libellé du lien de tri affiché en tête de liste.
+  late String _sortLabel = widget.year != null ? 'Année' : 'Titre';
+
   void _showSortMenu(BuildContext anchorContext) {
     final bool hasYear = widget.year != null;
 
@@ -148,7 +151,9 @@ class _PublicationsItemsPageState extends State<PublicationsItemsPage> {
     );
 
     showMenu<String>(context: context, elevation: 8.0, items: menuItems, position: position).then((value) {
-      if (value != null) _model.sortPublications(value);
+      if (value == null || !mounted) return;
+      _model.sortPublications(value);
+      setState(() => _sortLabel = value.startsWith('title') ? 'Titre' : value.startsWith('year') ? 'Année' : 'Symbole');
     });
   }
 
@@ -189,29 +194,28 @@ class _PublicationsItemsPageState extends State<PublicationsItemsPage> {
                 },
               ),
               IconTextButton(
-                icon: const Icon(JwIcons.arrows_up_down),
-                text: i18n().action_sort_by,
-                onPressed: _showSortMenu,
-              ),
-              IconTextButton(
                 icon: const Icon(JwIcons.list_numbered),
                 text: i18n().section_organize,
+                inMenu: true,
                 onPressed: (anchorContext) => showPage(CustomizeLayoutPage(_organizeLayout())),
               ),
               IconTextButton(
                 icon: const Icon(JwIcons.arrow_circular_left_clock),
                 text: i18n().action_history,
+                inMenu: true,
                 onPressed: (anchorContext) => HistoryDatabase().showHistoryDialog(context),
               ),
               IconTextButton(
                 icon: const Icon(JwIcons.cloud_arrow_down),
                 text: i18n().action_download_all,
+                inMenu: true,
                 onPressed: (anchorContext) =>
                     _downloadAll(_model.filteredPublications.values.expand((list) => list)),
               ),
               IconTextButton(
                 icon: const Icon(JwIcons.publications_pile),
                 text: i18n().action_import_publication,
+                inMenu: true,
                 // Contexte de la PAGE (pas celui du bouton) : si l'action est dans le menu « … »,
                 // ce menu est fermé au retour du sélecteur de fichiers et son contexte n'existe plus.
                 onPressed: (anchorContext) => importPublicationFiles(
@@ -223,9 +227,11 @@ class _PublicationsItemsPageState extends State<PublicationsItemsPage> {
               ),
             ],
           ),
-          body: _docs == null
-              ? _body(null, null)
-              : JwDocsLoader(url: _docs.url, builder: (context, data, status) => _body(data, status)),
+          body: CenteredMaxWidth(
+            child: _docs == null
+                ? _body(null, null)
+                : JwDocsLoader(url: _docs.url, builder: (context, data, status) => _body(data, status)),
+          ),
         );
       },
     );
@@ -242,6 +248,8 @@ class _PublicationsItemsPageState extends State<PublicationsItemsPage> {
           online: online,
           onlineStatus: onlineStatus,
           query: query,
+          sortLabel: _sortLabel,
+          onSort: _showSortMenu,
         ),
       );
 }
@@ -272,6 +280,8 @@ class _PublicationsItemsBody extends StatelessWidget {
   final JwDocsData? online;
   final Widget? onlineStatus;
   final String query;
+  final String sortLabel;
+  final void Function(BuildContext) onSort;
 
   const _PublicationsItemsBody({
     required this.itemsController,
@@ -279,6 +289,8 @@ class _PublicationsItemsBody extends StatelessWidget {
     required this.icon,
     required this.categoryId,
     required this.onDownloadAll,
+    required this.sortLabel,
+    required this.onSort,
     this.online,
     this.onlineStatus,
     this.query = '',
@@ -360,7 +372,7 @@ class _PublicationsItemsBody extends StatelessWidget {
               final double itemSpacing = AppDimensions.itemSpacing();
               final double itemHeight = AppDimensions.itemHeight();
 
-              final int rawCount = (constraints.maxWidth / (kMinItemWidth + itemSpacing)).floor();
+              const int rawCount = 1; // une colonne, comme JW Library
               final int crossAxisCount = rawCount > 0 ? rawCount : 1;
 
               // Hauteur fixe : layout de la grille nettement moins coûteux qu'un aspect ratio
@@ -436,10 +448,52 @@ class _PublicationsItemsBody extends StatelessWidget {
               ));
               if (onlineStatus != null && online == null) slivers.add(SliverToBoxAdapter(child: onlineStatus));
 
+              slivers.insert(
+                0,
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(contentPadding, 10, contentPadding, 0),
+                    child: _SortLink(label: sortLabel, onTap: onSort),
+                  ),
+                ),
+              );
+
               return CustomScrollView(slivers: slivers);
             },
           );
         },
+      ),
+    );
+  }
+}
+
+/// « ↑↓ Titre » en tête de liste, comme JW Library.
+class _SortLink extends StatelessWidget {
+  final String label;
+  final void Function(BuildContext) onTap;
+
+  const _SortLink({required this.label, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final Color link = Theme.of(context).brightness == Brightness.dark ? AppColors.linkBlueDark : AppColors.linkBlueLight;
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: Builder(
+        builder: (anchor) => InkWell(
+          onTap: () => onTap(anchor),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(JwIcons.arrows_up_down, size: 16, color: link),
+                const SizedBox(width: 8),
+                Text(label, style: TextStyle(fontSize: 14, color: link)),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -463,11 +517,11 @@ class _SectionHeader extends StatelessWidget {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     // Nouveau design : titre de section aligné sur les autres pages (20), filet de séparation au-dessus,
     // bouton « tout télécharger » aux couleurs du thème.
-    final bool jw = EverarySettings().isNewDesign;
+    
     final Color accent = Theme.of(context).primaryColor;
 
     return Container(
-      margin: EdgeInsets.only(top: jw ? AppSpacing.s20 : AppSpacing.s20, bottom: jw ? AppSpacing.s8 : 0),
+      margin: EdgeInsets.only(top: AppSpacing.s20, bottom: AppSpacing.s8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -475,7 +529,7 @@ class _SectionHeader extends StatelessWidget {
             child: Text(
               title,
               style: TextStyle(
-                fontSize: jw ? 20 : 22,
+                fontSize: 20,
                 fontWeight: FontWeight.bold,
                 color: isDark ? AppColors.white : AppColors.black,
               ),
@@ -488,7 +542,7 @@ class _SectionHeader extends StatelessWidget {
                 return const SizedBox.shrink();
               }
               return IconButton(
-                icon: Icon(JwIcons.cloud_arrow_down, color: jw ? accent : null),
+                icon: Icon(JwIcons.cloud_arrow_down, color: accent),
                 visualDensity: VisualDensity.compact,
                 tooltip: i18n().action_download_all,
                 onPressed: () => onDownloadAll(publications),

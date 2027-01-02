@@ -35,7 +35,6 @@ import 'package:everary/app/services/media/floating_playback_controller.dart';
 import 'package:everary/app/services/system/deeplink_service.dart';
 import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/app/services/system/secondary_display_service.dart';
-import 'package:everary/app/shell/left_line_indicator.dart';
 import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
@@ -88,7 +87,6 @@ class MainPageState extends State<MainPage> {
     0,
   );
   final ValueNotifier<bool> controlsVisible = ValueNotifier<bool>(true);
-  final ValueNotifier<bool> isRailExtended = ValueNotifier<bool>(false);
   final ValueNotifier<bool> isFullScreenMode = ValueNotifier<bool>(false);
 
   final ValueNotifier<Player?> floatingMediaController = ValueNotifier<Player?>(
@@ -141,7 +139,7 @@ class MainPageState extends State<MainPage> {
     // Widgets de l'écran d'accueil : envoi des données (texte du jour, réunions, service…)
     HomeWidgetSync().start();
     EverarySettings().showPreachingTab.addListener(_onNavTabsChanged);
-    EverarySettings().showSearchTab.addListener(_onNavTabsChanged);
+    EverarySettings().showWorshipTab.addListener(_onNavTabsChanged);
     // On écoute les changements du player flottant pour mettre à jour le contrôleur d'affichage
     floatingMediaController.addListener(() {
       if (floatingMediaController.value != null) {
@@ -208,7 +206,9 @@ class MainPageState extends State<MainPage> {
   void _restoreBarsAfterFullscreen(Widget? remaining) {
     final bool remainingFullscreen = _isFullscreenPage(remaining);
     final bool hideBar =
-        remaining is VideoPlayerPage || remaining is SignLanguageDocumentPage;
+        remaining is VideoPlayerPage ||
+        remaining is SignLanguageDocumentPage ||
+        remaining is FullScreenImagePage;
     toggleNavBarVisibility(!hideBar);
     toggleNavBarTransparent(remainingFullscreen);
   }
@@ -337,7 +337,7 @@ class MainPageState extends State<MainPage> {
   @override
   void dispose() {
     EverarySettings().showPreachingTab.removeListener(_onNavTabsChanged);
-    EverarySettings().showSearchTab.removeListener(_onNavTabsChanged);
+    EverarySettings().showWorshipTab.removeListener(_onNavTabsChanged);
     _resizeDebounce?.cancel();
     _staleTransparencyTimer?.cancel();
     _routerDelegate?.removeListener(_onRouterChanged);
@@ -358,7 +358,6 @@ class MainPageState extends State<MainPage> {
     audioWidgetVisible.dispose();
     noteWidgetVisible.dispose();
     controlsVisible.dispose();
-    isRailExtended.dispose();
     floatingWidth.dispose();
     isFloatingHovered.dispose();
 
@@ -750,10 +749,6 @@ class MainPageState extends State<MainPage> {
   }
 
   void changeNavBarIndex(int index, {bool goToFirstPage = false}) {
-    if (isRailExtended.value) {
-      isRailExtended.value = false;
-    }
-
     currentNavigationBottomBarIndex.value = index;
 
     if (index == widget.navigationShell.currentIndex || goToFirstPage) {
@@ -970,7 +965,10 @@ class MainPageState extends State<MainPage> {
                           ],
                         ),
 
-                        if (isDesktop()) _buildSideBar(context),
+                        // Comme JW Library : la barre latérale apparaît dès que l'écran est
+                        // assez large, sur Android/iOS aussi (tablette, pliable déplié…),
+                        // pas seulement sur ordinateur.
+                        _buildSideBar(context),
                       ],
                     )
                   : Stack(
@@ -1102,106 +1100,67 @@ class MainPageState extends State<MainPage> {
   }
 
   Widget _buildSideBar(BuildContext context) {
+    // La galerie d'images couvre la barre latérale, comme dans JW Library
+    return ValueListenableBuilder<List<bool>>(
+      valueListenable: navBarIsTransparentNotifier,
+      builder: (context, _, _) {
+        final pages = pagesByNavigator[currentNavigationBottomBarIndex.value];
+        if (pages != null && pages.isNotEmpty && pages.last is FullScreenImagePage) {
+          return const SizedBox.shrink();
+        }
+        return _buildRail(context);
+      },
+    );
+  }
+
+  Widget _buildRail(BuildContext context) {
     return ValueListenableBuilder(
       valueListenable: isFullScreenMode,
       builder: (context, isFullscreen, _) {
-        return isFullscreen
-            ? const SizedBox.shrink()
-            : ValueListenableBuilder(
-                valueListenable: isRailExtended,
-                builder: (context, isExtended, _) {
-                  return ValueListenableBuilder<int>(
-                    valueListenable: currentNavigationBottomBarIndex,
-                    builder: (context, currentIndex, _) {
-                      final bool isDark =
-                          Theme.of(context).brightness == Brightness.dark;
-                      return Column(
-                        crossAxisAlignment:
-                            CrossAxisAlignment.start, // Aligne tout à gauche
+        if (isFullscreen) return const SizedBox.shrink();
+        return ValueListenableBuilder<int>(
+          valueListenable: currentNavigationBottomBarIndex,
+          builder: (context, currentIndex, _) {
+            final theme = Theme.of(context);
+            final bool isDark = theme.brightness == Brightness.dark;
+            // Rail fixe, comme JW Library : toute la hauteur, un filet à droite.
+            return Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Container(
+                width: kNavigationRailWidth,
+                height: double.infinity,
+                padding: EdgeInsets.only(top: AppDimensions.getTopPadding()),
+                decoration: BoxDecoration(
+                  color: theme.scaffoldBackgroundColor,
+                  border: BorderDirectional(
+                    end: BorderSide(color: isDark ? AppColors.grey292929 : AppColors.greyD8D8D8),
+                  ),
+                ),
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: ScrollConfiguration(
+                    behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
+                    child: SingleChildScrollView(
+                      child: Column(
                         children: [
-                          // --- 1. LE BOUTON MENU (TOUJOURS 50px) ---
-                          SizedBox(
-                            width: kNavigationBarWidth,
-                            height: kNavigationBarWidth - 1,
-                            child: Material(
-                              // On récupère la couleur de fond du thème
-                              color: Theme.of(context)
-                                  .bottomNavigationBarTheme
-                                  .backgroundColor,
-                              child: InkWell(
-                                onTap: () => isRailExtended.value =
-                                    !isRailExtended.value,
-                                // splashColor et highlightColor peuvent être personnalisés ici
-                                child: Center(
-                                  child: Icon(
-                                    JwIcons.menu,
-                                    color: isDark
-                                        ? AppColors.white
-                                        : AppColors.black,
-                                  ),
-                                ),
-                              ),
+                          const SizedBox(height: 12),
+                          for (final int i in _visibleBranches())
+                            _buildRailItem(
+                              context,
+                              item: _navBarItems()[i],
+                              selected: i == currentIndex,
+                              isDark: isDark,
+                              onTap: () => changeNavBarIndex(i),
                             ),
-                          ), // Fin de SizedBox (La virgule sépare correctement cet élément du Container suivant dans le Column)
-                          // --- 2. LE RESTE DU RAIL (QUI PEUT S'ÉTENDRE) ---
-                          // On utilise un Container ici pour que le fond et le Divider s'étendent
-                          AnimatedContainer(
-                            duration: kThemeAnimationDuration,
-                            curve: Curves.easeInOut,
-                            width: isExtended ? 200 : kNavigationBarWidth,
-                            color: Theme.of(context)
-                                .bottomNavigationBarTheme
-                                .backgroundColor,
-                            child: Divider(
-                              height: 1,
-                              thickness: 1,
-                              color: isDark
-                                  ? AppColors.grey333333
-                                  : AppColors.greyC0C0C0,
-                              indent: 0,
-                              endIndent: 0,
-                            ),
-                          ),
-
-                          // Rail "à la Windows" : icônes seules quand il est replié,
-                          // icônes + texte quand on clique sur les 3 traits.
-                          Expanded(
-                            child: AnimatedContainer(
-                              duration: kThemeAnimationDuration,
-                              curve: Curves.easeInOut,
-                              width: isExtended ? 200 : kNavigationBarWidth,
-                              color: Theme.of(context)
-                                  .bottomNavigationBarTheme
-                                  .backgroundColor,
-                              child: ClipRect(
-                                child: ScrollConfiguration(
-                                  behavior: ScrollConfiguration.of(context)
-                                      .copyWith(scrollbars: false),
-                                  child: SingleChildScrollView(
-                                    child: Column(
-                                      children: [
-                                        const SizedBox(height: 4),
-                                        for (final int i in _visibleBranches())
-                                          _buildRailItem(
-                                            context,
-                                            item: _navBarItems()[i],
-                                            selected: i == currentIndex,
-                                            isDark: isDark,
-                                            onTap: () => changeNavBarIndex(i),
-                                          ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
                         ],
-                      );
-                    },
-                  );
-                },
-              );
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            );
+          },
+        );
       },
     );
   }
@@ -1222,13 +1181,13 @@ class MainPageState extends State<MainPage> {
                 // Utilisation de l'index réel fourni par le State de GoRouter
                 final int currentIndex = widget.navigationShell.currentIndex;
                 final bool isTransparent = navBarTransparentList[currentIndex];
-                final double screenWidth = MediaQuery.of(context).size.width;
 
-                // Détermination du format d'affichage (Desktop vs Mobile)
-                final bool isLargeScreen =
-                    isDesktop() && screenWidth >= kLargeScreenWidth;
+                // Détermination du format d'affichage (barre latérale vs barre du bas) :
+                // basée sur la taille d'écran seule, comme JW Library — un grand écran Android
+                // (tablette, pliable déplié) passe aussi en barre latérale, pas seulement Windows.
+                final bool isLargeScreen = AppDimensions.isLargeScreen();
                 final double startPadding = isLargeScreen
-                    ? kNavigationBarWidth
+                    ? (kNavigationRailWidth)
                     : 0;
                 final double bottomPadding = isLargeScreen
                     ? 0
@@ -1364,7 +1323,8 @@ class MainPageState extends State<MainPage> {
   /// Index de la branche « Prédication » dans la navigation.
   static const int _preachingBranchIndex = 4;
 
-  static const int _searchBranchIndex = 6;
+  static const int _worshipBranchIndex = 3;
+
 
   /// Index des branches affichées dans la barre (les autres sont masquées
   /// par les préférences d'affichage, mais restent présentes dans le router).
@@ -1373,7 +1333,7 @@ class MainPageState extends State<MainPage> {
     return [
       for (int i = 0; i < 7; i++)
         if ((showPreaching || i != _preachingBranchIndex) &&
-            (i != _searchBranchIndex || EverarySettings().showSearchTab.value))
+            (i != _worshipBranchIndex || EverarySettings().showWorshipTab.value) )
           i,
     ];
   }
@@ -1418,9 +1378,9 @@ class MainPageState extends State<MainPage> {
         label: i18n().navigation_predication,
       ),
       BottomNavigationBarItem(
-        icon: const Icon(JwIcons.person_studying),
-        activeIcon: const Icon(JwIcons.person_studying__fill),
-        label: i18n().navigation_personal,
+        icon: const Icon(JwIcons.gem),
+        activeIcon: const Icon(JwIcons.gem__fill),
+        label: i18n().navigation_personal_study,
       ),
       BottomNavigationBarItem(
         icon: const Icon(JwIcons.magnifying_glass),
@@ -1430,8 +1390,7 @@ class MainPageState extends State<MainPage> {
     ];
   }
 
-  // Un item du rail latéral : icône dans une zone fixe de kNavigationBarWidth,
-  // puis le texte (visible seulement quand le rail est déplié, coupé sinon).
+  // Un item du rail latéral : l'icône (pleine si sélectionné) au-dessus du libellé.
   Widget _buildRailItem(
     BuildContext context, {
     required BottomNavigationBarItem item,
@@ -1439,60 +1398,44 @@ class MainPageState extends State<MainPage> {
     required bool isDark,
     required VoidCallback onTap,
   }) {
-    final navTheme = Theme.of(context).bottomNavigationBarTheme;
-    final Color selectedColor =
-        navTheme.selectedItemColor ?? Theme.of(context).colorScheme.primary;
-    final Color unselectedColor =
-        navTheme.unselectedItemColor ??
-        (isDark ? AppColors.white : AppColors.black);
+    final Color color = isDark
+        ? (selected ? AppColors.white : AppColors.greyD8D8D8)
+        : (selected ? AppColors.black : AppColors.grey4F4F4F);
 
-    return InkWell(
-      onTap: onTap,
-      child: SizedBox(
-        height: 46,
-        child: Stack(
-          children: [
-            if (selected)
-              Align(
-                alignment: Alignment.centerLeft,
-                child: SizedBox(
-                  width: kNavigationBarWidth,
-                  height: 32,
-                  child: Material(
-                    color: selectedColor,
-                    shape: const LeftLineIndicator(),
+    return Tooltip(
+      message: item.label ?? '',
+      waitDuration: const Duration(milliseconds: 600),
+      child: InkWell(
+        onTap: onTap,
+        // Espacement de 72 px ; l'onglet choisi n'a pas de fond, seulement l'icône pleine et le gras.
+        child: Container(
+          width: kNavigationRailWidth,
+          height: 64,
+          margin: const EdgeInsets.symmetric(vertical: 4),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              IconTheme(
+                data: IconThemeData(size: 22, color: color),
+                child: selected ? item.activeIcon : item.icon,
+              ),
+              const SizedBox(height: 8),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                child: Text(
+                  item.label ?? '',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+                    color: color,
                   ),
                 ),
               ),
-            Row(
-              children: [
-                SizedBox(
-                  width: kNavigationBarWidth,
-                  child: Center(
-                    child: IconTheme(
-                      data: IconThemeData(
-                        size: 24,
-                        color: selected ? selectedColor : unselectedColor,
-                      ),
-                      child: item.icon,
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: Text(
-                    item.label ?? '',
-                    maxLines: 1,
-                    softWrap: false,
-                    overflow: TextOverflow.clip,
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: isDark ? AppColors.white : AppColors.black,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -1500,8 +1443,7 @@ class MainPageState extends State<MainPage> {
 
   Widget _buildFloatingVideoWindow(Player player) {
     final screenSize = MediaQuery.of(context).size;
-    final bool isNavigationBarVisible =
-        AppDimensions.isLargeScreen() && isDesktop();
+    final bool isNavigationBarVisible = AppDimensions.isLargeScreen();
 
     final controller = _mediaKitVideoController ?? MediaKitSetup.createVideoController(player);
 
@@ -1529,7 +1471,7 @@ class MainPageState extends State<MainPage> {
 
                   videoWindowOffset = isNavigationBarVisible
                       ? Offset(
-                          newOffset.dx.clamp(0.0 + kNavigationBarWidth, maxX),
+                          newOffset.dx.clamp(kNavigationRailWidth, maxX),
                           newOffset.dy.clamp(0.0, maxY),
                         )
                       : Offset(
@@ -1754,8 +1696,8 @@ class MainPageState extends State<MainPage> {
     // Même logique que la vidéo flottante : sur desktop grand écran, la barre
     // latérale est visible et le chrono ne doit pas passer dessous.
     final bool isNavigationBarVisible =
-        AppDimensions.isLargeScreen() && isDesktop() && !isFullScreenMode.value;
-    final double minX = isNavigationBarVisible ? kNavigationBarWidth : 0.0;
+        AppDimensions.isLargeScreen() && !isFullScreenMode.value;
+    final double minX = isNavigationBarVisible ? kNavigationRailWidth : 0.0;
     final double minY = (!isNavigationBarVisible && isDesktop())
         ? kNavigationBarWidth
         : 0.0;

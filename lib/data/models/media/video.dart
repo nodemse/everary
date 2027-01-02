@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/features/video/pages/video_detail_page.dart';
 import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/api/jw_api.dart';
 import 'package:everary/core/logging/app_logger.dart';
@@ -283,7 +284,12 @@ class Video extends Media {
   }
 
   @override
-  Future<void> showPlayer(BuildContext context, {Duration initialPosition = Duration.zero, List<Media> medias = const []}) async {
+  Future<void> showPlayer(BuildContext context, {Duration initialPosition = Duration.zero, List<Media> medias = const [], bool playNow = false}) async {
+    // Comme JW Library : on passe d'abord par la page de la vidéo, sauf pour reprendre à un moment précis
+    if (!playNow && initialPosition == Duration.zero) {
+      await showPage(VideoDetailPage(media: this, medias: medias));
+      return;
+    }
     if(isDownloadedNotifier.value) {
       unawaited(notifyIfUpdateAvailable(context));
       // Exemple de mapping/filtrage si Video est un type spécifique dans la liste

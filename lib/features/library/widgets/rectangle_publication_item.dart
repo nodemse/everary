@@ -1,9 +1,9 @@
+import 'package:everary/shared/widgets/download_status_line.dart';
 import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:everary/features/settings/personalization.dart';
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:everary/app/services/config/settings_service.dart';
 
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
@@ -122,11 +122,11 @@ class _RectanglePublicationItemState extends State<RectanglePublicationItem> {
     final ThemeData theme = Theme.of(context);
     final bool isDark = theme.brightness == Brightness.dark;
     // Nouveau design : ligne sans carte (fond de page), vignette arrondie, titre en couleur lien.
-    final bool jw = EverarySettings().isNewDesign;
+    
     // Nouveau design : ligne sans carte (comme jw.org), vignette arrondie, titre en couleur lien,
     // symbole juste sous le titre (hors page Culte qui garde sa mise en page).
-    final bool jwList = jw && !isWorkShip;
-    final Color background = (isWorkShip || jw) ? Colors.transparent : (isDark ? AppColors.grey292929 : AppColors.white);
+    final bool jwList = !isWorkShip;
+    final Color background = Colors.transparent;
     final Color subtitleColor = isDark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B;
     final Color titleColor = isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight;
     final Color greyColor = isDark ? AppColors.grey8E8E8E : AppColors.grey757575;
@@ -135,14 +135,12 @@ class _RectanglePublicationItemState extends State<RectanglePublicationItem> {
     final bool hasCoverTitle = pub.coverTitle.isNotEmpty;
 
     final double startPadding = 6 + (isWorkShip ? 4 : 0) + (jwList ? 4 : 0);
-    final ThumbnailRow row = ThumbnailRow(itemHeight, enabled: jw && !isWorkShip);
+    final ThumbnailRow row = ThumbnailRow(itemHeight, enabled: !isWorkShip);
     // Ligne très basse : sans marge, les trois niveaux de texte tiennent tout juste
     final bool tight = row.height < 66;
     final double topPadding = tight ? 0 : (hasIssueTitle || widget.searchWidget || isWorkShip ? 2 : 4);
 
-    final TextStyle titleStyle = (isWorkShip || jw)
-        ? TextStyle(fontSize: 14.5, color: titleColor, height: 1.1)
-        : TextStyle(height: 1.2, fontSize: isDefaultHeight ? 14.5 : 14, color: theme.secondaryHeaderColor);
+    final TextStyle titleStyle = TextStyle(fontSize: 14.5, color: titleColor, height: 1.1);
     final TextStyle contextStyle = isWorkShip
         ? TextStyle(fontSize: 12, color: subtitleColor, height: 1.1)
         : TextStyle(fontSize: isDefaultHeight ? 11 : 10, color: subtitleColor, height: 1.2);
@@ -162,9 +160,7 @@ class _RectanglePublicationItemState extends State<RectanglePublicationItem> {
                   children: [
                     row.thumbnail(
                       // Vignette arrondie : nouveau design, et toujours sur la page Culte (isWorkShip)
-                      (jw || isWorkShip)
-                          // Page Culte : vignette pleine taille, comme les tuiles de réunion (DocumentTile)
-                          ? ClipRRect(
+                      ClipRRect(
                                 borderRadius: BorderRadius.circular(kRoundedBorderRadius),
                                 child: ImageCachedWidget(
                                   imageUrl: pub.imageSqr,
@@ -172,13 +168,7 @@ class _RectanglePublicationItemState extends State<RectanglePublicationItem> {
                                   height: row.thumb,
                                   width: row.thumb,
                                 ),
-                              )
-                          : ImageCachedWidget(
-                              imageUrl: pub.imageSqr,
-                              icon: pub.category.icon,
-                              height: row.thumb,
-                              width: row.thumb,
-                            ),
+                              ),
                     ),
                     Expanded(
                       child: Padding(
@@ -199,7 +189,15 @@ class _RectanglePublicationItemState extends State<RectanglePublicationItem> {
                             if (!hasIssueTitle && !hasCoverTitle)
                               Text(pub.title, style: titleStyle, maxLines: 2, overflow: TextOverflow.ellipsis),
                             if (jwList) const SizedBox(height: AppSpacing.s4) else const Spacer(),
-                            if (Personalization.showYearSymbol) Text(_yearSymbol, style: TextStyle(fontSize: 11, color: subtitleColor, height: 1.2)),
+                              DownloadStatusLine.publication(
+                                pub,
+                                fontSize: 11,
+                                showFavorite: !widget.favorite,
+                                details: [
+                                  if (Personalization.showYearSymbol) _yearSymbol,
+                                  if (Personalization.showFileSize && pub.size > 0 && (!pub.isDownloadedNotifier.value || pub.hasUpdateNotifier.value)) formatFileSize(pub.size),
+                                ],
+                              ),
                           ],
                         ),
                       ),
@@ -207,7 +205,8 @@ class _RectanglePublicationItemState extends State<RectanglePublicationItem> {
                   ],
                 ),
                 _buildPopupMenu(context, greyColor),
-                PublicationDynamicButton(publication: pub, showSize: widget.showSize, greyColor: greyColor, favorite: widget.favorite),
+                // Liste des téléchargements : la taille occupée reste à droite
+                if (widget.showSize) PublicationDynamicButton(publication: pub, showSize: true, greyColor: greyColor, favorite: widget.favorite),
                 PublicationProgressBar(publication: pub, itemHeight: row.thumb + row.inset, greyColor: greyColor),
               ],
             ),

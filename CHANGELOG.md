@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v3.0.0 (02/01/2027)](#v300-02012027)
 - [v2.9.17 (31/12/2026)](#v2917-31122026)
 - [v2.9.16 (31/12/2026)](#v2916-31122026)
 - [v2.9.15 (31/12/2026)](#v2915-31122026)
@@ -121,6 +122,39 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v3.0.0 (02/01/2027)
+
+Un nouveau design, aligné sur la nouvelle version de JW Library. L'ancien design a été retiré.
+
+**Interface**
+
+- Accueil, Bible, Bibliothèque, Étude individuelle, Recherche et Paramètres entièrement revus.
+- Barre latérale sur les grands écrans (ordinateur, tablette, pliable).
+- Section « Réunions » sur l'accueil, avec le choix de la semaine et l'accès à la page Culte.
+- Onglet Recherche toujours affiché ; onglet Culte masqué par défaut (réactivable dans les paramètres).
+- Les entrées « Rechercher » ont été retirées des menus.
+- Bibliothèque : pages Téléchargé, Favoris, Publications, Vidéos, Enregistrements audio et « Consultés récemment ».
+- Les livres de la Bible sont en bleu par défaut.
+
+**Documents**
+
+- Volet « Contenus d'étude » sur le côté, notes et catégories modifiables d'un seul clic.
+- Bas de page avec la publication et les boutons « Précédent » et « Suivant ».
+- Vidéos : lecture directement dans le volet « Référence ».
+- Galerie d'images en plein écran : compteur, légende et miniatures.
+- Les réponses à choix (« Vrai / Faux ») sont enregistrées et restaurées.
+
+**Médias et partage**
+
+- Chaque vidéo a sa page avant la lecture.
+- Téléchargement : anneau de progression avec annulation, sur les vignettes, les listes et la page vidéo.
+- Partage d'un JWPUB : le fichier d'origine est conservé avec sa signature, il reste donc valide.
+
+**Données**
+
+- Vos notes, surlignages et marque-pages sont copiés au premier lancement dans un nouveau dossier, rangé comme dans JW Library. L'ancien dossier n'est pas supprimé.
+- Pensez à faire une sauvegarde avant la mise à jour.
 
 ## v2.9.17 (31/12/2026)
 

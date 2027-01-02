@@ -1250,6 +1250,27 @@ class JwApi {
     ));
   }
 
+  /// Source lisible directement par une WebView : le fichier téléchargé, sinon le flux en ligne (480p de préférence).
+  static Future<String?> playableUrlFor(Media media) async {
+    final String? local = media.filePath;
+    if (media.isDownloadedNotifier.value && local != null && local.isNotEmpty) {
+      return Uri.file(local).toString();
+    }
+    try {
+      final files = await _fetchMediaFiles(media, media.mepsLanguage.symbol, {});
+      final videos = (files ?? const []).whereType<Map>().where((f) => f['mimetype'] == 'video/mp4').toList();
+      if (videos.isEmpty) return null;
+      Map chosen = videos.first;
+      for (final String label in const ['240p', '360p', '720p', '480p']) {
+        chosen = videos.firstWhere((f) => f['label'] == label, orElse: () => chosen);
+      }
+      return (_fileField(chosen, 'url') ?? chosen['progressiveDownloadURL'])?.toString();
+    } catch (e) {
+      debugPrint('Flux vidéo indisponible : $e');
+      return null;
+    }
+  }
+
   /// Les fichiers pub-media ont {file: {url, checksum, modifiedDatetime}}, ceux du mediator aussi
   /// (ou ces champs à plat) : on lit les deux.
   static dynamic _fileField(Map f, String key) {
@@ -1303,6 +1324,24 @@ class JwApi {
   }
 
   // ── JWPUB ─────────────────────────────────────
+
+  /// Le .jwpub officiel d'une publication, ou null (hors ligne, publication inconnue de JW).
+  static Future<Uint8List?> downloadOfficialJwpub(Publication publication) async {
+    try {
+      final lang = publication.mepsLanguage.symbol;
+      final r = await dio.getUri(_pubMediaUri(PubMediaQuery(
+        langSymbol:     lang,
+        fileFormat:     'jwpub',
+        keySymbol:      publication.keySymbol,
+        issueTagNumber: publication.issueTagNumber,
+      )));
+      final url = (r.data as Map<String, dynamic>?)?['files']?[lang]?['JWPUB']?[0]?['file']?['url'] as String?;
+      return url == null ? null : await downloadBytes(url);
+    } catch (e) {
+      AppLogger.logger.w('JWPUB officiel introuvable : $e');
+      return null;
+    }
+  }
 
   static Future<Publication?> downloadOrUpdateJwpub({
     required Publication publication,

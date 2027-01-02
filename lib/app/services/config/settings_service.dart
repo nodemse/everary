@@ -38,27 +38,16 @@ class EverarySettings {
   String pageTransition = AppSharedPreferences().getPageTransition();
   ThemeData lightData = AppTheme.getLightTheme(
     AppSharedPreferences().getPrimaryColor(ThemeMode.light),
-    newDesign: AppSharedPreferences().getNewDesign(),
   );
   ThemeData darkData = AppTheme.getDarkTheme(
     AppSharedPreferences().getPrimaryColor(ThemeMode.dark),
-    newDesign: AppSharedPreferences().getNewDesign(),
   );
   List<MapEntry<Locale, String>> appLocalesMeps = [];
   Locale locale = Locale(AppSharedPreferences().getLocale());
-  Color _lightPrimaryColor = AppSharedPreferences().getPrimaryColor(
-    ThemeMode.light,
-  );
-  Color _darkPrimaryColor = AppSharedPreferences().getPrimaryColor(
-    ThemeMode.dark,
-  );
 
-  /// Couleur principale choisie par l'utilisateur. En nouveau design elle n'existe plus :
-  /// tout l'app (thème, pages web, widgets Android) utilise le bleu « lien » commun.
-  Color get lightPrimaryColor => EveraryThemes.current.light.accent ?? (isNewDesign ? JwDesignColors.light.link : _lightPrimaryColor);
-  set lightPrimaryColor(Color value) => _lightPrimaryColor = value;
-  Color get darkPrimaryColor => EveraryThemes.current.dark.accent ?? (isNewDesign ? JwDesignColors.dark.link : _darkPrimaryColor);
-  set darkPrimaryColor(Color value) => _darkPrimaryColor = value;
+  /// Couleur du thème, sinon le bleu « lien » commun à toute l'app (thème, pages web, widgets Android).
+  Color get lightPrimaryColor => EveraryThemes.current.light.accent ?? JwDesignColors.light.link;
+  Color get darkPrimaryColor => EveraryThemes.current.dark.accent ?? JwDesignColors.dark.link;
   Color bibleColor = AppSharedPreferences().getBibleColor();
 
   bool showPublicationDescription = AppSharedPreferences()
@@ -73,17 +62,12 @@ class EverarySettings {
     AppSharedPreferences().getShowPreachingTab(),
   );
 
-  /// Affiche ou non l'onglet « Recherche » (après « Personnel »).
-  final ValueNotifier<bool> showSearchTab = ValueNotifier<bool>(
-    AppSharedPreferences().getShowSearchTab(),
+  /// Affiche ou non l'onglet « Culte » (sinon on y accède depuis l'accueil).
+  final ValueNotifier<bool> showWorshipTab = ValueNotifier<bool>(
+    AppSharedPreferences().getShowWorshipTab(),
   );
 
-  /// Active le nouveau design de l'application (option en développement).
-  /// Les écrans peuvent écouter ce notifier ou lire [isNewDesign].
-  final ValueNotifier<bool> newDesign = ValueNotifier<bool>(
-    AppSharedPreferences().getNewDesign(),
-  );
-  bool get isNewDesign => newDesign.value;
+  /// Affiche ou non l'onglet « Recherche » (après « Personnel »).
 
   /// Première fenêtre du document ancrée en bas (portrait) plutôt que flottante.
   /// Le premier dialog est toujours ancré (en bas) : la préférence a été retirée des réglages.

@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/jw_card_grid.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/shared/widgets/everary_ui.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
@@ -58,22 +59,22 @@ class PredicationPersonTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final background = PredicationTheme.itemBackground(context);
     final titleColor = PredicationTheme.titleColor(context);
     final subtitleColor = PredicationTheme.subtitleColor(context);
 
-    return Material(
-      color: background,
-      child: InkWell(
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s4),
+      child: JwOutlineCard(
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s8, vertical: AppSpacing.s10),
-          child: Row(
+        padding: const EdgeInsets.all(AppSpacing.s12),
+        child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              CircleAvatar(
-                radius: 24,
-                backgroundColor: titleColor.withValues(alpha: 0.15),
+              Container(
+                width: 56,
+                height: 56,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(color: titleColor.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(AppRadius.r4)),
                 child: Text(
                   initials,
                   style: TextStyle(
@@ -91,11 +92,7 @@ class PredicationPersonTile extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 15.5,
-                        color: titleColor,
-                      ),
+                      style: TextStyle(fontSize: 16, color: titleColor),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -137,7 +134,6 @@ class PredicationPersonTile extends StatelessWidget {
                 ],
               ),
             ],
-          ),
         ),
       ),
     );
@@ -176,10 +172,11 @@ class PredicationSessionTile extends StatelessWidget {
     final isDark = PredicationTheme.isDark(context);
     final grey = subduedColor(context);
 
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s8),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s4),
+      child: JwOutlineCard(
+        onTap: onTap,
+        padding: const EdgeInsets.all(AppSpacing.s12),
         child: Row(
           children: [
             // Rendre l'icône cliquable séparément du reste de la tuile
@@ -192,7 +189,7 @@ class PredicationSessionTile extends StatelessWidget {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: Colors.grey.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(AppRadius.r10),
+                  borderRadius: BorderRadius.circular(AppRadius.r4),
                 ),
                 child: Icon(icon, color: iconColor ?? (isDark ? AppColors.greyC0C0C0 : AppColors.grey111111), size: 26),
               ),

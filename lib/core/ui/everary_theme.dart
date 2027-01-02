@@ -48,7 +48,6 @@ class EveraryTheme {
   const EveraryTheme({
     required this.id,
     this.name = '',
-    this.newDesign = true,
     this.light = const ThemeColors(),
     this.dark = const ThemeColors(),
   });
@@ -57,14 +56,12 @@ class EveraryTheme {
   final String name;
 
   /// Style de base : nouveau design ou classique.
-  final bool newDesign;
   final ThemeColors light;
   final ThemeColors dark;
 
   Map<String, dynamic> toJson() => {
     'id': id,
     'name': name,
-    'newDesign': newDesign,
     'light': light.toJson(),
     'dark': dark.toJson(),
   };
@@ -72,14 +69,12 @@ class EveraryTheme {
   factory EveraryTheme.fromJson(Map<String, dynamic> json) => EveraryTheme(
     id: json['id']?.toString() ?? 'custom',
     name: json['name']?.toString() ?? '',
-    newDesign: json['newDesign'] != false,
     light: ThemeColors.fromJson(json['light']),
     dark: ThemeColors.fromJson(json['dark']),
   );
 
   String get label => switch (id) {
-    'classic' => i18n().theme_classic,
-    'new' => i18n().theme_new,
+    'new' => 'Par défaut',
     'sepia' => i18n().theme_sepia,
     'oled' => i18n().theme_oled,
     'midnight' => i18n().theme_midnight,
@@ -105,13 +100,6 @@ abstract final class EveraryThemes {
   static const String _prefKey = 'everary_theme';
 
   static const List<EveraryTheme> builtIn = [
-    // Couleurs de JW Library : violet, fond noir et barres gris foncé en mode sombre
-    EveraryTheme(
-      id: 'classic',
-      newDesign: false,
-      light: ThemeColors(accent: Color(0xFF5B3C88)),
-      dark: ThemeColors(accent: Color(0xFFBCA8DD), background: Color(0xFF000000), surface: Color(0xFF292929), bar: Color(0xFF292929)),
-    ),
     EveraryTheme(id: 'new'),
     EveraryTheme(
       id: 'sepia',
@@ -211,9 +199,10 @@ abstract final class EveraryThemes {
       final raw = AppSharedPreferences().sharedPreferences.getString(_prefKey);
       if (raw != null) {
         final saved = EveraryTheme.fromJson(jsonDecode(raw) as Map<String, dynamic>);
-        return _current = builtIn.firstWhere((t) => t.id == saved.id, orElse: () => saved);
+        // « classic » : l'ancien design, supprimé
+        return _current = builtIn.firstWhere((t) => t.id == saved.id, orElse: () => saved.id == 'classic' ? builtIn.first : saved);
       }
-      return _current = builtIn[AppSharedPreferences().getNewDesign() ? 1 : 0];
+      return _current = builtIn.first;
     } catch (_) {
       return builtIn[0];
     }
@@ -222,7 +211,6 @@ abstract final class EveraryThemes {
   static Future<void> select(EveraryTheme theme) async {
     _current = theme;
     await AppSharedPreferences().sharedPreferences.setString(_prefKey, jsonEncode(theme.toJson()));
-    await AppSharedPreferences().setNewDesign(theme.newDesign);
   }
 
   /// Couleurs du thème courant pour la luminosité d'un ThemeData.
@@ -275,7 +263,7 @@ abstract final class EveraryThemes {
         chipTheme: theme.chipTheme.copyWith(selectedColor: accent.withValues(alpha: 0.25), checkmarkColor: accent),
       );
     }
-    if (accent != null && current.newDesign) {
+    if (accent != null) {
       theme = theme.copyWith(
         switchTheme: theme.switchTheme.copyWith(
           thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? theme.scaffoldBackgroundColor : accent),
@@ -307,7 +295,7 @@ abstract final class EveraryThemes {
     if (text != null) {
       theme = theme.copyWith(
         // Sans couleur d'accent, les icônes et titres de l'app suivent la couleur du texte
-        primaryColor: colors.accent == null && current.newDesign ? text : null,
+        primaryColor: colors.accent == null ? text : null,
         secondaryHeaderColor: text,
         iconTheme: theme.iconTheme.copyWith(color: colors.accent ?? text),
         listTileTheme: theme.listTileTheme.copyWith(textColor: text),

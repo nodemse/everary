@@ -134,7 +134,7 @@ List<Widget> jwDocsSlivers(BuildContext context, List<JwDocsSection> sections, I
       sliver: SliverLayoutBuilder(
         builder: (context, constraints) {
           // Mêmes colonnes que la grille des publications
-          final int count = (constraints.crossAxisExtent / (kMinItemWidth + spacing)).floor();
+          const int count = 1; // une colonne, comme JW Library
           return SliverGrid.builder(
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: count > 0 ? count : 1,

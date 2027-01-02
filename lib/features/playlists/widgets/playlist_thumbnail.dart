@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/data/models/userdata/playlist.dart';
@@ -23,7 +22,7 @@ class PlaylistThumbnail extends StatelessWidget {
     );
 
     return ClipRRect(
-      borderRadius: BorderRadius.circular(EverarySettings().isNewDesign ? kRoundedBorderRadius : 0),
+      borderRadius: BorderRadius.circular(kRoundedBorderRadius),
       child: thumbnailFile == null
           ? placeholder
           : Image.file(

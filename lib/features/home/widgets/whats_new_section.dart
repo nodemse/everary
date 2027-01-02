@@ -216,16 +216,19 @@ class _WhatsNewSectionState extends State<WhatsNewSection> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () => showPage(const WhatsNewPage()),
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: contentPadding),
-            child: HomeSectionTitleRow(text: i18n().navigation_whats_new),
+        // « Tout voir » poussé à droite, comme JW Library
+        Expanded(
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => showPage(const WhatsNewPage()),
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: contentPadding),
+              child: HomeSectionTitleRow(text: i18n().navigation_whats_new),
+            ),
           ),
         ),
         // Langues choisies (plusieurs possibles) : un clic ouvre le choix avec cases à cocher.
-        Flexible(
+        SizedBox(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: contentPadding),
             child: ValueListenableBuilder<List<MepsLanguage>>(
@@ -234,15 +237,7 @@ class _WhatsNewSectionState extends State<WhatsNewSection> {
                 return GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => chooseWhatsNewLanguages(context),
-                  child: EverarySettings().isNewDesign
-                      ? Icon(JwIcons.speech_balloon_language_plus, color: Theme.of(context).primaryColor)
-                      : Text(
-                          whatsNewLanguagesLabel(currentWhatsNewLanguages()),
-                          style: TextStyle(color: Theme.of(context).primaryColor),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.end,
-                        ),
+                  child: Icon(JwIcons.speech_balloon_language_plus, color: Theme.of(context).primaryColor),
                 );
               },
             ),

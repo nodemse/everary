@@ -1,4 +1,5 @@
 import 'package:everary/core/ui/everary_theme.dart';
+import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/storage/app_shared_preferences.dart';
 import 'package:everary/data/services/app_data_service.dart';
 import 'package:everary/shared/dialogs/language_dialogs.dart';
@@ -90,11 +91,7 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
   void initState() {
     super.initState();
     if (widget.isTab) _loadHistory();
-    if (widget.isTab && _query.isEmpty) {
-      _isLoading = false;
-    } else {
-      _search(_query, widget.initialTab);
-    }
+    _search(_query, widget.initialTab);
   }
 
   Future<void> _loadHistory() async {
@@ -117,6 +114,7 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
     bool hasConnection = await hasInternetConnection();
     final bool isVerseMatch = model.isVerseMatch(query);
 
+    // Ordre et noms de JW Library, puis les onglets propres à Everary
     List<TabItem> tabs = [
       // Un verset cherché : ses notes d'étude, le guide de recherche et les citations d'abord
       if (isVerseMatch)
@@ -132,9 +130,9 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
           builder: (ctx) => SearchResultsPage(model: model, path: 'all'),
         ),
         TabItem(
-          type: SearchTabType.wol,
-          label: i18n().label_research_wol,
-          builder: (ctx) => WolSearchTab(model: model),
+          type: SearchTabType.bible,
+          label: i18n().label_research_bible,
+          builder: (ctx) => SearchResultsPage(model: model, path: 'bible'),
         ),
         TabItem(
           type: SearchTabType.publications,
@@ -148,29 +146,30 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
         ),
         TabItem(
           type: SearchTabType.audio,
-          label: i18n().pub_type_audio_programs_uppercase,
+          label: 'Enregistrements audio',
           builder: (ctx) => SearchResultsPage(model: model, path: 'audio'),
-        ),
-        TabItem(
-          type: SearchTabType.bible,
-          label: i18n().label_research_bible,
-          builder: (ctx) => SearchResultsPage(model: model, path: 'bible'),
         ),
       ],
       TabItem(
-        type: SearchTabType.images,
-        label: i18n().label_research_images,
-        builder: (ctx) => ImagesSearchTab(model: model),
-      ),
-      TabItem(
         type: SearchTabType.notes,
-        label: i18n().label_research_notes,
+        label: 'Étude individuelle',
         builder: (ctx) => NotesSearchTab(model: model),
       ),
       TabItem(
         type: SearchTabType.inputFields,
         label: i18n().label_research_inputs_fields,
         builder: (ctx) => InputFieldsSearchTab(model: model),
+      ),
+      if (hasConnection)
+        TabItem(
+          type: SearchTabType.wol,
+          label: i18n().label_research_wol,
+          builder: (ctx) => WolSearchTab(model: model),
+        ),
+      TabItem(
+        type: SearchTabType.images,
+        label: i18n().label_research_images,
+        builder: (ctx) => ImagesSearchTab(model: model),
       ),
       if (hasConnection)
         TabItem(
@@ -238,9 +237,13 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
   // Onglet : effacer le champ revient aux recherches récentes
   void _onCleared() {
     if (!widget.isTab) return;
-    _generation++;
     setState(() => _query = '');
+    _search('', _visibleTabs[_tabController!.index].type);
   }
+
+  /// « PUBLICATIONS » → « Publications », comme JW Library (les sigles courts restent tels quels).
+  static String _sentenceCase(String label) =>
+      label.length <= 3 ? label : label != label.toUpperCase() ? label : label[0] + label.substring(1).toLowerCase();
 
   // Centre le contenu et limite sa largeur, comme les articles des résultats
   Widget _constrained(Widget child) {
@@ -268,6 +271,7 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
     return AppPage(
       appBar: MainAppBar(
         title: i18n().action_search,
+        subTitle: EverarySettings().libraryLanguage.value.vernacular,
         canPop: widget.isTab ? null : true,
         actions: [
           IconTextButton(
@@ -301,26 +305,6 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
             ),
           ),
 
-          if (widget.isTab && (_query.isEmpty || _tabController == null))
-            Expanded(
-              child: _constrained(
-                ListView(
-                  padding: EdgeInsets.symmetric(horizontal: contentPadding),
-                  children: [
-                    for (final query in _history)
-                      ListTile(
-                        dense: true,
-                        contentPadding: EdgeInsets.zero,
-                        leading: const Icon(JwIcons.arrow_circular_left_clock, size: 20),
-                        title: Text(query),
-                        onTap: () => _onNewSearch(query),
-                        onLongPress: () => confirmRemoveSearch(context, query, _loadHistory),
-                      ),
-                  ],
-                ),
-              ),
-            )
-          else ...[
           // ── Onglets : mêmes bornes (largeur max + padding) que la barre de recherche ──
           Material(
             color: EveraryThemes.pageBackground(context, isDark ? AppColors.grey121212 : AppColors.white),
@@ -340,13 +324,34 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
                   labelStyle: const TextStyle(fontFamily: 'NotoSans', fontSize: 16, fontWeight: FontWeight.w400),
                   unselectedLabelStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w400),
                   unselectedLabelColor: isDark ? AppColors.white : AppColors.black,
-                  tabs: _visibleTabs.map((tab) => Tab(text: tab.label)).toList(),
+                  tabs: _visibleTabs.map((tab) => Tab(text: _sentenceCase(tab.label))).toList(),
                   dividerHeight: 1,
                   dividerColor: isDark ? AppColors.grey5B5B5B : AppColors.greyC0C0C0,
                 ),
               ),
             ),
           ),
+          // Rien de cherché (onglet du bas) : les recherches récentes
+          if (widget.isTab && _query.isEmpty)
+            Expanded(
+              child: _constrained(
+                ListView(
+                  padding: EdgeInsets.symmetric(horizontal: contentPadding),
+                  children: [
+                    for (final query in _history)
+                      ListTile(
+                        dense: true,
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(JwIcons.arrow_circular_left_clock, size: 20),
+                        title: Text(query),
+                        onTap: () => _onNewSearch(query),
+                        onLongPress: () => confirmRemoveSearch(context, query, _loadHistory),
+                      ),
+                  ],
+                ),
+              ),
+            )
+          else
           Expanded(
             child: LazyIndexedStack(
               // Nouvelle recherche : les résultats sont reconstruits
@@ -355,7 +360,6 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
               builders: _visibleTabs.map((tab) => tab.builder).toList(),
             ),
           ),
-          ],
         ],
       ),
     );
@@ -404,7 +408,7 @@ class _ResultsSearchBarState extends State<_ResultsSearchBar> {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final Color borderColor = isDark ? AppColors.grey5B5B5B : AppColors.greyC0C0C0;
     final Color fillColor = isDark ? AppColors.grey121212 : AppColors.white;
-    const double height = 38;
+    const double height = 40;
     final Radius radius = Radius.circular(AppRadius.r4);
 
     return SizedBox(
@@ -430,6 +434,7 @@ class _ResultsSearchBarState extends State<_ResultsSearchBar> {
                   enabledBorder: InputBorder.none,
                   focusedBorder: InputBorder.none,
                   isDense: true,
+                  hintText: i18n().action_search,
                   contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   suffixIcon: ValueListenableBuilder<TextEditingValue>(
                     valueListenable: _controller,
@@ -450,7 +455,7 @@ class _ResultsSearchBarState extends State<_ResultsSearchBar> {
             ),
           ),
           Material(
-            color: Theme.of(context).primaryColor,
+            color: AppColors.linkBlueLight,
             borderRadius: BorderRadius.horizontal(right: radius),
             child: InkWell(
               borderRadius: BorderRadius.horizontal(right: radius),

@@ -161,7 +161,7 @@ class _SearchResultsPageState extends State<SearchResultsPage>
                 Icon(JwIcons.arrows_up_down, size: 22, color: linkColor),
                 const SizedBox(width: AppSpacing.s8),
                 Text(
-                  '${i18n().feedback_sort} · $selectedLabel',
+                  selectedLabel,
                   style: TextStyle(fontSize: 16, color: linkColor),
                 ),
               ],

@@ -454,6 +454,11 @@ class MediatorDatabase {
     return await loadCategoryTree(rows.first);
   }
 
+  Future<MediaImages?> _loadCategoryImages(String categoryId) async {
+    final rows = await database.query(MediatorDatabase.tableImages, where: 'CategoryId = ?', whereArgs: [categoryId], limit: 1);
+    return rows.isEmpty ? null : MediaImages.fromMap(rows.first);
+  }
+
   /// Version légère de loadCategoryTree : ne charge PAS les sous-catégories
   /// (loadCategoryTree les chargeait, puis les pages les rechargeaient une 2e fois).
   Future<MediaCategory> loadCategoryShallow(Map<String, dynamic> row) async {
@@ -469,17 +474,14 @@ class MediatorDatabase {
 
     final mediaIds = mediaRows.map((r) => r['MediaId'] as String).toList();
 
-    return MediaCategory.fromMap(row, images: null, mediaIds: mediaIds, subCategories: const []);
+    return MediaCategory.fromMap(row, images: await _loadCategoryImages(catId), mediaIds: mediaIds, subCategories: const []);
   }
 
   Future<MediaCategory> loadCategoryTree(Map<String, dynamic> row) async {
     final String catId = row['CategoryId'];
 
-    // 1. Extraction de l'image directement depuis le 'row' (via le LEFT JOIN)
-    // On vérifie si une colonne de l'image est présente pour savoir si l'image existe
-    final images = row[''] != null 
-        ? MediaImages.fromMap(row) 
-        : null;
+    // 1. Images de la catégorie (table Images)
+    final images = await _loadCategoryImages(catId);
 
     // 2. Récupération des MediaIds (relation multiple)
     final mediaRows = await database.query(

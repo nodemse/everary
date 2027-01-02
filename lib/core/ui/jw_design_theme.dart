@@ -15,7 +15,6 @@
 import 'package:everary/core/ui/everary_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:everary/app/services/config/settings_service.dart';
 
 class JwDesignColors {
   final Color background;
@@ -65,7 +64,7 @@ class JwDesignColors {
 
 class JwDesignRadius {
   static const double control = 4;
-  static const double dialog = 16;
+  static const double dialog = 20;
 }
 
 class JwDesignTheme {
@@ -128,6 +127,9 @@ class JwDesignTheme {
     final JwDesignColors c = JwDesignColors.forBrightness(base.brightness);
     final Color onPrimary = ThemeData.estimateBrightnessForColor(primary) == Brightness.dark ? Colors.white : Colors.black;
     final Color accent = isDark && !tinted ? c.link : primary;
+    // Boutons pleins : le bleu de JW Library, sauf avec une couleur choisie par l'utilisateur
+    final Color fill = tinted ? primary : const Color(0xFF4A6DA7);
+    final Color onFill = tinted ? onPrimary : Colors.white;
 
     final RoundedRectangleBorder controlShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(JwDesignRadius.control),
@@ -199,7 +201,10 @@ class JwDesignTheme {
         backgroundColor: c.surface,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(JwDesignRadius.dialog)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(JwDesignRadius.dialog),
+          side: BorderSide(color: base.brightness == Brightness.dark ? const Color(0xFF3F3F3F) : const Color(0xFFD8D8D8)),
+        ),
         titleTextStyle: TextStyle(fontFamily: 'NotoSans', color: c.text, fontSize: 20, fontWeight: FontWeight.bold),
         contentTextStyle: TextStyle(fontFamily: 'NotoSans', color: c.textSubdued, fontSize: 16),
       ),
@@ -216,8 +221,8 @@ class JwDesignTheme {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ButtonStyle(
           elevation: WidgetStateProperty.all(0),
-          backgroundColor: WidgetStateProperty.all(primary),
-          foregroundColor: WidgetStateProperty.all(onPrimary),
+          backgroundColor: WidgetStateProperty.all(fill),
+          foregroundColor: WidgetStateProperty.all(onFill),
           shape: WidgetStateProperty.all<OutlinedBorder>(controlShape),
           // Même taille que l'ancien design (sans zone de toucher de 48 px autour des boutons/tags)
           visualDensity: VisualDensity.compact,
@@ -228,8 +233,8 @@ class JwDesignTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: ButtonStyle(
           elevation: WidgetStateProperty.all(0),
-          backgroundColor: WidgetStateProperty.all(primary),
-          foregroundColor: WidgetStateProperty.all(onPrimary),
+          backgroundColor: WidgetStateProperty.all(fill),
+          foregroundColor: WidgetStateProperty.all(onFill),
           shape: WidgetStateProperty.all<OutlinedBorder>(controlShape),
         ),
       ),
@@ -327,8 +332,9 @@ class JwDesignTheme {
         trackOutlineWidth: WidgetStateProperty.all(1.5),
       ),
       floatingActionButtonTheme: base.floatingActionButtonTheme.copyWith(
-        backgroundColor: tinted ? primary : c.text,
-        foregroundColor: c.background,
+        backgroundColor: tinted ? primary : const Color(0xFF4A6DA7),
+        foregroundColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         elevation: 0,
         hoverElevation: 0,
         disabledElevation: 0,
@@ -350,9 +356,7 @@ class JwDesignTheme {
 /// `primaryColor` devient noir/blanc (icônes), l'accent reste dans colorScheme.primary.
 Color jwAccentFill(BuildContext context) {
   final ThemeData t = Theme.of(context);
-  return EverarySettings().isNewDesign
-      ? EveraryThemes.colorsFor(t.brightness).accent ?? JwDesignColors.forBrightness(t.brightness).link
-      : t.primaryColor;
+  return EveraryThemes.colorsFor(t.brightness).accent ?? JwDesignColors.forBrightness(t.brightness).link;
 }
 
 /// Gris des « ••• » et des petites icônes de liste, dans les deux designs : la couleur principale les

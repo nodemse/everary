@@ -130,6 +130,14 @@ class DatedText {
     return formattedDate;
   }
 
+  /// « Vendredi 1er janvier », comme les cartes « Précédent / Suivant » de JW Library.
+  String getWeekdayTitle() {
+    final String locale = publication.mepsLanguage.getSafeLocale().languageCode;
+    String date = DateFormat('EEEE d MMMM', locale).format(getDate());
+    if (locale == 'fr' && getDate().day == 1) date = date.replaceFirst(' 1 ', ' 1er ');
+    return date.isEmpty ? date : date[0].toUpperCase() + date.substring(1);
+  }
+
   DateTime getDate() {
     return DateTime.parse(firstDateOffset.toString());
   }

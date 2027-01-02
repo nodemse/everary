@@ -10,7 +10,6 @@ import 'package:everary/core/api/jw_api.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/theme_extensions.dart';
 import 'package:everary/i18n/i18n.dart';
-import 'package:everary/shared/widgets/desktop_scroll_arrows.dart';
 import 'package:everary/shared/widgets/skeleton_widgets.dart';
 
 class OnlineSection extends StatefulWidget {
@@ -29,8 +28,7 @@ class OnlineSectionState extends State<OnlineSection> {
 
   Widget _section(BuildContext context) {
     final double contentPadding = AppDimensions.getContentPadding();
-    final double itemHeight = AppDimensions.itemHeight();
-    final double itemSpacing = AppDimensions.itemSpacing();
+    const double itemHeight = 40;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -39,7 +37,7 @@ class OnlineSectionState extends State<OnlineSection> {
           padding: EdgeInsets.symmetric(horizontal: contentPadding),
           child: Row(
             children: [
-              Expanded(child: Text(i18n().navigation_online, style: context.appStyles.labelTitle)),
+              Expanded(child: Text('Accès rapide', style: context.appStyles.labelTitle)),
               IconButton(
                 visualDensity: VisualDensity.compact,
                 tooltip: i18n().layout_customize,
@@ -55,38 +53,13 @@ class OnlineSectionState extends State<OnlineSection> {
         ValueListenableBuilder<bool>(
           valueListenable: debugForceSkeletons,
           builder: (context, force, _) {
-            if (force) {
-              return SkeletonRow(
-                itemHeight: itemHeight,
-                itemWidth: itemHeight,
-                textHeight: 30,
-                padding: contentPadding,
-                spacing: itemSpacing,
-                count: _iconLinks(context).length,
-              );
-            }
-
-            return SizedBox(
-              height: itemHeight + 30, // Augmenté pour tenir compte du texte sur 2 lignes
-              child: DesktopScrollArrows(
-                arrowAreaHeight: itemHeight, // flèches centrées sur l'image
-                builder: (context, controller) => ListView.separated(
-                  controller: controller,
-                  scrollDirection: Axis.horizontal,
-                  padding: EdgeInsets.symmetric(horizontal: contentPadding),
-                  itemCount: _iconLinks(context).length,
-                  separatorBuilder: (_, _) => SizedBox(width: itemSpacing),
-                  itemBuilder: (context, index) {
-                    final iconLinkInfo = _iconLinks(context)[index];
-                    return getOnlineIconWidget(
-                      imagePath: iconLinkInfo.imagePath,
-                      url: iconLinkInfo.url,
-                      description: iconLinkInfo.description,
-                      itemHeight: itemHeight,
-                    );
-                  },
-                ),
-              ),
+            final links = _iconLinks(context);
+            // Lignes « icône 40 px + nom », comme JW Library
+            return Column(
+              children: [
+                for (final link in links)
+                  force ? const SizedBox(height: itemHeight + 16) : _linkRow(link, contentPadding),
+              ],
             );
           },
         ),
@@ -94,43 +67,19 @@ class OnlineSectionState extends State<OnlineSection> {
     );
   }
 
-  Widget getOnlineIconWidget({
-    required String imagePath,
-    required String url,
-    required String description,
-    required double itemHeight,
-  }) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: () async {
-          final uri = Uri.parse(url);
-          await launchUrl(uri);
-        },
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+  Widget _linkRow(IconLinkInfo link, double contentPadding) {
+    return InkWell(
+      onTap: () => launchUrl(Uri.parse(link.url)),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: contentPadding, vertical: 8),
+        child: Row(
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(kRoundedBorderRadius),
-              child: Image.asset(
-                imagePath,
-                width: EverarySettings().isNewDesign ? AppDimensions.thumbnailSize() : itemHeight,
-                height: EverarySettings().isNewDesign ? AppDimensions.thumbnailSize() : itemHeight,
-                cacheWidth: 256,
-              ),
+              child: Image.asset(link.imagePath, width: 40, height: 40, cacheWidth: 256),
             ),
-            const SizedBox(height: AppSpacing.s2), // Espacement entre l'image et le texte
-            SizedBox(
-              width: itemHeight,
-              height: 28, // Hauteur fixe (≈ 2 lignes)
-              child: Text(
-                description,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 10),
-              ),
-            ),
+            const SizedBox(width: 12),
+            Expanded(child: Text(link.description, style: const TextStyle(fontSize: 16))),
           ],
         ),
       ),

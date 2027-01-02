@@ -94,11 +94,11 @@ body.cc-theme--dark {
 .ne-toolbar-wrap { display: none; position: relative; margin: -4px -4px 6px; }
 .note-content-wrapper.ne-edit-mode .ne-toolbar-wrap { display: block; }
 /* lecture seule : pas d'ajout / retrait de catégorie (les pastilles restent cliquables), pas de zone vide */
-.note-content-wrapper.ne-readonly .add-tag-btn,
-.note-content-wrapper.ne-readonly .tag-input-field,
-.note-content-wrapper.ne-readonly .tag-close-btn { display: none !important; }
-.note-content-wrapper.ne-readonly .note-tag-item { padding-inline-end: 12px; }
-.note-content-wrapper.ne-readonly .note-tags:not(:has(.note-tag-item)) { display: none; }
+.note-content-wrapper.ne-tags-locked .add-tag-btn,
+.note-content-wrapper.ne-tags-locked .tag-input-field,
+.note-content-wrapper.ne-tags-locked .tag-close-btn { display: none !important; }
+.note-content-wrapper.ne-tags-locked .note-tag-item { padding-inline-end: 12px; }
+.note-content-wrapper.ne-tags-locked .note-tags:not(:has(.note-tag-item)) { display: none; }
 .note-content-wrapper.ne-readonly .note-content { cursor: default; }
 /* page de note : la barre est HORS de .ne-scroll (voir buildToolbar), donc toujours visible */
 /* note intégrée (dialog / onglet) : la barre reste collée en haut de la zone qui défile, donc toujours visible même quand la note est grande */
@@ -107,7 +107,7 @@ body.cc-theme--dark {
 /* Couleurs de la NOTE (--ne-tb-bg / --ne-tb-fg posées en JS par applyNoteToolbarColors), comme dans la page de note ;
    repli sur les couleurs de la barre du document si elles ne sont pas encore calculées */
 body.cc-theme--light .note-content-wrapper.ne-edit-mode .ne-toolbar-wrap, body.cc-theme--light .ne-toolbar-wrap.ne-toolbar-pinned-bottom { background: var(--ne-tb-bg, #ffffff); }
-body.cc-theme--dark .note-content-wrapper.ne-edit-mode .ne-toolbar-wrap, body.cc-theme--dark .ne-toolbar-wrap.ne-toolbar-pinned-bottom { background: var(--ne-tb-bg, #424242); }
+body.cc-theme--dark .note-content-wrapper.ne-edit-mode .ne-toolbar-wrap, body.cc-theme--dark .ne-toolbar-wrap.ne-toolbar-pinned-bottom { background: var(--ne-tb-bg, #292929); }
 body.cc-theme--light .note-content-wrapper.ne-edit-mode .ne-btn, body.cc-theme--light .ne-toolbar-wrap.ne-toolbar-pinned-bottom .ne-btn { color: var(--ne-tb-fg, #4f4f4f); }
 body.cc-theme--dark .note-content-wrapper.ne-edit-mode .ne-btn, body.cc-theme--dark .ne-toolbar-wrap.ne-toolbar-pinned-bottom .ne-btn { color: var(--ne-tb-fg, #ffffff); }
 .ne-toolbar-wrap.ne-kb-wait:not(.ne-toolbar-pinned-bottom) { visibility: hidden; }
@@ -267,3 +267,35 @@ body.cc-theme--dark .ne-lp-header { border-bottom-color: #3c3c3c; }
 .ne-lp-btns button:active { background: var(--ne-active, rgba(0,0,0,0.16)); }
 .ne-lp-input + .ne-lp-input { margin-top: 8px; }
 .ne-lp-input.ne-lp-bad { border-color: #d32f2f; }
+
+/* ---------- carte dans un document : mesures de JW Library ---------- */
+body:not(.ne-standalone) .note-content-wrapper { padding: 12px 24px 20px; margin-bottom: 16px !important; border-radius: 0; }
+.note-card-head { display: flex; align-items: center; justify-content: space-between; min-height: 32px; padding-inline-end: 44px; }
+.note-card-date { font-size: 12px; opacity: .7; }
+.note-expand-btn { cursor: pointer; font-size: 18px; opacity: .8; }
+body:not(.ne-standalone) .note-menu-btn { top: 14px; inset-inline-end: 22px; }
+body:not(.ne-standalone) .note-title { padding-inline-end: 0; }
+body:not(.ne-standalone) .note-tags { justify-content: flex-start; padding: 16px 0 0; }
+body .note-tag-item { background: transparent; color: var(--ne-fg) !important; border: 1px solid color-mix(in srgb, var(--ne-fg) 45%, transparent); padding: 9px 16px; font-size: 14px; text-transform: uppercase; }
+body.cc-theme--dark .note-tag-item, body.cc-theme--dark .note-tag-item .tag-name { color: #fff !important; }
+body.cc-theme--light .note-tag-item, body.cc-theme--light .note-tag-item .tag-name { color: #000 !important; }
+
+/* catégories d'une carte, disposition JW Library : icône, pastilles avec croix, champ dessous */
+body .tag-input-wrapper { display: contents; }
+body .add-tag-icon { order: 0; border: none; border-radius: 4px; padding: 4px; font-size: 24px; }
+body .note-tag-item { order: 1; }
+body .tag-input-field, body .tag-input-field:focus, body .tag-input-field:hover, body .tag-input-field:active { order: 2; display: block; flex: 0 0 100%; width: 100%; font-size: 16px; padding-inline-start: 40px !important; padding-top: 4px !important; }
+body .tag-input-field::placeholder { color: color-mix(in srgb, var(--ne-fg) 45%, transparent); }
+body .tag-close-btn { margin-inline-start: 12px; font-size: 18px !important; }
+/* en modification, la barre d’outils occupe le haut de la carte : « … » reste sur la ligne de la date */
+body:not(.ne-standalone) .note-content-wrapper.ne-edit-mode .note-menu-btn { top: 59px; }
+/* liste des catégories proposées : fond du volet, lignes de 48 px comme les menus, sans défilement horizontal */
+.suggestions-list { border-radius: 4px; border: 1px solid var(--ne-border); overflow-x: hidden; padding: 4px 0; backdrop-filter: none; }
+.suggestion-list-item, .suggestion-list-add-new { display: flex; align-items: center; flex-shrink: 0; min-height: 48px; box-sizing: border-box; padding: 0 16px; font-size: 16px; overflow: hidden; text-overflow: ellipsis; }
+/* page de note, mesures de JW Library : colonne de 860 px, date, titre et texte de même taille */
+body.ne-standalone .ne-page { max-width: 860px; padding-top: 20px; }
+body.ne-standalone .note-card-head { min-height: 20px; padding-inline-end: 0; }
+body.ne-standalone .note-title { font-size: calc(var(--ne-fs, 20px) * .85); padding-top: 4px; }
+body.ne-standalone .note-content { font-size: calc(var(--ne-fs, 20px) * .85); line-height: 1.5; }
+body.ne-standalone .note-content:empty::before { font-size: inherit; }
+body.ne-standalone .note-tags { justify-content: flex-start; }

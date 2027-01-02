@@ -3,7 +3,6 @@ import 'package:everary/data/services/watch_now.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
-import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/models/media/media_category.dart';
 import 'package:everary/features/library/widgets/media_category_button.dart';
@@ -33,19 +32,12 @@ class _VideosCategoriesWidgetState extends State<VideosCategoriesWidget>
     _loading = false;
     if (!mounted) return;
     if (medias.isEmpty) return showBottomMessage(i18n().video_latest_none);
-    medias.first.showPlayer(context, medias: medias);
+    medias.first.showPlayer(context, medias: medias, playNow: true);
   }
 
   @override
   Widget build(BuildContext context) {
     super.build(context);
-
-    final double screenWidth = MediaQuery.sizeOf(context).width;
-    final double itemHeight = AppDimensions.itemHeight();
-    final double fontSize = AppDimensions.getFontSize();
-    final bool isLargeScreen = AppDimensions.isLargeScreen();
-    final double padding = isLargeScreen ? 20 : 10;
-    final double itemWidth = isLargeScreen ? screenWidth / 2 : screenWidth;
 
     return ResponsiveCategoriesWrapLayout(
       textDirection: EverarySettings().libraryLanguage.value.isRtl
@@ -55,15 +47,16 @@ class _VideosCategoriesWidgetState extends State<VideosCategoriesWidget>
       iconData: JwIcons.tv,
       text: i18n().video_watch_now,
       onTap: _watchNow,
+      mainAxisExtent: 64,
       children: [
         for (final category in widget.categories.subCategories)
           CategoryButton(
             key: ObjectKey(category),
             category: category,
-            width: itemWidth,
-            height: itemHeight,
-            fontSize: fontSize,
-            padding: padding,
+            width: double.infinity,
+            height: 64,
+            fontSize: 15,
+            padding: 8,
             isAudio: false,
           ),
       ],

@@ -63,12 +63,7 @@ class LatestPublicationSection extends StatelessWidget {
                                 }
                               });
                             },
-                            child: EverarySettings().isNewDesign
-                                ? Icon(JwIcons.language, color: Theme.of(context).primaryColor)
-                                : Text(
-                                    mepsLanguage.vernacularName ?? mepsLanguage.englishName ?? '',
-                                    style: TextStyle(color: Theme.of(context).primaryColor)
-                                  )
+                            child: Icon(JwIcons.language, color: Theme.of(context).primaryColor)
                         );
                       }
                   ),

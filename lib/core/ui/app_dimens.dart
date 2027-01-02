@@ -5,13 +5,15 @@ import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
-import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/core/utils/platform_utils.dart';
 
 const double kLargeScreenWidth = 600.0;
 
 const double kNavigationBarWidth = 48.0;
+
+/// Largeur de la barre latérale (icône au-dessus du libellé), comme JW Library.
+const double kNavigationRailWidth = 80.0;
 
 const double kAudioWidgetHeight = 68;
 const double kNoteHeight = 47;
@@ -20,11 +22,15 @@ const double kMinItemWidth = 320.0;
 
 const double kAudioItemHeight = 50.0;
 
-const double kMaxMenuItemWidth = 840.0;
+/// 760 px de contenu comme JW Library, plus la marge intérieure de 24 px de chaque côté.
+const double kMaxMenuItemWidth = 808.0;
 
-const double kSearchResultsScreenWidth = 1000.0;
+/// Même largeur partout (Prédication, Recherche, Accueil, Bibliothèque…) : une seule
+/// constante, comme JW Library qui ne fait jamais un contenu plus large qu'une
+/// certaine limite même en fenêtre très large.
+const double kSearchResultsScreenWidth = kMaxMenuItemWidth;
 
-const double kMaxDialogWidth = 500.0;
+const double kMaxDialogWidth = 640.0;
 
 const double kSpacingTitle = 4.0;
 
@@ -131,13 +137,8 @@ class AppDimensions {
   }
 
   static double itemSpacing() {
-    if (EverarySettings().isNewDesign) return 8; // nouveau design : vignettes plus aérées
-    if (isLargeScreen() && isDesktop()) {
-      return 4;
-    } 
-    else {
-      return 2;
-    }
+    return 8; // nouveau design : vignettes plus aérées
+
   }
 
   static double buttonItemSpacing() {
@@ -152,42 +153,40 @@ class AppDimensions {
   static double itemHeight() {
     // Nouveau design : lignes resserrées comme sur jw.org (la vignette + 8, soit 16 entre deux
     // vignettes avec l'espacement de la grille), jamais moins que les 68 nécessaires au texte.
-    if (EverarySettings().isNewDesign) return thumbnailSize() + 8;
-    if (isLargeScreen()) {
-      return 100;
-    } 
-    else {
-      return 80;
-    }
+    return thumbnailSize() + 8;
+
   }
 
   /// Largeur d'une vignette de l'accueil : carrée (ancien design) ou rectangle 2:1 (nouveau design).
   static double itemWidth() =>
-      EverarySettings().isNewDesign ? _jwTileWidth() : itemHeight();
+      _jwTileWidth();
 
   /// Nouveau design : une vignette occupe environ 45 % de la largeur de l'écran
   /// (2 vignettes + le début de la 3e visibles), bornée pour les grands écrans.
   static double _jwTileWidth() {
     final ui.FlutterView view = ui.PlatformDispatcher.instance.views.first;
     final double screenWidth = view.physicalSize.width / view.devicePixelRatio;
-    return (screenWidth * 0.48).clamp(140.0, 280.0) * Personalization.tileScale / 100;
+    // 200 px sur grand écran, comme JW Library
+    return (screenWidth * 0.48).clamp(140.0, isLargeScreen() ? 200.0 : 280.0) * Personalization.tileScale / 100;
   }
 
   /// Hauteur de l'image d'une vignette de l'accueil.
   static double itemImageHeight() =>
-      EverarySettings().isNewDesign ? itemWidth() / 2 : itemHeight();
+      itemWidth() / 2;
 
   /// Hauteur d'une rangée de vignettes : image + [extra] pour le texte.
   /// Le nouveau design affiche un titre plus grand (jusqu'à 3 lignes) + une ligne d'info.
   static double rowHeight(double extra) =>
-      itemImageHeight() + extra + (EverarySettings().isNewDesign ? 40 : 0);
+      itemImageHeight() + extra + (40);
 
+  /// Hauteur d'une vignette de catégorie (Publications/Vidéos/Audios) : compacte,
+  /// comme JW Library, pas la hauteur d'une vignette avec image.
   static double categoriesHeight() {
     if (isLargeScreen()) {
-      return 100;
-    } 
+      return 64;
+    }
     else {
-      return 80;
+      return 56;
     }
   }
 
@@ -196,14 +195,14 @@ class AppDimensions {
       return 24;
     } 
     else {
-      return EverarySettings().isNewDesign ? 16 : 12;
+      return 16;
     }
   }
 
   // Specific to the Daily Text widget
   static double dailyTextItemHeight() {
      if (isLargeScreen()) {
-      return isDesktop() ? 160 : 170;
+      return isDesktop() ? 146 : 170;
     } 
     else {
       return 120; // hauteur fixe : la date et quatre lignes de verset
@@ -211,19 +210,14 @@ class AppDimensions {
   }
 
   /// Nouveau design : côté unique de tous les carrés (vignettes, icônes des listes).
-  static double thumbnailSize() => (isLargeScreen() ? 68 : (EverarySettings().isNewDesign ? 62 : 64)) * Personalization.thumbnailScale / 100;
+  static double thumbnailSize() => (isLargeScreen() ? 68 : (62)) * Personalization.thumbnailScale / 100;
 
   /// Marge autour d'un carré placé dans une ligne de hauteur [box] (aucune dans l'ancien design).
-  static double thumbnailInset(double box) => EverarySettings().isNewDesign ? max(0, (box - thumbnailSize()) / 2) : 0;
+  static double thumbnailInset(double box) => max(0, (box - thumbnailSize()) / 2);
 
   static double menuItemHeight() {
-    if (EverarySettings().isNewDesign) return thumbnailSize();
-    if (isLargeScreen()) {
-      return 64;
-    } 
-    else {
-      return 60;
-    }
+    return thumbnailSize();
+
   }
 
   static double getAppBarHeight() {

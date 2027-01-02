@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/shared/layout/page_layout.dart';
 import 'package:intl/intl.dart';
 
@@ -30,6 +29,9 @@ import 'package:everary/shared/dialogs/app_dialogs.dart';
 import 'package:everary/shared/dialogs/app_date_picker.dart';
 import 'package:everary/shared/widgets/app_dropdown_menu.dart';
 import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
+import 'package:everary/shared/widgets/everary_ui.dart';
+import 'package:everary/shared/widgets/jw_card_grid.dart';
+import 'package:everary/features/home/widgets/home_section_title.dart';
 
 class PredicationPage extends StatefulWidget {
   const PredicationPage({super.key});
@@ -287,8 +289,7 @@ class PredicationPageState extends State<PredicationPage> {
   @override
   Widget build(BuildContext context) {
     final double contentpadding = AppDimensions.getContentPadding();
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final greyColor = isDark ? AppColors.grey8E8E8E : AppColors.grey757575;
 
     String locale = getSafeLocale();
@@ -329,260 +330,189 @@ class PredicationPageState extends State<PredicationPage> {
           ),
         ],
       ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.all(contentpadding),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              maxWidth: kMaxMenuItemWidth,
-            ),
-            child: ListenableBuilder(
-              listenable: PageLayout.predication.changes,
-              builder: (context, _) => Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ...PageLayout.predication.arrange({
-                'summary': [
-                /// 1. RÉSUMÉ : LE MOIS EN HAUT, L'ANNÉE EN BAS
-                InkWell(
-                  onTap: () async {
-                    await showPage(MonthlyReportPage(year: now.year, month: now.month));
-                    _loadCounts();
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(0, 0, 0, 8),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Icon(JwIcons.calendar, color: theme.primaryColor, size: 40),
-                        const SizedBox(width: AppSpacing.s16),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              // --- BLOC 1 (EN HAUT) : LE MOIS EN COURS ---
-                              Text(
-                                formattedMonth,
-                                style: theme.textTheme.labelMedium?.copyWith(letterSpacing: 1.2),
-                              ),
-                              Text(
-                                _formatHours(_currentMonthHours),
-                                style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
-                              ),
-                              if (_ministryStatus != null) ...[
-                                const SizedBox(height: AppSpacing.s4),
-                                Text(
-                                  _ministryStatus!.statusLabel,
-                                  style: theme.textTheme.labelMedium?.copyWith(color: greyColor),
-                                ),
-                                // Progression mensuelle si pionnier auxiliaire ou spécial (pas d'objectif annuel global)
-                                if (_ministryStatus!.isAnnual != true && _ministryStatus!.hasGoal) ...[
-                                  const SizedBox(height: AppSpacing.s8),
-                                  ClipRRect(
-                                    borderRadius: BorderRadius.circular(AppRadius.r4),
-                                    child: LinearProgressIndicator(
-                                      value: _ministryStatus!.progress,
-                                      minHeight: 8,
-                                      valueColor: AlwaysStoppedAnimation<Color>(theme.primaryColor),
-                                      backgroundColor: Colors.grey.withValues(alpha: 0.2),
-                                    ),
-                                  ),
-                                  const SizedBox(height: AppSpacing.s4),
-                                  Text(
-                                    _ministryStatus!.isGoalReached
-                                        ? '${i18n().predication_goal_reached} (${_formatHours(_ministryStatus!.targetHours!)})'
-                                        : i18n().predication_goal_remaining(_formatHours(_ministryStatus!.remainingHours), _formatHours(_ministryStatus!.targetHours!)),
-                                    style: theme.textTheme.labelSmall?.copyWith(color: greyColor),
-                                  ),
-                                ],
-
-                                // Progression mensuelle spécifique si pionnier permanent (objectif annuel divisé par 12)
-                                if (_ministryStatus!.isAnnual == true && _ministryStatus!.targetHours != null) ...[
-                                  Builder(
-                                    builder: (context) {
-                                      const totalMonths = 12;
-                                      final monthlyTarget = _ministryStatus!.targetHours! / totalMonths;
-                                      final monthlyProgress = (monthlyTarget > 0)
-                                          ? (_currentMonthHours / monthlyTarget).clamp(0.0, 1.0)
-                                          : 0.0;
-                                      final monthlyRemaining = monthlyTarget - _currentMonthHours;
-
-                                      return Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          const SizedBox(height: AppSpacing.s8),
-                                          ClipRRect(
-                                            borderRadius: BorderRadius.circular(AppRadius.r4),
-                                            child: LinearProgressIndicator(
-                                              value: monthlyProgress,
-                                              minHeight: 6,
-                                              valueColor: AlwaysStoppedAnimation<Color>(theme.primaryColor),
-                                              backgroundColor: Colors.grey.withValues(alpha: 0.2),
-                                            ),
-                                          ),
-                                          const SizedBox(height: AppSpacing.s4),
-                                          Text(
-                                            monthlyRemaining <= 0
-                                                ? '${i18n().predication_goal_reached} (${_formatHours(monthlyTarget)})'
-                                                : i18n().predication_monthly_goal_remaining(_formatHours(monthlyRemaining), _formatHours(monthlyTarget)),
-                                            style: theme.textTheme.labelSmall?.copyWith(color: greyColor),
-                                          ),
-                                        ],
-                                      );
-                                    },
-                                  ),
-                                ],
-
-                                // --- BLOC 2 (EN BAS) : L'ANNÉE DE SERVICE ---
-                                if (_ministryStatus!.isAnnual == true && _ministryStatus!.hasGoal) ...[
-                                  const SizedBox(height: AppSpacing.s16),
-                                  const Divider(height: 1),
-                                  const SizedBox(height: AppSpacing.s12),
-                                  Text(
-                                    i18n().predication_service_year,
-                                    style: theme.textTheme.labelMedium?.copyWith(letterSpacing: 1.2, fontWeight: FontWeight.bold),
-                                  ),
-                                  const SizedBox(height: AppSpacing.s2),
-                                  Text(
-                                    _formatHours(_ministryStatus!.achievedHours),
-                                    style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
-                                  ),
-                                  const SizedBox(height: AppSpacing.s6),
-                                  ClipRRect(
-                                    borderRadius: BorderRadius.circular(AppRadius.r4),
-                                    child: LinearProgressIndicator(
-                                      value: _ministryStatus!.progress,
-                                      minHeight: 8,
-                                      valueColor: AlwaysStoppedAnimation<Color>(theme.primaryColor.withValues(alpha: 0.85)),
-                                      backgroundColor: Colors.grey.withValues(alpha: 0.2),
-                                    ),
-                                  ),
-                                  const SizedBox(height: AppSpacing.s4),
-                                  Text(
-                                    _ministryStatus!.isGoalReached
-                                        ? '${i18n().predication_goal_annual_reached} (${_formatHours(_ministryStatus!.targetHours!)})'
-                                        : i18n().predication_annual_goal_remaining(_formatHours(_ministryStatus!.remainingHours), _formatHours(_ministryStatus!.targetHours!)),
-                                    style: theme.textTheme.labelSmall?.copyWith(color: greyColor),
-                                  ),
-                                ],
-                              ],
-                            ],
-                          ),
-                        ),
-                        const Icon(JwIcons.chevron_right, color: Colors.grey, size: 20),
-                      ],
-                    ),
-                  ),
-                ),
-
-                const Divider(height: 32, thickness: 0.5, indent: 10, endIndent: 10),
-
-                ],
-                'visits': [_buildSimpleTile(
-                  context,
-                  greyColor,
-                  title: i18n().predication_new_visits,
-                  subtitle: _newVisitCount == null
+      body: CenteredMaxWidth(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.all(contentpadding),
+          child: ListenableBuilder(
+            listenable: PageLayout.predication.changes,
+            builder: (context, _) {
+              // « Rapport » occupe toute la ligne, les rubriques se rangent en grille
+              final Widget summary = _buildSummary(context, greyColor, formattedMonth);
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  JwCardGrid(
+                    fullWidth: {summary},
+                    children: PageLayout.predication.arrange({
+                  'summary': [summary],
+                  'visits': [JwMenuCard(
+                    icon: JwIcons.persons_doorstep,
+                    title: i18n().predication_new_visits,
+                    subtitle: _newVisitCount == null
                       ? '...'
                       : (_newVisitCount == 0 ? i18n().predication_no_visits_in_progress : (_newVisitCount == 1 ? i18n().predication_people_to_revisit_count_one : i18n().predication_people_to_revisit_count_other(_newVisitCount.toString()))),
-                  icon: JwIcons.persons_doorstep,
-                  onTap: () {
+                    onTap: () {
                     showPage(const VisitsPage()).then((_) => _loadCounts());
                   },
-                ),],
-                'studies': [_buildSimpleTile(
-                  context,
-                  greyColor,
-                  title: i18n().predication_bible_studies,
-                  subtitle: _bibleStudyCount == null
+                  )],
+                  'studies': [JwMenuCard(
+                    icon: JwIcons.persons_bible_study,
+                    title: i18n().predication_bible_studies,
+                    subtitle: _bibleStudyCount == null
                       ? '...'
                       : (_bibleStudyCount == 0 ? i18n().predication_no_bible_studies : (_bibleStudyCount == 1 ? i18n().predication_active_bible_studies_count_one : i18n().predication_active_bible_studies_count_other(_bibleStudyCount.toString()))),
-                  icon: JwIcons.persons_bible_study,
-                  onTap: () {
+                    onTap: () {
                     showPage(const BibleStudyPage()).then((_) => _loadCounts());
                   },
-                ),],
-                'stats': [_buildSimpleTile(
-                  context,
-                  greyColor,
-                  title: i18n().predication_stats_menu_title,
-                  subtitle: i18n().predication_stats_menu_subtitle,
-                  icon: JwIcons.chart_graph,
-                  onTap: () {
+                  )],
+                  'stats': [JwMenuCard(
+                    icon: JwIcons.chart_graph,
+                    title: i18n().predication_stats_menu_title,
+                    subtitle: i18n().predication_stats_menu_subtitle,
+                    onTap: () {
                     showPage(const PredicationStatsPage());
                   },
-                ),],
-                'timer': [_buildSimpleTile(
-                  context,
-                  greyColor,
-                  title: i18n().tm_title,
-                  subtitle: i18n().tm_subtitle,
-                  icon: JwIcons.stopwatch,
-                  onTap: () {
+                  )],
+                  'timer': [JwMenuCard(
+                    icon: JwIcons.stopwatch,
+                    title: i18n().tm_title,
+                    subtitle: i18n().tm_subtitle,
+                    onTap: () {
                     showPage(const PreachingTimerPage());
                   },
-                ),],
-                'agenda': [_buildSimpleTile(
-                  context,
-                  greyColor,
-                  title: i18n().ag_title,
-                  subtitle: i18n().ag_subtitle,
-                  icon: JwIcons.calendar,
-                  onTap: () {
+                  )],
+                  'agenda': [JwMenuCard(
+                    icon: JwIcons.calendar,
+                    title: i18n().ag_title,
+                    subtitle: i18n().ag_subtitle,
+                    onTap: () {
                     showPage(const AgendaPage());
                   },
-                ),],
-                'presentations': [_buildSimpleTile(
-                  context,
-                  greyColor,
-                  title: i18n().pr_title,
-                  subtitle: i18n().pr_subtitle,
-                  icon: JwIcons.persons,
-                  onTap: () {
+                  )],
+                  'presentations': [JwMenuCard(
+                    icon: JwIcons.persons,
+                    title: i18n().pr_title,
+                    subtitle: i18n().pr_subtitle,
+                    onTap: () {
                     showPage(const PresentationsPage());
                   },
-                ),],
-                'territories': [_buildSimpleTile(
-                  context,
-                  greyColor,
-                  title: i18n().predication_territories_menu_title,
-                  subtitle: i18n().predication_add_or_edit_territories,
-                  icon: JwIcons.home,
-                  onTap: () {
+                  )],
+                  'territories': [JwMenuCard(
+                    icon: JwIcons.home,
+                    title: i18n().predication_territories_menu_title,
+                    subtitle: i18n().predication_add_or_edit_territories,
+                    onTap: () {
                     showPage(const TerritoryPage()).then((_) => _loadCounts());
                   },
-                ),],
-                'letters': [_buildSimpleTile(
-                  context,
-                  greyColor,
-                  title: i18n().predication_letters_menu_title,
-                  subtitle: i18n().predication_letters_menu_subtitle,
-                  icon: JwIcons.envelope,
-                  onTap: () {
+                  )],
+                  'letters': [JwMenuCard(
+                    icon: JwIcons.envelope,
+                    title: i18n().predication_letters_menu_title,
+                    subtitle: i18n().predication_letters_menu_subtitle,
+                    onTap: () {
                     showPage(const LettersAndQrPage()).then((_) => _loadCounts());
                   },
-                ),],
-                'forebears': [_buildSimpleTile(
-                  context,
-                  greyColor,
-                  title: i18n().predication_forebears_menu_title,
-                  subtitle: i18n().forebears_subtitle,
-                  icon: JwIcons.globe_lands,
-                  onTap: () async {
+                  )],
+                  'forebears': [JwMenuCard(
+                    icon: JwIcons.globe_lands,
+                    title: i18n().predication_forebears_menu_title,
+                    subtitle: i18n().forebears_subtitle,
+                    onTap: () async {
                     if(await hasInternetConnection(context: context)) {
                       showPage(ForebearsPage());
                     }
                   },
-                ),
+                  )],
+                    }),
+                  ),
+                  CustomizeLayoutButton(PageLayout.predication),
                 ],
-                }),
-                CustomizeLayoutButton(PageLayout.predication),
-              ],
-            ),
-            ),
+              );
+            },
           ),
         ),
       ),
+    );
+  }
+
+  /// En-tête « Rapport », puis une carte pour le mois et une pour l'année de service.
+  Widget _buildSummary(BuildContext context, Color greyColor, String formattedMonth) {
+    final now = DateTime.now();
+    final status = _ministryStatus;
+    final small = TextStyle(fontSize: 13, color: greyColor);
+
+    Future<void> openReport() async {
+      await showPage(MonthlyReportPage(year: now.year, month: now.month));
+      _loadCounts();
+    }
+
+    Widget card(String label, String hours, String? detail, double? progress, String? goal) => JwOutlineCard(
+      onTap: openReport,
+      child: SizedBox(
+        height: 112,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14)),
+            Text(hours, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
+            if (detail != null) Text(detail, maxLines: 1, overflow: TextOverflow.ellipsis, style: small),
+            const Spacer(),
+            if (progress != null) ...[
+              LinearProgressIndicator(
+                value: progress,
+                minHeight: 4,
+                valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).primaryColor),
+                backgroundColor: Colors.grey.withValues(alpha: 0.2),
+              ),
+              const SizedBox(height: AppSpacing.s6),
+              Text(goal ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: small),
+            ],
+          ],
+        ),
+      ),
+    );
+
+    // Pionnier permanent : l'objectif du mois est le douzième de l'objectif annuel
+    final double? monthTarget = status == null || !status.hasGoal || status.targetHours == null
+        ? null
+        : (status.isAnnual == true ? status.targetHours! / 12 : status.targetHours!);
+    String? monthGoal;
+    double? monthProgress;
+    if (monthTarget != null && monthTarget > 0) {
+      monthProgress = (_currentMonthHours / monthTarget).clamp(0.0, 1.0);
+      final remaining = monthTarget - _currentMonthHours;
+      monthGoal = remaining <= 0
+          ? '${i18n().predication_goal_reached} (${_formatHours(monthTarget)})'
+          : i18n().predication_monthly_goal_remaining(_formatHours(remaining), _formatHours(monthTarget));
+    }
+
+    final Widget month = card(formattedMonth, _formatHours(_currentMonthHours), status?.statusLabel, monthProgress, monthGoal);
+    final bool annual = status != null && status.isAnnual == true && status.hasGoal;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TabSectionHeader(title: 'Rapport', onSeeAll: openReport),
+        const SizedBox(height: AppSpacing.s8),
+        if (!annual)
+          month
+        else
+          JwCardGrid(
+            children: [
+              month,
+              card(
+                i18n().predication_service_year,
+                _formatHours(status.achievedHours),
+                null,
+                status.progress,
+                status.isGoalReached
+                    ? '${i18n().predication_goal_annual_reached} (${_formatHours(status.targetHours!)})'
+                    : i18n().predication_annual_goal_remaining(_formatHours(status.remainingHours), _formatHours(status.targetHours!)),
+              ),
+            ],
+          ),
+        const SizedBox(height: AppSpacing.s16),
+      ],
     );
   }
 
@@ -590,51 +520,6 @@ class PredicationPageState extends State<PredicationPage> {
     final h = totalHours.floor();
     final m = ((totalHours - h) * 60).round();
     return '${h}h${m.toString().padLeft(2, '0')}';
-  }
-
-  Widget _buildSimpleTile(BuildContext context, greyColor, {required String title, required String subtitle, required IconData icon, required VoidCallback onTap}) {
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8.0),
-        child: Row(
-          children: [
-            Container(
-              width: EverarySettings().isNewDesign ? AppDimensions.thumbnailSize() : kPredicationCardHeight,
-              height: EverarySettings().isNewDesign ? AppDimensions.thumbnailSize() : kPredicationCardHeight,
-              decoration: BoxDecoration(
-                color: Colors.grey.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(AppRadius.r10),
-              ),
-              alignment: Alignment.center,
-              child: Icon(
-                icon, 
-                color: Theme.of(context).brightness == Brightness.dark ? AppColors.greyC0C0C0 : AppColors.grey111111, 
-                size: 36,
-              ),
-            ),
-            const SizedBox(width: AppSpacing.s16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title, 
-                    style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    subtitle, 
-                    style: TextStyle(color: greyColor, fontSize: 13),
-                  ),
-                ],
-              ),
-            ),
-            Icon(JwIcons.chevron_right, color: greyColor, size: 25),
-          ],
-        ),
-      ),
-    );
   }
 
   void clearPredicationData() {

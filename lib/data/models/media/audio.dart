@@ -163,7 +163,7 @@ class Audio extends Media {
   }
 
   @override
-  Future<void> showPlayer(BuildContext context, {Duration initialPosition = Duration.zero, List<Media> medias = const []}) async {
+  Future<void> showPlayer(BuildContext context, {Duration initialPosition = Duration.zero, List<Media> medias = const [], bool playNow = false}) async {
     if(isDownloadedNotifier.value) {
       unawaited(notifyIfUpdateAvailable(context));
       MediaPlayer().playAudio(this, initialPosition: initialPosition);

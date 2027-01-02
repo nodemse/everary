@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -12,13 +13,8 @@ import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/widgets/text_html_widget.dart';
 
-/// Fond et texte des bannières de l'accueil : une teinte de la couleur principale du thème.
-(Color, Color) _bannerColors(BuildContext context) {
-  final theme = Theme.of(context);
-  final dark = theme.brightness == Brightness.dark;
-  final background = Color.alphaBlend(theme.primaryColor.withValues(alpha: dark ? 0.32 : 0.14), theme.scaffoldBackgroundColor);
-  return (background, ThemeData.estimateBrightnessForColor(background) == Brightness.dark ? AppColors.white : AppColors.black);
-}
+/// Bannières de l'accueil, comme JW Library : bleu nuit sur toute la largeur, texte blanc centré.
+(Color, Color) _bannerColors(BuildContext context) => (const Color(0xFF0B214A), AppColors.white);
 
 class AppBanner extends StatefulWidget {
   const AppBanner({super.key});
@@ -132,8 +128,11 @@ class AppBannerState extends State<AppBanner> {
       },
       child: Container(
         color: background,
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12),
-        height: 50,
+        height: 48,
+        alignment: Alignment.center,
+        child: Container(
+        constraints: const BoxConstraints(maxWidth: kMaxMenuItemWidth),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s24),
         child: Row(
           children: [
             Expanded(
@@ -151,6 +150,7 @@ class AppBannerState extends State<AppBanner> {
                           child: TextHtmlWidget(
                             text: alert['title'] ?? '',
                             style: TextStyle(color: foreground, fontSize: 14),
+                            textAlign: TextAlign.center,
                             overflow: TextOverflow.ellipsis,
                             maxLines: 2,
                             isSearch: false,
@@ -174,6 +174,7 @@ class AppBannerState extends State<AppBanner> {
             const SizedBox(width: AppSpacing.s8),
             Icon(JwIcons.chevron_right, color: foreground, size: 18),
           ],
+        ),
         ),
       ),
     );
@@ -200,7 +201,7 @@ class _AppMessageBanner extends StatelessWidget {
                   child: Container(
                     width: double.infinity,
                     constraints: const BoxConstraints(minHeight: 50),
-                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12, vertical: AppSpacing.s6),
+                    padding: EdgeInsets.symmetric(horizontal: math.max(AppSpacing.s24, (MediaQuery.sizeOf(context).width - kMaxMenuItemWidth) / 2), vertical: AppSpacing.s6),
                     decoration: BoxDecoration(
                       color: background,
                       border: Border(bottom: BorderSide(color: Theme.of(context).dividerColor)),
@@ -211,6 +212,7 @@ class _AppMessageBanner extends StatelessWidget {
                           child: TextHtmlWidget(
                             text: banner.title,
                             style: TextStyle(color: foreground, fontSize: 14),
+                            textAlign: TextAlign.center,
                             overflow: TextOverflow.ellipsis,
                             maxLines: 2,
                             isSearch: false,

@@ -16,7 +16,7 @@ AppPopupMenuItem getMediaShareItem(BuildContext context, Media media) {
     child: Row(
       children: [
         const Icon(JwIcons.share),
-        const SizedBox(width: AppSpacing.s8),
+        const SizedBox(width: AppSpacing.s16),
         Text(i18n().action_share),
       ],
     ),
@@ -29,7 +29,7 @@ AppPopupMenuItem getMediaAddToHomeItem(BuildContext context, Media media) {
     child: Row(
       children: [
         const Icon(JwIcons.article),
-        const SizedBox(width: AppSpacing.s8),
+        const SizedBox(width: AppSpacing.s16),
         Text(i18n().widget_add_to_home),
       ],
     ),
@@ -42,7 +42,7 @@ AppPopupMenuItem getMediaAddPlaylistItem(BuildContext context, Media media) {
     child: Row(
       children: [
         const Icon(JwIcons.list_plus),
-        const SizedBox(width: AppSpacing.s8),
+        const SizedBox(width: AppSpacing.s16),
         Text(i18n().action_add_to_playlist),
       ],
     ),
@@ -57,7 +57,7 @@ AppPopupMenuItem getMediaFavoriteItem(Media media) {
     child: Row(
       children: [
         Icon(media.isFavoriteNotifier.value ? JwIcons.star_crossed : JwIcons.star),
-        const SizedBox(width: AppSpacing.s8),
+        const SizedBox(width: AppSpacing.s16),
         Text(media.isFavoriteNotifier.value ? i18n().action_favorites_remove : i18n().action_favorites_add),
       ],
     ),

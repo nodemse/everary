@@ -64,8 +64,8 @@ class _FeaturedRowState extends State<_FeaturedRow> {
   @override
   Widget build(BuildContext context) {
     final double padding = AppDimensions.getContentPadding();
-    final double width = EverarySettings().isNewDesign ? AppDimensions.itemWidth() : AppDimensions.itemHeight() * 1.78;
-    final double imageHeight = EverarySettings().isNewDesign ? AppDimensions.itemImageHeight() : AppDimensions.itemHeight();
+    final double width = AppDimensions.itemWidth();
+    final double imageHeight = AppDimensions.itemImageHeight();
 
     return ValueListenableBuilder<List<FeaturedItem>>(
       valueListenable: FeaturedService.featured,

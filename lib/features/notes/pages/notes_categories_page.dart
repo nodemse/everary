@@ -1,3 +1,5 @@
+import 'package:everary/shared/widgets/everary_ui.dart';
+import 'package:everary/features/notes/widgets/note_item_widget.dart';
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -7,8 +9,6 @@ import 'package:everary/app/shell/app_page.dart';
 import 'package:everary/app/shell/main_app_bar.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
-import 'package:everary/core/ui/fluent_theme.dart';
-import 'package:everary/core/utils/platform_utils.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/utils/format_utils.dart';
 import 'package:everary/core/utils/string_utils.dart';
@@ -56,17 +56,10 @@ class _NotesTagsPageState extends State<NotesTagsPage> {
     super.dispose();
   }
 
-  /// Retourne le nombre de colonnes selon la largeur d'écran
-  int _columnCount(double width) {
-    if (width >= 1800) return 4;
-    if (width >= 1200) return 3;
-    if (width >= 600) return 2;
-    return 1;
-  }
+  bool _sortByTitle = false;
 
   @override
   Widget build(BuildContext context) {
-    final double screenWidth = MediaQuery.of(context).size.width;
     final double contentpadding = AppDimensions.getContentPadding();
 
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
@@ -92,7 +85,7 @@ class _NotesTagsPageState extends State<NotesTagsPage> {
 
     final List<Note> currentNotes = notesController.getNotes();
     final List<Note> filteredNotes = searchQuery.isEmpty
-        ? currentNotes
+        ? List.of(currentNotes)
         : currentNotes.where((note) {
             final normalizedTitle = note.title != null ? normalize(note.title!) : '';
             final normalizedContent = note.content != null ? normalize(note.content!) : '';
@@ -100,7 +93,22 @@ class _NotesTagsPageState extends State<NotesTagsPage> {
                 normalizedContent.contains(normalizedQuery);
           }).toList();
 
-    final int columns = _columnCount(screenWidth);
+    if (_sortByTitle) {
+      filteredNotes.sort((a, b) => normalize(a.title ?? '').compareTo(normalize(b.title ?? '')));
+    }
+
+    // Les 4 catégories des notes les plus récentes, comme JW Library
+    final List<Tag> shownTags;
+    if (showAllCategories || searchQuery.isNotEmpty) {
+      shownTags = filteredTags;
+    } else {
+      final recent = <int>{};
+      for (final note in currentNotes) {
+        recent.addAll(note.tagsId);
+        if (recent.length >= 4) break;
+      }
+      shownTags = [for (final id in recent.take(4)) ...currentTags.where((t) => t.id == id)];
+    }
 
     // Squelettes : tant que les données ne sont pas lues (ou en mode debugForceSkeletons).
     final bool forceSkeletons = debugForceSkeletons.value;
@@ -139,7 +147,7 @@ class _NotesTagsPageState extends State<NotesTagsPage> {
           ),
         ],
       ),
-      body: RepaintBoundary(
+      body: CenteredMaxWidth(
         child: CustomScrollView(
           physics: const ClampingScrollPhysics(),
           slivers: [
@@ -153,8 +161,7 @@ class _NotesTagsPageState extends State<NotesTagsPage> {
                 bottom: AppSpacing.s16,
               ),
               child: TextField(
-                keyboardType: TextInputType.text,
-                style: isDesktop() ? const TextStyle(fontSize: 14) : null,
+                style: const TextStyle(fontSize: 16),
                 onChanged: (value) {
                   searchQuery = value;
                   _debounce?.cancel();
@@ -162,27 +169,20 @@ class _NotesTagsPageState extends State<NotesTagsPage> {
                     if (mounted) setState(() {});
                   });
                 },
-                // Desktop : même champ que la barre de recherche de l'appbar (Fluent)
-                decoration: isDesktop()
-                    ? fluentSearchDecoration(context, hint: i18n().search_bar_search, icon: JwIcons.magnifying_glass)
-                    : InputDecoration(
+                decoration: InputDecoration(
                   isDense: true,
-                  hintText: i18n().search_bar_search,
+                  hintText: 'Rechercher des notes et des catégories',
                   hintStyle: TextStyle(color: greyColor),
-                  prefixIcon: Icon(JwIcons.magnifying_glass, color: greyColor),
-                  contentPadding: const EdgeInsets.all(AppSpacing.s10),
-                  visualDensity: VisualDensity.compact,
-                  border: UnderlineInputBorder(
-                    borderSide: BorderSide(color: greyColor),
-                  ),
-                  enabledBorder: UnderlineInputBorder(
-                    borderSide: BorderSide(color: greyColor),
-                  ),
-                  focusedBorder: UnderlineInputBorder(
-                    borderSide: BorderSide(color: greyColor),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(4)),
+                  suffixIconConstraints: const BoxConstraints(),
+                  suffixIcon: Container(
+                    width: 40,
+                    height: 40,
+                    decoration: const BoxDecoration(color: Color(0xFF4A6DA7), borderRadius: BorderRadius.horizontal(right: Radius.circular(4))),
+                    child: const Icon(JwIcons.magnifying_glass, color: Colors.white, size: 20),
                   ),
                 ),
-                cursorColor: Theme.of(context).primaryColor,
               ),
             ),
           ),
@@ -199,87 +199,44 @@ class _NotesTagsPageState extends State<NotesTagsPage> {
           SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: contentpadding),
-              child: Wrap(
-                spacing: 6,
-                runSpacing: 6,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  ...(showAllCategories
-                          ? filteredTags
-                          : filteredTags.take(10))
-                      .map((category) {
-                    return ElevatedButton(
-                      onPressed: () async {
-                        await showPage(TagPage(tag: category));
-                      },
-                      style: ButtonStyle(
-                        minimumSize:
-                            WidgetStateProperty.all<Size>(const Size(0, 30)),
-                        padding:
-                            WidgetStateProperty.all<EdgeInsetsGeometry>(
-                          const EdgeInsets.symmetric(
-                              horizontal: AppSpacing.s15, vertical: 13),
-                        ),
-                        backgroundColor:
-                            WidgetStateProperty.all<Color>(
-                          isDark
-                              ? AppColors.grey333333
-                              : AppColors.greyD8D8D8,
-                        ),
-                        // Pastille ronde (le thème Fluent met 4px sur les boutons)
-                        shape: WidgetStateProperty.all<OutlinedBorder>(const StadiumBorder()),
-                      ),
-                      child: Text(
-                        category.name,
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: isDark
-                              ? AppColors.linkBlueDark
-                              : AppColors.linkBlueLight,
-                        ),
-                      ),
-                    );
-                  }),
-                  if (filteredTags.length > 10)
-                    TextButton(
-                      onPressed: () {
-                        setState(() {
-                          showAllCategories = !showAllCategories;
-                        });
-                      },
-                      style: ButtonStyle(
-                        minimumSize:
-                            WidgetStateProperty.all<Size>(const Size(0, 30)),
-                        padding:
-                            WidgetStateProperty.all<EdgeInsetsGeometry>(
-                          const EdgeInsets.symmetric(
-                              horizontal: AppSpacing.s10, vertical: 13),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            showAllCategories
-                                ? i18n().action_collapse
-                                : i18n().label_all_tags(
-                                    formatNumber(filteredTags.length)),
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                              color: Theme.of(context).primaryColor,
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [for (final category in shownTags) NoteTagPill(label: category.name, onTap: () => showPage(TagPage(tag: category)))],
+                  ),
+                  if (searchQuery.isEmpty && filteredTags.length > shownTags.length || showAllCategories)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 12),
+                      child: InkWell(
+                        onTap: () => setState(() => showAllCategories = !showAllCategories),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              showAllCategories ? i18n().action_collapse : 'Tout voir · ${i18n().label_all_tags(formatNumber(filteredTags.length)).replaceFirst(RegExp(r'^\D*(?=\d)'), '')}',
+                              style: TextStyle(fontSize: 14, color: Theme.of(context).primaryColor),
                             ),
-                          ),
-                          const SizedBox(width: AppSpacing.s4),
-                          Icon(
-                            showAllCategories
-                                ? Icons.expand_less
-                                : Icons.expand_more,
-                            size: 18,
-                            color: Theme.of(context).primaryColor,
-                          ),
-                        ],
+                            const SizedBox(width: AppSpacing.s4),
+                            Icon(showAllCategories ? Icons.expand_less : Icons.expand_more, size: 18, color: Theme.of(context).primaryColor),
+                          ],
+                        ),
                       ),
                     ),
+                  const Divider(height: 32),
+                  InkWell(
+                    onTap: () => setState(() => _sortByTitle = !_sortByTitle),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(JwIcons.arrows_up_down, size: 18, color: Theme.of(context).primaryColor),
+                        const SizedBox(width: 8),
+                        Text(_sortByTitle ? 'Titre' : 'Consultés récemment', style: TextStyle(fontSize: 15, color: Theme.of(context).primaryColor)),
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -287,52 +244,38 @@ class _NotesTagsPageState extends State<NotesTagsPage> {
 
           const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.s16)),
 
-          // ── Liste / Grille de notes (squelette : même grille de cartes de 260 px) ──
+          // ── Notes : une colonne, cartes à leur hauteur ──
           if (showNotesSkeleton)
             SliverPadding(
               padding: EdgeInsets.symmetric(horizontal: contentpadding),
-              sliver: SliverGrid(
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: columns,
-                  crossAxisSpacing: 8,
-                  mainAxisSpacing: 8,
-                  mainAxisExtent: 260,
-                ),
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) => NoteCardSkeleton(height: 260, index: index),
-                  childCount: columns * 3,
+              sliver: SliverList.builder(
+                itemCount: 4,
+                itemBuilder: (context, index) => Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: NoteCardSkeleton(height: 160, index: index),
                 ),
               ),
             )
           else
-          SliverPadding(
-            padding: EdgeInsets.symmetric(horizontal: contentpadding),
-            sliver: SliverGrid(
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: columns,
-                crossAxisSpacing: 8,
-                mainAxisSpacing: 8,
-                mainAxisExtent: 260,
-              ),
-              delegate: SliverChildBuilderDelegate(
-                (context, index) {
+            SliverPadding(
+              padding: EdgeInsets.fromLTRB(contentpadding, 0, contentpadding, contentpadding),
+              sliver: SliverList.builder(
+                itemCount: filteredNotes.length,
+                itemBuilder: (context, index) {
                   final note = filteredNotes[index];
-                  return KeepAliveNoteItem(
-                    key: ValueKey('note_${note.guid}'),
-                    note: note,
-                    onUpdated: () => setState(() {}),
-                    searchQuery: searchQuery,
-                    fixedHeight: 260,
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: KeepAliveNoteItem(
+                      key: ValueKey('note_${note.guid}'),
+                      note: note,
+                      onUpdated: () => setState(() {}),
+                      searchQuery: searchQuery,
+                      fullNote: true,
+                    ),
                   );
                 },
-                childCount: filteredNotes.length,
-                // Plus de keep-alive : seules les cartes visibles existent
-                addAutomaticKeepAlives: false,
-                addRepaintBoundaries: true,
-                addSemanticIndexes: false,
               ),
             ),
-          )
         ],
       ),
       ),

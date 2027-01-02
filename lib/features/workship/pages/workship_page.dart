@@ -53,7 +53,10 @@ import 'package:everary/shared/widgets/skeleton_widgets.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
 
 class WorkShipPage extends StatefulWidget {
-  const WorkShipPage({super.key});
+  /// Ouverte depuis l'accueil : page « Réunions » avec retour, comme JW Library.
+  final bool fromHome;
+
+  const WorkShipPage({super.key, this.fromHome = false});
 
   @override
   WorkShipPageState createState() => WorkShipPageState();
@@ -411,8 +414,8 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
 
     return AppPage(
       appBar: MainAppBar(
-        canPop: false,
-        title: i18n().navigation_workship,
+        canPop: widget.fromHome,
+        title: widget.fromHome ? i18n().pub_attributes_meetings : i18n().navigation_workship,
         subTitleWidget: ValueListenableBuilder(
           valueListenable: EverarySettings().workshipLanguage,
           builder: (context, value, child) {
@@ -437,6 +440,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
           ),
           IconTextButton(
             icon: const Icon(JwIcons.calendar_week),
+            inMenu: widget.fromHome,
             text: i18n().label_select_a_week,
             onPressed: (anchorContext) async {
               DateTime? selectedDay = await showMonthCalendarDialog(context, _dateOfMeetingValue.value);
@@ -452,11 +456,13 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
           IconTextButton(
             text: i18n().action_history,
             icon: const Icon(JwIcons.arrow_circular_left_clock),
+            inMenu: widget.fromHome,
             onPressed: (anchorContext) => HistoryDatabase().showHistoryDialog(context),
           ),
           IconTextButton(
             text: i18n().action_share,
             icon: const Icon(JwIcons.share),
+            inMenu: widget.fromHome,
             onPressed: (anchorContext) {
               final String uri = JwOrgUri.meetings(
                 wtlocale: EverarySettings().workshipLanguage.value.symbol,
@@ -486,21 +492,25 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
           IconTextButton(
             text: i18n().action_congregations,
             icon: const Icon(JwIcons.kingdom_hall),
+            inMenu: widget.fromHome,
             onPressed: (anchorContext) => showPage(CongregationsPage()),
           ),
           IconTextButton(
             text: i18n().action_meeting_management,
             icon: const Icon(JwIcons.calendar),
+            inMenu: widget.fromHome,
             onPressed: (anchorContext) {},
           ),
           IconTextButton(
             text: i18n().action_brothers_and_sisters,
             icon: const Icon(JwIcons.brother_sister),
+            inMenu: widget.fromHome,
             onPressed: (anchorContext) => showPage(BrothersAndSistersPage()),
           ),
           IconTextButton(
             text: i18n().action_attendants,
             icon: const Icon(JwIcons.brother),
+            inMenu: widget.fromHome,
             onPressed: (anchorContext) {
               showPage(AttendantsPage());
             },
@@ -560,6 +570,9 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
     );
   }
 
+  Color _linkColor(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark ? AppColors.linkBlueDark : AppColors.linkBlueLight;
+
   /// Sélecteur de semaine, gardé en haut de page : les flèches restent à portée pendant le défilement.
   Widget _weekSelector(BuildContext context) => Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -573,7 +586,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
                 refreshSelectedDay(newDate);
                 refreshMeetingsPubs(pubs: dayPubs, date: newDate);
               },
-              icon: Icon(JwIcons.chevron_left),
+              icon: Icon(JwIcons.chevron_left, color: _linkColor(context)),
             ),
             Expanded(
               child: TextButton(
@@ -591,7 +604,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
                 valueListenable: _dateOfMeetingValue,
                 builder: (context, value, _) => FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: Text(formatWeekRange(value), style: const TextStyle(fontSize: 14), maxLines: 1)),
+                    child: Text(formatWeekRange(value).replaceFirst(' • ', '\n· '), textAlign: TextAlign.center, style: TextStyle(fontSize: 16, height: 1.25, color: _linkColor(context)), maxLines: 2)),
               ),
               ),
             ),
@@ -604,7 +617,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
                 refreshSelectedDay(newDate);
                 refreshMeetingsPubs(pubs: dayPubs, date: newDate);
               },
-              icon: Icon(JwIcons.chevron_right),
+              icon: Icon(JwIcons.chevron_right, color: _linkColor(context)),
             ),
           ],
         );

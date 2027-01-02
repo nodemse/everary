@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:everary/core/utils/note_rich_text.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:intl/intl.dart';
 
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
@@ -50,9 +51,30 @@ Future<Map<String, dynamic>?> showNoteMenu(BuildContext context, Note note, Offs
         note.colorIndex = index;
         result = note.toMap();
       }),
+      const PopupMenuDivider(),
+      noteDatesMenuItem<String>(note),
     ],
   );
   return result;
+}
+
+/// Dates de modification et de création, au bas du menu comme dans JW Library.
+PopupMenuEntry<T> noteDatesMenuItem<T>(Note note) {
+  String date(BuildContext context, String? value) {
+    final parsed = value == null ? null : DateTime.tryParse(value);
+    return parsed == null ? '—' : DateFormat.yMMMMd(Localizations.localeOf(context).toString()).format(parsed.toLocal());
+  }
+
+  return PopupMenuItem<T>(
+    enabled: false,
+    height: 52,
+    child: Builder(
+      builder: (context) => Text(
+        'Date de modification : ${date(context, note.lastModified)}\nDate de création : ${date(context, note.created)}',
+        style: const TextStyle(fontSize: 12, height: 1.8, color: Color(0xFFAAAAAA)),
+      ),
+    ),
+  );
 }
 
 /// Grille des couleurs d'une note, en bas de ses menus. Le menu se ferme au choix.

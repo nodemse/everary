@@ -1,5 +1,4 @@
 import 'package:everary/features/home/widgets/home_section_title.dart';
-import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/shared/widgets/skeleton_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,10 +14,17 @@ import 'package:everary/features/study/reading_plan_page.dart';
 import 'package:everary/features/study/study_stats_page.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
-import 'package:everary/shared/widgets/empty_message.dart';
 import 'package:everary/shared/widgets/everary_ui.dart';
+import 'package:everary/shared/widgets/jw_card_grid.dart';
 
 typedef _Recent = ({String title, String subtitle, IconData icon, VoidCallback open});
+
+List<_Recent> get _studyTools => [
+  (title: i18n().rp_title, subtitle: i18n().rp_subtitle, icon: JwIcons.bible, open: () => showPage(const ReadingPlanPage())),
+  (title: i18n().plan_title, subtitle: i18n().plan_subtitle, icon: JwIcons.checklist, open: () => showPage(const CollectionsPage(plans: true))),
+  (title: i18n().mem_title, subtitle: i18n().mem_subtitle, icon: JwIcons.star, open: () => showPage(const MemorizePage())),
+  (title: i18n().stats_title, subtitle: i18n().stats_subtitle, icon: JwIcons.chart_graph, open: () => showPage(const StudyStatsPage())),
+];
 
 /// « Étude personnelle » sur la page Personnel : seulement ce qui a été vu ou fait en dernier.
 class StudySection extends StatefulWidget {
@@ -101,25 +107,25 @@ class _StudySectionState extends State<StudySection> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         // Même en-tête que « Notes et Catégories »
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: AppSpacing.s8),
-          child: InkWell(
-            onTap: () => showPage(const StudyPage()),
-            child: Row(
-              children: [
-                Flexible(
-                  child: Text(i18n().study_section, style: tabSectionTitleStyle(context)),
-                ),
-                const SizedBox(width: AppSpacing.s8),
-                Icon(JwIcons.chevron_right, color: tabSectionChevronColor(context), size: 24),
-              ],
-            ),
-          ),
+        TabSectionHeader(title: i18n().study_section, onSeeAll: () => showPage(const StudyPage())),
+        const SizedBox(height: AppSpacing.s8),
+        JwCardGrid(
+          children: [
+            for (final tool in _studyTools) JwMenuCard(icon: tool.icon, title: tool.title, subtitle: tool.subtitle, onTap: tool.open),
+          ],
         ),
-        if (!_loaded) TileSkeletons(box: EverarySettings().isNewDesign ? AppDimensions.thumbnailSize() : 46),
-        if (_loaded && _recent.isEmpty) buildEmptyMessage(context, JwIcons.bible, i18n().study_empty),
-        for (final item in _recent)
-          EveraryTile(dense: true, padding: const EdgeInsets.symmetric(vertical: AppSpacing.s8), title: item.title, subtitle: item.subtitle, icon: item.icon, onTap: item.open),
+        // En dessous : ce qui a été vu ou fait en dernier
+        if (!_loaded) TileSkeletons(box: AppDimensions.thumbnailSize()),
+        if (_recent.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.s16),
+          const Text('Reprendre', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          const SizedBox(height: AppSpacing.s8),
+          JwCardGrid(
+            children: [
+              for (final item in _recent) JwMenuCard(icon: item.icon, title: item.title, subtitle: item.subtitle, onTap: item.open),
+            ],
+          ),
+        ],
       ],
     );
   }
@@ -136,10 +142,7 @@ class StudyPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.s8),
         children: [
-          EveraryTile(title: i18n().rp_title, subtitle: i18n().rp_subtitle, icon: JwIcons.bible, onTap: () => showPage(const ReadingPlanPage())),
-          EveraryTile(title: i18n().plan_title, subtitle: i18n().plan_subtitle, icon: JwIcons.checklist, onTap: () => showPage(const CollectionsPage(plans: true))),
-          EveraryTile(title: i18n().mem_title, subtitle: i18n().mem_subtitle, icon: JwIcons.star, onTap: () => showPage(const MemorizePage())),
-          EveraryTile(title: i18n().stats_title, subtitle: i18n().stats_subtitle, icon: JwIcons.chart_graph, onTap: () => showPage(const StudyStatsPage())),
+          for (final tool in _studyTools) EveraryTile(title: tool.title, subtitle: tool.subtitle, icon: tool.icon, onTap: tool.open),
         ],
       ),
     );
@@ -192,32 +195,20 @@ class _CollectionsSectionState extends State<CollectionsSection> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         // Même en-tête que « Notes et Catégories », avec l'ajout direct
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Flexible(
-              child: InkWell(
-                onTap: () => showPage(const CollectionsPage()),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(child: Text(i18n().col_title, style: tabSectionTitleStyle(context))),
-                    const SizedBox(width: AppSpacing.s8),
-                    Icon(JwIcons.chevron_right, color: tabSectionChevronColor(context), size: 24),
-                  ],
-                ),
-              ),
-            ),
+        TabSectionHeader(
+          title: i18n().col_title,
+          onSeeAll: () => showPage(const CollectionsPage()),
+          actions: [
             IconButton(
               tooltip: i18n().col_new,
-              icon: Icon(JwIcons.plus, color: Theme.of(context).primaryColor, size: 25),
+              icon: Icon(JwIcons.plus, color: Theme.of(context).primaryColor, size: 22),
               onPressed: () => createCollection(context),
             ),
           ],
         ),
-        if (!_loaded) TileSkeletons(box: EverarySettings().isNewDesign ? AppDimensions.thumbnailSize() : 46, count: 1),
+        if (!_loaded) TileSkeletons(box: AppDimensions.thumbnailSize(), count: 1),
         if (_loaded && _collections.isEmpty)
-          buildEmptyMessage(context, JwIcons.checklist, i18n().col_empty)
+          EmptySection(message: i18n().col_empty, label: i18n().col_new, icon: JwIcons.plus, onPressed: () => createCollection(context))
         else
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.s8),

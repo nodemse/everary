@@ -269,6 +269,7 @@ class _HomeAppBarState extends State<HomeAppBar> {
         return AppSearchBar(
           key: ValueKey('$locale-$themeMode-$brightness'),
           isAppSearch: true,
+          searchInMenu: true,
           listenToSearchShortcut: true, // Ctrl + F
           canPop: false,
           closeOnSearch: true,
@@ -327,38 +328,55 @@ class _HomeAppBarState extends State<HomeAppBar> {
             },
           ),
           additionalActions: [
+            // Ordre de JW Library : Langues, Actualiser, Nouvelle fenêtre | Consultés récemment, Paramètres
             IconTextButton(
-              icon: const Icon(JwIcons.arrow_circular_left_clock),
-              onPressed: onOpenHistory,
-            ),
-            if (isDesktop())
-              IconTextButton(
-                icon: const Icon(JwIcons.arrows_circular),
-                onPressed: onRefresh,
-              ),
-            IconTextButton(
+              alsoInMenu: true,
+              menuOrder: 1,
               icon: const Icon(JwIcons.language),
               onPressed: onOpenLanguageDialog,
               text: i18n().action_languages,
             ),
+            if (isDesktop())
+              IconTextButton(
+                inMenu: true,
+                menuOrder: 2,
+                icon: const Icon(JwIcons.arrows_circular),
+                text: 'Actualiser',
+                onPressed: onRefresh,
+              ),
+            if (IconTextButton.canOpenWindow) IconTextButton.newWindow(menuOrder: 3),
+            IconTextButton(
+              inMenu: true,
+              menuOrder: 10,
+              dividerBefore: true,
+              icon: const Icon(JwIcons.arrow_circular_left_clock),
+              text: 'Consultés récemment',
+              onPressed: onOpenHistory,
+            ),
+            IconTextButton(
+              alsoInMenu: true,
+              menuOrder: 11,
+              icon: const Icon(JwIcons.gear),
+              onPressed: onOpenSettings,
+              text: i18n().action_settings,
+            ),
             if (isMobile())
               IconTextButton(
+                inMenu: true,
                 icon: const Icon(JwIcons.qr_code),
                 onPressed: onOpenQrScanner,
                 text: i18n().action_scan_qr_code,
               ),
             IconTextButton(
+              inMenu: true,
+              dividerBefore: true,
               icon: const Icon(JwIcons.questions_answers),
               onPressed: onOpenBugsSuggestions,
               text: i18n().settings_suggestions,
             ),
-            IconTextButton(
-              icon: const Icon(JwIcons.gear),
-              onPressed: onOpenSettings,
-              text: i18n().action_settings,
-            ),
             if (kDebugMode)
               IconTextButton(
+                inMenu: true,
                 icon: const Icon(Icons.view_quilt),
                 text: 'Skeletons',
                 isSwitch: forceSkeletons,

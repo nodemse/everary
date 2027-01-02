@@ -324,12 +324,13 @@ Future<void> showPublicationShareDialog(BuildContext context, Publication pub) {
               label: _kPublication,
               subtitle: _joinInfo('JWPUB', pub.size),
               onTap: () async {
-                final file = await jwpubZip(pub);
-                if (file == null) {
+                final result = await jwpubForSharing(pub);
+                if (result == null) {
                   showBottomMessage('Impossible de créer le fichier JWPUB');
                   return;
                 }
-                await SharePlus.instance.share(ShareParams(title: pub.getTitle(), files: [XFile(file.path)]));
+                if (!result.signed) showBottomMessage('Fichier JWPUB partagé sans signature officielle');
+                await SharePlus.instance.share(ShareParams(title: pub.getTitle(), files: [XFile(result.file.path)]));
               },
             ),
           ]

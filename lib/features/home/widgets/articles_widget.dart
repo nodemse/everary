@@ -937,12 +937,7 @@ class _LanguageButtonWidget extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(AppSpacing.s6),
             color: Colors.black.withValues(alpha: 0.1),
-            child: EverarySettings().isNewDesign
-                ? Icon(JwIcons.language, color: color)
-                : Text(
-                    mepsLanguage.vernacularName ?? mepsLanguage.englishName ?? '',
-                    style: TextStyle(color: color, fontWeight: FontWeight.bold),
-                  ),
+            child: Icon(JwIcons.language, color: color),
           ),
         ),
       ),

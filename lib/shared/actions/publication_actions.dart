@@ -22,7 +22,7 @@ AppPopupMenuItem getPubAddToHomeItem(BuildContext context, Publication publicati
     child: Row(
       children: [
         const Icon(JwIcons.article),
-        const SizedBox(width: AppSpacing.s8),
+        const SizedBox(width: AppSpacing.s16),
         Text(i18n().widget_add_to_home),
       ],
     ),
@@ -35,7 +35,7 @@ AppPopupMenuItem getPubShareItem(BuildContext context, Publication publication) 
     child: Row(
       children: [
         const Icon(JwIcons.share),
-        const SizedBox(width: AppSpacing.s8),
+        const SizedBox(width: AppSpacing.s16),
         Text(i18n().action_share),
       ],
     ),
@@ -48,7 +48,7 @@ AppPopupMenuItem getPubLanguagesItem(BuildContext context, String title, Publica
     child: Row(
       children: [
         const Icon(JwIcons.language),
-        const SizedBox(width: AppSpacing.s8),
+        const SizedBox(width: AppSpacing.s16),
         Text(title),
       ],
     ),
@@ -64,7 +64,7 @@ AppPopupMenuItem getPubFavoriteItem(Publication pub) {
         return Row(
           children: [
             Icon(isFavorite ? JwIcons.star_crossed : JwIcons.star),
-            const SizedBox(width: AppSpacing.s8),
+            const SizedBox(width: AppSpacing.s16),
             Text(isFavorite ? i18n().action_favorites_remove : i18n().action_favorites_add)
           ],
         );
@@ -89,7 +89,7 @@ AppPopupMenuItem getPubDownloadItem(BuildContext context, Publication publicatio
       children: [
         publication.isDownloadedNotifier.value ? Icon(JwIcons.trash) : Icon(JwIcons.cloud_arrow_down),
         SizedBox(width: AppSpacing.s8),
-        publication.isDownloadedNotifier.value ? Text(i18n().action_delete_publication) : Text(i18n().action_download),
+        publication.isDownloadedNotifier.value ? const Text('Supprimer le téléchargement') : Text(i18n().action_download),
       ],
     ),
     onTap: () async {

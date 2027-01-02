@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/everary_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -114,7 +115,8 @@ class _TagPageState extends State<TagPage> {
           ),
         ],
       ),
-      body: showSkeleton
+      body: CenteredMaxWidth(
+        child: showSkeleton
           ? ListView.builder(
               physics: const ClampingScrollPhysics(),
               padding: EdgeInsets.all(contentPadding),
@@ -125,6 +127,16 @@ class _TagPageState extends State<TagPage> {
               ),
             )
           : ReorderableListView.builder(
+        header: Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(_tag.name, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
+              Text(i18n().label_tag_notes(filteredNotes.length), style: const TextStyle(fontSize: 14)),
+            ],
+          ),
+        ),
         // On passe la liste actuelle à la fonction de reorder pour éviter les décalages
         onReorder: (oldIdx, newIdx) => _onReorder(oldIdx, newIdx, filteredNotes),
         physics: const ClampingScrollPhysics(),
@@ -145,7 +157,7 @@ class _TagPageState extends State<TagPage> {
             index: index,
             enabled: isDesktop(),
             child: Padding(
-              padding: EdgeInsets.only(top: index == 0 ? 0 : 10),
+              padding: EdgeInsets.only(top: index == 0 ? 0 : 6),
               child: KeepAliveNoteItem(
                 note: note,
                 tag: _tag,
@@ -156,6 +168,7 @@ class _TagPageState extends State<TagPage> {
             ),
           );
         },
+      ),
       ),
     );
   }

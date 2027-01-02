@@ -1288,6 +1288,21 @@ class UserdataDatabase {
     }
   }
 
+  Future<void> deleteInputFields(Document document, List<String> tags) async {
+    try {
+      final int? locationId = await insertLocationWithItem(document: document, language: false);
+      await database.delete(
+        'InputField',
+        where: 'LocationId = ? AND TextTag IN (${List.filled(tags.length, '?').join(',')})',
+        whereArgs: [locationId, ...tags],
+      );
+      studyChanges.value++;
+    }
+    catch (e) {
+      AppLogger.logger.e('Erreur dans deleteInputFields', error: e);
+    }
+  }
+
   Future<void> updateOrInsertInputField(Document document, String tag, String value) async {
     try {
       // Étape 1 : Obtenir ou insérer le LocationId via insertLocation

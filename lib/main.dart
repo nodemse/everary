@@ -77,7 +77,8 @@ Future<void> main(List<String> args) async {
   await _handleNotificationLaunch();
 
   // Windows / Linux : fichier .jwpub / .jwlibrary / .jwlplaylist / .everary ouvert avec l'app (double-clic, « Ouvrir avec »)
-  if (isDesktop() && args.isNotEmpty) DeeplinkService().handleLaunchArguments(args);
+  final fileArgs = args.where((a) => a != '--new-window').toList();
+  if (isDesktop() && fileArgs.isNotEmpty) DeeplinkService().handleLaunchArguments(fileArgs);
 
   // SecondaryDisplayHost affiche la fenêtre du second écran (même moteur / même isolate).
   final Widget app = SecondaryDisplayHost(child: EveraryApp(key: GlobalKeyService.everaryAppKey));

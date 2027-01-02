@@ -2,7 +2,7 @@
 //
 // Item de PopupMenu "icône + texte".
 //  - Mobile : exactement l'ancien rendu (PopupMenuItem + ListTile).
-//  - Desktop : item compact Fluent (32px), survol arrondi inséré dans le menu.
+//  - Desktop : comme JW Library (lignes de 48px, texte 16, icônes couleur du texte).
 //
 // Usage : remplace
 //   PopupMenuItem(onTap: ..., child: ListTile(leading: Icon(x), title: Text('..'), contentPadding: EdgeInsets.zero))
@@ -69,7 +69,7 @@ class FluentPopupMenuItem<T> extends PopupMenuEntry<T> {
   });
 
   @override
-  double get height => 32;
+  double get height => 48;
 
   @override
   bool represents(T? value) => value == this.value;
@@ -90,11 +90,11 @@ class _FluentPopupMenuItemState<T> extends State<FluentPopupMenuItem<T>> {
   @override
   Widget build(BuildContext context) {
     final FluentColors c = FluentColors.of(context);
-    final Color iconColor = widget.iconColor ?? Theme.of(context).primaryColor;
+    final Color iconColor = widget.iconColor ?? c.text;
     final bool highlighted = widget.enabled && (_hovered || _focused);
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+      padding: EdgeInsets.zero,
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(
@@ -102,32 +102,30 @@ class _FluentPopupMenuItemState<T> extends State<FluentPopupMenuItem<T>> {
           // le survol est dessiné une seule fois, ci-dessous, sur toute la largeur de l'élément.
           overlayColor: const WidgetStatePropertyAll<Color>(Colors.transparent),
           splashFactory: NoSplash.splashFactory,
-          borderRadius: BorderRadius.circular(FluentRadius.control),
           onHover: (value) => setState(() => _hovered = value),
           onFocusChange: (value) => setState(() => _focused = value),
           onTap: widget.enabled ? _handleTap : null,
           child: Container(
             // double.infinity : toute la largeur du menu, même si un autre élément est plus large
             width: double.infinity,
-            constraints: const BoxConstraints(minHeight: 30),
-            padding: const EdgeInsets.symmetric(horizontal: 10),
+            constraints: const BoxConstraints(minHeight: 48, minWidth: 260),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             decoration: BoxDecoration(
               color: highlighted ? Theme.of(context).hoverColor : Colors.transparent,
-              borderRadius: BorderRadius.circular(FluentRadius.control),
             ),
             alignment: AlignmentDirectional.centerStart,
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (widget.icon != null) ...[
-                  Icon(widget.icon, size: 16, color: widget.enabled ? iconColor : c.textDisabled),
-                  const SizedBox(width: 12),
+                  Icon(widget.icon, size: 20, color: widget.enabled ? iconColor : c.textDisabled),
+                  const SizedBox(width: 16),
                 ],
                 Flexible(
                   child: Text(
                     widget.title,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 14, color: widget.enabled ? c.text : c.textDisabled),
+                    style: TextStyle(fontSize: 16, color: widget.enabled ? c.text : c.textDisabled),
                   ),
                 ),
               ],
@@ -141,8 +139,8 @@ class _FluentPopupMenuItemState<T> extends State<FluentPopupMenuItem<T>> {
 
 /// Remplaçant direct de `PopupMenuItem` (mêmes paramètres) :
 ///  - mobile : strictement identique à PopupMenuItem ;
-///  - desktop : hauteur 32px, marges réduites, et si l'enfant est un ListTile (icône + texte),
-///    il est compacté (icône 16px, texte 14px, hauteur 32px).
+///  - desktop : hauteur 48px, et si l'enfant est un ListTile (icône + texte),
+///    il prend les mesures de JW Library (icône 20px, texte 16px).
 class AppPopupMenuItem<T> extends PopupMenuItem<T> {
   AppPopupMenuItem({
     super.key,
@@ -156,26 +154,25 @@ class AppPopupMenuItem<T> extends PopupMenuItem<T> {
     EdgeInsets? padding,
     required Widget? child,
   }) : super(
-          height: height ?? (isDesktop() ? 32 : kMinInteractiveDimension),
-          padding: padding ?? (isDesktop() ? const EdgeInsets.symmetric(horizontal: 12) : null),
+          height: height ?? (isDesktop() ? 48 : kMinInteractiveDimension),
+          padding: padding ?? (isDesktop() ? const EdgeInsets.symmetric(horizontal: 16) : null),
           child: child == null ? null : (isDesktop() ? _compactMenuChild(child) : child),
         );
 }
 
 Widget _compactMenuChild(Widget child) {
   return IconTheme.merge(
-    data: const IconThemeData(size: 16),
+    data: const IconThemeData(size: 20),
     child: ListTileTheme(
       data: const ListTileThemeData(
-        dense: true,
-        minTileHeight: 32,
+        minTileHeight: 48,
         minVerticalPadding: 0,
-        minLeadingWidth: 16,
-        horizontalTitleGap: 12,
+        minLeadingWidth: 20,
+        horizontalTitleGap: 16,
         contentPadding: EdgeInsets.zero,
-        titleTextStyle: TextStyle(fontSize: 14),
+        titleTextStyle: TextStyle(fontFamily: 'NotoSans', fontSize: 16),
       ),
-      child: DefaultTextStyle.merge(style: const TextStyle(fontSize: 14), child: child),
+      child: DefaultTextStyle.merge(style: const TextStyle(fontSize: 16), child: child),
     ),
   );
 }

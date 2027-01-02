@@ -268,28 +268,16 @@ class _DailyTextDateHeader extends StatelessWidget {
 
   Widget _row(BuildContext context, MepsLanguage language) {
     final locale = language.getSafeLocale();
-    // Nouveau design : date, calendrier et flèche dans la même couleur « lien ».
-    final Color? linkColor = EverarySettings().isNewDesign
-        ? (Theme.of(context).brightness == Brightness.dark ? AppColors.linkBlueDark : AppColors.linkBlueLight)
-        : null;
+    final Color linkColor = Theme.of(context).brightness == Brightness.dark ? AppColors.linkBlueDark : AppColors.linkBlueLight;
+    final DateTime now = DateTime.now();
+    String date = capitalize(DateFormat('EEEE d MMMM', locale.languageCode).format(now));
+    // Le français écrit « 1er janvier »
+    if (locale.languageCode == 'fr' && now.day == 1) date = date.replaceFirst(' 1 ', ' 1er ');
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Icon(JwIcons.calendar, size: 24, color: linkColor),
-        const SizedBox(width: AppSpacing.s8),
-        Text(
-          capitalize(DateFormat('EEEE d MMMM', locale.languageCode).format(DateTime.now())),
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            // Nouveau design : date en couleur « lien », comme les titres des publications.
-            color: linkColor ?? Theme.of(context).primaryColor,
-          ),
-        ),
-        const SizedBox(width: AppSpacing.s4),
-        Icon(JwIcons.chevron_right, size: 24, color: linkColor),
-      ],
+    return Text(
+      '${i18n().home_daily} · $date',
+      textAlign: TextAlign.center,
+      style: TextStyle(fontSize: 15, color: linkColor),
     );
   }
 }

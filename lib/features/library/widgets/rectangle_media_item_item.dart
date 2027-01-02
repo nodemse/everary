@@ -1,9 +1,10 @@
+import 'package:everary/shared/widgets/media_download_button.dart';
+import 'package:everary/shared/widgets/download_status_line.dart';
 import 'package:everary/shared/widgets/media_duration_badge.dart';
 import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:everary/features/settings/personalization.dart';
 import 'package:everary/features/library/widgets/rectangle_publication_item.dart' show ThumbnailRow;
 import 'package:material_ui/material_ui.dart';
-import 'package:everary/app/services/config/settings_service.dart';
 import 'package:provider/provider.dart';
 
 import 'package:everary/core/ui/app_colors.dart';
@@ -94,7 +95,7 @@ class RectangleMediaItemItem extends StatelessWidget {
             child: IconButton(
               padding: EdgeInsets.zero,
               onPressed: () => media.updateAvailable ? media.cancelUpdate(context) : media.cancelDownload(context),
-              icon: Icon(JwIcons.x, color: greyColor, size: 20),
+              icon: DownloadCancelSpinner(media: media, color: greyColor),
             ),
           );
         }
@@ -214,8 +215,8 @@ class RectangleMediaItemItem extends StatelessWidget {
     final bool isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
     // Simplifie le calcul de la couleur de fond
-    final bool jw = EverarySettings().isNewDesign;
-    final Color itemBackgroundColor = backgroundColor ?? (jw ? Colors.transparent : (isDarkMode ? AppColors.grey292929 : AppColors.white));
+    
+    final Color itemBackgroundColor = backgroundColor ?? (Colors.transparent);
     final Color jwTitleColor = isDarkMode ? AppColors.linkBlueDark : AppColors.linkBlueLight;
     final Color subtitleColor = isDarkMode ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B;
     final Color greyColor = isDarkMode ? AppColors.grey8E8E8E : AppColors.grey757575;
@@ -238,7 +239,7 @@ class RectangleMediaItemItem extends StatelessWidget {
                 children: [
                   row.thumbnail(
                     ClipRRect(
-                        borderRadius: BorderRadius.circular(jw ? kRoundedBorderRadius : 0),
+                        borderRadius: BorderRadius.circular(kRoundedBorderRadius),
                         child: ImageCachedWidget(
                           imageUrl: imageUrl,
                           icon: media is Audio ? JwIcons.headphones__simple : JwIcons.video,
@@ -273,15 +274,20 @@ class RectangleMediaItemItem extends StatelessWidget {
                             style: TextStyle(
                               height: 1.2,
                               fontSize: 14,
-                              color: jw ? jwTitleColor : Theme.of(context).secondaryHeaderColor,
+                              color: jwTitleColor,
                             ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           ),
                           const Spacer(),
-                          if (Personalization.showYearSymbol) Text(
-                            '${formatYear(formatDateTime(media.lastModified ?? media.firstPublished.toString()).year)} · ${media.keySymbol}',
-                            style: TextStyle(fontSize: 11, color: subtitleColor, height: 1.2),
+                          DownloadStatusLine.media(
+                            media,
+                            fontSize: 11,
+                            showFavorite: !favorite,
+                            details: [
+                              formatDuration(media.duration),
+                              if (Personalization.showYearSymbol) '${formatYear(formatDateTime(media.lastModified ?? media.firstPublished.toString()).year)} · ${media.keySymbol}',
+                            ],
                           ),
                         ],
                       ),
@@ -296,14 +302,14 @@ class RectangleMediaItemItem extends StatelessWidget {
               PositionedDirectional(
                 top: 0,
                 start: 0,
-                child: MediaDurationBadge(label: formatDuration(media.duration), audio: media is Audio),
+                child: MediaDurationBadge(label: '', audio: media is Audio),
               ),
 
               // Menu contextuel
               buildPopupMenu(context, greyColor),
 
-              // Bouton dynamique
-              buildDynamicButton(greyColor, favorite: favorite),
+              // Télécharger / annuler / mettre à jour, sous le « ⋯ » comme JW Library
+              buildDynamicButton(greyColor, favorite: favorite, showSizeLabel: false),
               
               // Indicateur de note
               buildNoteIndicator(context),

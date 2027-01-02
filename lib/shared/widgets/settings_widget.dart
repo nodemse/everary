@@ -51,22 +51,30 @@ class _FlashState extends State<_Flash> {
       );
 }
 
+/// Titre de section comme JW Library : un filet, puis le titre en gras (en minuscules).
 class SettingsSectionHeader extends StatelessWidget {
   final String title;
+  final bool divider;
 
-  const SettingsSectionHeader(this.title, {super.key});
+  const SettingsSectionHeader(this.title, {super.key, this.divider = true});
+
+  /// « ÉCRAN ARRIÈRE » → « Écran arrière » (les titres traduits sont en majuscules).
+  static String sentenceCase(String title) {
+    if (title.length < 2 || title != title.toUpperCase()) return title;
+    return (title[0] + title.substring(1).toLowerCase()).replaceAll(RegExp(r'\bjw\b', caseSensitive: false), 'JW');
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.s8),
-      child: Text(
-        title,
-        style: TextStyle(
-          fontWeight: FontWeight.bold,
-          color: Theme.of(context).primaryColor,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (divider) const Divider(height: 33),
+        Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.s8),
+          child: Text(sentenceCase(title), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
         ),
-      ),
+      ],
     );
   }
 }

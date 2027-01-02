@@ -4,7 +4,6 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/shared/widgets/image_cached_widget.dart';
-import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/features/home/widgets/home_section_title.dart';
 import 'package:flutter/services.dart';
 
@@ -284,7 +283,7 @@ class HomeFavoriteItemWidget extends StatelessWidget {
               Stack(
                 children: [
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(EverarySettings().isNewDesign ? kRoundedBorderRadius : AppRadius.r2),
+                    borderRadius: BorderRadius.circular(kRoundedBorderRadius),
                     child: isDocument
                         ? FavoriteDocumentCover(
                             item: item,

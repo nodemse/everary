@@ -1209,7 +1209,7 @@ body.cc-theme--light .toolbar {
 }
 
 body.cc-theme--dark .toolbar {
-    background-color: #424242;
+    background-color: #292929;
 }
 
 .toolbar-button {
@@ -1239,7 +1239,7 @@ body.cc-theme--light .toolbar-button:hover {
 }
 
 body.cc-theme--dark .toolbar-button:hover {
-    --toolbar-button-hover: #606060;
+    --toolbar-button-hover: rgba(255, 255, 255, 0.1);
 }
 
 
@@ -1355,13 +1355,13 @@ textarea {
 .cc-theme--light .note-red       { background-color: #ffd6d6; }
 .cc-theme--light .note-brown     { background-color: #F2E0CE; }
 
-.cc-theme--dark .note-gray      { background-color: #292929; }
-.cc-theme--dark .note-yellow    { background-color: #49400e; }
-.cc-theme--dark .note-green     { background-color: #233315; }
-.cc-theme--dark .note-blue      { background-color: #203646; }
-.cc-theme--dark .note-pink      { background-color: #401f2c; }
-.cc-theme--dark .note-orange    { background-color: #49290e; }
-.cc-theme--dark .note-purple    { background-color: #2d2438; }
+.cc-theme--dark .note-gray      { background-color: #3c3c3c; }
+.cc-theme--dark .note-yellow    { background-color: #4d3d00; }
+.cc-theme--dark .note-green     { background-color: #224d00; }
+.cc-theme--dark .note-blue      { background-color: #003d59; }
+.cc-theme--dark .note-pink      { background-color: #590224; }
+.cc-theme--dark .note-orange    { background-color: #592400; }
+.cc-theme--dark .note-purple    { background-color: #2a1048; }
 .cc-theme--dark .note-red       { background-color: #441a1a; }
 .cc-theme--dark .note-brown     { background-color: #382c18; }
 
@@ -2011,17 +2011,17 @@ body.jw-new-design {
     --title-color: #121212;
 }
 
-/* Thème sombre : fenêtres, barre latérale et bottom sheet partagent le même gris (#1E1E1E),
-   un cran plus clair que la page (#121212) pour bien se distinguer d'elle. */
+/* Thème sombre : fenêtres, barre latérale et bottom sheet ont le même fond que la page (#121212),
+   comme JW Library : seul un filet les sépare. */
 body.jw-new-design.cc-theme--dark {
-    --dialog-header-bg: #1e1e1e;
-    --dialog-header-bg-active: #2a2a2a; /* fenêtre active : en-tête légèrement plus clair */
-    --dialog-bg: #1e1e1e;
+    --dialog-header-bg: #121212;
+    --dialog-header-bg-active: #121212;
+    --dialog-bg: #121212;
     --title-color: #ffffff;
 }
 
 body.jw-new-design.cc-theme--dark .universal-dialog-window.is-sidebar {
-    background: #1e1e1e;
+    background: #121212;
 }
 
 /* Cadre : trait gris à gauche de la barre latérale */
@@ -2030,7 +2030,7 @@ body.jw-new-design .universal-dialog-window.is-sidebar {
     background: var(--dialog-bg);
 }
 body.jw-new-design.cc-theme--dark .universal-dialog-window.is-sidebar {
-    border-left-color: #3c3c3c;
+    border-left-color: #5a5a5a;
 }
 
 /* En-tête : fond de page, trait fin dessous, titre centré, croix à droite */
@@ -2239,11 +2239,11 @@ body.cc-theme--dark .universal-dialog-window.is-docked {
     box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.7) !important;
 }
 
-/* Nouveau design, thème sombre : la feuille est un cran plus claire que la page (#121212) */
+/* Thème sombre : la feuille a le fond de la page, un filet et une ombre la détachent */
 body.jw-new-design.cc-theme--dark .universal-dialog-window.is-docked {
-    --dialog-header-bg: #1e1e1e;
-    --dialog-header-bg-active: #2a2a2a;
-    --dialog-bg: #1e1e1e;
+    --dialog-header-bg: #121212;
+    --dialog-header-bg-active: #121212;
+    --dialog-bg: #121212;
 }
 
 /* L'en-tête de l'article reprend le fond de la feuille (plus de zone transparente) */
@@ -2409,3 +2409,53 @@ ruby.il > rt {
 article:not(.showRuby):not(.pub-int) ruby.il > rt {
     display: none;
 }
+
+/* Volet d'étude commandé depuis la barre du haut : pas de bouton flottant */
+body.study-in-appbar .study-fab { display: none !important; }
+
+/* Colonne de lecture centrée (760 px de texte), comme JW Library */
+body.study-in-appbar #article-left,
+body.study-in-appbar #article-center,
+body.study-in-appbar #article-right { max-width: min(856px, 100%); margin-left: auto !important; margin-right: auto !important; }
+
+/* En-tête du volet d'étude : titre, référence dessous, sans le losange */
+.dialog-title-text[data-sub] { display: block !important; text-align: center; line-height: 1.25; }
+.dialog-title-text[data-sub]::after { content: attr(data-sub); display: block; font-size: 12px; opacity: .75; }
+.dialog-header-zone:has(.dialog-title-text[data-sub]) .dialog-btn-home { display: none !important; }
+
+/* Bas de document (publication, précédent, suivant) */
+.doc-footer { box-sizing: border-box; max-width: 800px; margin: 0 auto; padding: 8px 20px 96px; user-select: none; -webkit-user-select: none; font-family: 'NotoSans', 'Noto Sans', sans-serif; }
+.doc-footer button { font-family: inherit; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.doc-footer-head { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+.doc-footer-head::before, .doc-footer-head::after { content: ''; flex: 1 1 24px; height: 1px; background: var(--doc-footer-line); }
+.doc-footer-publication { flex: 0 1 auto; border: none; padding: 4px 10px; font-size: 14px; color: var(--doc-footer-link); }
+.doc-footer-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.doc-footer-card { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 9px 14px; border: 1px solid var(--doc-footer-line); border-radius: 4px; color: var(--doc-footer-text); text-align: start; }
+.doc-footer-card.next { justify-content: flex-end; text-align: end; }
+.doc-footer-card .jwf-jw-icons-all { font-size: 18px; }
+.doc-footer-text { display: flex; flex-direction: column; min-width: 0; }
+.doc-footer-label { font-size: 12px; }
+.doc-footer-title { font-size: 14px; color: var(--doc-footer-link); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.cc-theme--dark { --doc-footer-line: #333333; --doc-footer-link: #98bdee; --doc-footer-text: #dddddd; }
+body.cc-theme--light { --doc-footer-line: #d8d8d8; --doc-footer-link: #3b5a8f; --doc-footer-text: #333333; }
+
+/* Vidéo dans le volet « Référence » */
+.ref-media-header { display: flex; align-items: center; gap: 12px; padding: 8px; cursor: pointer; }
+.ref-media-header img { width: 40px; height: 40px; object-fit: cover; }
+.ref-media-header span { color: #8cabe8; font-size: 14px; }
+.ref-media-stage { position: relative; background: #000; color: #fff; user-select: none; }
+.ref-media-stage video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+.ref-media-bigplay { position: absolute; left: 12px; bottom: 12px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 22px; background: rgba(0, 0, 0, .7); cursor: pointer; }
+.ref-media-pip, .ref-media-controls { display: none; }
+.ref-media-pip { position: absolute; top: 8px; left: 8px; }
+.ref-media-controls { position: absolute; left: 0; right: 0; bottom: 0; padding: 4px 8px; background: linear-gradient(transparent, rgba(0, 0, 0, .8)); }
+.ref-media-stage.is-started .ref-media-bigplay { display: none; }
+.ref-media-stage.is-started .ref-media-controls { display: block; }
+.ref-media-stage.is-started .ref-media-pip { display: block; }
+.ref-media-stage.is-started:not(:hover) video:not([paused]) ~ .ref-media-controls { opacity: .9; }
+.ref-media button { background: none; border: 0; color: #fff; font-size: 22px; min-width: 36px; height: 36px; cursor: pointer; padding: 0; }
+.ref-media-row { display: flex; align-items: center; gap: 4px; }
+.ref-media-spacer { flex: 1; }
+.ref-media-time { font-size: 12px; padding: 0 4px; }
+.ref-media-range { -webkit-appearance: none; appearance: none; width: 100%; height: 2px; margin: 6px 0; background: linear-gradient(to right, #4a6da7 var(--played, 0%), #8e8e8e var(--played, 0%)); cursor: pointer; }
+.ref-media-range::-webkit-slider-thumb { -webkit-appearance: none; width: 10px; height: 10px; border-radius: 50%; background: #4a6da7; }

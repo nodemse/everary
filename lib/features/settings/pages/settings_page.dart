@@ -583,9 +583,6 @@ class _SettingsPageState extends State<SettingsPage>
     );
   }
 
-  Color get _defaultPrimary =>
-      Theme.of(context).brightness == Brightness.dark ? Constants.defaultDarkPrimaryColor : Constants.defaultLightPrimaryColor;
-
   Future<void> _updateBibleColor(Color color) async {
     if (_bibleSelectedColor != color) {
       setState(() {
@@ -977,7 +974,8 @@ class _SettingsPageState extends State<SettingsPage>
       body: Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: kMaxMenuItemWidth),
+          // Colonne de 760 px, comme JW Library
+          constraints: BoxConstraints(maxWidth: 760 + 2 * contentpadding),
           child: RepaintBoundary(
             child: SingleChildScrollView(
               controller: _scrollController,
@@ -987,7 +985,7 @@ class _SettingsPageState extends State<SettingsPage>
                 title: widget.highlight,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: _buildItems(_category),
+                  children: _withoutLeadingDivider(_buildItems(_category)),
                 ),
               ),
             ),
@@ -996,6 +994,12 @@ class _SettingsPageState extends State<SettingsPage>
       ),
     );
   }
+
+  /// Le premier titre d'une rubrique n'a pas de filet au-dessus.
+  List<Widget> _withoutLeadingDivider(List<Widget> items) => [
+        for (final (i, item) in items.indexed)
+          if (i == 0 && item is SettingsSectionHeader) SettingsSectionHeader(item.title, divider: false) else item,
+      ];
 
   Future<void> _setMapPreference(Future<void> change) async {
     await change;
@@ -1066,14 +1070,7 @@ class _SettingsPageState extends State<SettingsPage>
       // La couleur principale n'est réglable ici que si le thème ne l'impose pas
       ValueListenableBuilder<int>(
         valueListenable: EveraryThemes.changes,
-        builder: (context, _, _) => EveraryThemes.current.newDesign || EveraryThemes.current.light.accent != null
-            ? const SizedBox.shrink()
-            : SettingsColorTile(
-                title: i18n().settings_main_color,
-                color: _selectedColor!,
-                onTap: () => showColorSelectionDialog(true),
-                onReset: _selectedColor!.toARGB32() == _defaultPrimary.toARGB32() ? null : () => _updatePrimaryColor(_defaultPrimary, _theme),
-              ),
+        builder: (context, _, _) => const SizedBox.shrink(),
       ),
       // Un thème coloré teinte aussi les livres de la Bible : le choix ne sert que sans thème
       ValueListenableBuilder<int>(
@@ -1864,7 +1861,8 @@ class _SettingsPageState extends State<SettingsPage>
       };
 
   List<Widget> _categoryTiles() => [
-        for (final category in SettingsCategory.values)
+        for (final category in SettingsCategory.values) ...[
+          if (category != SettingsCategory.values.first) const Divider(height: 1),
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: Icon(category.icon),
@@ -1873,5 +1871,6 @@ class _SettingsPageState extends State<SettingsPage>
             trailing: const Icon(JwIcons.chevron_right),
             onTap: () => showPage(SettingsPage(category: category)),
           ),
+        ],
       ];
 }

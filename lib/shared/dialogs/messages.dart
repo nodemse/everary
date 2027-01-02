@@ -19,10 +19,9 @@ void showBottomMessageWithAction(String message, SnackBarAction? action) {
   // Calculs de padding identiques à ton code
   final isAudioPlayerVisible = GlobalKeyService.mainPageKey.currentState?.audioWidgetVisible.value;
   final isNoteWidgetVisible = GlobalKeyService.mainPageKey.currentState?.noteWidgetVisible.value;
-  final double screenWidth = MediaQuery.of(snackBarContext).size.width;
   final double dynamicPadding = (isAudioPlayerVisible! ? kAudioWidgetHeight : 0) + (isNoteWidgetVisible! ? kNoteHeight : 0);
-  final double bottomNavigationPadding = isDesktop() && screenWidth >= kLargeScreenWidth ? 0 : (kBottomNavigationBarHeight + AppDimensions.getBottomPadding());
-  final double startPadding = isDesktop() && screenWidth >= kLargeScreenWidth ? kNavigationBarWidth : 0;
+  final double bottomNavigationPadding = AppDimensions.isLargeScreen() ? 0 : (kBottomNavigationBarHeight + AppDimensions.getBottomPadding());
+  final double startPadding = AppDimensions.isLargeScreen() ? kNavigationRailWidth : 0;
   final double finalBottomPadding = dynamicPadding + bottomNavigationPadding;
   final double? width = AppDimensions.isLargeScreen() && isMobile() ? 350 : null;
 

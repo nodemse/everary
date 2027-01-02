@@ -111,7 +111,7 @@ AppPopupMenuItem documentFavoriteMenuItem(Map<String, dynamic> row, {String? ima
     child: Row(
       children: [
         Icon(isFavorite ? JwIcons.star_crossed : JwIcons.star),
-        const SizedBox(width: AppSpacing.s8),
+        const SizedBox(width: AppSpacing.s16),
         Text(isFavorite ? i18n().action_favorites_remove : i18n().action_favorites_add),
       ],
     ),
@@ -158,7 +158,7 @@ List<PopupMenuEntry> favoriteDocumentMenuItems(BuildContext context, Map item) {
         ),
         child: Row(children: [
           const Icon(JwIcons.bookmark),
-          const SizedBox(width: AppSpacing.s8),
+          const SizedBox(width: AppSpacing.s16),
           Text(i18n().action_bookmarks),
         ]),
       ),
@@ -174,7 +174,7 @@ List<PopupMenuEntry> favoriteDocumentMenuItems(BuildContext context, Map item) {
         ),
         child: Row(children: [
           const Icon(JwIcons.share),
-          const SizedBox(width: AppSpacing.s8),
+          const SizedBox(width: AppSpacing.s16),
           Text(i18n().action_share),
         ]),
       ),
@@ -185,7 +185,7 @@ List<PopupMenuEntry> favoriteDocumentMenuItems(BuildContext context, Map item) {
       },
       child: Row(children: [
         const Icon(JwIcons.star_crossed),
-        const SizedBox(width: AppSpacing.s8),
+        const SizedBox(width: AppSpacing.s16),
         Text(i18n().action_favorites_remove),
       ]),
     ),

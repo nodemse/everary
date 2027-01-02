@@ -1,15 +1,12 @@
+import 'package:everary/shared/widgets/download_status_line.dart';
 import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
-import 'package:everary/core/ui/icons.dart';
-import 'package:everary/core/ui/theme_extensions.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/shared/widgets/blurred_backdrop_image.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
-import 'package:everary/shared/widgets/multi_value_listenable_builder.dart';
 
 class HomeSquarePublicationItem extends StatelessWidget {
   final Publication publication;
@@ -30,83 +27,6 @@ class HomeSquarePublicationItem extends StatelessWidget {
         );
     if (inline) return button;
     return PositionedDirectional(top: -5, end: -8, child: button);
-  }
-
-  Widget buildDynamicButton() {
-    return MultiValueListenableBuilder(
-      listenables: [
-        publication.isDownloadingNotifier,
-        publication.isDownloadedNotifier,
-        publication.hasUpdateNotifier,
-        publication.isFavoriteNotifier,
-      ],
-      builder: (context) {
-        final bool isDownloading = publication.isDownloadingNotifier.value;
-        final bool isDownloaded = publication.isDownloadedNotifier.value;
-        final bool hasUpdate = publication.hasUpdateNotifier.value;
-        final bool isFavorite = publication.isFavoriteNotifier.value;
-    
-        // --- 1. CAS : TÉLÉCHARGEMENT EN COURS ---
-        if (isDownloading) {
-          return PositionedDirectional(
-            bottom: -4,
-            end: 0,
-            height: 40,
-            child: IconButton(
-              padding: EdgeInsets.zero,
-              onPressed: () => publication.cancelDownload(),
-              icon: const Icon(
-                JwIcons.x,
-                color: AppColors.white,
-                shadows: [Shadow(color: AppColors.black, blurRadius: 5)],
-              ),
-            ),
-          );
-        }
-    
-        // --- 2. CAS : NON TÉLÉCHARGÉ OU MISE À JOUR DISPONIBLE (OU SHOWSIZE) ---
-        if (!isDownloaded || hasUpdate) {
-          return PositionedDirectional(
-            bottom: -4,
-            end: 3,
-            height: 40,
-            child: IconButton(
-              visualDensity: VisualDensity.compact,
-              padding: EdgeInsets.zero,
-              onPressed: () {
-                if (hasUpdate) {
-                  publication.update(context);
-                } else {
-                  publication.download(context);
-                }
-              },
-              icon: Icon(
-                hasUpdate ? JwIcons.arrows_circular : JwIcons.cloud_arrow_down,
-                color: AppColors.white,
-                shadows: const [Shadow(color: AppColors.black, blurRadius: 5)],
-              ),
-            ),
-          );
-        }
-    
-        // --- 3. CAS : TÉLÉCHARGÉ (AFFICHAGE FAVORI) ---
-        if (isFavorite && !favorite) {
-          return const PositionedDirectional(
-            bottom: -4,
-            end: 3,
-            height: 40,
-            child: Icon(
-              JwIcons.star,
-              color: AppColors.white,
-              shadows: [Shadow(color: AppColors.black, blurRadius: 5)],
-            ),
-          );
-        }
-    
-        // Par défaut, rien
-        return const SizedBox.shrink();
-      },
-    );
   }
 
   Widget buildProgressBar(double itemHeight) {
@@ -143,7 +63,7 @@ class HomeSquarePublicationItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool jw = EverarySettings().isNewDesign;
+    
     final double itemWidth = AppDimensions.itemWidth();
     final double imageHeight = AppDimensions.itemImageHeight();
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
@@ -154,7 +74,7 @@ class HomeSquarePublicationItem extends StatelessWidget {
     final String? landscapeUrl = publication.imageLsr ?? publication.networkImageLsr ?? publication.imagePnr ?? publication.networkImagePnr;
     final Widget image = ClipRRect(
       borderRadius: BorderRadius.circular(kRoundedBorderRadius),
-      child: (jw && landscapeUrl == null)
+      child: (landscapeUrl == null)
           ? BlurredBackdropImage(
               imageUrl: publication.imageSqr ?? publication.networkImageSqr,
               icon: publication.category.icon,
@@ -162,7 +82,7 @@ class HomeSquarePublicationItem extends StatelessWidget {
               width: itemWidth,
             )
           : ImageCachedWidget(
-              imageUrl: jw ? landscapeUrl : publication.imageSqr,
+              imageUrl: landscapeUrl,
               icon: publication.category.icon,
               height: imageHeight,
               width: itemWidth,
@@ -182,45 +102,30 @@ class HomeSquarePublicationItem extends StatelessWidget {
                 Stack(
                   children: [
                     image,
-                    if (!jw) _buildPopupMenu(),
-                    buildDynamicButton(),
                     buildProgressBar(itemWidth),
                   ],
                 ),
                 const SizedBox(height: AppSpacing.s4),
-                if (!jw)
-                  Flexible(child: SizedBox(
-                    width: itemWidth,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s2),
+                Row(
+                  children: [
+                    Expanded(
                       child: Text(
                         publication.getShortTitle(),
-                        style: context.appStyles.squareTitle,
-                        maxLines: 3,
+                        style: TextStyle(fontSize: 14, height: 1.2, color: titleColor),
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.start,
                       ),
                     ),
-                  ))
-                else
-                  Flexible(child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          publication.getShortTitle(),
-                          style: TextStyle(fontSize: 15, height: 1.2, color: titleColor),
-                          maxLines: 3,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      SizedBox(
-                        width: 24,
-                        height: 24,
-                        child: _buildPopupMenu(inline: true),
-                      ),
-                    ],
-                  )),
+                    SizedBox(width: 24, height: 24, child: _buildPopupMenu(inline: true)),
+                  ],
+                ),
+                const SizedBox(height: 2),
+                DownloadStatusLine.publication(
+                  publication,
+                  fontSize: 11,
+                  showFavorite: !favorite,
+                  details: [if (publication.year > 0) '${publication.year}', publication.keySymbol],
+                ),
               ],
             )
         ),

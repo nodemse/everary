@@ -1,3 +1,4 @@
+import 'package:everary/features/document/widgets/study_pane.dart';
 import 'package:everary/app/services/system/deeplink_service.dart';
 import 'package:everary/shared/actions/note_menu.dart';
 import 'package:everary/features/jwhub/jwhub_docs_api.dart';
@@ -847,6 +848,16 @@ class DocumentPageState extends State<DocumentPage>
   /// Pour une page affichée en SVG, décoder + traiter tout le HTML est inutile
   /// (c'est le plus gros du temps). Il n'est calculé que si l'utilisateur
   /// bascule en mode texte (JS redemande alors la page avec full = true).
+  /// Bas de document, comme JW Library : la publication, puis le précédent et le suivant.
+  Map<String, String> _footerData(int index) {
+    final documents = widget.publication.documentsManager!.documents;
+    return {
+      'publication': widget.publication.getTitle(),
+      'previous': index > 0 ? documents[index - 1].getDisplayTitle() : '',
+      'next': index < documents.length - 1 ? documents[index + 1].getDisplayTitle() : '',
+    };
+  }
+
   Future<Map<String, dynamic>> _getPageData(
     int index, {
     bool full = false,
@@ -925,6 +936,7 @@ class DocumentPageState extends State<DocumentPage>
 
     return {
       'title': doc.getDisplayTitle(),
+      'footer': _footerData(index),
       'html': html,
       'htmlPending': lite,
       'className': getArticleClass(widget.publication, doc),
@@ -1113,6 +1125,7 @@ class DocumentPageState extends State<DocumentPage>
 
     return {
       'title': title,
+      'footer': _footerData(index),
       'html': html,
       'htmlPending': false,
       'className': className,
@@ -2211,7 +2224,7 @@ class DocumentPageState extends State<DocumentPage>
   /// Android au-dessus de tout) restent affichées par-dessus la page ouverte ensuite (vidéo, image...).
   Future<void> releaseTextSelection() async {
     try {
-      await _controller.evaluateJavascript("(function(){try{var a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur();var s=window.getSelection&&window.getSelection();if(s)s.removeAllRanges();}catch(e){}})();");
+      await _controller.evaluateJavascript("(function(){try{var a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur();var s=window.getSelection&&window.getSelection();if(s)s.removeAllRanges();document.querySelectorAll('video.ref-video').forEach(function(v){v.pause();});}catch(e){}})();");
     } catch (_) {}
   }
 
@@ -2433,7 +2446,7 @@ class DocumentPageState extends State<DocumentPage>
           _jsListInitialized = true;
           final map = {
             'isDark': webViewData.theme == 'cc-theme--dark',
-            'newDesign': EverarySettings().isNewDesign,
+            'newDesign': true,
             'progressiveBars': true,
             'keepSystemBars': WebViewSettingsService().keepSystemBars.value,
             'themeCss': EveraryThemes.webCss(),
@@ -2449,6 +2462,7 @@ class DocumentPageState extends State<DocumentPage>
             'splitWindow': AppDimensions.isSplitWindow(),
             'isReadingMode': webViewData.isReadingMode,
             'hideHighlights': webViewData.hideHighlights,
+            'studyButtonFloating': studyButtonFloating.value,
             'isBlockingHorizontallyMode':
                 webViewData.isBlockingHorizontallyMode,
             'isDebugMode': kDebugMode,
@@ -2637,6 +2651,13 @@ class DocumentPageState extends State<DocumentPage>
         final String mode = args[0] == 'image' ? 'image' : 'text';
         await widget.publication.setUserPresentation(mode);
         controlsKey.currentState?.refreshWidget();
+      },
+    );
+
+    controller.addJavaScriptHandler(
+      handlerName: 'openFooterPublication',
+      callback: (args) {
+        showPage(PublicationMenuPage(publication: widget.publication));
       },
     );
 
@@ -3960,9 +3981,10 @@ class DocumentPageState extends State<DocumentPage>
       callback: (args) {
         String tag = args[0]['tag'];
         String value = args[0]['value'];
-        widget.publication.documentsManager!
-            .getCurrentDocument()
-            .updateOrInsertInputFieldValue(tag, value);
+        final document = widget.publication.documentsManager!.getCurrentDocument();
+        final List<String> cleared = List<String>.from(args[0]['cleared'] ?? const []);
+        if (cleared.isNotEmpty) document.deleteInputFields(cleared);
+        document.updateOrInsertInputFieldValue(tag, value);
       },
     );
 
@@ -4517,6 +4539,11 @@ class DocumentPageState extends State<DocumentPage>
     );
 
     // Gestionnaire pour les modifications des champs de formulaire
+    controller.addJavaScriptHandler(
+      handlerName: 'fetchVideoReference',
+      callback: (args) => fetchVideoReferenceData(args[0] as String, widget.publication.mepsLanguage.symbol),
+    );
+
     controller.addJavaScriptHandler(
       handlerName: 'onVideoClick',
       callback: (args) async {

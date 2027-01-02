@@ -3,6 +3,25 @@ let lightPrimaryColor, darkPrimaryColor;
 // Navigation entre années (texte du jour) : permettre de continuer vers l'année suivante/précédente
 let hasNextYear = false, hasPreviousYear = false, currentYear = null;
 let isFullscreenMode, isReadingMode, isBlockingHorizontallyMode, hideHighlights = false;
+
+// Volet d'étude : bouton flottant (ouverture automatique) ou losange de la barre du haut
+let studyButtonFloating = false;
+
+function setStudyButtonFloating(value) {
+    studyButtonFloating = !!value;
+    document.body.classList.toggle('study-in-appbar', !studyButtonFloating);
+}
+
+// Appelé par le losange de la barre du haut : même effet que le bouton flottant
+function toggleStudyPane() {
+    const open = dialogWindowsHistory.length > 0 && !allDialogWindowsClosedOrHidden;
+    if (open) hideAllDialogs();
+    else if (dialogWindowsHistory.length > 0) showBackAllDialogs(true);
+    else {
+        showBaseDialog();
+        if (window.innerWidth > SIDEBAR_BREAKPOINT) setSidebarPanelVisibility(true);
+    }
+}
 let audioPlayerVisible, noteWidgetVisible;
 let startParagraphId, endParagraphId, startVerseId, endVerseId;
 let bookNumber, chapterNumber, lastBookNumber, lastChapterNumber;
@@ -151,8 +170,8 @@ let scrollTopPages = {};
 let isChangingParagraph = false;
 
 // Couleurs des signets (10 slots), thème sombre / clair
-const DARK_BOOKMARK_COLORS = ['#B72B6B', '#7956A8', '#5A81C2', '#46B3BE', '#1FA356', '#5CD293', '#C8E253', '#DA7B50', '#C25856', '#A35E00'];
-const LIGHT_BOOKMARK_COLORS = ['#8A4363', '#756598', '#6A7FAD', '#66B0B1', '#5F8D64', '#7DBC7A', '#CACE76', '#C78455', '#C26350', '#8E6343'];
+const DARK_BOOKMARK_COLORS = ['#B32D61', '#7B57A7', '#6385BF', '#51BDC7', '#179E54', '#67DA9C', '#D2EB5C', '#D97E54', '#BD5856', '#B47119'];
+const LIGHT_BOOKMARK_COLORS = ['#9B1A4B', '#664194', '#4A6DA7', '#37A5AF', '#1D8642', '#47C681', '#BBD72E', '#C3673C', '#A43D3B', '#9D5D07'];
 const BOOKMARK_ICON_SIZE = 22; // px
 let bookmarkColors = LIGHT_BOOKMARK_COLORS;
 
@@ -515,6 +534,8 @@ function relayoutAll() {
             fitAllTextareas(pageCenter);
             repositionAllNotes(pageCenter);
             repositionAllBookmarks(pageCenter);
+            // le côté (marge gauche / droite) dépend de la largeur : revu après l'ouverture du volet
+            pageCenter.querySelectorAll('.note-indicator').forEach(ind => updateNoteIndicatorSide(ind));
         }
         dialogWindowsHistory.forEach(win => {
             if (!win || !win.dialogElement) return;
@@ -1907,8 +1928,8 @@ function _initFromFlutterNow(data) {
     sidebarPane.id = 'sidebar-pane';
     sidebarPane.style.display = 'none';
     sidebarPane.style.flexDirection = 'column';
-    sidebarPane.style.flex = '0 0 40vw';
-    sidebarPane.style.minWidth = '40vw';
+    sidebarPane.style.flex = '0 0 clamp(320px, 31vw, 480px)';
+    sidebarPane.style.minWidth = 'clamp(320px, 31vw, 480px)';
     sidebarPane.style.height = '100%';
     sidebarPane.style.overflow = 'hidden';
     sidebarPane.style.position = 'relative';
@@ -1954,6 +1975,7 @@ function _initFromFlutterNow(data) {
         splitWindow                = !!data.splitWindow;
         isReadingMode              = data.isReadingMode;
         hideHighlights             = !!data.hideHighlights;
+        setStudyButtonFloating(data.studyButtonFloating);
         if (data.bible) NoteUI.setBible(data.bible);
         isBlockingHorizontallyMode = data.isBlockingHorizontallyMode;
         audioPlayerVisible         = data.audioPlayerVisible;
@@ -2117,6 +2139,7 @@ function initFromFlutterSubtitles(data) {
         splitWindow                = !!data.splitWindow;
         isReadingMode              = data.isReadingMode;
         hideHighlights             = !!data.hideHighlights;
+        setStudyButtonFloating(data.studyButtonFloating);
         if (data.bible) NoteUI.setBible(data.bible);
         isBlockingHorizontallyMode = data.isBlockingHorizontallyMode;
         audioPlayerVisible         = data.audioPlayerVisible;
@@ -2841,7 +2864,8 @@ function adjustArticle(article, link, linkTitle = null) {
     }
 
     const hasLink = article.querySelector('a.publication-link');
-    if (link !== '' && !hasLink) {
+    // Les pages du document ont leur bas de page, qui nomme déjà la publication
+    if (link !== '' && !hasLink && !isPageArticle) {
         // Création du lien
         const linkElement = document.createElement('a');
         linkElement.className = 'publication-link';
@@ -3069,8 +3093,8 @@ function addVideoCover(article, publicationPath) {
             // Nécessaire à l'appui long (menu « Télécharger la vidéo »)
             container.setAttribute("data-video", videoElement.getAttribute("data-video"));
 
-            container.addEventListener("click", () => {
-                window.webview_plus.callHandler('onVideoClick', videoElement.getAttribute("data-video"));
+            container.addEventListener("click", event => {
+                openVideoReference(article, videoElement.getAttribute("data-video"), imgElement.src, container, event.target === playButton);
             });
 
             videoElement.parentNode.replaceChild(container, videoElement);
@@ -3098,7 +3122,12 @@ function addVideoCover(article, publicationPath) {
         // Le reste du code pour le clic reste identique
         link.addEventListener("click", event => {
             event.preventDefault();
-            window.webview_plus.callHandler('onVideoClick', link.getAttribute("data-video"));
+            // Le ▶ est dessiné en bas à gauche de la vignette : le toucher lance la lecture
+            const r = img?.getBoundingClientRect();
+            const onPlayBadge = !!r && event.clientX >= r.left && event.clientX - r.left <= 56
+                && event.clientY <= r.bottom && r.bottom - event.clientY <= 56;
+            openVideoReference(article, link.getAttribute("data-video"), img?.src, link,
+                onPlayBadge || !!event.target.classList?.contains('jwi-play'));
         });
     });
 
@@ -3148,8 +3177,8 @@ function addVideoCover(article, publicationPath) {
             `;
             container.appendChild(playButton);
 
-            container.addEventListener("click", () => {
-                window.webview_plus.callHandler('onVideoClick', metadata.dataVideo);
+            container.addEventListener("click", event => {
+                openVideoReference(article, metadata.dataVideo, metadata.imageUrl, container, event.target === playButton);
             });
 
             videoElement.parentNode.replaceChild(container, videoElement);
@@ -3157,6 +3186,163 @@ function addVideoCover(article, publicationPath) {
             console.warn('Erreur lors de la récupération de la couverture vidéo WOL:', e);
         }
     });
+}
+
+// ─── Vidéo dans le volet « Référence », comme JW Library ────────────────────
+// La vignette ouvre l'aperçu dans le volet ; le bouton ▶ lance la lecture tout de suite.
+function openVideoReference(article, link, poster, sourceElement, autoplay) {
+    // Lien texte : on reprend l'image de la vignette de la même vidéo dans la page
+    poster = poster || article.querySelector(`[data-video="${CSS.escape(link)}"] img`)?.src;
+    let promise = null;
+    const fetchData = () => promise || (promise = window.webview_plus.callHandler('fetchVideoReference', link)
+        .then(data => {
+            // Pas de source lisible ici : le lecteur de l'application prend le relais
+            if (!data) window.webview_plus.callHandler('onVideoClick', link);
+            return data;
+        }));
+
+    showDialogLoadingDeferred({
+        title: t('reference', 'Référence'),
+        type: 'publication',
+        article: article,
+        href: link,
+        linkRect: sourceElement.getBoundingClientRect(),
+        fetchData: fetchData,
+        buildOptions: data => ({
+            title: t('reference', 'Référence'),
+            type: 'publication',
+            article: article,
+            href: link,
+            linkRect: sourceElement.getBoundingClientRect(),
+            contentRenderer: container => {
+                const media = createReferenceVideo(link, data, poster);
+                container.appendChild(media);
+                // Le volet se redessine en s'ouvrant : on attend qu'il soit posé avant de lancer la lecture
+                if (autoplay) setTimeout(() => {
+                    if (autoplay && media.isConnected && media.offsetParent) {
+                        autoplay = false;
+                        media.querySelector('video').play().catch(e => console.warn('Lecture automatique refusée', e));
+                    }
+                }, 700);
+            }
+        })
+    });
+}
+
+function formatVideoTime(seconds) {
+    const s = Math.max(0, Math.floor(seconds || 0));
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+function createReferenceVideo(link, data, poster) {
+    const el = (tag, className) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        return node;
+    };
+    const root = el('div', 'ref-media');
+
+    const header = el('div', 'ref-media-header');
+    if (poster) {
+        const thumb = el('img');
+        thumb.src = poster;
+        header.appendChild(thumb);
+    }
+    const title = el('span');
+    title.textContent = data.title || '';
+    header.appendChild(title);
+    header.addEventListener('click', () => {
+        video.pause();
+        window.webview_plus.callHandler('onVideoClick', link);
+    });
+
+    const stage = el('div', 'ref-media-stage');
+    const video = el('video', 'ref-video');
+    video.src = data.url;
+    video.preload = 'metadata';
+    video.playsInline = true;
+    if (poster) video.poster = poster;
+
+    const bigPlay = el('div', 'ref-media-bigplay jwf-jw-icons-all jwi-play');
+    const pip = el('button', 'ref-media-pip jwf-jw-icons-all jwi-screen-square-bottom-right');
+    const controls = el('div', 'ref-media-controls');
+    const range = el('input', 'ref-media-range');
+    range.type = 'range';
+    range.min = 0;
+    range.max = 1000;
+    range.value = 0;
+    const time = el('div', 'ref-media-time');
+    const row = el('div', 'ref-media-row');
+
+    const button = (icon, action) => {
+        const b = el('button', icon ? `jwf-jw-icons-all ${icon}` : '');
+        b.type = 'button';
+        b.addEventListener('click', event => {
+            event.stopPropagation();
+            action(b);
+        });
+        row.appendChild(b);
+        return b;
+    };
+    const toggle = () => video.paused ? video.play() : video.pause();
+    const playButton = button('jwi-play', toggle);
+    button('jwi-arrow-circular-left-5', () => video.currentTime = Math.max(0, video.currentTime - 5));
+    button('jwi-arrow-circular-right-15', () => video.currentTime = Math.min(video.duration || 0, video.currentTime + 15));
+    const speaker = muted => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">' +
+        '<path d="M4 9h4l5-4v14l-5-4H4z"/>' +
+        (muted ? '<path d="M17 9l5 6M22 9l-5 6"/>' : '<path d="M16.5 9a4.5 4.5 0 010 6M19 6.5a8 8 0 010 11"/>') + '</svg>';
+    button('', b => {
+        video.muted = !video.muted;
+        b.innerHTML = speaker(video.muted);
+    }).innerHTML = speaker(false);
+    row.appendChild(el('span', 'ref-media-spacer'));
+    // Plein écran : lecteur de l'application (sous-titres, résolutions, reprise)
+    button('jwi-arrows-outward', () => {
+        video.pause();
+        window.webview_plus.callHandler('onVideoClick', link);
+    });
+    // Réglages : vitesse de lecture
+    const speeds = [1, 1.25, 1.5, 2, 0.75];
+    button('jwi-gear', b => {
+        video.playbackRate = speeds[(speeds.indexOf(video.playbackRate) + 1) % speeds.length];
+        b.title = `${video.playbackRate}×`;
+        time.dataset.speed = video.playbackRate === 1 ? '' : ` · ${video.playbackRate}×`;
+        refresh();
+    });
+
+    function refresh() {
+        time.textContent = `${formatVideoTime(video.currentTime)} / ${formatVideoTime(video.duration)}${time.dataset.speed || ''}`;
+        if (video.duration) range.value = Math.round(video.currentTime / video.duration * 1000);
+        range.style.setProperty('--played', `${range.value / 10}%`);
+    }
+
+    video.addEventListener('play', () => {
+        stage.classList.add('is-started');
+        playButton.className = 'jwf-jw-icons-all jwi-pause';
+    });
+    video.addEventListener('pause', () => playButton.className = 'jwf-jw-icons-all jwi-play');
+    video.addEventListener('timeupdate', refresh);
+    video.addEventListener('loadedmetadata', refresh);
+    video.addEventListener('click', toggle);
+    bigPlay.addEventListener('click', toggle);
+    range.addEventListener('input', () => {
+        if (video.duration) video.currentTime = range.value / 1000 * video.duration;
+    });
+    pip.addEventListener('click', () => video.requestPictureInPicture?.().catch(() => {}));
+    if (!document.pictureInPictureEnabled) pip.style.display = 'none';
+
+    // Volet fermé ou masqué : la vidéo s'arrête
+    let seen = false;
+    new IntersectionObserver(entries => {
+        const visible = entries[entries.length - 1].isIntersecting;
+        if (visible) seen = true;
+        else if (seen && document.pictureInPictureElement !== video) video.pause();
+    }).observe(stage);
+
+    controls.append(range, time, row);
+    stage.append(video, bigPlay, pip, controls);
+    root.append(header, stage);
+    return root;
 }
 
 // ============= OPTIMISATIONS PRINCIPALES =============
@@ -3358,6 +3544,53 @@ let documentListEpoch = 0;
 // Version de la liste des documents connue du JS (envoyée à Dart avec chaque requête d'index : getPage, getUserdata, changePageAt)
 let documentListVersion = 0;
 
+/**
+ * Bas de document, comme JW Library : un filet avec le nom de la publication, puis les cartes
+ * « Précédent » et « Suivant ». Placé hors de <article> : ni surlignable, ni compté dans les paragraphes.
+ */
+function appendDocumentFooter(page, footer) {
+    if (!page || !footer) return;
+    const el = (tag, className, text) => {
+        const node = document.createElement(tag);
+        node.className = className;
+        if (text) node.textContent = text;
+        return node;
+    };
+    const tap = (node, action) => node.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        action();
+    });
+
+    const root = el('nav', 'doc-footer');
+    const head = el('div', 'doc-footer-head');
+    const title = el('button', 'doc-footer-publication', footer.publication);
+    tap(title, () => window.webview_plus.callHandler('openFooterPublication'));
+    head.appendChild(title);
+    root.appendChild(head);
+
+    const cards = el('div', 'doc-footer-cards');
+    const card = (name, label, step) => {
+        if (!name) return cards.appendChild(el('div', 'doc-footer-empty'));
+        const button = el('button', 'doc-footer-card ' + (step < 0 ? 'previous' : 'next'));
+        const chevron = el('span', 'jwf-jw-icons-all ' + (step < 0 ? 'jwi-chevron-left' : 'jwi-chevron-right'));
+        const text = el('span', 'doc-footer-text');
+        text.appendChild(el('span', 'doc-footer-label', label));
+        text.appendChild(el('span', 'doc-footer-title', name));
+        button.append(...(step < 0 ? [chevron, text] : [text, chevron]));
+        tap(button, () => {
+            // La page d'arrivée s'ouvre en haut
+            scrollTopPages[currentIndex + step] = 0;
+            jumpToPage(currentIndex + step);
+        });
+        cards.appendChild(button);
+    };
+    card(footer.previous, 'Précédent', -1);
+    card(footer.next, 'Suivant', 1);
+    root.appendChild(cards);
+    page.appendChild(root);
+}
+
 async function loadIndexPage(index, isFirstLoad) {
     const epoch = documentListEpoch;
     // Lecture en ligne : pendant les chargements ci-dessous (réseau), la liste des documents peut être réordonnée.
@@ -3404,7 +3637,7 @@ async function loadIndexPage(index, isFirstLoad) {
 
         if(isFirstLoad || wasImagePage) {
             // si on a un écran plus grand que 600px, on affiche le bouton de fermeture ET la sidebar
-            if(window.innerWidth > SIDEBAR_BREAKPOINT) {
+            if(window.innerWidth > SIDEBAR_BREAKPOINT && !curr.link) {
                 showBaseDialog();
                 setSidebarPanelVisibility(true);
             }
@@ -3414,6 +3647,7 @@ async function loadIndexPage(index, isFirstLoad) {
 
         const article = pageCenter.querySelector("#article-center");
         adjustArticle(article, curr.link, curr.linkTitle);
+        appendDocumentFooter(pageCenter, curr.footer);
         if (!skipPageFade) article.classList.add('page-fade-in');
         addVideoCover(article);
         wrapWordsWithSpan(article, curr.isBibleChapter ?? false);
@@ -3498,6 +3732,7 @@ async function loadPrevAndNextPages(index) {
         pageLeft.innerHTML = `<article id="article-left" class="${prev.className}">${prev.html}</article>`;
         const article = pageLeft.querySelector("#article-left");
         adjustArticle(article, prev.link, prev.linkTitle);
+        appendDocumentFooter(pageLeft, prev.footer);
         addVideoCover(article);
         resizeAllTextAreaHeight(pageLeft);
     }
@@ -3512,6 +3747,7 @@ async function loadPrevAndNextPages(index) {
         pageRight.innerHTML = `<article id="article-right" class="${next.className}">${next.html}</article>`;
         const article = pageRight.querySelector("#article-right");
         adjustArticle(article, next.link, next.linkTitle);
+        appendDocumentFooter(pageRight, next.footer);
         addVideoCover(article);
         resizeAllTextAreaHeight(pageRight);
     }
@@ -5930,6 +6166,7 @@ class DialogWindows {
         }
     
         zones.title.textContent = tab.dialogTitle || 'Dialogue';
+        setStudyPaneSubtitle(zones.title, tab.options ?? tab);
     
         // Mode « première fenêtre bloquée » (bottom sheet) : géométrie + classe CSS.
         // Uniquement si la fenêtre est AFFICHÉE : _applyDockedStyles() fait display:flex. Un redessin d'une fenêtre
@@ -7141,7 +7378,7 @@ function createOrGetFloatingButton() {
     if (floatingButton !== null) return floatingButton;
     floatingButton = document.createElement('div');
 
-    floatingButton.classList.add('floating-button', 'jwf-jw-icons-all');
+    floatingButton.classList.add('floating-button', 'study-fab', 'jwf-jw-icons-all');
 
     // Le bouton ne réagit qu'à un appui qui a COMMENCÉ sur lui. Un « click » fantôme (fin d'un surlignage,
     // bouton qui apparaît / se déplace sous le doigt avec les barres) ouvrait le dialog de base sans appui.
@@ -8059,6 +8296,7 @@ function fillBaseDialog(ctx, info, guide) {
                             title: note.Title,
                             content: note.Content,
                             tagsId: note.TagsId,
+                            lastModified: note.LastModified,
                             colorIndex: note.ColorIndex
                         }
                     });
@@ -8579,6 +8817,7 @@ function renderBibleNotes(container, titleLabel = '') {
                 title: note.Title,
                 content: note.Content,
                 tagsId: note.TagsId,
+                lastModified: note.LastModified,
                 colorIndex: note.ColorIndex
             }
         });
@@ -8963,6 +9202,7 @@ function renderDocumentBlocks(container, info, sortedNotes) {
                         title: note.Title,
                         content: note.Content,
                         tagsId: note.TagsId,
+                        lastModified: note.LastModified,
                         colorIndex: note.ColorIndex
                     }
                 });
@@ -9364,6 +9604,7 @@ function renderParagraphInfo(container, info, paragraphNotes, data) {
                 title: note.Title,
                 content: note.Content,
                 tagsId: note.TagsId,
+                lastModified: note.LastModified,
                 colorIndex: note.ColorIndex
             }
         });
@@ -9427,6 +9668,8 @@ async function waitBaseDialogRendered() {
 }
 
 async function renderNotesDashboard(dialogContainer) {
+    // Changement de page : la référence de l'en-tête suit
+    requestAnimationFrame(() => document.querySelectorAll('.dialog-title-text[data-sub]').forEach(el => setStudyPaneSubtitle(el, { type: 'base' })));
     // Appelé avec autre chose qu'un élément (cas d'un rendu détaché) : rien à dessiner
     if (!dialogContainer || typeof dialogContainer.appendChild !== 'function') return;
 
@@ -9831,8 +10074,7 @@ function initializeBaseDialog() {
 
     baseDialog = {
         options: {
-            title: t('notes', 'Notes'),
-            titleKey: 'notes',
+            title: 'Contenus d’étude',
             type: 'base',
             contentRenderer: createNotesDashboardContent
         },
@@ -9881,7 +10123,15 @@ function chooseAndChangeTitleDialogDependingBySize(titleElement, options) {
     }
 
     titleElement.innerHTML = options.title;
+    setStudyPaneSubtitle(titleElement, options);
     return false;
+}
+
+// « Contenus d'étude » : la référence affichée dessous (ex. Genèse 3), comme JW Library
+function setStudyPaneSubtitle(titleElement, options) {
+    const sub = options?.type === 'base' ? (cachedPages[currentIndex]?.title ?? '') : '';
+    if (sub) titleElement.dataset.sub = sub;
+    else delete titleElement.dataset.sub;
 }
 
 // Animation d'ouverture d'une fenêtre : le bottom sheet (portrait) monte du bas, la sidebar entre par le côté.
@@ -10018,6 +10268,7 @@ async function showNoteDialog(article, noteGuid, isNewWindow) {
             title: note.Title,
             content: note.Content,
             tagsId: note.TagsId,
+            lastModified: note.LastModified,
             colorIndex: note.ColorIndex,
             article: article,
         },
@@ -12268,6 +12519,7 @@ async function showNotesListDialog(article, noteGuids, isNewWindow) {
                 title: note.Title,
                 content: note.Content,
                 tagsId: note.TagsId,
+                lastModified: note.LastModified,
                 colorIndex: note.ColorIndex
             });
         }
@@ -12528,6 +12780,10 @@ async function loadUserdata(index) {
         if (inputField) {
             if (input.type === 'checkbox') {
                 input.checked = inputField.Value === '1';
+            } else if (input.type === 'radio') {
+                // Comme JW Library : seul le bouton coché du groupe a une entrée (sous son id).
+                // Ne surtout pas toucher à sa « value ».
+                input.checked = !!inputField.Value;
             } else {
                 input.value = input.tagName === 'TEXTAREA'
                     ? String(inputField.Value ?? '').replace(/[\s​-‍⁠﻿]+$/, '')   // pas de lignes vides en fin de texte
@@ -12552,9 +12808,16 @@ async function loadUserdata(index) {
         const eventType = input.tagName === 'TEXTAREA' ? 'input' : 'change';
         input.addEventListener(eventType, () => {
             const value = input.type === 'checkbox' ? (input.checked ? '1' : '0') : input.value;
+            // Bouton radio : les autres boutons du même groupe perdent leur entrée
+            const cleared = input.type === 'radio' && input.name
+                ? Array.from(pageCenter.querySelectorAll('input[type="radio"]'))
+                    .filter(other => other !== input && other.name === input.name && other.id)
+                    .map(other => other.id)
+                : [];
             window.webview_plus.callHandler('onInputChange', {
                 tag: input.id || '',
-                value: value
+                value: value,
+                cleared: cleared
             });
         });
 
@@ -12777,7 +13040,8 @@ function updateNoteIndicatorSide(note) {
     if (!er.width || !rr.width) return;
     const distLeft = Math.max(0, er.left - rr.left);
     const distRight = Math.max(0, rr.right - er.right);
-    if (distRight + 8 < distLeft) { note.classList.add('at-right'); note.style.left = 'auto'; note.style.right = ''; }
+    // Comme JW Library : marge de gauche, sauf dans un texte en colonnes (tableau)
+    if (target.closest('table') && distRight + 8 < distLeft) { note.classList.add('at-right'); note.style.left = 'auto'; note.style.right = ''; }
     else { note.classList.remove('at-right'); note.style.right = 'auto'; note.style.left = ''; }
 }
 

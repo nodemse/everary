@@ -75,7 +75,7 @@ class PathService {
     webViewDirectory = await _prepareDir(isDesktop() ? 'WebView' : 'app_webview');
     cacheDirectory = await _prepareDir(isDesktop() ? 'Cache' : 'app_cache');
     yearTextDirectory = await _prepareDir(isDesktop() ? 'YearText' : 'app_yeartext');
-    userDataDirectory = await _prepareDir(isDesktop() ? 'Userdata' : 'userData');
+    userDataDirectory = await _prepareUserDataDir(isDesktop() ? 'Userdata' : 'userData');
 
     final webAppPath = isDesktop() ? p.join(appDirectory.path, 'Webapp') : p.join(dataDirectory.path, 'webapp');
     webAppDirectory = Directory(webAppPath);
@@ -95,6 +95,37 @@ class PathService {
       }
     } catch (e) {
       AppLogger.logger.w('Impossible de nettoyer les dossiers temporaires', error: e);
+    }
+  }
+
+  /// Données de l'utilisateur, rangées comme dans JW Library : data/partitions/jw/user-data/<profil>.
+  ///
+  /// Au premier lancement, l'ancien dossier [legacyName] est COPIÉ, jamais déplacé : il reste en
+  /// sauvegarde, et l'app continue de l'utiliser si la copie échoue.
+  Future<Directory> _prepareUserDataDir(String legacyName) async {
+    final legacy = Directory(p.join(appDirectory.path, legacyName));
+    final target = Directory(p.join(appDirectory.path, 'data', 'partitions', 'jw', 'user-data', 'profile-default'));
+    if (await target.exists()) return target;
+    if (!await legacy.exists()) return target.create(recursive: true);
+
+    // Copie dans un dossier provisoire : le dossier final n'existe que complet
+    final staging = Directory('${target.path}.tmp');
+    try {
+      if (await staging.exists()) await staging.delete(recursive: true);
+      await staging.create(recursive: true);
+      await for (final entity in legacy.list(recursive: true, followLinks: false)) {
+        final destination = p.join(staging.path, p.relative(entity.path, from: legacy.path));
+        if (entity is Directory) {
+          await Directory(destination).create(recursive: true);
+        } else if (entity is File) {
+          await File(destination).parent.create(recursive: true);
+          await entity.copy(destination);
+        }
+      }
+      return await staging.rename(target.path);
+    } catch (e) {
+      AppLogger.logger.e('Migration des données utilisateur impossible', error: e);
+      return await target.exists() ? target : legacy;
     }
   }
 

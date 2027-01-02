@@ -505,4 +505,10 @@ class Document {
 
     await UserdataDatabase().updateOrInsertInputField(this, tag, value);
   }
+
+  /// Boutons radio décochés : leurs champs sont supprimés, comme dans JW Library.
+  Future<void> deleteInputFields(List<String> tags) async {
+    inputFields.removeWhere((field) => tags.contains(field['TextTag']));
+    await UserdataDatabase().deleteInputFields(this, tags);
+  }
 }

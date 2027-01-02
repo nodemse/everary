@@ -1,3 +1,5 @@
+import 'package:everary/shared/widgets/media_download_button.dart';
+import 'package:everary/shared/widgets/download_status_line.dart';
 import 'package:everary/shared/widgets/media_duration_badge.dart';
 import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:material_ui/material_ui.dart';
@@ -114,98 +116,10 @@ class _MediaItemItemWidgetState extends State<MediaItemItemWidget> {
                   _buildPopupMenu(context),
                   _buildMediaInfoOverlay(),
                   _buildNoteIndicator(context),
-                  
-                  ValueListenableBuilder<bool>(
-                    valueListenable: widget.media.isDownloadingNotifier,
-                    builder: (context, isDownloading, _) {
-                      if (isDownloading) {
-                        return PositionedDirectional(
-                          bottom: -4,
-                          end: 2,
-                          height: 40,
-                          child: IconButton(
-                            iconSize: 22,
-                            padding: EdgeInsets.zero,
-                            onPressed: () => widget.media.updateAvailable ? widget.media.cancelUpdate(context) : widget.media.cancelDownload(context),
-                            icon: const Icon(
-                              JwIcons.x,
-                              color: AppColors.white,
-                              shadows: [Shadow(color: AppColors.black, blurRadius: 10)],
-                            ),
-                          ),
-                        );
-                      }
-                  
-                      return ValueListenableBuilder<bool>(
-                        valueListenable: widget.media.isDownloadedNotifier,
-                        builder: (context, isDownloaded, _) {
-                          return ListenableBuilder(
-                            listenable: Listenable.merge([widget.media.isFavoriteNotifier, widget.media.hasUpdateNotifier]),
-                            builder: (context, _) {
-                              final isFavorite = widget.media.isFavoriteNotifier.value;
-                              final hasUpdate = widget.media.updateAvailable;
-                  
-                              if (!isDownloaded) {
-                                return PositionedDirectional(
-                                  bottom: -4,
-                                  end: 3,
-                                  height: 40,
-                                  child: Builder(
-                                      builder: (BuildContext iconButtonContext) {
-                                        return IconButton(
-                                          iconSize: 22,
-                                          padding: EdgeInsets.zero,
-                                          onPressed: () {
-                                            final RenderBox renderBox = iconButtonContext.findRenderObject() as RenderBox;
-                                            final Offset tapPosition = renderBox.localToGlobal(Offset.zero) + renderBox.size.center(Offset.zero);
-                                            widget.media.download(context, tapPosition: tapPosition);
-                                          },
-                                          icon: const Icon(
-                                            JwIcons.cloud_arrow_down,
-                                            color: AppColors.white,
-                                            shadows: [Shadow(color: AppColors.black, blurRadius: 10)],
-                                          ),
-                                        );
-                                      }
-                                  ),
-                                );
-                              } 
-                              else if (hasUpdate) {
-                                return PositionedDirectional(
-                                  bottom: -4,
-                                  end: 3,
-                                  height: 40,
-                                  child: IconButton(
-                                    iconSize: 22,
-                                    padding: EdgeInsets.zero,
-                                    onPressed: () => widget.media.update(context),
-                                    icon: const Icon(
-                                      JwIcons.arrows_circular,
-                                      color: AppColors.white,
-                                      shadows: [Shadow(color: AppColors.black, blurRadius: 10)],
-                                    ),
-                                  ),
-                                );
-                              } 
-                              else if (isFavorite) {
-                                return const PositionedDirectional(
-                                  bottom: -4,
-                                  end: 3,
-                                  height: 40,
-                                  child: Icon(
-                                    JwIcons.star,
-                                    color: AppColors.white,
-                                    shadows: [Shadow(color: AppColors.black, blurRadius: 12)],
-                                  ),
-                                );
-                              }
-                  
-                              return const SizedBox.shrink();
-                            },
-                          );
-                        },
-                      );
-                    },
+                  PositionedDirectional(
+                    end: 0,
+                    bottom: 0,
+                    child: MediaDownloadButton(media: widget.media, onImage: true),
                   ),
                   
                   ValueListenableBuilder<bool>(
@@ -342,7 +256,7 @@ class _MediaItemItemWidgetState extends State<MediaItemItemWidget> {
     return PositionedDirectional(
       top: 0,
       start: 0,
-      child: MediaDurationBadge(label: formatDuration(widget.media.duration), audio: widget.media is Audio),
+      child: MediaDurationBadge(label: '', audio: widget.media is Audio),
     );
   }
 
@@ -376,7 +290,7 @@ class _MediaItemItemWidgetState extends State<MediaItemItemWidget> {
           Text(
             widget.media.title,
             style: widget.timeAgoText == true ? context.appStyles.rectangleMediaItemTitle : context.appStyles.rectangleMediaItemLargeTitle,
-            maxLines: 3,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.start,
           ),
@@ -389,6 +303,9 @@ class _MediaItemItemWidgetState extends State<MediaItemItemWidget> {
               textAlign: TextAlign.start,
             ),
           
+          const SizedBox(height: 2),
+          DownloadStatusLine.media(widget.media, fontSize: 11, details: [formatDuration(widget.media.duration)]),
+
           // --- 1. AFFICHAGE DU SNIPPET TEXTUEL ---
           if (widget.snippet != null && widget.snippet!.isNotEmpty)
             Padding(

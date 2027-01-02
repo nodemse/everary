@@ -1,3 +1,4 @@
+import 'package:everary/features/document/widgets/study_pane.dart';
 import 'package:everary/core/utils/select_words_script.dart';
 import 'package:everary/shared/dialogs/messages.dart';
 import 'package:everary/features/jwhub/jwhub_docs_page.dart';
@@ -51,6 +52,7 @@ import 'package:everary/features/document/widgets/document_navigator_dialog.dart
 import 'package:everary/features/publication/pages/publication_search_page.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
+import 'package:everary/shared/actions/publication_actions.dart';
 import 'package:everary/shared/dialogs/language_dialogs.dart';
 import 'package:everary/shared/dialogs/publication_dialogs.dart';
 import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
@@ -85,6 +87,101 @@ class DocumentControlsOverlay extends StatefulWidget {
 }
 
 class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
+  /// Ajoute une note au document affiché.
+  Future<void> _addNote() async {
+    Note note = await widget.notesController.addNote(
+      title: _currentDocument!.getDisplayTitle(),
+      document: _currentDocument,
+    );
+    final noteDataJson = jsonEncode(note.toMap());
+    final isBible = _currentDocument?.isBibleChapter() ?? false;
+    _controller.evaluateJavascript("addNoteToDocument($noteDataJson, $isBible);");
+  }
+
+  /// Ouvre ou ferme le volet d'étude de la page.
+  void _toggleStudyPane() => _controller.evaluateJavascript('toggleStudyPane();');
+
+  /// Menu « ⋯ » d'un document, dans l'ordre de JW Library. Un trait avant « Consultés récemment »,
+  /// puis un autre avant les entrées propres à Everary ; l'étude et l'audio restent aussi dans la barre.
+  List<IconTextButton> _jwOrder(List<IconTextButton> actions) {
+    const order = [
+      JwIcons.gem, JwIcons.headphones, JwIcons.language, JwIcons.bible, JwIcons.text_size, JwIcons.bookmark,
+      JwIcons.note_plus, JwIcons.star, JwIcons.star_crossed, JwIcons.arrows_circular, JwIcons.trash,
+      JwIcons.cloud_gear, JwIcons.share, JwIcons.square_arrow_up_right,
+      JwIcons.arrow_circular_left_clock, JwIcons.gear,
+    ];
+    final publication = widget.publication;
+    final document = _currentDocument;
+    final bool downloaded = publication.isDownloadedNotifier.value && publication.keySymbol != 'jwdocs';
+
+    final all = [
+      IconTextButton(text: 'Contenus d’étude', icon: const Icon(JwIcons.gem), onPressed: (_) => _toggleStudyPane()),
+      ...actions,
+      if (document != null && document.isBibleChapter())
+        IconTextButton(
+          text: 'Traductions de la Bible',
+          icon: const Icon(JwIcons.bible),
+          onPressed: (_) async {
+            final bible = await showLanguagePubDialog(context, null);
+            if (bible != null) showPageBibleChapter(bible, document.bookNumber!, document.chapterNumberBible!);
+          },
+        ),
+      if (downloaded && publication.hasUpdateNotifier.value)
+        IconTextButton(
+          text: 'Mettre à jour',
+          icon: const Icon(JwIcons.arrows_circular),
+          onPressed: (_) => publication.update(context),
+        ),
+      if (downloaded)
+        IconTextButton(
+          text: 'Supprimer le téléchargement',
+          icon: const Icon(JwIcons.trash),
+          onPressed: (_) async {
+            widget.handleBackPress();
+            await publication.remove();
+          },
+        ),
+      if (publication.audiosNotifier.value.isNotEmpty)
+        IconTextButton(
+          text: 'Gérer les téléchargements',
+          icon: const Icon(JwIcons.cloud_gear),
+          onPressed: (_) => showDownloadMediasDialog(context, publication),
+        ),
+      if (IconTextButton.canOpenWindow) IconTextButton.newWindow(),
+    ];
+
+    int rank(IconTextButton a) {
+      final r = order.indexOf(a.icon.icon!);
+      return r < 0 ? order.length : r;
+    }
+
+    final ranked = [for (var i = 0; i < all.length; i++) (action: all[i], index: i)];
+    ranked.sort((a, b) => rank(a.action) != rank(b.action) ? rank(a.action).compareTo(rank(b.action)) : a.index.compareTo(b.index));
+
+    final firstRecent = ranked.indexWhere((e) => e.action.icon.icon == JwIcons.arrow_circular_left_clock);
+    final firstExtra = ranked.indexWhere((e) => rank(e.action) == order.length);
+    return [
+      for (final (i, entry) in ranked.indexed)
+        IconTextButton(
+          dividerBefore: i == firstRecent || i == firstExtra,
+          text: entry.action.icon.icon == JwIcons.note_plus && entry.action.text == i18n().action_add_a_note
+              ? 'Nouvelle note'
+              : entry.action.text == i18n().action_history ? 'Consultés récemment' : entry.action.text,
+          icon: entry.action.icon,
+          onPressed: entry.action.onPressed,
+          isSwitch: entry.action.isSwitch,
+          onSwitchChange: entry.action.onSwitchChange,
+          alsoInMenu: entry.action.icon.icon == JwIcons.gem || entry.action.icon.icon == JwIcons.headphones,
+          inMenu: switch (entry.action.icon.icon) {
+            JwIcons.gem => studyButtonFloating.value,
+            JwIcons.headphones => false,
+            JwIcons.arrow_curved_left => !_canUndo,
+            _ => true,
+          },
+        ),
+    ];
+  }
+
   /// Menu des alertes d'information : langue, historique, taille du texte.
   List<IconTextButton> _alertActions() {
     return [
@@ -219,6 +316,7 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
     // à l'aveugle, on s'aligne sur l'état réel des barres globales.
     final main = GlobalKeyService.mainPageKey.currentState;
     BarsScroll.instance.forceState(main?.controlsVisible.value ?? true);
+    widget.publication.audiosNotifier.removeListener(_onAudiosLoaded);
     super.dispose();
   }
 
@@ -364,10 +462,14 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
   @override
   void initState() {
     super.initState();
+    widget.publication.audiosNotifier.addListener(_onAudiosLoaded);
     _updateDocumentInfo();
 
     _query = widget.wordsSelected.isNotEmpty ? widget.wordsSelected.join(' ') : '';
   }
+
+  /// La liste des audios peut arriver après l'ouverture de la page : on ajoute alors le casque.
+  void _onAudiosLoaded() => _updateDocumentInfo();
 
   // 2. Crée une fonction pour mettre à jour les infos du document
   // 1. Assurez-vous que la signature de la fonction est bien Future<void>
@@ -505,7 +607,7 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                   // Alertes d'information : pas de recherche (loupe masquée)
                   enableSearch: !widget.isAlert,
                   // En ligne : sous-titre du document (ex. « Réveillez-vous ! 2004 | 22 avril »), sinon titre court
-                  subTitle: (dm?.online == true && _currentDocument != null ? dm!.onlineSubtitleFor(_currentDocument!) : null) ?? widget.publication.getShortTitle(),
+                  subTitle: (dm?.online == true && _currentDocument != null ? dm!.onlineSubtitleFor(_currentDocument!) : null) ?? [widget.publication.getShortTitle(), widget.publication.mepsLanguage.vernacularName ?? ''].where((t) => t.isNotEmpty).join(' · '),
                   //handleBackPress: widget.handleBackPress,
                   query: _query,
                   onSearchTextChanged: (text) {
@@ -562,7 +664,7 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                   },
                   totalMatches: totalMatchesNotifier,
                   currentMatchIndex: matchIndexNotifier,
-                  additionalActions: widget.isAlert ? _alertActions() : [
+                  additionalActions: widget.isAlert ? _alertActions() : _jwOrder([
                     ..._jwDownloadActions(),
                     if (_hasSignVideo)
                       IconTextButton(
@@ -583,7 +685,7 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                       ),
                     if (_hasAudio) 
                     IconTextButton(
-                        text: "",
+                        text: 'Écouter l’audio',
                         icon: Icon(JwIcons.headphones),
                         onPressed: (anchorContext) {
                           // Paroles : on joue exactement l'audio choisi (le même que dans la liste des audios)
@@ -733,21 +835,7 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                     IconTextButton(
                       text: i18n().action_add_a_note,
                       icon: const Icon(JwIcons.note_plus),
-                      onPressed: (anchorContext) async {
-                        Note note = await widget.notesController.addNote(
-                          title: _currentDocument!.getDisplayTitle(),
-                          document: _currentDocument,
-                        );
-
-                        final noteData = note.toMap();
-                        
-                        // 1. Convertit le Map en JSON valide
-                        final noteDataJson = jsonEncode(noteData);
-                        final isBible = _currentDocument?.isBibleChapter() ?? false;
-
-                        // Utilisation de la string JSON sécurisée
-                        _controller.evaluateJavascript("addNoteToDocument($noteDataJson, $isBible);");
-                      },
+                      onPressed: (anchorContext) => _addNote(),
                     ),
                     
                     
@@ -899,7 +987,7 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
 
                     // PARAMÈTRES TEXTE
                     IconTextButton(
-                      text: i18n().action_text_settings,
+                      text: 'Apparence',
                       icon: const Icon(JwIcons.text_size),
                       onPressed: (anchorContext) => showFontSizeDialog(context, _controller),
                     ),
@@ -935,6 +1023,17 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                                 _updateGlobalNavBarVisibility();
                               },
                             ),
+                          // BOUTON D'ÉTUDE FLOTTANT
+                          IconTextButton(
+                            text: 'Bouton d’étude flottant',
+                            icon: const Icon(JwIcons.gem),
+                            isSwitch: studyButtonFloating.value,
+                            onSwitchChange: (value) async {
+                              await setStudyButtonFloating(value);
+                              _controller.evaluateJavascript('setStudyButtonFloating($value);');
+                              if (mounted) setState(() {});
+                            },
+                          ),
                           // MODE LECTURE
                           IconTextButton(
                             text: i18n().action_reading_mode,
@@ -1054,7 +1153,8 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
                       ),
                     ]
                     
-                  ],
+                  ]),
+                  searchInMenu: true,
                 ),
               ),
           ),

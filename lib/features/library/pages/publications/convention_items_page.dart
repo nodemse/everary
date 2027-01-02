@@ -148,7 +148,7 @@ class _ConventionItemsViewState extends State<ConventionItemsView> {
           final double itemSpacing = AppDimensions.itemSpacing();
           final double itemHeight = AppDimensions.itemHeight();
 
-          final int rawCount = (constraints.maxWidth / (kMinItemWidth + itemSpacing)).floor();
+          const int rawCount = 1; // une colonne, comme JW Library
           final int crossAxisCount = rawCount > 0 ? rawCount : 1;
 
           final items = _items;

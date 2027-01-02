@@ -276,6 +276,13 @@ function serializeTitle(card) {
     return RICH_MARK + html;
 }
 
+function formatNoteDate(value) {
+    const d = value ? new Date(value) : null;
+    if (!d || isNaN(d)) return '';
+    const lang = document.documentElement.lang || navigator.language || 'fr';
+    return new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+}
+
 function createCard(container, options) {
     const nd = options && options.noteData;
     if (!nd || !nd.noteGuid) { if (hooks.createEmpty) hooks.createEmpty(container); return null; }
@@ -307,6 +314,21 @@ function createCard(container, options) {
         menu.addEventListener('mouseleave', () => menu.style.opacity = '0.7');
         menu.addEventListener('click', e => { e.stopPropagation(); openMenu(card, e); });
         el.appendChild(menu);
+    }
+
+    // Date en haut à gauche, et hors page de note le bouton « plein écran », comme JW Library
+    {
+        const head = document.createElement('div');
+        head.className = 'note-card-head';
+        const date = document.createElement('span');
+        date.className = 'note-card-date';
+        date.textContent = formatNoteDate(nd.lastModified);
+        const expand = document.createElement('span');
+        expand.className = 'jwf-jw-icons-all jwi-arrows-outward note-expand-btn';
+        expand.addEventListener('click', e => { e.stopPropagation(); flush(); callFlutter('openNoteFullScreen', { Guid: guid }); });
+        head.append(date);
+        if (!STANDALONE) head.append(expand);
+        el.appendChild(head);
     }
 
     buildToolbar(card);
@@ -402,6 +424,8 @@ function applyEditable(card) {
     card.titleEl.contentEditable = editable ? 'true' : 'false';
     card.el.classList.toggle('ne-readonly', !editable);
     card.el.classList.toggle('ne-edit-mode', editable);
+    // Dans un document, les catégories se modifient sans passer par « Modifier » (comme JW Library)
+    card.el.classList.toggle('ne-tags-locked', STANDALONE ? !editable : globalReadOnly());
     if (STANDALONE && card.toolbarWrap) card.toolbarWrap.style.display = editable ? '' : 'none';
 }
 function setReadOnly(ro) {
@@ -1841,8 +1865,10 @@ function hideTagList() { if (tagListEl) tagListEl.style.display = 'none'; }
 function positionTagList(card) {
     if (!tagListEl || tagListEl.style.display === 'none' || !card.tagInput.isConnected) return;
     const rect = card.tagInput.getBoundingClientRect();
-    tagListEl.style.left = 'auto';
-    tagListEl.style.right = `${Math.max(4, window.innerWidth - rect.right)}px`;
+    // Même largeur que le contenu de la carte
+    const host = card.tagsEl.getBoundingClientRect();
+    tagListEl.style.left = `${Math.max(4, host.left)}px`;
+    tagListEl.style.right = `${Math.max(4, window.innerWidth - host.right)}px`;
     // TOUJOURS au-dessus du champ (en dessous, le clavier la cacherait) ; la hauteur s'adapte à la place disponible
     tagListEl.style.maxHeight = Math.max(72, Math.min(290, rect.top - 12)) + 'px';
     tagListEl.style.top = 'auto';
@@ -1886,12 +1912,12 @@ function renderTags(card) {
 function updateAddBtn(card) {
     const btn = card.addTagBtn;
     if (!btn) return;
-    const hasChips = !!card.tagsEl.querySelector('.note-tag-item');
-    btn.classList.toggle('icon-only', hasChips);
-    btn.classList.toggle('jwf-jw-icons-all', hasChips);
-    btn.classList.toggle('jwi-plus', hasChips);
-    btn.textContent = hasChips ? '' : L('addCategory');
-    btn.title = L('addCategory'); btn.setAttribute('aria-label', btn.title);
+    {   // carte et page de note : icône « étiquette + » à gauche des pastilles, champ toujours visible dessous
+        btn.className = 'add-tag-btn add-tag-icon jwf-jw-icons-all jwi-tag-plus';
+        btn.textContent = '';
+        btn.title = L('addCategory'); btn.setAttribute('aria-label', btn.title);
+        card.tagInput.placeholder = L('addCategory');
+    }
 }
 function refreshTags() { cards.forEach(set => set.forEach(c => { if (c.el.isConnected) renderTags(c); })); }
 
@@ -1928,13 +1954,13 @@ function buildTags(card) {
     Object.assign(card, { tagsEl: box, tagWrapper: wrapper, addTagBtn: btn, tagInput: input });
     renderTags(card);
 
-    btn.addEventListener('click', () => { if (!card.editing) return; btn.style.display = 'none'; input.style.display = 'inline-block'; input.focus(); });
+    btn.addEventListener('click', () => { if (!globalReadOnly()) input.focus(); });
 
     const closeInput = () => setTimeout(() => {
         if (input._isSelectingFromList) return;
         const f = document.activeElement;
         if (f && f !== input && f.classList.contains('tag-input-field')) return;
-        input.value = ''; input.style.display = 'none'; btn.style.display = 'inline-flex';
+        input.value = '';
         hideTagList();
     }, 150);
     input.addEventListener('blur', closeInput);
@@ -1983,7 +2009,7 @@ function showTagList(card, filtered, query) {
     const list = ensureTagList();
     const input = card.tagInput;
     list.innerHTML = '';
-    list.style.background = 'var(--suggestion-bg)';
+    list.style.background = 'var(--dialog-bg, var(--suggestion-bg))';
     list.activeIndex = -1;
 
     const value = query.trim();
@@ -2393,7 +2419,7 @@ document.addEventListener('selectionchange', () => {
 });
 let sugPending = false;
 
-let tapStart = null, lastTap = null;
+let tapStart = null;
 document.addEventListener('pointerdown', e => {
     lastPointerAt = Date.now();
     tapStart = { x: e.clientX, y: e.clientY, t: Date.now(), target: e.target };
@@ -2405,25 +2431,23 @@ document.addEventListener('pointerdown', e => {
 }, true);
 
 // Un TOUCHER (et non un défilement : le défilement envoie pointercancel) hors de la carte en cours de modification la ferme.
-// Double toucher / double clic sur une note : passe en modification.
+// Un toucher / clic sur le texte d’une note : passe en modification.
 document.addEventListener('pointerup', e => {
     const s = tapStart; tapStart = null;
     if (STANDALONE || !s) return;
-    if (Math.hypot(e.clientX - s.x, e.clientY - s.y) > 10 || Date.now() - s.t > 600) { lastTap = null; return; }
+    if (Math.hypot(e.clientX - s.x, e.clientY - s.y) > 10 || Date.now() - s.t > 600) return;
     const keep = e.target.closest && e.target.closest('.suggestions-list, .ne-suggest, .ne-popover, .ne-toolbar-wrap, .ne-lp, .ne-vtb');   // la barre d'outils épinglée (dans <body>) est hors de la carte : ne la compte pas comme « hors de la note »
     cards.forEach(set => set.forEach(c => { if (c.editing && !c.el.contains(e.target) && !keep) stopEdit(c); }));
 
     const w = e.target.closest && e.target.closest('[note-guid]');
     const card = w && w.__card;
-    if (!card || card.editing || globalReadOnly()) { lastTap = null; return; }
-    if (e.target.closest('.ne-toolbar-wrap, .note-menu-btn, .note-tags, a')) { lastTap = null; return; }
-    const now = Date.now();
-    if (lastTap && lastTap.guid === card.model.guid && now - lastTap.t < 280 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) {
-        lastTap = null;
-        startEdit(card, { keepSelection: true });
-    } else lastTap = { guid: card.model.guid, t: now, x: e.clientX, y: e.clientY };
+    if (!card || card.editing || globalReadOnly() || card._longPressed) return;
+    // Un seul clic sur le titre ou le texte ouvre la modification, curseur à l'endroit touché.
+    // Ailleurs sur la carte (date, marges), le clic va toujours à l'indicateur de note.
+    if (!e.target.closest('.note-title, .note-content') || e.target.closest('a')) return;
+    startEdit(card, { keepSelection: true });
 }, true);
-document.addEventListener('pointercancel', () => { tapStart = null; lastTap = null; }, true);
+document.addEventListener('pointercancel', () => { tapStart = null; }, true);
 
 /* ==========================================================================
    RECHERCHE : surlignage via la CSS Custom Highlight API (ne modifie pas le contenu)
@@ -2502,7 +2526,8 @@ if (STANDALONE) {
         const page = document.getElementById('ne-page');
         page.innerHTML = '';
         const el = createCard(page, { noteData: {
-            noteGuid: data.guid, title: data.title, content: data.content, tagsId: data.tagsId, colorIndex: data.colorIndex
+            noteGuid: data.guid, title: data.title, content: data.content, tagsId: data.tagsId, colorIndex: data.colorIndex,
+            lastModified: data.lastModified
         } });
         const card = el.__card;
         if (data.searchQuery) applySearchHighlight(data.searchQuery, card.editor);

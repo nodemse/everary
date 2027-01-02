@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
-import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/everary/everary_item.dart';
@@ -116,10 +115,13 @@ class TerritoryPage extends StatelessWidget {
               final done = isTerritoryDone(territory);
               final state = done ? i18n().terr_finished : i18n().terr_ongoing;
               final count = list.isEmpty ? i18n().terr_no_address : i18n().terr_progress('$visited', '${list.length}');
-              return EveraryTile(
+              return EveraryCard(
+      padding: EdgeInsets.zero,
+      child: EveraryTile(
+      padding: const EdgeInsets.all(12),
                 leading: Container(
-                  width: EverarySettings().isNewDesign ? AppDimensions.thumbnailSize() : kPredicationCardHeight,
-                  height: EverarySettings().isNewDesign ? AppDimensions.thumbnailSize() : kPredicationCardHeight,
+                  width: AppDimensions.thumbnailSize(),
+                  height: AppDimensions.thumbnailSize(),
                   alignment: Alignment.center,
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
@@ -131,7 +133,8 @@ class TerritoryPage extends StatelessWidget {
                 title: territory.text('name').isEmpty ? number : territory.text('name'),
                 subtitle: '$state\n$count',
                 onTap: () => showPage(TerritoryDetailPage(guid: territory.guid)),
-              );
+              ),
+    );
             },
           );
         },

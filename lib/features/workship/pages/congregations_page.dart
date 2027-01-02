@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/jw_card_grid.dart';
 import 'package:everary/core/utils/maps_utils.dart';
 import 'package:everary/data/services/calendar_export.dart';
 import 'package:everary/shared/dialogs/app_time_picker.dart';
@@ -5,7 +6,6 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
-import 'package:everary/core/ui/theme_extensions.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:everary/features/predication/pages/territory_map_page.dart';
@@ -360,16 +360,11 @@ class _CongregationsPageState extends State<CongregationsPage> {
     final midweekTimeStr = CongregationService.formatTime(congregation.midweekTime);
     final weekendTimeStr = CongregationService.formatTime(congregation.weekendTime);
     final greyColor = isDark ? AppColors.grey8E8E8E : AppColors.grey5B5B5B;
-    final containerColor = context.appStyles.containerColor;
 
-    return GestureDetector(
-      onTap: () => showEditCongregationDialog(context, congregation),
-      child: Container(
-        margin: const EdgeInsets.only(bottom: AppSpacing.s2),
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s16),
-        decoration: BoxDecoration(
-          color: containerColor,
-        ),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.s8),
+      child: JwOutlineCard(
+        onTap: () => showEditCongregationDialog(context, congregation),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -383,12 +378,10 @@ class _CongregationsPageState extends State<CongregationsPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    congregation.name.toUpperCase(),
+                    congregation.name,
                     style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                      color: isDark ? AppColors.white : AppColors.black,
-                      letterSpacing: 0.5,
+                      fontSize: 16,
+                      color: isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight,
                     ),
                   ),
                   const SizedBox(height: AppSpacing.s6),

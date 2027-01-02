@@ -13,6 +13,7 @@ import 'package:everary/data/models/media/audio.dart';
 import 'package:everary/data/models/media/media.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/i18n/i18n.dart';
+import 'package:everary/shared/widgets/everary_ui.dart';
 import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
 import 'package:everary/shared/widgets/state_widgets.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
@@ -315,7 +316,7 @@ class _HomeItemsPageState extends State<HomeItemsPage> {
           final double itemSpacing = AppDimensions.itemSpacing();
           final double itemHeight = AppDimensions.itemHeight();
 
-          final int rawCount = (constraints.maxWidth / (kMinItemWidth + itemSpacing)).floor();
+          const int rawCount = 1; // une colonne, comme JW Library
           final int crossAxisCount = rawCount > 0 ? rawCount : 1;
 
           return CustomScrollView(
@@ -358,7 +359,7 @@ class _HomeItemsPageState extends State<HomeItemsPage> {
           ),
         ],
       ),
-      body: _buildBody(context),
+      body: CenteredMaxWidth(child: _buildBody(context)),
     );
   }
 }

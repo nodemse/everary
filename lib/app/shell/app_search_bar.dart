@@ -1,3 +1,4 @@
+import 'package:everary/i18n/i18n.dart';
 import 'package:everary/app/shell/back_interceptors.dart';
 import 'package:everary/shared/widgets/searchfield/searchfield_list_item.dart';
 import 'package:material_ui/material_ui.dart';
@@ -39,6 +40,7 @@ class AppSearchBar extends StatefulWidget implements PreferredSizeWidget {
   final bool autofocus;
   final bool clearTextButton;
   final bool searchWhenEmpty;
+  final bool searchInMenu;
   final bool enableSearch;
 
   final bool useNavigationArrows;
@@ -84,6 +86,7 @@ class AppSearchBar extends StatefulWidget implements PreferredSizeWidget {
     this.autofocus = true,
     this.clearTextButton = true,
     this.searchWhenEmpty = true,
+    this.searchInMenu = false,
     this.enableSearch = true,
     this.useNavigationArrows = false,
     this.onNavigationArrowsNext,
@@ -351,9 +354,10 @@ class _AppSearchBarState extends State<AppSearchBar> {
           : null,
       actions: [
         // Sur Mobile uniquement, on affiche la loupe pour activer le mode recherche
-        if (!isWide && widget.enableSearch)
+        if (!isWide && widget.enableSearch && !widget.searchInMenu)
           IconTextButton(
             icon: Icon(JwIcons.magnifying_glass),
+            text: i18n().action_search,
             onPressed: (context) => _openSearch(),
           ),
         ...?widget.additionalActions,

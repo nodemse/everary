@@ -1,12 +1,11 @@
 import 'package:everary/features/study/collections_page.dart';
-import 'package:everary/features/study/collections_page.dart';
 import 'dart:convert';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
-import 'package:everary/core/ui/jw_design_theme.dart';
 import 'dart:io';
 
 import 'package:collection/collection.dart';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:photo_view/photo_view.dart';
@@ -16,7 +15,6 @@ import 'package:everary/app/services/system/global_key_service.dart';
 import 'package:everary/app/services/system/rear_display_service.dart';
 import 'package:everary/app/services/system/secondary_display_service.dart';
 import 'package:everary/app/shell/app_page.dart';
-import 'package:everary/app/shell/main_app_bar.dart';
 import 'package:everary/core/api/jw_api.dart';
 import 'package:everary/core/constants/bible_clues_info.dart';
 import 'package:everary/core/utils/format_utils.dart';
@@ -38,7 +36,6 @@ import 'package:everary/shared/actions/video_actions.dart';
 import 'package:everary/shared/widgets/desktop_scroll_arrows.dart';
 import 'package:everary/features/image/widgets/caption_document_view.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
-import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
 import 'package:everary/shared/widgets/state_widgets.dart';
 import 'package:everary/shared/widgets/zoomable_image.dart';
 
@@ -68,8 +65,17 @@ const double _kCaptionSidebarMinWidth = 600;
 const double _kCaptionAutoOpenMinShortSide = 500;
 
 /// Bible : hauteur du titre de chapitre posé au-dessus des miniatures, et espace entre deux chapitres.
-const double _kThumbHeaderHeight = 22;
-const double _kThumbGroupGap = 14;
+const double _kThumbHeaderHeight = 18;
+const double _kThumbGroupGap = 4;
+
+/// Mesures de la galerie de JW Library : miniatures carrées de 40, séparées de 4, barres voilées à 80 %.
+const double _kThumbSize = 40;
+const double _kThumbStep = _kThumbSize + 4;
+const double _kHeaderHeight = 56;
+const double _kCaptionBarHeight = 40;
+const Color _kBarColor = Color(0xCC121212);
+const Color _kGalleryColor = Color(0xFF121212);
+const Color _kSelectedColor = Color(0xFF4A6DA7);
 
 /// En dessous de cette largeur (petit écran), les titres de chapitre sont abrégés (« Mt 1 » au lieu de « Matthieu 1 »).
 const double _kShortChapterTitleMaxWidth = 600;
@@ -137,9 +143,7 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
     _pageController = PageController(initialPage: _currentIndex);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      GlobalKeyService.mainPageKey.currentState?.toggleNavBarVisibility(
-        _controlsVisible.value,
-      );
+      _applyBars();
     });
 
     // Beaucoup d'images : la bande du bas doit s'ouvrir sur la miniature de l'image choisie
@@ -194,16 +198,20 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
 
   // ───────────── Miniatures groupées par chapitre (Bible) ─────────────
 
-  /// Hauteur du note widget posé au-dessus de la barre de navigation. Sans ça il recouvre la bande de
-  /// miniatures et les boutons. Le lecteur audio n'est pas affiché sur cette page : pas de marge pour lui.
-  double get _shellWidgetsHeight {
-    final mainPage = GlobalKeyService.mainPageKey.currentState;
-    if (mainPage == null) return 0;
-    return mainPage.noteWidgetVisible.value ? kNoteHeight : 0.0;
+  double get _thumbsHeight =>
+      16.0 + _kThumbSize + (_hasChapterGroups ? _kThumbHeaderHeight : 0.0);
+
+  /// Légende d'une ligne affichée au-dessus des miniatures
+  String get _captionLine {
+    final m = _multimedias[_currentIndex];
+    if (_hasCaption(_currentIndex) && m.label.isNotEmpty) return m.label;
+    return m.caption.isNotEmpty ? m.caption : m.label;
   }
 
-  double get _thumbsHeight =>
-      80.0 + (_hasChapterGroups ? _kThumbHeaderHeight : 0.0);
+  double get _footerHeight =>
+      (_captionLine.isEmpty ? 0.0 : _kCaptionBarHeight) +
+      _thumbsHeight +
+      AppDimensions.getBottomPadding();
 
   bool get _hasChapterGroups => _chapters.isNotEmpty;
 
@@ -371,15 +379,13 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
   void _scrollToCurrentIndex({bool animate = true}) {
     if (!_scrollController.hasClients) return;
     final position = _scrollController.position;
-    // Miniature non sélectionnée : 70 + marges (2 × 5) = 80 ; la sélectionnée : 80 + 10 = 90 ; + écarts entre chapitres
-    double start = 0;
+    double start = 8;
     for (int i = 0; i < _currentIndex; i++) {
-      start += _thumbGap(i) + 80.0;
+      start += _thumbGap(i) + _kThumbStep;
     }
     start += _thumbGap(_currentIndex);
-    const double selectedExtent = 90.0;
     final double target =
-        start + (selectedExtent / 2) - (position.viewportDimension / 2);
+        start + (_kThumbSize / 2) - (position.viewportDimension / 2);
     final double offset = target.clamp(0.0, position.maxScrollExtent);
     if (animate) {
       _scrollController.animateTo(
@@ -447,9 +453,6 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
     return mq.orientation == Orientation.landscape ||
         mq.size.width >= _kCaptionSidebarMinWidth;
   }
-
-  bool _captionReplacesImage(BuildContext context) =>
-      _isCaptionOpen(context) && !_captionIsSidebar(context);
 
   /// Largeur prise par la sidebar de légende (0 si fermée ou en portrait)
   double _captionSidebarWidth(BuildContext context) {
@@ -539,11 +542,18 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
     return '<p><strong>${const HtmlEscape().convert(i18n().label_related_scriptures)}</strong></p><p>${links.join(separator)}</p>';
   }
 
+  /// Comme JW Library, la galerie couvre toute la fenêtre : les barres de l'application restent cachées,
+  /// seules les barres système suivent l'affichage des commandes.
+  Future<void> _applyBars() async {
+    final mainPage = GlobalKeyService.mainPageKey.currentState;
+    final future = mainPage?.toggleNavBarVisibility(_controlsVisible.value);
+    mainPage?.toggleBottomNavBarVisibility(false);
+    await future;
+  }
+
   void _onTapImage() {
     _controlsVisible.value = !_controlsVisible.value;
-    GlobalKeyService.mainPageKey.currentState?.toggleNavBarVisibility(
-      _controlsVisible.value,
-    );
+    _applyBars();
     // La bande est reconstruite quand elle réapparaît : elle repartirait de 0
     if (_controlsVisible.value) _recenterThumbnails();
   }
@@ -572,22 +582,30 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
         widget.publication?.mepsLanguage.isRtl ?? false
         ? TextDirection.rtl
         : TextDirection.ltr;
-    final bool isLargeScreenDesktop =
-        AppDimensions.isLargeScreen() && isDesktop();
     // Sur PC : zoom molette + déplacement souris, reproduits sur l'écran secondaire.
     final bool useCustomZoom = isDesktop();
 
     return AppPage(
       isWebview: true,
+      coverSideBar: true,
       reserveSystemBars: false,
-      backgroundColor: AppColors.black,
-      // Se reconstruit quand le note widget / le lecteur audio apparaissent ou disparaissent
-      body: ListenableBuilder(
-        listenable: Listenable.merge([
-          GlobalKeyService.mainPageKey.currentState!.noteWidgetVisible,
-          GlobalKeyService.mainPageKey.currentState!.audioWidgetVisible,
-        ]),
-        builder: (context, _) => Stack(
+      backgroundColor: _kGalleryColor,
+      body: Focus(
+        autofocus: true,
+        onKeyEvent: (node, event) {
+          if (event is! KeyDownEvent) return KeyEventResult.ignored;
+          final bool rtl = textDirection == TextDirection.rtl;
+          if (event.logicalKey == LogicalKeyboardKey.arrowLeft) {
+            rtl ? _nextPage() : _previousPage();
+            return KeyEventResult.handled;
+          }
+          if (event.logicalKey == LogicalKeyboardKey.arrowRight) {
+            rtl ? _previousPage() : _nextPage();
+            return KeyEventResult.handled;
+          }
+          return KeyEventResult.ignored;
+        },
+        child: Stack(
           children: [
             ListenableBuilder(
               listenable: _captionVisible,
@@ -595,11 +613,14 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
                 final double sidebarWidth = _captionSidebarWidth(context);
                 final bool isRtl = textDirection == TextDirection.rtl;
                 return Padding(
+                  // L'image occupe la zone entre la barre du haut et le bas de page, même barres masquées
                   padding: EdgeInsets.only(
+                    top: AppDimensions.getTopPadding() + _kHeaderHeight,
+                    bottom: _footerHeight,
                     left: isRtl ? sidebarWidth : 0,
                     right: isRtl ? 0 : sidebarWidth,
                   ),
-                  child: child,
+                  child: ClipRect(child: child),
                 );
               },
               child: PhotoViewGallery.builder(
@@ -622,7 +643,7 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
                 itemCount: _multimedias.length,
                 wantKeepAlive: true,
                 backgroundDecoration: const BoxDecoration(
-                  color: AppColors.black,
+                  color: _kGalleryColor,
                 ),
                 builder: (context, index) {
                   Multimedia multimedia = _multimedias[index];
@@ -777,133 +798,60 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
               ),
             ),
 
-            if (isDesktop())
-              ListenableBuilder(
-                listenable: Listenable.merge([
-                  _controlsVisible,
-                  _captionVisible,
-                ]),
-                builder: (context, child) {
-                  if (!_controlsVisible.value ||
-                      _multimedias.length <= 1 ||
-                      _captionReplacesImage(context)) {
-                    return const SizedBox();
-                  }
-                  final double sidebarWidth = _captionSidebarWidth(context);
-                  final bool isRtl = textDirection == TextDirection.rtl;
-                  return Padding(
-                    padding: EdgeInsets.only(
-                      left: isRtl ? sidebarWidth : 0,
-                      right: isRtl ? 0 : sidebarWidth,
-                    ),
-                    child: Stack(
-                      children: [
-                        if (_currentIndex > 0)
-                          Align(
-                            alignment: Alignment.centerLeft,
-                            child: _buildNavArrow(
-                              JwIcons.chevron_left,
-                              _previousPage,
-                            ),
-                          ),
-                        if (_currentIndex < _multimedias.length - 1)
-                          Align(
-                            alignment: Alignment.centerRight,
-                            child: _buildNavArrow(
-                              JwIcons.chevron_right,
-                              _nextPage,
-                            ),
-                          ),
-                      ],
-                    ),
-                  );
-                },
-              ),
-
-            ValueListenableBuilder<bool>(
-              valueListenable: _controlsVisible,
-              builder: (context, controlsVisible, child) {
-                return controlsVisible
-                    ? _buildAppBarGradient()
-                    : const SizedBox();
-              },
-            ),
-
-            ValueListenableBuilder<bool>(
-              valueListenable: _controlsVisible,
-              builder: (context, controlsVisible, child) {
-                return controlsVisible
-                    ? _buildBottomGradient(isLargeScreenDesktop)
-                    : const SizedBox();
-              },
-            ),
-
-            _buildCaptionPanel(textDirection, isLargeScreenDesktop),
+            _buildCaptionPanel(textDirection),
+            _buildDescription(textDirection),
 
             ListenableBuilder(
-              listenable: Listenable.merge([_controlsVisible, _captionVisible]),
+              listenable: Listenable.merge([_controlsVisible, _captionVisible, _descriptionVisible]),
               builder: (context, child) {
-                return _controlsVisible.value
-                    ? _buildAppBar()
-                    : const SizedBox();
+                if (!_controlsVisible.value) return const SizedBox();
+                final double sidebarWidth = _captionSidebarWidth(context);
+                final bool isRtl = textDirection == TextDirection.rtl;
+                return Padding(
+                  padding: EdgeInsets.only(
+                    left: isRtl ? sidebarWidth : 0,
+                    right: isRtl ? 0 : sidebarWidth,
+                  ),
+                  child: Column(
+                    children: [
+                      _buildHeader(),
+                      const Spacer(),
+                      _buildFooter(textDirection),
+                    ],
+                  ),
+                );
               },
             ),
-
-            ValueListenableBuilder<bool>(
-              valueListenable: _controlsVisible,
-              builder: (context, controlsVisible, child) {
-                return controlsVisible
-                    ? _buildThumbnailList(textDirection, isLargeScreenDesktop)
-                    : const SizedBox();
-              },
-            ),
-
-            ListenableBuilder(
-              listenable: _captionVisible,
-              builder: (context, child) => _buildFloatingDescriptionButton(
-                textDirection,
-                isLargeScreenDesktop,
-              ),
-            ),
-            ListenableBuilder(
-              listenable: _captionVisible,
-              builder: (context, child) => _buildFloatingCaptionButton(
-                textDirection,
-                isLargeScreenDesktop,
-              ),
-            ),
-            _buildDescription(textDirection, isLargeScreenDesktop),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildThumbnailList(
-    TextDirection textDirection,
-    bool isLargeScreenDesktop,
-  ) {
-    final double systemBottomPadding = AppDimensions.getBottomPadding();
-    final double bottomPadding =
-        (isLargeScreenDesktop
-            ? 0
-            : kBottomNavigationBarHeight + systemBottomPadding + 5) +
-        _shellWidgetsHeight;
+  Widget _buildThumbnailList(TextDirection textDirection) {
+    double total = 16;
+    for (int i = 0; i < _multimedias.length; i++) {
+      total += _thumbGap(i) + _kThumbStep;
+    }
     return Directionality(
       textDirection: textDirection,
-      child: Align(
-        alignment: Alignment.bottomCenter,
-        child: Padding(
-          padding: EdgeInsets.only(bottom: bottomPadding),
-          child: SizedBox(
-            height: _thumbsHeight,
-            child: DesktopScrollArrows(
-              controller: _scrollController,
-              builder: (context, controller) => ListView.builder(
-                controller: controller,
-                scrollDirection: Axis.horizontal,
-                itemCount: _multimedias.length,
-                itemBuilder: (context, index) {
+      child: SizedBox(
+        height: _thumbsHeight,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            // Bande centrée tant qu'elle tient dans la largeur, comme JW Library
+            final bool fits = total <= constraints.maxWidth;
+            return Center(
+              child: SizedBox(
+                width: fits ? total : constraints.maxWidth,
+                child: DesktopScrollArrows(
+                  controller: _scrollController,
+                  builder: (context, controller) => ListView.builder(
+                    controller: controller,
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.all(8),
+                    itemCount: _multimedias.length,
+                    itemBuilder: (context, index) {
                   final multimedia = _multimedias[index];
                   bool isVideo = multimedia.mimeType == 'video/mp4';
                   final isSelected = index == _currentIndex;
@@ -911,41 +859,30 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
                   final Widget thumbnail = GestureDetector(
                     onTap: () => _pageController.jumpToPage(index),
                     child: Container(
-                      width: isSelected ? 80 : 70,
-                      margin: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.s5,
-                      ),
-                      child: Align(
-                        alignment: Alignment.center,
-                        child: Container(
-                          width: isSelected ? 80 : 70,
-                          height: isSelected ? 80 : 70,
-                          decoration: BoxDecoration(
-                            border: isSelected
-                                ? Border.all(color: AppColors.white, width: 2)
-                                : null,
-                          ),
-                          child: isVideo
-                              ? FutureBuilder<Media?>(
-                                  future: _getVideo(index),
-                                  builder: (context, snapshot) {
-                                    final media = snapshot.data;
-                                    return _buildThumbnailStack(
-                                      multimedia,
-                                      isVideo,
-                                      media,
-                                    );
-                                  },
-                                )
-                              : _buildThumbnailStack(multimedia, isVideo, null),
-                        ),
-                      ),
+                      width: _kThumbSize,
+                      height: _kThumbSize,
+                      margin: const EdgeInsets.symmetric(horizontal: 2),
+                      foregroundDecoration: isSelected
+                          ? BoxDecoration(
+                              border: Border.all(color: _kSelectedColor, width: 2),
+                            )
+                          : null,
+                      child: isVideo
+                          ? FutureBuilder<Media?>(
+                              future: _getVideo(index),
+                              builder: (context, snapshot) => _buildThumbnailStack(
+                                multimedia,
+                                isVideo,
+                                snapshot.data,
+                              ),
+                            )
+                          : _buildThumbnailStack(multimedia, isVideo, null),
                     ),
                   );
 
                   if (!_hasChapterGroups) return thumbnail;
 
-                  // Bible : titre du chapitre au-dessus de sa première miniature, espace entre deux chapitres
+                  // Bible : titre du chapitre au-dessus de sa première miniature
                   return Padding(
                     padding: EdgeInsetsDirectional.only(
                       start: _thumbGap(index),
@@ -955,16 +892,14 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
                       children: [
                         SizedBox(
                           height: _kThumbHeaderHeight,
-                          width: (isSelected ? 80.0 : 70.0) + AppSpacing.s5 * 2,
+                          width: _kThumbStep,
                           child: _isGroupStart(index)
                               ? OverflowBox(
                                   alignment: AlignmentDirectional.centerStart,
                                   minWidth: 0,
                                   maxWidth: 280,
                                   child: Padding(
-                                    padding: const EdgeInsetsDirectional.only(
-                                      start: AppSpacing.s5,
-                                    ),
+                                    padding: const EdgeInsetsDirectional.only(start: 2),
                                     child: Text(
                                       _chapterTitle(
                                         index,
@@ -975,29 +910,25 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
                                       maxLines: 1,
                                       softWrap: false,
                                       style: const TextStyle(
-                                        color: AppColors.white,
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w600,
-                                        shadows: [
-                                          Shadow(
-                                            blurRadius: 4,
-                                            color: Colors.black,
-                                          ),
-                                        ],
+                                        color: Color(0xFFC0C0C0),
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.w500,
                                       ),
                                     ),
                                   ),
                                 )
                               : null,
                         ),
-                        SizedBox(height: 80, child: thumbnail),
+                        SizedBox(height: _kThumbSize, child: thumbnail),
                       ],
                     ),
                   );
-                },
+                    },
+                  ),
+                ),
               ),
-            ),
-          ),
+            );
+          },
         ),
       ),
     );
@@ -1030,61 +961,46 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
                       mediaItem.images?.wideImageUrl,
                   icon: JwIcons.video,
                   fit: BoxFit.cover,
-                  width: 80,
-                  height: 80,
+                  width: _kThumbSize,
+                  height: _kThumbSize,
                 )
               : isVideo
               ? (videoPath != null
                     ? Image.file(
                         File(videoPath),
                         fit: BoxFit.cover,
-                        width: 80,
-                        height: 80,
+                        width: _kThumbSize,
+                        height: _kThumbSize,
                       )
                     : Container(
-                        height: 80,
-                        width: 80,
+                        height: _kThumbSize,
+                        width: _kThumbSize,
                         color: AppColors.grey0F0F0F,
                       ))
               : isWebUrl
               ? ImageCachedWidget(
                   imageUrl: path,
                   fit: BoxFit.cover,
-                  width: 80,
-                  height: 80,
+                  width: _kThumbSize,
+                  height: _kThumbSize,
                   animation: false,
                 )
               : (path.isNotEmpty
                     ? Image.file(
                         File(p.join(widget.publication?.path ?? '', path)),
                         fit: BoxFit.cover,
-                        width: 80,
-                        height: 80,
+                        width: _kThumbSize,
+                        height: _kThumbSize,
                       )
                     : Container(
-                        height: 80,
-                        width: 80,
+                        height: _kThumbSize,
+                        width: _kThumbSize,
                         color: AppColors.grey0F0F0F,
                       )),
         ),
         if (isVideo)
-          const Icon(JwIcons.play_circle, color: AppColors.white, size: 30),
+          const Icon(JwIcons.play_circle, color: AppColors.white, size: 20),
       ],
-    );
-  }
-
-  Widget _buildNavArrow(IconData icon, VoidCallback onPressed) {
-    return Container(
-      width: 40,
-      height: 35,
-      decoration: BoxDecoration(
-        color: AppColors.black.withValues(alpha: 0.3),
-        shape: BoxShape.rectangle,
-      ),
-      child: IconButton(
-        icon: Icon(icon, color: AppColors.white, size: 15),
-        onPressed: onPressed,
-      ),
     );
   }
 
@@ -1142,248 +1058,170 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
     );
   }
 
-  /// Image : légende. Vidéo : titre de la vidéo + nom de la catégorie en sous-titre.
-  Widget _buildAppBarTitle() {
-    const titleStyle = TextStyle(color: AppColors.white, fontSize: 18);
-    final multimedia = _multimedias[_currentIndex];
+  /// Barre du haut de JW Library : « ‹ 3/12 › » au centre, « ⋯ » et « ✕ » à droite.
+  Widget _buildHeader() {
+    final bool isVideo = _multimedias[_currentIndex].mimeType == 'video/mp4';
+    final bool first = _currentIndex <= 0;
+    final bool last = _currentIndex >= _multimedias.length - 1;
 
-    if (multimedia.mimeType != 'video/mp4') {
-      // Image avec légende (Bible) : le Label est toujours le titre (légende affichée ou non) ; sinon la légende de l'image
-      if (_hasCaption(_currentIndex) && multimedia.label.isNotEmpty) {
-        return Text(
-          multimedia.label,
-          style: titleStyle,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+    Widget button(IconData icon, VoidCallback? onPressed, {String? tooltip, double size = 20}) =>
+        IconButton(
+          tooltip: tooltip,
+          icon: Icon(icon, size: size),
+          color: AppColors.white,
+          disabledColor: AppColors.white.withValues(alpha: 0.35),
+          onPressed: onPressed,
         );
-      }
-      return Text(multimedia.caption, style: titleStyle);
-    }
 
-    return FutureBuilder<Media?>(
-      future: _getVideo(_currentIndex),
-      builder: (context, snapshot) {
-        final video = snapshot.data;
-        final String videoTitle = video?.title ?? '';
-        final String title = videoTitle.isNotEmpty
-            ? videoTitle
-            : multimedia.caption;
-        final String category = video?.primaryCategoryName ?? '';
-
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
+    return Container(
+      color: _kBarColor,
+      padding: EdgeInsets.only(
+        top: AppDimensions.getTopPadding() + 8,
+        bottom: 8,
+        left: 8,
+        right: 8,
+      ),
+      child: SizedBox(
+        height: 40,
+        child: Row(
           children: [
-            Text(
-              title,
-              style: titleStyle,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-            if (category.isNotEmpty)
-              Text(
-                category,
-                style: const TextStyle(
-                  color: AppColors.greyC0C0C0,
-                  fontSize: 12,
-                ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+            const Spacer(),
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  button(JwIcons.chevron_left, first ? null : _previousPage, size: 16),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(minWidth: 48),
+                    child: Text(
+                      '${_currentIndex + 1}/${_multimedias.length}',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: AppColors.white,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                  button(JwIcons.chevron_right, last ? null : _nextPage, size: 16),
+                ],
               ),
+            ),
+            Expanded(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Builder(
+                    builder: (buttonContext) => button(
+                      JwIcons.three_dots_horizontal,
+                      () => isVideo
+                          ? _showVideoActionsMenu(buttonContext)
+                          : _showImageActionsMenu(buttonContext),
+                    ),
+                  ),
+                  button(
+                    JwIcons.x,
+                    () => GlobalKeyService.mainPageKey.currentState?.handleBack(context),
+                  ),
+                ],
+              ),
+            ),
           ],
-        );
-      },
+        ),
+      ),
     );
   }
 
-  Widget _buildAppBar() => Positioned(
-    top: AppDimensions.getTopPadding(),
-    left: 0,
-    right: 0,
-    child: MainAppBar(
-      backgroundColor: Colors.transparent,
-      iconsColor: AppColors.white,
-      titleWidget: _buildAppBarTitle(),
-      actions: [
-        if (_multimedias[_currentIndex].mimeType == 'video/mp4')
-          IconTextButton(
-            icon: const Icon(JwIcons.three_dots_horizontal),
-            text: 'Actions', // TODO i18n
-            onPressed: (context) => _showVideoActionsMenu(context),
-          ),
-        // Pour une vidéo, « ajouter à la playlist » est dans le menu ⋯ (avec le vrai fichier vidéo)
-        if (_multimedias[_currentIndex].mimeType != 'video/mp4')
-          IconTextButton(
-            icon: const Icon(JwIcons.list_plus),
-            text: i18n().action_add_to_playlist,
-            onPressed: (context) {
-              final path = _multimedias[_currentIndex].filePath;
-              final fullFilePath = _isWebUrl(path)
-                  ? path
-                  : p.join(widget.publication?.path ?? '', path);
-              showAddItemToPlaylistDialog(context, fullFilePath);
-            },
-          ),
-        if (_multimedias[_currentIndex].mimeType != 'video/mp4')
-          IconTextButton(
-            icon: const Icon(JwIcons.folder),
-            text: i18n().va_collect,
-            onPressed: (context) {
-              final multimedia = _multimedias[_currentIndex];
-              final path = multimedia.filePath;
-              final title = multimedia.label.isNotEmpty ? multimedia.label : multimedia.caption;
-              collectEntry(() async => _isWebUrl(path)
-                  ? {'kind': 'link', 'title': title, 'url': path}
-                  : {'kind': 'image', 'title': title, 'path': p.join(widget.publication?.path ?? '', path)});
-            },
-          ),
-      ],
-    ),
-  );
+  Future<void> _showImageActionsMenu(BuildContext buttonContext) async {
+    final RenderBox button = buttonContext.findRenderObject() as RenderBox;
+    final RenderBox overlay =
+        Overlay.of(buttonContext).context.findRenderObject() as RenderBox;
+    final RelativeRect position = RelativeRect.fromRect(
+      Rect.fromPoints(
+        button.localToGlobal(button.size.bottomLeft(Offset.zero), ancestor: overlay),
+        button.localToGlobal(button.size.bottomRight(Offset.zero), ancestor: overlay),
+      ),
+      Offset.zero & overlay.size,
+    );
+    final multimedia = _multimedias[_currentIndex];
+    final String path = multimedia.filePath;
+    final String fullPath = _isWebUrl(path)
+        ? path
+        : p.join(widget.publication?.path ?? '', path);
 
-  Widget _buildAppBarGradient() => Positioned(
-    top: 0,
-    left: 0,
-    right: 0,
-    height: 120,
-    child: IgnorePointer(
-      child: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              AppColors.black.withValues(alpha: 0.7),
-              Colors.transparent,
+    PopupMenuItem<void> item(IconData icon, String text, VoidCallback onTap) =>
+        PopupMenuItem<void>(
+          onTap: onTap,
+          child: Row(
+            children: [
+              Icon(icon, size: 20),
+              const SizedBox(width: 12),
+              Flexible(child: Text(text)),
             ],
           ),
-        ),
-      ),
-    ),
-  );
-
-  Widget _buildBottomGradient(bool isLargeScreenDesktop) {
-    final double height =
-        (isLargeScreenDesktop ? 100 : 120) +
-        (_hasChapterGroups ? _kThumbHeaderHeight : 0.0) +
-        _shellWidgetsHeight;
-    return Positioned(
-      bottom: 0,
-      left: 0,
-      right: 0,
-      height: height,
-      child: IgnorePointer(
-        child: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.bottomCenter,
-              end: Alignment.topCenter,
-              colors: [
-                AppColors.black.withValues(alpha: 0.7),
-                Colors.transparent,
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildFloatingDescriptionButton(
-    TextDirection textDirection,
-    bool isLargeScreenDesktop,
-  ) {
-    // Un seul bouton flottant à la fois : si l'image a une légende, c'est le gem
-    if (_multimedias[_currentIndex].label.isEmpty || _hasCaption(_currentIndex)) {
-      return const SizedBox();
-    }
-    final double bottomPadding =
-        (isLargeScreenDesktop
-            ? 0
-            : kBottomNavigationBarHeight +
-                  10 +
-                  AppDimensions.getBottomPadding()) +
-        _shellWidgetsHeight;
-    final double bottom = bottomPadding + _thumbsHeight + 10;
-    return ValueListenableBuilder<bool>(
-      valueListenable: _controlsVisible,
-      builder: (context, controlsVisible, child) {
-        if (!controlsVisible) return const SizedBox();
-        return Positioned.directional(
-          textDirection: textDirection,
-          bottom: bottom,
-          end: 16.0 + _captionSidebarWidth(context),
-          child: ValueListenableBuilder<bool>(
-            valueListenable: _descriptionVisible,
-            builder: (context, visible, _) {
-              return FloatingActionButton(
-                heroTag: null,
-                onPressed: () => _descriptionVisible.value = !visible,
-                backgroundColor: jwAccentFill(context),
-                foregroundColor: AppColors.grey333333,
-                child: Icon(visible ? JwIcons.image : JwIcons.image_box_text),
-              );
-            },
-          ),
         );
-      },
+
+    await showMenu<void>(
+      useRootNavigator: true,
+      context: context,
+      position: position,
+      items: [
+        item(JwIcons.list_plus, i18n().action_add_to_playlist,
+            () => showAddItemToPlaylistDialog(context, fullPath)),
+        item(JwIcons.folder, i18n().va_collect, () {
+          final String title = multimedia.label.isNotEmpty ? multimedia.label : multimedia.caption;
+          collectEntry(() async => _isWebUrl(path)
+              ? {'kind': 'link', 'title': title, 'url': path}
+              : {'kind': 'image', 'title': title, 'path': fullPath});
+        }),
+      ],
     );
   }
 
-  /// Bouton gem : visible seulement si l'image a un CaptionContent (non null) ; placé au-dessus de la bande des miniatures
-  /// (et au-dessus du bouton de description s'il y en a un).
-  Widget _buildFloatingCaptionButton(
-    TextDirection textDirection,
-    bool isLargeScreenDesktop,
-  ) {
-    if (!_hasCaption(_currentIndex)) return const SizedBox();
-    final double bottomPadding =
-        (isLargeScreenDesktop
-            ? 0
-            : kBottomNavigationBarHeight +
-                  10 +
-                  AppDimensions.getBottomPadding()) +
-        _shellWidgetsHeight;
-    // Un seul bouton flottant à la fois : le gem remplace celui de la description
-    final double bottom = bottomPadding + _thumbsHeight + 10;
-    return ValueListenableBuilder<bool>(
-      valueListenable: _controlsVisible,
-      builder: (context, controlsVisible, child) {
-        if (!controlsVisible) return const SizedBox();
-        final bool replacesImage = _captionReplacesImage(context);
-        return Positioned.directional(
-          textDirection: textDirection,
-          bottom: bottom,
-          // Portrait : le webview a son propre bouton flottant à droite -> celui-ci passe de l'autre côté
-          start: replacesImage ? 16.0 : null,
-          end: replacesImage ? null : 16.0 + _captionSidebarWidth(context),
-          child: ValueListenableBuilder<bool?>(
-            valueListenable: _captionVisible,
-            builder: (context, _, _) {
-              return FloatingActionButton(
-                heroTag: null,
-                onPressed: () => _toggleCaption(context),
-                backgroundColor: Theme.of(context).colorScheme.primary,
-                foregroundColor: AppColors.grey333333,
-                // Légende à la place de l'image (portrait) : on propose de revenir à l'image ; sinon le gem ouvre / ferme la sidebar
-                child: Icon(
-                  _captionReplacesImage(context) ? JwIcons.image : JwIcons.gem,
+  /// Bas de page de JW Library : la légende sur une ligne (elle ouvre le texte complet), puis les miniatures.
+  Widget _buildFooter(TextDirection textDirection) {
+    final String line = _captionLine;
+    final bool hasCaption = _hasCaption(_currentIndex);
+    final bool open = hasCaption ? _isCaptionOpen(context) : _descriptionVisible.value;
+
+    return Container(
+      color: _kBarColor,
+      width: double.infinity,
+      padding: EdgeInsets.only(bottom: AppDimensions.getBottomPadding()),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (line.isNotEmpty)
+            SizedBox(
+              height: _kCaptionBarHeight,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: TextButton.icon(
+                  style: TextButton.styleFrom(
+                    foregroundColor: AppColors.white,
+                    backgroundColor: open ? const Color(0x1FFFFFFF) : Colors.transparent,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.r4)),
+                    textStyle: const TextStyle(fontSize: 16),
+                  ),
+                  icon: Icon(hasCaption ? JwIcons.image_box_text : JwIcons.image, size: 20),
+                  label: Text(line, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  onPressed: () => hasCaption
+                      ? _toggleCaption(context)
+                      : _descriptionVisible.value = !_descriptionVisible.value,
                 ),
-              );
-            },
-          ),
-        );
-      },
+              ),
+            ),
+          _buildThumbnailList(textDirection),
+        ],
+      ),
     );
   }
 
   /// Légende dans DocumentView.js : à droite (à gauche en RTL) en paysage, à la place de l'image en portrait.
   /// Mobile : le webview prend toute la hauteur et reçoit appbar / barre de navigation / miniatures en marges (JS),
   /// comme sur la page de document. Desktop : les marges sont appliquées côté Flutter.
-  Widget _buildCaptionPanel(
-    TextDirection textDirection,
-    bool isLargeScreenDesktop,
-  ) {
+  Widget _buildCaptionPanel(TextDirection textDirection) {
     return ListenableBuilder(
       // _controlsVisible : quand on masque les barres, les marges du webview retombent et il reprend toute la hauteur
       listenable: Listenable.merge([_captionVisible, _controlsVisible]),
@@ -1397,20 +1235,14 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
         final multimedia = _multimedias[_currentIndex];
 
         // Le webview prend TOUTE la hauteur, il reste toujours sous les barres : seules ses marges internes changent.
-        // Barres visibles : app bar + (navigation + miniatures) en marges. Barres masquées : zone système seulement.
+        // Sidebar : à côté de la galerie, sur toute la hauteur. Portrait : entre la barre du haut et le bas de page.
         final bool controlsVisible = _controlsVisible.value;
         final double topInset =
             AppDimensions.getTopPadding() +
-            (controlsVisible ? kToolbarHeight : 0.0);
-        // Miniatures (+ titres de chapitre) : posées à (navigation + zone système + 5) du bas (0 sur grand écran desktop)
-        final double bottomInset =
-            AppDimensions.getBottomPadding() +
-            _shellWidgetsHeight +
-            (controlsVisible
-                ? (isLargeScreenDesktop
-                      ? _thumbsHeight
-                      : kBottomNavigationBarHeight + _thumbsHeight + 5)
-                : 0.0);
+            (controlsVisible && !sidebar ? _kHeaderHeight : 0.0);
+        final double bottomInset = controlsVisible && !sidebar
+            ? _footerHeight
+            : AppDimensions.getBottomPadding();
 
         return Positioned.directional(
           textDirection: textDirection,
@@ -1467,14 +1299,8 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
     );
   }
 
-  Widget _buildDescription(
-    TextDirection textDirection,
-    bool isLargeScreenDesktop,
-  ) {
-    final double bottomPadding =
-        (isLargeScreenDesktop ? 0 : kBottomNavigationBarHeight + 10) +
-        _shellWidgetsHeight;
-    final double bottom = bottomPadding + _thumbsHeight + 80;
+  Widget _buildDescription(TextDirection textDirection) {
+    final double bottom = _footerHeight + 8;
     return ValueListenableBuilder<bool>(
       valueListenable: _controlsVisible,
       builder: (context, controlsVisible, child) {
@@ -1503,7 +1329,9 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
                       borderRadius: BorderRadius.circular(AppRadius.r4),
                     ),
                     child: Text(
-                      _multimedias[_currentIndex].label,
+                      _multimedias[_currentIndex].label.isNotEmpty
+                          ? _multimedias[_currentIndex].label
+                          : _multimedias[_currentIndex].caption,
                       style: const TextStyle(
                         color: AppColors.white,
                         fontSize: 16.0,

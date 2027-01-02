@@ -514,7 +514,7 @@ class _LyricsPageState extends State<LyricsPage> with WebviewReaderActions<Lyric
           
                   final map = {
                     'isDark': webViewData.theme == 'cc-theme--dark',
-                    'newDesign': EverarySettings().isNewDesign,
+                    'newDesign': true,
                     'fontSize': webViewData.fontSize,
                     'isRtl': false, // TODO : Récupérer la direction du texte (à partir de la langue)
                     'lightPrimaryColor': toHex(EverarySettings().lightPrimaryColor),

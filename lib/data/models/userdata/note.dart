@@ -164,6 +164,14 @@ class Note {
     );
   }
 
+  /// « 30 décembre 2026 », comme JW Library.
+  String getLongDate() {
+    final date = DateTime.tryParse(lastModified ?? created ?? '');
+    if (date == null) return '';
+    final context = GlobalKeyService.mainPageKey.currentContext;
+    return DateFormat.yMMMMd(context == null ? null : Localizations.localeOf(context).toString()).format(date);
+  }
+
   String getRelativeTime() {
     String? dateStr = lastModified ?? created;
     if (dateStr == null || dateStr.isEmpty) return '';

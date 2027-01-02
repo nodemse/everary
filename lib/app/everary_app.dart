@@ -373,9 +373,9 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
 
   /// Changement de thème : reconstruit les deux thèmes et met à jour les pages ouvertes.
   void _onNewDesignChanged() {
-    final bool nd = EverarySettings().isNewDesign;
-    final ThemeData light = AppTheme.getLightTheme(EverarySettings().lightPrimaryColor, newDesign: nd);
-    final ThemeData dark = AppTheme.getDarkTheme(EverarySettings().darkPrimaryColor, newDesign: nd);
+    
+    final ThemeData light = AppTheme.getLightTheme(EverarySettings().lightPrimaryColor);
+    final ThemeData dark = AppTheme.getDarkTheme(EverarySettings().darkPrimaryColor);
     EverarySettings()
       ..lightData = light
       ..darkData = dark;
@@ -525,8 +525,8 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
     final bool isDark = targetTheme == ThemeMode.dark;
 
     // Conserve l'autre thème intact et met à jour uniquement le concerné
-    final newLightTheme = isDark ? _lightTheme : AppTheme.getLightTheme(color, newDesign: EverarySettings().isNewDesign);
-    final newDarkTheme = isDark ? AppTheme.getDarkTheme(color, newDesign: EverarySettings().isNewDesign) : _darkTheme;
+    final newLightTheme = isDark ? _lightTheme : AppTheme.getLightTheme(color);
+    final newDarkTheme = isDark ? AppTheme.getDarkTheme(color) : _darkTheme;
 
     setState(() {
       _lightTheme = newLightTheme;
@@ -536,12 +536,6 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
     EverarySettings()
       ..lightData = newLightTheme
       ..darkData = newDarkTheme;
-
-    if (isDark) {
-      EverarySettings().darkPrimaryColor = color;
-    } else {
-      EverarySettings().lightPrimaryColor = color;
-    }
 
     // Enregistre dans les préférences partagées pour le mode respectif
     await AppSharedPreferences().setPrimaryColor(targetTheme, color);

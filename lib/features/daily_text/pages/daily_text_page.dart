@@ -66,6 +66,7 @@ import 'package:everary/i18n/i18n.dart';
 import 'package:everary/main.dart';
 import 'package:everary/shared/actions/import_actions.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
+import 'package:everary/features/publication/pages/publication_menu_page.dart';
 import 'package:everary/shared/dialogs/app_dialogs.dart';
 import 'package:everary/shared/dialogs/confirm_dialog.dart';
 import 'package:everary/shared/dialogs/download_dialogs.dart';
@@ -314,6 +315,11 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
 
     return {
       'title': datedText.getTitle(),
+      'footer': {
+        'publication': pub.getTitle(),
+        'previous': index > 0 ? dm.datedTexts[index - 1].getWeekdayTitle() : '',
+        'next': index < dm.datedTexts.length - 1 ? dm.datedTexts[index + 1].getWeekdayTitle() : '',
+      },
       'html': html,
       'className': className,
       'audiosMarkers': [],
@@ -456,7 +462,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
   /// Android au-dessus de tout) restent affichées par-dessus la page ouverte ensuite (vidéo, image...).
   Future<void> releaseTextSelection() async {
     try {
-      await _controller.evaluateJavascript("(function(){try{var a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur();var s=window.getSelection&&window.getSelection();if(s)s.removeAllRanges();}catch(e){}})();");
+      await _controller.evaluateJavascript("(function(){try{var a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur();var s=window.getSelection&&window.getSelection();if(s)s.removeAllRanges();document.querySelectorAll('video.ref-video').forEach(function(v){v.pause();});}catch(e){}})();");
     } catch (_) {}
   }
 
@@ -601,7 +607,7 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
                     final map = {
                       // Configuration Thème & UI
                       'isDark': webViewData.theme == 'cc-theme--dark',
-                      'newDesign': EverarySettings().isNewDesign,
+                      'newDesign': true,
             'progressiveBars': true,
             'keepSystemBars': WebViewSettingsService().keepSystemBars.value,
             'themeCss': EveraryThemes.webCss(),
@@ -727,6 +733,13 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
         );
 
         return result;
+      },
+    );
+
+    controller.addJavaScriptHandler(
+      handlerName: 'openFooterPublication',
+      callback: (args) {
+        showPage(PublicationMenuPage(publication: _publication));
       },
     );
 
@@ -1664,6 +1677,11 @@ class DailyTextPageState extends State<DailyTextPage> with SingleTickerProviderS
     );
 
     // Gestionnaire pour les modifications des champs de formulaire
+    controller.addJavaScriptHandler(
+      handlerName: 'fetchVideoReference',
+      callback: (args) => fetchVideoReferenceData(args[0] as String, _publication.mepsLanguage.symbol),
+    );
+
     controller.addJavaScriptHandler(
       handlerName: 'onVideoClick',
       callback: (args) async {

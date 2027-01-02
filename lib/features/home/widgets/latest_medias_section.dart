@@ -1,4 +1,3 @@
-import 'package:everary/app/services/config/settings_service.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/core/ui/app_colors.dart';
@@ -16,7 +15,6 @@ class LatestMediasSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final double contentPadding = AppDimensions.getContentPadding();
-    final double itemHeight = AppDimensions.itemHeight();
     final double itemSpacing = AppDimensions.itemSpacing();
 
     return ValueListenableBuilder<bool>(
@@ -27,7 +25,7 @@ class LatestMediasSection extends StatelessWidget {
         if (latestMedias.isEmpty && !mediasLoaded) {
           return SkeletonRow(
             itemHeight: AppDimensions.itemImageHeight(),
-            itemWidth: EverarySettings().isNewDesign ? AppDimensions.itemWidth() : itemHeight * 1.78,
+            itemWidth: AppDimensions.itemWidth(),
             textHeight: AppDimensions.rowHeight(50) - AppDimensions.itemImageHeight(),
             padding: contentPadding,
             spacing: itemSpacing,

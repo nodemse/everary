@@ -6,11 +6,12 @@ import 'dart:math' as math;
 
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:everary/features/home/widgets/meetings_section.dart';
 
 import 'package:everary/shared/layout/page_layout.dart';
-import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/utils/user_activity.dart';
+import 'package:everary/shared/widgets/everary_ui.dart';
 import 'package:everary/features/daily_text/widgets/daily_text_widget.dart';
 import 'package:everary/features/home/widgets/app_banner.dart';
 import 'package:everary/features/home/widgets/articles_widget.dart';
@@ -35,19 +36,20 @@ class HomeContent extends StatelessWidget {
     final double contentPadding = AppDimensions.getContentPadding();
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     // Nouveau design : une fine séparation entre chaque section (comme sur le site).
-    final bool jw = EverarySettings().isNewDesign;
+    
     final Color lineColor = isDark ? const Color(0xFF3C3C3C) : const Color(0xFFD8D8D8);
 
     // Section suivie de sa séparation, toujours aux mêmes distances. Une section vide
     // (aucun article, aucun favori…) ne laisse ni trait ni espace.
     // [fullBleed] : contenu à hauteur fixe ou bord à bord (texte du jour, article), collé aux traits.
-    final double topSpace = jw ? AppSpacing.s16 : AppSpacing.s30 - AppSpacing.s16;
+    final double topSpace = AppSpacing.s16;
     Widget separated(Widget child, {bool fullBleed = false, bool line = true}) => _section(
           _SectionSeparator(
             top: fullBleed ? 0 : topSpace,
             above: fullBleed || !line ? 0 : AppSpacing.s16,
-            color: jw && line && Personalization.homeDividers ? lineColor : null,
-            child: child,
+            color: line && Personalization.homeDividers ? lineColor : null,
+            inset: contentPadding,
+            child: CenteredMaxWidth(child: child),
           ),
         );
 
@@ -55,6 +57,7 @@ class HomeContent extends StatelessWidget {
     final Map<String, List<Widget>> sections = {
       'banner': [_section(const AppBanner()), _section(const LinearProgress())],
       'daily': [separated(const DailyTextWidget(), fullBleed: true)],
+      'meetings': [separated(const MeetingsSection())],
       'week': [separated(const MyWeekSection())],
       'articles': [separated(const ArticlesWidget(), fullBleed: true)],
       'featured': [separated(const FeaturedSection())],
@@ -95,7 +98,10 @@ class HomeContent extends StatelessWidget {
 
 /// Espaces d'une section et trait placé dessous, seulement si elle affiche quelque chose.
 class _SectionSeparator extends SingleChildRenderObjectWidget {
-  const _SectionSeparator({required this.top, required this.above, required this.color, required super.child});
+  const _SectionSeparator({required this.top, required this.above, required this.color, required this.inset, required super.child});
+
+  /// Marge du trait de part et d'autre de la colonne.
+  final double inset;
 
   final double top;
   final double above;
@@ -104,7 +110,7 @@ class _SectionSeparator extends SingleChildRenderObjectWidget {
   final Color? color;
 
   @override
-  RenderObject createRenderObject(BuildContext context) => _RenderSectionSeparator(top, above, color);
+  RenderObject createRenderObject(BuildContext context) => _RenderSectionSeparator(top, above, color, inset);
 
   @override
   void updateRenderObject(BuildContext context, _RenderSectionSeparator renderObject) {
@@ -112,12 +118,15 @@ class _SectionSeparator extends SingleChildRenderObjectWidget {
       ..top = top
       ..above = above
       ..color = color
+      ..inset = inset
       ..markNeedsLayout();
   }
 }
 
 class _RenderSectionSeparator extends RenderShiftedBox {
-  _RenderSectionSeparator(this.top, this.above, this.color) : super(null);
+  _RenderSectionSeparator(this.top, this.above, this.color, this.inset) : super(null);
+
+  double inset;
 
   double top;
   double above;
@@ -138,6 +147,7 @@ class _RenderSectionSeparator extends RenderShiftedBox {
     context.paintChild(child!, offset + shift);
     final double height = child!.size.height;
     if (color == null || height == 0) return;
-    context.canvas.drawRect(Rect.fromLTWH(offset.dx, offset.dy + shift.dy + height + above, size.width, 1), Paint()..color = color!);
+    final double width = math.min(size.width, kMaxMenuItemWidth) - inset * 2;
+    context.canvas.drawRect(Rect.fromLTWH(offset.dx + (size.width - width) / 2, offset.dy + shift.dy + height + above, width, 1), Paint()..color = color!);
   }
 }

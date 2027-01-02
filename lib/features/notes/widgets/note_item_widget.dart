@@ -27,7 +27,6 @@ import 'package:everary/features/notes/widgets/note_rich_preview.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
-import 'package:everary/shared/widgets/desktop_scroll_arrows.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
 
 class NoteItemWidget extends StatefulWidget {
@@ -273,17 +272,14 @@ class _NoteItemWidgetState extends State<NoteItemWidget> {
                   width: double.infinity,
                   height: widget.fixedHeight,
                   padding: const EdgeInsets.symmetric(vertical: 13, horizontal: AppSpacing.s16),
-                  decoration: BoxDecoration(
-                    border: Border.all(color: AppColors.greyC0C0C0.withValues(alpha: 0.5), width: 0.6),
-                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: widget.fixedHeight != null
                         ? MainAxisSize.max
                         : MainAxisSize.min,
                     children: [
-                      Text(widget.note.getRelativeTime(),
-                          style: const TextStyle(fontSize: 10)),
+                      Text(widget.note.getLongDate(),
+                          style: TextStyle(fontSize: 12, color: isDark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B)),
 
                       const SizedBox(height: AppSpacing.s6),
 
@@ -320,27 +316,15 @@ class _NoteItemWidgetState extends State<NoteItemWidget> {
                       const SizedBox(height: AppSpacing.s10),
 
                       /// TAGS
-                      SizedBox(
-                        height: 32,
-                        child: DesktopScrollArrows(
-                          builder: (context, controller) => ListView(
-                            controller: controller,
-                            scrollDirection: Axis.horizontal,
-                            children: noteTags
-                                .map((tag) => Padding(
-                                      padding: const EdgeInsets.only(right: AppSpacing.s4),
-                                      child: _buildTagButton(context, tag),
-                                    ))
-                                .toList(),
-                          ),
+                      if (noteTags.isNotEmpty)
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 6,
+                          children: [for (final tag in noteTags) _buildTagButton(context, tag)],
                         ),
-                      ),
 
                       if (showSource) ...[
                         const SizedBox(height: AppSpacing.s12),
-                        const Divider(color: AppColors.greyC0C0C0, height: 1, thickness: 1),
-                        const SizedBox(height: AppSpacing.s10),
-
                         InkWell(
                           onTap: () async {
                             final loc = widget.note.location;
@@ -400,8 +384,8 @@ class _NoteItemWidgetState extends State<NoteItemWidget> {
                                     : media is Audio
                                         ? JwIcons.headphones__simple
                                         : JwIcons.video,
-                                height: 30,
-                                width: 30,
+                                height: 40,
+                                width: 40,
                               ),
                               const SizedBox(width: AppSpacing.s8),
                               Expanded(
@@ -411,37 +395,23 @@ class _NoteItemWidgetState extends State<NoteItemWidget> {
                                   children: [
                                     Text(
                                       pub != null
-                                          ? docTitle.isEmpty
-                                              ? pub.getShortTitle()
-                                              : docTitle
-                                          : media?.title ?? sourceFallback,
-                                      style: TextStyle(
-                                          color: isDark
-                                              ? AppColors.linkBlueDark
-                                              : AppColors.linkBlueLight,
-                                          fontSize: 14,
-                                          height: 1),
+                                          ? pub.getShortTitle()
+                                          : media is Audio
+                                              ? i18n().pub_type_audio_programs
+                                              : media is Video
+                                                  ? i18n().label_videos
+                                                  : sourceFallback,
+                                      style: TextStyle(fontSize: 12, color: isDark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                     ),
-                                    const SizedBox(height: 3),
                                     Text(
                                       pub != null
                                           ? docTitle.isEmpty
                                               ? pub.getSymbolAndIssue()
-                                              : pub.getShortTitle()
-                                          : media is Audio
-                                              ? i18n()
-                                                  .pub_type_audio_programs
-                                              : media is Video
-                                                  ? i18n().label_videos
-                                                  : media?.title ?? '',
-                                      style: TextStyle(
-                                          fontSize: 11,
-                                          height: 1,
-                                          color: isDark
-                                              ? AppColors.linkBlueDark
-                                              : AppColors.linkBlueLight),
+                                              : docTitle
+                                          : media?.title ?? '',
+                                      style: TextStyle(fontSize: 14, color: isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                     ),
@@ -502,31 +472,36 @@ class _NoteItemWidgetState extends State<NoteItemWidget> {
     );
   }
 
-  Widget _buildTagButton(BuildContext context, Tag tag) {
-    return ElevatedButton(
-      onPressed: () async {
-        if (widget.tag != null && tag.id == widget.tag!.id) return;
-        await showPage(TagPage(tag: tag));
-        widget.onUpdated?.call();
-      },
-      style: ElevatedButton.styleFrom(
-        shape: const StadiumBorder(), // pastille ronde (le thème Fluent met 4px sur les boutons)
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12, vertical: AppSpacing.s10),
-        backgroundColor: Theme.of(context).brightness == Brightness.dark
-            ? AppColors.black.withValues(alpha: 0.3)
-            : AppColors.greyD8D8D8.withValues(alpha: 0.5),
-        elevation: 0,
-        minimumSize: Size.zero,
-        visualDensity: VisualDensity.compact,
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      ),
-      child: Text(
-        tag.name,
-        style: TextStyle(
-          fontSize: 12,
-          color: Theme.of(context).brightness == Brightness.dark
-              ? AppColors.linkBlueDark
-              : AppColors.linkBlueLight,
+  Widget _buildTagButton(BuildContext context, Tag tag) => NoteTagPill(
+        label: tag.name,
+        onTap: () async {
+          if (widget.tag != null && tag.id == widget.tag!.id) return;
+          await showPage(TagPage(tag: tag));
+          widget.onUpdated?.call();
+        },
+      );
+}
+
+/// Pastille de catégorie de JW Library : contour, sans fond.
+class NoteTagPill extends StatelessWidget {
+  final String label;
+  final VoidCallback onTap;
+
+  const NoteTagPill({super.key, required this.label, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final Color color = isDark ? AppColors.white : AppColors.black;
+    return Material(
+      color: Colors.transparent,
+      shape: StadiumBorder(side: BorderSide(color: color.withValues(alpha: 0.75))),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+          child: Text(label, style: TextStyle(fontSize: 14, color: color)),
         ),
       ),
     );

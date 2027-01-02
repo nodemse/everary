@@ -1,9 +1,8 @@
+import 'package:everary/shared/widgets/everary_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/core/ui/app_colors.dart';
 
 
-import 'package:everary/app/services/config/settings_service.dart';
-import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/ui/theme_extensions.dart';
 import 'package:everary/i18n/i18n.dart';
@@ -19,15 +18,7 @@ class HomeSectionTitleRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color iconColor = Theme.of(context).secondaryHeaderColor;
 
-    if (!EverarySettings().isNewDesign) {
-      return Row(
-        children: [
-          Text(text, style: context.appStyles.labelTitle),
-          const SizedBox(width: kSpacingTitle),
-          Icon(JwIcons.chevron_right, color: iconColor, size: 24),
-        ],
-      );
-    }
+    
 
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final Widget title = Text(
@@ -64,10 +55,73 @@ class HomeSectionTitleRow extends StatelessWidget {
   }
 }
 
+/// En-tête de section d'Étude individuelle : titre, actions, « Tout voir > ».
+class TabSectionHeader extends StatelessWidget {
+  final String title;
+  final VoidCallback onSeeAll;
+  final List<Widget> actions;
+
+  const TabSectionHeader({super.key, required this.title, required this.onSeeAll, this.actions = const []});
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        children: [
+          Expanded(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: tabSectionTitleStyle(context))),
+          ...actions,
+          const SizedBox(width: 12),
+          TextButton.icon(
+            onPressed: onSeeAll,
+            iconAlignment: IconAlignment.end,
+            icon: Icon(JwIcons.chevron_right, color: Theme.of(context).secondaryHeaderColor, size: 22),
+            label: Text(i18n().action_see_all, style: TextStyle(fontSize: 16, color: isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Section vide : le message centré et le bouton bleu qui crée le premier élément.
+class EmptySection extends StatelessWidget {
+  final String message;
+  final String label;
+  final IconData icon;
+  final VoidCallback onPressed;
+
+  const EmptySection({super.key, required this.message, required this.label, required this.icon, required this.onPressed});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: 24),
+      child: Column(
+        children: [
+          Text(message, textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: subduedColor(context))),
+          const SizedBox(height: 18),
+          FilledButton.icon(
+            onPressed: onPressed,
+            style: FilledButton.styleFrom(
+              backgroundColor: AppColors.jwBlue,
+              foregroundColor: AppColors.white,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+            ),
+            icon: Icon(icon, size: 20),
+            label: Text(label, style: const TextStyle(fontSize: 16)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// En-têtes des autres onglets : mêmes titres que l'accueil avec le nouveau design.
-TextStyle tabSectionTitleStyle(BuildContext context) => EverarySettings().isNewDesign
-    ? context.appStyles.labelTitle.copyWith(fontSize: 19)
-    : TextStyle(color: Theme.of(context).primaryColor, fontSize: 23, fontWeight: FontWeight.bold);
+TextStyle tabSectionTitleStyle(BuildContext context) => context.appStyles.labelTitle.copyWith(fontSize: 19);
 
 Color tabSectionChevronColor(BuildContext context) =>
-    EverarySettings().isNewDesign ? Theme.of(context).secondaryHeaderColor : Theme.of(context).primaryColor;
+    Theme.of(context).secondaryHeaderColor;

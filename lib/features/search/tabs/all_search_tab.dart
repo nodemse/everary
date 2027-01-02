@@ -537,7 +537,7 @@ class AllSearchTab extends StatelessWidget {
     final menuItemHeight = AppDimensions.menuItemHeight();
     final isDark = Theme.of(context).brightness == Brightness.dark;
     // Nouveau design : vignette grise #A7A7A7 (coins 4 px), textes plus grands, extrait sur plusieurs lignes.
-    final bool jw = EverarySettings().isNewDesign;
+    
     final results = (isGroup ? result['results'] as List : result as List);
 
     return Column(
@@ -712,7 +712,7 @@ class AllSearchTab extends StatelessWidget {
                                     color: isDark
                                         ? AppColors.greyC0C0C0
                                         : AppColors.grey5B5B5B,
-                                    fontSize: jw ? 14 : 12,
+                                    fontSize: 14,
                                   ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
@@ -724,7 +724,7 @@ class AllSearchTab extends StatelessWidget {
                                   color: isDark
                                       ? AppColors.linkBlueDark
                                       : AppColors.linkBlueLight,
-                                  fontSize: jw ? 18 : 16.5,
+                                  fontSize: 18,
                                   height: 1.1,
                                 ),
                                 maxLines: 2,
@@ -739,9 +739,9 @@ class AllSearchTab extends StatelessWidget {
                                     color: isDark
                                         ? AppColors.white
                                         : AppColors.black,
-                                    fontSize: jw ? 14 : 12,
+                                    fontSize: 14,
                                   ),
-                                  inOneLine: !jw,
+                                  inOneLine: false,
                                 ),
                               ],
                             ],

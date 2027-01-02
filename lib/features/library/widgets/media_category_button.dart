@@ -2,7 +2,6 @@
 
 import 'package:material_ui/material_ui.dart';
 
-import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
@@ -34,7 +33,7 @@ class CategoryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool isRtl = Directionality.of(context) == TextDirection.rtl;
     // Nouveau design : bannière aux coins arrondis avec contour fin, comme les cartes de catégories des publications.
-    final bool jw = EverarySettings().isNewDesign;
+    
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
 
     final Widget banner = SizedBox(
@@ -91,7 +90,7 @@ class CategoryButton extends StatelessWidget {
                       category.name ?? '',
                       style: TextStyle(
                         fontSize: fontSize,
-                        fontWeight: jw ? FontWeight.w500 : null,
+                        fontWeight: FontWeight.w500,
                         color: AppColors.white,
                         overflow: TextOverflow.ellipsis,
                         shadows: const [
@@ -125,8 +124,7 @@ class CategoryButton extends StatelessWidget {
               ),
             ),
             // 5. Contour fin (nouveau design)
-            if (jw)
-              Positioned.fill(
+            Positioned.fill(
                 child: IgnorePointer(
                   child: DecoratedBox(
                     decoration: BoxDecoration(
@@ -141,9 +139,7 @@ class CategoryButton extends StatelessWidget {
       );
 
     return RepaintBoundary(
-      child: jw
-          ? ClipRRect(borderRadius: BorderRadius.circular(kRoundedBorderRadius), child: banner)
-          : banner,
+      child: ClipRRect(borderRadius: BorderRadius.circular(kRoundedBorderRadius), child: banner),
     );
   }
 }

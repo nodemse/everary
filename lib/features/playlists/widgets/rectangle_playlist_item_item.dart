@@ -1,5 +1,4 @@
 import 'package:everary/features/library/widgets/rectangle_publication_item.dart' show ThumbnailRow;
-import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/features/study/collections_page.dart';
 
 import 'package:everary/core/ui/jw_design_theme.dart';
@@ -556,7 +555,7 @@ class _RectanglePlaylistItemItemState extends State<RectanglePlaylistItemItem> {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final Color greyColor = isDark ? AppColors.grey8E8E8E : AppColors.grey757575;
     // Nouveau design : la ligne se fond dans le thème, sans fond gris
-    final Color backgroundColor = EverarySettings().isNewDesign ? Colors.transparent : (isDark ? AppColors.grey292929 : AppColors.white);
+    final Color backgroundColor = Colors.transparent;
 
     final ThumbnailRow row = ThumbnailRow(itemHeight);
 
@@ -579,7 +578,7 @@ class _RectanglePlaylistItemItemState extends State<RectanglePlaylistItemItem> {
                     children: [
                       row.thumbnail(
                         ClipRRect(
-                          borderRadius: BorderRadius.circular(EverarySettings().isNewDesign ? kRoundedBorderRadius : 0),
+                          borderRadius: BorderRadius.circular(kRoundedBorderRadius),
                           child: Builder(
                             builder: (context) {
                               final thumbnailFile = widget.item.getThumbnailFile();

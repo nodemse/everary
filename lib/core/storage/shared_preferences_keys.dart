@@ -1,4 +1,3 @@
-import 'dart:io' hide Platform;
 import 'package:everary/core/platform/platform.dart';
 
 /// Centralise les clés et valeurs par défaut de SharedPreferences
@@ -83,7 +82,6 @@ class SharedPreferencesKeys {
 
   /// Nouveau design de l'application (en développement).
   /// TODO(janvier): passer la valeur par défaut à `true` pour l'activer pour tous.
-  static const newDesign = PrefKey('new_design', false);
   /// Première fenêtre (barre latérale) ancrée en bas en portrait, façon bottom sheet.
   static const firstDialogDocked = PrefKey('first_dialog_docked', true);
 

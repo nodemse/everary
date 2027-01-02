@@ -1,3 +1,7 @@
+import 'package:everary/shared/actions/page_navigation.dart';
+import 'package:everary/features/library/widgets/rectangle_media_item_item.dart';
+import 'package:everary/app/shell/main_app_bar.dart';
+import 'package:everary/features/library/widgets/media_jw_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/app/shell/app_page.dart';
@@ -87,7 +91,31 @@ class _VideoItemsPageState extends State<VideoItemsPage> {
     );
   }
 
+  /// Comme JW Library : la liste des sous-catégories ; les rangées horizontales
+  /// restent pour montrer les résultats d'une recherche.
   Widget _buildContentList(BuildContext context, VideoItemsController model) {
+    if (!model.isSearching) {
+      return ListenableBuilder(
+        listenable: model.mediaTick,
+        builder: (context, _) => LayoutBuilder(
+          builder: (context, constraints) => ListView.builder(
+            padding: EdgeInsets.symmetric(horizontal: jwSidePadding(constraints.maxWidth)),
+            itemCount: model.filteredVideos.length + 1,
+            itemBuilder: (context, index) {
+              if (index == 0) return _buildShuffleButton(context, model, 0);
+              final sub = model.filteredVideos[index - 1];
+              return JwMediaCategoryRow(
+                key: ValueKey(sub.key),
+                category: sub,
+                isAudio: false,
+                fallbackImageUrl: _mediaImage(model, sub.mediaIds, wide: false),
+                onTap: () => showPage(_VideoSubCategoryPage(model: model, category: sub)),
+              );
+            },
+          ),
+        ),
+      );
+    }
     final contentPadding = AppDimensions.getContentPadding();
     final itemSpacing = AppDimensions.itemSpacing();
     final double itemHeight = AppDimensions.itemHeight();
@@ -162,6 +190,8 @@ class _VideoItemsPageState extends State<VideoItemsPage> {
           icon: const Icon(JwIcons.tv, size: 23),
           style: ElevatedButton.styleFrom(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s8, vertical: AppSpacing.s16),
+            backgroundColor: const Color(0xFF4A6DA7),
+            foregroundColor: Colors.white,
             elevation: 0,
             minimumSize: Size.zero,
             visualDensity: VisualDensity.compact,
@@ -226,6 +256,87 @@ class _VideoItemsPageState extends State<VideoItemsPage> {
       visualDensity: VisualDensity.compact,
       icon: Icon(icon, color: Theme.of(context).primaryColor, size: 22),
       onPressed: onPressed,
+    );
+  }
+}
+/// Image du premier média chargé qui en a une : carrée pour une vignette, large pour une bannière.
+String? _mediaImage(VideoItemsController model, List<String> ids, {required bool wide}) {
+  for (final id in ids) {
+    final media = model.getMediaFromCache(id);
+    if (media == null) continue;
+    final images = media.images;
+    final String? url = wide
+        ? images?.wideFullSizeImageUrl ?? images?.wideImageUrl
+        : images?.squareImageUrl ?? images?.squareFullSizeImageUrl ?? images?.wideImageUrl;
+    if (url != null) return url;
+  }
+  return null;
+}
+
+/// Les vidéos d'une sous-catégorie : bannière, « Lire », « Lecture aléatoire » et liste.
+class _VideoSubCategoryPage extends StatelessWidget {
+  final VideoItemsController model;
+  final MediaCategory category;
+
+  const _VideoSubCategoryPage({required this.model, required this.category});
+
+  @override
+  Widget build(BuildContext context) {
+    final List<String> ids = model.filteredMediaMap[category.key] ?? category.mediaIds;
+    return AppPage(
+      appBar: MainAppBar(
+        title: category.name ?? '',
+        subTitle: model.language?.vernacular ?? '',
+        actions: [
+          IconTextButton(
+            icon: const Icon(JwIcons.cloud_arrow_down),
+            text: i18n().action_download_all,
+            onPressed: (context) => model.downloadAllVideo(context, category.key, ids),
+          ),
+          IconTextButton(
+            inMenu: true,
+            icon: const Icon(JwIcons.trash),
+            text: 'Supprimer le téléchargement',
+            onPressed: (context) => model.removeAllVideo(context, category.key, ids),
+          ),
+          IconTextButton(
+            inMenu: true,
+            icon: const Icon(JwIcons.arrow_circular_left_clock),
+            text: 'Consultés récemment',
+            onPressed: (context) => HistoryDatabase().showHistoryDialog(context),
+          ),
+        ],
+      ),
+      body: ListenableBuilder(
+        listenable: model.mediaTick,
+        builder: (context, _) {
+          if (!model.hasAllMedias(ids)) return getLoadingWidget(Theme.of(context).primaryColor);
+          return LayoutBuilder(
+            builder: (context, constraints) {
+              final double side = jwSidePadding(constraints.maxWidth);
+              return ListView.builder(
+                itemCount: ids.length + 1,
+                itemBuilder: (context, index) {
+                  if (index == 0) {
+                    return JwMediaBanner(
+                      imageUrl: category.images?.extraWideImageUrl ?? category.images?.wideImageUrl ?? _mediaImage(model, ids, wide: true),
+                      title: category.name ?? '',
+                      onPlay: () => model.playMediaSequentially(context, ids),
+                      onShuffle: () => model.playMediaRandomly(context, ids),
+                    );
+                  }
+                  final media = model.getMediaFromCache(ids[index - 1]);
+                  if (media == null) return const SizedBox.shrink();
+                  return Padding(
+                    padding: EdgeInsets.fromLTRB(side, 0, side, 8),
+                    child: RectangleMediaItemItem(media: media),
+                  );
+                },
+              );
+            },
+          );
+        },
+      ),
     );
   }
 }

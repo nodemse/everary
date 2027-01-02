@@ -15,7 +15,6 @@ import 'package:everary/shared/widgets/dialog_search_field.dart';
 import 'package:everary/core/utils/string_utils.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/app/services/config/app_settings_controller.dart';
-import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/app/services/system/path_service.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/everary_theme.dart';
@@ -38,7 +37,6 @@ Future<void> applyTheme(BuildContext context, EveraryTheme theme) async {
       ? MediaQuery.platformBrightnessOf(context) == Brightness.dark
       : mode == ThemeMode.dark;
   await EveraryThemes.select(theme);
-  EverarySettings().newDesign.value = theme.newDesign;
   EveraryThemes.changes.value++;
   WebViewSettingsService().updateTheme(isDark);
 }
@@ -106,9 +104,7 @@ Future<void> showThemeDialog(BuildContext context) async {
                                 Text(
                                   custom
                                       ? i18n().theme_mine
-                                      : theme.newDesign
-                                          ? i18n().theme_new
-                                          : i18n().theme_classic,
+                                      : i18n().theme_ready,
                                   style: TextStyle(fontSize: 13, color: subtitleColor),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
@@ -198,7 +194,6 @@ class ThemesPage extends StatelessWidget {
                   theme: EveraryTheme(
                     id: '',
                     name: theme.label,
-                    newDesign: theme.newDesign,
                     light: theme.light,
                     dark: theme.dark,
                   ),
@@ -261,7 +256,7 @@ class ThemesPage extends StatelessWidget {
   final design = dark ? JwDesignColors.dark : JwDesignColors.light;
   final background = colors.background ?? (dark ? const Color(0xFF121212) : Colors.white);
   return (
-    accent: colors.accent ?? (theme.newDesign ? design.link : const Color(0xFF4A6DA7)),
+    accent: colors.accent ?? (design.link),
     background: background,
     surface: colors.surface ?? (dark ? const Color(0xFF1D1D1D) : const Color(0xFFF1F1F1)),
     bar: colors.bar ?? background,
@@ -296,11 +291,11 @@ class _ThemeSwatch extends StatelessWidget {
       height: 46,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(theme.newDesign ? AppRadius.r10 : 0),
+        borderRadius: BorderRadius.circular(AppRadius.r10),
         border: Border.all(color: Colors.grey.withValues(alpha: 0.4)),
       ),
       foregroundDecoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(theme.newDesign ? AppRadius.r10 : 0),
+        borderRadius: BorderRadius.circular(AppRadius.r10),
         border: Border.all(color: Colors.grey.withValues(alpha: 0.4)),
       ),
       child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [_half(false), _half(true)]),
@@ -316,7 +311,7 @@ class _ThemePreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = _resolve(theme, dark);
-    final radius = theme.newDesign ? AppRadius.r10 : 0.0;
+    final radius = AppRadius.r10;
     return Expanded(
       child: Container(
         padding: const EdgeInsets.all(AppSpacing.s8),
@@ -367,7 +362,6 @@ class ThemeEditorPage extends StatefulWidget {
 
 class _ThemeEditorPageState extends State<ThemeEditorPage> {
   late final TextEditingController _name = TextEditingController(text: widget.theme?.name ?? i18n().theme_new_custom);
-  late bool _newDesign = widget.theme?.newDesign ?? true;
   late ThemeColors _light = widget.theme?.light ?? const ThemeColors();
   late ThemeColors _dark = widget.theme?.dark ?? const ThemeColors();
 
@@ -380,7 +374,6 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
   EveraryTheme get _theme => EveraryTheme(
     id: widget.theme?.id ?? '',
     name: _name.text.trim().isEmpty ? i18n().theme_new_custom : _name.text.trim(),
-    newDesign: _newDesign,
     light: _light,
     dark: _dark,
   );
@@ -466,17 +459,6 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                 _ThemePreview(theme: _theme, dark: false),
                 const SizedBox(width: AppSpacing.s8),
                 _ThemePreview(theme: _theme, dark: true),
-              ],
-            ),
-          ),
-          EverarySectionTitle(i18n().theme_base),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
-            child: Wrap(
-              spacing: AppSpacing.s8,
-              children: [
-                ChoiceChip(label: Text(i18n().theme_classic), selected: !_newDesign, onSelected: (_) => setState(() => _newDesign = false)),
-                ChoiceChip(label: Text(i18n().theme_new), selected: _newDesign, onSelected: (_) => setState(() => _newDesign = true)),
               ],
             ),
           ),

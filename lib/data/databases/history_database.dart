@@ -1,3 +1,4 @@
+import 'package:everary/features/library/widgets/recently_viewed_section.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/features/jwhub/jwhub_reader.dart';
 import 'package:everary/shared/widgets/dialog_search_field.dart';
@@ -467,156 +468,59 @@ class HistoryDatabase {
     return items;
   }
 
+  /// Fenêtre « Consultés récemment », comme JW Library.
   Future<void> showHistoryDialog(BuildContext mainContext, {int? bottomBarIndex}) async {
-    bool isDarkMode = Theme.of(mainContext).brightness == Brightness.dark;
-    final Color subtitleColor = isDarkMode ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B;
-
-    // Variables d'état
-    TextEditingController searchController = TextEditingController();
-    List allHistory = await loadAllHistory(bottomBarIndex);
-    List filteredHistory = List.from(allHistory);
-
     final buildContext = GlobalKeyService.currentPageKey?.currentContext ?? mainContext;
-
     if (!buildContext.mounted) return;
 
     await showAppDialog<void>(
       context: buildContext,
-      titleText: i18n().action_history,
+      titleText: 'Consultés récemment',
       maxWidth: kMaxDialogWidth,
       useHorizontalPadding: true,
-      content: StatefulBuilder(
-        builder: (BuildContext context, StateSetter setState) {
-          // Fonction pour filtrer l'historique et mettre à jour l'état du dialogue
-          void filterHistory(String query) {
-            setState(() {
-              if (query.isEmpty) {
-                filteredHistory = List.from(allHistory);
-              } else {
-                filteredHistory = allHistory.where((element) {
-                  return normalize(element["DisplayTitle"] ?? "").contains(normalize(query));
-                }).toList();
-              }
-            });
-          }
-
-          // Attacher l'écouteur une seule fois au premier build du StatefulBuilder
-          // On s'assure de l'ajouter via un addPostFrameCallback ou directement ici si géré proprement,
-          // mais l'idéal est de l'initialiser avant ou d'utiliser le callback onChanged du TextField.
-          
+      content: Builder(
+        builder: (context) {
+          final bool isDark = Theme.of(context).brightness == Brightness.dark;
           return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Barre de recherche
-              DialogSearchField(
-                controller: searchController,
-                hintText: i18n().search_hint,
-                useHorizontalPadding: false,
-                onChanged: (query) {
-                  filterHistory(query);
-                },
-              ),
-
-              const SizedBox(height: AppSpacing.s8),
-
-              // Liste de l'historique flexible
               Flexible(
-                child: ListView.builder(
-                  shrinkWrap: true,
-                  padding: EdgeInsets.zero,
-                  itemCount: filteredHistory.length,
-                  itemBuilder: (context, index) {
-                    var item = filteredHistory[index];
-                    var pub = item["PublicationTitle"] == null && item['Type'] == 'document'
-                        ? PublicationRepository().getPublicationWithMepsLanguageId(
-                            item["KeySymbol"],
-                            item["IssueTagNumber"],
-                            item["MepsLanguageId"],
-                          )
-                        : null;
-                    
-                    return Material(
-                      color: Colors.transparent,
-                      borderRadius: BorderRadius.circular(4),
-                      clipBehavior: Clip.antiAlias,
-                      child: InkWell(
-                        onTap: () async {
-                          Navigator.of(context).pop();
-                    
-                          await openHistoryItem(mainContext, item);
-                        },
-                        child: Directionality(
-                          textDirection: item["IsRTL"] == 1 ? TextDirection.rtl : TextDirection.ltr,
-                          child: Container(
-                            // 16 px = marge intérieure du champ de recherche : texte aligné avec celui du champ
-                            padding: const EdgeInsets.only(left: 16, right: 16, top: AppSpacing.s6, bottom: AppSpacing.s6),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        item["DisplayTitle"] ?? "Sans titre",
-                                        style: const TextStyle(fontSize: 16),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                      Text(
-                                        item["Type"] == "video"
-                                            ? i18n().label_videos
-                                            : item["Type"] == "audio"
-                                                ? i18n().pub_type_audio_programs
-                                                : (item["PublicationIssueTitle"] ??
-                                                    item["PublicationTitle"] ??
-                                                    pub?.getShortTitle() ??
-                                                    item['KeySymbol'] ??
-                                                    ''),
-                                        style: TextStyle(
-                                          fontSize: 13,
-                                          color: subtitleColor,
-                                        ),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(width: AppSpacing.s20),
-                                Icon(
-                                  getIcon(item, pub),
-                                  color: isDarkMode ? AppColors.white : AppColors.black,
-                                  size: 20,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    );
-                  },
+                child: SingleChildScrollView(
+                  child: RecentlyViewedList(
+                    bottomBarIndex: bottomBarIndex,
+                    max: 100,
+                    onOpen: (item) {
+                      Navigator.of(context).pop();
+                      openHistoryItem(mainContext, item);
+                    },
+                  ),
+                ),
+              ),
+              const Divider(height: 1),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: TextButton(
+                    onPressed: () async {
+                      Navigator.of(context).pop();
+                      await deleteAllHistory();
+                    },
+                    child: Text('Tout effacer', style: TextStyle(fontSize: 16, color: isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight)),
+                  ),
                 ),
               ),
             ],
           );
         },
       ),
-      buttons: [
-        AppDialogButton(
-          label: i18n().action_clear.toUpperCase(),
-          closeDialog: true,
-          onPressed: (context) async {
-            await deleteAllHistory();
-          },
-        ),
-        AppDialogButton(
-          label: i18n().action_close_upper,
-          closeDialog: true,
-        ),
-      ],
     );
+  }
+
+  Future<void> deleteHistory(int historyId) async {
+    await database.delete('History', where: 'HistoryId = ?', whereArgs: [historyId]);
+    changes.value++;
   }
 
   /// Incrémenté à chaque nouvelle entrée (carte « Reprendre la lecture »).

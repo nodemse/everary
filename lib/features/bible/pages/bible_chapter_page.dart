@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/everary_ui.dart';
 import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/features/widgets/services/home_widget_pin.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
@@ -37,7 +38,6 @@ import 'package:everary/features/bible/pages/bible_book_medias_page.dart';
 import 'package:everary/features/document/models/multimedia.dart';
 import 'package:everary/features/document/widgets/document_dialogs.dart';
 import 'package:everary/features/image/pages/full_screen_image_page.dart';
-import 'package:everary/features/publication/controllers/words_suggestions_controller.dart';
 import 'package:everary/features/publication/pages/publication_search_page.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/main.dart';
@@ -216,7 +216,7 @@ class _BibleChapterPageState extends State<BibleChapterPage> {
 
     final bool hasCommentary = currentBook?.hasCommentary ?? false;
     final isLargeScreen = _useWideLayout(context);
-    final double itemSize = isLargeScreen ? 52.0 : 60.0;
+    final double itemSize = isLargeScreen ? 56.0 : 60.0;
 
     Widget? bodyContent;
     if (currentBook != null) {
@@ -306,15 +306,6 @@ class _BibleChapterPageState extends State<BibleChapterPage> {
         title: !hasCommentary ? (currentBook?.bookName ?? widget.bookName) : '',
         subTitle: !hasCommentary ? widget.bible.shortTitle : null,
         actions: [
-          IconTextButton(
-            text: i18n().action_search,
-            icon: const Icon(JwIcons.magnifying_glass),
-            onPressed: (anchorContext) {
-              widget.bible.wordsSuggestionsController ??= WordsSuggestionsController(widget.bible);
-              setState(() { _isSearching = true; });
-            },
-          ),
-          if (!isLargeScreen)
             IconTextButton(
               text: 'Aperçu',
               icon: Icon(currentBook?.isOverview ?? false ? JwIcons.grid_squares : JwIcons.outline),
@@ -414,7 +405,8 @@ class _BibleChapterPageState extends State<BibleChapterPage> {
   Widget _buildBookPageContent(BibleBook bookData, double itemSize, {bool isLargeScreen = false}) {
     if (bookData.isLoading) return getLoadingWidget(Theme.of(context).primaryColor);
 
-    if (isLargeScreen) return _buildTwoColumnLayout(bookData, itemSize);
+    // Grand écran : même page que sur mobile, dans une colonne centrée (comme JW Library)
+    Widget centered(Widget child) => isLargeScreen ? CenteredMaxWidth(child: child) : child;
 
     // Hauteur de l'AppBar + StatusBar pour repousser le contenu si pas d'image
     final double topPadding = AppDimensions.getTopPadding() + kToolbarHeight;
@@ -422,7 +414,7 @@ class _BibleChapterPageState extends State<BibleChapterPage> {
 
     // Cas 1 : Mode Aperçu (Overview) sur Mobile
     if (bookData.isOverview) {
-      return Column(
+      return centered(Column(
         children: [
           if (bookData.hasCommentary)
             _buildBookHeader(bookData, withTextOverlay: true)
@@ -432,11 +424,11 @@ class _BibleChapterPageState extends State<BibleChapterPage> {
             child: _buildHtmlView((bookData.overviewHtml?.isNotEmpty ?? false) ? bookData.overviewHtml! : bookData.profileHtml ?? '', bookData),
           ),
         ],
-      );
+      ));
     }
 
     // Cas 2 : Mode Grille des chapitres sur Mobile
-    return CustomScrollView(
+    return centered(CustomScrollView(
       slivers: [
         if (bookData.hasCommentary)
           SliverToBoxAdapter(
@@ -453,8 +445,12 @@ class _BibleChapterPageState extends State<BibleChapterPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                if (!bookData.hasCommentary) ...[
+                  Text(bookData.bookDisplayTitle ?? '', style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: AppSpacing.s16),
+                ],
                 _buildChapterGridContent(bookData, itemSize),
-                const SizedBox(height: AppSpacing.s24),
+                const Divider(height: 48, thickness: 0.5),
                 _buildBookLinks(bookData, context, itemSize),
                 SizedBox(height: contentPadding),
               ],
@@ -462,54 +458,7 @@ class _BibleChapterPageState extends State<BibleChapterPage> {
           ),
         ),
       ],
-    );
-  }
-
-  Widget _buildTwoColumnLayout(BibleBook bookData, double itemSize) {
-    final double contentPadding = AppDimensions.getContentPadding();
-    // On récupère la hauteur de l'AppBar + du StatusBar
-    final double topPadding = AppDimensions.getTopPadding() + kToolbarHeight;
-
-    return Column(
-      children: [
-        // Si on a un header (image), on l'affiche normalement
-        if (bookData.hasCommentary)
-          _buildBookHeader(bookData, withTextOverlay: true)
-        else
-          // S'il n'y a pas d'image, on met un espace vide pour pas que le contenu passe sous l'AppBar
-          SizedBox(height: topPadding),
-
-        Expanded(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                flex: 1,
-                child: SingleChildScrollView(
-                  child: Padding(
-                    // "start" = gauche en LTR, droite en RTL (côté de la barre latérale)
-                    padding: EdgeInsetsDirectional.only(start: contentPadding, top: contentPadding, bottom: contentPadding),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _buildChapterGridContent(bookData, itemSize),
-                        const SizedBox(height: AppSpacing.s24),
-                        _buildBookLinks(bookData, context, itemSize),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: AppSpacing.s24),
-              Expanded(
-                flex: 1,
-                child: _buildHtmlView((bookData.overviewHtml?.isNotEmpty ?? false) ? bookData.overviewHtml! : bookData.profileHtml ?? '', bookData),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
+    ));
   }
 
   Widget _buildBookHeader(BibleBook bookData, {bool withTextOverlay = false}) {
@@ -600,6 +549,13 @@ class _BibleChapterPageState extends State<BibleChapterPage> {
                 height: itemSize,
                 onPressed: () => showPageDocument(widget.bible, bookData.introDocumentId!),
               ),
+            if ((bookData.overviewHtml?.isNotEmpty ?? false) || (bookData.profileHtml?.isNotEmpty ?? false))
+              _buildMepsButton(
+                label: '${widget.bookName} – Aperçu',
+                icon: JwIcons.outline,
+                height: itemSize,
+                onPressed: _controller.toggleOverview,
+              ),
             if (bookData.profileHtml != null && bookData.profileHtml!.isNotEmpty && (bookData.overviewHtml?.isNotEmpty ?? false))
               Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.s8),
@@ -642,29 +598,20 @@ class _BibleChapterPageState extends State<BibleChapterPage> {
     required VoidCallback onPressed,
     required double height,
   }) {
-    return FilledButton(
-      style: FilledButton.styleFrom(
-        backgroundColor: AppColors.grey757575,
-        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
-        minimumSize: Size(double.infinity, height),
-        fixedSize: Size(double.infinity, height),
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12),
-        visualDensity: VisualDensity.compact,
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      ),
-      onPressed: onPressed,
-      child: Row(
-        children: [
-          Icon(icon, color: AppColors.white, size: 24.0),
-          const SizedBox(width: AppSpacing.s12),
-          Expanded(
-            child: Text(
-              label,
-              style: const TextStyle(fontSize: 18.0, color: AppColors.white),
-              overflow: TextOverflow.ellipsis,
-            ),
-          )
-        ],
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final Color color = isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight;
+    return InkWell(
+      onTap: onPressed,
+      child: SizedBox(
+        height: height,
+        child: Row(
+          children: [
+            const SizedBox(width: AppSpacing.s12),
+            Icon(icon, color: Theme.of(context).secondaryHeaderColor, size: 22),
+            const SizedBox(width: AppSpacing.s12),
+            Expanded(child: Text(label, style: TextStyle(fontSize: 17, color: color), overflow: TextOverflow.ellipsis)),
+          ],
+        ),
       ),
     );
   }
@@ -678,7 +625,7 @@ class _BibleChapterPageState extends State<BibleChapterPage> {
       builder: (context, constraints) {
         final double itemSpacing = AppDimensions.buttonItemSpacing();
         int crossAxisCount = ((constraints.maxWidth + itemSpacing) / (itemSize + itemSpacing)).floor();
-        crossAxisCount = crossAxisCount.clamp(6, 10);
+        if (crossAxisCount < 1) crossAxisCount = 1;
         final double gridWidth = (crossAxisCount * itemSize) + ((crossAxisCount - 1) * itemSpacing);
 
         return SizedBox(
@@ -716,14 +663,14 @@ class _BibleChapterPageState extends State<BibleChapterPage> {
     final Color colorTextChapterNoExist = isDark ? AppColors.grey626262 : AppColors.greyA7A7A7;
 
     return Material(
-      color: isChapterExist ? AppColors.grey757575 : colorBackgroundChapterNoExist,
+      color: isChapterExist ? AppColors.jwBlue : colorBackgroundChapterNoExist,
       child: InkWell(
         onTap: isChapterExist ? () => _controller.onTapChapter(chapter) : null,
         child: Center(
           child: Text(
             formatNumber(chapter.number, localeCode: widget.bible.mepsLanguage.primaryIetfCode),
             style: TextStyle(
-              fontSize: 18,
+              fontSize: 16,
               color: isChapterExist ? AppColors.white : colorTextChapterNoExist,
             ),
           ),

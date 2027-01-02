@@ -1,8 +1,8 @@
+import 'package:everary/shared/widgets/jw_card_grid.dart';
 import 'package:everary/app/shell/app_search_bar.dart';
 import 'package:everary/core/utils/string_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
 import 'package:everary/app/shell/app_page.dart';
 import 'package:everary/app/shell/main_app_bar.dart';
@@ -14,6 +14,30 @@ import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/dialogs/app_dialogs.dart';
 import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
 import 'package:everary/shared/widgets/state_widgets.dart';
+
+/// Centre le contenu et borne sa largeur (kMaxMenuItemWidth par défaut) : comme JW Library,
+/// jamais de contenu qui s'étire d'un bord à l'autre d'une fenêtre large. À mettre dans le
+/// `body` de n'importe quelle page (Accueil, Bibliothèque, Prédication…).
+class CenteredMaxWidth extends StatelessWidget {
+  const CenteredMaxWidth({super.key, required this.child, this.maxWidth = kMaxMenuItemWidth});
+
+  final Widget child;
+  final double maxWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      left: false,
+      right: false,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: maxWidth),
+          child: SizedBox(width: double.infinity, child: child),
+        ),
+      ),
+    );
+  }
+}
 
 /// Page standard des fonctionnalités Everary : barre de titre, contenu centré, bouton d'ajout.
 class EveraryPage extends StatelessWidget {
@@ -43,16 +67,7 @@ class EveraryPage extends StatelessWidget {
       floatingActionButton: onAdd == null
           ? null
           : FloatingActionButton(heroTag: null, onPressed: onAdd, child: Icon(addIcon)),
-      body: SafeArea(
-        left: false,
-        right: false,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: maxWidth),
-            child: SizedBox(width: double.infinity, child: body),
-          ),
-        ),
-      ),
+      body: CenteredMaxWidth(maxWidth: maxWidth, child: body),
     );
   }
 }
@@ -144,9 +159,9 @@ class EveraryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final bool jw = EverarySettings().isNewDesign;
+    
     // Nouveau design : le même carré partout
-    final double box = jw ? AppDimensions.thumbnailSize() : (dense ? 46 : kPredicationCardHeight);
+    final double box = AppDimensions.thumbnailSize();
     final Color grey = subduedColor(context);
     return InkWell(
       onTap: onTap,
@@ -162,9 +177,9 @@ class EveraryTile extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: Colors.grey.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(AppRadius.r10),
+                    borderRadius: BorderRadius.circular(AppRadius.r4),
                   ),
-                  child: Icon(icon, size: dense && !jw ? 26 : 32, color: iconColor ?? (isDark ? AppColors.greyC0C0C0 : AppColors.grey111111)),
+                  child: Icon(icon, size: 32, color: iconColor ?? (isDark ? AppColors.greyC0C0C0 : AppColors.grey111111)),
                 ),
             const SizedBox(width: AppSpacing.s16),
             Expanded(
@@ -219,13 +234,8 @@ class EveraryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s6),
-      child: Material(
-        color: Colors.grey.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(AppRadius.r10),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(onTap: onTap, child: Padding(padding: padding, child: child)),
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s4),
+      child: JwOutlineCard(onTap: onTap, padding: padding, child: child),
     );
   }
 }

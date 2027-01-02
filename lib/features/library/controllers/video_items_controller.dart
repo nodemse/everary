@@ -338,7 +338,7 @@ class VideoItemsController extends ChangeNotifier {
 
   void _playMedia(BuildContext context, List<Media> medias) {
     if (medias.isNotEmpty) {
-      medias.first.showPlayer(context, medias: medias);
+      medias.first.showPlayer(context, medias: medias, playNow: true);
     }
   }
 

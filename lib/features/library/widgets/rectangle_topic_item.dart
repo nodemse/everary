@@ -1,6 +1,5 @@
 import 'package:everary/features/study/collections_page.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/features/library/widgets/rectangle_publication_item.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
 
@@ -220,8 +219,8 @@ class RectangleTopicItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isDarkMode = Theme.of(context).brightness == Brightness.dark;
-    final bool jw = EverarySettings().isNewDesign;
-    final Color itemBackgroundColor = backgroundColor ?? (jw ? Colors.transparent : (isDarkMode ? AppColors.grey292929 : AppColors.white));
+    
+    final Color itemBackgroundColor = backgroundColor ?? (Colors.transparent);
     final Color jwTitleColor = isDarkMode ? AppColors.linkBlueDark : AppColors.linkBlueLight;
     final ThumbnailRow row = ThumbnailRow(kItemTopicsHeight);
     final Color subtitleColor = isDarkMode ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B;
@@ -246,7 +245,7 @@ class RectangleTopicItem extends StatelessWidget {
                 children: [
                   row.thumbnail(
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(jw ? kRoundedBorderRadius : 0),
+                      borderRadius: BorderRadius.circular(kRoundedBorderRadius),
                       child: ImageCachedWidget(
                         imageUrl: publication.imageSqr,
                         icon: publication.category.icon,
@@ -276,7 +275,7 @@ class RectangleTopicItem extends StatelessWidget {
                             style: TextStyle(
                               height: 1.2,
                               fontSize: 14.5,
-                              color: jw ? jwTitleColor : Theme.of(context).secondaryHeaderColor,
+                              color: jwTitleColor,
                             ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,

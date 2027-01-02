@@ -52,20 +52,20 @@ class NavigationOptions extends StatelessWidget {
   Widget build(BuildContext context) {
     final settings = EverarySettings();
     return ListenableBuilder(
-      listenable: Listenable.merge([Personalization.changes, settings.showPreachingTab, settings.showSearchTab]),
+      listenable: Listenable.merge([Personalization.changes, settings.showPreachingTab, settings.showWorshipTab]),
       builder: (context, _) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           settingChoice(context, i18n().perso_start_tab, Personalization.startTab,
-              [0, 1, 2, 3, if (settings.showPreachingTab.value) 4, 5], Personalization.startTabLabel, Personalization.setStartTab),
+              [0, 1, 2, if (settings.showWorshipTab.value) 3, if (settings.showPreachingTab.value) 4, 5], Personalization.startTabLabel, Personalization.setStartTab),
           _switchTile(i18n().perso_nav_labels, Personalization.navLabels, Personalization.setNavLabels),
+          _switchTile(i18n().navigation_workship, settings.showWorshipTab.value, (value) {
+            AppSharedPreferences().setShowWorshipTab(value);
+            settings.showWorshipTab.value = value;
+          }),
           _switchTile(i18n().settings_show_preaching_tab, settings.showPreachingTab.value, (value) {
             AppSharedPreferences().setShowPreachingTab(value);
             settings.showPreachingTab.value = value;
-          }),
-          _switchTile(i18n().settings_show_search_tab, settings.showSearchTab.value, (value) {
-            AppSharedPreferences().setShowSearchTab(value);
-            settings.showSearchTab.value = value;
           }),
           if (isMobile()) ...[
             settingChoice(

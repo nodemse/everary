@@ -1,13 +1,13 @@
-import 'package:everary/features/library/widgets/rectangle_publication_item.dart' show ThumbnailRow;
-import 'dart:math' as math;
+import 'package:everary/shared/actions/note_menu.dart';
+import 'package:everary/shared/widgets/jw_card_grid.dart';
+import 'package:everary/features/notes/widgets/note_item_widget.dart';
+import 'package:everary/data/models/userdata/tag.dart';
 import 'package:everary/features/settings/personalization.dart';
 import 'package:everary/features/study/collections_page.dart';
-import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/features/home/widgets/home_section_title.dart';
 import 'package:everary/features/study/study_section.dart';
 import 'package:everary/shared/layout/page_layout.dart';
 import 'package:everary/shared/widgets/app_popup_menu_item.dart';
-import 'dart:io' hide Platform;
 import 'package:everary/core/platform/platform.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -37,7 +37,6 @@ import 'package:everary/data/models/userdata/note.dart';
 import 'package:everary/features/notes/pages/note_page.dart';
 import 'package:everary/features/notes/pages/notes_categories_page.dart';
 import 'package:everary/features/notes/pages/tag_page.dart';
-import 'package:everary/features/notes/widgets/note_rich_preview.dart';
 import 'package:everary/core/utils/note_rich_text.dart';
 import 'package:everary/features/playlists/pages/playlist_page.dart';
 import 'package:everary/shared/widgets/skeleton_widgets.dart';
@@ -45,7 +44,7 @@ import 'package:everary/features/playlists/pages/playlists_page.dart';
 import 'package:everary/features/playlists/widgets/playlist_thumbnail.dart';
 import 'package:everary/shared/actions/playlist_actions.dart';
 import 'package:everary/shared/dialogs/tag_dialogs.dart';
-import 'package:everary/shared/widgets/empty_message.dart';
+import 'package:everary/shared/widgets/everary_ui.dart';
 import 'package:everary/shared/widgets/popup_menu_item_row.dart';
 import 'package:provider/provider.dart';
 
@@ -82,25 +81,28 @@ class PersonalPageState extends State<PersonalPage> {
     super.dispose();
   }
 
-  /// Squelette des notes : mêmes règles que la vraie liste (liste de 4 en étroit, grille de 2 lignes en large).
-  Widget _buildNotesSkeleton() {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        if (constraints.maxWidth < kLargeScreenWidth) return const NotesSkeleton();
-        int columns = (constraints.maxWidth / 325).floor();
-        if (columns < 1) columns = 1;
-        return NotesSkeleton(isGrid: true, crossAxisCount: columns);
-      },
-    );
-  }
+  Widget _buildNotesSkeleton() => const NotesSkeleton();
 
   Future<void> reloadData() async {
     initPlaylist();
   }
 
-  Future<void> initPlaylist() async {
+  /// Nombre d'éléments par liste, et nombre total de listes.
+  Map<int, int> playlistCounts = {};
+  int playlistTotal = 0;
+
+  Future<void> _loadPlaylists() async {
     playlists = await UserdataDatabase().getPlaylists(limit: 20);
+    final rows = await UserdataDatabase().database.rawQuery(
+      'SELECT Tag.TagId AS Id, COUNT(TagMap.TagMapId) AS Total FROM Tag LEFT JOIN TagMap ON TagMap.TagId = Tag.TagId WHERE Tag.Type = 2 GROUP BY Tag.TagId',
+    );
+    playlistCounts = {for (final row in rows) row['Id'] as int: row['Total'] as int};
+    playlistTotal = rows.length;
     playlistsLoaded = true;
+  }
+
+  Future<void> initPlaylist() async {
+    await _loadPlaylists();
     if (!mounted) return;
     setState(() {});
   }
@@ -111,8 +113,7 @@ class PersonalPageState extends State<PersonalPage> {
   }
 
   Future<void> refreshPlaylist() async {
-    playlists = await UserdataDatabase().getPlaylists(limit: 20);
-    playlistsLoaded = true;
+    await _loadPlaylists();
     if (!mounted) return;
     setState(() {});
   }
@@ -127,137 +128,42 @@ class PersonalPageState extends State<PersonalPage> {
     initPlaylist();
   }
 
-  Widget buildSectionHeaderBibleReading() {
-    return Padding(
-      padding: const EdgeInsets.only(top: 0, bottom: 0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          InkWell(
-            onTap: () async {
+  Future<void> _newNote(NotesController controller) async {
+    final Note note = await controller.addNote();
+    await showPage(NotePage(note: note, autoFocus: true));
+  }
 
-            },
-            child: Row(
-              children: [
-                Text(
-                  i18n().navigation_bible_reading,
-                  style: TextStyle(
-                    color: Theme.of(context).primaryColor,
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                SizedBox(width: AppSpacing.s4),
-                Icon(
-                  JwIcons.chevron_right,
-                  color: Theme.of(context).primaryColor,
-                  size: 24,
-                ),
-              ],
-            ),
-          ),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              IconButton(
-                icon: Icon(
-                  JwIcons.bible,
-                  color: Theme.of(context).primaryColor,
-                  size: 25,
-                ),
-                onPressed: () async {
-
-                },
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
+  Future<void> _newPlaylist() async {
+    await showAddTagDialog(context, true);
+    initPlaylist();
   }
 
   Widget buildSectionHeaderNotesTags(BuildContext context, NotesController controller) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        InkWell(
-          onTap: () async {
-            showPage(NotesTagsPage());
-          },
-          child: Row(
-            children: [
-              Text(
-                i18n().navigation_notes_and_tag,
-                style: tabSectionTitleStyle(context),
-              ),
-              SizedBox(width: kSpacingTitle),
-              Icon(
-                JwIcons.chevron_right,
-                color: tabSectionChevronColor(context),
-                size: 24,
-              ),
-            ],
-          ),
-        ),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            IconButton(
-              icon: Icon(
-                JwIcons.tag_plus,
-                color: Theme.of(context).primaryColor,
-                size: 25,
-              ),
-              onPressed: () async {
-                await showAddTagDialog(context, false);
-              },
-            ),
-            IconButton(
-              icon: Icon(
-                JwIcons.note_plus,
-                color: Theme.of(context).primaryColor,
-                size: 25,
-              ),
-              onPressed: () async {
-                Note note = await controller.addNote();
-                await showPage(NotePage(note: note, autoFocus: true));
-              },
-            ),
-          ],
+    return TabSectionHeader(
+      title: i18n().navigation_notes_and_tag,
+      onSeeAll: () => showPage(NotesTagsPage()),
+      actions: [
+        IconButton(
+          icon: Icon(JwIcons.note_plus, color: Theme.of(context).primaryColor, size: 22),
+          onPressed: () => _newNote(controller),
         ),
       ],
     );
   }
 
   Widget buildSectionHeaderPlaylist(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        InkWell(
-          onTap: () async {
-            await showPage(PlaylistsPage());
-            initPlaylist();
-          },
-          child: Row(
-            children: [
-              Text(
-                i18n().navigation_playlists,
-                style: tabSectionTitleStyle(context),
-              ),
-              SizedBox(width: kSpacingTitle),
-              Icon(
-                JwIcons.chevron_right,
-                color: tabSectionChevronColor(context),
-                size: 24,
-              ),
-            ],
-          ),
-        ),
+    return TabSectionHeader(
+      title: i18n().navigation_playlists,
+      onSeeAll: () async {
+        await showPage(PlaylistsPage());
+        initPlaylist();
+      },
+      actions: [
         PopupMenuButton<void>(
           icon: Icon(
-            JwIcons.plus,
+            JwIcons.list_plus,
             color: Theme.of(context).primaryColor,
-            size: 25,
+            size: 22,
           ),
           // Navigateur racine : le menu passe AU-DESSUS de la barre du bas
           useRootNavigator: true,
@@ -274,79 +180,148 @@ class PersonalPageState extends State<PersonalPage> {
               await importPlaylist(context);
             }),
           ],
-        )
+        ),
       ],
     );
   }
 
-  Widget _buildNoteItem(Note note, BuildContext context, {required bool isGrid}) {
-    bool isDark = Theme.of(context).brightness == Brightness.dark;
-    // Titre / contenu peuvent être du HTML (note à texte riche)
-    final plainTitle = richNoteToPlainText(note.title).trim();
-    bool hasTitle = plainTitle.isNotEmpty;
-    final plainContent = richNoteToPlainText(note.content).replaceAll(RegExp(r'\s*\n\s*'), ' ').trim();
+  /// Catégories en pastilles, suivies du bouton « nouvelle catégorie ».
+  /// Les catégories des notes les plus récentes d'abord (4 comme JW Library).
+  List<Tag> _recentTags(BuildContext context, List<Tag> tags) {
+    final recent = <int>{};
+    for (final note in context.read<NotesController>().getNotes()) {
+      recent.addAll(note.tagsId);
+      if (recent.length >= 4) break;
+    }
+    final result = [for (final id in recent.take(4)) ...tags.where((t) => t.id == id)];
+    return result.isEmpty ? tags.take(4).toList() : result;
+  }
 
-    final titleStyle = TextStyle(
-      fontSize: isGrid ? 14 : 15,
-      fontWeight: hasTitle ? FontWeight.bold : FontWeight.normal,
-      color: isDark ? AppColors.white.withValues(alpha: isGrid ? 1 : 0.9) : AppColors.black,
+  Widget _buildTagChips(BuildContext context, List<Tag> tags) {
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.s12),
+      child: Wrap(
+        spacing: AppSpacing.s8,
+        runSpacing: AppSpacing.s8,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          for (final tag in _recentTags(context, tags))
+            NoteTagPill(label: tag.name, onTap: () => showPage(TagPage(tag: tag))),
+          IconButton(
+            icon: Icon(JwIcons.tag_plus, size: 20, color: Theme.of(context).brightness == Brightness.dark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B),
+            onPressed: () => showAddTagDialog(context, false),
+          ),
+        ],
+      ),
     );
-    final contentStyle = TextStyle(
-      fontSize: 13,
-      color: isDark ? AppColors.white.withValues(alpha: 0.9) : AppColors.black,
-      height: 1.3,
-    );
-    final hlBg = Colors.yellow.withValues(alpha: 0.45);
+  }
 
-    return GestureDetector(
-      onTap: () => showPage(NotePage(note: note)),
-      child: Container(
-        margin: isGrid ? EdgeInsets.zero : EdgeInsets.only(bottom: AppSpacing.s4),
-        height: isGrid ? null : 45,
-        padding: isGrid ? EdgeInsets.symmetric(horizontal: AppSpacing.s8, vertical: AppSpacing.s8) : EdgeInsets.symmetric(horizontal: AppSpacing.s8),
-        decoration: BoxDecoration(
-          border: Border.all(color: AppColors.greyC0C0C0.withValues(alpha: 0.5), width: 0.6),
-          color: note.getColor(context),
-        ),
-        child: Align(
-          alignment: isGrid ? Alignment.topLeft : Alignment.centerLeft,
-          child: isGrid
-            ? Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (hasTitle) ...[
-                    // Titre avec son style (gras, italique, couleur, alignement)
-                    NoteRichTitle(title: note.title, style: titleStyle),
-                    SizedBox(height: AppSpacing.s4),
-                  ],
-                  // Contenu ajusté à la place restante : texte coupé, image seulement s'il y a la place
-                  Expanded(
-                    child: NoteRichPreview(
-                      content: note.content,
-                      style: contentStyle,
-                      highlightStyle: contentStyle.copyWith(backgroundColor: hlBg, color: AppColors.black),
-                      fitToHeight: true,
-                    ),
+  /// Note en aperçu, comme JW Library : fond de sa couleur, titre puis une ligne du contenu et « … ».
+  Widget _buildNoteCard(Note note, BuildContext context) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final Color text = isDark ? AppColors.white : AppColors.black;
+    final title = richNoteToPlainText(note.title).trim();
+    final content = richNoteToPlainText(note.content).replaceAll(RegExp(r'\s*\n\s*'), ' ').trim();
+    final notes = context.read<NotesController>();
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.s8),
+      child: Material(
+        color: note.getColor(context),
+        child: InkWell(
+          onTap: () => showPage(NotePage(note: note)),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 66),
+            padding: const EdgeInsetsDirectional.fromSTEB(AppSpacing.s24, AppSpacing.s12, AppSpacing.s20, AppSpacing.s12),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (title.isNotEmpty) Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: text)),
+                      if (content.isNotEmpty) Text(content, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14, height: 1.4, color: text)),
+                    ],
                   ),
-                ],
-              )
-            : (hasTitle
-                ? NoteRichTitle(title: note.title, style: titleStyle)
-                : Text(
-                    plainContent,
-                    style: titleStyle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  )),
+                ),
+                PopupMenuButton<dynamic>(
+                  icon: Icon(JwIcons.three_dots_horizontal, color: text, size: 20),
+                  useRootNavigator: true,
+                  itemBuilder: (context) => [
+                    appPopupMenuItem(icon: JwIcons.trash, title: i18n().action_delete, onTap: () => notes.removeNote(note.guid)),
+                    appPopupMenuItem(icon: JwIcons.folder, title: i18n().va_collect, onTap: () => collectEntry(() async => noteCollectionData(note))),
+                    ...noteShareMenuItems<dynamic>(note),
+                    noteColorMenuItem<dynamic>(note, (index) => notes.changeNoteColor(note.guid, 0, index)),
+                    const PopupMenuDivider(),
+                    noteDatesMenuItem<dynamic>(note),
+                  ],
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
   }
 
-  Color darken(Color color, [double amount = .1]) {
-    final hsl = HSLColor.fromColor(color);
-    final hslDark = hsl.withLightness((hsl.lightness - amount).clamp(0.0, 1.0));
-    return hslDark.toColor();
+  /// Lien de bas de section (« 12 notes ») vers la liste complète.
+  Widget _footerLink(String label, VoidCallback onPressed) => Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: TextButton(onPressed: onPressed, child: Text(label)),
+      );
+
+  /// Ligne d'une liste de lecture : vignette, nom, nombre d'éléments et menu.
+  Widget _buildPlaylistRow(Playlist playlist, BuildContext context) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final int count = playlistCounts[playlist.id] ?? 0;
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: () => openPlaylist(playlist),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.s8),
+          child: Row(
+            children: [
+              ClipRRect(borderRadius: BorderRadius.circular(kRoundedBorderRadius), child: PlaylistThumbnail(playlist: playlist, size: 64)),
+              const SizedBox(width: AppSpacing.s12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(playlist.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 16, color: isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight)),
+                    Text(count > 1 ? '$count éléments' : '$count élément', style: TextStyle(fontSize: 13, color: isDark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B)),
+                  ],
+                ),
+              ),
+              PopupMenuButton(
+                icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, AppColors.greyC0C0C0)),
+                useRootNavigator: true,
+                itemBuilder: (context) => [
+                  buildPopupMenuItem(JwIcons.folder, i18n().va_collect, () => collectEntry(() async => tagCollectionData(playlist))),
+                  buildPopupMenuItem(JwIcons.pencil, i18n().action_rename, () async {
+                    await showEditTagDialog(context, playlist);
+                    initPlaylist();
+                  }),
+                  buildPopupMenuItem(JwIcons.trash, i18n().action_delete, () async {
+                    await showDeleteTagDialog(context, playlist);
+                    initPlaylist();
+                  }),
+                  buildPopupMenuItem(JwIcons.share, i18n().action_share, () {
+                    showSharePlaylist(context, playlist);
+                  }),
+                  if (isDesktop())
+                    buildPopupMenuItem(JwIcons.cloud_arrow_up, i18n().action_export, () {
+                      showExportPlaylist(context, playlist);
+                    }),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -355,7 +330,8 @@ class PersonalPageState extends State<PersonalPage> {
     final double contentpadding = AppDimensions.getContentPadding();
 
     final notesController = context.watch<NotesController>();
-    final allNotes = notesController.getNotes(limit: 20);
+    final allNotes = notesController.getNotes();
+    final int noteCount = allNotes.length;
     final tagsController = context.watch<TagsController>();
     final tags = tagsController.tags;
 
@@ -368,11 +344,10 @@ class PersonalPageState extends State<PersonalPage> {
 
     return AppPage(
       appBar: MainAppBar(
-        title: i18n().navigation_personal,
-        subTitle: EverarySettings().libraryLanguage.value.vernacular,
+        title: i18n().navigation_personal_study,
         actions: [
           IconTextButton(
-              icon: const Icon(JwIcons.cloud_arrow_up),
+              icon: const Icon(JwIcons.device_arrows_left_right),
               text: i18n().settings_userdata_import,
               onPressed: (anchorContext) {
                 final List<PopupMenuEntry> menuItems = [
@@ -471,10 +446,11 @@ class PersonalPageState extends State<PersonalPage> {
                 });
               }
           ),
-          IconTextButton(text: i18n().action_history, icon: Icon(JwIcons.arrow_circular_left_clock), onPressed: (anchorContext) { HistoryDatabase().showHistoryDialog(context); }),
+          IconTextButton(inMenu: true, text: i18n().action_history, icon: Icon(JwIcons.arrow_circular_left_clock), onPressed: (anchorContext) { HistoryDatabase().showHistoryDialog(context); }),
         ],
       ),
-      body: SingleChildScrollView(
+      body: CenteredMaxWidth(
+        child: SingleChildScrollView(
         padding: EdgeInsets.all(contentpadding),
         child: ListenableBuilder(
           listenable: Listenable.merge([PageLayout.personal.changes, Personalization.changes]),
@@ -483,232 +459,60 @@ class PersonalPageState extends State<PersonalPage> {
           children: [
             ...PageLayout.personal.arrange({
             // En-tête : mon compte JW Hub
-            'status': [const JwHubBanner()],
+            'status': [const JwOutlineCard(padding: EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s8), child: JwHubBanner())],
             'study': [const StudySection()],
             'collections': [const CollectionsSection()],
             'notes': [
             // Header Notes et Catégories
             buildSectionHeaderNotesTags(context, notesController),
 
-            // Section Tags
-            (forceSkeletons || (tags.isEmpty && !tagsController.isLoaded))
-                ? const TagsSkeleton()
-                : tags.isEmpty ? buildEmptyMessage(context, JwIcons.tag, i18n().message_whatsnew_create_tags, bottom: false)
-                : LayoutBuilder(
-                    builder: (context, constraints) {
-                      // 1. On limite la liste à 10 éléments maximum
-                      final limitedTags = tags.take(Personalization.personalTags).toList();
-
-                      return Padding(
-                        padding: const EdgeInsets.only(top: AppSpacing.s15),
-                        child: Wrap(
-                          spacing: 6,    // Espace horizontal entre les boutons
-                          runSpacing: 6, // Espace vertical entre les lignes
-                          children: limitedTags.map((tag) {
-                            return ElevatedButton(
-                              onPressed: () async {
-                                showPage(TagPage(tag: tag));
-                              },
-                              style: ButtonStyle(
-                                minimumSize: WidgetStateProperty.all<Size>(const Size(0, 16)),
-                                padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
-                                  const EdgeInsets.symmetric(horizontal: AppSpacing.s15, vertical: 13),
-                                ),
-                                backgroundColor: WidgetStateProperty.all<Color>(
-                                  Theme.of(context).brightness == Brightness.dark
-                                      ? AppColors.grey3C3C3C
-                                      : AppColors.greyD8D8D8,
-                                ),
-                                shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                                  RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(AppRadius.r16),
-                                  ),
-                                ),
-                              ),
-                              child: Text(
-                                tag.name,
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  color: Theme.of(context).brightness == Brightness.dark
-                                      ? AppColors.linkBlueDark
-                                      : AppColors.linkBlueLight,
-                                ),
-                              ),
-                            );
-                          }).toList(),
-                        ),
-                      );
-                    },
-                  ),
+            // Catégories en pastilles
+            (forceSkeletons || (tags.isEmpty && !tagsController.isLoaded)) ? const TagsSkeleton() : _buildTagChips(context, tags),
 
             const SizedBox(height: AppSpacing.s20),
 
-            (forceSkeletons || (allNotes.isEmpty && !notesController.isLoaded))
-              ? _buildNotesSkeleton()
-              : allNotes.isEmpty ?
-              buildEmptyMessage(
-                context,
-                JwIcons.note_plus,
-                i18n().message_no_notes,
-                top: false,
-              ) : LayoutBuilder(
-                  builder: (context, constraints) {
-                    List<Note> displayedNotes;
-                    int crossAxisCount = 1;
-
-                    if (constraints.maxWidth < kLargeScreenWidth) {
-                      // MODE LISTE : nombre choisi dans la personnalisation
-                      displayedNotes = allNotes.take(Personalization.personalNotes).toList();
-                      
-                      return ListView.builder(
-                        shrinkWrap: true,
-                        physics: NeverScrollableScrollPhysics(),
-                        itemCount: displayedNotes.length,
-                        itemBuilder: (context, index) => _buildNoteItem(displayedNotes[index], context, isGrid: false),
-                      );
-                    } else {
-                      // MODE GRILLE : Calcul des colonnes (min 325px)
-                      crossAxisCount = (constraints.maxWidth / 325).floor();
-                      if (crossAxisCount < 1) crossAxisCount = 1;
-
-                      // Au moins 2 lignes, ou davantage si l'utilisateur l'a demandé
-                      final int maxVisible = math.max(crossAxisCount * 2, Personalization.personalNotes).clamp(0, 20);
-                      displayedNotes = allNotes.take(maxVisible).toList();
-
-                      return GridView.builder(
-                        shrinkWrap: true,
-                        physics: NeverScrollableScrollPhysics(),
-                        itemCount: displayedNotes.length,
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: crossAxisCount,
-                          mainAxisExtent: 115, 
-                          crossAxisSpacing: 4,
-                          mainAxisSpacing: 4,
-                        ),
-                        itemBuilder: (context, index) => _buildNoteItem(displayedNotes[index], context, isGrid: true),
-                      );
-                    }
-                  },
-                ),
+            if (forceSkeletons || (allNotes.isEmpty && !notesController.isLoaded))
+              _buildNotesSkeleton()
+            else if (allNotes.isEmpty)
+              EmptySection(
+                message: i18n().message_no_notes,
+                label: 'Nouvelle note',
+                icon: JwIcons.note_plus,
+                onPressed: () => _newNote(notesController),
+              )
+            else ...[
+              for (final note in allNotes.take(Personalization.personalNotes)) _buildNoteCard(note, context),
+              _footerLink('${i18n().action_see_all} · ${noteCount > 1 ? '$noteCount notes' : '$noteCount note'}', () => showPage(NotesTagsPage())),
+            ],
 
             ],
             'playlists': [
             // Header Listes de lectures
             buildSectionHeaderPlaylist(context),
 
-        // Section Playlists Corrigée
-        (forceSkeletons || !playlistsLoaded)
-          ? PlaylistsSkeleton(
-              itemHeight: AppDimensions.itemHeight(),
-              spacing: AppDimensions.itemSpacing(),
-              minItemWidth: kMinItemWidth,
-            )
-          : playlists.isEmpty
-          ? buildEmptyMessage(context, JwIcons.plus, i18n().message_no_playlists)
-          : LayoutBuilder(
-              builder: (context, constraints) {
-                final double screenWidth = constraints.maxWidth;
-                final double itemSpacing = AppDimensions.itemSpacing();
-                final double itemHeight = AppDimensions.itemHeight();
-
-                // Calcul du nombre de colonnes
-                final int crossAxisCount = (screenWidth / (kMinItemWidth + itemSpacing)).floor();
-                final int finalCrossAxisCount = crossAxisCount > 0 ? crossAxisCount : 1;
-                
-                final double totalSpacing = itemSpacing * (finalCrossAxisCount - 1);
-                final double itemWidth = (screenWidth - totalSpacing) / finalCrossAxisCount;
-                final double childAspectRatio = itemWidth / itemHeight;
-
-                return Padding(
-                  padding: const EdgeInsets.only(top: AppSpacing.s15),
-                  child: GridView.builder(
-                    // --- C'EST ICI QUE ÇA SE JOUE ---
-                    shrinkWrap: true, 
-                    physics: const NeverScrollableScrollPhysics(), 
-                    // -------------------------------
-                    itemCount: playlists.length,
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: finalCrossAxisCount,
-                      mainAxisSpacing: itemSpacing,
-                      crossAxisSpacing: itemSpacing,
-                      childAspectRatio: childAspectRatio,
-                    ),
-                    itemBuilder: (BuildContext context, int index) {
-                      Playlist playlist = playlists[index];
-                      final ThumbnailRow row = ThumbnailRow(itemHeight);
-                      return Material(
-                        clipBehavior: Clip.antiAlias,
-                        color: EverarySettings().isNewDesign ? Colors.transparent : (Theme.of(context).brightness == Brightness.dark 
-                            ? AppColors.grey292929 
-                            : AppColors.white),
-                        child: row.box(InkWell(
-                          onTap: () => openPlaylist(playlist),
-                          borderRadius: row.radius,
-                          child: Stack(
-                            children: [
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  row.thumbnail(PlaylistThumbnail(playlist: playlist, size: row.thumb)),
-                                  Expanded(
-                                    child: Padding(
-                                      padding: EdgeInsetsDirectional.only(start: 8.0 + row.inset, end: 25.0, top: 4.0, bottom: 4.0),
-                                      child: Text(
-                                        playlist.name,
-                                        style: TextStyle(
-                                          height: 1.2,
-                                          fontSize: 14.5,
-                                          color: Theme.of(context).secondaryHeaderColor,
-                                        ),
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              PositionedDirectional(
-                                top: -5,
-                                end: -8,
-                                child: PopupMenuButton(
-                                  icon: Icon(JwIcons.three_dots_horizontal, color: jwIconColor(context, AppColors.greyC0C0C0)),
-                                  useRootNavigator: true,
-                                  itemBuilder: (context) => [
-                                    buildPopupMenuItem(JwIcons.folder, i18n().va_collect, () => collectEntry(() async => tagCollectionData(playlist))),
-                                    buildPopupMenuItem(JwIcons.pencil, i18n().action_rename, () async {
-                                      await showEditTagDialog(context, playlist);
-                                      initPlaylist();
-                                    }),
-                                    buildPopupMenuItem(JwIcons.trash, i18n().action_delete, () async {
-                                      await showDeleteTagDialog(context, playlist);
-                                      initPlaylist();
-                                    }),
-                                    buildPopupMenuItem(JwIcons.share, i18n().action_share, () {
-                                      showSharePlaylist(context, playlist);
-                                    }),
-                                    if(isDesktop())
-                                      buildPopupMenuItem(JwIcons.cloud_arrow_up, i18n().action_export, () {
-                                        showExportPlaylist(context, playlist);
-                                      }),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        )),
-                      );
-                    },
-                  ),
-                );
-              },
-            ),
+        if (forceSkeletons || !playlistsLoaded)
+          PlaylistsSkeleton(
+            itemHeight: AppDimensions.itemHeight(),
+            spacing: AppDimensions.itemSpacing(),
+            minItemWidth: kMinItemWidth,
+          )
+        else if (playlists.isEmpty)
+          EmptySection(message: i18n().message_no_playlists, label: 'Nouvelle liste de lecture', icon: JwIcons.list_plus, onPressed: _newPlaylist)
+        else ...[
+          for (final playlist in playlists.take(4)) _buildPlaylistRow(playlist, context),
+          _footerLink(playlistTotal > 1 ? '$playlistTotal listes de lecture' : '$playlistTotal liste de lecture', () async {
+            await showPage(PlaylistsPage());
+            initPlaylist();
+          }),
+        ],
             ],
-            }, separator: const Divider(height: 24, thickness: 0.5)),
+            }, separator: const SizedBox(height: 24)),
             CustomizeLayoutButton(PageLayout.personal),
           ],
         ),
         ),
-      )
+      ),
+      ),
     );
   }
 }

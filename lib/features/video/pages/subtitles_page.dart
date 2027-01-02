@@ -661,7 +661,7 @@ class _SubtitlesPageState extends State<SubtitlesPage>
 
                   final map = {
                     'isDark': webViewData.theme == 'cc-theme--dark',
-                    'newDesign': EverarySettings().isNewDesign,
+                    'newDesign': true,
                     'fontSize': webViewData.fontSize,
                     'isRtl': false, // TODO : Récupérer la direction du texte
                     'lightPrimaryColor': toHex(

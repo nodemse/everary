@@ -314,7 +314,7 @@ abstract class Media {
     );
   }
 
-  Future<void> showPlayer(BuildContext context, {Duration initialPosition = Duration.zero, List<Media> medias});
+  Future<void> showPlayer(BuildContext context, {Duration initialPosition = Duration.zero, List<Media> medias, bool playNow});
 
   /// Une mise à jour est disponible : vérifiée auprès de l'API (notifier)
   /// ou déduite des ModifiedDateTime (hasUpdate()). Source unique pour les widgets.

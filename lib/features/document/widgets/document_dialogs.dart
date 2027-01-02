@@ -1,6 +1,8 @@
+import 'dart:io';
+
+import 'package:everary/shared/widgets/image_cached_widget.dart';
 
 import 'package:everary/core/ui/jw_design_theme.dart';
-import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:everary/features/document/controllers/documents_manager.dart';
@@ -318,8 +320,11 @@ Future<Bookmark?> showBookmarkDialog(BuildContext context, Publication publicati
 
   return await showAppDialog<Bookmark?>(
     context: context,
-    titleText: '${i18n().action_bookmarks} - $bookmarkPublicationTitle',
-    content: StatefulBuilder(
+    titleText: i18n().action_bookmarks,
+    content: _BookmarksBody(
+      publication: publication,
+      title: isWebArticle || publication.getTitle().trim().isEmpty ? bookmarkPublicationTitle : publication.getTitle(),
+      child: StatefulBuilder(
       builder: (BuildContext context, StateSetter setState) {
         Future<Bookmark?> saveOrUpdateBookmark(int index, {Bookmark? existingBookmark}) async {
           Bookmark? result;
@@ -354,156 +359,155 @@ Future<Bookmark?> showBookmarkDialog(BuildContext context, Publication publicati
           return result;
         }
 
-        final dividerColor = isDarkMode ? AppColors.black : AppColors.greyF1F1F1;
+        // Comme JW Library : seuls les marque-pages posés sont listés ; le bas de la fenêtre en ajoute un
+        final List<Bookmark> placed = bookmarks.where((b) => b.slot >= 0 && b.slot < 10).toList()..sort((a, b) => a.slot.compareTo(b.slot));
+        final int freeSlot = List.generate(10, (i) => i).firstWhere((i) => placed.every((b) => b.slot != i), orElse: () => -1);
+        final bool canAdd = title != null && snippet != null && blockType != null && (mepsDocumentId != null || (bookNumber != null && chapterNumber != null));
 
-        // Utilisation d'un LayoutBuilder pour adapter la hauteur max en fonction de la taille réelle de la fenêtre
-        return LayoutBuilder(
-          builder: (context, constraints) {
-            // On calcule l'espace disponible en soustrayant une marge pour le titre et les boutons du dialogue
-            double maxHeight = MediaQuery.of(context).size.height - 220;
-            if (maxHeight < 150) maxHeight = 150; // Sécurité pour les tout petits écrans
+        final Color textColor = isDarkMode ? AppColors.white : AppColors.black;
+        final Color mutedColor = isDarkMode ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B;
+        final Color linkColor = isDarkMode ? AppColors.linkBlueDark : AppColors.linkBlueLight;
 
-            return ConstrainedBox(
-              constraints: BoxConstraints(maxHeight: maxHeight),
-              child: ListView.builder(
-                shrinkWrap: true,
-                itemCount: 10,
-                itemBuilder: (context, index) {
-                  int bookmarkNumber = index + 1;
-                  Bookmark? bookmark = bookmarks.firstWhereOrNull((b) => b.slot == index);
-
-                  return Column(
-                    children: [
-                      if (bookmarkNumber == 1) Divider(height: 1, color: dividerColor),
-                      Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                          onTap: () async {
-                            if (bookmark != null) {
-                              Navigator.pop(context, bookmark);
-                            } else {
-                              await saveOrUpdateBookmark(index);
-                            }
-                          },
-                          child: Padding(
-                            // start/end : les marges suivent le sens de lecture (RTL inclus)
-                            padding: const EdgeInsetsDirectional.only(start: AppSpacing.s20, end: AppSpacing.s5),
-                            child: SizedBox(
-                              height: 53,
-                              child: Row(
-                                children: [
-                                  SizedBox(
-                                    width: 20,
-                                    height: 25,
-                                    child: Center(
-                                      child: Transform.scale(
-                                        scaleX: 0.8,
-                                        child: Icon(
-                                          JwIcons.bookmark__fill,
-                                          size: 25,
-                                          color: isDarkMode
-                                              ? darkBookmarkColors[index]
-                                              : lightBookmarkColors[index],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: AppSpacing.s20),
-                                  if (bookmark != null)
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        mainAxisAlignment: MainAxisAlignment.center,
-                                        children: [
-                                          Text(
-                                            bookmark.title,
-                                            style: TextStyle(
-                                              color: isDarkMode ? AppColors.white : AppColors.black,
-                                              fontSize: 17,
-                                            ),
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                          if (bookmark.snippet.isNotEmpty)
-                                            Text(
-                                              bookmark.snippet,
-                                              style: TextStyle(
-                                                color: Theme.of(context).brightness == Brightness.dark
-                                                    ? AppColors.greyC0C0C0
-                                                    : AppColors.grey5B5B5B,
-                                                fontSize: 14,
-                                              ),
-                                              maxLines: 1,
-                                              overflow: TextOverflow.ellipsis,
-                                            ),
-                                        ],
-                                      ),
-                                    ),
-                                  if (bookmark != null)
-                                    PopupMenuButton(
-                                      useRootNavigator: true,
-                                      icon: Icon(
-                                        JwIcons.three_dots_horizontal,
-                                        color: jwIconColor(context, AppColors.grey9D9D9D),
-                                      ),
-                                      itemBuilder: (context) {
-                                        return [
-                                          AppPopupMenuItem(
-                                            onTap: () async {
-                                              await saveOrUpdateBookmark(index, existingBookmark: bookmark);
-                                            },
-                                            child: ListTile(
-                                              dense: true,
-                                              leading: Icon(JwIcons.bookmark_stack_arrow, color: Theme.of(context).primaryColor),
-                                              title: Text(i18n().action_replace),
-                                            ),
-                                          ),
-                                          AppPopupMenuItem(
-                                            onTap: () async {
-                                              bool deleted = await UserdataDatabase().removeBookmark(publication, bookmark);
-                                              if (deleted) {
-                                                setState(() {
-                                                  bookmarks.remove(bookmark);
-                                                });
-                                                if (webViewController != null) {
-                                                  webViewController.evaluateJavascript('removeBookmark(null, ${bookmark.blockIdentifier}, ${bookmark.slot})');
-                                                }
-                                                if (publication.documentsManager != null) {
-                                                  publication.documentsManager!.removeBookmark(bookmark);
-                                                }
-                                              }
-                                            },
-                                            child: ListTile(
-                                              dense: true,
-                                              leading: Icon(JwIcons.trash, color: Theme.of(context).primaryColor),
-                                              title: Text(i18n().action_delete),
-                                            ),
-                                          ),
-                                        ];
-                                      },
-                                    ),
-                                ],
-                              ),
-                            ),
+        Widget row(Bookmark bookmark) => Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: () => Navigator.pop(context, bookmark),
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 36, end: AppSpacing.s20),
+                  child: SizedBox(
+                    height: 58,
+                    child: Row(
+                      children: [
+                        Icon(JwIcons.bookmark__fill, size: 22, color: (isDarkMode ? darkBookmarkColors : lightBookmarkColors)[bookmark.slot]),
+                        const SizedBox(width: AppSpacing.s20),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(bookmark.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: textColor, fontSize: 16)),
+                              if (bookmark.snippet.isNotEmpty) Text(bookmark.snippet, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: mutedColor, fontSize: 13)),
+                            ],
                           ),
                         ),
-                      ),
-                      if (index < 10) Divider(height: 1, color: dividerColor),
-                    ],
-                  );
-                },
+                        PopupMenuButton(
+                          useRootNavigator: true,
+                          icon: Icon(JwIcons.three_dots_horizontal, color: textColor),
+                          itemBuilder: (context) => [
+                            if (canAdd)
+                              appPopupMenuItem(
+                                icon: JwIcons.bookmark_stack_arrow,
+                                title: i18n().action_replace,
+                                onTap: () => saveOrUpdateBookmark(bookmark.slot, existingBookmark: bookmark),
+                              ),
+                            appPopupMenuItem(
+                              icon: JwIcons.trash,
+                              title: i18n().action_delete,
+                              onTap: () async {
+                                if (!await UserdataDatabase().removeBookmark(publication, bookmark)) return;
+                                setState(() => bookmarks.remove(bookmark));
+                                webViewController?.evaluateJavascript('removeBookmark(null, ${bookmark.blockIdentifier}, ${bookmark.slot})');
+                                publication.documentsManager?.removeBookmark(bookmark);
+                              },
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
             );
-          },
+
+        double maxHeight = MediaQuery.of(context).size.height - 320;
+        if (maxHeight < 150) maxHeight = 150;
+
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Flexible(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxHeight: maxHeight),
+                child: placed.isEmpty
+                    ? Padding(
+                        padding: const EdgeInsets.symmetric(vertical: AppSpacing.s32),
+                        child: Text('Aucun marque-page pour le moment', textAlign: TextAlign.center, style: TextStyle(color: mutedColor, fontSize: 14)),
+                      )
+                    : ListView(shrinkWrap: true, children: [for (final bookmark in placed) row(bookmark)]),
+              ),
+            ),
+            if (canAdd && freeSlot >= 0) ...[
+              const Divider(height: 1),
+              Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  onTap: () => saveOrUpdateBookmark(freeSlot),
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.only(start: 34, end: AppSpacing.s20, top: AppSpacing.s16),
+                    child: Row(
+                      children: [
+                        Icon(JwIcons.plus, size: 24, color: linkColor),
+                        const SizedBox(width: AppSpacing.s20),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('Ajouter un marque-page', style: TextStyle(color: linkColor, fontSize: 16)),
+                              Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: mutedColor, fontSize: 14)),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ],
         );
       },
-    ),
-    buttonAxisAlignment: MainAxisAlignment.end,
-    buttons: [
-      AppDialogButton(
-        label: i18n().action_done_uppercase,
-        closeDialog: true,
-      ),
-    ],
+    )),
   );
+}
+
+/// En-tête des marque-pages, comme JW Library : vignette et titre complet de la publication.
+class _BookmarksBody extends StatelessWidget {
+  const _BookmarksBody({required this.publication, required this.title, required this.child});
+
+  final Publication publication;
+  final String title;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final String? local = publication.imageSqr;
+    final Widget placeholder = ColoredBox(color: AppColors.coverPlaceholder, child: Icon(publication.category.icon, color: AppColors.white, size: 22));
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(32, 0, 32, 16),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                width: 40,
+                height: 40,
+                child: local != null && File(local).existsSync()
+                    ? Image.file(File(local), fit: BoxFit.cover, cacheWidth: 120)
+                    : publication.networkImageSqr != null
+                        ? ImageCachedWidget(imageUrl: publication.networkImageSqr, icon: publication.category.icon, width: 40, height: 40)
+                        : placeholder,
+              ),
+              const SizedBox(width: 12),
+              Expanded(child: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14))),
+            ],
+          ),
+        ),
+        Flexible(child: child),
+      ],
+    );
+  }
 }

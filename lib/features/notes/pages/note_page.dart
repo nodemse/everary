@@ -201,6 +201,7 @@ class _NotePageState extends State<NotePage> {
       'tagsId': _note.tagsId.join(','),
       'colorIndex': _note.colorIndex,
       'colorHex': _hex(_note.getColor(context)),
+      'lastModified': _note.lastModified,
       'isDark': isDark,
       'fontSize': WebViewSettingsService().fontSize,
       'searchQuery': widget.searchQuery,
@@ -496,6 +497,7 @@ class _NotePageState extends State<NotePage> {
       appBarBackgroundColor: _note.getColor(context),   // la zone de la barre d'état prend aussi la couleur de la note
       appBar: AppBar(
         backgroundColor: _note.getColor(context),
+        shape: Border(bottom: BorderSide(color: isDark ? const Color(0x59FFFFFF) : const Color(0x33000000))),
         titleSpacing: 0.0,
         leading: IconButton(
             icon: Icon(JwIcons.chevron_down, color: isDark ? AppColors.white : AppColors.grey5B5B5B),
@@ -523,7 +525,14 @@ class _NotePageState extends State<NotePage> {
                   _notesController.removeNote(_note.guid);
                 },
               ),
-              
+              appPopupMenuItem(
+                icon: JwIcons.tag_plus,
+                title: i18n().action_add_a_tag,
+                onTap: () async {
+                  await _controller?.requestFocus();
+                  await _eval("document.querySelector('.add-tag-btn')?.click();");
+                },
+              ),
               appPopupMenuItem(
                 icon: JwIcons.folder,
                 title: i18n().va_collect,
@@ -541,6 +550,8 @@ class _NotePageState extends State<NotePage> {
                 _syncBlockRangeColor(index);
                 _pushColorToWebView();
               }),
+              const PopupMenuDivider(),
+              noteDatesMenuItem<dynamic>(_note),
             ],
           ),
           IconButton(

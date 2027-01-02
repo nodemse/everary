@@ -15,5 +15,5 @@ class Constants {
   static const Color defaultLightPrimaryColor = AppColors.pinkAA6191;
   static const Color defaultDarkPrimaryColor = AppColors.pinkBA71A1;
 
-  static const Color defaultBibleColor = AppColors.pink9E5177;
+  static const Color defaultBibleColor = Color(0xFF345996);
 }

@@ -5,7 +5,6 @@ import 'package:everary/shared/widgets/settings_widget.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/features/settings/personalization.dart';
 import 'package:everary/i18n/i18n.dart';
@@ -175,7 +174,7 @@ class PersonalizationPage extends StatelessWidget {
 
             _header(i18n().navigation_home),
             _toggle(i18n().set_greeting, Personalization.greeting, Personalization.setGreeting, 'greeting'),
-            if (EverarySettings().isNewDesign) ...[
+            ...[
               settingChoice(context, i18n().perso_tile_size, Personalization.tileScale, const [60, 75, 85, 100, 120, 140], percent, Personalization.setTileScale, resetKey: 'tile_scale'),
               _toggle(i18n().perso_home_dividers, Personalization.homeDividers, Personalization.setHomeDividers, 'home_dividers'),
             ],

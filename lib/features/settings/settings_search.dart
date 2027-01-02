@@ -1,9 +1,7 @@
-import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/features/study/read_aloud.dart';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/core/utils/platform_utils.dart';
 import 'package:everary/core/utils/string_utils.dart';
 import 'package:everary/features/settings/pages/settings_page.dart';
@@ -27,17 +25,17 @@ class SettingsSearchPage extends StatelessWidget {
       ...of(SettingsCategory.appearance, [
         t.theme_label, t.settings_appearance, t.settings_main_books_color, t.perso_title,
         // Imposée par certains thèmes
-        if (!EveraryThemes.current.newDesign && EveraryThemes.current.light.accent == null) t.settings_main_color,
+        
         t.settings_page_transition,
       ]),
       ...of(SettingsCategory.appearance, perso: true, [
         t.set_accent, t.perso_text_size, t.perso_reduce_motion, t.perso_thumbnail_size,
         t.perso_file_size, t.perso_year_symbol, t.set_greeting, t.perso_tile_title_lines, t.perso_resume_count,
         t.perso_notes_count, t.perso_tags_count, t.perso_reset,
-        if (EverarySettings().isNewDesign) ...[t.perso_tile_size, t.perso_home_dividers],
+        ...[t.perso_tile_size, t.perso_home_dividers],
       ]),
       ...of(SettingsCategory.navigation, [
-        t.perso_start_tab, t.perso_nav_labels, t.settings_show_preaching_tab, t.settings_show_search_tab,
+        t.perso_start_tab, t.perso_nav_labels, t.settings_show_preaching_tab,
         t.set_keep_screen_on,
         if (isMobile()) ...[t.set_orientation, t.set_confirm_quit],
       ]),

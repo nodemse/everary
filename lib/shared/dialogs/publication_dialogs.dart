@@ -764,6 +764,16 @@ Future<Media?> resolveVideoFromLink(String link, String defaultLangSymbol) async
   return await JwApi.getVideoFromPub(pub: pub, issue: issue, docId: docId, track: track, langId: langId ?? 0);
 }
 
+/// Titre et source d'une vidéo, pour la lire dans le volet « Référence » du document.
+/// null : le lecteur de l'application prend le relais (vidéo introuvable, hors ligne…).
+Future<Map<String, String>?> fetchVideoReferenceData(String link, String defaultLangSymbol) async {
+  final Media? media = await resolveVideoFromLink(link, defaultLangSymbol);
+  if (media == null) return null;
+  final String? url = await JwApi.playableUrlFor(media);
+  if (url == null || url.isEmpty) return null;
+  return {'title': media.title, 'url': url};
+}
+
 /// Appui long sur une vidéo dans le WebView : popup menu proposant de la télécharger.
 Future<void> showVideoFloatingMenuAtPosition(BuildContext context, String link, String defaultLangSymbol, double clientX, double clientY) async {
   final Media? resolved = await resolveVideoFromLink(link, defaultLangSymbol);

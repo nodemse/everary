@@ -43,6 +43,9 @@ import 'package:everary/features/publication/models/bible_color_group.dart';
 import 'package:everary/features/publication/models/menu_list_item.dart';
 import 'package:everary/features/publication/models/tab_items.dart' show TabWithItems;
 import 'package:everary/features/publication/pages/publication_search_page.dart';
+import 'package:everary/data/databases/userdata_database.dart';
+import 'package:everary/core/constants/bible_clues_info.dart';
+import 'package:collection/collection.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/actions/publication_actions.dart';
@@ -55,7 +58,8 @@ import 'package:everary/shared/widgets/image_cached_widget.dart';
 import 'package:everary/shared/widgets/state_widgets.dart';
 import 'package:everary/shared/widgets/text_html_widget.dart';
 
-const double breakpointMedium = 430.0;
+/// En dessous : abréviations officielles sur des cases carrées, comme JW Library.
+const double breakpointMedium = 560.0;
 const double breakpointLarge = 700.0;
 const double breakpointBig = 1100.0;
 const double maxWidth = 200.0;
@@ -479,7 +483,10 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
     //   donc plus de vide sous un onglet court)
     // - les listes restent paresseuses (SliverList), y compris sans onglets
     // - seul l'onglet actif est construit
-    Widget scrollView = CustomScrollView(
+    Widget buildScrollView(double side) {
+      Widget column(Widget sliver) => SliverPadding(padding: EdgeInsets.symmetric(horizontal: side), sliver: sliver);
+
+      return CustomScrollView(
       controller: _mainScrollController,
       slivers: [
         if (showHeader)
@@ -489,31 +496,36 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
 
         // TAB BAR SEULEMENT SI PLUSIEURS TABS
         if (hasMultipleTabs)
-          SliverToBoxAdapter(
+          column(SliverToBoxAdapter(
             child: KeyedSubtree(
               key: _tabBarKey,
               child: _buildTabBar(isBible, contentpadding),
             ),
-          ),
+          )),
 
         // Même respiration sous les onglets que dans la bibliothèque
         if (hasMultipleTabs && !isBible) SliverToBoxAdapter(child: SizedBox(height: contentpadding)),
 
         // CONTENU DE L'ONGLET ACTIF
         if (hasMultipleTabs)
-          ValueListenableBuilder<int>(
+          column(ValueListenableBuilder<int>(
             valueListenable: _tabIndexNotifier,
             builder: (context, index, _) => KeyedSubtree(
               key: ValueKey<int>(index),
               child: _buildTabSliver(context, index, contentpadding, isBible),
             ),
-          )
+          ))
         else
-          _buildTabSliver(context, 0, contentpadding, isBible),
+          column(_buildTabSliver(context, 0, contentpadding, isBible)),
 
         // Espace final : le scroll s'arrête juste après le dernier élément
         SliverToBoxAdapter(child: SizedBox(height: contentpadding)),
       ],
+      );
+    }
+
+    Widget scrollView = LayoutBuilder(
+      builder: (context, constraints) => buildScrollView(constraints.maxWidth > kMaxMenuItemWidth ? (constraints.maxWidth - kMaxMenuItemWidth) / 2 : 0),
     );
 
     // Swipe entre onglets sur mobile (c'était le rôle du TabBarView)
@@ -526,14 +538,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
 
     return Directionality(
       textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
-      child: Center(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxWidth: isBible ? double.infinity : kMaxMenuItemWidth,
-          ),
-          child: scrollView,
-        ),
-      ),
+      child: scrollView,
     );
   }
 
@@ -675,6 +680,23 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
     );
   }
 
+  /// Place [child] dans la colonne centrée de la page, aligné à gauche.
+  Widget _inColumn(EdgeInsets padding, Widget child) => Center(
+    child: ConstrainedBox(
+      constraints: BoxConstraints(maxWidth: kMaxMenuItemWidth),
+      child: SizedBox(width: double.infinity, child: Padding(padding: padding, child: child)),
+    ),
+  );
+
+  /// Bannière comme JW Library : toute la largeur, au format de l'image, sans dépasser 420 px de haut.
+  Widget _banner(double aspectRatio, Widget child) => LayoutBuilder(
+    builder: (context, constraints) => SizedBox(
+      width: constraints.maxWidth,
+      height: (constraints.maxWidth / aspectRatio).clamp(0, 420).toDouble(),
+      child: child,
+    ),
+  );
+
   Widget _buildHeaderColumn(
     double contentpadding,
     bool isDarkMode, {
@@ -695,9 +717,9 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
               label: _model.headerImageAlt.isEmpty ? null : _model.headerImageAlt,
               child: GestureDetector(
             onTap: () => _openHeaderImage(onlineImage),
-            child: AspectRatio(
-              aspectRatio: imageAspectRatio,
-              child: Stack(
+            child: _banner(
+              imageAspectRatio,
+              Stack(
                 fit: StackFit.expand,
                 children: [
                   // En attendant la grande image : la couverture carrée (déjà en cache depuis la liste), floutée
@@ -716,7 +738,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
                   // La grande image recouvre l'aperçu dès qu'elle est prête (rien de gris entre-temps)
                   ImageCachedWidget(
                     imageUrl: onlineImage,
-                    fit: BoxFit.contain,
+                    fit: BoxFit.cover,
                     width: double.infinity,
                     animation: _squareCoverUrl == null,
                   ),
@@ -744,11 +766,11 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
 
               showFloatingMenuAtPosition(context, imagePath, clientX, clientY);
             },
-            child: AspectRatio(
-              aspectRatio: imageAspectRatio,
-              child: Image.file(
+            child: _banner(
+              imageAspectRatio,
+              Image.file(
                 File(imagePath),
-                fit: BoxFit.contain,
+                fit: BoxFit.cover,
                 width: double.infinity,
                 frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
                   if (wasSynchronouslyLoaded) return child;
@@ -764,28 +786,25 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
           ),
           ),
         const SizedBox(height: AppSpacing.s15),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: (EverarySettings().isNewDesign ? 0 : 16) + contentpadding),
-          child: Text(
+        _inColumn(
+          EdgeInsets.symmetric(horizontal: contentpadding),
+          Text(
             widget.publication.getCoverTitle(),
-            // Nouveau design : titre à gauche, plus grand (comme sur le site).
             style: TextStyle(
-              fontSize: EverarySettings().isNewDesign ? 22 : 24,
+              fontSize: 28,
               fontWeight: FontWeight.bold,
               height: 1.2,
               color: isDarkMode ? AppColors.white : AppColors.black,
             ),
-            textAlign: EverarySettings().isNewDesign ? TextAlign.start : TextAlign.center,
+            textAlign: TextAlign.start,
           ),
         ),
         if (widget.publication.description.isNotEmpty &&
             EverarySettings().showPublicationDescription)
-          Padding(
+          _inColumn(
             // Au-dessus, le même écart qu'entre le titre et la description ; dessous, c'est le bas de page
-            padding: EverarySettings().isNewDesign
-                ? EdgeInsets.fromLTRB(contentpadding, contentpadding, contentpadding, 0)
-                : EdgeInsets.fromLTRB(4 + contentpadding, 4 + contentpadding, 4 + contentpadding, 0),
-            child: TextHtmlWidget(
+            EdgeInsets.fromLTRB(contentpadding, contentpadding, contentpadding, 0),
+            TextHtmlWidget(
               text: widget.publication.description,
               style: TextStyle(
                 fontSize: 13,
@@ -793,7 +812,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
                     ? AppColors.white
                     : AppColors.black,
               ),
-              textAlign: EverarySettings().isNewDesign ? TextAlign.start : TextAlign.center,
+              textAlign: TextAlign.start,
               isSearch: false,
             ),
           ),
@@ -882,15 +901,14 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
       builder: (context, constraints) {
         final double itemSpacing = AppDimensions.buttonItemSpacing();
         final isLargeScreen = AppDimensions.isLargeScreen();
-        final double itemSize = isLargeScreen ? 52.0 : 60.0;
+        final double itemSize = isLargeScreen ? 56.0 : 60.0;
 
         // Calcul du nombre de colonnes max possible
         int crossAxisCount =
             ((constraints.maxWidth + itemSpacing) / (itemSize + itemSpacing))
                 .floor();
 
-        // On applique ta limite de 10 colonnes maximum
-        crossAxisCount = crossAxisCount.clamp(6, 10);
+        if (crossAxisCount < 1) crossAxisCount = 1;
 
         // Calcul de la largeur totale réelle de la grille (items + espacements)
         final double gridWidth =
@@ -920,7 +938,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
                   width: itemSize,
                   height: itemSize,
                   child: Material(
-                    color: AppColors.grey757575,
+                    color: AppColors.jwBlue,
                     child: InkWell(
                       onTap: () => widget.onDocumentSelected != null
                           ? widget.onDocumentSelected!(item.mepsDocumentId)
@@ -933,7 +951,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
                           item.title,
                           style: const TextStyle(
                             color: AppColors.white,
-                            fontSize: 18,
+                            fontSize: 16,
                           ),
                         ),
                       ),
@@ -952,7 +970,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final bar = AppTabBar(
       controller: _tabController,
-      startPadding: isBible ? 0 : contentpadding,
+      startPadding: contentpadding,
       labels: [for (final t in _model.tabsWithItems) (t.tab['Title'] ?? 'Tab') as String],
     );
     // En Bible, la barre reste en haut : elle porte le fond de page
@@ -961,7 +979,17 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
         : bar;
   }
 
+  /// 'adaptive' (selon la largeur), 'full' ou 'short', comme JW Library.
+  String get _bookNames => AppSharedPreferences().sharedPreferences.getString('bible_book_names') ?? 'adaptive';
+
+  Future<void> _setBookNames(String mode) async {
+    await AppSharedPreferences().sharedPreferences.setString('bible_book_names', mode);
+    if (mounted) setState(() {});
+  }
+
   String _getBookDisplayTitle(ListItem item, double screenWidth) {
+    if (_bookNames == 'full' && item.largeTitle.isNotEmpty) return item.largeTitle;
+    if (_bookNames == 'short') return item.title.isNotEmpty ? item.title : item.displayTitle;
     if (screenWidth >= breakpointLarge && item.largeTitle.isNotEmpty) {
       return item.largeTitle;
     }
@@ -979,7 +1007,9 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final int bibleBookId = item.bibleBookNumber ?? 0;
     final int groupId = item.groupId ?? 0;
-    final String displayTitle = _getBookDisplayTitle(item, screenWidth);
+    final String displayTitle = screenWidth < breakpointMedium
+        ? BibleCluesInfo().bibleBookNames.firstWhereOrNull((b) => b.bookNumber == bibleBookId)?.officialBookAbbreviation ?? _getBookDisplayTitle(item, screenWidth)
+        : _getBookDisplayTitle(item, screenWidth);
 
     // Livre présent dans cette Bible ? (déterminé par le lien avec MEPS dans le modèle)
     final bool isBookExist = item.isBookExist;
@@ -1073,8 +1103,8 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
                 ),
                 child: Text(
                   displayTitle,
-                  style: TextStyle(color: AppColors.white, fontSize: fontSize),
-                  maxLines: 1,
+                  style: TextStyle(color: AppColors.white, fontSize: fontSize, height: 1.2),
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -1120,11 +1150,17 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
         double mainAxisExtent;
 
         if (screenWidth < breakpointMedium) {
-          crossAxisCount = 6;
-          mainAxisExtent = 60.0;
+          mainAxisExtent = 56.0;
+          crossAxisCount = ((screenWidth - 56 + bibleBookSpacing) / (mainAxisExtent + bibleBookSpacing)).floor();
+          // Cases carrées qui remplissent toute la largeur
+          mainAxisExtent = (screenWidth - contentpadding * 2 - bibleBookSpacing * (crossAxisCount - 1)) / crossAxisCount;
         } else if (screenWidth < breakpointLarge) {
           crossAxisCount = (screenWidth / 100.0).floor();
           mainAxisExtent = 50.0;
+        } else if (screenWidth <= kMaxMenuItemWidth) {
+          // Colonne centrée du bureau : 5 tuiles par ligne, comme JW Library
+          crossAxisCount = (screenWidth / 150.0).floor();
+          mainAxisExtent = 56.0;
         } else {
           crossAxisCount = (screenWidth / 170.0).floor();
           mainAxisExtent = 50.0;
@@ -1333,6 +1369,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
             appBar: AppSearchBar(
               enableSearch: !_online,
               closeOnSearch: true,
+              searchInMenu: true,
               title: widget.publication.getShortTitle(),
               subTitle:
                   "${widget.publication.mepsLanguage.vernacularName} · ${widget.publication.displaySymbol}",
@@ -1368,6 +1405,9 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
                   ValueNotifier([]),
               additionalActions: [
                 IconTextButton(
+                  alsoInMenu: true,
+                  menuOrder: 5,
+                  dividerBefore: true,
                   text: i18n().action_bookmarks,
                   icon: const Icon(JwIcons.bookmark),
                   onPressed: (anchorContext) async {
@@ -1405,6 +1445,8 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
                   },
                 ),
                 IconTextButton(
+                  alsoInMenu: true,
+                  menuOrder: 0,
                   text: i18n().action_languages,
                   icon: const Icon(JwIcons.language),
                   onPressed: (anchorContext) async {
@@ -1429,29 +1471,95 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
                     icon: const Icon(JwIcons.cloud_arrow_down),
                     onPressed: (anchorContext) => widget.publication.download(context),
                   ),
+                if (!widget.canPop && widget.publication.isBible())
+                  IconTextButton(
+                    inMenu: true,
+                    menuOrder: 1,
+                    text: 'Traductions de la Bible',
+                    icon: const Icon(JwIcons.bible),
+                    onPressed: (anchorContext) async {
+                      final bible = await showLanguagePubDialog(context, null);
+                      if (bible == null) return;
+                      EverarySettings().lookupBible.value = bible.getKey();
+                      AppSharedPreferences().setLookUpBible(bible.getKey());
+                    },
+                  ),
+                if (widget.publication.isBible())
+                  for (final (String mode, String label) in const [
+                    ('adaptive', 'Noms des livres : adaptatifs'),
+                    ('full', 'Noms des livres : complets'),
+                    ('short', 'Noms des livres : abrégés'),
+                  ])
+                    IconTextButton(
+                      inMenu: true,
+                      menuOrder: 2,
+                      dividerBefore: mode == 'adaptive',
+                      text: label,
+                      icon: Icon(_bookNames == mode ? JwIcons.check : null),
+                      onPressed: (anchorContext) => _setBookNames(mode),
+                    ),
+                IconTextButton(
+                  inMenu: true,
+                  text: widget.publication.isFavoriteNotifier.value ? i18n().action_favorites_remove : i18n().action_favorites_add,
+                  icon: Icon(widget.publication.isFavoriteNotifier.value ? JwIcons.star_crossed : JwIcons.star),
+                  onPressed: (anchorContext) async {
+                    final favorite = widget.publication.isFavoriteNotifier;
+                    if (favorite.value) {
+                      await UserdataDatabase().removeAFavorite(widget.publication);
+                    } else {
+                      await UserdataDatabase().addInFavorite(widget.publication);
+                    }
+                    favorite.value = !favorite.value;
+                    if (mounted) setState(() {});
+                  },
+                ),
+                if (widget.publication.hasUpdateNotifier.value)
+                  IconTextButton(
+                    inMenu: true,
+                    text: 'Mettre à jour',
+                    icon: const Icon(JwIcons.arrows_circular),
+                    onPressed: (anchorContext) => widget.publication.update(context),
+                  ),
+                if (widget.publication.isDownloadedNotifier.value && !_jwDocs)
+                  IconTextButton(
+                    inMenu: true,
+                    text: 'Supprimer le téléchargement',
+                    icon: const Icon(JwIcons.trash),
+                    onPressed: (anchorContext) async {
+                      final navigator = Navigator.of(context);
+                      await widget.publication.remove();
+                      if (widget.canPop) navigator.maybePop();
+                    },
+                  ),
                 if (_hasMedias())
                   IconTextButton(
-                    text: i18n().action_download_media,
+                    inMenu: true,
+                    text: 'Gérer les téléchargements',
                     icon: const Icon(JwIcons.cloud_arrow_down),
                     onPressed: (anchorContext) {
                       showDownloadMediasDialog(context, widget.publication);
                     },
                   ),
                 IconTextButton(
-                  text: i18n().action_history,
-                  icon: const Icon(JwIcons.arrow_circular_left_clock),
-                  onPressed: (anchorContext) {
-                    HistoryDatabase().showHistoryDialog(context);
-                  },
-                ),
-                IconTextButton(
+                  inMenu: true,
                   text: i18n().action_share,
                   icon: const Icon(JwIcons.share),
                   onPressed: (anchorContext) =>
                       showPublicationShareDialog(context, widget.publication),
                 ),
+                if (IconTextButton.canOpenWindow) IconTextButton.newWindow(),
+                IconTextButton(
+                  inMenu: true,
+                  dividerBefore: true,
+                  text: 'Consultés récemment',
+                  icon: const Icon(JwIcons.arrow_circular_left_clock),
+                  onPressed: (anchorContext) {
+                    HistoryDatabase().showHistoryDialog(context);
+                  },
+                ),
                 if (HomeWidgetService().canPin)
                   IconTextButton(
+                    inMenu: true,
                     text: i18n().widget_add_to_home,
                     icon: const Icon(JwIcons.article),
                     onPressed: (anchorContext) => HomeWidgetPin.pinPublication(context, widget.publication),

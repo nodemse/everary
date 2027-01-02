@@ -1,6 +1,5 @@
 import 'package:everary/features/library/widgets/rectangle_publication_item.dart' show ThumbnailRow;
 import 'package:material_ui/material_ui.dart';
-import 'package:everary/app/services/config/settings_service.dart';
 import 'package:everary/features/study/collections_page.dart';
 import 'package:everary/core/ui/jw_design_theme.dart';
 
@@ -156,7 +155,7 @@ class _PlaylistsPageState extends State<PlaylistsPage> {
                     final double itemHeight = AppDimensions.itemHeight();
                     
                     // Calcul du nombre de colonnes
-                    final int crossAxisCount = (screenWidth / (kMinItemWidth + itemSpacing)).floor();
+                    const int crossAxisCount = 1; // une colonne, comme JW Library
                     final int finalCrossAxisCount = crossAxisCount > 0 ? crossAxisCount : 1;
                     
                     final double totalSpacing = itemSpacing * (finalCrossAxisCount - 1);
@@ -182,9 +181,7 @@ class _PlaylistsPageState extends State<PlaylistsPage> {
                           final ThumbnailRow row = ThumbnailRow(itemHeight);
                           return Material(
                             clipBehavior: Clip.antiAlias,
-                            color: EverarySettings().isNewDesign ? Colors.transparent : (Theme.of(context).brightness == Brightness.dark 
-                                ? AppColors.grey292929 
-                                : AppColors.white),
+                            color: Colors.transparent,
                             child: row.box(InkWell(
                               onTap: () async {
                                 await showPage(PlaylistPage(playlist: playlist));

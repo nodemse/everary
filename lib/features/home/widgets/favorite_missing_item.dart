@@ -3,7 +3,6 @@ import 'package:everary/features/library/widgets/rectangle_publication_item.dart
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
 
-import 'package:everary/app/services/config/settings_service.dart';
 
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
@@ -51,8 +50,8 @@ class FavoriteMissingItem extends StatelessWidget {
     final bool isDark = theme.brightness == Brightness.dark;
     final double itemHeight = AppDimensions.itemHeight();
 
-    final bool jw = EverarySettings().isNewDesign;
-    final Color background = jw ? Colors.transparent : (isDark ? AppColors.grey292929 : AppColors.white);
+    
+    final Color background = Colors.transparent;
     final Color subtitleColor = isDark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B;
 
     final bool isDocument = isFavoriteDocumentRow(item);
@@ -77,7 +76,7 @@ class FavoriteMissingItem extends StatelessWidget {
                   children: [
                     row.thumbnail(
                       ClipRRect(
-                          borderRadius: BorderRadius.circular(jw ? kRoundedBorderRadius : 0),
+                          borderRadius: BorderRadius.circular(kRoundedBorderRadius),
                           child: isDocument
                               ? FavoriteDocumentCover(item: item, width: itemHeight, height: itemHeight)
                               : const CoverPlaceholder(icon: JwIcons.publication_video_music),
@@ -85,18 +84,18 @@ class FavoriteMissingItem extends StatelessWidget {
                     ),
                     Expanded(
                       child: Padding(
-                        padding: EdgeInsetsDirectional.only(start: (jw ? 10 : 6) + row.inset, end: 25, top: 4, bottom: 2),
+                        padding: EdgeInsetsDirectional.only(start: (10) + row.inset, end: 25, top: 4, bottom: 2),
                         child: Column(
-                          mainAxisAlignment: jw ? MainAxisAlignment.start : MainAxisAlignment.center,
+                          mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
                               symbol,
-                              style: TextStyle(height: 1.2, fontSize: 14.5, color: jw ? (isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight) : theme.secondaryHeaderColor),
+                              style: TextStyle(height: 1.2, fontSize: 14.5, color: (isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight)),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                             ),
-                            if (jw) const SizedBox(height: AppSpacing.s4) else const Spacer(),
+                            const SizedBox(height: AppSpacing.s4),
                             Text(
                               language,
                               style: TextStyle(fontSize: 11, color: subtitleColor),

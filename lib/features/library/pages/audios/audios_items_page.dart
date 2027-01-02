@@ -1,3 +1,5 @@
+import 'package:everary/shared/widgets/download_status_line.dart';
+import 'package:everary/features/library/widgets/media_jw_widgets.dart';
 import 'package:everary/features/study/collections_page.dart';
 import 'dart:async';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
@@ -241,7 +243,6 @@ class _AudioItemsPageState extends State<AudioItemsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final double contentPadding = AppDimensions.getContentPadding();
     final Color primaryColor = Theme.of(context).primaryColor;
 
     Widget bodyContent;
@@ -260,33 +261,35 @@ class _AudioItemsPageState extends State<AudioItemsPage> {
       // ✅ Précalcul des indices une seule fois — plus de indexOf O(n) par item
       bodyContent = Directionality(
         textDirection: _language?.isRtl ?? false ? TextDirection.rtl : TextDirection.ltr,
-        child: ListView.separated(
-          padding: EdgeInsets.only(
-              left: contentPadding, right: contentPadding, bottom: AppSpacing.s8),
-          itemCount: _filteredAudios.length + 1,
-          scrollCacheExtent: ScrollCacheExtent.pixels(500), // ✅ Cache tous les items pour éviter les rebuilds au scroll
-          // ✅ itemExtent fixe : Flutter skip le layout de chaque item au scroll
-          //    C'est l'optimisation la plus impactante sur une liste homogène
-          separatorBuilder: (context, index) {
-            if (index == 0) return const SizedBox(height: AppSpacing.s8);
-            return const _ListDivider();
-          },
-          itemBuilder: (context, index) {
-            if (index == 0) {
-              return _HeaderButtons(
-                playAll: _playAll,
-                playRandom: _playRandom,
-                i18n: i18n(),
-              );
-            }
-            final audio = _filteredAudios[index - 1];
-
-            return AudioListItem(
-              key: ValueKey(audio.audioId),
-              audio: audio,
-              category: _category ?? widget.category,
-              onTap: () => _play(audio),
-              currentAudioNotifier: _currentAudioNotifier, // ✅ Passe le notifier à chaque item
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final double side = jwSidePadding(constraints.maxWidth);
+            return ListView.builder(
+              padding: const EdgeInsets.only(bottom: AppSpacing.s8),
+              itemCount: _filteredAudios.length + 1,
+              scrollCacheExtent: ScrollCacheExtent.pixels(500),
+              itemBuilder: (context, index) {
+                if (index == 0) {
+                  final images = _category?.images ?? widget.category.images;
+                  return JwMediaBanner(
+                    imageUrl: images?.extraWideImageUrl ?? images?.wideImageUrl,
+                    title: _category?.name ?? '',
+                    onPlay: _playAll,
+                    onShuffle: _playRandom,
+                  );
+                }
+                final audio = _filteredAudios[index - 1];
+                return Padding(
+                  padding: EdgeInsets.symmetric(horizontal: side),
+                  child: AudioListItem(
+                    key: ValueKey(audio.audioId),
+                    audio: audio,
+                    category: _category ?? widget.category,
+                    onTap: () => _play(audio),
+                    currentAudioNotifier: _currentAudioNotifier,
+                  ),
+                );
+              },
             );
           },
         ),
@@ -341,21 +344,6 @@ class _AudioItemsPageState extends State<AudioItemsPage> {
   }
 }
 
-// ✅ Divider extrait en const widget — une seule instance partagée
-class _ListDivider extends StatelessWidget {
-  const _ListDivider();
-
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return Divider(
-      height: 2,
-      thickness: 1,
-      color: isDark ? AppColors.grey5B5B5B : AppColors.greyD8D8D8,
-    );
-  }
-}
-
 class AudioListItem extends StatelessWidget {
   final Audio audio;
   final MediaCategory category;
@@ -388,7 +376,7 @@ class AudioListItem extends StatelessWidget {
                            playingAudio.mepsLanguageSymbol == audio.mepsLanguageSymbol;
 
         return SizedBox(
-          height: kAudioItemHeight,
+          height: 76,
           child: Material(
             color: isCurrent
             ? Theme.of(context).primaryColor.withValues(alpha: isDark ? 0.25 : 0.15)
@@ -402,10 +390,10 @@ class AudioListItem extends StatelessWidget {
                       ImageCachedWidget(
                         imageUrl: audio.images?.squareImageUrl ?? audio.images?.squareFullSizeImageUrl,
                         icon: JwIcons.headphones__simple,
-                        height: kAudioItemHeight,
-                        width: kAudioItemHeight,
+                        height: 64,
+                        width: 64,
                       ),
-                      const SizedBox(width: AppSpacing.s10),
+                      const SizedBox(width: 12),
                       Expanded(
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -414,21 +402,20 @@ class AudioListItem extends StatelessWidget {
                             Text(
                               audio.title,
                               style: TextStyle(
-                                fontSize: 14,
+                                fontSize: 16,
                                 overflow: TextOverflow.ellipsis,
-                                color: Theme.of(context).secondaryHeaderColor,
+                                color: isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight,
                               ),
                               maxLines: 1,
                             ),
-                            Text(
-                              formatDuration(audio.duration),
-                              style: TextStyle(
-                                fontSize: 13.5,
-                                color: greyColor,
-                              ),
-                            ),
+                            const SizedBox(height: 4),
+                            DownloadStatusLine.media(audio, details: [formatDuration(audio.duration)]),
                           ],
                         ),
+                      ),
+                      IconButton(
+                        icon: Icon(JwIcons.play, size: 20, color: greyColor),
+                        onPressed: onTap,
                       ),
                       _AudioActions(audio: audio),
                     ],
@@ -489,7 +476,7 @@ class _DownloadProgressBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PositionedDirectional(
-      start: kAudioItemHeight,
+      start: 76,
       end: 0,
       bottom: 1,
       child: ValueListenableBuilder<bool>(
@@ -509,58 +496,6 @@ class _DownloadProgressBar extends StatelessWidget {
             },
           );
         },
-      ),
-    );
-  }
-}
-
-class _HeaderButtons extends StatelessWidget {
-  final VoidCallback playAll;
-  final VoidCallback playRandom;
-  final dynamic i18n;
-
-  const _HeaderButtons(
-      {required this.playAll, required this.playRandom, required this.i18n});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.s10),
-      child: Row(
-        children: [
-          Expanded(
-            child: Align(
-              alignment: Alignment.centerRight,
-              child: _buildBtn(JwIcons.play, i18n.action_play_all, playAll),
-            ),
-          ),
-          const SizedBox(width: AppSpacing.s10),
-          Expanded(
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: _buildBtn(
-                  JwIcons.arrows_twisted_right, i18n.action_shuffle, playRandom),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildBtn(IconData icon, String label, VoidCallback onPressed) {
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 310),
-      child: SizedBox(
-        width: double.infinity,
-        child: OutlinedButton.icon(
-          onPressed: onPressed,
-          icon: Icon(icon),
-          label: Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis
-          ),
-        ),
       ),
     );
   }

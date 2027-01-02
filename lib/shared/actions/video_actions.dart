@@ -32,7 +32,7 @@ AppPopupMenuItem getVideoAddNoteItem(BuildContext context, Video video) {
     child: Row(
       children: [
         const Icon(JwIcons.note_plus),
-        const SizedBox(width: AppSpacing.s8),
+        const SizedBox(width: AppSpacing.s16),
         Text(i18n().action_add_a_note),
       ],
     ),
@@ -48,7 +48,7 @@ AppPopupMenuItem getVideoLanguagesItem(BuildContext context, Video video) {
     child: Row(
       children: [
         const Icon(JwIcons.language),
-        const SizedBox(width: AppSpacing.s8),
+        const SizedBox(width: AppSpacing.s16),
         Text(i18n().label_languages_more),
       ],
     ),
@@ -292,7 +292,7 @@ Future<int?> showVideoDownloadMenu(BuildContext context, Video video, List<dynam
       child: Row(
         children: [
           Icon(JwIcons.document, color: isDark ? AppColors.white : AppColors.black), // Ou JwIcons.import si tu l'as ajouté
-          const SizedBox(width: AppSpacing.s8),
+          const SizedBox(width: AppSpacing.s16),
           Text(i18n().action_import_file),
         ],
       ),

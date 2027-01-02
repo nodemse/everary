@@ -1,8 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
-import 'package:everary/core/ui/app_colors.dart';
-import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/data/models/publication/publication_category.dart';
 import 'package:everary/data/services/app_data_service.dart';
 import 'package:everary/features/jwhub/jwhub_docs.dart';
@@ -132,57 +130,9 @@ class _CategoryCard extends StatelessWidget {
   const _CategoryCard({super.key, required this.icon, required this.name, required this.initialName, required this.onTap});
 
   @override
-  Widget build(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color backgroundColor = isDark ? AppColors.grey282828 : AppColors.white;
-    final Color textColor = isDark ? AppColors.white : AppColors.grey282828;
-    final Color iconColor = isDark ? AppColors.greyC0C0C0 : AppColors.grey5B5B5B;
-
-    final double fontSize = AppDimensions.getFontSize();
-    final bool isLargeScreen = AppDimensions.isLargeScreen();
-    final double padding = isLargeScreen ? 30 : 20;
-    final double iconSize = isLargeScreen ? 45 : 35;
-
-    // Nouveau design : carte arrondie aux couleurs du thème, icône d'accent, pas de fond plein écran.
-    final bool jw = EverarySettings().isNewDesign;
-    final Color accent = Theme.of(context).primaryColor;
-
-    return Material(
-      color: jw ? (isDark ? AppColors.grey282828 : AppColors.white) : backgroundColor,
-      shape: jw
-          ? RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(kRoundedBorderRadius),
-              side: BorderSide(color: isDark ? AppColors.grey4F4F4F : AppColors.greyC0C0C0, width: 0.5),
-            )
-          : null,
-      clipBehavior: jw ? Clip.antiAlias : Clip.none,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: padding),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Icon(icon, size: iconSize, color: jw ? accent : iconColor),
-              SizedBox(width: jw ? 18.0 : 25.0),
-              Expanded(
-                child: FutureBuilder<String>(
-                  future: name,
-                  initialData: initialName, // affiché tout de suite
-                  builder: (context, snapshot) {
-                    return Text(
-                      snapshot.data ?? initialName,
-                      style: TextStyle(color: textColor, fontSize: fontSize, fontWeight: jw ? FontWeight.w500 : null),
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 1,
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => FutureBuilder<String>(
+        future: name,
+        initialData: initialName, // affiché tout de suite
+        builder: (context, snapshot) => JwCategoryCard(icon: icon, label: snapshot.data ?? initialName, onTap: onTap),
+      );
 }

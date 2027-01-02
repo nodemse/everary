@@ -2,7 +2,6 @@ import 'package:everary/features/settings/personalization.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/core/ui/everary_theme.dart';
-import 'package:everary/app/services/config/settings_service.dart';
 
 /// A [BottomNavigationBar] that adds [onLongPress] support.
 ///
@@ -159,68 +158,7 @@ class LongPressBottomNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     // Nouveau design : séparation fine en haut, libellé actif en gras (sans halo),
     // icônes et libellés neutres (noir/blanc, gris pour les inactifs).
-    if (EverarySettings().isNewDesign) return _buildJw(context);
-    return LayoutBuilder(builder: (context, box) => _classicBar(context, _labelSize(context, box.maxWidth, 12)));
-  }
-
-  Widget _classicBar(BuildContext context, double labelSize) {
-    final Color glowColor =
-        selectedItemColor ?? Theme.of(context).primaryColor;
-
-    // Selected label inherits caller style but always shows the glow colour
-    // and a matching text shadow.
-    final TextStyle finalSelectedLabelStyle =
-        (selectedLabelStyle ?? const TextStyle(fontSize: 12.0)).copyWith(
-      fontSize: labelSize,
-      color: selectedItemColor,
-      shadows: [
-        Shadow(
-          color: glowColor.withValues(alpha: glowOpacity),
-          blurRadius: 5.0,
-          offset: Offset.zero,
-        ),
-      ],
-    );
-
-    return BottomNavigationBar(
-      currentIndex: currentIndex,
-      type: type,
-      backgroundColor: backgroundColor,
-      selectedItemColor: selectedItemColor,
-      unselectedItemColor: unselectedItemColor,
-      selectedLabelStyle: finalSelectedLabelStyle,
-      unselectedLabelStyle: (unselectedLabelStyle ?? const TextStyle()).copyWith(fontSize: labelSize),
-      showSelectedLabels: showSelectedLabels && Personalization.navLabels,
-      showUnselectedLabels: showUnselectedLabels && Personalization.navLabels,
-      elevation: elevation ?? 0.0,
-      landscapeLayout: BottomNavigationBarLandscapeLayout.linear,
-      // onTap is still wired so keyboard / accessibility navigation works.
-      onTap: onTap,
-      items: List.generate(items.length, (index) {
-        final item = items[index];
-        return BottomNavigationBarItem(
-          label: item.label,
-          tooltip: item.tooltip,
-          backgroundColor: item.backgroundColor,
-
-          // ── Inactive icon ────────────────────────────────────────────────
-          icon: _Tappable(
-            index: index,
-            onTap: onTap,
-            onLongPress: onLongPress,
-            child: item.icon,
-          ),
-
-          // ── Active icon (with glow) ──────────────────────────────────────
-          activeIcon: _Tappable(
-            index: index,
-            onTap: onTap,
-            onLongPress: onLongPress,
-            child: item.activeIcon,
-          ),
-        );
-      }),
-    );
+    return _buildJw(context);
   }
 }
 

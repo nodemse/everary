@@ -36,7 +36,7 @@ class DialogSearchField extends StatelessWidget {
 
     final OutlineInputBorder border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(JwDesignRadius.control),
-      borderSide: isDark ? BorderSide.none : BorderSide(color: c.border),
+      borderSide: BorderSide(color: isDark ? const Color(0xFF9A9A9A) : c.border),
     );
 
     return Padding(
@@ -63,7 +63,9 @@ class DialogSearchField extends StatelessWidget {
           fillColor: isDark ? const Color(0xFF121212) : Colors.white,
           isDense: true,
           constraints: const BoxConstraints(minHeight: 48),
-          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          prefixIconConstraints: const BoxConstraints(minHeight: 0, minWidth: 40),
+          prefixIcon: Icon(JwIcons.magnifying_glass, size: 20, color: c.textSubdued),
           border: border,
           enabledBorder: border,
           focusedBorder: border.copyWith(borderSide: BorderSide(color: jwAccentFill(context), width: 1.5)),
@@ -84,10 +86,7 @@ class DialogSearchField extends StatelessWidget {
                       onChanged?.call('');
                     },
                   ),
-                Padding(
-                  padding: const EdgeInsets.only(right: 12, left: 4),
-                  child: Icon(JwIcons.magnifying_glass, size: 24, color: c.text),
-                ),
+                const SizedBox(width: 4),
               ],
             ),
           ),

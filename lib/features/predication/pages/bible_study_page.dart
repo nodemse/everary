@@ -155,7 +155,10 @@ class BibleStudyPageState extends State<BibleStudyPage> {
     }
 
     final accent = Theme.of(context).primaryColor;
-    return EveraryTile(
+    return EveraryCard(
+      padding: EdgeInsets.zero,
+      child: EveraryTile(
+      padding: const EdgeInsets.all(12),
       title: '$firstName $lastName'.trim(),
       subtitle: [
         if (lastLocationTitle != null && lastLocationTitle.isNotEmpty) lastLocationTitle,
@@ -178,6 +181,7 @@ class BibleStudyPageState extends State<BibleStudyPage> {
           studentName: '$firstName $lastName'.trim(),
         ));
       },
+    ),
     );
   }
 }

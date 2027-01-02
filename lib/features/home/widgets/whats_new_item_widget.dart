@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/download_status_line.dart';
 import 'package:everary/shared/widgets/media_duration_badge.dart';
 import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:everary/features/settings/personalization.dart';
@@ -371,9 +372,8 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
   ) {
     final Size? tile = widget.tileSize;
     if (tile != null) {
-      // Tuile : « ⋯ » à côté du titre (nouveau design) ou sur l'image, comme les favoris.
-      final bool inline = EverarySettings().isNewDesign;
-      return ItemMenuButton(onImage: !inline, compact: inline, itemBuilder: itemBuilder);
+      // Tuile : « ⋯ » à côté du titre
+      return ItemMenuButton(onImage: false, compact: true, itemBuilder: itemBuilder);
     }
 
     return PositionedDirectional(
@@ -491,7 +491,7 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
   }
 
   Widget _buildTile(BuildContext context, Publication? publication, Size size) {
-    final bool jw = EverarySettings().isNewDesign;
+    
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final bool isWholePublication = _item.isWholePublication && publication != null;
     final Widget menu = isWholePublication
@@ -512,7 +512,7 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
               Stack(
                 children: [
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(jw ? kRoundedBorderRadius : AppRadius.r2),
+                    borderRadius: BorderRadius.circular(kRoundedBorderRadius),
                     child: ImageCachedWidget(
                       imageUrl: _item.imageLink.isNotEmpty ? _item.imageLink : publication?.imageSqr,
                       icon: publication?.category.icon ?? JwIcons.document_text,
@@ -536,9 +536,8 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
                       color: AppColors.white,
                     ),
                   ),
-                  if (!jw) PositionedDirectional(top: -5, end: -8, child: menu),
+                  
                   if (square != null) ...[
-                    square.buildDynamicButton(),
                     square.buildProgressBar(size.width),
                   ],
                 ],
@@ -553,15 +552,19 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
                       maxLines: Personalization.tileTitleLines,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: jw ? 15 : 12,
+                        fontSize: 15,
                         height: 1.2,
-                        color: jw ? (isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight) : null,
+                        color: (isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight),
                       ),
                     ),
                   ),
-                  if (jw) SizedBox(width: 24, height: 24, child: menu),
+                  SizedBox(width: 24, height: 24, child: menu),
                 ],
               ),
+              if (publication != null) ...[
+                const SizedBox(height: 2),
+                DownloadStatusLine.publication(publication, fontSize: 11, showFavorite: false),
+              ],
             ],
           ),
         ),
@@ -650,23 +653,17 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
-        if (_item.description.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.s4),
-          Text(
-            _item.description,
-            style: TextStyle(
-              color: isDark ? AppColors.white : AppColors.black,
-              fontSize: 12,
-            ),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ],
         const SizedBox(height: AppSpacing.s4),
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (ago.isNotEmpty) Text(ago, style: TextStyle(color: subtitleColor, fontSize: 11)),
+            if (publication != null)
+              DownloadStatusLine.publication(publication, fontSize: 11, showFavorite: false, details: [ago])
+            else ...[
+              // Actualité du site : lien vers l'extérieur
+              Icon(JwIcons.square_arrow_up_right__fill, size: 13, color: subtitleColor),
+              if (ago.isNotEmpty) Text(' · $ago', style: TextStyle(color: subtitleColor, fontSize: 11)),
+            ],
             _NewsMarks(
               publication: isWholePublicationRow ? publication : null,
               row: _favoriteRow,
@@ -683,14 +680,6 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
           _buildDocumentMenu(context, publication),
       ],
       actions: [
-        if (hasPublication)
-          PublicationDynamicButton(
-            publication: publication,
-            showSize: false,
-            greyColor: greyColor,
-            // Ligne d'un DOCUMENT : pas d'étoile même si sa publication est en favoris (le nuage reste si non téléchargée)
-            favorite: !isWholePublicationRow,
-          ),
         // Petite étoile quand le DOCUMENT est dans les favoris (comme sur les rectangles de publications)
         // Comme sur le rectangle des publications : le nuage de téléchargement a la priorité sur l'étoile
         // Ni étoile ni marque-page si la publication (donc le document) n'est pas téléchargée.
@@ -800,7 +789,7 @@ class WhatsNewMediaItem extends StatelessWidget {
         PositionedDirectional(
           top: 0,
           start: 0,
-          child: MediaDurationBadge(label: formatDuration(media.duration), audio: media is Audio),
+          child: MediaDurationBadge(label: '', audio: media is Audio),
         ),
         // Indicateur de note : dans son propre Builder, pour que seule cette pastille (et non toute
         // la ligne) se reconstruise quand les notes changent.
@@ -826,15 +815,11 @@ class WhatsNewMediaItem extends StatelessWidget {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
-        if (ago.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.s4),
-          Text(ago, style: TextStyle(color: subtitleColor, fontSize: 11)),
-        ],
+        const SizedBox(height: AppSpacing.s4),
+        DownloadStatusLine.media(media, fontSize: 11, showFavorite: false, details: [ago, formatDuration(media.duration)]),
       ],
       overlays: [rectangle.buildPopupMenu(context, greyColor)],
-      actions: [
-        rectangle.buildDynamicButton(greyColor, showSizeLabel: false),
-      ],
+      actions: const [],
       bottomOverlays: [
         rectangle.buildProgressBar(imageSize + 15, greyColor),
       ],

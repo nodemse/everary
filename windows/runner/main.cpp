@@ -3,6 +3,8 @@
 #include <flutter/flutter_view_controller.h>
 #include <windows.h>
 
+#include <algorithm>
+
 #include "flutter_window.h"
 #include "utils.h"
 
@@ -22,7 +24,9 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   // Check if another instance is already running
   std::vector<std::string> command_line_arguments = GetCommandLineArguments();
 
-  HWND existingWindow = FindExistingInstance();
+  // "--new-window" (menu « Nouvelle fenetre ») : seconde instance voulue
+  const bool newWindow = std::find(command_line_arguments.begin(), command_line_arguments.end(), "--new-window") != command_line_arguments.end();
+  HWND existingWindow = newWindow ? nullptr : FindExistingInstance();
   if (existingWindow != nullptr) {
     // Another instance is running - send the file path and exit
     // Find the first argument that looks like a file path (not starting with -)

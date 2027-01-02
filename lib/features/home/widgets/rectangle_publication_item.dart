@@ -1,111 +1,18 @@
+import 'package:everary/shared/widgets/download_status_line.dart';
 import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:everary/features/library/widgets/rectangle_publication_item.dart' show ThumbnailRow;
 import 'package:material_ui/material_ui.dart';
-import 'package:everary/app/services/config/settings_service.dart';
 
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/app_dimens.dart';
-import 'package:everary/core/ui/icons.dart';
 import 'package:everary/core/ui/theme_extensions.dart';
-import 'package:everary/core/utils/format_utils.dart';
 import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
-import 'package:everary/shared/widgets/multi_value_listenable_builder.dart';
 
 class HomeRectanglePublicationItem extends StatelessWidget {
   final Publication pub;
 
   const HomeRectanglePublicationItem({super.key, required this.pub});
-
-  Widget _buildDynamicButton(Publication publication, Color greyColor) {
-    return MultiValueListenableBuilder(
-      listenables: [
-        publication.isDownloadingNotifier,
-        publication.isDownloadedNotifier,
-        publication.hasUpdateNotifier,
-        publication.isFavoriteNotifier,
-      ],
-      builder: (context) {
-        final bool isDownloading = publication.isDownloadingNotifier.value;
-        final bool isDownloaded = publication.isDownloadedNotifier.value;
-        final bool hasUpdate = publication.hasUpdateNotifier.value;
-        final bool isFavorite = publication.isFavoriteNotifier.value;
-    
-        // 1. CAS : TÉLÉCHARGEMENT EN COURS
-        if (isDownloading) {
-          return PositionedDirectional(
-            bottom: 6, // Au-dessus de la barre de progression
-            end: 2,
-            height: 40,
-            child: IconButton(
-              padding: EdgeInsets.zero,
-              onPressed: () => publication.cancelDownload(),
-              icon: Icon(
-                JwIcons.x,
-                color: greyColor,
-              ),
-            ),
-          );
-        }
-    
-        // 2. CAS : NON TÉLÉCHARGÉ OU MISE À JOUR DISPONIBLE
-        if (!isDownloaded || hasUpdate) {
-          return Stack(
-            children: [
-              PositionedDirectional(
-                bottom: 2,
-                end: 3,
-                height: 40,
-                child: IconButton(
-                  padding: EdgeInsets.zero,
-                  onPressed: () {
-                    if (hasUpdate) {
-                      publication.update(context);
-                    } else {
-                      publication.download(context);
-                    }
-                  },
-                  icon: Icon(
-                    hasUpdate ? JwIcons.arrows_circular : JwIcons.cloud_arrow_down,
-                    size: hasUpdate ? 20 : 24,
-                    color: greyColor,
-                  ),
-                ),
-              ),
-              PositionedDirectional(
-                bottom: 0,
-                end: 2,
-                child: Text(
-                  formatFileSize(publication.size),
-                  style: TextStyle(
-                    fontSize: 10,
-                    color: greyColor,
-                  ),
-                ),
-              ),
-            ],
-          );
-        }
-    
-        // 3. CAS : TÉLÉCHARGÉ (AFFICHAGE FAVORI)
-        if (isFavorite) {
-          return PositionedDirectional(
-            bottom: -4,
-            end: 3,
-            height: 40,
-            child: Icon(
-              JwIcons.star,
-              color: greyColor,
-              size: 22,
-            ),
-          );
-        }
-    
-        // 4. RIEN À AFFICHER
-        return const SizedBox.shrink();
-      },
-    );
-  }
 
   Widget _buildPopupMenu(Publication publication, Color greyColor) {
     return PositionedDirectional(
@@ -155,13 +62,13 @@ class HomeRectanglePublicationItem extends StatelessWidget {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final Color greyColor = isDark ? AppColors.grey8E8E8E : AppColors.grey757575;
     
-    final bool jw = EverarySettings().isNewDesign;
+    
     final Color jwTitleColor = isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight;
 
     final ThumbnailRow row = ThumbnailRow(itemHeight);
 
     return Material(
-      color: jw ? Colors.transparent : context.appStyles.containerColor,
+      color: Colors.transparent,
       child: row.box(InkWell(
         onTap: () => pub.showMenu(context, showDownloadDialog: false),
         borderRadius: row.radius,
@@ -175,7 +82,7 @@ class HomeRectanglePublicationItem extends StatelessWidget {
                 children: [
                   row.thumbnail(
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(jw ? kRoundedBorderRadius : 0),
+                      borderRadius: BorderRadius.circular(kRoundedBorderRadius),
                       child: ImageCachedWidget(
                         imageUrl: pub.imageSqr,
                         icon: pub.category.icon,
@@ -201,19 +108,13 @@ class HomeRectanglePublicationItem extends StatelessWidget {
                           ),
                           Text(
                             pub.issueTagNumber == 0 ? pub.title : pub.coverTitle,
-                            style: jw
-                                ? context.appStyles.rectanglePublicationTitle.copyWith(color: jwTitleColor)
-                                : context.appStyles.rectanglePublicationTitle,
+                            style: context.appStyles.rectanglePublicationTitle.copyWith(color: jwTitleColor),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             textAlign: TextAlign.start,
                           ),
                           const Spacer(),
-                          Text(
-                            pub.getRelativeDateText(),
-                            style: context.appStyles.rectanglePublicationSubtitle,
-                            textAlign: TextAlign.start,
-                          ),
+                          DownloadStatusLine.publication(pub, fontSize: 11, details: [pub.getRelativeDateText()]),
                         ],
                       ),
                     ),
@@ -223,9 +124,6 @@ class HomeRectanglePublicationItem extends StatelessWidget {
 
               // Menu (Utilise _buildPopupMenu avec PositionedDirectional)
               _buildPopupMenu(pub, greyColor),
-
-              // Bouton dynamique (Utilise _buildDynamicButton avec PositionedDirectional)
-              _buildDynamicButton(pub, greyColor),
 
               // Barre de progression (Utilise _buildProgressBar avec PositionedDirectional)
               _buildProgressBar(pub, row.thumb + row.inset, greyColor),

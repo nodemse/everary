@@ -121,7 +121,7 @@ Future<void> showAddSignLanguageToPlaylistDialog(
                           refresh();
                         },
                       ),
-                      const SizedBox(width: AppSpacing.s8),
+                      const SizedBox(width: AppSpacing.s16),
                       Expanded(
                         child: Text(
                           i18n().label_entire_video,
@@ -205,7 +205,7 @@ Future<void> showAddSignLanguageToPlaylistDialog(
                               activeColor: primary,
                               onChanged: (value) => toggle(value ?? false),
                             ),
-                            const SizedBox(width: AppSpacing.s8),
+                            const SizedBox(width: AppSpacing.s16),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -490,7 +490,7 @@ class _AddItemToPlaylistDialogContentState
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(JwIcons.plus, color: Theme.of(context).primaryColor),
-                    const SizedBox(width: AppSpacing.s8),
+                    const SizedBox(width: AppSpacing.s16),
                     Text(
                       i18n().action_create_a_playlist,
                       style: TextStyle(

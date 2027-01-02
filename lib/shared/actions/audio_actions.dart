@@ -43,7 +43,7 @@ AppPopupMenuItem getAudioLanguagesItem(BuildContext context, Audio audio) {
     child: Row(
       children: [
         const Icon(JwIcons.language),
-        const SizedBox(width: AppSpacing.s8),
+        const SizedBox(width: AppSpacing.s16),
         Text(i18n().label_languages_more),
       ],
     ),
@@ -110,7 +110,7 @@ AppPopupMenuItem getAudioDownloadItem(BuildContext context, Audio audio) {
     child: Row(
       children: [
         isDownload ? Icon(JwIcons.trash) : Icon(JwIcons.cloud_arrow_down),
-        const SizedBox(width: AppSpacing.s8),
+        const SizedBox(width: AppSpacing.s16),
         isDownload ? Text(i18n().action_delete) : Text(i18n().action_download),
       ],
     ),
@@ -130,7 +130,7 @@ AppPopupMenuItem getAudioImportItem(BuildContext context, Audio audio) {
     child: Row(
       children: [
         const Icon(JwIcons.document),
-        const SizedBox(width: AppSpacing.s8),
+        const SizedBox(width: AppSpacing.s16),
         Text(i18n().action_import_file),
       ],
     ),
@@ -145,7 +145,7 @@ AppPopupMenuItem getAudioLyricsItem(BuildContext context, Audio audio, {String q
     child: Row(
       children: [
         const Icon(JwIcons.caption),
-        const SizedBox(width: AppSpacing.s8),
+        const SizedBox(width: AppSpacing.s16),
         Text(i18n().action_show_lyrics),
       ],
     ),
@@ -174,7 +174,7 @@ AppPopupMenuItem getCopyLyricsItem(Audio audio) {
     child: Row(
       children: [
         const Icon(JwIcons.document_stack),
-        const SizedBox(width: AppSpacing.s8),
+        const SizedBox(width: AppSpacing.s16),
         Text(i18n().action_copy_lyrics),
       ],
     ),

@@ -9,6 +9,8 @@ class AppPage extends StatelessWidget {
   final PreferredSizeWidget? appBar;
   final Color? backgroundColor;
   final Widget body;
+  /// La page couvre toute la fenêtre, barre latérale comprise (galerie d'images).
+  final bool coverSideBar;
   final bool isWebview;
 
   /// false pour les pages plein écran (vidéo, image) : pas de bandes grises sous les barres système,
@@ -26,6 +28,7 @@ class AppPage extends StatelessWidget {
     this.appBar,
     this.backgroundColor,
     required this.body,
+    this.coverSideBar = false,
     this.isWebview = false,
     this.reserveSystemBars = true,
     this.isNotePage = false,
@@ -58,9 +61,9 @@ class AppPage extends StatelessWidget {
         final double topSystemPadding = AppDimensions.getTopPadding();
         final double bottomSystemPadding = AppDimensions.getBottomPadding();
 
-        final double screenWidth = MediaQuery.sizeOf(context).width;
-        final bool isLargeScreen =
-            isDesktop() && screenWidth >= kLargeScreenWidth;
+        // Comme JW Library : la barre latérale apparaît dès que l'écran est assez large,
+        // sur Android/iOS aussi (tablette, pliable déplié), pas seulement sur ordinateur.
+        final bool isLargeScreen = AppDimensions.isLargeScreen();
         final double topPadding = isWebview || extendBodyBehindAppBar
             ? 0
             : isDesktop()
@@ -70,7 +73,7 @@ class AppPage extends StatelessWidget {
             ? 0
             : (bottomSystemPadding + kBottomNavigationBarHeight);
         final double startPadding =
-            isLargeScreen && !isFullscreen ? kNavigationBarWidth : 0;
+            isLargeScreen && !isFullscreen && !coverSideBar ? kNavigationRailWidth : 0;
         final double bottomPadding = isWebview || isNotePage
             ? 0
             : (bottomNavigationPadding +

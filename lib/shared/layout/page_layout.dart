@@ -25,9 +25,10 @@ class PageLayout {
   String get title => _title();
   String label(String id) => _sections[id]!();
 
-  static final PageLayout home = PageLayout._('everary_home_layout', () => i18n().navigation_home, {
+  static final PageLayout home = PageLayout._('everary_home_layout_jw', () => i18n().navigation_home, {
     'banner': () => i18n().home_banner,
     'daily': () => i18n().home_daily,
+    'meetings': () => i18n().pub_attributes_meetings,
     'articles': () => i18n().home_articles,
     'featured': () => i18n().featured_title,
     'lastRead': () => i18n().resume_title,
@@ -52,12 +53,12 @@ class PageLayout {
     'github': () => i18n().navigation_online_gitub,
   });
 
-  static final PageLayout personal = PageLayout._('everary_personal_layout', () => i18n().navigation_personal, {
+  static final PageLayout personal = PageLayout._('everary_personal_layout_jw', () => i18n().navigation_personal, {
     'status': () => i18n().layout_status,
-    'study': () => i18n().layout_study,
-    'collections': () => i18n().col_title,
     'notes': () => i18n().layout_notes,
+    'collections': () => i18n().col_title,
     'playlists': () => i18n().navigation_playlists,
+    'study': () => i18n().layout_study,
   });
 
   /// Onglets de la page Bibliothèque.
@@ -129,7 +130,7 @@ class PageLayout {
   }
 
   /// Sections proposées mais masquées tant que l'utilisateur ne les active pas.
-  static const Set<String> _hiddenByDefault = {'featured'};
+  static const Set<String> _hiddenByDefault = {'featured', 'lastRead', 'week', 'frequent'};
 
   Future<void> save(List<String> order, Set<String> hidden) async {
     await AppSharedPreferences().sharedPreferences.setString(_key, jsonEncode({'order': order, 'hidden': hidden.toList()}));
@@ -161,11 +162,14 @@ class CustomizeLayoutButton extends StatelessWidget {
   final PageLayout layout;
 
   @override
-  Widget build(BuildContext context) => Center(
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 16),
+    child: Center(
     child: TextButton.icon(
       icon: const Icon(JwIcons.gear),
       label: Text(i18n().layout_customize),
       onPressed: () => showPage(CustomizeLayoutPage(layout)),
+    ),
     ),
   );
 }
