@@ -2293,5 +2293,6 @@
   "@fb_to_test_body": {"placeholders": {"title": {"type": "String"}}},
   "search_history_remove": "هل تريد إزالة عملية البحث هذه من السجل؟",
   "let_show_recipient": "إضافة المرسل إليه",
-  "let_add_verse": "إضافة آية"
+  "let_add_verse": "إضافة آية",
+  "label_other_songs": "ترانيم أخرى"
 }

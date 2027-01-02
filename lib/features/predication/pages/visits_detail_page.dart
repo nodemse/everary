@@ -182,17 +182,13 @@ class VisitDetailPageState extends State<VisitDetailPage> {
       appBar: MainAppBar(
         title: widget.personName,
         actions: [
+          IconTextButton(icon: const Icon(JwIcons.plus), text: i18n().predication_add_visit_manually, onPressed: (_) => _showManualSessionDialog()),
           IconTextButton(
             icon: const Icon(JwIcons.trash),
             text: i18n().action_delete,
             onPressed: _confirmDeleteVisit,
           ),
         ],
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _showManualSessionDialog(),
-        tooltip: i18n().predication_add_visit_manually,
-        child: const Icon(JwIcons.plus),
       ),
       body: SafeArea(
         left: false,

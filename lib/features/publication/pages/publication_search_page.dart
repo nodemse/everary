@@ -1,3 +1,4 @@
+import 'package:everary/app/services/system/new_window.dart';
 import 'package:everary/core/utils/search_utils.dart';
 import 'package:everary/shared/widgets/item_menu.dart';
 import 'dart:convert';
@@ -284,7 +285,7 @@ class _PublicationSearchPageState extends State<PublicationSearchPage> with Sing
     const TextStyle boldTextStyle = TextStyle(fontSize: 16.5, fontFamily: 'NotoSans', fontWeight: FontWeight.bold, height: 1.3);
 
     return Card(
-      color: Theme.of(context).brightness == Brightness.dark ? AppColors.grey292929 : Colors.white,
+      color: Theme.of(context).cardColor,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
       margin: const EdgeInsets.symmetric(vertical: 0),
       elevation: 0,
@@ -449,7 +450,7 @@ class _PublicationSearchPageState extends State<PublicationSearchPage> with Sing
         );
       },
       child: Card(
-        color: Theme.of(context).brightness == Brightness.dark ? AppColors.grey292929 : Colors.white,
+        color: Theme.of(context).cardColor,
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
         margin: const EdgeInsets.symmetric(vertical: 0),
         elevation: 0,
@@ -618,6 +619,9 @@ class _PublicationSearchPageState extends State<PublicationSearchPage> with Sing
               link: uri,
             );
         }));
+        if (NewWindow.available) {
+          menuItems.add(getLinkNewWindowItem(JwOrgUri.document(wtlocale: widget.publication.mepsLanguage.symbol, docid: docId, par: null).toString()));
+        }
         return menuItems;
       },);
   }

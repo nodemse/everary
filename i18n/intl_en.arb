@@ -2286,5 +2286,6 @@
   "@fb_to_test_body": {"placeholders": {"title": {"type": "String"}}},
   "search_history_remove": "Remove this search from your history?",
   "let_show_recipient": "Add a recipient",
-  "let_add_verse": "Add a verse"
+  "let_add_verse": "Add a verse",
+  "label_other_songs": "Other songs"
 }

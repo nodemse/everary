@@ -19,7 +19,7 @@ class PredicationTheme {
 
   /// Fond des tuiles (identique aux tuiles de publication).
   static Color itemBackground(BuildContext context) =>
-      isDark(context) ? AppColors.grey292929 : AppColors.white;
+      Theme.of(context).cardColor;
 
   /// Couleur "titre" utilisée pour les titres de publication.
   static Color titleColor(BuildContext context) =>

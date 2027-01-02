@@ -319,13 +319,29 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
             page is FullScreenImagePage ||
             page is FullscreenAudioPage;
 
-        if (PageTransitionOverride.shouldSuppress(state.pageKey.value) || (!isBottomTransition && !isRightTransition)) {
+        if (PageTransitionOverride.shouldSuppress(state.pageKey.value)) {
           return CustomTransitionPage<void>(
             child: wrappedPage,
             transitionsBuilder: (context, anim, secAnim, child) => child,
             transitionDuration: Duration.zero,
             reverseTransitionDuration: Duration.zero,
             opaque: !isTransparent,
+          );
+        }
+
+        // Par défaut : la page apparaît en fondu, comme dans JW Library. Les pages
+        // transparentes (lecteurs plein écran) gèrent elles-mêmes leur apparition.
+        if (!isBottomTransition && !isRightTransition) {
+          return CustomTransitionPage<void>(
+            key: state.pageKey,
+            child: wrappedPage,
+            opaque: !isTransparent,
+            transitionDuration: isTransparent ? Duration.zero : const Duration(milliseconds: 220),
+            reverseTransitionDuration: isTransparent ? Duration.zero : const Duration(milliseconds: 150),
+            transitionsBuilder: (context, animation, secondaryAnimation, child) => FadeTransition(
+              opacity: CurveTween(curve: Curves.easeIn).animate(animation),
+              child: child,
+            ),
           );
         }
 
@@ -673,6 +689,14 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
     );
   }
 
+  /// Taille du texte de toute l'application : le réglage du système, celui de « Personnalisation »
+  /// et celui de « Apparence du texte » (18 par défaut), borné pour ne pas casser les mises en page.
+  TextScaler _appTextScaler(TextScaler system) {
+    final double reading = (WebViewSettingsService().fontSize / 18).clamp(0.85, 1.35);
+    final double factor = Personalization.textScale / 100 * reading;
+    return factor == 1 ? system : TextScaler.linear(system.scale(100) / 100 * factor);
+  }
+
   // Évite la duplication du code du constructeur de MediaQuery et Stack
 
   Widget _buildSharedMediaTree(
@@ -707,9 +731,7 @@ class EveraryAppState extends State<EveraryApp> with WidgetsBindingObserver {
           viewPadding: EdgeInsets.zero,
           viewInsets: EdgeInsets.zero,
           disableAnimations: Personalization.reduceMotion || data.disableAnimations,
-          textScaler: Personalization.textScale == 100
-              ? data.textScaler
-              : TextScaler.linear(data.textScaler.scale(100) / 100 * Personalization.textScale / 100),
+          textScaler: _appTextScaler(data.textScaler),
         ),
         child: child!,
       ),

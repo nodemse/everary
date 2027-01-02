@@ -14,6 +14,7 @@ import 'package:everary/data/models/publication/publication.dart';
 import 'package:everary/data/repositories/publication_repository.dart';
 import 'package:everary/features/daily_text/pages/daily_text_page.dart';
 import 'package:everary/features/document/pages/document_page.dart';
+import 'package:everary/features/settings/personalization.dart';
 import 'package:everary/i18n/i18n.dart';
 
 class WebViewSettingsService {
@@ -83,6 +84,7 @@ class WebViewSettingsService {
 
   void updateFontSize(double size) {
     fontSize = size;
+    Personalization.changes.value++; // le reste de l'application suit aussi
 
     _forEachDocumentPage((state) => state.changeFontSize(size));
   }

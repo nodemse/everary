@@ -204,17 +204,13 @@ class BibleStudyDetailPageState extends State<BibleStudyDetailPage> {
       appBar: MainAppBar(
         title: widget.studentName,
         actions: [
+          IconTextButton(icon: const Icon(JwIcons.plus), text: i18n().predication_add_session_manually, onPressed: (_) => _showManualSessionDialog()),
           IconTextButton(
             icon: const Icon(JwIcons.trash),
             text: i18n().action_delete,
             onPressed: _confirmDeleteStudy,
           ),
         ],
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _showManualSessionDialog(),
-        tooltip: i18n().predication_add_session_manually,
-        child: const Icon(JwIcons.plus),
       ),
       body: SafeArea(
         left: false,

@@ -192,6 +192,12 @@ class DeeplinkService {
   void handleLaunchArguments(List<String> args) {
     for (final arg in args) {
       if (arg.startsWith('-')) continue;
+      // « Nouvelle fenêtre » : le lien de l'élément à ouvrir
+      final Uri? link = Uri.tryParse(arg);
+      if (link != null && link.scheme == 'https' && _isJwOrgHost(link.host)) {
+        _onIncomingUri(link);
+        continue;
+      }
       try {
         if (File(arg).existsSync()) {
           final uri = Uri.file(arg);

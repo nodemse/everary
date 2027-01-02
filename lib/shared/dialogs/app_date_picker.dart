@@ -1,3 +1,4 @@
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart' show DateFormat;
@@ -456,7 +457,7 @@ class _AppCalendarBody extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   IconButton(
-                    icon: const Icon(JwIcons.chevron_left),
+                    icon: Icon(JwIcons.chevron_left, color: jwAccentFill(context)),
                     onPressed: !isYearMode && controller.canGoPrevious ? controller.previousMonth : null,
                   ),
                   InkWell(
@@ -478,7 +479,7 @@ class _AppCalendarBody extends StatelessWidget {
                     ),
                   ), 
                   IconButton(
-                    icon: const Icon(JwIcons.chevron_right),
+                    icon: Icon(JwIcons.chevron_right, color: jwAccentFill(context)),
                     onPressed: !isYearMode && controller.canGoNext ? controller.nextMonth : null,
                   ),
                 ],

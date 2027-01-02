@@ -218,7 +218,7 @@ class _HistoryFeedItemState extends State<HistoryFeedItem> {
     void open() => HistoryDatabase.openHistoryItem(context, last);
 
     final media = _media;
-    if (media != null) return WhatsNewMediaItem(media: media, ago: ago, onTap: open);
+    if (media != null) return WhatsNewMediaItem(media: media, ago: ago, onTap: open, fallbackImage: last['ImageUrl'] as String?);
 
     final String publicationTitle = '${last['PublicationIssueTitle'] ?? ''}'.isNotEmpty
         ? '${last['PublicationIssueTitle']}'
@@ -239,7 +239,7 @@ class _HistoryFeedItemState extends State<HistoryFeedItem> {
         mepsDocumentId: isDocument ? last['DocumentId'] as int? : null,
         type: isDocument ? 'PublicationArticle' : '',
         imageNameFragment: '',
-        imageOverride: _documentImage ?? _publication?.imageSqr ?? '',
+        imageOverride: _documentImage ?? _publication?.imageSqr ?? (last['ImageUrl'] as String?) ?? '',
       ),
     );
   }

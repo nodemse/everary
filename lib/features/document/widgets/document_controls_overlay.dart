@@ -1,3 +1,4 @@
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/features/document/widgets/study_pane.dart';
 import 'package:everary/core/utils/select_words_script.dart';
 import 'package:everary/shared/dialogs/messages.dart';
@@ -147,7 +148,7 @@ class DocumentControlsOverlayState extends State<DocumentControlsOverlay> {
           icon: const Icon(JwIcons.cloud_gear),
           onPressed: (_) => showDownloadMediasDialog(context, publication),
         ),
-      if (IconTextButton.canOpenWindow) IconTextButton.newWindow(),
+      if (IconTextButton.canOpenWindow) IconTextButton.newWindow(link: document?.share(hide: true)),
     ];
 
     int rank(IconTextButton a) {

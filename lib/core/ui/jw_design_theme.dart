@@ -345,6 +345,7 @@ class JwDesignTheme {
       // pouvait être blanche sur fond quasi blanc).
       progressIndicatorTheme: ProgressIndicatorThemeData(
         color: accent,
+        strokeWidth: 3,
         linearTrackColor: isDark ? const Color(0xFF3C3C3C) : const Color(0xFFD8D8D8),
         circularTrackColor: Colors.transparent,
       ),

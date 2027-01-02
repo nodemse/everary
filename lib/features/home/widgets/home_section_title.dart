@@ -1,3 +1,4 @@
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/shared/widgets/everary_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:everary/core/ui/app_colors.dart';
@@ -16,7 +17,7 @@ class HomeSectionTitleRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color iconColor = Theme.of(context).secondaryHeaderColor;
+    final Color iconColor = jwAccentFill(context);
 
     
 
@@ -76,7 +77,7 @@ class TabSectionHeader extends StatelessWidget {
           TextButton.icon(
             onPressed: onSeeAll,
             iconAlignment: IconAlignment.end,
-            icon: Icon(JwIcons.chevron_right, color: Theme.of(context).secondaryHeaderColor, size: 22),
+            icon: Icon(JwIcons.chevron_right, color: jwAccentFill(context), size: 22),
             label: Text(i18n().action_see_all, style: TextStyle(fontSize: 16, color: isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight)),
           ),
         ],
@@ -106,7 +107,7 @@ class EmptySection extends StatelessWidget {
           FilledButton.icon(
             onPressed: onPressed,
             style: FilledButton.styleFrom(
-              backgroundColor: AppColors.jwBlue,
+              backgroundColor: jwAccentFill(context),
               foregroundColor: AppColors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
@@ -123,5 +124,4 @@ class EmptySection extends StatelessWidget {
 /// En-têtes des autres onglets : mêmes titres que l'accueil avec le nouveau design.
 TextStyle tabSectionTitleStyle(BuildContext context) => context.appStyles.labelTitle.copyWith(fontSize: 19);
 
-Color tabSectionChevronColor(BuildContext context) =>
-    Theme.of(context).secondaryHeaderColor;
+Color tabSectionChevronColor(BuildContext context) => jwAccentFill(context);

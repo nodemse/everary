@@ -346,8 +346,9 @@ class MonthlyReportPageState extends State<MonthlyReportPage> {
       appBar: MainAppBar(
         title: i18n().predication_activity_title,
         actions: [
+          IconTextButton(icon: const Icon(JwIcons.plus), text: i18n().action_add, onPressed: (_) => _openEntryEditor(entry: null, targetDate: selectedDate)),
           IconTextButton(
-            icon: const Icon(JwIcons.calendar),
+            icon: Icon(JwIcons.calendar, color: jwAccentFill(context)),
             onPressed: (context) => _pickDayAndOpenEditor(),
           ),
           IconTextButton(
@@ -358,11 +359,6 @@ class MonthlyReportPageState extends State<MonthlyReportPage> {
       ),
       // FAB unique, utilisé aussi bien en grand écran qu'en écran étroit,
       // à la place du bouton texte "Ajouter une période".
-      floatingActionButton: FloatingActionButton(
-        onPressed: () =>
-            _openEntryEditor(entry: null, targetDate: selectedDate),
-        child: const Icon(JwIcons.plus),
-      ),
       body: _loading && _mePerson == null
           ? getLoadingWidget(Theme.of(context).primaryColor)
           : LayoutBuilder(
@@ -444,7 +440,7 @@ class MonthlyReportPageState extends State<MonthlyReportPage> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               IconButton(
-                icon: const Icon(JwIcons.chevron_left),
+                icon: Icon(JwIcons.chevron_left, color: jwAccentFill(context)),
                 onPressed: () {
                   setState(() {
                     if (_currentMonth == 1) {
@@ -468,7 +464,7 @@ class MonthlyReportPageState extends State<MonthlyReportPage> {
                 ),
               ),
               IconButton(
-                icon: const Icon(JwIcons.chevron_right),
+                icon: Icon(JwIcons.chevron_right, color: jwAccentFill(context)),
                 onPressed: () {
                   setState(() {
                     if (_currentMonth == 12) {

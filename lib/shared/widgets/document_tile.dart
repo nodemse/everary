@@ -1,3 +1,4 @@
+import 'package:everary/app/services/system/new_window.dart';
 import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:everary/features/jwhub/jwhub_docs_api.dart';
 import 'dart:io';
@@ -468,6 +469,7 @@ class _DocumentTileState extends State<DocumentTile> {
         }
 
         
+        if (NewWindow.available) items.add(getLinkNewWindowItem(_documentLink()));
         items.add(getDocumentFavoriteItem(publication, id, widget.title));
         items.add(getCollectionItem(() async => {
           'kind': 'link',

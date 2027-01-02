@@ -138,6 +138,11 @@ class _FeedBackPageState extends State<FeedBackPage> {
         onReset: () => setState(() => _searchText = ''),
         additionalActions: [
           IconTextButton(
+            icon: const Icon(JwIcons.plus),
+            text: i18n().action_add,
+            onPressed: (_) => showFeedbackFormDialog(context, service: _service, userId: _myId, isAdmin: _isAdmin),
+          ),
+          IconTextButton(
             icon: const Icon(JwIcons.arrows_up_down),
             text: i18n().feedback_sort,
             onPressed: _showSortMenu,
@@ -184,15 +189,6 @@ class _FeedBackPageState extends State<FeedBackPage> {
           final items = _applyFilters(all);
           return _buildScroll(context, all, items);
         },
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => showFeedbackFormDialog(
-          context,
-          service: _service,
-          userId: _myId,
-          isAdmin: _isAdmin,
-        ),
-        child: const Icon(JwIcons.plus),
       ),
     );
   }

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/features/video/widgets/inline_video_player.dart';
 import 'package:everary/shared/widgets/media_download_button.dart';
 import 'package:everary/app/shell/app_page.dart';
 import 'package:everary/app/shell/main_app_bar.dart';
@@ -20,13 +21,24 @@ import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
 
 /// Page d'une vidéo, comme JW Library : l'image avec son bouton lecture, le titre, puis la vidéo
 /// précédente et la suivante de la liste d'où l'on vient.
-class VideoDetailPage extends StatelessWidget {
+class VideoDetailPage extends StatefulWidget {
   final Media media;
   final List<Media> medias;
 
   const VideoDetailPage({super.key, required this.media, this.medias = const []});
 
-  void _play(BuildContext context) => media.showPlayer(context, medias: medias, playNow: true);
+  @override
+  State<VideoDetailPage> createState() => _VideoDetailPageState();
+}
+
+class _VideoDetailPageState extends State<VideoDetailPage> {
+  /// La vidéo a été lancée : le lecteur remplace l'image.
+  bool _playing = false;
+
+  Media get media => widget.media;
+  List<Media> get medias => widget.medias;
+
+  void _play() => setState(() => _playing = true);
 
   Future<void> _menu(BuildContext anchor) async {
     final box = anchor.findRenderObject() as RenderBox;
@@ -70,33 +82,35 @@ class VideoDetailPage extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.zero,
         children: [
-          // Image 16:9, jamais plus haute que 70 % de la fenêtre, sur fond noir
-          GestureDetector(
-            onTap: () => _play(context),
-            child: Container(
-              color: Colors.black,
-              alignment: Alignment.center,
-              child: ConstrainedBox(
-                constraints: BoxConstraints(maxHeight: screen.height * 0.7),
-                child: AspectRatio(
-                  aspectRatio: 16 / 9,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      ImageCachedWidget(imageUrl: image, icon: JwIcons.video, fit: BoxFit.cover),
-                      PositionedDirectional(
-                        start: 16,
-                        bottom: 16,
-                        child: Container(
-                          width: 80,
-                          height: 80,
-                          decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.6), borderRadius: BorderRadius.circular(4)),
-                          child: const Icon(JwIcons.play, color: AppColors.white, size: 36),
+          // Image 16:9, jamais plus haute que 70 % de la fenêtre, sur fond noir ; le lecteur prend sa place
+          Container(
+            color: Colors.black,
+            alignment: Alignment.center,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: screen.height * 0.7),
+              child: AspectRatio(
+                aspectRatio: 16 / 9,
+                child: _playing
+                    ? InlineVideoPlayer(media: media, onClose: () => setState(() => _playing = false))
+                    : GestureDetector(
+                        onTap: _play,
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            ImageCachedWidget(imageUrl: image, icon: JwIcons.video, fit: BoxFit.cover),
+                            PositionedDirectional(
+                              start: 16,
+                              bottom: 16,
+                              child: Container(
+                                width: 80,
+                                height: 80,
+                                decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.6), borderRadius: BorderRadius.circular(4)),
+                                child: const Icon(JwIcons.play, color: AppColors.white, size: 36),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                    ],
-                  ),
-                ),
               ),
             ),
           ),

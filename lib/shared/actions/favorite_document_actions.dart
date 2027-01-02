@@ -1,3 +1,4 @@
+import 'package:everary/app/services/system/new_window.dart';
 import 'dart:convert';
 
 import 'package:everary/core/logging/app_logger.dart';
@@ -145,6 +146,9 @@ List<PopupMenuEntry> favoriteDocumentMenuItems(BuildContext context, Map item) {
   final String title = favoriteDocumentTitle(item);
   final String languageSymbol = '${item['LanguageSymbol'] ?? ''}';
   return [
+    if (NewWindow.available && docId != null && languageSymbol.isNotEmpty)
+      getLinkNewWindowItem((keySymbol == 'jwdocs' ? jwDocsShareLink(docId, languageSymbol) : null) ??
+          JwOrgUri.document(wtlocale: languageSymbol, docid: docId, par: null).toString()),
     if (docId != null)
       AppPopupMenuItem(
         onTap: () => showBookmarkDialogForDocument(

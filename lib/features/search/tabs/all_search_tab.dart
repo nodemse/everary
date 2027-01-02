@@ -1,3 +1,5 @@
+import 'package:everary/app/services/system/new_window.dart';
+import 'package:everary/core/ui/app_fonts.dart';
 import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:everary/features/study/collections_page.dart';
 import 'dart:io';
@@ -138,7 +140,7 @@ class AllSearchTab extends StatelessWidget {
               child: Container(
                 width: 250,
                 decoration: BoxDecoration(
-                  color: isDark ? AppColors.grey292929 : AppColors.white,
+                  color: Theme.of(context).cardColor,
                   borderRadius: BorderRadius.circular(0),
                 ),
                 child: Padding(
@@ -166,7 +168,10 @@ class AllSearchTab extends StatelessWidget {
                       ),
                       TextHtmlWidget(
                         text: item['snippet'],
-                        style: baseTextStyle,
+                        style: baseTextStyle.copyWith(height: 1.4),
+                        isSearch: false,
+                        fontFamily: 'Wt-ClearText',
+                        fontFamilyFallback: kVerseFontFallback,
                         maxLines: 4,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -833,6 +838,7 @@ class AllSearchTab extends StatelessWidget {
                                       : (jwLink ?? wolLink);
                                   if (shareLink != null &&
                                       shareLink.isNotEmpty) {
+                                    if (NewWindow.available) menuItems.add(getLinkNewWindowItem(shareLink));
                                     menuItems.add(
                                       AppPopupMenuItem(
                                         child: Row(

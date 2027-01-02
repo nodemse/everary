@@ -1,3 +1,4 @@
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:everary/core/ui/icons.dart';
@@ -74,8 +75,8 @@ class _DotCalendarState extends State<DotCalendar> {
                         child: TextButton(onPressed: _pickDate, child: Text(localizations.formatMonthYear(_month))),
                       ),
                     ),
-                    IconButton(tooltip: localizations.previousMonthTooltip, onPressed: () => _move(-1), icon: const Icon(JwIcons.chevron_left)),
-                    IconButton(tooltip: localizations.nextMonthTooltip, onPressed: () => _move(1), icon: const Icon(JwIcons.chevron_right)),
+                    IconButton(tooltip: localizations.previousMonthTooltip, onPressed: () => _move(-1), icon: Icon(JwIcons.chevron_left, color: jwAccentFill(context))),
+                    IconButton(tooltip: localizations.nextMonthTooltip, onPressed: () => _move(1), icon: Icon(JwIcons.chevron_right, color: jwAccentFill(context))),
                   ],
                 ),
                 Row(

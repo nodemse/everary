@@ -1,3 +1,4 @@
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -67,7 +68,7 @@ class ResponsiveCategoriesWrapLayout extends StatelessWidget {
                       top: contentPadding + 12,
                       bottom: 12 + contentPadding,
                     ),
-                    child: Center(child: _button(iconData, text, onTap)),
+                    child: Center(child: _button(context, iconData, text, onTap)),
                   ),
                 ),
               SliverPadding(
@@ -99,11 +100,11 @@ class ResponsiveCategoriesWrapLayout extends StatelessWidget {
     );
   }
 
-  Widget _button(IconData icon, String label, VoidCallback? onPressed) => ElevatedButton.icon(
+  Widget _button(BuildContext context, IconData icon, String label, VoidCallback? onPressed) => ElevatedButton.icon(
     onPressed: onPressed,
     icon: Icon(icon, size: 23),
     style: ElevatedButton.styleFrom(
-      backgroundColor: AppColors.jwBlue,
+      backgroundColor: jwAccentFill(context),
       foregroundColor: AppColors.white,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s8, vertical: AppSpacing.s16),
       elevation: 0,

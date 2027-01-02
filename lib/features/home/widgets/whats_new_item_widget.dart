@@ -1,3 +1,4 @@
+import 'package:everary/app/services/system/new_window.dart';
 import 'package:everary/shared/widgets/download_status_line.dart';
 import 'package:everary/shared/widgets/media_duration_badge.dart';
 import 'package:everary/shared/widgets/item_menu.dart';
@@ -438,6 +439,14 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
         );
       }
 
+      if (NewWindow.available) {
+        menuItems.add(getLinkNewWindowItem(
+          _item.keySymbol != 'jwdocs' && docId != null
+              ? JwOrgUri.document(wtlocale: _item.languageSymbol, docid: docId, par: null).toString()
+              : _item.link,
+        ));
+      }
+
       menuItems.add(
         AppPopupMenuItem(
           child: Row(
@@ -485,6 +494,7 @@ class _WhatsNewItemWidgetState extends State<WhatsNewItemWidget> {
         getPubDownloadItem(context, publication),
         getPubLanguagesItem(context, i18n().label_languages_more, publication),
         getPubShareItem(context, publication),
+        if (NewWindow.available) getPubNewWindowItem(publication),
         if (HomeWidgetService().canPin) getPubAddToHomeItem(context, publication),
       ],
     );
@@ -745,7 +755,10 @@ class WhatsNewMediaItem extends StatelessWidget {
   final VoidCallback? onTap;
   final String? ago;
 
-  const WhatsNewMediaItem({super.key, required this.media, this.onTap, this.ago});
+  const WhatsNewMediaItem({super.key, required this.media, this.onTap, this.ago, this.fallbackImage});
+
+  /// Image à montrer quand le média n'en a pas.
+  final String? fallbackImage;
 
   @override
   Widget build(BuildContext context) {
@@ -767,6 +780,7 @@ class WhatsNewMediaItem extends StatelessWidget {
         media.images?.squareFullSizeImageUrl ??
         media.images?.wideImageUrl ??
         media.images?.wideFullSizeImageUrl ??
+        fallbackImage ??
         '';
 
     final DateTime? published = media.firstPublished;

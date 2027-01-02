@@ -1,3 +1,4 @@
+import 'package:everary/app/services/system/new_window.dart';
 import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
 import 'package:material_ui/material_ui.dart';
@@ -350,6 +351,7 @@ class PublicationsSearchTab extends StatelessWidget {
 
                                 
                                 return [
+                                  if (NewWindow.available && jwLink != null && jwLink.isNotEmpty) getLinkNewWindowItem(jwLink),
                                   AppPopupMenuItem(
                                     child: Row(
                                       children: [

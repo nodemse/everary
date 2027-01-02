@@ -344,11 +344,6 @@ Future<Bookmark?> showBookmarkDialog(BuildContext context, Publication publicati
               bookmarks.add(result!);
             });
 
-            if (publication.documentsManager != null) {
-              if (existingBookmark != null) publication.documentsManager!.removeBookmark(existingBookmark);
-              publication.documentsManager!.addBookmark(result);
-            }
-
             if (webViewController != null) {
               if (existingBookmark != null) {
                 webViewController.evaluateJavascript('removeBookmark(null, ${existingBookmark.blockIdentifier}, ${existingBookmark.slot})');

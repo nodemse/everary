@@ -704,7 +704,7 @@ Future<DateTime?> showMonthCalendarDialog(BuildContext context, DateTime initial
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   IconButton(
-                    icon: const Icon(JwIcons.chevron_left),
+                    icon: Icon(JwIcons.chevron_left, color: jwAccentFill(context)),
                     onPressed: () {
                       displayedMonth.value = DateTime(currentDisplayedMonth.year, currentDisplayedMonth.month - 1);
                     },
@@ -714,7 +714,7 @@ Future<DateTime?> showMonthCalendarDialog(BuildContext context, DateTime initial
                     style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                   ),
                   IconButton(
-                    icon: const Icon(JwIcons.chevron_right),
+                    icon: Icon(JwIcons.chevron_right, color: jwAccentFill(context)),
                     onPressed: () {
                       displayedMonth.value = DateTime(currentDisplayedMonth.year, currentDisplayedMonth.month + 1);
                     },

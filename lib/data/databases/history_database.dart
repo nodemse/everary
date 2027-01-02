@@ -37,7 +37,7 @@ class HistoryDatabase {
   /// détache `catalog` au milieu de la requête de l'autre.
   final Lock _catalogLock = Lock();
 
-  static const int _version = 3;
+  static const int _version = 4;
 
   Future<void> initialize() async {
     final historyFilePath = getHistoryDatabasePath();
@@ -56,6 +56,10 @@ class HistoryDatabase {
           }
           // v3 : historique des recherches
           if (oldVersion < 3) await _createSearchHistory(db);
+          // v4 : image des vidéos et des audios, pour « Consultés récemment »
+          if (oldVersion < 4) {
+            await db.execute('ALTER TABLE "History" ADD COLUMN "ImageUrl" TEXT');
+          }
         },
     );
   }
@@ -291,6 +295,14 @@ class HistoryDatabase {
     }
   }
 
+  /// Image d'une vidéo ou d'un audio, la plus adaptée à une vignette carrée.
+  static String? mediaImage(Media media) =>
+      media.imagePath ??
+      media.images?.squareImageUrl ??
+      media.images?.squareFullSizeImageUrl ??
+      media.images?.wideImageUrl ??
+      media.images?.wideFullSizeImageUrl;
+
   Future<void> insertVideo(Video video) async {
     String? keySymbol = video.keySymbol;
     int? track = video.track;
@@ -336,6 +348,7 @@ class HistoryDatabase {
         "History",
         {
           "NavigationBottomBarIndex": GlobalKeyService.mainPageKey.currentState!.currentNavigationBottomBarIndex.value,
+          "ImageUrl": mediaImage(video),
         },
         where: "HistoryId = ?",
         whereArgs: [existing.first["HistoryId"]],
@@ -350,6 +363,7 @@ class HistoryDatabase {
         "Track": track,
         "IssueTagNumber": issueTagNumber ?? 0,
         "MepsLanguageId": mepsLanguageId,
+        "ImageUrl": mediaImage(video),
         "Type": "video",
         "NavigationBottomBarIndex": GlobalKeyService.mainPageKey.currentState!.currentNavigationBottomBarIndex.value,
       });
@@ -403,6 +417,7 @@ class HistoryDatabase {
         "History",
         {
           "NavigationBottomBarIndex": GlobalKeyService.mainPageKey.currentState!.currentNavigationBottomBarIndex.value,
+          "ImageUrl": mediaImage(audio),
         },
         where: "HistoryId = ?",
         whereArgs: [existing.first["HistoryId"]],
@@ -418,6 +433,7 @@ class HistoryDatabase {
         "IssueTagNumber": issueTagNumber ?? 0,
         "MepsLanguageId": mepsLanguageId,
         "Type": "audio",
+        "ImageUrl": mediaImage(audio),
         "NavigationBottomBarIndex": GlobalKeyService.mainPageKey.currentState!.currentNavigationBottomBarIndex.value
       });
       changes.value++;
@@ -637,6 +653,7 @@ class HistoryDatabase {
           "Type" TEXT,
           "NavigationBottomBarIndex" INTEGER DEFAULT 0,
           "ArticleLink" TEXT,
+          "ImageUrl" TEXT,
           "ScrollPosition" INTEGER DEFAULT 0,
           "VisitCount" INTEGER DEFAULT 1,
           "LastVisited" TEXT DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))

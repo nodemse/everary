@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:everary/app/services/system/new_window.dart';
 import 'package:everary/core/ui/app_colors.dart';
 import 'package:everary/core/ui/icons.dart';
 import 'package:everary/data/models/media/audio.dart';
@@ -24,6 +25,7 @@ List<PopupMenuEntry> publicationMenuItems(BuildContext context, Publication publ
   getPubDownloadItem(context, publication),
   getPubLanguagesItem(context, i18n().label_languages_more, publication),
   getPubShareItem(context, publication),
+  if (NewWindow.available) getPubNewWindowItem(publication),
   if (HomeWidgetService().canPin) getPubAddToHomeItem(context, publication),
 ];
 
@@ -42,6 +44,7 @@ List<PopupMenuEntry> mediaMenuItems(BuildContext context, Media media, {String q
       getVideoLanguagesItem(context, media),
     ],
     getMediaShareItem(context, media),
+    if (NewWindow.available) getMediaNewWindowItem(media),
     if (HomeWidgetService().canPin) getMediaAddToHomeItem(context, media),
     if (media is Audio) ...[
       getAudioLyricsItem(context, media, query: query),

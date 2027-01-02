@@ -7585,4 +7585,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get let_add_verse => 'Add a verse';
+
+  @override
+  String get label_other_songs => 'Other songs';
 }

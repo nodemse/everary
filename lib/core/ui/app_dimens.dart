@@ -201,12 +201,11 @@ class AppDimensions {
 
   // Specific to the Daily Text widget
   static double dailyTextItemHeight() {
-     if (isLargeScreen()) {
-      return isDesktop() ? 146 : 170;
-    } 
-    else {
-      return 120; // hauteur fixe : la date et quatre lignes de verset
+    // Proportions de JW Library : la date, quatre lignes en italique et de l'air autour
+    if (isLargeScreen()) {
+      return isDesktop() ? 180 : 200;
     }
+    return 190;
   }
 
   /// Nouveau design : côté unique de tous les carrés (vignettes, icônes des listes).

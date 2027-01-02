@@ -185,7 +185,7 @@ class _SearchFieldWidgetState extends State<SearchFieldWidget> {
       );
     }
     return SuggestionDecoration(
-      color: Theme.of(context).brightness == Brightness.dark ? AppColors.grey121212 : AppColors.white,
+      color: Theme.of(context).scaffoldBackgroundColor,
     );
   }
 
@@ -387,7 +387,7 @@ SearchInputDecoration buildSearchInputDecoration(BuildContext context, ValueNoti
     hint: Text(i18n().action_search, style: TextStyle(fontSize: 16, color: JwDesignColors.forBrightness(Theme.of(context).brightness).textSubdued)),
     // height: 1.25 → ligne de 20 px, pour que la hauteur du champ soit prévisible (voir contentPadding)
     searchStyle: TextStyle(fontSize: 16, height: 1.25, color: JwDesignColors.forBrightness(Theme.of(context).brightness).text),
-    fillColor: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF121212) : Colors.white,
+    fillColor: Theme.of(context).scaffoldBackgroundColor,
     filled: true,
     isDense: true,
     visualDensity: VisualDensity.compact,

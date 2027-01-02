@@ -1,3 +1,4 @@
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -113,9 +114,9 @@ class _MeetingsSectionState extends State<MeetingsSection> {
                   ],
                 ),
               ),
-              IconButton(icon: const Icon(JwIcons.chevron_left), onPressed: () => _show(DateTime(_date.year, _date.month, _date.day - 7))),
-              IconButton(icon: const Icon(JwIcons.calendar), onPressed: _pickDate),
-              IconButton(icon: const Icon(JwIcons.chevron_right), onPressed: () => _show(DateTime(_date.year, _date.month, _date.day + 7))),
+              IconButton(icon: Icon(JwIcons.chevron_left, color: jwAccentFill(context)), onPressed: () => _show(DateTime(_date.year, _date.month, _date.day - 7))),
+              IconButton(icon: Icon(JwIcons.calendar, color: jwAccentFill(context)), onPressed: _pickDate),
+              IconButton(icon: Icon(JwIcons.chevron_right, color: jwAccentFill(context)), onPressed: () => _show(DateTime(_date.year, _date.month, _date.day + 7))),
             ],
           ),
           for (final meeting in _meetings)

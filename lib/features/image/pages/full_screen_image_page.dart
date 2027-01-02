@@ -1,3 +1,4 @@
+import 'package:everary/features/video/widgets/inline_video_player.dart';
 import 'package:everary/features/study/collections_page.dart';
 import 'dart:convert';
 import 'package:everary/features/widgets/services/home_widget_service.dart';
@@ -104,6 +105,10 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
 
   // Média du mediator par index (évite de refaire la requête à chaque rebuild : galerie, miniatures, appbar)
   final Map<int, Future<Media?>> _videoFutures = {};
+
+  /// Vidéo en cours de lecture dans la visionneuse (son index et son média).
+  int? _playingIndex;
+  Media? _playingMedia;
 
   Future<Media?> _getVideo(int index) => _videoFutures.putIfAbsent(index, () {
     final m = _multimedias[index];
@@ -358,6 +363,7 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
         _currentIndex = newIndex < 0 ? 0 : newIndex;
         // Ces caches sont indexés par position
         _videoFutures.clear();
+        _playingIndex = null;
         _captionHtmls.clear();
         _captionFullHtmls.clear();
       }
@@ -650,6 +656,22 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
                   bool isVideo = multimedia.mimeType == 'video/mp4';
 
                   if (isVideo) {
+                    // Lancée : la vidéo se lit à la place de son image
+                    if (_playingIndex == index && _playingMedia != null) {
+                      return PhotoViewGalleryPageOptions.customChild(
+                        disableGestures: true,
+                        child: Center(
+                          child: AspectRatio(
+                            aspectRatio: 16 / 9,
+                            child: InlineVideoPlayer(
+                              key: ValueKey('video-$index'),
+                              media: _playingMedia!,
+                              onClose: () => setState(() => _playingIndex = null),
+                            ),
+                          ),
+                        ),
+                      );
+                    }
                     return PhotoViewGalleryPageOptions.customChild(
                       disableGestures: true,
                       child: FutureBuilder<Media?>(
@@ -663,16 +685,17 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
 
                           return GestureDetector(
                             onTap: () async {
-                              if (video != null) {
-                                video.showPlayer(context);
-                              } else {
-                                Video? fetchedVideo =
-                                    await JwApi.fetchVideoFromMultimedia(
-                                      m: multimedia,
-                                    );
-                                if (fetchedVideo != null) {
-                                  fetchedVideo.showPlayer(context);
-                                } else {
+                              final Media? found = video ??
+                                  await JwApi.fetchVideoFromMultimedia(
+                                    m: multimedia,
+                                  );
+                              if (!mounted) return;
+                              if (found != null) {
+                                setState(() {
+                                  _playingMedia = found;
+                                  _playingIndex = index;
+                                });
+                              } else if (context.mounted) {
                                   showImportMedia(
                                     context,
                                     keySymbol: multimedia.keySymbol,
@@ -685,7 +708,6 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
                                             ?.mepsLanguage
                                             .languageId,
                                   );
-                                }
                               }
                             },
                             child: Stack(
@@ -788,6 +810,7 @@ class _FullScreenImagePageState extends State<FullScreenImagePage> {
                 onPageChanged: (index) {
                   setState(() {
                     _currentIndex = index;
+                    _playingIndex = null;
                     _descriptionVisible.value = false;
                   });
                   _scrollToCurrentIndex();

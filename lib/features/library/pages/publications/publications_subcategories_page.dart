@@ -155,7 +155,7 @@ class _PublicationSubcategoriesPageState extends State<PublicationSubcategoriesP
   List<Widget> _getTiles(bool isDark) {
     if (_tiles != null && _tilesDark == isDark) return _tiles!;
 
-    final Color background = isDark ? AppColors.grey292929 : AppColors.white;
+    final Color background = Theme.of(context).cardColor;
     final Color textColor = isDark ? AppColors.white : Colors.grey[800]!;
     final IconData icon = widget.category.icon;
 

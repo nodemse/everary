@@ -1,3 +1,4 @@
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/shared/widgets/app_tab_bar.dart';
 import 'package:everary/features/pdf/pdf_import.dart';
 import 'package:everary/features/jwhub/jwhub_publication.dart';
@@ -938,7 +939,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
                   width: itemSize,
                   height: itemSize,
                   child: Material(
-                    color: AppColors.jwBlue,
+                    color: jwAccentFill(context),
                     child: InkWell(
                       onTap: () => widget.onDocumentSelected != null
                           ? widget.onDocumentSelected!(item.mepsDocumentId)
@@ -975,7 +976,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
     );
     // En Bible, la barre reste en haut : elle porte le fond de page
     return isBible
-        ? ColoredBox(color: EveraryThemes.pageBackground(context, isDark ? AppColors.grey121212 : AppColors.white), child: bar)
+        ? ColoredBox(color: Theme.of(context).scaffoldBackgroundColor, child: bar)
         : bar;
   }
 
@@ -1547,7 +1548,7 @@ class PublicationMenuPageState extends State<PublicationMenuPage>
                   onPressed: (anchorContext) =>
                       showPublicationShareDialog(context, widget.publication),
                 ),
-                if (IconTextButton.canOpenWindow) IconTextButton.newWindow(),
+                if (IconTextButton.canOpenWindow) IconTextButton.newWindow(link: widget.publication.shareLink(hide: true)),
                 IconTextButton(
                   inMenu: true,
                   dividerBefore: true,

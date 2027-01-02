@@ -1,3 +1,4 @@
+import 'package:everary/app/services/system/new_window.dart';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -187,16 +188,16 @@ class IconTextButton {
   /// Rang dans le menu ⋯ (les égalités gardent l'ordre de la page).
   final int menuOrder;
 
-  /// « Nouvelle fenêtre » : une seconde instance de l'application (Windows, voir windows/runner/main.cpp).
-  static bool get canOpenWindow => !kIsWeb && Platform.isWindows;
+  /// « Nouvelle fenêtre » (Windows et Android). [link] : lien jw.org de l'élément à y ouvrir.
+  static bool get canOpenWindow => NewWindow.available;
 
-  static IconTextButton newWindow({int menuOrder = 100, bool dividerBefore = false}) => IconTextButton(
+  static IconTextButton newWindow({int menuOrder = 100, bool dividerBefore = false, String? link}) => IconTextButton(
         inMenu: true,
         menuOrder: menuOrder,
         dividerBefore: dividerBefore,
         text: 'Nouvelle fenêtre',
         icon: const Icon(JwIcons.square_arrow_up_right),
-        onPressed: (_) => Process.start(Platform.resolvedExecutable, const ['--new-window'], mode: ProcessStartMode.detached),
+        onPressed: (_) => NewWindow.open(link),
       );
 
   const IconTextButton({

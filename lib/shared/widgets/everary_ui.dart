@@ -63,10 +63,14 @@ class EveraryPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppPage(
-      appBar: MainAppBar(title: title, subTitle: subTitle, actions: actions),
-      floatingActionButton: onAdd == null
-          ? null
-          : FloatingActionButton(heroTag: null, onPressed: onAdd, child: Icon(addIcon)),
+      appBar: MainAppBar(
+        title: title,
+        subTitle: subTitle,
+        actions: [
+          if (onAdd != null) IconTextButton(icon: Icon(addIcon), text: i18n().action_add, onPressed: (_) => onAdd!()),
+          ...actions,
+        ],
+      ),
       body: CenteredMaxWidth(maxWidth: maxWidth, child: body),
     );
   }

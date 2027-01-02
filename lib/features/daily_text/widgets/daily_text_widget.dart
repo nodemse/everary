@@ -19,6 +19,10 @@ import 'package:everary/shared/widgets/skeleton_widgets.dart';
 class DailyTextWidget extends StatelessWidget {
   const DailyTextWidget({super.key});
 
+  /// Hauteur fixe, agrandie seulement avec la taille de police du système.
+  static double _height(BuildContext context) =>
+      AppDimensions.dailyTextItemHeight() * (MediaQuery.textScalerOf(context).scale(17) / 17).clamp(1.0, 1.6);
+
   @override
   Widget build(BuildContext context) {
     // Le skeleton est géré ICI (comme WhatsNewSection) : HomeContent n'a rien à savoir.
@@ -26,7 +30,7 @@ class DailyTextWidget extends StatelessWidget {
       valueListenable: debugForceSkeletons,
       builder: (context, force, _) =>
           force
-              ? _buildLoading(context, AppDimensions.dailyTextItemHeight())
+              ? _buildLoading(context, _height(context))
               : _buildContent(context),
     );
   }
@@ -35,7 +39,7 @@ class DailyTextWidget extends StatelessWidget {
     return ValueListenableBuilder<Publication?>(
       valueListenable: AppDataService().dailyTextPublication,
       builder: (context, pub, _) {
-        final double dailyTextItemHeight = AppDimensions.dailyTextItemHeight();
+        final double dailyTextItemHeight = _height(context);
 
         if (pub == null) {
           // Le catalogue n'est pas encore lu : on affiche le texte du jour mis en cache
@@ -76,7 +80,7 @@ class DailyTextWidget extends StatelessWidget {
       width: double.infinity,
       height: height,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s2),
-      color: EveraryThemes.pageBackground(context, Theme.of(context).brightness == Brightness.dark ? AppColors.grey121212 : AppColors.white),
+      color: Theme.of(context).scaffoldBackgroundColor,
       child: const Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -96,7 +100,7 @@ class DailyTextWidget extends StatelessWidget {
       width: double.infinity,
       height: height,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s2),
-      color: EveraryThemes.pageBackground(context, Theme.of(context).brightness == Brightness.dark ? AppColors.grey121212 : AppColors.white),
+      color: Theme.of(context).scaffoldBackgroundColor,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -130,7 +134,7 @@ class DailyTextWidget extends StatelessWidget {
         width: double.infinity,
         height: height,
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s2),
-        color: EveraryThemes.pageBackground(context, isDark ? AppColors.grey121212 : AppColors.white),
+        color: Theme.of(context).scaffoldBackgroundColor,
         child: Stack(
           alignment: Alignment.center,
           clipBehavior: Clip.none,
@@ -150,7 +154,7 @@ class DailyTextWidget extends StatelessWidget {
                           color: Theme.of(context).primaryColor,
                         ),
                       ),
-                const SizedBox(height: AppSpacing.s4),
+                const SizedBox(height: AppSpacing.s12),
                 isDownloaded
                     ? htmlText.isEmpty
                     ? const Padding(
@@ -161,13 +165,13 @@ class DailyTextWidget extends StatelessWidget {
                   htmlText,
                   maxLines: 4,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 17, height: 1.2, fontFamily: 'Wt-ClearText-Italic', fontFamilyFallback: kVerseFontFallback, color: isDark ? AppColors.white : AppColors.black)
+                  style: TextStyle(fontSize: 18, height: 1.3, fontFamily: 'Wt-ClearText-Italic', fontFamilyFallback: kVerseFontFallback, color: isDark ? AppColors.white : AppColors.black)
                 )
                     : Text(
                   i18n().message_download_daily_text(
                       DateFormat('yyyy').format(now)),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 17, height: 1.2),
+                  style: const TextStyle(fontSize: 18, height: 1.3),
                 ),
               ],
             ),
@@ -225,7 +229,7 @@ class _WelcomeSection extends StatelessWidget {
     return Container(
       width: double.infinity,
       height: dailyTextItemHeight,
-      color: EveraryThemes.pageBackground(context, Theme.of(context).brightness == Brightness.dark ? AppColors.grey121212 : AppColors.white),
+      color: Theme.of(context).scaffoldBackgroundColor,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s2),
       alignment: Alignment.center,
       child: Column(

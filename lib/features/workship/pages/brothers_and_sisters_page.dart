@@ -491,6 +491,7 @@ class _BrothersAndSistersPageState extends State<BrothersAndSistersPage> {
           ? MainAppBar(
               title: i18n().people_selected_count(_selectedIds.length),
               actions: [
+                IconTextButton(icon: const Icon(JwIcons.trash), text: '${i18n().action_delete} (${_selectedIds.length})', onPressed: (_) => _deleteSelected()),
                 IconTextButton(
                   icon: Icon(allSelected ? JwIcons.x_circle : JwIcons.checklist),
                   onPressed: (context) => allSelected ? _clearSelection() : _selectAll(),
@@ -504,6 +505,11 @@ class _BrothersAndSistersPageState extends State<BrothersAndSistersPage> {
           : MainAppBar(
               title: i18n().action_brothers_and_sisters,
               actions: [
+                IconTextButton(
+                  icon: const Icon(JwIcons.plus),
+                  text: i18n().action_add,
+                  onPressed: (_) => supportsDeviceContacts() ? _showAddOptions() : _addManually(),
+                ),
                 IconTextButton(
                   text: i18n().map_title,
                   icon: const Icon(JwIcons.globe_lands),
@@ -520,24 +526,6 @@ class _BrothersAndSistersPageState extends State<BrothersAndSistersPage> {
                   onPressed: (context) => _showSortFilterSheet(),
                 ),
               ],
-            ),
-      floatingActionButton: _isSelectionMode
-          ? FloatingActionButton.extended(
-              onPressed: _deleteSelected,
-              backgroundColor: theme.colorScheme.error,
-              foregroundColor: theme.colorScheme.onError,
-              icon: const Icon(JwIcons.trash),
-              label: Text('${i18n().action_delete} (${_selectedIds.length})'),
-            )
-          : FloatingActionButton(
-              onPressed: () {
-                if (supportsDeviceContacts()) {
-                  _showAddOptions();
-                } else {
-                  _addManually();
-                }
-              },
-              child: const Icon(JwIcons.plus),
             ),
       body: Center(
         child: ConstrainedBox(

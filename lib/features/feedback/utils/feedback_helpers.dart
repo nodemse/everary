@@ -63,7 +63,7 @@ DateTime asDate(dynamic v) =>
 bool isDarkMode(BuildContext context) => Theme.of(context).brightness == Brightness.dark;
 
 Color feedbackCardColor(BuildContext context) =>
-    isDarkMode(context) ? AppColors.grey292929 : AppColors.white;
+    Theme.of(context).cardColor;
 
 Color feedbackBackgroundColor(BuildContext context) =>
     isDarkMode(context) ? AppColors.grey121212 : Colors.grey.shade100;

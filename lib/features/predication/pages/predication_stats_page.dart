@@ -1,3 +1,5 @@
+import 'package:everary/core/ui/jw_design_theme.dart';
+import 'package:everary/features/home/widgets/home_section_title.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart'; // Assurez-vous que intl est bien importé
 
@@ -134,34 +136,25 @@ class _PredicationStatsPageState extends State<PredicationStatsPage> {
     );
   }
 
+  /// Une rubrique, à plat comme le reste de l'application : titre, lignes, puis un filet.
   Widget _card(BuildContext context,
       {required IconData icon, required String title, required List<Widget> children, Widget? trailing}) {
-    final primary = Theme.of(context).primaryColor;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.s16),
-      decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E1E1E) : Colors.white,
-        borderRadius: BorderRadius.circular(AppRadius.r10),
-        border: Border.all(color: Colors.grey.withValues(alpha: 0.25)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(icon, color: primary, size: 22),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
-              ),
-              ?trailing,
-            ],
-          ),
-          const SizedBox(height: 12),
-          ...children,
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Icon(icon, color: jwAccentFill(context), size: 22),
+            const SizedBox(width: AppSpacing.s12),
+            Expanded(child: Text(title, style: tabSectionTitleStyle(context))),
+            ?trailing,
+          ],
+        ),
+        const SizedBox(height: AppSpacing.s12),
+        ...children,
+        const SizedBox(height: AppSpacing.s8),
+        const Divider(),
+      ],
     );
   }
 

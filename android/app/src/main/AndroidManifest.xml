@@ -44,6 +44,20 @@
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:usesCleartextTraffic="true">
+        <!-- « Nouvelle fenêtre » : autant de fenêtres que voulu, chacune dans les applications récentes -->
+        <activity
+            android:name=".WindowActivity"
+            android:exported="false"
+            android:documentLaunchMode="always"
+            android:taskAffinity="app.nodemse.everary.window"
+            android:resizeableActivity="true"
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustNothing">
+            <meta-data android:name="io.flutter.embedding.android.NormalTheme" android:resource="@style/NormalTheme" />
+            <meta-data android:name="flutter_deeplinking_enabled" android:value="false" />
+        </activity>
         <activity
             android:name=".MainActivity"
             android:exported="true"

@@ -504,7 +504,7 @@ class _SubtitlesPageState extends State<SubtitlesPage>
 
     return AppPage(
       isWebview: true,
-      backgroundColor: EveraryThemes.pageBackground(context, isDarkMode ? AppColors.grey121212 : AppColors.white),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Stack(
         children: [
           Padding(

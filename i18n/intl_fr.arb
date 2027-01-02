@@ -2562,5 +2562,6 @@
   "@fb_to_test_body": {"placeholders": {"title": {"type": "String"}}},
   "search_history_remove": "Retirer cette recherche de l'historique ?",
   "let_show_recipient": "Indiquer un destinataire",
-  "let_add_verse": "Ajouter un verset"
+  "let_add_verse": "Ajouter un verset",
+  "label_other_songs": "Autres cantiques"
 }

@@ -1,4 +1,14 @@
+import 'package:everary/app/services/system/new_window.dart';
+import 'package:everary/core/uri/jworg_uri.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:everary/core/ui/app_fonts.dart';
+import 'package:everary/core/ui/icons.dart';
+import 'package:everary/i18n/i18n.dart';
+import 'package:everary/shared/widgets/app_popup_menu_item.dart';
+import 'package:everary/shared/widgets/everary_ui.dart';
+import 'package:everary/shared/widgets/item_menu.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 import 'package:everary/app/services/config/settings_service.dart';
@@ -68,7 +78,7 @@ class BibleSearchTab extends StatelessWidget {
                       delegate: SliverChildBuilderDelegate(
                         (context, index) => Padding(
                           padding: const EdgeInsets.symmetric(
-                            vertical: AppSpacing.s2,
+                            vertical: 0,
                           ),
                           child: _buildVerseItem(context, results[index]),
                         ),
@@ -88,85 +98,100 @@ class BibleSearchTab extends StatelessWidget {
     final Color linkColor = isDark
         ? AppColors.linkBlueDark
         : AppColors.linkBlueLight;
-    final TextStyle baseTextStyle = TextStyle(
-      fontSize: 16.5,
-      fontFamily: 'NotoSans',
-      height: 1.3,
+    final TextStyle verseStyle = TextStyle(
+      fontSize: 17,
+      fontFamily: 'Wt-ClearText',
+      fontFamilyFallback: kVerseFontFallback,
+      height: 1.45,
       color: isDark ? AppColors.white : AppColors.black,
     );
+    final String language = EverarySettings().libraryLanguage.value.symbol;
+    final Publication? bible = PublicationRepository()
+        .getAllDownloadedPublications()
+        .where((pub) => pub.category.id == 1 && pub.mepsLanguage.symbol == language)
+        .fold<Publication?>(null, (latest, pub) => latest == null || pub.year > latest.year ? pub : latest);
+    final String plain = '${item['title']}\n${item['snippet']}'.replaceAll(RegExp(r'<[^>]*>'), '').replaceAll('&nbsp;', ' ');
 
-    return GestureDetector(
-      onTap: () async {
-        final itemString = item['lank'] as String;
-        final verseReference = parseBibleSearchLank(itemString);
-        if (verseReference == null) {
-          AppLogger.logger.w(
-            'Identifiant de verset invalide dans les résultats bibliques : $itemString',
-          );
-          return;
-        }
+    final reference = parseBibleSearchLank(item['lank'] as String);
 
-        final (bookNumber, chapterNumber, verseNumber) = verseReference;
+    void open() {
+      final itemString = item['lank'] as String;
+      final verseReference = parseBibleSearchLank(itemString);
+      if (verseReference == null) {
+        AppLogger.logger.w('Identifiant de verset invalide dans les résultats bibliques : $itemString');
+        return;
+      }
+      final (bookNumber, chapterNumber, verseNumber) = verseReference;
+      showChapterView(
+        context,
+        bible?.keySymbol ?? 'nwtsty',
+        EverarySettings().libraryLanguage.value.languageId,
+        bookNumber,
+        chapterNumber,
+        firstVerseNumber: verseNumber,
+        lastVerseNumber: verseNumber,
+        wordsSelected: model.query.split(' '),
+      );
+    }
 
-        final publications = PublicationRepository()
-            .getAllDownloadedPublications()
-            .where(
-              (pub) =>
-                  pub.category.id == 1 &&
-                  pub.mepsLanguage.symbol ==
-                      EverarySettings().libraryLanguage.value.symbol,
-            )
-            .toList();
-
-        final Publication? latestBible = publications.isEmpty
-            ? null
-            : publications.reduce((a, b) => a.year > b.year ? a : b);
-
-        final List<String> wordsSelected = model.query.split(' ');
-
-        showChapterView(
-          context,
-          latestBible?.keySymbol ?? 'nwtsty',
-          EverarySettings().libraryLanguage.value.languageId,
-          bookNumber,
-          chapterNumber,
-          firstVerseNumber: verseNumber,
-          lastVerseNumber: verseNumber,
-          wordsSelected: wordsSelected,
-        );
-      },
-      child: Card(
-        color: isDark ? AppColors.grey292929 : AppColors.white,
-        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
-        margin: const EdgeInsets.symmetric(vertical: 0),
-        elevation: 0,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(13, 8, 4, 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: TextHtmlWidget(
-                      text: item['title'],
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 17,
-                        color: linkColor,
+    // Comme JW Library : sans carte, la Bible en gris, la référence en bleu, le verset en dessous
+    return InkWell(
+      onTap: open,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.s12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (bible != null)
+                        Text(
+                          bible.getShortTitle(),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(fontSize: 14, color: subduedColor(context)),
+                        ),
+                      TextHtmlWidget(
+                        text: item['title'],
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        isSearch: false,
+                        style: TextStyle(fontSize: 16, color: linkColor),
                       ),
-                    ),
+                    ],
                   ),
-                  const SizedBox(width: AppSpacing.s8),
-                ],
-              ),
-              TextHtmlWidget(text: item['snippet'], style: baseTextStyle),
-            ],
-          ),
+                ),
+                ItemMenuButton(
+                  compact: true,
+                  itemBuilder: (context) => [
+                    if (NewWindow.available && reference != null)
+                      getLinkNewWindowItem(JwOrgUri.bibleChapter(
+                        wtlocale: language,
+                        pub: bible?.keySymbol ?? 'nwtsty',
+                        bible: '${reference.$1.toString().padLeft(2, '0')}${reference.$2.toString().padLeft(3, '0')}${reference.$3.toString().padLeft(3, '0')}',
+                      ).toString()),
+                    appPopupMenuItem<String>(icon: JwIcons.bible, title: i18n().action_open, onTap: open),
+                    appPopupMenuItem<String>(icon: JwIcons.document_stack, title: i18n().action_copy, onTap: () => Clipboard.setData(ClipboardData(text: plain))),
+                    appPopupMenuItem<String>(icon: JwIcons.share, title: i18n().action_share, onTap: () => SharePlus.instance.share(ShareParams(text: plain))),
+                  ],
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.s8),
+            TextHtmlWidget(
+              text: item['snippet'],
+              style: verseStyle,
+              isSearch: false,
+              fontFamily: 'Wt-ClearText',
+              fontFamilyFallback: kVerseFontFallback,
+            ),
+          ],
         ),
       ),
     );

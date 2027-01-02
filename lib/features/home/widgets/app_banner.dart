@@ -121,6 +121,9 @@ class AppBannerState extends State<AppBanner> {
 
     final (background, foreground) = _bannerColors(context);
 
+    // Proportions de JW Library : 64 px de haut, texte normal aligné au début, sur deux lignes
+    final double height = 64 * math.max(1.0, MediaQuery.textScalerOf(context).scale(14) / 14);
+
     return GestureDetector(
       key: const ValueKey('active_banner'),
       onTap: () {
@@ -128,53 +131,46 @@ class AppBannerState extends State<AppBanner> {
       },
       child: Container(
         color: background,
-        height: 48,
+        height: height,
         alignment: Alignment.center,
         child: Container(
-        constraints: const BoxConstraints(maxWidth: kMaxMenuItemWidth),
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s24),
-        child: Row(
-          children: [
-            Expanded(
-              child: PageView.builder(
-                controller: _pageController,
-                scrollDirection: Axis.vertical,
-                itemCount: alerts.length,
-                onPageChanged: (index) => _currentPage.value = index,
-                itemBuilder: (context, index) {
-                  final alert = alerts[index];
-                  return Center(
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: TextHtmlWidget(
-                            text: alert['title'] ?? '',
-                            style: TextStyle(color: foreground, fontSize: 14),
-                            textAlign: TextAlign.center,
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 2,
-                            isSearch: false,
-                          ),
-                        ),
-                      ],
+          constraints: const BoxConstraints(maxWidth: kMaxMenuItemWidth),
+          padding: const EdgeInsetsDirectional.only(start: 29, end: 29),
+          child: Row(
+            children: [
+              Expanded(
+                child: PageView.builder(
+                  controller: _pageController,
+                  scrollDirection: Axis.vertical,
+                  itemCount: alerts.length,
+                  onPageChanged: (index) => _currentPage.value = index,
+                  itemBuilder: (context, index) => Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextHtmlWidget(
+                      // Sans gras, comme JW Library
+                      text: (alerts[index]['title'] ?? '').toString().replaceAll(RegExp(r'</?(strong|b)\b[^>]*>'), ''),
+                      style: TextStyle(color: foreground, fontSize: 14, height: 1.4),
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 2,
+                      isSearch: false,
                     ),
-                  );
-                },
-              ),
-            ),
-            const SizedBox(width: AppSpacing.s8),
-            if (alerts.length > 1)
-              ValueListenableBuilder(
-                valueListenable: _currentPage,
-                builder: (context, currentPage, _) => Text(
-                  i18n().label_breaking_news_count(_currentPage.value + 1, alerts.length),
-                  style: TextStyle(color: foreground, fontSize: 12),
+                  ),
                 ),
-              ),  
-            const SizedBox(width: AppSpacing.s8),
-            Icon(JwIcons.chevron_right, color: foreground, size: 18),
-          ],
-        ),
+              ),
+              if (alerts.length > 1) ...[
+                const SizedBox(width: AppSpacing.s12),
+                ValueListenableBuilder(
+                  valueListenable: _currentPage,
+                  builder: (context, currentPage, _) => Text(
+                    i18n().label_breaking_news_count(_currentPage.value + 1, alerts.length),
+                    style: TextStyle(color: foreground, fontSize: 12),
+                  ),
+                ),
+              ],
+              const SizedBox(width: AppSpacing.s16),
+              Icon(JwIcons.chevron_right, color: foreground, size: 18),
+            ],
+          ),
         ),
       ),
     );
@@ -200,8 +196,8 @@ class _AppMessageBanner extends StatelessWidget {
                   onTap: banner.hasContent ? () => AppConfigService().showMessageHtml(context, banner.title, banner.content) : null,
                   child: Container(
                     width: double.infinity,
-                    constraints: const BoxConstraints(minHeight: 50),
-                    padding: EdgeInsets.symmetric(horizontal: math.max(AppSpacing.s24, (MediaQuery.sizeOf(context).width - kMaxMenuItemWidth) / 2), vertical: AppSpacing.s6),
+                    constraints: const BoxConstraints(minHeight: 64),
+                    padding: EdgeInsets.symmetric(horizontal: math.max(29.0, (MediaQuery.sizeOf(context).width - kMaxMenuItemWidth) / 2), vertical: AppSpacing.s6),
                     decoration: BoxDecoration(
                       color: background,
                       border: Border(bottom: BorderSide(color: Theme.of(context).dividerColor)),
@@ -211,8 +207,7 @@ class _AppMessageBanner extends StatelessWidget {
                         Expanded(
                           child: TextHtmlWidget(
                             text: banner.title,
-                            style: TextStyle(color: foreground, fontSize: 14),
-                            textAlign: TextAlign.center,
+                            style: TextStyle(color: foreground, fontSize: 14, height: 1.4),
                             overflow: TextOverflow.ellipsis,
                             maxLines: 2,
                             isSearch: false,

@@ -7550,4 +7550,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get let_add_verse => 'إضافة آية';
+
+  @override
+  String get label_other_songs => 'ترانيم أخرى';
 }

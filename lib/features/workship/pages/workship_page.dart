@@ -439,7 +439,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
             },
           ),
           IconTextButton(
-            icon: const Icon(JwIcons.calendar_week),
+            icon: Icon(JwIcons.calendar_week, color: jwAccentFill(context)),
             inMenu: widget.fromHome,
             text: i18n().label_select_a_week,
             onPressed: (anchorContext) async {
@@ -497,7 +497,7 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
           ),
           IconTextButton(
             text: i18n().action_meeting_management,
-            icon: const Icon(JwIcons.calendar),
+            icon: Icon(JwIcons.calendar, color: jwAccentFill(context)),
             inMenu: widget.fromHome,
             onPressed: (anchorContext) {},
           ),
@@ -529,14 +529,14 @@ class WorkShipPageState extends State<WorkShipPage> with TickerProviderStateMixi
           // 3. Le TabBar est injecté ici pour qu'il scrolle avec le contenu
           if (!hasAssemblies) SliverToBoxAdapter(
             child: Container(
-              color: EveraryThemes.pageBackground(context, isDark ? AppColors.grey121212 : AppColors.white),
+              color: Theme.of(context).scaffoldBackgroundColor,
               child: tabBarWidget,
             ),
           ),
           
           if (tab == 0) PinnedHeaderSliver(
             child: Material(
-              color: EveraryThemes.pageBackground(context, isDark ? AppColors.grey121212 : AppColors.white),
+              color: Theme.of(context).scaffoldBackgroundColor,
               child: Center(
                 child: ConstrainedBox(
                   constraints: BoxConstraints(maxWidth: kMaxMenuItemWidth),

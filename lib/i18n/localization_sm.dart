@@ -7654,4 +7654,7 @@ class AppLocalizationsSm extends AppLocalizations {
 
   @override
   String get let_add_verse => 'Ajouter un verset';
+
+  @override
+  String get label_other_songs => 'Autres cantiques';
 }

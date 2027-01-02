@@ -1,3 +1,4 @@
+import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_contacts/flutter_contacts.dart' show Contact;
 
@@ -105,19 +106,11 @@ class _ContactMultiPickerPageState extends State<ContactMultiPickerPage> {
     return AppPage(
       appBar: MainAppBar(
         title: widget.singleSelection ? i18n().people_search_contact : i18n().people_import_contacts,
+        actions: [
+          if (!widget.singleSelection && _selectedIds.isNotEmpty)
+            IconTextButton(icon: const Icon(JwIcons.check), text: 'Importer (${_selectedIds.length})', onPressed: (_) => _confirm()),
+        ],
       ),
-      floatingActionButton: !widget.singleSelection && _selectedIds.isNotEmpty
-      ? FloatingActionButton.extended(
-          onPressed: _confirm,
-          shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(AppRadius.r16)),
-          ),
-          label: Text(
-            'IMPORTER (${_selectedIds.length})',
-            style: const TextStyle(color: AppColors.white),
-          ),
-        )
-      : null,
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: kMaxMenuItemWidth),

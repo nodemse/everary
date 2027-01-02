@@ -1,3 +1,4 @@
+import 'package:everary/app/services/system/new_window.dart';
 import 'package:everary/shared/widgets/item_menu.dart';
 import 'dart:io';
 
@@ -273,6 +274,11 @@ class _WolSearchTabState extends State<WolSearchTab> {
                       );
                     }
 
+                    if (NewWindow.available && pub != null && docId != -1) {
+                      menuItems.add(getLinkNewWindowItem(
+                        JwOrgUri.document(wtlocale: pub.mepsLanguage.symbol, docid: docId, par: null).toString(),
+                      ));
+                    }
                     return menuItems;
                   },)
               ),

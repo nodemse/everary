@@ -307,7 +307,7 @@ class _SearchPageState extends State<SearchPage> with TickerProviderStateMixin {
 
           // ── Onglets : mêmes bornes (largeur max + padding) que la barre de recherche ──
           Material(
-            color: EveraryThemes.pageBackground(context, isDark ? AppColors.grey121212 : AppColors.white),
+            color: Theme.of(context).scaffoldBackgroundColor,
             child: _constrained(
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: contentPadding),
@@ -407,7 +407,7 @@ class _ResultsSearchBarState extends State<_ResultsSearchBar> {
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final Color borderColor = isDark ? AppColors.grey5B5B5B : AppColors.greyC0C0C0;
-    final Color fillColor = isDark ? AppColors.grey121212 : AppColors.white;
+    final Color fillColor = Theme.of(context).scaffoldBackgroundColor;
     const double height = 40;
     final Radius radius = Radius.circular(AppRadius.r4);
 

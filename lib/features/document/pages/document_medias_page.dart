@@ -1,4 +1,6 @@
-import 'package:everary/shared/widgets/media_duration_badge.dart';
+import 'dart:io' hide Platform;
+import 'package:everary/features/home/widgets/home_section_title.dart';
+import 'package:everary/shared/widgets/download_status_line.dart';
 import 'package:everary/shared/widgets/item_menu.dart';
 import 'dart:core';
 
@@ -14,7 +16,6 @@ import 'package:everary/core/api/jw_api.dart';
 import 'package:everary/core/logging/app_logger.dart';
 import 'package:everary/core/ui/app_dimens.dart';
 import 'package:everary/core/ui/icons.dart';
-import 'package:everary/core/ui/theme_extensions.dart';
 import 'package:everary/core/utils/format_utils.dart';
 import 'package:everary/data/databases/database_utils.dart';
 import 'package:everary/data/databases/history_database.dart';
@@ -30,7 +31,6 @@ import 'package:everary/features/library/pages/audios/audios_items_page.dart';
 import 'package:everary/i18n/i18n.dart';
 import 'package:everary/shared/actions/page_navigation.dart';
 import 'package:everary/shared/widgets/image_cached_widget.dart';
-import 'package:everary/shared/widgets/media_item_item_widget.dart';
 import 'package:everary/shared/widgets/responsive_appbar_actions.dart';
 import 'package:everary/shared/widgets/state_widgets.dart';
 
@@ -50,8 +50,6 @@ class _DocumentMediasViewState extends State<DocumentMediasView> {
 
   late Future<void> _initFuture;
 
-  static const double titleSpace = 45.0;
-  static const double padding = 30.0;
 
   @override
   void initState() {
@@ -223,32 +221,160 @@ class _DocumentMediasViewState extends State<DocumentMediasView> {
     );
   }
 
-  Widget _buildFixedGrid({
-    required int itemCount,
-    required Widget Function(BuildContext, int) itemBuilder,
-    required double spacing,
+  /// Deux colonnes sur un téléphone, davantage quand la place le permet.
+  Widget _grid(List<Widget> tiles) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        const double gap = AppSpacing.s8;
+        final int columns = (constraints.maxWidth / 220).floor().clamp(2, 5);
+        final double width = (constraints.maxWidth - gap * (columns - 1)) / columns;
+        return Wrap(
+          spacing: gap,
+          runSpacing: AppSpacing.s16,
+          children: [for (final tile in tiles) SizedBox(width: width, child: tile)],
+        );
+      },
+    );
+  }
+
+  Widget _sectionTitle(String title) => Padding(
+    padding: const EdgeInsets.only(top: AppSpacing.s24, bottom: AppSpacing.s12),
+    child: Text(title, style: tabSectionTitleStyle(context)),
+  );
+
+  /// Vignette comme JW Library : image arrondie, titre bleu et « ⋯ », puis le nuage.
+  Widget _tile({
+    required Widget image,
+    required String title,
+    required VoidCallback onTap,
+    Widget? menu,
+    Widget? status,
+    bool video = false,
   }) {
-    return Align(
-      alignment: AlignmentDirectional.topStart,
-      child: Wrap(
-        spacing: spacing,
-        runSpacing: spacing,
-        children: List.generate(
-          itemCount,
-          (index) => itemBuilder(context, index),
-        ),
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    return InkWell(
+      onTap: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AspectRatio(
+            aspectRatio: 16 / 9,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(AppRadius.r4),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  ColoredBox(color: Colors.grey.withValues(alpha: 0.12), child: image),
+                  if (video)
+                    PositionedDirectional(
+                      start: 0,
+                      bottom: 0,
+                      child: Container(
+                        width: 32,
+                        height: 32,
+                        decoration: const BoxDecoration(
+                          color: Colors.black54,
+                          borderRadius: BorderRadiusDirectional.only(topEnd: Radius.circular(AppRadius.r4)),
+                        ),
+                        child: const Icon(JwIcons.play, color: AppColors.white, size: 16),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.s6),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Text(
+                  title,
+                  maxLines: 5,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 14, height: 1.25, color: isDark ? AppColors.linkBlueDark : AppColors.linkBlueLight),
+                ),
+              ),
+              ?menu,
+            ],
+          ),
+          ?status,
+        ],
       ),
     );
+  }
+
+  final Map<Multimedia, Future<Media?>> _videoItems = {};
+
+  Future<Media?> _videoItem(Multimedia media, Publication publication) => _videoItems.putIfAbsent(media, () async {
+    final Media? local = await MediatorDatabase().getMediaItem(
+      keySymbol: media.keySymbol,
+      track: media.track,
+      documentId: media.mepsDocumentId,
+      issueTagNumber: media.issueTagNumber,
+      mepsLanguage: media.mepsLanguage?.languageId ?? publication.mepsLanguage.languageId,
+      isVideo: true,
+    );
+    return local ?? await JwApi.fetchVideoFromMultimedia(m: media);
+  });
+
+  Widget _videoTile(Multimedia media, Publication publication) {
+    return FutureBuilder<Media?>(
+      future: _videoItem(media, publication),
+      builder: (context, snapshot) {
+        final Media? video = snapshot.data;
+        if (video == null) {
+          return const AspectRatio(aspectRatio: 16 / 9, child: SizedBox.shrink());
+        }
+        final String image = video.imagePath ??
+            video.images?.wideImageUrl ??
+            video.images?.wideFullSizeImageUrl ??
+            video.images?.squareImageUrl ??
+            '';
+        return _tile(
+          video: true,
+          image: ImageCachedWidget(imageUrl: image, icon: JwIcons.video, fit: BoxFit.cover),
+          title: video.title,
+          onTap: () => video.showPlayer(context),
+          menu: ItemMenuButton(compact: true, itemBuilder: (context) => mediaMenuItems(context, video)),
+          status: DownloadStatusLine.media(video, fontSize: 12, details: [formatDuration(video.duration)]),
+        );
+      },
+    );
+  }
+
+  Widget _imageTile(Multimedia media, Publication publication, {List<Multimedia>? allMedias}) {
+    // En ligne, filePath est déjà une URL complète ; le texte alt est stocké dans label
+    final bool isUrl = media.filePath.startsWith('http');
+    final String path = isUrl ? media.filePath : '${publication.path}/${media.filePath}';
+    return _tile(
+      image: ImageMenuRegion(
+        source: path,
+        child: isUrl
+            ? ImageCachedWidget(imageUrl: path, icon: JwIcons.image, fit: BoxFit.contain)
+            : Image.file(File(path), fit: BoxFit.contain, cacheWidth: 600),
+      ),
+      title: media.caption.isNotEmpty ? media.caption : media.label,
+      onTap: () => showPage(
+        FullScreenImagePage(publication: publication, multimedias: allMedias ?? [media], multimedia: media),
+      ),
+    );
+  }
+
+  Future<void> _otherSongs() async {
+    final rows = await MediatorDatabase().database.query(
+      MediatorDatabase.tableCategory,
+      where: 'Key = ? AND LanguageSymbol = ?',
+      whereArgs: ['SJJMeetings', widget.document.publication.mepsLanguage.symbol],
+    );
+    if (rows.isEmpty) return;
+    final category = await MediatorDatabase().loadCategoryTree(rows.first);
+    showPage(AudioItemsPage(category: category));
   }
 
   @override
   Widget build(BuildContext context) {
     final contentPadding = AppDimensions.getContentPadding();
-    final spacing = AppDimensions.itemSpacing();
-    final double fixedImageHeight = AppDimensions.itemHeight();
-    final double fixedWidth = fixedImageHeight * 2;
-    final double totalCellHeight = fixedImageHeight + titleSpace;
-    final primaryColor = Theme.of(context).primaryColor;
 
     return AppPage(
       appBar: MainAppBar(
@@ -259,323 +385,61 @@ class _DocumentMediasViewState extends State<DocumentMediasView> {
             icon: const Icon(JwIcons.arrow_circular_left_clock),
             onPressed: HistoryDatabase().showHistoryDialog,
           ),
-          IconTextButton(
-            icon: const Icon(JwIcons.video_music),
-            onPressed: (BuildContext context) async {
-              final categoryKey = 'SJJMeetings';
-              final languageSymbol =
-                  widget.document.publication.mepsLanguage.symbol;
-              final rows = await MediatorDatabase().database.query(
-                MediatorDatabase.tableCategory,
-                where: 'Key = ? AND LanguageSymbol = ?',
-                whereArgs: [categoryKey, languageSymbol],
-              );
-              if (rows.isNotEmpty) {
-                final category = await MediatorDatabase().loadCategoryTree(
-                  rows.first,
-                );
-                showPage(AudioItemsPage(category: category));
-              }
-            },
-          ),
         ],
       ),
       body: FutureBuilder<void>(
         future: _initFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState != ConnectionState.done) {
-            return Center(child: getLoadingWidget(primaryColor));
+            return Center(child: getLoadingWidget(Theme.of(context).primaryColor));
           }
 
           if (videos.isEmpty && images.isEmpty && extractsMedias.isEmpty) {
             return _buildEmptyState();
           }
 
+          final Publication own = widget.document.publication;
           return SingleChildScrollView(
             padding: EdgeInsets.all(contentPadding),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (videos.isNotEmpty)
-                  _buildFixedGrid(
-                    itemCount: videos.length,
-                    spacing: spacing,
-                    itemBuilder: (context, index) {
-                      final media = videos[index];
-                      return FutureBuilder<Media?>(
-                        future: MediatorDatabase().getMediaItem(
-                          keySymbol: media.keySymbol,
-                          track: media.track,
-                          documentId: media.mepsDocumentId,
-                          issueTagNumber: media.issueTagNumber,
-                          mepsLanguage:
-                              media.mepsLanguage?.languageId ??
-                              widget.document.mepsLanguage.languageId,
-                          isVideo: true,
-                        ),
-                        builder: (context, snapshotMedia) {
-                          final mediaItem = snapshotMedia.data;
-                          if (mediaItem == null) {
-                            // On sait ici que video ne sera pas null car filtré au début
-                            return FutureBuilder<Widget>(
-                              future: videoTileNoMediaItem(
-                                context,
-                                media,
-                                fixedImageHeight,
-                                fixedWidth,
-                              ),
-                              builder: (context, snapshotTile) {
-                                return SizedBox(
-                                  width: fixedWidth,
-                                  height: totalCellHeight,
-                                  child:
-                                      snapshotTile.data ??
-                                      const SizedBox.shrink(),
-                                );
-                              },
-                            );
-                          }
-                          return SizedBox(
-                            width: fixedWidth,
-                            height: totalCellHeight,
-                            child: videoTile(context, mediaItem as Video),
-                          );
-                        },
-                      );
-                    },
-                  ),
-
-                if (images.isNotEmpty) ...[
-                  if (videos.isNotEmpty) const SizedBox(height: padding),
-                  Padding(
-                    padding: EdgeInsets.only(bottom: spacing),
-                    child: Text(
-                      i18n().label_pictures,
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: kMaxMenuItemWidth),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Center(
+                      child: OutlinedButton.icon(
+                        onPressed: _otherSongs,
+                        icon: const Icon(JwIcons.video_music),
+                        label: Text(i18n().label_other_songs),
                       ),
                     ),
-                  ),
-                  _buildFixedGrid(
-                    itemCount: images.length,
-                    spacing: spacing,
-                    itemBuilder: (context, index) => SizedBox(
-                      width: fixedWidth,
-                      height: totalCellHeight,
-                      child: imageTile(
-                        context,
-                        images[index],
-                        widget.document.publication,
-                        fixedImageHeight,
-                        fixedWidth,
+                    if (videos.isNotEmpty) ...[
+                      _sectionTitle(i18n().label_videos),
+                      _grid([for (final media in videos) _videoTile(media, own)]),
+                    ],
+                    if (images.isNotEmpty) ...[
+                      _sectionTitle(i18n().label_pictures),
+                      _grid([
                         // En ligne : le plein écran parcourt toutes les images de la page, dans l'ordre du document
-                        allMedias: widget.document.isOnline ? images : null,
-                      ),
-                    ),
-                  ),
-                ],
-
-                if (extractsMedias.isNotEmpty)
-                  for (var extract in extractsMedias) ...[
-                    const SizedBox(height: padding),
-                    Padding(
-                      padding: EdgeInsets.only(bottom: spacing),
-                      child: Text(
-                        extract['title'] ?? "",
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                    _buildFixedGrid(
-                      itemCount: (extract['medias'] as List<Multimedia>).length,
-                      spacing: spacing,
-                      itemBuilder: (context, index) {
-                        final Multimedia media = extract['medias'][index];
-                        final Publication publication = extract['publication'];
-
-                        if (media.mimeType == 'video/mp4') {
-                          return FutureBuilder<Media?>(
-                            future: MediatorDatabase().getMediaItem(
-                              keySymbol: media.keySymbol,
-                              track: media.track,
-                              documentId: media.mepsDocumentId,
-                              issueTagNumber: media.issueTagNumber,
-                              mepsLanguage:
-                                  media.mepsLanguage?.languageId ??
-                                  publication.mepsLanguage.languageId,
-                              isVideo: true,
-                            ),
-                            builder: (context, snapshotExt) {
-                              final mediaItem = snapshotExt.data;
-                              if (mediaItem == null) {
-                                return FutureBuilder<Widget>(
-                                  future: videoTileNoMediaItem(
-                                    context,
-                                    media,
-                                    fixedImageHeight,
-                                    fixedWidth,
-                                  ),
-                                  builder: (context, snapshotTile) {
-                                    return SizedBox(
-                                      width: fixedWidth,
-                                      height: totalCellHeight,
-                                      child:
-                                          snapshotTile.data ??
-                                          const SizedBox.shrink(),
-                                    );
-                                  },
-                                );
-                              }
-                              return SizedBox(
-                                width: fixedWidth,
-                                height: totalCellHeight,
-                                child: videoTile(context, mediaItem as Video),
-                              );
-                            },
-                          );
-                        } else {
-                          return SizedBox(
-                            width: fixedWidth,
-                            height: totalCellHeight,
-                            child: imageTile(
-                              context,
-                              media,
-                              publication,
-                              fixedImageHeight,
-                              fixedWidth,
-                            ),
-                          );
-                        }
-                      },
-                    ),
+                        for (final media in images) _imageTile(media, own, allMedias: widget.document.isOnline ? images : null),
+                      ]),
+                    ],
+                    for (final extract in extractsMedias) ...[
+                      _sectionTitle(extract['title'] ?? ''),
+                      _grid([
+                        for (final Multimedia media in extract['medias'])
+                          media.mimeType == 'video/mp4'
+                              ? _videoTile(media, extract['publication'])
+                              : _imageTile(media, extract['publication']),
+                      ]),
+                    ],
                   ],
-              ],
-            ),
-          );
-        },
-      ),
-    );
-  }
-
-  Future<Widget> videoTileNoMediaItem(
-    BuildContext context,
-    Multimedia media,
-    double fixedImageHeight,
-    double fixedWidth,
-  ) async {
-    Video? video = await JwApi.fetchVideoFromMultimedia(m: media);
-    if (video == null) return const SizedBox.shrink();
-
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: () => video.showPlayer(context),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(kRoundedBorderRadius),
-              child: Stack(
-                children: [
-                  ImageCachedWidget(
-                    imageUrl: '',
-                    icon: JwIcons.video,
-                    width: fixedWidth,
-                    height: fixedImageHeight,
-                    fit: BoxFit.cover,
-                  ),
-                  PositionedDirectional(
-                    top: 0,
-                    start: 0,
-                    child: MediaDurationBadge(label: formatDuration(video.duration), audio: false),
-                  ),
-                  ValueListenableBuilder<bool>(
-                    valueListenable: video.isDownloadedNotifier,
-                    builder: (context, isDownloaded, _) {
-                      if (!isDownloaded) return const SizedBox.shrink();
-                      return PositionedDirectional(
-                        top: -5,
-                        end: -8,
-                        child: ItemMenuButton(onImage: true, itemBuilder: (context) => mediaMenuItems(context, video)),
-                      );
-                    },
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: AppSpacing.s4),
-            Text(
-              video.title,
-              style: context.appStyles.rectangleMediaItemLargeTitle,
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget videoTile(BuildContext context, Media media) {
-    return MediaItemItemWidget(media: media, timeAgoText: false);
-  }
-
-  Widget imageTile(
-    BuildContext context,
-    Multimedia media,
-    Publication publication,
-    double fixedImageHeight,
-    double fixedWidth, {
-    List<Multimedia>? allMedias,
-  }) {
-    // En ligne, filePath est déjà une URL complète ; le texte alt est stocké dans label
-    final bool isUrl = media.filePath.startsWith('http');
-    final String imageUrl = isUrl
-        ? media.filePath
-        : '${publication.path}/${media.filePath}';
-    final String text = media.caption.isNotEmpty ? media.caption : media.label;
-
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: () => showPage(
-          FullScreenImagePage(
-            publication: publication,
-            multimedias: allMedias ?? [media],
-            multimedia: media,
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ImageMenuRegion(
-              source: imageUrl,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(kRoundedBorderRadius),
-                child: Container(
-                  width: fixedWidth,
-                  height: fixedImageHeight,
-                  color: AppColors.black.withValues(alpha: 0.03),
-                  child: ImageCachedWidget(
-                    imageUrl: imageUrl,
-                    icon: JwIcons.image,
-                    fit: BoxFit.contain,
-                  ),
                 ),
               ),
             ),
-            const SizedBox(height: AppSpacing.s4),
-            Text(
-              text.isNotEmpty ? text : " ",
-              style: context.appStyles.rectangleMediaItemLargeTitle,
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

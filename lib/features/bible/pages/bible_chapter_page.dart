@@ -1,3 +1,4 @@
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'package:everary/shared/widgets/everary_ui.dart';
 import 'package:everary/core/ui/everary_theme.dart';
 import 'package:everary/features/widgets/services/home_widget_pin.dart';
@@ -663,7 +664,7 @@ class _BibleChapterPageState extends State<BibleChapterPage> {
     final Color colorTextChapterNoExist = isDark ? AppColors.grey626262 : AppColors.greyA7A7A7;
 
     return Material(
-      color: isChapterExist ? AppColors.jwBlue : colorBackgroundChapterNoExist,
+      color: isChapterExist ? jwAccentFill(context) : colorBackgroundChapterNoExist,
       child: InkWell(
         onTap: isChapterExist ? () => _controller.onTapChapter(chapter) : null,
         child: Center(

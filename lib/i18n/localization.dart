@@ -14029,6 +14029,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Ajouter un verset'**
   String get let_add_verse;
+
+  /// No description provided for @label_other_songs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autres cantiques'**
+  String get label_other_songs;
 }
 
 class _AppLocalizationsDelegate

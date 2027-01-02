@@ -7374,6 +7374,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get let_add_verse => 'Ajouter un verset';
+
+  @override
+  String get label_other_songs => 'Autres cantiques';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).

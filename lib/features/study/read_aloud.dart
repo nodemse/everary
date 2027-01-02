@@ -1,3 +1,4 @@
+import 'package:everary/core/ui/jw_design_theme.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io' hide Platform;
@@ -318,12 +319,12 @@ class _PlayerState extends State<_Player> {
               builder: (context, playing, _) => Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  IconButton(onPressed: () => reader.skip(-1), icon: const Icon(JwIcons.chevron_left)),
+                  IconButton(onPressed: () => reader.skip(-1), icon: Icon(JwIcons.chevron_left, color: jwAccentFill(context))),
                   IconButton(
                     onPressed: playing ? reader.pause : reader.play,
                     icon: Icon(playing ? JwIcons.pause : JwIcons.play),
                   ),
-                  IconButton(onPressed: () => reader.skip(1), icon: const Icon(JwIcons.chevron_right)),
+                  IconButton(onPressed: () => reader.skip(1), icon: Icon(JwIcons.chevron_right, color: jwAccentFill(context))),
                   TextButton(
                     onPressed: () async {
                       await reader.changeRate();

@@ -520,7 +520,7 @@ class PlaylistsSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color cardColor = isDark ? const Color(0xFF292929) : Colors.white;
+    final Color cardColor = Theme.of(context).cardColor;
     final Color bar = skeletonOnCardColor(context);
 
     return LayoutBuilder(

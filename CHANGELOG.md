@@ -6,6 +6,7 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 <details>
 <summary><b>Sommaire</b></summary>
 
+- [v3.1.0 (02/01/2027)](#v310-02012027)
 - [v3.0.0 (02/01/2027)](#v300-02012027)
 - [v2.9.17 (31/12/2026)](#v2917-31122026)
 - [v2.9.16 (31/12/2026)](#v2916-31122026)
@@ -122,6 +123,25 @@ Les dates sont au format JJ/MM/AAAA. Les entrées sans numéro de version (du 02
 </details>
 
 ---
+
+## v3.1.0 (02/01/2027)
+
+### Nouveautés
+- Les vidéos se lisent directement sur leur page et dans la galerie d'images, avec le plein écran.
+- « Nouvelle fenêtre » sur Android, dans les menus des publications et des médias.
+- « Voir les médias » : bouton « Autres cantiques », sections Vidéos et Images sur deux colonnes.
+- Le réglage « Apparence du texte » agrandit aussi le reste de l'application.
+- Fondu entre les pages et à l'ouverture des documents.
+
+### Améliorations
+- Résultats bibliques présentés comme dans JW Library : référence, menu « ⋯ », mots trouvés en gras.
+- Statistiques à plat, surfaces et accents qui suivent le thème choisi.
+- Chargement avec un arc fin.
+- Accueil : bannière et texte du jour mieux proportionnés, images des vidéos et des audios dans « Consultés récemment ».
+- Les boutons flottants « + » sont passés dans la barre du haut.
+
+### Corrections
+- Un marque-page n'est plus ajouté en double.
 
 ## v3.0.0 (02/01/2027)
 

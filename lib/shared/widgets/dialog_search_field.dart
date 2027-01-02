@@ -60,7 +60,7 @@ class DialogSearchField extends StatelessWidget {
           hintText: hintText,
           hintStyle: TextStyle(color: c.textSubdued, fontSize: 16),
           filled: true,
-          fillColor: isDark ? const Color(0xFF121212) : Colors.white,
+          fillColor: Theme.of(context).scaffoldBackgroundColor,
           isDense: true,
           constraints: const BoxConstraints(minHeight: 48),
           contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),

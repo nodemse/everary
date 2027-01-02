@@ -22,7 +22,12 @@ class TextHtmlWidget extends StatelessWidget {
     this.isSearch = true,
     this.inOneLine = false,
     this.isWolContent = false,
+    this.fontFamily = 'NotoSans',
+    this.fontFamilyFallback,
   });
+
+  final String fontFamily;
+  final List<String>? fontFamilyFallback;
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +42,8 @@ class TextHtmlWidget extends StatelessWidget {
       textAlign: textAlign ?? TextAlign.start,
       text: TextSpan(
         style: style.copyWith(
-          fontFamily: 'NotoSans',
+          fontFamily: fontFamily,
+          fontFamilyFallback: fontFamilyFallback,
         ),
         children: _parseHtml(context, cleanedText, style, inOneLine),
       ),
