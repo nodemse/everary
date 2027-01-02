@@ -87,6 +87,22 @@ jobs:
           EOF
           sed -i 's/^ *//' android/key.properties
       - run: flutter pub get
+      # Le téléchargement du NDK par Gradle échoue parfois en cours de route (archive tronquée), ce qui
+      # faisait échouer toute la release : il est installé ici, avec plusieurs essais.
+      - name: NDK Android
+        run: |
+          NDK=$(grep -rhoE 'ndkVersion: String = "[0-9.]+"' "$FLUTTER_ROOT/packages/flutter_tools/gradle" | grep -oE '[0-9]+\.[0-9.]+' | head -1)
+          [ -n "$NDK" ] || { echo "Version du NDK introuvable : Gradle l'installera."; exit 0; }
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          for i in 1 2 3 4 5; do
+            if yes | "$SDKMANAGER" "ndk;$NDK" >/dev/null && [ -f "$ANDROID_HOME/ndk/$NDK/source.properties" ]; then
+              exit 0
+            fi
+            echo "Essai $i raté, nouvelle tentative."
+            rm -rf "$ANDROID_HOME/ndk/$NDK" "$ANDROID_HOME/.temp"
+            sleep $((i * 10))
+          done
+          exit 1
       # versionCode dérivé de la version (2.1.2 -> 20102) : toujours croissant, quel que soit le PC ou le CI
       # qui compile (avec run_number, un APK local pouvait avoir un code supérieur et bloquer la mise à jour).
       - name: Build APK
